@@ -1,0 +1,43 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(Class(:AW[t]))
+Declaration(Class(:W[t]))
+Declaration(Class(:AW[SAT]))
+Declaration(Class(:AW[*]))
+Declaration(Class(:NP))
+Declaration(Class(:PSPACE))
+
+Declaration(ObjectProperty(:isAlternatingVersionOf))
+SubObjectPropertyOf(:isAlternatingVersionOf :modifierRelation)
+IrreflexiveObjectProperty(:isAlternatingVersionOf)
+AsymmetricObjectProperty(:isAlternatingVersionOf)
+ObjectPropertyDomain(:isAlternatingVersionOf :Class)
+ObjectPropertyRange(:isAlternatingVersionOf :Class)
+AnnotationAssertion(rdfs:comment :isAlternatingVersionOf "Expresses the relation that is e.g. between :AW[t] and :W[t]")
+
+AnnotationAssertion(rdfs:label :AW[t] "Alternating W[t]")
+AnnotationAssertion(:reference :AW[t] "[DF99]")
+AnnotationAssertion(rdfs:comment :AW[t] "Defined as being the same as AW[SAT], except that the underlying formula F can have depth at most t.")
+
+ObjectPropertyAssertion(Annotation(rdfs:comment "The name of the class is 'Alternating W[t]'. The relation to W[t] is analogous to the relation of PSPACE to NP.")
+    :isAlternatingVersionOf :AW[t] :W[t]
+)
+
+ObjectPropertyAssertion(Annotation(rdfs:comment "This follows from the analogy that AW[t] has the same relation to W[t] as PSPACE does to NP, where NP is a subclass of PSPACE.")
+    :isSubClassOf :W[t] :AW[t]
+)
+
+ObjectPropertyAssertion(:isSubClassOf :AW[t] :AW[*])
+
+ObjectPropertyAssertion(Annotation(:reference "[DFT98]")
+    Annotation(rdfs:comment "The equality holds for all values of t, meaning the AW[t] hierarchy collapses.")
+    Annotation(Annotation(rdfs:comment "TPTP formalization of 'for all t, AW[t] = AW[*]'. The function aw(T) represents the class AW[T], and the constant aw_star represents the class AW[*].")
+        fowl:tptp_annotation "fof(aw_t_collapses, axiom, (! [T: $int] : isEqualTo(aw(T), aw_star))).")
+    :isEqualTo :AW[t] :AW[*]
+)
+
+)

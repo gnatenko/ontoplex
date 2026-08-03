@@ -1,0 +1,56 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:MMSNP))
+Declaration(NamedIndividual(:SNP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:CSP))
+Declaration(NamedIndividual(:CSP_complete_problem))
+Declaration(NamedIndividual(:P_power_CSP))
+
+ClassAssertion(:Class :MMSNP)
+ClassAssertion(:Class :SNP)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :CSP)
+ClassAssertion(:Problem :CSP_complete_problem)
+ClassAssertion(:Class.Relative :P_power_CSP)
+
+AnnotationAssertion(rdfs:comment :MMSNP "Monadic Monotone SNP. A class defined by three syntactic restrictions on the SNP formula defining a language: 1. The second order existentially quantified variables, known as the proof relations, are restricted to be monadic. (Monadic relations can be treated as sets.) 2. Any relations in the formula other than the proof relations must occur only negated (the formula is monotone). 3. No inequality relations can occur in the formula.")
+AnnotationAssertion(rdfs:comment :MMSNP "Seems to capture the class of constraint satisfaction problems with fixed templates, CSP.")
+AnnotationAssertion(rdfs:comment :CSP "The class of constraint satisfaction problems with a fixed target structure (template).")
+AnnotationAssertion(rdfs:comment :CSP_complete_problem "A representative problem that is complete for the class CSP, intended for use as an oracle.")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "FV93")
+    :isSubClassOf :MMSNP :SNP
+)
+
+ObjectPropertyAssertion(:isSubClassOf :MMSNP :NP)
+
+ObjectPropertyAssertion(:isSubClassOf :CSP :MMSNP)
+
+ObjectPropertyAssertion(:hasBase :P_power_CSP :P)
+ObjectPropertyAssertion(:hasPower :P_power_CSP :CSP_complete_problem)
+ObjectPropertyAssertion(:isSubClassOf :MMSNP :P_power_CSP)
+
+ClassAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(rdfs:comment "The dichotomy conjecture for MMSNP states that every problem in MMSNP is either in P or is NP-complete. This is still open but widely believed.")
+    Annotation(fowl:tptp_annotation "fof(mmsnp_dichotomy_hypothesis, hypothesis, (! [L] : (isMemberOf(L, MMSNP) => (isMemberOf(L, P) | isHardFor_wrtPolyTimeReductions(L, NP))))).")
+    :Class :MMSNP
+)
+
+ClassAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(rdfs:comment "The hypothesis that MMSNP is a maximal fragment of NP that excludes NP-intermediate languages (assuming P != NP). Dropping any of the restrictions monotone/monadic/without inequalities allows NP-intermediate languages unless P = NP, since any problem in NP is polynomial time equivalent to a problem in each of these broader classes.")
+    Annotation(fowl:tptp_annotation "fof(mmsnp_maximality_hypothesis, hypothesis, (~isEqualTo(P, NP) => ( ![C]: ( (isStrictSubClassOf(C, NP) & isStrictSubClassOf(MMSNP, C)) => (? [L]: (isMemberOf(L, C) & ~isMemberOf(L, P) & ~isHardFor_wrtPolyTimeReductions(L, NP))) )))).")
+    :Class :MMSNP
+)
+
+)

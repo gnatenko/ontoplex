@@ -1,0 +1,37 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:SO_Krom))
+Declaration(AnnotationProperty(:zoo/head))
+Declaration(AnnotationProperty(:zoo/body))
+Declaration(AnnotationProperty(:reference))
+Declaration(NamedIndividual(:NL))
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :SO_Krom "SO(Krom)")
+AnnotationAssertion(rdfs:comment :SO_Krom "SO(Krom) is the set of boolean queries definable with second-order formulae in normal form such that the quantifier-free part of the formula is in Krom form, which means that in every clause there is at most two literals and the first-order portion contains no existential quantifiers. Those formulaes can be made in prenex form where the second order is existential and the first order universal without loss of generalities.")
+AnnotationAssertion(:zoo/head :SO_Krom "Second-order in Krom form")
+AnnotationAssertion(:zoo/body :SO_Krom "SO(krom) is the set of boolean queries definable with second-order formulae in normal form such that the quantifier-free part of the formula is in Krom form, which means that in every clause there is at most two literals and the first-order portion contains no existential quantifiers. It was shown in [Grä92] that this class is equal to NL. Those formulaes can be made in prenex form where the second order is existential and the first order universal without loss of generalities.")
+
+############################
+#   Individuals
+############################
+
+ClassAssertion(:Class :SO_Krom)
+ClassAssertion(:Class :NL)
+
+############################
+#   Axioms
+############################
+
+ObjectPropertyAssertion(Annotation(:reference "Grä92") :isEqualTo :SO_Krom :NL)
+
+)

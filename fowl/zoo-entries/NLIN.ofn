@@ -1,0 +1,31 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:NLIN))
+    Declaration(NamedIndividual(:LIN))
+
+    ############################
+    # Class Assertions
+    ############################
+
+    ClassAssertion(:Class :NLIN)
+    ClassAssertion(:Class :LIN)
+
+    ############################
+    # Object Property Assertions
+    ############################
+
+    # Axiom formalising: "NLIN ... Has the same relation to LIN as NP does to P."
+    # The property :extendsByNondeterminism is defined as the relation between NP and P.
+    ObjectPropertyAssertion(:extendsByNondeterminism :NLIN :LIN)
+
+    ############################
+    # Annotations
+    ############################
+
+    AnnotationAssertion(rdfs:comment :NLIN "Nondeterministic LIN")
+    AnnotationAssertion(:zoo/head :NLIN "NLIN: Nondeterministic LIN")
+    AnnotationAssertion(:zoo/body :NLIN "Has the same relation to LIN as NP does to P.")
+)

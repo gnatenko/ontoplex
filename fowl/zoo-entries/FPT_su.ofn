@@ -1,0 +1,29 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+
+Declaration(ObjectProperty(:isStronglyUniformVersionOf))
+SubObjectPropertyOf(:isStronglyUniformVersionOf :modifierRelation)
+SubObjectPropertyOf(:isStronglyUniformVersionOf :isSubClassOf)
+AnnotationAssertion(rdfs:comment :isStronglyUniformVersionOf "Expresses that the source class is a 'strongly uniform' version of the target class, by placing a computability/recursiveness constraint on the computational model. This implies that the source is a subclass of the target.")
+
+Declaration(NamedIndividual(:FPT_su))
+ClassAssertion(:Class :FPT_su)
+AnnotationAssertion(rdfs:comment :FPT_su "Fixed-Parameter Tractable (strongly uniform)")
+AnnotationAssertion(:zoo/body :FPT_su "Same as FPT except that f has to be recursive.")
+
+Declaration(NamedIndividual(:FPT))
+ClassAssertion(:Class :FPT)
+
+ObjectPropertyAssertion(Annotation(
+    :reference "DF99"
+)
+Annotation(
+    :comment "Defined in [DF99], though they did not use the FPT_su notation."
+) :isStronglyUniformVersionOf :FPT_su :FPT)
+
+)

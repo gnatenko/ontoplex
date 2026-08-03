@@ -1,0 +1,47 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:P/log))
+Declaration(NamedIndividual(:'IC[log,poly]'))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:P/poly))
+
+ClassAssertion(:Class :P/log)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :P/poly)
+ClassAssertion(:Class :'IC[log,poly]')
+
+AnnotationAssertion(rdfs:label :P/log "P With Logarithmic Advice")
+AnnotationAssertion(rdfs:comment :P/log "The class P with logarithmic advice.")
+
+ObjectPropertyAssertion(
+  Annotation(rdfs:comment "Derived from the sentence: Same as P/poly, except that the advice string for input size n can have length at most logarithmic in n, rather than polynomial.")
+  :extendsByAdvice_logarithmic :P/log :P
+)
+
+ObjectPropertyAssertion(
+  Annotation(rdfs:comment "Derived from the sentence: Same as P/poly, except that the advice string for input size n can have length at most logarithmic in n, rather than polynomial.")
+  :isSubClassOf :P/log :P/poly
+)
+
+ObjectPropertyAssertion(
+  Annotation(rdfs:comment "From the sentence: Strictly contained in IC[log,poly].")
+  :isStrictSubClassOf :P/log :'IC[log,poly]'
+)
+
+AnnotationAssertion(
+  Annotation(rdfs:comment "This annotates the axiom below with the original text it formalises.")
+  Annotation(:comment "If NP is contained in P/log then P = NP.")
+  Annotation(rdfs:comment "This TPTP formula expresses the implication 'If NP is contained in P/log then P = NP', which is not directly expressible in OWL 2. The names of individuals and properties are prefixed with 'ontoplex_' and sanitized for TPTP compatibility.")
+  Annotation(rdfs:comment "A statement about the class P/log")
+  fowl:tptp_annotation 
+  :P/log 
+  "fof(if_np_in_p_slash_log_then_p_equals_np, axiom, ( ontoplex_isSubClassOf(ontoplex_NP, ontoplex_P_slash_log) => ontoplex_isEqualTo(ontoplex_P, ontoplex_NP) ))."
+)
+
+)

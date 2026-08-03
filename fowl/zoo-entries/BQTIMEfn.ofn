@@ -1,0 +1,38 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(ObjectProperty(:bqTime))
+    SubObjectPropertyOf(:bqTime :definitionRelation)
+    AnnotationAssertion(rdfs:comment :bqTime "A defining relation standing for BQTIME, i.e., Bounded-error Quantum Time. For example, :BQP is defined as :bqTime(:BQP, :Poly).")
+    FunctionalObjectProperty(:bqTime)
+    AsymmetricObjectProperty(:bqTime)
+    IrreflexiveObjectProperty(:bqTime)
+    ObjectPropertyDomain(:bqTime :Class)
+    ObjectPropertyRange(:bqTime :Bound)
+
+    Declaration(NamedIndividual(:BQTIME_f))
+    ClassAssertion(:Class :BQTIME_f)
+    AnnotationAssertion(rdfs:comment :BQTIME_f "Bounded-Error Quantum f(n)-Time. Same as BQP, but with f(n)-time (for some constructible function f) rather than polynomial-time machines.")
+
+    Declaration(NamedIndividual(:f))
+    ClassAssertion(:Bound :f)
+    AnnotationAssertion(rdfs:comment :f "Represents a generic time-constructible function f(n).")
+    AnnotationAssertion(fowl:tptp_annotation :f "fof(f_is_constructible, axiom, (is_time_constructible(ontoplex#f))).")
+
+    Declaration(NamedIndividual(:BQP))
+    ClassAssertion(:Class :BQP)
+
+    Declaration(NamedIndividual(:Poly))
+    ClassAssertion(:Bound :Poly)
+
+    ObjectPropertyAssertion(Annotation(:reference "[BV97]") :bqTime :BQTIME_f :f)
+
+    ObjectPropertyAssertion(:bqTime :BQP :Poly)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "The class BQP is a special case of BQTIME(f(n)) where f(n) is a polynomial, as implied by the definition of BQTIME(f(n)).") :bqTime :BQP :Poly)
+)

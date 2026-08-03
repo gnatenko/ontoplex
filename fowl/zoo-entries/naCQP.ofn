@@ -1,0 +1,17 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:naCQP))
+    Declaration(NamedIndividual(:PDQP))
+
+    ClassAssertion(:Class :naCQP)
+    AnnotationAssertion(rdfs:comment :naCQP "non-adaptive Collapse-free Quantum Polynomial time")
+    AnnotationAssertion(rdfs:comment :naCQP "Defined in the conference version of [ABFL14].")
+    AnnotationAssertion(:reference :naCQP "[ABFL14]")
+
+    ClassAssertion(:Class :PDQP)
+
+    ObjectPropertyAssertion(:isEqualTo :naCQP :PDQP)
+)

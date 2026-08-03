@@ -1,0 +1,66 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:extendsByQuantumAdvice_logarithmic))
+AnnotationAssertion(rdfs:comment :extendsByQuantumAdvice_logarithmic "Expresses the relation between a class and its version with logarithmic-size quantum advice.")
+SubObjectPropertyOf(:extendsByQuantumAdvice_logarithmic :extendsByAdvice)
+AsymmetricObjectProperty(:extendsByQuantumAdvice_logarithmic)
+IrreflexiveObjectProperty(:extendsByQuantumAdvice_logarithmic)
+ObjectPropertyDomain(:extendsByQuantumAdvice_logarithmic :Class)
+ObjectPropertyRange(:extendsByQuantumAdvice_logarithmic :Class)
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:BQP))
+ClassAssertion(:Class :BQP)
+
+Declaration(NamedIndividual(:BQP/mlog))
+ClassAssertion(:Class :BQP/mlog)
+AnnotationAssertion(rdfs:comment :BQP/mlog "BQP with logarithmic-size classical advice.")
+
+Declaration(NamedIndividual(:BQP/mpoly))
+ClassAssertion(:Class :BQP/mpoly)
+AnnotationAssertion(rdfs:comment :BQP/mpoly "BQP with polynomial-size classical advice.")
+
+Declaration(NamedIndividual(:BQP/qlog))
+ClassAssertion(:Class :BQP/qlog)
+AnnotationAssertion(rdfs:label :BQP/qlog "BQP/qlog")
+AnnotationAssertion(:zoo/head :BQP/qlog "===== BQP/qlog: BQP With Logarithmic-Size Quantum Advice =====")
+AnnotationAssertion(:zoo/body :BQP/qlog "Same as BQP/mlog except that the advice is quantum instead of classical.[bslash]nStrictly contains BQP/mlog [NY03].[bslash]nContained in BQP/mpoly.")
+AnnotationAssertion(rdfs:comment :BQP/qlog "BQP With Logarithmic-Size Quantum Advice. Same as BQP/mlog except that the advice is quantum instead of classical.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# BQP/qlog is BQP with logarithmic quantum advice
+ObjectPropertyAssertion(:extendsByQuantumAdvice_logarithmic :BQP/qlog :BQP)
+
+# BQP/mlog is BQP with logarithmic classical advice
+ObjectPropertyAssertion(:extendsByAdvice_logarithmic :BQP/mlog :BQP)
+
+# BQP/mpoly is BQP with polynomial classical advice
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :BQP/mpoly :BQP)
+
+# BQP/qlog strictly contains BQP/mlog [NY03].
+ObjectPropertyAssertion(Annotation(:reference "NY03") :isStrictSubClassOf :BQP/mlog :BQP/qlog)
+
+# BQP/qlog is contained in BQP/mpoly.
+ObjectPropertyAssertion(:isSubClassOf :BQP/qlog :BQP/mpoly)
+
+)

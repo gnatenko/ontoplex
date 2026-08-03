@@ -1,0 +1,71 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:extendsWithCTC))
+AnnotationAssertion(rdfs:comment :extendsWithCTC "Expresses that a class is extended with Closed Timelike Curves, e.g. the relation between BQP_CTC and BQP.")
+SubObjectPropertyOf(:extendsWithCTC :extends)
+FunctionalObjectProperty(:extendsWithCTC)
+AsymmetricObjectProperty(:extendsWithCTC)
+IrreflexiveObjectProperty(:extendsWithCTC)
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:BQP_CTC))
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:P_CTC))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:SQG))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BQP_CTC)
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Class :P_CTC)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :SQG)
+
+AnnotationAssertion(:zoo/head :BQP_CTC "BQP_CTC: BQP With Closed Time Curves")
+AnnotationAssertion(:zoo/body :BQP_CTC "Same as BQP with access to two sets of qubits: causality-respecting qubits and CTC qubits.
+Defined in [Aar05c], where it was shown that PSPACE is contained in BQP_CTC, which in turn is contained in SQG = PSPACE.
+Therefore, BQP_CTC = PSPACE; this was also shown in [AW09].
+See also P_CTC.")
+
+############################
+#   Object Property Assertions
+############################
+
+# "Same as BQP with access to ... CTC qubits." is modelled as an extension.
+# "[Defined in Aar05c]"
+ObjectPropertyAssertion(Annotation(:reference "Aar05c") :extendsWithCTC :BQP_CTC :BQP)
+
+# "See also P_CTC" implies a similar structure for P_CTC and P.
+ObjectPropertyAssertion(:extendsWithCTC :P_CTC :P)
+
+# "...it was shown that PSPACE is contained in BQP_CTC..." [Aar05c]
+ObjectPropertyAssertion(Annotation(:reference "Aar05c") :isSubClassOf :PSPACE :BQP_CTC)
+
+# "...which in turn is contained in SQG..." [Aar05c]
+ObjectPropertyAssertion(Annotation(:reference "Aar05c") :isSubClassOf :BQP_CTC :SQG)
+
+# "...SQG = PSPACE." [Aar05c]
+ObjectPropertyAssertion(Annotation(:reference "Aar05c") :isEqualTo :SQG :PSPACE)
+
+# "Therefore, BQP_CTC = PSPACE; this was also shown in [AW09]."
+ObjectPropertyAssertion(Annotation(:reference "Aar05c") Annotation(:reference "AW09") :isEqualTo :BQP_CTC :PSPACE)
+
+)

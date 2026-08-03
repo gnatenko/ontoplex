@@ -1,0 +1,86 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+
+Declaration(NamedIndividual(:FOLL))
+Declaration(NamedIndividual(:FO_loglogn))
+Declaration(NamedIndividual(:AC0_uniform))
+Declaration(NamedIndividual(:AC1_uniform))
+Declaration(NamedIndividual(:L))
+Declaration(NamedIndividual(:NL))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(
+    Annotation(:reference "BKL+00")
+    :Class :FOLL
+)
+ClassAssertion(:Class :FO_loglogn)
+ClassAssertion(:Class :AC0_uniform)
+ClassAssertion(:Class :AC1_uniform)
+ClassAssertion(:Class :L)
+ClassAssertion(:Class :NL)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :FOLL "FOLL")
+AnnotationAssertion(rdfs:label :FOLL "First-Order log log n")
+AnnotationAssertion(rdfs:comment :FOLL "The class of decision problems solvable by a uniform family of polynomial-size, unbounded-fanin, depth O(log log n) circuits with AND, OR, and NOT gates.")
+AnnotationAssertion(rdfs:comment :FOLL "It was also shown in [BKL+00] that many problems on finite groups are in FOLL.")
+
+AnnotationAssertion(rdfs:label :FO_loglogn "FO(log log n)")
+AnnotationAssertion(rdfs:label :AC0_uniform "uniform AC[power]0")
+AnnotationAssertion(rdfs:label :AC1_uniform "uniform AC[power]1")
+AnnotationAssertion(rdfs:label :L "L")
+AnnotationAssertion(rdfs:label :NL "NL")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# FOLL = FO(log log n)
+ObjectPropertyAssertion(
+    Annotation(:reference "BKL+00")
+    :isEqualTo :FOLL :FO_loglogn
+)
+
+# uniform AC[power]0 is contained in FOLL
+ObjectPropertyAssertion(:isSubClassOf :AC0_uniform :FOLL)
+
+# FOLL is contained in uniform AC[power]1
+ObjectPropertyAssertion(:isSubClassOf :FOLL :AC1_uniform)
+
+# Is not known to be comparable to L or NL.
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(rdfs:comment "It is not known whether FOLL is a subclass of L.")
+    :isSubClassOf :FOLL :L
+)
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(rdfs:comment "It is not known whether L is a subclass of FOLL.")
+    :isSubClassOf :L :FOLL
+)
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(rdfs:comment "It is not known whether FOLL is a subclass of NL.")
+    :isSubClassOf :FOLL :NL
+)
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(rdfs:comment "It is not known whether NL is a subclass of FOLL.")
+    :isSubClassOf :NL :FOLL
+)
+
+)

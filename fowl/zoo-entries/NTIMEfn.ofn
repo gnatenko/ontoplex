@@ -1,0 +1,103 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(zoo:=<ontoplex/zoo/>)
+
+Ontology(
+
+    ############################
+    #   Declarations
+    ############################
+
+    Declaration(NamedIndividual(:_NTime_family))
+    ClassAssertion(:AbstractEntity :_NTime_family)
+
+    Declaration(NamedIndividual(:NTIME_n))
+    ClassAssertion(:Class :NTIME_n)
+
+    Declaration(NamedIndividual(:DTIME_n))
+    ClassAssertion(:Class :DTIME_n)
+
+    Declaration(NamedIndividual(:n))
+    ClassAssertion(:Bound :n)
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+    Declaration(NamedIndividual(:NP))
+    ClassAssertion(:Class :NP)
+
+    Declaration(NamedIndividual(:Poly))
+    ClassAssertion(:Bound :Poly)
+    
+    Declaration(NamedIndividual(:P_poly))
+    ClassAssertion(:Class :P_poly)
+
+    Declaration(NamedIndividual(:SAT))
+    ClassAssertion(:Oracle :SAT)
+
+    Declaration(NamedIndividual(:_NondeterministicTimeHierarchyTheorem))
+    ClassAssertion(:AbstractEntity :_NondeterministicTimeHierarchyTheorem)
+
+    Declaration(NamedIndividual(:_Kan82_Theorem))
+    ClassAssertion(:AbstractEntity :_Kan82_Theorem)
+
+    ############################
+    #   Definitions
+    ############################
+
+    ObjectPropertyAssertion(:nTime :NTIME_n :n)
+    ObjectPropertyAssertion(:dTime :DTIME_n :n)
+    ObjectPropertyAssertion(:dTime :P :Poly)
+    ObjectPropertyAssertion(:nTime :NP :Poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+
+    ############################
+    #   Assertions from Text
+    ############################
+
+    # Header and general definition of the NTIME(f(n)) family.
+    AnnotationAssertion(zoo:head :_NTime_family "NTIME(f(n)): Nondeterministic f(n)-Time")
+    AnnotationAssertion(zoo:body :_NTime_family "Same as NP, but with f(n)-time (for some constructible function f) rather than polynomial-time machines.")
+
+    # NTIME(n) strictly contains DTIME(n) [PPS+83].
+    ObjectPropertyAssertion(
+        Annotation(:reference "PPS+83")
+        Annotation(rdfs:comment "this result does not work for arbitrary f(n).")
+        :isStrictSubClassOf :DTIME_n :NTIME_n
+    )
+
+    # The Nondeterministic Time Hierarchy Theorem.
+    AnnotationAssertion(
+        rdfs:comment :_NondeterministicTimeHierarchyTheorem "The Nondeterministic Time Hierarchy Theorem: If f and g are time-constructible and f(n+1)=o(g), then NTIME(f(n)) does not equal NTIME(g(n))."
+    )
+    AnnotationAssertion(
+        :reference :_NondeterministicTimeHierarchyTheorem "SFM78"
+    )
+    AnnotationAssertion(
+        rdfs:comment :_NondeterministicTimeHierarchyTheorem "this is actually stronger than the hierarchy theorem for DTIME."
+    )
+    AnnotationAssertion(
+        fowl:tptp_annotation :_NondeterministicTimeHierarchyTheorem "fof(nondeterministic_time_hierarchy_theorem, axiom, (
+![F, G]: ((is_bound(F)
+ & is_bound(G) & is_time_constructible(F) & is_time_constructible(G) & f_n_plus_1_is_o_of_g(F, G)) => (
+![ClassF, ClassG]: ((nTime(ClassF, F)
+ & nTime(ClassG, G)) => ~isEqualTo(ClassF, ClassG))))))."
+    )
+    
+    # For any constructible superpolynomial f, NTIME(f(n)) with NP oracle is not in P/poly [Kan82].
+    AnnotationAssertion(
+        rdfs:comment :_Kan82_Theorem "For any constructible superpolynomial f, NTIME(f(n)) with NP oracle is not in P/poly."
+    )
+    AnnotationAssertion(
+        :reference :_Kan82_Theorem "Kan82"
+    )
+    AnnotationAssertion(
+        fowl:tptp_annotation :_Kan82_Theorem "fof(kan82_theorem, axiom, (
+![F]: ((is_bound(F)
+ & is_time_constructible(F) & is_superpolynomial(F)) => (
+![NTIMEF, NTIMEF_rel_SAT]: ((nTime(NTIMEF, F)
+ & hasBase(NTIMEF_rel_SAT, NTIMEF) & hasPower(NTIMEF_rel_SAT, :SAT)) => isNotSubClassOf(NTIMEF_rel_SAT, :P_poly))))))."
+    )
+
+)

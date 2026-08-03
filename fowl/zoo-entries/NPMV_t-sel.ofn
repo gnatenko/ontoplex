@@ -1,0 +1,31 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:NPMV_t-sel))
+    ClassAssertion(:Class :NPMV_t-sel)
+    AnnotationAssertion(:zoo/head :NPMV_t-sel "NPMV_t-sel: NPMV_t Selective")
+    AnnotationAssertion(:zoo/body :NPMV_t-sel "Has the same relation to NPMV_t as P-Sel does to P.\nDefined in [HHN+95].")
+
+    Declaration(NamedIndividual(:NPMV_t))
+    ClassAssertion(:Class :NPMV_t)
+
+    Declaration(NamedIndividual(:P-Sel))
+    ClassAssertion(:Class :P-Sel)
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+    Declaration(ObjectProperty(:isSelectiveVersionOf))
+    SubObjectPropertyOf(:isSelectiveVersionOf :modifierRelation)
+    AnnotationAssertion(:comment :isSelectiveVersionOf "Expresses the relation between a selective class (e.g., :P-Sel) and its base class (e.g., :P). Selective classes are defined via machines that have access to a selection function for a given language.")
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "HHN+95")
+        Annotation(:comment "The definition of NPMV_t-sel states that it relates to NPMV_t in the same way P-Sel relates to P. This is captured by asserting that :isSelectiveVersionOf holds for both pairs.")
+        :isSelectiveVersionOf :NPMV_t-sel :NPMV_t
+    )
+
+    ObjectPropertyAssertion(:isSelectiveVersionOf :P-Sel :P)
+)

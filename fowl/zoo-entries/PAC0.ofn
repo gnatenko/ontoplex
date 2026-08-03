@@ -1,0 +1,51 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+
+
+Ontology(
+  Declaration(NamedIndividual(:C_[equals]AC[power]0))
+  Declaration(NamedIndividual(:DiffAC[power]0))
+  Declaration(NamedIndividual(:PAC[power]0))
+  Declaration(NamedIndividual(:TC[power]0))
+  ClassAssertion(:Class :C_[equals]AC[power]0)
+  ClassAssertion(:Class :DiffAC[power]0)
+  ClassAssertion(:Class :PAC[power]0)
+  ClassAssertion(:Class :TC[power]0)
+  AnnotationAssertion(
+    rdfs:comment
+    :PAC[power]0
+    "The class of problems for which there exists a DiffAC[power]0 function f such that the answer is yes on input x if and only if f(x)>0."
+  )
+  AnnotationAssertion(
+    rdfs:comment
+    :PAC[power]0
+    "The Political Action Committee for computational complexity research."
+  )
+  AnnotationAssertion(rdfs:label :PAC[power]0 "Probabilistic AC[power]0")
+  AnnotationAssertion(
+    fowl:tptp_annotation
+    :PAC[power]0
+    "fof(pac0_definition, axiom,
+![P]: ( isMemberOf(P, :'PAC[power]0')
+ <=> ?[F]: ( is_function_in_class(F, :'DiffAC[power]0') &
+![X]: ( accepts(P, X)
+ <=> (greater(apply(F, X), 0)) ) ) ) )."
+  )
+  ObjectPropertyAssertion(
+    Annotation(:comment "This equality holds under logspace uniformity")
+    Annotation(:reference "ABL98")
+    :isEqualTo
+    :PAC[power]0
+    :C_[equals]AC[power]0
+  )
+  ObjectPropertyAssertion(
+    Annotation(:comment "This equality holds under logspace uniformity")
+    Annotation(:reference "ABL98")
+    :isEqualTo
+    :PAC[power]0
+    :TC[power]0
+  )
+)

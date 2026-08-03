@@ -1,0 +1,18 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(zoo:=<ontoplex/zoo/>)
+
+Ontology(
+    Declaration(NamedIndividual(:NC))
+    ClassAssertion(:Class :NC)
+
+    Declaration(NamedIndividual(:_pt_wk_log_poly_hierarchy))
+    ClassAssertion(:Hierarchy :_pt_wk_log_poly_hierarchy)
+
+    AnnotationAssertion(zoo:head :_pt_wk_log_poly_hierarchy "PT/WK(f(n),g(n)): Parallel Time f(n) / Work g(n)")
+
+    AnnotationAssertion(rdfs:comment :_pt_wk_log_poly_hierarchy "The template PT/WK(f(n),g(n)) denotes the class of decision problems solvable by a uniform family of Boolean circuits with depth upper-bounded by f(n) and size (number of gates) upper-bounded by g(n). Represents the hierarchy of classes of the form PT/WK(log[power]k n, n[power]k) for every constant k.")
+
+    ObjectPropertyAssertion(:isUnionOf :NC :_pt_wk_log_poly_hierarchy)
+)

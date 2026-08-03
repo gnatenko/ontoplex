@@ -1,0 +1,86 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(
+
+    ############################
+    #   New Object Properties
+    ############################
+
+    # Object Property: :hasQueryBound (:hasQueryBound)
+    Declaration(ObjectProperty(:hasQueryBound))
+    AnnotationAssertion(:comment :hasQueryBound "Expresses that a relativized class has a bound on the number of oracle queries, e.g. for P[power]NP[log].")
+    AsymmetricObjectProperty(:hasQueryBound)
+    IrreflexiveObjectProperty(:hasQueryBound)
+    ObjectPropertyDomain(:hasQueryBound :Class.Relative)
+    ObjectPropertyRange(:hasQueryBound :Bound)
+
+
+    ############################
+    #   Named Individuals
+    ############################
+
+    # Individual: :FPNP_log
+    Declaration(NamedIndividual(:FPNP_log))
+    ClassAssertion(:Class :FPNP_log)
+    AnnotationAssertion(:comment :FPNP_log "The complexity class FP[power]NP[log], consisting of function problems solvable in polynomial time with a logarithmic number of queries to an NP oracle.")
+
+    # Individual: :MaxCliqueSize
+    Declaration(NamedIndividual(:MaxCliqueSize))
+    ClassAssertion(:Problem :MaxCliqueSize)
+    AnnotationAssertion(:comment :MaxCliqueSize "The function problem of computing the size of the maximum clique in a given graph. This is represented as an individual of type :Problem as the ontology does not have a separate type for function problems.")
+
+    # Individual: :PNP_log
+    Declaration(NamedIndividual(:PNP_log))
+    ClassAssertion(:Class.Relative :PNP_log)
+    AnnotationAssertion(:comment :PNP_log "The complexity class P[power]NP[log], the decision-problem equivalent of FP[power]NP[log].")
+
+    # Individual: :FP
+    Declaration(NamedIndividual(:FP))
+    ClassAssertion(:Class :FP)
+
+    # Individual: :P
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+    # Individual: :NP
+    Declaration(NamedIndividual(:NP))
+    ClassAssertion(:Class :NP)
+
+    # Individual: :SAT
+    Declaration(NamedIndividual(:SAT))
+    ClassAssertion(:Oracle :SAT)
+    AnnotationAssertion(:comment :SAT "The Boolean satisfiability problem, used here as a canonical NP-complete oracle.")
+
+    # Individual: :Log
+    Declaration(NamedIndividual(:Log))
+    ClassAssertion(:Bound :Log)
+    AnnotationAssertion(:comment :Log "The class of logarithmically bounded functions.")
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # Definition of FP[power]NP[log]
+    ObjectPropertyAssertion(:isFunctionVersionOf :FPNP_log :PNP_log)
+    
+    # Definition of P[power]NP[log]
+    ObjectPropertyAssertion(:hasBase :PNP_log :P)
+    ObjectPropertyAssertion(:hasPower :PNP_log :SAT)
+    ObjectPropertyAssertion(:hasQueryBound :PNP_log :Log)
+    
+    # Contextual background assertions
+    ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+    ObjectPropertyAssertion(:extendsByNondeterminism :NP :P)
+
+    # Assertions to establish SAT as NP-complete, justifying its use as an oracle for NP
+    ObjectPropertyAssertion(:isMemberOf :SAT :NP)
+    ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+
+    # Main assertion: The problem of finding the size of the maximum clique is complete for FP[power]NP[log].
+    # Completeness implies both membership and hardness.
+    ObjectPropertyAssertion(:isMemberOf :MaxCliqueSize :FPNP_log)
+    ObjectPropertyAssertion(Annotation(:comment "Hardness for function classes is typically defined via specific function-preserving reductions. As these are not available in the schema, the general :isHardFor property is used.") :isHardFor :MaxCliqueSize :FPNP_log)
+
+)

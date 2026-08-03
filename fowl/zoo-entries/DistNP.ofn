@@ -1,0 +1,56 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:DistNP))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:NP_P_computable))
+    Declaration(NamedIndividual(:NP_P_samplable))
+    Declaration(NamedIndividual(:RNP))
+
+    ClassAssertion(:Class :DistNP)
+    AnnotationAssertion(rdfs:label :DistNP "DistNP")
+    AnnotationAssertion(rdfs:comment :DistNP "Distributional NP. A distributional problem consists of a decision problem A, and a probability distribution μ over problem instances. (A,μ) is in DistNP if A is in NP, and the distribution μ is P-computable (meaning that its cumulative density function can be evaluated in polynomial time). DistNP is also called (NP,P-computable) or RNP.")
+
+    ClassAssertion(:Class :NP)
+    AnnotationAssertion(rdfs:label :NP "NP")
+
+    ClassAssertion(:Class :NP_P_computable)
+    AnnotationAssertion(rdfs:label :NP_P_computable "(NP,P-computable)")
+
+    ClassAssertion(:Class :NP_P_samplable)
+    AnnotationAssertion(rdfs:label :NP_P_samplable "(NP,P-samplable)")
+
+    ClassAssertion(:Class :RNP)
+    AnnotationAssertion(rdfs:label :RNP "RNP")
+
+    ObjectPropertyAssertion(:isEqualTo :DistNP :RNP)
+    ObjectPropertyAssertion(:isEqualTo :DistNP :NP_P_computable)
+
+    # Formal definition using TPTP, as it is not expressible in OWL using the given vocabulary.
+    # It states that a distributional problem (represented as a pair of a problem A and a distribution Mu)
+    # is in DistNP iff A is in NP and Mu is P-computable.
+    AnnotationAssertion(
+        fowl:tptp_annotation :DistNP "fof(distnp_definition, axiom, (
+![A, Mu]: (is_member_of(pair(A, Mu)
+, ontoplex#DistNP) <=> (is_member_of(A, ontoplex#NP) & is_p_computable(Mu)))))."
+    )
+
+    # Fact: DistNP has complete problems. This existential statement is captured in TPTP.
+    AnnotationAssertion(
+        Annotation(:reference "[Lev86]")
+        Annotation(:reference "[Gur87]")
+        Annotation(:comment "The existence of complete problems for DistNP is known, although unlike for NP this is not immediate.")
+        fowl:tptp_annotation :DistNP "fof(distnp_has_complete_problems, axiom, (exists [P]: (is_member_of(P, ontoplex#DistNP) & is_hard_for(P, ontoplex#DistNP))))."
+    )
+
+    # Fact: Any DistNP-complete problem is also complete for (NP,P-samplable). This implication is captured in TPTP.
+    AnnotationAssertion(
+        Annotation(:reference "[IL90]")
+        fowl:tptp_annotation :DistNP "fof(distnp_complete_implies_npsamplable_complete, axiom, (
+![P]: ((is_member_of(P, ontoplex#DistNP)
+ & is_hard_for(P, ontoplex#DistNP)) => (is_member_of(P, ontoplex#NP_P_samplable) & is_hard_for(P, ontoplex#NP_P_samplable)))))."
+    )
+)

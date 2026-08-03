@@ -1,0 +1,57 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PSPACE_poly))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:QMA_qpoly))
+Declaration(NamedIndividual(:QMA))
+
+############################
+#   Individual Axioms
+############################
+
+# Class: PSPACE/poly
+
+ClassAssertion(:Class :PSPACE_poly)
+AnnotationAssertion(:zoo/head :PSPACE_poly "PSPACE/poly: PSPACE With Polynomial-Size Advice")
+AnnotationAssertion(:zoo/body :PSPACE_poly "Contains QMA/qpoly [Aar06b].")
+AnnotationAssertion(rdfs:label :PSPACE_poly "PSPACE/poly")
+AnnotationAssertion(rdfs:comment :PSPACE_poly "PSPACE With Polynomial-Size Advice")
+
+# Definition of PSPACE/poly
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :PSPACE_poly :PSPACE)
+
+# Class: PSPACE
+
+ClassAssertion(:Class :PSPACE)
+AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
+
+# Class: QMA/qpoly
+
+ClassAssertion(:Class :QMA_qpoly)
+AnnotationAssertion(rdfs:label :QMA_qpoly "QMA/qpoly")
+
+# Definition of QMA/qpoly
+# The /qpoly suffix means "with quantum polynomial-size advice".
+# We approximate this with the existing :extendsByAdvice_polynomial relation.
+ObjectPropertyAssertion(Annotation(rdfs:comment "The /qpoly suffix stands for quantum polynomial-size advice. This is represented using the classical :extendsByAdvice_polynomial relation as the ontology does not provide a more specific one.") :extendsByAdvice_polynomial :QMA_qpoly :QMA)
+
+
+# Class: QMA
+
+ClassAssertion(:Class :QMA)
+AnnotationAssertion(rdfs:label :QMA "QMA")
+
+############################
+#   General Axioms
+############################
+
+# PSPACE/poly contains QMA/qpoly [Aar06b].
+ObjectPropertyAssertion(Annotation(:reference "[Aar06b]") :isSubClassOf :QMA_qpoly :PSPACE_poly)
+
+)

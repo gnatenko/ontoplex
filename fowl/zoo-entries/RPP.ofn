@@ -1,0 +1,38 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:RPP))
+Declaration(NamedIndividual(:FPT))
+
+############################
+#   Individual Annotations
+############################
+
+AnnotationAssertion(:zoo/head :RPP "RPP: Restricted Pseudo Polynomial-Time"^^xsd:string)
+AnnotationAssertion(:zoo/body :RPP "The class of decision problems (x,m) (where x is an input of length |x|=n and m is an integer parameter), that are solvable by a nondeterministic (i.e. NP) machine in poly(n+m) time and O(m+log n) space simultaneously.[bslash]nDefined in [Mon80].[bslash]nSee also FPT."^^xsd:string)
+AnnotationAssertion(rdfs:seeAlso :RPP :FPT)
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(
+    Annotation(:reference "Mon80")
+    Annotation(
+        fowl:tptp_annotation
+        "fof(rpp_definition, axiom, ( forall(L, (isMemberOf(L, RPP) <=> (is_parameterized_problem(L) & solved_by_nondeterministic_tm_simultaneously(L, 'poly(n+m)', 'O(m+log n)'))))))."
+    )
+    :Class
+    :RPP
+)
+
+ClassAssertion(:Class :FPT)
+
+)

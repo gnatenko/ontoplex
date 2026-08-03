@@ -1,0 +1,29 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:RP_k_cc))
+    ClassAssertion(:Class :RP_k_cc)
+    AnnotationAssertion(:zoo/head :RP_k_cc "RP_k[power]cc: Randomized P_k[power]cc")
+    AnnotationAssertion(:zoo/body :RP_k_cc "The class of functions F which can be computed by k players with access to shared random bits in the number-on-forehead (defined as in P_k[power]cc) model, subject to two constraints:[bslash]n# The communication cost (the sum of the number of random bits used and bits written to the shared blackboard) is O(polylog(n)).[bslash]n# If F(X_1, ..., X_k) = 1, then the players decide correctly with probably at least 2/3, whereas if F(X_1, ..., X_k) = 0, the players always decide correctly.")
+
+    Declaration(NamedIndividual(:P_k_cc))
+    ClassAssertion(:Class :P_k_cc)
+    AnnotationAssertion(rdfs:comment :P_k_cc "The class of problems solvable by k players in the number-on-forehead communication model with polylogarithmic communication cost. It is the base class for RP_k[power]cc.")
+
+    Declaration(NamedIndividual(:NP_k_cc))
+    ClassAssertion(:Class :NP_k_cc)
+    AnnotationAssertion(rdfs:comment :NP_k_cc "The nondeterministic version of P_k[power]cc in the number-on-forehead communication model.")
+
+    ObjectPropertyAssertion(:extendsByRandomness :RP_k_cc :P_k_cc)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "DP08")
+        Annotation(rdfs:comment "The text states that the classes are not equal. This is formalized as NP_k[power]cc not being a subclass of RP_k[power]cc, which is a correct consequence of the separation result in the cited paper. The result holds for k <= (1-delta)*log n players, for any constant delta>0.")
+        :isNotSubClassOf :NP_k_cc :RP_k_cc
+    )
+)

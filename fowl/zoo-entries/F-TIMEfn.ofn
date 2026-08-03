@@ -1,0 +1,95 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+Declaration(ObjectProperty(:isProvableVersionOf))
+AnnotationAssertion(rdfs:comment :isProvableVersionOf "Expresses that the source class is a 'provable' version of the target class, for some formal system. For example, F-TIME(f) is a provable version of DTIME(f).")
+SubObjectPropertyOf(:isProvableVersionOf :modifierRelation)
+ObjectPropertyDomain(:isProvableVersionOf :Class)
+ObjectPropertyRange(:isProvableVersionOf :Class)
+
+
+############################
+#   Individuals
+############################
+
+# F-TIME(f(n)) for a generic function f and formal system F
+Declaration(NamedIndividual(:FTime_f))
+ClassAssertion(:Class :FTime_f)
+AnnotationAssertion(:reference :FTime_f "[Har78]"^^xsd:string)
+AnnotationAssertion(rdfs:comment :FTime_f "Represents the class F-TIME(f(n)), the set of decision problems that can be proven to be solvable in O(f(n)) time on a deterministic Turing machine, from the axioms of some formal system F. This individual stands for the concept for a generic function f.")
+AnnotationAssertion(rdfs:comment :FTime_f "See also F-TAPE(f(n)).")
+
+# DTIME(f(n)) for a generic function f
+Declaration(NamedIndividual(:DTIME_f))
+ClassAssertion(:Class :DTIME_f)
+
+# The function bound f
+Declaration(NamedIndividual(:f_bound))
+ClassAssertion(:Bound :f_bound)
+
+# DTIME(f(n)g(n))
+Declaration(NamedIndividual(:DTIME_fg))
+ClassAssertion(:Class :DTIME_fg)
+
+# The function bound g
+Declaration(NamedIndividual(:g_bound))
+ClassAssertion(:Bound :g_bound)
+AnnotationAssertion(rdfs:comment :g_bound "A nondecreasing, unbounded, recursive function g(n).")
+
+# The function bound f*g
+Declaration(NamedIndividual(:fg_bound))
+ClassAssertion(:Bound :fg_bound)
+AnnotationAssertion(rdfs:comment :fg_bound "Represents the product of function f(n) and g(n).")
+
+# F-TIME(f(n)) for a specific f such that F-TIME(f) is a strict subset of DTIME(f)
+Declaration(NamedIndividual(:FTime_f_strict))
+ClassAssertion(:Class :FTime_f_strict)
+
+# DTIME(f(n)) for that specific f
+Declaration(NamedIndividual(:DTIME_f_strict))
+ClassAssertion(:Class :DTIME_f_strict)
+
+# The specific function f for which the strict containment holds
+Declaration(NamedIndividual(:f_strict_bound))
+ClassAssertion(:Bound :f_strict_bound)
+AnnotationAssertion(rdfs:comment :f_strict_bound "A specific recursive, monotonically increasing function f for which F-TIME(f) is a strict subset of DTIME(f).")
+
+
+############################
+#   Relations between Individuals
+############################
+
+# Definitions of DTIME classes
+ObjectPropertyAssertion(:dTime :DTIME_f :f_bound)
+ObjectPropertyAssertion(:dTime :DTIME_fg :fg_bound)
+ObjectPropertyAssertion(:dTime :DTIME_f_strict :f_strict_bound)
+
+# Relation between F-TIME and DTIME
+ObjectPropertyAssertion(:isProvableVersionOf :FTime_f :DTIME_f)
+ObjectPropertyAssertion(:isSubClassOf :FTime_f :DTIME_f)
+ObjectPropertyAssertion(:isProvableVersionOf :FTime_f_strict :DTIME_f_strict)
+
+# If F-TIME(f(n)) = DTIME(f(n)), then DTIME(f(n)) is strictly contained in DTIME(f(n)g(n)).
+# This is an implication, not directly expressible in OWL, hence the TPTP annotation.
+AnnotationAssertion(
+    Annotation(:reference "[Har78]"^^xsd:string)
+    Annotation(rdfs:comment "This implication holds for any nondecreasing, unbounded, recursive function g(n). The individual :DTIME_fg represents DTIME(f(n)g(n)) for such a generic function g.")
+    fowl:tptp_annotation :FTime_f "fof(ftime_dtime_equality_implies_hierarchy, axiom, ( isEqualTo(:FTime_f, :DTIME_f) => isStrictSubClassOf(:DTIME_f, :DTIME_fg) ))."^^xsd:string
+)
+
+# There exist recursive, monotonically increasing f(n) such that F-TIME(f(n)) is strictly contained in DTIME(f(n)).
+ObjectPropertyAssertion(
+    Annotation(:reference "[Har78]"^^xsd:string)
+    :isStrictSubClassOf :FTime_f_strict :DTIME_f_strict
+)
+
+)

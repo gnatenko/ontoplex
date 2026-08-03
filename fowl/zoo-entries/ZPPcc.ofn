@@ -1,0 +1,38 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(
+    Declaration(NamedIndividual(:ZPPcc_total))
+    Declaration(NamedIndividual(:ZPPcc_partial))
+    Declaration(NamedIndividual(:Pcc))
+    Declaration(NamedIndividual(:ParityPcc))
+
+    ############################
+    #   Individual Assertions
+    ############################
+
+    ClassAssertion(:Class :ZPPcc_total)
+    AnnotationAssertion(rdfs:label :ZPPcc_total "ZPP^cc (total)")
+    AnnotationAssertion(rdfs:comment :ZPPcc_total "The communication complexity class ZPP[power]cc, when defined in terms of total functions.")
+
+    ClassAssertion(:Class :ZPPcc_partial)
+    AnnotationAssertion(rdfs:label :ZPPcc_partial "ZPP^cc (partial)")
+    AnnotationAssertion(rdfs:comment :ZPPcc_partial "The communication complexity class ZPP[power]cc, when defined in terms of partial functions.")
+
+    ClassAssertion(:Class :Pcc)
+    AnnotationAssertion(rdfs:label :Pcc "P^cc")
+    AnnotationAssertion(rdfs:comment :Pcc "The communication complexity class P[power]cc.")
+
+    ClassAssertion(:Class :ParityPcc)
+    AnnotationAssertion(rdfs:label :ParityPcc "parityP^cc")
+    AnnotationAssertion(rdfs:comment :ParityPcc "The communication complexity class Parity-P[power]cc (⊕P[power]cc).")
+
+    ############################
+    #   Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(:isParityVersionOf :ParityPcc :Pcc)
+
+    ObjectPropertyAssertion(:isEqualTo :ZPPcc_total :Pcc)
+
+    ObjectPropertyAssertion(Annotation(:reference "[GPW16b]") :isNotSubClassOf :ZPPcc_partial :ParityPcc)
+)

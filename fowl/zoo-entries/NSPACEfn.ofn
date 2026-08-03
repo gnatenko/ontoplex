@@ -1,0 +1,107 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isSquareOf))
+AnnotationAssertion(:comment :isSquareOf "An abstract relation between two bounds F_squared and F, meaning F_squared(n) = F(n)[power]2.")
+ObjectPropertyDomain(:isSquareOf :Bound)
+ObjectPropertyRange(:isSquareOf :Bound)
+AsymmetricObjectProperty(:isSquareOf)
+IrreflexiveObjectProperty(:isSquareOf)
+FunctionalObjectProperty(:isSquareOf)
+
+Declaration(ObjectProperty(:revSpace))
+AnnotationAssertion(:comment :revSpace "A defining relation standing for RevSPACE. E.g. :RevL is defined as :revSpace(:RevL, :Log)")
+SubObjectPropertyOf(:revSpace :definitionRelation)
+FunctionalObjectProperty(:revSpace)
+AsymmetricObjectProperty(:revSpace)
+IrreflexiveObjectProperty(:revSpace)
+ObjectPropertyDomain(:revSpace :Class)
+ObjectPropertyRange(:revSpace :Bound)
+
+Declaration(ObjectProperty(:is_o_of))
+AnnotationAssertion(:comment :is_o_of "An abstract relation between two bounds F1 and F2, meaning F1 is in o(F2) (little-o notation).")
+ObjectPropertyDomain(:is_o_of :Bound)
+ObjectPropertyRange(:is_o_of :Bound)
+AsymmetricObjectProperty(:is_o_of)
+IrreflexiveObjectProperty(:is_o_of)
+TransitiveObjectProperty(:is_o_of)
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:NSPACE_f))
+Declaration(NamedIndividual(:DSPACE_f_squared))
+Declaration(NamedIndividual(:RevSPACE_f_squared))
+Declaration(NamedIndividual(:f))
+Declaration(NamedIndividual(:f_squared))
+
+Declaration(NamedIndividual(:NSPACE_n_k))
+Declaration(NamedIndividual(:NSPACE_n_k_plus_eps))
+Declaration(NamedIndividual(:n_k))
+Declaration(NamedIndividual(:n_k_plus_eps))
+
+############################
+#   Class and Bound Assertions
+############################
+
+ClassAssertion(:Class :NSPACE_f)
+ClassAssertion(:Class :DSPACE_f_squared)
+ClassAssertion(:Class :RevSPACE_f_squared)
+ClassAssertion(:Bound :f)
+ClassAssertion(:Bound :f_squared)
+AnnotationAssertion(:comment :NSPACE_f "Nondeterministic f(n)-Space. Same as NPSPACE, but with f(n)-space (for some constructible function f) rather than polynomial-space machines.")
+AnnotationAssertion(:comment :f "A generic space-constructible function f(n).")
+AnnotationAssertion(:comment :f_squared "The function f(n)[power]2, where f is a generic space-constructible function.")
+
+ClassAssertion(:Class :NSPACE_n_k)
+ClassAssertion(:Class :NSPACE_n_k_plus_eps)
+ClassAssertion(:Bound :n_k)
+ClassAssertion(:Bound :n_k_plus_eps)
+AnnotationAssertion(:comment :n_k "The function n[power]k, for some constant k>0.")
+AnnotationAssertion(:comment :n_k_plus_eps "The function n[power](k+epsilon), for some constant k>0 and epsilon>0.")
+AnnotationAssertion(:comment :NSPACE_n_k "The class NSPACE(n[power]k).")
+AnnotationAssertion(:comment :NSPACE_n_k_plus_eps "The class NSPACE(n[power](k+epsilon)).")
+
+
+############################
+#   Facts
+############################
+
+# For a generic space-constructible function f:
+ObjectPropertyAssertion(:nSpace :NSPACE_f :f)
+ObjectPropertyAssertion(:dSpace :DSPACE_f_squared :f_squared)
+ObjectPropertyAssertion(:revSpace :RevSPACE_f_squared :f_squared)
+ObjectPropertyAssertion(:isSquareOf :f_squared :f)
+
+# NSPACE(f(n)) is contained in DSPACE(f(n)[power]2) [Sav70]
+ObjectPropertyAssertion(Annotation(:reference "[Sav70]") :isSubClassOf :NSPACE_f :DSPACE_f_squared)
+
+AnnotationAssertion(fowl:tptp_annotation :NSPACE_f "fof(savitch_theorem, axiom, ![C1, C2, F, F2]: ( ( ontoplex_nSpace(C1,F) & ontoplex_dSpace(C2, F2) & ontoplex_isSquareOf(F2,F) ) => ontoplex_isSubClassOf(C1, C2) ) ).")
+
+
+# NSPACE(f(n)) is contained in RevSPACE(f(n)[power]2) [CP95]
+ObjectPropertyAssertion(Annotation(:reference "[CP95]") :isSubClassOf :NSPACE_f :RevSPACE_f_squared)
+
+AnnotationAssertion(:comment :RevSPACE_f_squared "The class of problems decidable by a reversible Turing machine in space f(n)[power]2.")
+
+
+# NSPACE(n[power]k) is strictly contained in NSPACE(n[power]k+epsilon) for epsilon>0 [Iba72]
+ObjectPropertyAssertion(:nSpace :NSPACE_n_k :n_k)
+ObjectPropertyAssertion(:nSpace :NSPACE_n_k_plus_eps :n_k_plus_eps)
+ObjectPropertyAssertion(:is_o_of :n_k :n_k_plus_eps)
+
+ObjectPropertyAssertion(Annotation(:reference "[Iba72]") Annotation(:comment "This is an instance of the Nondeterministic Space Hierarchy Theorem. The full theorem is stronger, but more technical to state.") :isStrictSubClassOf :NSPACE_n_k :NSPACE_n_k_plus_eps)
+
+AnnotationAssertion(Annotation(:comment "The TPTP formula includes the predicate tptp_is_space_constructible, which represents the condition that the upper bound function must be space-constructible.") fowl:tptp_annotation :NSPACE_n_k "fof(nspace_hierarchy_theorem, axiom, ![C1, C2, F1, F2]: ( ( ontoplex_nSpace(C1, F1) & ontoplex_nSpace(C2, F2) & ontoplex_is_o_of(F1, F2) & tptp_is_space_constructible(F2) ) => ontoplex_isStrictSubClassOf(C1, C2) ) ).")
+
+)

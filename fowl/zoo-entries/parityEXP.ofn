@@ -1,0 +1,30 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:⊕EXP))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:ZPP))
+Declaration(NamedIndividual(:_rel_oplusEXP_eq_ZPP))
+
+
+ClassAssertion(:Class :⊕EXP)
+AnnotationAssertion(rdfs:label :⊕EXP "Parity EXP")
+AnnotationAssertion(:comment :⊕EXP "The exponential-time analogue of ⊕P.")
+
+ClassAssertion(:Class :EXP)
+
+ClassAssertion(:Class :ZPP)
+
+ObjectPropertyAssertion(:isParityVersionOf :⊕EXP :EXP)
+
+ClassAssertion(
+    Annotation(:comment "A reified statement asserting the existence of an oracle A such that ⊕EXP[power]A = ZPP[power]A.")
+    Annotation(:reference "[BBF98]")
+    Annotation(fowl:tptp_annotation "fof(rel_oplusEXP_eq_ZPP, axiom, (? [Oracle] : (holds(Oracle, :Oracle) & (? [RelOplusEXP, RelZPP] : (holds(RelOplusEXP, :Class.Relative) & holds(RelZPP, :Class.Relative) & hasPower(RelOplusEXP, Oracle) & hasBase(RelOplusEXP, :⊕EXP) & hasPower(RelZPP, Oracle) & hasBase(RelZPP, :ZPP) & isEqualTo(RelOplusEXP, RelZPP) ))))).")
+    :AbstractEntity :_rel_oplusEXP_eq_ZPP
+)
+
+)

@@ -1,0 +1,21 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:k-BWBP))
+    ClassAssertion(:Class :k-BWBP)
+    AnnotationAssertion(rdfs:label :k-BWBP "k-BWBP")
+    AnnotationAssertion(:zoo/head :k-BWBP "k-BWBP: Bounded-Width Branching Program")
+    AnnotationAssertion(:zoo/body :k-BWBP "Alternate name for k-PBP.")
+
+    Declaration(NamedIndividual(:k-PBP))
+    ClassAssertion(:Class :k-PBP)
+    AnnotationAssertion(rdfs:label :k-PBP "k-PBP")
+
+    ObjectPropertyAssertion(:isEqualTo :k-BWBP :k-PBP)
+)

@@ -1,0 +1,48 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:QPIP))
+    Declaration(NamedIndividual(:IP))
+    Declaration(NamedIndividual(:BQP))
+    Declaration(NamedIndividual(:BPP))
+    Declaration(NamedIndividual(:QPIP_k))
+    Declaration(NamedIndividual(:QPIP_c))
+
+    ClassAssertion(
+        Annotation(rdfs:comment "QPIP stands for Quantum Prover Interactive Proof. It is like the class IP, but the prover is a BQP machine (not unbounded), and the prover and verifier can only exchange classical information.")
+        :Class :QPIP
+    )
+    ClassAssertion(:Class :IP)
+    ClassAssertion(:Class :BQP)
+    ClassAssertion(:Class :BPP)
+
+    ClassAssertion(
+        Annotation(:reference "ABOE08")
+        Annotation(rdfs:comment "QPIP_k is like QPIP, but the verifier is a BPP machine with access to a k-qubit quantum computer, and the verifier and prover can exchange classical and quantum information. QPIP_k was defined in [ABOE08].")
+        :Class :QPIP_k
+    )
+
+    ClassAssertion(
+        Annotation(rdfs:comment "QPIP_c is an instance of the QPIP_k family of classes for some constant c.")
+        :Class :QPIP_c
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(rdfs:comment "Since QPIP's prover (a BQP machine) is less powerful than IP's all-powerful prover, any problem in QPIP is also in IP.")
+        Annotation(fowl:tptp_annotation "fof(qpip_prover_restriction, axiom, (restricts_prover_power(ontoplex#QPIP, ontoplex#IP, ontoplex#BQP))).")
+        :isSubClassOf :QPIP :IP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Mah18")
+        :isEqualTo :QPIP :BQP
+    )
+    
+    ObjectPropertyAssertion(
+        Annotation(:reference "ABOE08")
+        Annotation(rdfs:comment "It was shown in [ABOE08] that BQP is equal to QPIP_c, where QPIP_c is an instance of the QPIP_k family for some constant c.")
+        :isEqualTo :BQP :QPIP_c
+    )
+)

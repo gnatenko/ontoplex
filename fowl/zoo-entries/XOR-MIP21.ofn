@@ -1,0 +1,42 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:XOR-MIP-star-2-1))
+Declaration(NamedIndividual(:MIP-star-2-1))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:QIP-2))
+Declaration(AnnotationProperty(:reference))
+
+ClassAssertion(:Class :XOR-MIP-star-2-1)
+ClassAssertion(:Class :MIP-star-2-1)
+ClassAssertion(:Class :NEXP)
+ClassAssertion(:Class :QIP-2)
+
+AnnotationAssertion(rdfs:label :XOR-MIP-star-2-1 "XOR-MIP*[2,1]")
+AnnotationAssertion(rdfs:comment :XOR-MIP-star-2-1 "MIP*[2,1] With 1-Bit Proofs")
+AnnotationAssertion(rdfs:label :MIP-star-2-1 "MIP*[2,1]")
+AnnotationAssertion(rdfs:label :NEXP "NEXP")
+AnnotationAssertion(rdfs:label :QIP-2 "QIP[2]")
+
+AnnotationAssertion(rdfs:comment :XOR-MIP-star-2-1 "Same as MIP*[2,1], but with the further restriction that both provers send only a single bit to the verifier, and the verifier's output is a function of the exclusive-OR of those bits. There should exist 0<a<b<1 such that if the answer is \"yes\", then for some responses of the provers the verifier accepts with probability at least b, while if the answer is \"no\", then for all responses of the provers the verifier accepts with probability at most a.")
+AnnotationAssertion(:reference :XOR-MIP-star-2-1 "CHT+04")
+AnnotationAssertion(rdfs:comment :XOR-MIP-star-2-1 "The definition of XOR-MIP*[2,1] was motivated by a connection to the Bell and CHSH inequalities of quantum physics.")
+
+# Inferred from the definition 'Same as MIP*[2,1], but with the further restriction...'.
+ObjectPropertyAssertion(:isSubClassOf :XOR-MIP-star-2-1 :MIP-star-2-1)
+
+ObjectPropertyAssertion(Annotation(:reference "CHT+04")
+    :isSubClassOf :XOR-MIP-star-2-1 :NEXP
+)
+
+ObjectPropertyAssertion(Annotation(:reference "Weh06")
+    :isSubClassOf :XOR-MIP-star-2-1 :QIP-2
+)
+
+)

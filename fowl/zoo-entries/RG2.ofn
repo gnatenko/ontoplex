@@ -1,0 +1,31 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:RG_2))
+    Declaration(NamedIndividual(:PSPACE))
+    Declaration(NamedIndividual(:RG))
+    Declaration(NamedIndividual(:RG_k))
+
+    ClassAssertion(:Class :RG_2)
+    ClassAssertion(:Class :PSPACE)
+    ClassAssertion(:Class :RG)
+    ClassAssertion(:Class :RG_k)
+
+    AnnotationAssertion(rdfs:label :RG_2 "RG(2)"^^xsd:string)
+    AnnotationAssertion(:zoo/head :RG_2 "===== RG(2): Two-turn (one-round) Refereed Games ====="^^xsd:string)
+    AnnotationAssertion(rdfs:comment :RG_2 "Same as RG, except that now the verifier can exchange only two messages with each prover. Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other."^^xsd:string)
+    AnnotationAssertion(rdfs:seeAlso :RG_2 :RG)
+    AnnotationAssertion(rdfs:seeAlso :RG_2 :RG_k)
+
+    AnnotationAssertion(rdfs:label :PSPACE "PSPACE"^^xsd:string)
+
+    ObjectPropertyAssertion(
+        Annotation(:zoo/body "RG(2) is contained in PSPACE, and they are equal, unrelativized [FK97b]."^^xsd:string)
+        Annotation(:reference "FK97b"^^xsd:string)
+        Annotation(rdfs:comment "The equality is asserted for the unrelativized classes. The containment of RG(2) in PSPACE is entailed by this equality, as :isEqualTo is a subproperty of :isSubClassOf."^^xsd:string)
+        :isEqualTo :RG_2 :PSPACE
+    )
+)

@@ -1,0 +1,18 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+Declaration(NamedIndividual(:LOGCFL))
+ClassAssertion(:Class :LOGCFL)
+Declaration(NamedIndividual(:LOGCFL_poly))
+ClassAssertion(:Class :LOGCFL_poly)
+Declaration(NamedIndividual(:SAC1))
+ClassAssertion(:Class :SAC1)
+Declaration(NamedIndividual(:paritySAC1))
+ClassAssertion(:Class :paritySAC1)
+AnnotationAssertion(rdfs:comment :SAC1 "See SAC for definition.")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :LOGCFL_poly :LOGCFL)
+ObjectPropertyAssertion(Annotation(:reference "GW96") :isSubClassOf :SAC1 :paritySAC1)
+ObjectPropertyAssertion(Annotation(:reference "Ven91") :isEqualTo :SAC1 :LOGCFL_poly)
+)

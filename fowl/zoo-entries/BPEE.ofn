@@ -1,0 +1,23 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:BPEE))
+    Declaration(NamedIndividual(:EE))
+
+    ClassAssertion(:Class :BPEE)
+    AnnotationAssertion(rdfs:label :BPEE "BPEE")
+    AnnotationAssertion(rdfs:comment :BPEE "Bounded-Error Probabilistic EE")
+    AnnotationAssertion(:zoo/head :BPEE "BPEE: Bounded-Error Probabilistic EE")
+    AnnotationAssertion(:zoo/body :BPEE "Has the same relation to EE as BPP does to P.")
+
+    ClassAssertion(:Class :EE)
+    AnnotationAssertion(rdfs:label :EE "EE")
+
+
+    ObjectPropertyAssertion(
+        Annotation(rdfs:comment "The text states that BPEE has the same relation to EE as BPP does to P. The relation between BPP and P is :extendsByBoundedProbability.")
+        :extendsByBoundedProbability :BPEE :EE
+    )
+)

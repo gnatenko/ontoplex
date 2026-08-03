@@ -1,0 +1,111 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+Declaration(Class(:Class))
+Declaration(Class(:Hierarchy))
+Declaration(NamedIndividual(:BH))
+Declaration(NamedIndividual(:_bh))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:DP))
+Declaration(NamedIndividual(:BH_1))
+Declaration(NamedIndividual(:BH_2))
+Declaration(NamedIndividual(:Delta_p_2))
+Declaration(NamedIndividual(:P_np_log))
+Declaration(NamedIndividual(:PH))
+Declaration(NamedIndividual(:Sigma_p_3))
+Declaration(NamedIndividual(:QH))
+
+# Class Assertions for complexity classes
+ClassAssertion(:Class :BH)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Class :DP)
+ClassAssertion(:Class :BH_1)
+ClassAssertion(:Class :BH_2)
+ClassAssertion(:Class :Delta_p_2)
+ClassAssertion(:Class :P_np_log)
+ClassAssertion(:Class :PH)
+ClassAssertion(:Class :Sigma_p_3)
+ClassAssertion(:Class :QH)
+
+# Class Assertion for the hierarchy object
+ClassAssertion(:Hierarchy :_bh)
+
+
+AnnotationAssertion(rdfs:comment :BH "The Boolean Hierarchy over NP. It is the smallest class that contains NP and is closed under union, intersection, and complement.")
+
+# BH is the union of the classes in the Boolean Hierarchy _bh.
+# The definition of BH and its levels is from [WW85], with more details in [CGH+88].
+ObjectPropertyAssertion(
+    Annotation(:reference "WW85")
+    Annotation(:reference "CGH+88")
+    Annotation(rdfs:comment "BH is the union over all i of BH_i.")
+    :isUnionOf :BH :_bh
+)
+
+AnnotationAssertion(rdfs:comment :_bh "An abstract object representing the Boolean Hierarchy. Its levels BH_i are defined as follows: BH_1 = NP; BH_2i is the class of languages that are the intersection of a language from BH_{2i-1} with a language from coNP; BH_{2i+1} is the class of languages that are the union of a language from BH_{2i} with a language from NP.")
+
+# The first level of the Boolean Hierarchy is NP.
+ObjectPropertyAssertion(
+    Annotation(:reference "WW85")
+    :isEqualTo :BH_1 :NP
+)
+
+# The second level of the Boolean Hierarchy is DP.
+# BH_2 is the class of languages L = L1 intersect L2, where L1 is in BH_1=NP and L2 is in coNP. This is the definition of the class DP.
+ObjectPropertyAssertion(
+    Annotation(:reference "WW85")
+    :isEqualTo :BH_2 :DP
+)
+
+# coNP is the class of complements for NP.
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+
+
+# Containment relations for BH.
+ObjectPropertyAssertion(
+    Annotation(:reference "CGH+88")
+    :isSubClassOf :BH :Delta_p_2
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "CGH+88")
+    Annotation(rdfs:comment "BH is contained in P[power]NP[log], which is P with oracle access to NP and a logarithmic bound on the number of queries.")
+    :isSubClassOf :BH :P_np_log
+)
+
+
+# "If BH collapses at any level, then PH collapses to Sigma_3[power]P" [Kad88]
+# This conditional statement is represented using a TPTP annotation.
+AnnotationAssertion(
+    :reference :BH "Kad88"
+)
+AnnotationAssertion(
+    fowl:tptp_annotation :BH "fof(bh_collapse_implies_ph_collapse, axiom,
+    % This formula states that if the Boolean Hierarchy (BH) collapses at any level,
+    % then the Polynomial Hierarchy (PH) collapses to its third level (Sigma_p_3).
+    % The antecedent 'BH collapses' means there exist two consecutive classes in the
+    % hierarchy, C1 and C2, that are equal. We use uninterpreted predicates
+    % 'is_bh_level' and 'is_next_bh_level_of' to denote this.
+    ( ( ? [C1, C2] : ( is_bh_level(C1) & is_next_bh_level_of(C2, C1) & is_equal_to(C1, C2) ) )
+    =>
+    % The consequent 'PH collapses to Sigma_p_3' is represented as the equality
+    % of the individuals representing these classes.
+    is_equal_to(ph, sigma_p_3) )).
+
+    % In this formula:
+    % - TPTP constants 'ph' and 'sigma_p_3' correspond to the individuals :PH and :Sigma_p_3.
+    % - TPTP relation 'is_equal_to' corresponds to the object property :isEqualTo.
+    % - 'is_bh_level(C)' means that C is a class at some level of the Boolean Hierarchy.
+    % - 'is_next_bh_level_of(C2, C1)' means that C2 is the class at the next level after C1.
+    "
+)
+
+# See also relation from the source text.
+AnnotationAssertion(rdfs:seeAlso :BH :DP)
+AnnotationAssertion(rdfs:seeAlso :BH :QH)
+)

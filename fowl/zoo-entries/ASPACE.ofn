@@ -1,0 +1,56 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(ObjectProperty(:aSpace))
+Declaration(NamedIndividual(:APSPACE))
+Declaration(NamedIndividual(:AL))
+Declaration(NamedIndividual(:AP))
+Declaration(NamedIndividual(:ATIME))
+Declaration(NamedIndividual(:Poly))
+Declaration(NamedIndividual(:Log))
+Declaration(NamedIndividual(:_ASPACE_definition))
+Declaration(NamedIndividual(:_theorem_ASPACE_log_f_eq_DTIME_poly_f))
+
+SubObjectPropertyOf(:aSpace :definitionRelation)
+FunctionalObjectProperty(:aSpace)
+AsymmetricObjectProperty(:aSpace)
+IrreflexiveObjectProperty(:aSpace)
+AnnotationAssertion(rdfs:label :aSpace "alternating space")
+AnnotationAssertion(:comment :aSpace "A defining relation standing for ASPACE, the class of problems solvable by an alternating Turing machine in space f(n). It relates a class to its space bound. For example, :AL is defined as :aSpace(:AL, :Log).")
+
+ClassAssertion(:Class :APSPACE)
+AnnotationAssertion(rdfs:label :APSPACE "APSPACE")
+
+ClassAssertion(:Class :AL)
+AnnotationAssertion(rdfs:label :AL "AL")
+
+ClassAssertion(:Class :AP)
+AnnotationAssertion(rdfs:seeAlso :_ASPACE_definition :AP)
+
+ClassAssertion(:Class :ATIME)
+AnnotationAssertion(rdfs:seeAlso :_ASPACE_definition :ATIME)
+
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:label :Poly "poly(n)")
+
+ClassAssertion(:Bound :Log)
+AnnotationAssertion(rdfs:label :Log "log(n)")
+
+ClassAssertion(:AbstractEntity :_ASPACE_definition)
+AnnotationAssertion(rdfs:label :_ASPACE_definition "General definition of ASPACE(f(n))")
+AnnotationAssertion(:comment :_ASPACE_definition "Captures the general definition from the text: ASPACE(f(n)) is the class of problems for which there are alternating Turing machines (see AP) which decide the problem in space bounded by f(n).")
+
+ClassAssertion(:AbstractEntity :_theorem_ASPACE_log_f_eq_DTIME_poly_f)
+AnnotationAssertion(:reference :_theorem_ASPACE_log_f_eq_DTIME_poly_f "CKS81")
+AnnotationAssertion(:comment :_theorem_ASPACE_log_f_eq_DTIME_poly_f "Represents the theorem from [CKS81]: For any polynomial time constructible function f(n) such that f(n) > n, ASPACE(log(f(n))) = DTIME(poly(f(n))). In the TPTP formula, F is a function N->N; poly_time_constructible(F) and greater_than_identity(F) are predicates on F; aspace(B), dtime(B) are class constructors for a bound B; and log(F), poly(F) are bound constructors.")
+AnnotationAssertion(fowl:tptp_annotation :_theorem_ASPACE_log_f_eq_DTIME_poly_f "fof(aspace_log_f_eq_dtime_poly_f, axiom, (
+![F]: ((poly_time_constructible(F)
+ & greater_than_identity(F)) => equal(aspace(log(F)), dtime(poly(F))))).")
+
+ObjectPropertyAssertion(:aSpace :APSPACE :Poly)
+ObjectPropertyAssertion(:aSpace :AL :Log)
+
+)

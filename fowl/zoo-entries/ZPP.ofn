@@ -1,0 +1,131 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Declaration of complexity classes
+Declaration(NamedIndividual(:ZPP))
+ClassAssertion(:Class :ZPP)
+AnnotationAssertion(rdfs:label :ZPP "ZPP")
+AnnotationAssertion(rdfs:comment :ZPP "Zero-Error Probabilistic Polynomial-Time")
+
+Declaration(NamedIndividual(:RP))
+ClassAssertion(:Class :RP)
+AnnotationAssertion(rdfs:label :RP "RP")
+
+Declaration(NamedIndividual(:coRP))
+ClassAssertion(:Class :coRP)
+AnnotationAssertion(rdfs:label :coRP "coRP")
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+AnnotationAssertion(rdfs:label :BPP "BPP")
+
+Declaration(NamedIndividual(:EXP))
+ClassAssertion(:Class :EXP)
+AnnotationAssertion(rdfs:label :EXP "EXP")
+
+# Declaration of the problem
+Declaration(NamedIndividual(:PRIMES))
+ClassAssertion(:Problem :PRIMES)
+AnnotationAssertion(rdfs:label :PRIMES "Primality testing")
+
+
+############################
+#   Facts about ZPP
+############################
+
+# Fact: ZPP is defined as RP ∩ coRP.
+# This requires set theory constructs not available for individuals in OWL.
+# We add a comment and a formal TPTP annotation to capture this.
+AnnotationAssertion(
+    Annotation(
+        rdfs:comment "This TPTP formula formalizes ZPP = RP ∩ coRP. It states that for any problem x, x is a member of ZPP if and only if x is a member of RP and x is a member of coRP."
+    )
+    rdfs:comment :ZPP "ZPP is defined as the intersection of RP and coRP."
+)
+AnnotationAssertion(
+    fowl:tptp_annotation :ZPP "fof(zpp_definition_intersection, axiom, (
+![X]: (problem(X)
+ => (isMemberOf(X, zpp) <=> (isMemberOf(X, rp) & isMemberOf(X, corp))))))."
+)
+
+# Fact: Alternative definition from [Gil77] and equivalence.
+AnnotationAssertion(
+    Annotation(:reference "Gil77")
+    rdfs:comment :ZPP "Defined as the class of problems solvable by randomized algorithms that always return the correct answer, and whose expected running time (on any input) is polynomial."
+)
+AnnotationAssertion(
+    Annotation(:reference "Gil77")
+    rdfs:comment :ZPP "The definition as RP ∩ coRP is equivalent to the definition in terms of zero-error randomized algorithms with expected polynomial time (Proposition 5.5(iii) in [Gil77])."
+)
+
+
+# Fact: PRIMES is in ZPP.
+ObjectPropertyAssertion(
+    Annotation(:reference "SS77")
+    Annotation(:reference "AH87")
+    :isMemberOf :PRIMES :ZPP
+)
+
+# Fact: ZPP = P is a major open problem.
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(:reference "KI02")
+    Annotation(rdfs:comment "In contrast to BPP and RP, it is not known whether showing ZPP = P requires proving superpolynomial circuit lower bounds.")
+    :isEqualTo :ZPP :P
+)
+
+# Fact: There exists an oracle relative to which ZPP = EXP.
+# We represent the existentially quantified oracle via a named individual (Skolem constant).
+Declaration(NamedIndividual(:_oracle_for_ZPP_eq_EXP))
+ClassAssertion(:Oracle :_oracle_for_ZPP_eq_EXP)
+AnnotationAssertion(rdfs:comment :_oracle_for_ZPP_eq_EXP "A specific oracle A, whose existence is known, relative to which ZPP[power]A = EXP[power]A.")
+
+Declaration(NamedIndividual(:ZPP_pow_A_for_EXP))
+ClassAssertion(:Class.Relative :ZPP_pow_A_for_EXP)
+AnnotationAssertion(rdfs:label :ZPP_pow_A_for_EXP "ZPP[power]A")
+
+Declaration(NamedIndividual(:EXP_pow_A_for_ZPP))
+ClassAssertion(:Class.Relative :EXP_pow_A_for_ZPP)
+AnnotationAssertion(rdfs:label :EXP_pow_A_for_ZPP "EXP[power]A")
+
+# Link the relativized classes to their base class and oracle.
+ObjectPropertyAssertion(:hasBase :ZPP_pow_A_for_EXP :ZPP)
+ObjectPropertyAssertion(:hasPower :ZPP_pow_A_for_EXP :_oracle_for_ZPP_eq_EXP)
+ObjectPropertyAssertion(:hasBase :EXP_pow_A_for_ZPP :EXP)
+ObjectPropertyAssertion(:hasPower :EXP_pow_A_for_ZPP :_oracle_for_ZPP_eq_EXP)
+
+# Assert the equality of the relativized classes.
+ObjectPropertyAssertion(
+    Annotation(:reference "Hel84a")
+    Annotation(:reference "Hel84b")
+    Annotation(:reference "Kur85")
+    Annotation(:reference "Hel86")
+    :isEqualTo :ZPP_pow_A_for_EXP :EXP_pow_A_for_ZPP
+)
+
+
+# Fact: Has the same p-measure as b|bpp = IM03.
+# This requires a new property, as p-measure is not in the base ontology.
+Declaration(ObjectProperty(:hasSamePMeasureAs))
+AnnotationAssertion(rdfs:comment :hasSamePMeasureAs "A relation from resource-bounded measure theory, stating that the source and target classes have the same p-measure.")
+ObjectPropertyDomain(:hasSamePMeasureAs :Class)
+ObjectPropertyRange(:hasSamePMeasureAs :Class)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "IM03")
+    :hasSamePMeasureAs :ZPP :BPP
+)
+
+)

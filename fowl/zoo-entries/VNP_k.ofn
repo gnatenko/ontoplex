@@ -1,0 +1,123 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:VNP_k))
+    Declaration(NamedIndividual(:VP_k))
+    Declaration(NamedIndividual(:PERMANENT))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:P_poly))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:NP_poly))
+    Declaration(NamedIndividual(:NC2))
+    Declaration(NamedIndividual(:NC2_poly))
+    Declaration(NamedIndividual(:NC3))
+    Declaration(NamedIndividual(:NC3_poly))
+    Declaration(NamedIndividual(:PH))
+    Declaration(NamedIndividual(:PH_poly))
+    Declaration(NamedIndividual(:sharpP))
+    Declaration(NamedIndividual(:sharpP_poly))
+    Declaration(NamedIndividual(:FP))
+    Declaration(NamedIndividual(:FP_poly))
+    Declaration(NamedIndividual(:Sigma_2_p))
+    Declaration(NamedIndividual(:_ph))
+    Declaration(NamedIndividual(:_theorem_Bur00_consequence1))
+    Declaration(NamedIndividual(:_theorem_Bur00_consequence2))
+    Declaration(NamedIndividual(:_theorem_Bur00_consequence3))
+
+    ClassAssertion(:Class :VNP_k)
+    AnnotationAssertion(:reference :VNP_k "Val79b")
+    AnnotationAssertion(rdfs:comment :VNP_k "VNP_k stands for Valiant NP Over a Field k. A superclass of VP_k in Valiant's algebraic complexity theory, but not quite the analogue of NP. A problem is in VNP_k if there exists a polynomial p computable in VP_k (i.e., by a polynomial-size straight-line program) such that the result is obtained by summing p over all 2^h possible boolean assignments to a subset of its variables. The properties of this class may depend on the underlying field k, which is not explicitly modeled.")
+
+    ClassAssertion(:Class :VP_k)
+    AnnotationAssertion(rdfs:comment :VP_k "VP_k stands for Valiant P Over a Field k. A class in Valiant's algebraic complexity theory, analogous to P.")
+
+    ClassAssertion(:Problem :PERMANENT)
+    AnnotationAssertion(rdfs:comment :PERMANENT "The problem of computing the permanent of an n-by-n matrix of indeterminates.")
+
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class :P_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+
+    ClassAssertion(:Class :NP)
+    ClassAssertion(:Class :NP_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NP_poly :NP)
+
+    ClassAssertion(:Class :NC2)
+    ClassAssertion(:Class :NC2_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NC2_poly :NC2)
+
+    ClassAssertion(:Class :NC3)
+    ClassAssertion(:Class :NC3_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NC3_poly :NC3)
+
+    ClassAssertion(:Class :PH)
+    ClassAssertion(:Class :PH_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :PH_poly :PH)
+
+    ClassAssertion(:Class :sharpP)
+    AnnotationAssertion(rdfs:comment :sharpP "A class of counting functions associated with NP decision problems. Although a function class, it is represented here as a :Class for its relation to other complexity classes.")
+    
+    ClassAssertion(:Class :sharpP_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :sharpP_poly :sharpP)
+
+    ClassAssertion(:Class :FP)
+    ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+
+    ClassAssertion(:Class :FP_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :FP_poly :FP)
+
+    ClassAssertion(:Class :Sigma_2_p)
+
+    ClassAssertion(:Hierarchy :_ph)
+    ObjectPropertyAssertion(:isUnionOf :PH :_ph)
+
+    ClassAssertion(:AbstractEntity :_theorem_Bur00_consequence1)
+    ClassAssertion(:AbstractEntity :_theorem_Bur00_consequence2)
+    ClassAssertion(:AbstractEntity :_theorem_Bur00_consequence3)
+
+    ObjectPropertyAssertion(:isSubClassOf :VP_k :VNP_k)
+
+    ObjectPropertyAssertion(Annotation(:reference "Val79b") Annotation(:reference "Bur00") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2. The hardness is with respect to p-projections.") :isHardFor :PERMANENT :VNP_k)
+    ObjectPropertyAssertion(Annotation(:reference "Val79b") Annotation(:reference "Bur00") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2.") :isMemberOf :PERMANENT :VNP_k)
+
+    ObjectPropertyAssertion(Annotation(:hypothesis "true"^^xsd:boolean) Annotation(rdfs:comment "A central conjecture is that VP_k is not equal to VNP_k.") :isStrictSubClassOf :VP_k :VNP_k)
+    
+    AnnotationAssertion(
+        :reference, :_theorem_Bur00_consequence1, "Bur00"
+    )
+    AnnotationAssertion(
+        rdfs:comment, :_theorem_Bur00_consequence1, "A consequence of VP_k = VNP_k over a finite field k."
+    )
+    AnnotationAssertion(
+        fowl:tptp_annotation, :_theorem_Bur00_consequence1,
+        "fof(vpk_eq_vnpk_implies_collapse_finite, axiom, ( isEqualTo(:VP_k, :VNP_k) => ( isEqualTo(:NC2_poly, :P_poly) & isEqualTo(:P_poly, :NP_poly) & isEqualTo(:NP_poly, :PH_poly) ) ))."^^xsd:string
+    )
+
+    AnnotationAssertion(
+        :reference, :_theorem_Bur00_consequence2, "Bur00"
+    )
+    AnnotationAssertion(
+        rdfs:comment, :_theorem_Bur00_consequence2, "A consequence of VP_k = VNP_k over a field k of characteristic 0, assuming the Generalized Riemann Hypothesis (GRH)."
+    )
+    AnnotationAssertion(
+        :hypothesis, :_theorem_Bur00_consequence2, "This theorem assumes the Generalized Riemann Hypothesis (GRH)."
+    )
+    AnnotationAssertion(
+        fowl:tptp_annotation, :_theorem_Bur00_consequence2,
+        "fof(vpk_eq_vnpk_implies_collapse_char0_grh, axiom, ( isEqualTo(:VP_k, :VNP_k) => ( isEqualTo(:NC3_poly, :P_poly) & isEqualTo(:P_poly, :NP_poly) & isEqualTo(:NP_poly, :PH_poly) & isEqualTo(:sharpP_poly, :FP_poly) ) ))."^^xsd:string
+    )
+
+    AnnotationAssertion(
+        :reference, :_theorem_Bur00_consequence3, "Bur00"
+    )
+    AnnotationAssertion(
+        rdfs:comment, :_theorem_Bur00_consequence3, "A consequence of VP_k = VNP_k, which is that the polynomial hierarchy collapses to the second level. This holds for both finite fields and fields of characteristic 0."
+    )
+    AnnotationAssertion(
+        fowl:tptp_annotation, :_theorem_Bur00_consequence3,
+        "fof(vpk_eq_vnpk_implies_ph_collapse, axiom, ( isEqualTo(:VP_k, :VNP_k) => isEqualTo(:PH, :Sigma_2_p) ))."^^xsd:string
+    )
+)

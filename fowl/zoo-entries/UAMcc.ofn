@@ -1,0 +1,41 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(ObjectProperty(:isUnambiguousVersionOf))
+    AnnotationAssertion(:comment :isUnambiguousVersionOf "Expresses that the source class is an unambiguous version of the target class. This is analogous to the relationship between the class UP and NP.")
+    SubObjectPropertyOf(:isUnambiguousVersionOf :modifierRelation)
+    FunctionalObjectProperty(:isUnambiguousVersionOf)
+    AsymmetricObjectProperty(:isUnambiguousVersionOf)
+    IrreflexiveObjectProperty(:isUnambiguousVersionOf)
+
+    Declaration(NamedIndividual(:UAM_cc))
+    ClassAssertion(:Class :UAM_cc)
+    AnnotationAssertion(:zoo/head :UAM_cc "UAM^cc: Unambiguous Arthur-Merlin Communication Complexity")
+    AnnotationAssertion(:zoo/body :UAM_cc "Similar to AM^cc except that for each yes-input and each outcome of Arthur’s (i.e., Alice's and Bob's) randomness, there must be a unique proof Merlin can send that will be accepted.")
+
+    Declaration(NamedIndividual(:AM_cc))
+    ClassAssertion(:Class :AM_cc)
+
+    Declaration(NamedIndividual(:NP_cc))
+    ClassAssertion(:Class :NP_cc)
+
+    Declaration(NamedIndividual(:SBP_cc))
+    ClassAssertion(:Class :SBP_cc)
+
+    Declaration(NamedIndividual(:PostBPP_cc))
+    ClassAssertion(:Class :PostBPP_cc)
+
+    # UAM[power]cc is the unambiguous version of AM[power]cc
+    ObjectPropertyAssertion(:isUnambiguousVersionOf :UAM_cc :AM_cc)
+
+    # UAM[power]cc does not contain NP[power]cc [GPW16a]
+    ObjectPropertyAssertion(Annotation(:reference "[GPW16a]") :isNotSubClassOf :NP_cc :UAM_cc)
+
+    # UAM[power]cc is not contained in SBP[power]cc [GPW16a], [GLM+15]
+    ObjectPropertyAssertion(Annotation(:reference "[GPW16a]") Annotation(:reference "[GLM+15]") :isNotSubClassOf :UAM_cc :SBP_cc)
+
+    # UAM[power]cc is contained in PostBPP[power]cc
+    ObjectPropertyAssertion(:isSubClassOf :UAM_cc :PostBPP_cc)
+)

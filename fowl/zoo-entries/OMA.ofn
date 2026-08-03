@@ -1,0 +1,102 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isInputObliviousVersionOf))
+AnnotationAssertion(rdfs:comment :isInputObliviousVersionOf "Expresses that the source class is an input-oblivious version of the target class, e.g. :OMA is an input-oblivious version of :MA.")
+SubObjectPropertyOf(:isInputObliviousVersionOf :modifierRelation)
+AsymmetricObjectProperty(:isInputObliviousVersionOf)
+IrreflexiveObjectProperty(:isInputObliviousVersionOf)
+
+Declaration(ObjectProperty(:extendsByAdvice_constant))
+AnnotationAssertion(rdfs:comment :extendsByAdvice_constant "Expresses the relation that is e.g. between a class with constant bits of advice and the base class.")
+SubObjectPropertyOf(:extendsByAdvice_constant :extendsByAdvice)
+AsymmetricObjectProperty(:extendsByAdvice_constant)
+IrreflexiveObjectProperty(:extendsByAdvice_constant)
+
+
+############################
+#   Named Individuals
+############################
+
+# Class: OMA
+Declaration(NamedIndividual(:OMA))
+ClassAssertion(:Class :OMA)
+AnnotationAssertion(rdfs:comment :OMA "The class of functions computable in randomized polynomial time with a shared, untrusted witness for each input size. The input-oblivious version of MA. L is in OMA if there exists a randomized, polynomial time verifier V taking an input and a witness, so that: There is a witness for each n of polynomial size, so that for any input of size n, if the input is is in L, then the verifier accepts on that input and the witness. If the input is not in L, then for any witness, the verifier rejects on that input with probability at least 1/2.")
+
+# Class: MA
+Declaration(NamedIndividual(:MA))
+ClassAssertion(:Class :MA)
+
+# Class: NP
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+
+# Class: P/poly
+Declaration(NamedIndividual(:P_poly))
+ClassAssertion(:Class :P_poly)
+AnnotationAssertion(rdfs:comment :P_poly "Represents the complexity class P/poly.")
+
+# Class: P
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+# Class: EXP
+Declaration(NamedIndividual(:EXP))
+ClassAssertion(:Class :EXP)
+
+# Class: BPP
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+
+# Class: OMA/1
+Declaration(NamedIndividual(:OMA_slash_1))
+ClassAssertion(:Class :OMA_slash_1)
+AnnotationAssertion(rdfs:comment :OMA_slash_1 "Represents the class OMA/1, which is OMA with 1 bit of trusted advice.")
+
+
+############################
+#   Facts
+############################
+
+# OMA is the input-oblivious version of MA.
+ObjectPropertyAssertion(:isInputObliviousVersionOf :OMA :MA)
+
+# P/poly is the polynomial-advice version of P.
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+
+# OMA/1 is OMA with constant advice.
+ObjectPropertyAssertion(:extendsByAdvice_constant :OMA_slash_1 :OMA)
+
+# BPP is contained in OMA [GM15].
+ObjectPropertyAssertion(
+    Annotation(:reference "[GM15]")
+    :isSubClassOf :BPP :OMA
+)
+
+# NP is contained in OMA iff NP is in P/poly [FSW09].
+AnnotationAssertion(
+    Annotation(:reference "[FSW09]")
+    fowl:tptp_annotation :OMA "fof(np_in_oma_iff_np_in_p_poly, axiom, ( isSubClassOf(:NP, :OMA) <=> isSubClassOf(:NP, :P_poly) ))."
+)
+
+# EXP is contained in P/poly iff EXP = OMA [FSW09].
+AnnotationAssertion(
+    Annotation(:reference "[FSW09]")
+    fowl:tptp_annotation :OMA "fof(exp_in_p_poly_iff_exp_eq_oma, axiom, ( isSubClassOf(:EXP, :P_poly) <=> isEqualTo(:EXP, :OMA) ))."
+)
+
+# Implicit in [San07] that OMA/1 does not have circuits of size n[power]k for any k>0.
+ObjectPropertyAssertion(
+    Annotation(:reference "[San07]")
+    Annotation(rdfs:comment "This is implicit in the reference. The statement that OMA/1 does not have circuits of size n[power]k for any k > 0 is equivalent to OMA/1 not being a subclass of P/poly.")
+    :isNotSubClassOf :OMA_slash_1 :P_poly
+)
+
+)

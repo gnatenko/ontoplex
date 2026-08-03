@@ -1,0 +1,69 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:APX))
+Declaration(NamedIndividual(:NPO))
+Declaration(NamedIndividual(:PTAS))
+Declaration(NamedIndividual(:MaxSNP))
+Declaration(NamedIndividual(:MaxNP))
+Declaration(NamedIndividual(:MaxSNP_PTAS_cl))
+Declaration(NamedIndividual(:MaxNP_PTAS_cl))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :APX)
+ClassAssertion(:Class :NPO)
+ClassAssertion(:Class :PTAS)
+ClassAssertion(:Class :MaxSNP)
+ClassAssertion(:Class :MaxNP)
+ClassAssertion(:Class :MaxSNP_PTAS_cl)
+ClassAssertion(:Class :MaxNP_PTAS_cl)
+
+############################
+#   Annotation Assertions
+############################
+
+AnnotationAssertion(rdfs:label :APX "APX"^^xsd:string)
+AnnotationAssertion(rdfs:comment :APX "Approximable. The subclass of NPO problems that admit constant-factor approximation algorithms. (I.e., there is a polynomial-time algorithm that is guaranteed to find a solution within a constant factor of the optimum cost.)"^^xsd:string)
+AnnotationAssertion(:reference :APX "[ACG+99]")
+
+AnnotationAssertion(rdfs:label :NPO "NPO"^^xsd:string)
+AnnotationAssertion(rdfs:comment :NPO "The class of Non-deterministic Polynomial-time Optimization problems."^^xsd:string)
+
+AnnotationAssertion(rdfs:label :PTAS "PTAS"^^xsd:string)
+AnnotationAssertion(rdfs:label :MaxSNP "MaxSNP"^^xsd:string)
+AnnotationAssertion(rdfs:label :MaxNP "MaxNP"^^xsd:string)
+
+AnnotationAssertion(rdfs:comment :MaxSNP_PTAS_cl "The closure of the class MaxSNP under PTAS reductions."^^xsd:string)
+AnnotationAssertion(rdfs:comment :MaxNP_PTAS_cl "The closure of the class MaxNP under PTAS reductions."^^xsd:string)
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:isSubClassOf :APX :NPO)
+
+ObjectPropertyAssertion(:isSubClassOf :PTAS :APX)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[KMS+99]")
+    Annotation(:reference "[CT94]")
+    :isEqualTo :APX :MaxSNP_PTAS_cl
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[KMS+99]")
+    Annotation(:reference "[CT94]")
+    :isEqualTo :APX :MaxNP_PTAS_cl
+)
+
+)

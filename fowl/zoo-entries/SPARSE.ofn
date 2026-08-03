@@ -1,0 +1,35 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:SPARSE))
+    Declaration(NamedIndividual(:TALLY))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:NP))
+
+    ClassAssertion(:SPARSE :Class)
+    ClassAssertion(:TALLY :Class)
+    ClassAssertion(:P :Class)
+    ClassAssertion(:NP :Class)
+
+    AnnotationAssertion(:zoo/head :SPARSE "SPARSE: Sparse Languages")
+    AnnotationAssertion(:zoo/body :SPARSE "The class of decision problems for which the number of 'yes' instances of size n is upper-bounded by a polynomial in n.  If SPARSE intersects NPC then P = NP [Mah82].\nContains TALLY.")
+    AnnotationAssertion(rdfs:label :SPARSE "Sparse Languages")
+    AnnotationAssertion(rdfs:comment :SPARSE "The class of decision problems for which the number of 'yes' instances of size n is upper-bounded by a polynomial in n.")
+
+    # Contains TALLY.
+    ObjectPropertyAssertion(:isSubClassOf :TALLY :SPARSE)
+
+    # If SPARSE intersects NPC then P = NP [Mah82].
+    # This is Mahaney's Theorem. A problem is NP-complete (in NPC) if it is in NP and is NP-hard.
+    # The implication is not directly expressible in OWL and is captured by a TPTP annotation on a tautological axiom.
+    # The TPTP formula states that if there exists a problem that is a member of SPARSE, a member of NP,
+    # and is NP-hard w.r.t. polynomial-time reductions, then P is equal to NP.
+    SubClassOf(
+        Annotation(:reference "Mah82")
+        Annotation(rdfs:comment "Mahaney's Theorem: If a sparse language is NP-complete, then P = NP.")
+        Annotation(fowl:tptp_annotation "fof(mahaney_theorem, axiom, ( ( ? [Problem] : ( isMemberOf(Problem, SPARSE) & isMemberOf(Problem, NP) & isHardFor_wrtPolyTimeReductions(Problem, NP) ) ) => isEqualTo(P, NP) ) ).")
+        :SPARSE :SPARSE
+    )
+)

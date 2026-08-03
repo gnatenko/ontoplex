@@ -1,0 +1,153 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(ObjectProperty(:isMod_k_VersionOf))
+SubObjectPropertyOf(:isMod_k_VersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isMod_k_VersionOf "Expresses the relation that is e.g. between Mod_kP and P.")
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:Mod_kP))
+Declaration(NamedIndividual(:Mod_2P))
+Declaration(NamedIndividual(:[plus]P))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:Mod_pP))
+Declaration(NamedIndividual(:Mod_p_power_m_P))
+Declaration(NamedIndividual(:EQP))
+Declaration(NamedIndividual(:GraphIsomorphism))
+Declaration(NamedIndividual(:A_BBR94))
+Declaration(NamedIndividual(:B_GV02))
+Declaration(NamedIndividual(:Mod_kP_rel_A_BBR94))
+Declaration(NamedIndividual(:Mod_pP_rel_B_GV02))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :Mod_kP)
+AnnotationAssertion(rdfs:label :Mod_kP "Mod_kP")
+AnnotationAssertion(rdfs:comment :Mod_kP "The class Mod_kP, for an integer k > 1. The class of decision problems solvable by an NP machine such that the number of accepting paths is divisible by k, if and only if the answer is \"no\".")
+
+ClassAssertion(:Class :Mod_2P)
+AnnotationAssertion(rdfs:label :Mod_2P "Mod_2P")
+AnnotationAssertion(rdfs:comment :Mod_2P "More commonly known as parityP \"parity-P\".")
+
+ClassAssertion(:Class :[plus]P)
+AnnotationAssertion(rdfs:label :[plus]P "⊕P")
+
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+ClassAssertion(:Class :Mod_pP)
+AnnotationAssertion(rdfs:label :Mod_pP "Mod_pP")
+AnnotationAssertion(rdfs:comment :Mod_pP "The class Mod_pP, for a prime p.")
+
+ClassAssertion(:Class :Mod_p_power_m_P)
+AnnotationAssertion(rdfs:label :Mod_p_power_m_P "Mod_p[power]mP")
+AnnotationAssertion(rdfs:comment :Mod_p_power_m_P "The class Mod_p[power]mP, for a prime p and positive integer m.")
+
+ClassAssertion(:Class :EQP)
+AnnotationAssertion(rdfs:label :EQP "EQP")
+
+ClassAssertion(:Problem :GraphIsomorphism)
+AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism")
+
+ClassAssertion(:Oracle :A_BBR94)
+AnnotationAssertion(rdfs:comment :A_BBR94 "An oracle relative to which Mod_kP (for k not a prime power) is not closed under intersection or complement.")
+
+ClassAssertion(:Oracle :B_GV02)
+AnnotationAssertion(rdfs:comment :B_GV02 "An oracle relative to which Mod_pP (for prime p) does not contain EQP.")
+
+ClassAssertion(:Class.Relative :Mod_kP_rel_A_BBR94)
+AnnotationAssertion(rdfs:label :Mod_kP_rel_A_BBR94 "Mod_kP[power]A_BBR94")
+
+ClassAssertion(:Class.Relative :Mod_pP_rel_B_GV02)
+AnnotationAssertion(rdfs:label :Mod_pP_rel_B_GV02 "Mod_pP[power]B_GV02")
+
+
+############################
+#   Facts
+############################
+
+# Definition of Mod_kP
+ObjectPropertyAssertion(
+    Annotation(:reference "[CH89]")
+    Annotation(:reference "[Her90]")
+    :isMod_k_VersionOf :Mod_kP :P
+)
+AnnotationAssertion(
+    Annotation(:reference "[Her90]")
+    Annotation(:reference "[BG92]")
+    rdfs:comment :Mod_kP "Mod_kP is the set of unions of languages in Mod_pP for each prime p that divides k."
+)
+
+# Mod_2P is more commonly known as ⊕P "parity-P."
+ObjectPropertyAssertion(:isEqualTo :Mod_2P :[plus]P)
+ObjectPropertyAssertion(:isParityVersionOf :[plus]P :P)
+
+
+# For every k, Mod_kP contains graph isomorphism [AK02].
+ObjectPropertyAssertion(
+    Annotation(:reference "[AK02]")
+    Annotation(rdfs:comment "This holds for any k > 1.")
+    :isMemberOf :GraphIsomorphism :Mod_kP
+)
+
+# If p is prime, then Mod_pP = Mod_p[power]mP for all positive integers m.
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This holds for any prime p and any positive integer m.")
+    Annotation(:reference "[Her90]")
+    Annotation(:reference "[BG92]")
+    :isEqualTo :Mod_pP :Mod_p_power_m_P
+)
+
+# For p prime, Mod_pP is closed under union, intersection, and complement, and low for itself.
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This property holds for prime p. It expresses that Mod_pP is closed under complement.")
+    :isClassOfComplementsFor :Mod_pP :Mod_pP
+)
+AnnotationAssertion(
+    Annotation(rdfs:comment "This property holds for prime p.")
+    rdfs:comment :Mod_pP "The class is closed under union and intersection."
+)
+AnnotationAssertion(
+    Annotation(rdfs:comment "This property holds for prime p.")
+    rdfs:comment :Mod_pP "The class is low for itself."
+)
+
+
+# If k is not a prime power, then there exists an oracle relative to which Mod_kP is not closed under intersection or complement [BBR94].
+ObjectPropertyAssertion(:hasBase :Mod_kP_rel_A_BBR94 :Mod_kP)
+ObjectPropertyAssertion(:hasPower :Mod_kP_rel_A_BBR94 :A_BBR94)
+NegativeObjectPropertyAssertion(
+    Annotation(:reference "[BBR94]")
+    Annotation(rdfs:comment "This holds for k that is not a prime power. A_BBR94 is the witnessing oracle. This expresses that the class is not closed under complement.")
+    :isClassOfComplementsFor :Mod_kP_rel_A_BBR94 :Mod_kP_rel_A_BBR94
+)
+AnnotationAssertion(
+    Annotation(:reference "[BBR94]")
+    Annotation(rdfs:comment "This holds for k that is not a prime power. A_BBR94 is the witnessing oracle.")
+    rdfs:comment :Mod_kP_rel_A_BBR94 "The class is not closed under intersection."
+)
+
+
+# For prime p, there exists an oracle relative to which Mod_pP does not contain EQP [GV02].
+ObjectPropertyAssertion(:hasBase :Mod_pP_rel_B_GV02 :Mod_pP)
+ObjectPropertyAssertion(:hasPower :Mod_pP_rel_B_GV02 :B_GV02)
+ObjectPropertyAssertion(
+    Annotation(:reference "[GV02]")
+    Annotation(rdfs:comment "This holds for prime p. B_GV02 is the witnessing oracle.")
+    :isNotSubClassOf :EQP :Mod_pP_rel_B_GV02
+)
+
+)

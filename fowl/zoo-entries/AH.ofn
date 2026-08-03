@@ -1,0 +1,189 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Hierarchy and its union
+Declaration(NamedIndividual(:_ah))
+Declaration(NamedIndividual(:AH))
+# Levels of the hierarchy
+Declaration(NamedIndividual(:_ah_level_0))
+Declaration(NamedIndividual(:_ah_level_1))
+Declaration(NamedIndividual(:_ah_level_2))
+# Base classes for definitions
+Declaration(NamedIndividual(:R))
+Declaration(NamedIndividual(:RE))
+Declaration(NamedIndividual(:coRE))
+# Classes at level 0
+Declaration(NamedIndividual(:Sigma_0))
+Declaration(NamedIndividual(:Pi_0))
+Declaration(NamedIndividual(:Delta_0))
+# Classes at level 1
+Declaration(NamedIndividual(:Sigma_1))
+Declaration(NamedIndividual(:Pi_1))
+Declaration(NamedIndividual(:Delta_1))
+# Classes at level 2
+Declaration(NamedIndividual(:Sigma_2))
+Declaration(NamedIndividual(:Pi_2))
+Declaration(NamedIndividual(:Delta_2))
+# Oracle problems
+Declaration(NamedIndividual(:R_complete_problem))
+Declaration(NamedIndividual(:Sigma_1_complete_problem))
+
+
+############################
+#   Class Assertions
+############################
+
+# Hierarchy and its union
+ClassAssertion(:Hierarchy :_ah)
+AnnotationAssertion(rdfs:comment :_ah "The Arithmetic Hierarchy, an analog of the Polynomial Hierarchy in computability theory.")
+ClassAssertion(:Class :AH)
+AnnotationAssertion(rdfs:comment :AH "The union of all classes in the Arithmetic Hierarchy.")
+
+# Levels of the hierarchy
+ClassAssertion(:LevelOfHierarchy :_ah_level_0)
+ClassAssertion(:LevelOfHierarchy :_ah_level_1)
+ClassAssertion(:LevelOfHierarchy :_ah_level_2)
+
+# Base classes for definitions
+ClassAssertion(:Class :R)
+AnnotationAssertion(rdfs:comment :R "The class of recursive (decidable) problems. This is the base of the Arithmetic Hierarchy.")
+AnnotationAssertion(rdfs:comment :R "An equivalent logical definition is the set of numbers decided by a formula with one free variable and only bounded quantifiers, over the primitives of addition and multiplication.")
+ClassAssertion(:Class :RE)
+AnnotationAssertion(rdfs:comment :RE "The class of recursively enumerable problems.")
+ClassAssertion(:Class :coRE)
+AnnotationAssertion(rdfs:comment :coRE "The class of co-recursively enumerable problems.")
+
+# Classes at level 0
+ClassAssertion(:Class :Sigma_0)
+ClassAssertion(:Class :Pi_0)
+ClassAssertion(:Class :Delta_0)
+
+# Classes at level 1
+ClassAssertion(:Class.Relative :Sigma_1)
+ClassAssertion(:Class.Relative :Pi_1)
+ClassAssertion(:Class.Relative :Delta_1)
+AnnotationAssertion(rdfs:comment :Delta_1 "The class Delta_1 in the Arithmetic Hierarchy, defined both as R with a Sigma_0 oracle and as the intersection of Sigma_1 and Pi_1.")
+
+# Classes at level 2
+ClassAssertion(:Class.Relative :Sigma_2)
+ClassAssertion(:Class.Relative :Pi_2)
+ClassAssertion(:Class.Relative :Delta_2)
+AnnotationAssertion(rdfs:comment :Delta_2 "The class Delta_2 in the Arithmetic Hierarchy, defined both as R with a Sigma_1 oracle and as the intersection of Sigma_2 and Pi_2.")
+
+# Oracle problems
+ClassAssertion(:Oracle :R_complete_problem)
+AnnotationAssertion(rdfs:comment :R_complete_problem "A representative problem that is complete for the class R (or equivalently, Sigma_0).")
+ClassAssertion(:Oracle :Sigma_1_complete_problem)
+AnnotationAssertion(rdfs:comment :Sigma_1_complete_problem "A representative problem that is complete for the class Sigma_1.")
+
+
+############################
+#   Property Assertions
+############################
+
+# General Hierarchy Structure
+ObjectPropertyAssertion(:isUnionOf :AH :_ah)
+ObjectPropertyAssertion(:isLevelOf :_ah_level_0 :_ah)
+ObjectPropertyAssertion(:isLevelOf :_ah_level_1 :_ah)
+ObjectPropertyAssertion(:isLevelOf :_ah_level_2 :_ah)
+ObjectPropertyAssertion(:isNextLevel :_ah_level_0 :_ah_level_1)
+ObjectPropertyAssertion(:isNextLevel :_ah_level_1 :_ah_level_2)
+
+# Relationships between base classes
+ObjectPropertyAssertion(:isClassOfComplementsFor :coRE :RE)
+
+# --- Level 0 ---
+# Equality: Delta_0 = Sigma_0 = Pi_0 = R
+ObjectPropertyAssertion(:isEqualTo :Delta_0 :Sigma_0)
+ObjectPropertyAssertion(:isEqualTo :Sigma_0 :Pi_0)
+ObjectPropertyAssertion(:isEqualTo :Pi_0 :R)
+
+# Level 0 classes in hierarchy
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_0 :_ah)
+ObjectPropertyAssertion(:isFromHierarchy :Pi_0 :_ah)
+ObjectPropertyAssertion(:isFromHierarchy :Delta_0 :_ah)
+ObjectPropertyAssertion(:isOnLevel :Sigma_0 :_ah_level_0)
+ObjectPropertyAssertion(:isOnLevel :Pi_0 :_ah_level_0)
+ObjectPropertyAssertion(:isOnLevel :Delta_0 :_ah_level_0)
+
+# Intersection definition for Delta_0
+# This is consistent with the equalities, as A = A intersect A.
+AnnotationAssertion(fowl:tptp_annotation :Delta_0 "fof(delta_0_is_intersection, axiom, (! [P: $i] : (member(P, :Delta_0) <=> (member(P, :Sigma_0) & member(P, :Pi_0))))).")
+
+# --- Level 1 ---
+# Oracle for Level 0 (Sigma_0 = R)
+ObjectPropertyAssertion(:isHardFor :R_complete_problem :R)
+ObjectPropertyAssertion(:isMemberOf :R_complete_problem :R)
+
+# Relativized definitions for Level 1 classes
+# Delta_1 = R with Sigma_0 oracle
+ObjectPropertyAssertion(:hasBase :Delta_1 :R)
+ObjectPropertyAssertion(:hasPower :Delta_1 :R_complete_problem)
+# Sigma_1 = RE with Sigma_0 oracle
+ObjectPropertyAssertion(:hasBase :Sigma_1 :RE)
+ObjectPropertyAssertion(:hasPower :Sigma_1 :R_complete_problem)
+# Pi_1 = coRE with Sigma_0 oracle
+ObjectPropertyAssertion(:hasBase :Pi_1 :coRE)
+ObjectPropertyAssertion(:hasPower :Pi_1 :R_complete_problem)
+
+# Level 1 classes in hierarchy
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_1 :_ah)
+ObjectPropertyAssertion(:isFromHierarchy :Pi_1 :_ah)
+ObjectPropertyAssertion(:isFromHierarchy :Delta_1 :_ah)
+ObjectPropertyAssertion(:isOnLevel :Sigma_1 :_ah_level_1)
+ObjectPropertyAssertion(:isOnLevel :Pi_1 :_ah_level_1)
+ObjectPropertyAssertion(:isOnLevel :Delta_1 :_ah_level_1)
+
+# Relationships at Level 1
+ObjectPropertyAssertion(:isClassOfComplementsFor :Pi_1 :Sigma_1)
+AnnotationAssertion(fowl:tptp_annotation :Pi_1 "fof(pi_1_negation_of_sigma_1, axiom, (! [F: $i] : (member(F, :Pi_1) <=> ~member(F, :Sigma_1)))).")
+AnnotationAssertion(fowl:tptp_annotation :Delta_1 "fof(delta_1_is_intersection, axiom, (! [P: $i] : (member(P, :Delta_1) <=> (member(P, :Sigma_1) & member(P, :Pi_1))))).")
+
+# Strict containment between levels 0 and 1
+ObjectPropertyAssertion(:isStrictSubClassOf :Sigma_0 :Sigma_1)
+ObjectPropertyAssertion(:isStrictSubClassOf :Pi_0 :Pi_1)
+ObjectPropertyAssertion(:isStrictSubClassOf :Delta_0 :Delta_1)
+
+# --- Level 2 ---
+# Oracle for Level 1 (Sigma_1)
+ObjectPropertyAssertion(:isHardFor :Sigma_1_complete_problem :Sigma_1)
+ObjectPropertyAssertion(:isMemberOf :Sigma_1_complete_problem :Sigma_1)
+
+# Relativized definitions for Level 2 classes
+# Delta_2 = R with Sigma_1 oracle
+ObjectPropertyAssertion(:hasBase :Delta_2 :R)
+ObjectPropertyAssertion(:hasPower :Delta_2 :Sigma_1_complete_problem)
+# Sigma_2 = RE with Sigma_1 oracle
+ObjectPropertyAssertion(:hasBase :Sigma_2 :RE)
+ObjectPropertyAssertion(:hasPower :Sigma_2 :Sigma_1_complete_problem)
+# Pi_2 = coRE with Sigma_1 oracle
+ObjectPropertyAssertion(:hasBase :Pi_2 :coRE)
+ObjectPropertyAssertion(:hasPower :Pi_2 :Sigma_1_complete_problem)
+
+# Level 2 classes in hierarchy
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_2 :_ah)
+ObjectPropertyAssertion(:isFromHierarchy :Pi_2 :_ah)
+ObjectPropertyAssertion(:isFromHierarchy :Delta_2 :_ah)
+ObjectPropertyAssertion(:isOnLevel :Sigma_2 :_ah_level_2)
+ObjectPropertyAssertion(:isOnLevel :Pi_2 :_ah_level_2)
+ObjectPropertyAssertion(:isOnLevel :Delta_2 :_ah_level_2)
+
+# Relationships at Level 2
+ObjectPropertyAssertion(:isClassOfComplementsFor :Pi_2 :Sigma_2)
+AnnotationAssertion(fowl:tptp_annotation :Pi_2 "fof(pi_2_negation_of_sigma_2, axiom, (! [F: $i] : (member(F, :Pi_2) <=> ~member(F, :Sigma_2)))).")
+AnnotationAssertion(fowl:tptp_annotation :Delta_2 "fof(delta_2_is_intersection, axiom, (! [P: $i] : (member(P, :Delta_2) <=> (member(P, :Sigma_2) & member(P, :Pi_2))))).")
+
+# Strict containment between levels 1 and 2
+ObjectPropertyAssertion(:isStrictSubClassOf :Sigma_1 :Sigma_2)
+ObjectPropertyAssertion(:isStrictSubClassOf :Pi_1 :Pi_2)
+ObjectPropertyAssertion(:isStrictSubClassOf :Delta_1 :Delta_2)
+
+)

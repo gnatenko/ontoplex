@@ -1,0 +1,68 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:NIPZK))
+Declaration(NamedIndividual(:PZK))
+Declaration(NamedIndividual(:coSBP))
+Declaration(NamedIndividual(:SBP))
+Declaration(NamedIndividual(:coNIPZK))
+Declaration(NamedIndividual(:Uniform))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :NIPZK)
+AnnotationAssertion(rdfs:comment :NIPZK "NIPZK is the class of promise problems having non-interactive perfect zero-knowledge proofs.")
+AnnotationAssertion(:reference :NIPZK "[M08]")
+AnnotationAssertion(:reference :NIPZK "[DDPY98]")
+AnnotationAssertion(:reference :NIPZK "[BFM88]")
+
+ClassAssertion(:Class :PZK)
+ClassAssertion(:Class :coSBP)
+ClassAssertion(:Class :SBP)
+ClassAssertion(:Class :coNIPZK)
+
+ClassAssertion(:Problem :Uniform)
+AnnotationAssertion(rdfs:comment :Uniform "A complete promise-problem for NIPZK, called Uniform (UN). Instances in UN are circuits with n+1 output bits. The first n bits represent the uniform distribution, and the last bit is 1 with probability at least 2/3. For instances not in UN, when the last bit is 1, at most 1/3 of the strings of length n can appear as the output of the circuit. The problem is to decide which is the case.")
+
+
+############################
+#   Property Assertions
+############################
+
+# NIPZK is contained in PZK and coSBP.
+ObjectPropertyAssertion(:isSubClassOf :NIPZK :PZK)
+ObjectPropertyAssertion(:isSubClassOf :NIPZK :coSBP)
+
+# co-Class relations
+ObjectPropertyAssertion(:isClassOfComplementsFor :coSBP :SBP)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNIPZK :NIPZK)
+
+# Uniform is a complete problem for NIPZK
+ObjectPropertyAssertion(Annotation(:reference "[M08]") :isMemberOf :Uniform :NIPZK)
+ObjectPropertyAssertion(Annotation(:reference "[M08]") :isHardFor :Uniform :NIPZK)
+
+# Uniform is in coSBP
+ObjectPropertyAssertion(Annotation(:reference "[DGPV20]") :isMemberOf :Uniform :coSBP)
+
+# Oracle separation results
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17]")
+    Annotation(:reference "[DGPV20]")
+    fowl:tptp_annotation :NIPZK "fof(nipzk_oracle_separations, axiom, (
+                (? [O1]: (oracle(O1) & not_subclass(relativize(:PZK, O1), relativize(:NIPZK, O1))))
+              & (? [O2]: (oracle(O2) & not_subclass(relativize(:NIPZK, O2), relativize(:coNIPZK, O2)) & not_subclass(relativize(:coNIPZK, O2), relativize(:NIPZK, O2))))
+              & (? [O3]: (oracle(O3) & not_subclass(relativize(:NIPZK, O3), relativize(:SBP, O3)) & not_subclass(relativize(:SBP, O3), relativize(:NIPZK, O3))))
+            ))."
+)
+
+)

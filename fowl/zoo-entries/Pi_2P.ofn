@@ -1,0 +1,90 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:Pi_2_p))
+AnnotationAssertion(rdfs:label :Pi_2_p "[Pi]_2P")
+AnnotationAssertion(:zoo/head :Pi_2_p "[Pi]_2P: coNP With NP Oracle")
+AnnotationAssertion(:zoo/body :Pi_2_p "Complement of [Sigma]_2P.
+Along with [Sigma]_2P, comprises the second level of PH, the polynomial hierarchy.
+For any fixed k, there is a problem in [Pi]_2P ∩ [Sigma]_2P that cannot be solved by circuits of size n^k [Kan82].")
+Declaration(NamedIndividual(:Sigma_2_p))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:SAT))
+Declaration(NamedIndividual(:_ph))
+Declaration(NamedIndividual(:_level_2_of_ph))
+Declaration(NamedIndividual(:_fact_kan82))
+
+
+############################
+#   Class Assertions
+############################
+
+# [Pi]_2P is a complexity class, specifically a relative class.
+ClassAssertion(:Class :Pi_2_p)
+ClassAssertion(:Class.Relative :Pi_2_p)
+
+# Other classes mentioned in the text.
+ClassAssertion(:Class :Sigma_2_p)
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Class :NP)
+
+# SAT is a decision problem, used as an oracle.
+ClassAssertion(:Problem :SAT)
+ClassAssertion(:Oracle :SAT)
+
+# Abstract individuals for the hierarchy and its level.
+ClassAssertion(:Hierarchy :_ph)
+ClassAssertion(:LevelOfHierarchy :_level_2_of_ph)
+
+# An abstract entity for reifying a complex fact.
+ClassAssertion(:AbstractEntity :_fact_kan82)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition of [Pi]_2_p as coNP with an NP oracle.
+# The NP oracle is represented by a canonical NP-complete problem, SAT.
+ObjectPropertyAssertion(:hasBase :Pi_2_p :coNP)
+ObjectPropertyAssertion(:hasPower :Pi_2_p :SAT)
+ObjectPropertyAssertion(:isMemberOf :SAT :NP)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+
+# [Pi]_2_p is the class of complements for [Sigma]_2_p.
+ObjectPropertyAssertion(:isClassOfComplementsFor :Pi_2_p :Sigma_2_p)
+
+# [Pi]_2_p and [Sigma]_2_p belong to the polynomial hierarchy (_ph)
+# and are on its second level (_level_2_of_ph).
+ObjectPropertyAssertion(:isFromHierarchy :Pi_2_p :_ph)
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_2_p :_ph)
+ObjectPropertyAssertion(:isOnLevel :Pi_2_p :_level_2_of_ph)
+ObjectPropertyAssertion(:isOnLevel :Sigma_2_p :_level_2_of_ph)
+ObjectPropertyAssertion(:isLevelOf :_level_2_of_ph :_ph)
+
+
+############################
+#   Fact from [Kan82]
+############################
+
+# The fact "For any fixed k, there is a problem in [Pi]_2P intersect [Sigma]_2P
+# that cannot be solved by circuits of size n[power]k" is represented using
+# a reified individual :_fact_kan82 and a TPTP annotation because
+# it involves quantification that is beyond OWL's expressivity.
+AnnotationAssertion(
+    Annotation(:reference "[Kan82]")
+    Annotation(:comment "This TPTP formula formalizes the statement from [Kan82]: For any integer k, there exists a problem P such that P is in Pi_2_p and P is in Sigma_2_p, and P is not solvable by circuits of size n[power]k. The constants 'pi_2_p' and 'sigma_2_p' in the formula refer to the individuals :Pi_2_p and :Sigma_2_p.")
+    fowl:tptp_annotation :_fact_kan82 "fof(kan82_circuit_lower_bound, axiom, 
+![K: $int]: ?[P: $i]: (is_member_of(P, pi_2_p)
+ & is_member_of(P, sigma_2_p) & not_solvable_by_circuit_size_n_power_k(P, K)))."
+)
+
+)

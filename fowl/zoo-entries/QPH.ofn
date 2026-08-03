@@ -1,0 +1,81 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:extendsByQuantumComputation))
+AnnotationAssertion(rdfs:comment :extendsByQuantumComputation "Expresses that the source class is a (typically bounded-error) quantum generalization of the target class.")
+SubObjectPropertyOf(:extendsByQuantumComputation :extends)
+
+
+############################
+#   Individuals
+############################
+
+# Class: QPH
+Declaration(NamedIndividual(:QPH))
+AnnotationAssertion(Annotation(:hypothesis "It is open whether Q[Sigma]_2=Q[Pi]_2 collapses QPH to its second level.") Annotation(:reference "[GSSSY18]") fowl:tptp_annotation :QPH "fof(qph_collapse_hypothesis, hypothesis, ( isEqualTo('Q[Sigma]_2', 'Q[Pi]_2') => isEqualTo('QPH', 'Q[Sigma]_2') )).")
+ClassAssertion(:Class :QPH)
+AnnotationAssertion(Annotation(:reference "[GSSSY18]") rdfs:comment :QPH "A bounded-error quantum generalization of PH in which all proofs are mixed quantum states, and the verifier is a quantum circuit. Note the utilization of mixed states is non-trivial, due to the presence of alternating quantifiers.")
+ObjectPropertyAssertion(:extendsByQuantumComputation :QPH :PH)
+ObjectPropertyAssertion(:isUnionOf :QPH :_qph)
+ObjectPropertyAssertion(:isSubClassOf :QMA[2] :QPH)
+
+# Class: PH
+Declaration(NamedIndividual(:PH))
+ClassAssertion(:Class :PH)
+
+# Hierarchy: _qph
+Declaration(NamedIndividual(:_qph))
+ClassAssertion(:Hierarchy :_qph)
+
+# Hierarchy Level: _qph_level2
+Declaration(NamedIndividual(:_qph_level2))
+ClassAssertion(:LevelOfHierarchy :_qph_level2)
+ObjectPropertyAssertion(:isLevelOf :_qph_level2 :_qph)
+
+# Hierarchy Level: _qph_level3
+Declaration(NamedIndividual(:_qph_level3))
+ClassAssertion(:LevelOfHierarchy :_qph_level3)
+ObjectPropertyAssertion(:isLevelOf :_qph_level3 :_qph)
+
+# Level relation
+ObjectPropertyAssertion(:isNextLevel :_qph_level2 :_qph_level3)
+
+# Class: QMA[2]
+Declaration(NamedIndividual(:QMA[2]))
+ClassAssertion(:Class :QMA[2])
+
+# Class: Q[Sigma]_2
+Declaration(NamedIndividual(:Q[Sigma]_2))
+ClassAssertion(:Class :Q[Sigma]_2)
+ObjectPropertyAssertion(:isOnLevel :Q[Sigma]_2 :_qph_level2)
+ObjectPropertyAssertion(Annotation(:reference "[GSSSY18]") :isSubClassOf :Q[Sigma]_2 :EXP)
+
+# Class: Q[Pi]_2
+Declaration(NamedIndividual(:Q[Pi]_2))
+ClassAssertion(:Class :Q[Pi]_2)
+ObjectPropertyAssertion(:isOnLevel :Q[Pi]_2 :_qph_level2)
+ObjectPropertyAssertion(:isClassOfComplementsFor :Q[Pi]_2 :Q[Sigma]_2)
+
+# Class: Q[Sigma]_3
+Declaration(NamedIndividual(:Q[Sigma]_3))
+ClassAssertion(:Class :Q[Sigma]_3)
+ObjectPropertyAssertion(:isOnLevel :Q[Sigma]_3 :_qph_level3)
+ObjectPropertyAssertion(Annotation(:reference "[GSSSY18]") :isSubClassOf :Q[Sigma]_3 :NEXP)
+
+# Class: EXP
+Declaration(NamedIndividual(:EXP))
+ClassAssertion(:Class :EXP)
+
+# Class: NEXP
+Declaration(NamedIndividual(:NEXP))
+ClassAssertion(:Class :NEXP)
+
+)

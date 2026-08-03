@@ -1,0 +1,64 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Properties
+############################
+
+# A new property is introduced to represent the definition of a communication
+# complexity class, as this concept is not covered by the original schema.
+Declaration(ObjectProperty(:cc_bpCost))
+SubObjectPropertyOf(:cc_bpCost :definitionRelation)
+AnnotationAssertion(rdfs:comment :cc_bpCost "A defining relation for communication complexity classes with bounded-probability protocols. The subject is the class, and the object is the communication cost bound.")
+
+
+############################
+#   Named Individuals
+############################
+
+# The main class being described.
+Declaration(NamedIndividual(:UPP[power]cc))
+ClassAssertion(:Class :UPP[power]cc)
+AnnotationAssertion(:reference :UPP[power]cc "BFS86")
+AnnotationAssertion(rdfs:comment :UPP[power]cc "UPP[power]cc is one of two communication complexity analogues of PP. It is the class of all functions f : {0,1}[power]n x {0,1}[power]n -> {0,1} that are computable by polylogarithmic protocols using private (but no public) randomness, which accept with probability strictly greater than 1/2 when f(x,y) = 1 and accept with probability strictly less than 1/2 otherwise. No accounting is made for how many random bits are consulted during the protocol.")
+AnnotationAssertion(rdfs:seeAlso :UPP[power]cc :PP[power]cc)
+
+# Other classes mentioned in the text.
+Declaration(NamedIndividual(:PP[power]cc))
+ClassAssertion(:Class :PP[power]cc)
+AnnotationAssertion(rdfs:comment :PP[power]cc "A communication complexity analogue of the class PP. See also UPP[power]cc.")
+
+Declaration(NamedIndividual(:oplusP[power]cc))
+ClassAssertion(:Class :oplusP[power]cc)
+AnnotationAssertion(rdfs:comment :oplusP[power]cc "A communication complexity analogue of the class ⊕P (parityP[power]cc).")
+
+Declaration(NamedIndividual(:PH[power]cc))
+ClassAssertion(:Class :PH[power]cc)
+AnnotationAssertion(rdfs:comment :PH[power]cc "A communication complexity analogue of the Polynomial Hierarchy PH.")
+
+# The resource bound for the definition of UPP[power]cc.
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
+AnnotationAssertion(rdfs:comment :PolyLog "The class of polylogarithmic functions, i.e., functions f(n) such that f(n) = O((log n)[power]k) for some constant k.")
+
+
+############################
+#   Axioms
+############################
+
+# Definition of UPP[power]cc using the newly created property.
+ObjectPropertyAssertion(:cc_bpCost :UPP[power]cc :PolyLog)
+
+# Fact about an equivalent complexity measure, annotated with its reference.
+AnnotationAssertion(Annotation(:reference "PS86") rdfs:comment :UPP[power]cc "The complexity measure associated with UPP[power]cc is equivalent to the log of the sign-rank of the communication matrix (assuming the latter has {1,-1} entries).")
+
+# Fact: ⊕P[power]cc is not a subclass of UPP[power]cc, annotated with its reference.
+ObjectPropertyAssertion(Annotation(:reference "For02") :isNotSubClassOf :oplusP[power]cc :UPP[power]cc)
+
+# Fact: PH[power]cc is not a subclass of UPP[power]cc, annotated with its reference.
+ObjectPropertyAssertion(Annotation(:reference "RS10") :isNotSubClassOf :PH[power]cc :UPP[power]cc)
+
+)

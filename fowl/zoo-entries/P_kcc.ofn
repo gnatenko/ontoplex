@@ -1,0 +1,91 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Property Declarations
+############################
+
+# Declaration of a new property for deterministic communication complexity
+Declaration(AnnotationProperty(:zoo/body))
+Declaration(AnnotationProperty(:zoo/head))
+Declaration(ObjectProperty(:dComm))
+SubObjectPropertyOf(:dComm :definitionRelation)
+FunctionalObjectProperty(:dComm)
+AsymmetricObjectProperty(:dComm)
+IrreflexiveObjectProperty(:dComm)
+ObjectPropertyDomain(:dComm :Class)
+ObjectPropertyRange(:dComm :Bound)
+
+############################
+#   Individual Declarations
+############################
+
+Declaration(NamedIndividual(:P_k[power]cc))
+Declaration(NamedIndividual(:BPP_k[power]cc))
+Declaration(NamedIndividual(:RP_k[power]cc))
+Declaration(NamedIndividual(:NP_k[power]cc))
+Declaration(NamedIndividual(:PolyLog))
+
+############################
+#   Individual Axioms
+############################
+
+# Individual: :P_k[power]cc (:P_k[power]cc)
+ClassAssertion(:Class :P_k[power]cc)
+AnnotationAssertion(:comment :P_k[power]cc "P[power]cc in the Number-on-Forehead (NOF) model with k players. P_k[power]cc is the class of functions F:X_1 x ... x X_k -> {0,1} where X_i are in {0,1}[power]n, such that F is solvable deterministically by k players. Each player is aware of all inputs X_j other than their own (X_i), and O(poly(log n)) bits of communication are used.")
+AnnotationAssertion(:zoo/head :P_k[power]cc "P_k^cc: P^cc in NOF model, k players")
+AnnotationAssertion(:zoo/body :P_k[power]cc "Like P^cc, but with k players, where each player can see all of the other player's bits, but not their own.
+Intuitively, each player has their bits written on their forehead.
+More formally, P_k^cc is the class of functions F:X_1\times X_2 \times \cdots \times X_k \to \{0,1\} where for all i\in[1..k], X_k\in\{0,1\}^n, such that F is solvable in a deterministic sense by k players, each of which is aware of all inputs X_i other than his own, and such that O\left(\mathrm{poly}(\log n)\right) bits of communication are used.
+P_k^cc is trivially contained in BPP_k^cc, RP_k^cc and NP_k^cc.")
+ObjectPropertyAssertion(:dComm :P_k[power]cc :PolyLog)
+
+# Individual: :BPP_k[power]cc (:BPP_k[power]cc)
+ClassAssertion(:Class :BPP_k[power]cc)
+AnnotationAssertion(:comment :BPP_k[power]cc "The bounded-probability version of P_k[power]cc, where players may use randomness and have a bounded error probability.")
+ObjectPropertyAssertion(:extendsByBoundedProbability :BPP_k[power]cc :P_k[power]cc)
+
+# Individual: :RP_k[power]cc (:RP_k[power]cc)
+ClassAssertion(:Class :RP_k[power]cc)
+AnnotationAssertion(:comment :RP_k[power]cc "The randomized one-sided error version of P_k[power]cc.")
+ObjectPropertyAssertion(:extendsByRandomness :RP_k[power]cc :P_k[power]cc)
+
+# Individual: :NP_k[power]cc (:NP_k[power]cc)
+ClassAssertion(:Class :NP_k[power]cc)
+AnnotationAssertion(:comment :NP_k[power]cc "The nondeterministic version of P_k[power]cc, where players can guess bits and must accept if there is a valid proof.")
+ObjectPropertyAssertion(:extendsByNondeterminism :NP_k[power]cc :P_k[power]cc)
+
+# Individual: :PolyLog (:PolyLog)
+ClassAssertion(:Bound :PolyLog)
+AnnotationAssertion(:comment :PolyLog "The class of functions f(n) that are bounded by a polynomial in log(n), i.e., f(n) is in O(poly(log n)).")
+
+
+############################
+#   Relational Axioms
+############################
+
+# P_k[power]cc is trivially contained in BPP_k[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "This is a trivial containment.")
+    :isSubClassOf :P_k[power]cc :BPP_k[power]cc
+)
+
+# P_k[power]cc is trivially contained in RP_k[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "This is a trivial containment.")
+    :isSubClassOf :P_k[power]cc :RP_k[power]cc
+)
+
+# P_k[power]cc is trivially contained in NP_k[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "This is a trivial containment.")
+    :isSubClassOf :P_k[power]cc :NP_k[power]cc
+)
+
+)

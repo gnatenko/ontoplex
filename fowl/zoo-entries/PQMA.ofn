@@ -1,0 +1,41 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(zoo:=<ontoplex/zoo/>)
+
+Ontology(
+    Declaration(NamedIndividual(:P_parallel_QMA))
+    AnnotationAssertion(zoo:head :P_parallel_QMA "P[power]||QMA: P With Parallel Queries To QMA")
+    AnnotationAssertion(zoo:body :P_parallel_QMA "The class of decision problems solvable by a P machine that can make a polynomial number of non-adaptive queries to a QMA oracle.[bslash]nEquals P[power]QMA[log] [GPY19].")
+    ClassAssertion(:Class :P_parallel_QMA)
+    ClassAssertion(:Class.Relative :P_parallel_QMA)
+    AnnotationAssertion(rdfs:comment :P_parallel_QMA "The class of decision problems solvable by a P machine that can make a polynomial number of non-adaptive (parallel) queries to a QMA oracle.")
+    ObjectPropertyAssertion(:hasBase :P_parallel_QMA :P)
+    ObjectPropertyAssertion(:hasPower :P_parallel_QMA :QMA-complete)
+
+    Declaration(NamedIndividual(:P_QMA_log))
+    ClassAssertion(:Class :P_QMA_log)
+    ClassAssertion(:Class.Relative :P_QMA_log)
+    AnnotationAssertion(rdfs:comment :P_QMA_log "The class P[power]QMA[log] of decision problems solvable by a P machine that can make a logarithmic number of adaptive (Turing) queries to a QMA oracle.")
+    ObjectPropertyAssertion(:hasBase :P_QMA_log :P)
+    ObjectPropertyAssertion(:hasPower :P_QMA_log :QMA-complete)
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+    Declaration(NamedIndividual(:QMA))
+    ClassAssertion(:Class :QMA)
+
+    Declaration(NamedIndividual(:QMA-complete))
+    ClassAssertion(:Problem :QMA-complete)
+    ClassAssertion(:Oracle :QMA-complete)
+    AnnotationAssertion(rdfs:comment :QMA-complete "A generic QMA-complete problem, used as an oracle for relativized classes.")
+    ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :QMA-complete :QMA)
+    ObjectPropertyAssertion(:isMemberOf :QMA-complete :QMA)
+
+    ObjectPropertyAssertion(Annotation(:reference "[GPY19]") :isEqualTo :P_parallel_QMA :P_QMA_log)
+)

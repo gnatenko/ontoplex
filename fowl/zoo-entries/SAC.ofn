@@ -1,0 +1,35 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:_sac))
+    ClassAssertion(:Hierarchy :_sac)
+    AnnotationAssertion(:comment :_sac "The SAC (Semi-Unbounded-Fanin AC) hierarchy, comprised of classes SAC[power]k for integers k>0.")
+
+    Declaration(NamedIndividual(:SACk))
+    ClassAssertion(:Class :SACk)
+    AnnotationAssertion(:comment :SACk "A representative for the class SAC[power]k, which is the class of decision problems solvable by a family of depth-O(log[power]k n) circuits with unbounded-fanin OR & bounded-fanin AND gates. Negations are only allowed at the input level. A uniformity condition may also be imposed. This class belongs to the SAC hierarchy.")
+    ClassAssertion(Annotation(:reference "BCD+89") :Class :SACk)
+    ObjectPropertyAssertion(:isFromHierarchy :SACk :_sac)
+
+    Declaration(NamedIndividual(:coSACk))
+    ClassAssertion(:Class :coSACk)
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coSACk :SACk)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "BCD+89")
+        Annotation(:comment "This axiom represents the fact that SAC[power]k is closed under complement. The TPTP annotation clarifies that this property holds for all classes in the SAC hierarchy (i.e., for every k>0).")
+        :isEqualTo :coSACk :SACk
+    )
+
+    AnnotationAssertion(
+        Annotation(:reference "BCD+89")
+        Annotation(:comment "This axiom represents the fact that SAC[power]k is closed under complement. The TPTP annotation clarifies that this property holds for all classes in the SAC hierarchy (i.e., for every k>0).")
+        fowl:tptp_annotation 
+        :SACk 
+        "fof(sac_k_closure, axiom, (
+![C]: (isFromHierarchy(C, :_sac)
+ => exists([CoC]: (isClassOfComplementsFor(CoC, C) & isEqualTo(CoC, C))))))."
+    )
+)

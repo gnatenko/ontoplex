@@ -1,0 +1,72 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+# Declaration of new properties to formalize communication complexity classes based on the text.
+Declaration(ObjectProperty(:isKPlayerCommunicationVersionOf))
+SubObjectPropertyOf(:isKPlayerCommunicationVersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isKPlayerCommunicationVersionOf "Expresses that a class is the k-player number-on-forehead (NOF) communication complexity version of a Turing machine complexity class.")
+
+Declaration(ObjectProperty(:isMultiPlayerVersionOf))
+SubObjectPropertyOf(:isMultiPlayerVersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isMultiPlayerVersionOf "Expresses that a class is a multi-player (k>2) version of a (presumably 2-player) class.")
+
+
+# Declarations of individuals
+Declaration(NamedIndividual(:BPP_k[power]cc))
+ClassAssertion(:Class :BPP_k[power]cc)
+AnnotationAssertion(rdfs:comment :BPP_k[power]cc "BPP^cc in NOF model, k players")
+
+Declaration(NamedIndividual(:BPP[power]cc))
+ClassAssertion(:Class :BPP[power]cc)
+
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+
+Declaration(NamedIndividual(:P_k[power]cc))
+ClassAssertion(:Class :P_k[power]cc)
+
+Declaration(NamedIndividual(:P[power]cc))
+ClassAssertion(:Class :P[power]cc)
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+Declaration(NamedIndividual(:NP_k[power]cc))
+ClassAssertion(:Class :NP_k[power]cc)
+
+
+# --- Formalization of the text ---
+
+# "Has the same relation to BPP[power]cc and BPP as P_k[power]cc does to P[power]cc and P."
+# This is captured by asserting the analogous relations for the BPP-family of classes.
+# The relation between BPP_k[power]cc and BPP is analogous to that between P_k[power]cc and P.
+ObjectPropertyAssertion(:isKPlayerCommunicationVersionOf :BPP_k[power]cc :BPP)
+
+# The relation between BPP_k[power]cc and BPP[power]cc is analogous to that between P_k[power]cc and P[power]cc.
+ObjectPropertyAssertion(:isMultiPlayerVersionOf :BPP_k[power]cc :BPP[power]cc)
+
+# Analogous relations for the P-family, serving as the basis for the definition.
+ObjectPropertyAssertion(:isKPlayerCommunicationVersionOf :P_k[power]cc :P)
+ObjectPropertyAssertion(:isMultiPlayerVersionOf :P_k[power]cc :P[power]cc)
+
+
+# Relationships strongly implied by the naming conventions, providing context for the analogy.
+# BPP is the bounded-probability version of P.
+ObjectPropertyAssertion(:extendsByBoundedProbability :BPP :P)
+# BPP[power]cc is the bounded-probability version of P[power]cc.
+ObjectPropertyAssertion(:extendsByBoundedProbability :BPP[power]cc :P[power]cc)
+# BPP_k[power]cc is the bounded-probability version of P_k[power]cc.
+ObjectPropertyAssertion(:extendsByBoundedProbability :BPP_k[power]cc :P_k[power]cc)
+
+
+# "NP_k[power]cc is not contained in BPP_k[power]cc for k[bslash]le(1-[bslash]delta)[bslash]cdot[bslash]log n players, for any constant [bslash]delta>0 {{zcite|DP08}}."
+# The core fact is the non-containment. The condition on 'k' is added as a comment annotation.
+AnnotationAssertion(
+    Annotation(:reference "DP08")
+    Annotation(:comment "This is asserted to hold for k <= (1-delta)*log(n) players, for any constant delta > 0.")
+    :isNotSubClassOf :NP_k[power]cc :BPP_k[power]cc
+)
+
+)

@@ -1,0 +1,70 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   New Entities
+############################
+
+# New class to represent nonuniform complexity classes directly
+Declaration(Class(:NonuniformClass))
+AnnotationAssertion(rdfs:comment :NonuniformClass "A class of problems defined by a nonuniform model of computation, e.g., circuits of a certain size, where a different machine/circuit is allowed for each input length.")
+SubClassOf(:NonuniformClass :Class)
+
+# New property for definitions based on Valiant's algebraic complexity model
+Declaration(ObjectProperty(:hasValiantComplexityBound))
+AnnotationAssertion(rdfs:comment :hasValiantComplexityBound "A defining relation for Valiant's algebraic complexity classes. :hasValiantComplexityBound(C, B) means that for the family of polynomials defining class C, the number of arithmetic operations needed to compute them is bounded by a function in B.")
+SubObjectPropertyOf(:hasValiantComplexityBound :definitionRelation)
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:VP_k))
+Declaration(NamedIndividual(:VNP_k))
+Declaration(NamedIndividual(:VQP_k))
+Declaration(NamedIndividual(:VNC_k))
+Declaration(NamedIndividual(:P_C))
+Declaration(NamedIndividual(:P_R))
+Declaration(NamedIndividual(:Poly))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :VP_k)
+ClassAssertion(:Class :VNP_k)
+ClassAssertion(:Class :VQP_k)
+ClassAssertion(:Class :VNC_k)
+ClassAssertion(:Class :P_C)
+ClassAssertion(:Class :P_R)
+ClassAssertion(:Bound :Poly)
+
+############################
+#   Facts about VP_k
+############################
+
+# Declaration and description of VP_k
+AnnotationAssertion(rdfs:label :VP_k "VP_k")
+AnnotationAssertion(rdfs:comment :VP_k "The class of efficiently-solvable problems in Valiant's algebraic complexity theory. More formally, the input consists of constants c_1,...,c_m and indeterminates X_1,...,X_n over a base field k (for instance, the complex numbers or Z_2). The desired output is a collection of polynomials over the X_i's. The complexity is the minimum number of pairwise additions, subtractions, and multiplications needed by a straight-line program to produce these polynomials.")
+AnnotationAssertion(rdfs:comment :VP_k "VP_k is the class of problems whose complexity is polynomial in n. (Hence, VP_k is a nonuniform class, in contrast to P_C and P_R.)")
+# Source references
+AnnotationAssertion(Annotation(:reference "Val79b") rdfs:comment :VP_k "Originated in [Val79b].")
+AnnotationAssertion(Annotation(:reference "Bur00") rdfs:comment :VP_k "See [Bur00] for more information.")
+
+# VP_k is the class of problems whose complexity is polynomial in n.
+ObjectPropertyAssertion(:hasValiantComplexityBound :VP_k :Poly)
+
+# Hence, VP_k is a nonuniform class
+ClassAssertion(:NonuniformClass :VP_k)
+
+# Contained in VNP_k and VQP_k
+ObjectPropertyAssertion(:isSubClassOf :VP_k :VNP_k)
+ObjectPropertyAssertion(:isSubClassOf :VP_k :VQP_k)
+
+# ... and contains VNC_k
+ObjectPropertyAssertion(:isSubClassOf :VNC_k :VP_k)
+
+)

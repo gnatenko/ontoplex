@@ -1,0 +1,65 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:NP_k[power]cc))
+Declaration(NamedIndividual(:NP[power]cc))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:P_k[power]cc))
+Declaration(NamedIndividual(:P[power]cc))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:BPP_k[power]cc))
+Declaration(NamedIndividual(:RP_k[power]cc))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :NP_k[power]cc)
+ClassAssertion(:Class :NP[power]cc)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :P_k[power]cc)
+ClassAssertion(:Class :P[power]cc)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :BPP_k[power]cc)
+ClassAssertion(:Class :RP_k[power]cc)
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :NP_k[power]cc "NP_k[power]cc")
+AnnotationAssertion(rdfs:comment :NP_k[power]cc "The class NP[power]cc in the Number-on-Forehead (NOF) communication complexity model with k players.")
+AnnotationAssertion(rdfs:comment :NP_k[power]cc "The relation of NP_k[power]cc to NP[power]cc and NP is analogous to the relation of P_k[power]cc to P[power]cc and P.")
+AnnotationAssertion(:zoo/head :NP_k[power]cc "NP_k^cc: NP^cc in NOF model, k players")
+AnnotationAssertion(:zoo/body :NP_k[power]cc "Has the same relation to NP^cc and NP as P_k^cc does to P^cc and {{zcls|p|p}}.
+NP_k^cc is not contained in BPP_k^cc for k\le(1-\delta)\cdot\log n players, for any constant \delta>0.
+As a result, NP_k^cc is not equal to RP_k^cc under the same conditions {{zcite|DP08}}.")
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This holds for k <= (1-delta)*log(n) players, for any constant delta > 0.")
+    :isNotSubClassOf :NP_k[power]cc :BPP_k[power]cc
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "DP08")
+    Annotation(rdfs:comment "A result of NP_k[power]cc not being contained in BPP_k[power]cc. This holds under the same conditions: for k <= (1-delta)*log(n) players, for any constant delta > 0.")
+    :isNotSubClassOf :NP_k[power]cc :RP_k[power]cc
+)
+
+AnnotationAssertion(
+    Annotation(:reference "DP08")
+    Annotation(rdfs:comment "A result of NP_k[power]cc not being contained in BPP_k[power]cc. This holds under the same conditions: for k <= (1-delta)*log(n) players, for any constant delta > 0.")
+    fowl:tptp_annotation 
+    :NP_k[power]cc 
+    "fof(np_k_cc_neq_rp_k_cc, axiom, ($true)). % The source states that NP_k[power]cc is not equal to RP_k[power]cc. This implies that either NP_k[power]cc is not a subclass of RP_k[power]cc, or RP_k[power]cc is not a subclass of NP_k[power]cc. The context (NP_k[power]cc is not in BPP_k[power]cc) implies the former."
+)
+
+)

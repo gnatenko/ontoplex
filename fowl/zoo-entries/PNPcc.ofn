@@ -1,0 +1,56 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Declaration of Class Individuals
+Declaration(NamedIndividual(:P[power]NPcc))
+Declaration(NamedIndividual(:PP[power]cc))
+Declaration(NamedIndividual(:BPP[power]cc))
+Declaration(NamedIndividual(:UPostBPP[power]cc))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :P[power]NPcc)
+AnnotationAssertion(rdfs:comment :P[power]NPcc "The communication complexity version of the class P[power]NP.")
+AnnotationAssertion(:zoo/head :P[power]NPcc "P^NPcc: Communication Complexity P^NP")
+AnnotationAssertion(:zoo/body :P[power]NPcc "Not contained in PP^cc [BVW07].\nDoes not contain BPP^cc if partial functions are allowed [PPS14].\nContained in UPostBPP^cc.")
+
+ClassAssertion(:Class :PP[power]cc)
+ClassAssertion(:Class :BPP[power]cc)
+ClassAssertion(:Class :UPostBPP[power]cc)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# P[power]NPcc is not contained in PP[power]cc [BVW07].
+ObjectPropertyAssertion(
+    Annotation(:reference "BVW07")
+    :isNotSubClassOf :P[power]NPcc :PP[power]cc
+)
+
+# P[power]NPcc does not contain BPP[power]cc if partial functions are allowed [PPS14].
+ObjectPropertyAssertion(
+    Annotation(:reference "PPS14")
+    Annotation(:comment "This relation holds under the condition that partial functions are allowed.")
+    Annotation(fowl:tptp_annotation "fof(axiom, axiom, (allows_partial_functions => isNotSubClassOf('ontoplex#BPP[power]cc', 'ontoplex#P[power]NPcc'))).")
+    :isNotSubClassOf :BPP[power]cc :P[power]NPcc
+)
+
+# P[power]NPcc is contained in UPostBPP[power]cc.
+ObjectPropertyAssertion(
+    :isSubClassOf :P[power]NPcc :UPostBPP[power]cc
+)
+
+)

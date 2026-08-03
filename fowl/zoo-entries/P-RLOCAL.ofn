@@ -1,0 +1,23 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:P-RLOCAL))
+ClassAssertion(:Class :P-RLOCAL)
+AnnotationAssertion(:zoo/head :P-RLOCAL "P-RLOCAL: Polylogarithmic rounds in the Randomized LOCAL model")
+AnnotationAssertion(rdfs:comment :P-RLOCAL "The family of locally checkable problems that can be solved by randomized algorithms in poly(log n) rounds of the LOCAL model of computation on an n node graph. The same as P-LOCAL, except now the vertices may use randomness in the messages they send and their final output, and must give a valid output with probability at least 1 - 1/n.")
+
+Declaration(NamedIndividual(:P-LOCAL))
+ClassAssertion(:Class :P-LOCAL)
+AnnotationAssertion(rdfs:comment :P-LOCAL "The family of locally checkable problems that can be solved by deterministic algorithms in poly(log n) rounds of the LOCAL model of computation on an n node graph. It is the deterministic counterpart to P-RLOCAL.")
+
+ObjectPropertyAssertion(:extendsByBoundedProbability :P-RLOCAL :P-LOCAL)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[RG20]")
+    :isEqualTo :P-RLOCAL :P-LOCAL
+)
+
+)

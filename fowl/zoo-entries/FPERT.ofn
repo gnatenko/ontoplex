@@ -1,0 +1,73 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(Class(:Class))
+Declaration(AnnotationProperty(:comment))
+Declaration(AnnotationProperty(:reference))
+Declaration(AnnotationProperty(fowl:tptp_annotation))
+
+Declaration(NamedIndividual(:FPERT))
+Declaration(NamedIndividual(:FERT))
+Declaration(NamedIndividual(:FPT))
+Declaration(NamedIndividual(:para-NP-power-PP))
+
+############################
+#   FPERT
+############################
+
+AnnotationAssertion(
+    Annotation(:reference "KW15")
+    Annotation(:comment "FPERT is formally defined as the class of decision problems of the form (x, k1, k2), decidable in time f1(k1) * p(|x|) by a probabilistic Turing Machine such that if the answer is yes, the probability of acceptance is at least 1/2 + min(f2(k2),1/|x|^c), and if the answer is no, the probability of acceptance is at most 1/2. Here, f1 and f2 are arbitrary functions (f2 from the reals to <0,1/2]) and p is a polynomial.")
+    fowl:tptp_annotation
+    :FPERT
+    "fof(fpert_definition, axiom, (
+![L]: (isMemberOf(L, :FPERT)
+ <=> (?[F1, F2, P, C]: (is_function(F1) & is_function(F2) & is_polynomial(P) & is_constant(C) & has_ptm_decider_with_time_bound(L, f(K1,X) = F1(K1)*P(size(X))) & (
+![X,K1,K2]: (is_instance(X,K1,K2,L)
+ => ((is_yes(X,K1,K2,L) => (acceptance_prob(X,K1,K2,L) >= 0.5 + min(F2(K2), 1/(size(X)[power]C)))) & (is_no(X,K1,K2,L) => (acceptance_prob(X,K1,K2,L) <= 0.5)))))))))))."
+)
+ClassAssertion(:Class :FPERT)
+
+AnnotationAssertion(:comment :FPERT "Fixed Parameter and Error Randomized Time. FPERT is a parameterized complexity class.")
+
+############################
+#   FERT
+############################
+
+ClassAssertion(:Class :FERT)
+AnnotationAssertion(:comment :FERT "FERT is a parameterized complexity class.")
+
+
+############################
+#   FPT
+############################
+
+ClassAssertion(:Class :FPT)
+
+############################
+#   para-NP[power]PP
+############################
+
+ClassAssertion(:Class :para-NP-power-PP)
+
+
+############################
+#   Relationships
+############################
+
+# Contains FERT
+ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FERT :FPERT)
+
+# Contains FPT
+ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FPT :FPERT)
+
+# Is contained in para-NP^PP
+ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FPERT :para-NP-power-PP)
+
+)

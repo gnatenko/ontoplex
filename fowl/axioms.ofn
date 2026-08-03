@@ -1,160 +1,67 @@
 Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 
 Ontology(
 Declaration(Class(:AbstractEntity))
-AnnotationAssertion(:comment :AbstractEntity "The type of abstract objects used for reification and similar purposes. Their names usually start with an _underscore")
-
 Declaration(Class(:Bound))
-AnnotationAssertion(:comment :Bound "The type of classes of functions N --> N, e.g. Poly : Bound represents the class of polynomials")
-
 Declaration(Class(:Class))
-AnnotationAssertion(:comment :Class "Complexity classes")
-
 Declaration(Class(:Class.Relative))
-AnnotationAssertion(:comment :Class.Relative "A technical sybtype of type :Class used to mark classes that are defined as relative to oracles, e.g. P[power][sharp]P")
-
 Declaration(Class(:Hierarchy))
-AnnotationAssertion(:comment :Hierarchy "Abstract objects representing hierarchies, e.g. _ph for the polynomial hierarchy. Note that _ph is different from PH, which is the union of classes in _ph, and has type :Class")
-
 Declaration(Class(:LevelOfHierarchy))
-AnnotationAssertion(:comment :LevelOfHierarchy "Abstract objects representing the levels of hierarchies")
-
 Declaration(Class(:Oracle))
-AnnotationAssertion(:comment :Oracle "A technical subtype of type :Problem used to mark problems that are defined in the literature with a purpose to serve as oracles")
-
 Declaration(Class(:Problem))
-AnnotationAssertion(:comment :Problem "Decision problems")
-
 Declaration(ObjectProperty(:AbstractRelation))
-AnnotationAssertion(:comment :AbstractRelation "Relations whose domain and/or range is :AbstractEntity")
-
 Declaration(ObjectProperty(:SpaceHierarchy))
-AnnotationAssertion(:comment :SpaceHierarchy "A technical relation used for the Space Hierarchy theorem. Do not use in data!")
-
 Declaration(ObjectProperty(:TimeHierarchy))
-AnnotationAssertion(:comment :TimeHierarchy "A technical relation used for the Time Hierarchy theorem. Do not use in data!")
-
 Declaration(ObjectProperty(:bpTime))
-AnnotationAssertion(:comment :bpTime "A defining relation standing for BPTIME. E.g. :BPP is defined as :bpTime(:BPP, :Poly)")
-
 Declaration(ObjectProperty(:dSpace))
-AnnotationAssertion(:comment :dSpace "A defining relation standing for DSPACE. E.g. :PSpace is defined as :dSpace(:PSpace, :Poly)")
-
 Declaration(ObjectProperty(:dTime))
-AnnotationAssertion(:comment :dTime "A defining relation standing for DTIME. E.g. :P is defined as :dTime(:P, :Poly)")
-
 Declaration(ObjectProperty(:definitionRelation))
-AnnotationAssertion(:comment :definitionRelation "Relations used for representing class definitions")
-
 Declaration(ObjectProperty(:extends))
-AnnotationAssertion(:comment :extends "Relations used to express that the definition of the source class is obtained by extending (by additional computational power) the definition of the target class")
-
 Declaration(ObjectProperty(:extendsByAdvice))
-AnnotationAssertion(:comment :extendsByAdvice "Relations used to express that the source class is a nonuniform version of the target class")
-
 Declaration(ObjectProperty(:extendsByAdvice_logarithmic))
-AnnotationAssertion(:comment :extendsByAdvice_logarithmic "Expresses the relation that is e.g. between :P/log and :P")
-
 Declaration(ObjectProperty(:extendsByAdvice_polynomial))
-AnnotationAssertion(:comment :extendsByAdvice_polynomial "Expresses the relation that is e.g. between :P/poly and :P")
-
 Declaration(ObjectProperty(:extendsByBoundedProbability))
-AnnotationAssertion(:comment :extendsByBoundedProbability "Expresses the relation that is e.g. between :BPP and :P")
-
 Declaration(ObjectProperty(:extendsByNondeterminism))
-AnnotationAssertion(:comment :extendsByNondeterminism "Expresses the relation that is e.g. between :NP and :P")
-
 Declaration(ObjectProperty(:extendsByRandomness))
-AnnotationAssertion(:comment :extendsByRandomness "Expresses the relation that is e.g. between :RP and :P")
-
 Declaration(ObjectProperty(:hasBase))
-AnnotationAssertion(:comment :hasBase "Expresses the relation between the relativesed class and the base class")
-
 Declaration(ObjectProperty(:hasPower))
-AnnotationAssertion(:comment :hasPower "Expresses the relation between the relativised class and the oracle")
-
 Declaration(ObjectProperty(:isClassOfComplementsFor))
-AnnotationAssertion(:comment :isClassOfComplementsFor "Expresses the relation that is e.g. between :coNP and :NP")
-
 Declaration(ObjectProperty(:isEqualTo))
-AnnotationAssertion(:comment :isEqualTo "Says that the source class is equal (as a set of decision problems) to the target class")
-
 Declaration(ObjectProperty(:isFromHierarchy))
-AnnotationAssertion(:comment :isFromHierarchy "Expresses that a class makes part of a hierarchy, e.g. :isFromHierarchy(Sigma^p_2, +ph)")
-
 Declaration(ObjectProperty(:isFunctionVersionOf))
-AnnotationAssertion(:comment :isFunctionVersionOf "Expresses the relation that is between e.g. :FP and :P")
-
 Declaration(ObjectProperty(:isHardFor))
-AnnotationAssertion(:comment :isHardFor "Says that a problem is hard for a class")
-
 Declaration(ObjectProperty(:isHardFor_wrtLogSpaceReductions))
-AnnotationAssertion(:comment :isHardFor_wrtLogSpaceReductions "Says that a problem is hard for a class w.r.t. reductions computable in logarithmic space")
-
 Declaration(ObjectProperty(:isHardFor_wrtPolyTimeReductions))
-AnnotationAssertion(:comment :isHardFor_wrtPolyTimeReductions "Says that a problem is hard for a class w.r.t. reductions computable in polynomial time")
-
 Declaration(ObjectProperty(:isLevelOf))
-AnnotationAssertion(:comment :isLevelOf "An abstract relation between an object representing a level of a hierarchy and the object standing for that hierarchy")
-
 Declaration(ObjectProperty(:isMemberOf))
-AnnotationAssertion(:comment :isMemberOf "Says that a problem is a member of a class")
-
 Declaration(ObjectProperty(:isNextLevel))
-AnnotationAssertion(:comment :isNextLevel "An abstract relation pointing from an object standing for a level of a hierarchy to that standing for the next level")
-
 Declaration(ObjectProperty(:isNotSubClassOf))
-AnnotationAssertion(:comment :isNotSubClassOf "Says that the source class is _not_ a subset of the target class")
-
 Declaration(ObjectProperty(:isOnLevel))
-AnnotationAssertion(:comment :isOnLevel "An abstract relation saying that a class belongs to a level [of a hierarchy]")
-
 Declaration(ObjectProperty(:isParityVersionOf))
-AnnotationAssertion(:comment :isParityVersionOf "Expresses the relation that is e.g. between [plus]P and P")
-
 Declaration(ObjectProperty(:isReducibleTo))
-AnnotationAssertion(:comment :isReducibleTo "Says that the source problem is reducible to the target problem")
-
 Declaration(ObjectProperty(:isReducibleTo_inLogSpace))
-AnnotationAssertion(:comment :isReducibleTo_inLogSpace "Says that the source problem is reducible to the target problem in logarithmic space")
-
 Declaration(ObjectProperty(:isReducibleTo_inPolyTime))
-AnnotationAssertion(:comment :isReducibleTo_inPolyTime "Says that the source problem is reducible to the target problem in polynomial time")
-
 Declaration(ObjectProperty(:isStrictSubClassOf))
-AnnotationAssertion(:comment :isStrictSubClassOf "Sats that the source class is a strict subset of the target class")
-
 Declaration(ObjectProperty(:isSubClassOf))
-AnnotationAssertion(:comment :isSubClassOf "Says that the source class is a subset of the target class")
-
 Declaration(ObjectProperty(:isUnionOf))
-AnnotationAssertion(:comment :isUnionOf "An abstract relation between a class that is a union of all classes in a certain hierarchy and the object standing for that hierarchy, e.g. :isUnionOf(:PH, :_ph)")
-
 Declaration(ObjectProperty(:lessless))
-AnnotationAssertion(:comment :lessless "A relation between classes of functions N --> N, :lessless(F, G) means that for every function f from F there is a function g from G such that (f log f) is o(g)")
-
 Declaration(ObjectProperty(:modifierRelation))
-
-AnnotationAssertion(:comment :modifierRelation "Relations used to express that the definition of the source class is obtained by a modification of the definition of the target class, e.g. going from :P to :[sharp]P")
-
 Declaration(ObjectProperty(:nSpace))
-AnnotationAssertion(:comment :nSpace "A defining relation standing for NSPACE. E.g. :NL can be defined as :nSpace(:NL, :Log)")
-
 Declaration(ObjectProperty(:nTime))
-AnnotationAssertion(:comment :nTime "A defining relation standing for NSPACE. E.g. :NP can be defined as :nTime(:NP, :Poly)")
-
 Declaration(ObjectProperty(:rTime))
-AnnotationAssertion(:comment :rTime "A defining relation standing for RTIME. E.g. :RP can be defined as :rTime(:RP, :Poly)")
-
-Declaration(AnnotationProperty(:zoo/body))
-Declaration(AnnotationProperty(:zoo/head))
-
+Declaration(AnnotationProperty(fowl:tptp_annotation))
+Declaration(AnnotationProperty(:comment))
 Declaration(AnnotationProperty(:hypothesis))
 Declaration(AnnotationProperty(:reference))
-Declaration(AnnotationProperty(fowl:tptp_annotation))
+Declaration(AnnotationProperty(<ontoplex/zoo/body>))
+Declaration(AnnotationProperty(<ontoplex/zoo/head>))
 
 ############################
 #   Object Properties
@@ -162,31 +69,48 @@ Declaration(AnnotationProperty(fowl:tptp_annotation))
 
 # Object Property: :AbstractRelation (:AbstractRelation)
 
+AnnotationAssertion(:comment :AbstractRelation "Relations whose domain and/or range is :AbstractEntity")
+
 # Object Property: :SpaceHierarchy (:SpaceHierarchy)
 
+AnnotationAssertion(:comment :SpaceHierarchy "A technical relation used for the Space Hierarchy theorem. Do not use in data!")
 SubObjectPropertyOf(:SpaceHierarchy :isStrictSubClassOf)
 
 # Object Property: :TimeHierarchy (:TimeHierarchy)
 
+AnnotationAssertion(:comment :TimeHierarchy "A technical relation used for the Time Hierarchy theorem. Do not use in data!")
 SubObjectPropertyOf(:TimeHierarchy :isStrictSubClassOf)
 
 # Object Property: :bpTime (:bpTime)
 
+AnnotationAssertion(:comment :bpTime "A defining relation standing for BPTIME. E.g. :BPP is defined as :bpTime(:BPP, :Poly)")
 SubObjectPropertyOf(:bpTime :definitionRelation)
 FunctionalObjectProperty(:bpTime)
+AsymmetricObjectProperty(:bpTime)
+IrreflexiveObjectProperty(:bpTime)
+ObjectPropertyDomain(:bpTime :Class)
 
 # Object Property: :dSpace (:dSpace)
 
+AnnotationAssertion(:comment :dSpace "A defining relation standing for DSPACE. E.g. :PSpace is defined as :dSpace(:PSpace, :Poly)")
 SubObjectPropertyOf(:dSpace :definitionRelation)
 FunctionalObjectProperty(:dSpace)
+AsymmetricObjectProperty(:dSpace)
+IrreflexiveObjectProperty(:dSpace)
 
 # Object Property: :dTime (:dTime)
 
+AnnotationAssertion(:comment :dTime "A defining relation standing for DTIME. E.g. :P is defined as :dTime(:P, :Poly)")
 SubObjectPropertyOf(:dTime :definitionRelation)
 FunctionalObjectProperty(:dTime)
+AsymmetricObjectProperty(:dTime)
+IrreflexiveObjectProperty(:dTime)
 
 # Object Property: :definitionRelation (:definitionRelation)
 
+AnnotationAssertion(:comment :definitionRelation "Relations used for representing class definitions")
+AsymmetricObjectProperty(:definitionRelation)
+IrreflexiveObjectProperty(:definitionRelation)
 ObjectPropertyDomain(:definitionRelation :Class)
 ObjectPropertyRange(:definitionRelation :Bound)
 
@@ -194,52 +118,72 @@ ObjectPropertyRange(:definitionRelation :Bound)
 
 AnnotationAssertion(fowl:tptp_annotation :extends "![X, Y]:(~ ('extends'(X, Y) & 'extends'(Y, X) ) )")
 AnnotationAssertion(fowl:tptp_annotation :extends "![X]:(~ 'extends'(X, X))")
+AnnotationAssertion(:comment :extends "Relations used to express that the definition of the source class is obtained by extending (by additional computational power) the definition of the target class")
 SubObjectPropertyOf(:extends :isSubClassOf)
 SubObjectPropertyOf(:extends :modifierRelation)
+FunctionalObjectProperty(:extends)
+AsymmetricObjectProperty(:extends)
+IrreflexiveObjectProperty(:extends)
 
 # Object Property: :extendsByAdvice (:extendsByAdvice)
 
+AnnotationAssertion(:comment :extendsByAdvice "Relations used to express that the source class is a nonuniform version of the target class")
 SubObjectPropertyOf(:extendsByAdvice :extends)
 
 # Object Property: :extendsByAdvice_logarithmic (:extendsByAdvice_logarithmic)
 
+AnnotationAssertion(:comment :extendsByAdvice_logarithmic "Expresses the relation that is e.g. between :P/log and :P")
+SubObjectPropertyOf(:extendsByAdvice_logarithmic :extends)
 SubObjectPropertyOf(:extendsByAdvice_logarithmic :extendsByAdvice_polynomial)
 FunctionalObjectProperty(:extendsByAdvice_logarithmic)
 IrreflexiveObjectProperty(:extendsByAdvice_logarithmic)
 
 # Object Property: :extendsByAdvice_polynomial (:extendsByAdvice_polynomial)
 
+AnnotationAssertion(:comment :extendsByAdvice_polynomial "Expresses the relation that is e.g. between :P/poly and :P")
+SubObjectPropertyOf(:extendsByAdvice_polynomial :extends)
 SubObjectPropertyOf(:extendsByAdvice_polynomial :extendsByAdvice)
 
 # Object Property: :extendsByBoundedProbability (:extendsByBoundedProbability)
 
+AnnotationAssertion(:comment :extendsByBoundedProbability "Expresses the relation that is e.g. between :BPP and :P")
 SubObjectPropertyOf(:extendsByBoundedProbability :extends)
 
 # Object Property: :extendsByNondeterminism (:extendsByNondeterminism)
 
+AnnotationAssertion(:comment :extendsByNondeterminism "Expresses the relation that is e.g. between :NP and :P")
 SubObjectPropertyOf(:extendsByNondeterminism :extends)
 
 # Object Property: :extendsByRandomness (:extendsByRandomness)
 
+AnnotationAssertion(:comment :extendsByRandomness "Expresses the relation that is e.g. between :RP and :P")
 SubObjectPropertyOf(:extendsByRandomness :extends)
 
 # Object Property: :hasBase (:hasBase)
 
+AnnotationAssertion(:comment :hasBase "Expresses the relation between the relativesed class and the base class")
 SubObjectPropertyOf(:hasBase ObjectInverseOf(:isSubClassOf))
 FunctionalObjectProperty(:hasBase)
 AsymmetricObjectProperty(:hasBase)
 IrreflexiveObjectProperty(:hasBase)
+ObjectPropertyDomain(:hasBase :Class)
 ObjectPropertyDomain(:hasBase :Class.Relative)
 ObjectPropertyRange(:hasBase :Class)
 
 # Object Property: :hasPower (:hasPower)
 
+AnnotationAssertion(:comment :hasPower "Expresses the relation between the relativised class and the oracle")
 FunctionalObjectProperty(:hasPower)
+AsymmetricObjectProperty(:hasPower)
+IrreflexiveObjectProperty(:hasPower)
+ObjectPropertyDomain(:hasPower :Class)
 ObjectPropertyDomain(:hasPower :Class.Relative)
 ObjectPropertyRange(:hasPower :Oracle)
+ObjectPropertyRange(:hasPower :Problem)
 
 # Object Property: :isClassOfComplementsFor (:isClassOfComplementsFor)
 
+AnnotationAssertion(:comment :isClassOfComplementsFor "Expresses the relation that is e.g. between :coNP and :NP")
 SubObjectPropertyOf(:isClassOfComplementsFor :modifierRelation)
 FunctionalObjectProperty(:isClassOfComplementsFor)
 InverseFunctionalObjectProperty(:isClassOfComplementsFor)
@@ -247,19 +191,26 @@ SymmetricObjectProperty(:isClassOfComplementsFor)
 
 # Object Property: :isEqualTo (:isEqualTo)
 
+AnnotationAssertion(:comment :isEqualTo "Says that the source class is equal (as a set of decision problems) to the target class")
 SubObjectPropertyOf(:isEqualTo :isSubClassOf)
 SubObjectPropertyOf(:isEqualTo ObjectInverseOf(:isSubClassOf))
 SymmetricObjectProperty(:isEqualTo)
 TransitiveObjectProperty(:isEqualTo)
+ReflexiveObjectProperty(:isEqualTo)
 
 # Object Property: :isFromHierarchy (:isFromHierarchy)
 
+AnnotationAssertion(:comment :isFromHierarchy "Expresses that a class makes part of a hierarchy, e.g. :isFromHierarchy(Sigma^p_2, +ph)")
 SubObjectPropertyOf(:isFromHierarchy :AbstractRelation)
+FunctionalObjectProperty(:isFromHierarchy)
+AsymmetricObjectProperty(:isFromHierarchy)
+IrreflexiveObjectProperty(:isFromHierarchy)
 ObjectPropertyDomain(:isFromHierarchy :Class)
 ObjectPropertyRange(:isFromHierarchy :Hierarchy)
 
 # Object Property: :isFunctionVersionOf (:isFunctionVersionOf)
 
+AnnotationAssertion(:comment :isFunctionVersionOf "Expresses the relation that is between e.g. :FP and :P")
 SubObjectPropertyOf(:isFunctionVersionOf :modifierRelation)
 FunctionalObjectProperty(:isFunctionVersionOf)
 InverseFunctionalObjectProperty(:isFunctionVersionOf)
@@ -268,30 +219,47 @@ IrreflexiveObjectProperty(:isFunctionVersionOf)
 
 # Object Property: :isHardFor (:isHardFor)
 
+AnnotationAssertion(:comment :isHardFor "Says that a problem is hard for a class")
+AsymmetricObjectProperty(:isHardFor)
+IrreflexiveObjectProperty(:isHardFor)
 ObjectPropertyDomain(:isHardFor :Problem)
 ObjectPropertyRange(:isHardFor :Class)
 
 # Object Property: :isHardFor_wrtLogSpaceReductions (:isHardFor_wrtLogSpaceReductions)
 
+AnnotationAssertion(:comment :isHardFor_wrtLogSpaceReductions "Says that a problem is hard for a class w.r.t. reductions computable in logarithmic space")
 SubObjectPropertyOf(:isHardFor_wrtLogSpaceReductions :isHardFor_wrtPolyTimeReductions)
+AsymmetricObjectProperty(:isHardFor_wrtLogSpaceReductions)
+IrreflexiveObjectProperty(:isHardFor_wrtLogSpaceReductions)
 
 # Object Property: :isHardFor_wrtPolyTimeReductions (:isHardFor_wrtPolyTimeReductions)
 
+AnnotationAssertion(:comment :isHardFor_wrtPolyTimeReductions "Says that a problem is hard for a class w.r.t. reductions computable in polynomial time")
 SubObjectPropertyOf(:isHardFor_wrtPolyTimeReductions :isHardFor)
+AsymmetricObjectProperty(:isHardFor_wrtPolyTimeReductions)
+IrreflexiveObjectProperty(:isHardFor_wrtPolyTimeReductions)
 
 # Object Property: :isLevelOf (:isLevelOf)
 
+AnnotationAssertion(:comment :isLevelOf "An abstract relation between an object representing a level of a hierarchy and the object standing for that hierarchy")
 SubObjectPropertyOf(:isLevelOf :AbstractRelation)
+FunctionalObjectProperty(:isLevelOf)
+AsymmetricObjectProperty(:isLevelOf)
+IrreflexiveObjectProperty(:isLevelOf)
 ObjectPropertyDomain(:isLevelOf :LevelOfHierarchy)
 ObjectPropertyRange(:isLevelOf :Hierarchy)
 
 # Object Property: :isMemberOf (:isMemberOf)
 
+AnnotationAssertion(:comment :isMemberOf "Says that a problem is a member of a class")
+AsymmetricObjectProperty(:isMemberOf)
+IrreflexiveObjectProperty(:isMemberOf)
 ObjectPropertyDomain(:isMemberOf :Problem)
 ObjectPropertyRange(:isMemberOf :Class)
 
 # Object Property: :isNextLevel (:isNextLevel)
 
+AnnotationAssertion(:comment :isNextLevel "An abstract relation pointing from an object standing for a level of a hierarchy to that standing for the next level")
 SubObjectPropertyOf(:isNextLevel :AbstractRelation)
 FunctionalObjectProperty(:isNextLevel)
 InverseFunctionalObjectProperty(:isNextLevel)
@@ -305,18 +273,25 @@ ObjectPropertyRange(:isNextLevel :LevelOfHierarchy)
 AnnotationAssertion(rdfs:comment :isNotSubClassOf "![X, Y]:('isNotSubClassOf'(X, Y) <=> ~ 'isSubClassOf'(X, Y))")
 AnnotationAssertion(fowl:tptp_annotation :isNotSubClassOf "![X, Y]:(~ ( 'isSubClassOf'(X, Y) & 'isNotSubClassOf'(X, Y) ) )")
 AnnotationAssertion(fowl:tptp_annotation :isNotSubClassOf "![X] : (~ 'isNotSubClassOf'(X, X) )")
+AnnotationAssertion(:comment :isNotSubClassOf "Says that the source class is _not_ a subset of the target class")
+IrreflexiveObjectProperty(:isNotSubClassOf)
 ObjectPropertyDomain(:isNotSubClassOf :Class)
 ObjectPropertyRange(:isNotSubClassOf :Class)
 
 # Object Property: :isOnLevel (:isOnLevel)
 
+AnnotationAssertion(:comment :isOnLevel "An abstract relation saying that a class belongs to a level [of a hierarchy]")
 SubObjectPropertyOf(:isOnLevel :AbstractRelation)
+SubObjectPropertyOf(:isOnLevel :isLevelOf)
 FunctionalObjectProperty(:isOnLevel)
+AsymmetricObjectProperty(:isOnLevel)
+IrreflexiveObjectProperty(:isOnLevel)
 ObjectPropertyDomain(:isOnLevel :Class)
 ObjectPropertyRange(:isOnLevel :LevelOfHierarchy)
 
 # Object Property: :isParityVersionOf (:isParityVersionOf)
 
+AnnotationAssertion(:comment :isParityVersionOf "Expresses the relation that is e.g. between [plus]P and P")
 SubObjectPropertyOf(:isParityVersionOf :modifierRelation)
 FunctionalObjectProperty(:isParityVersionOf)
 InverseFunctionalObjectProperty(:isParityVersionOf)
@@ -325,17 +300,20 @@ IrreflexiveObjectProperty(:isParityVersionOf)
 
 # Object Property: :isReducibleTo (:isReducibleTo)
 
+AnnotationAssertion(:comment :isReducibleTo "Says that the source problem is reducible to the target problem")
 TransitiveObjectProperty(:isReducibleTo)
 ObjectPropertyDomain(:isReducibleTo :Problem)
 ObjectPropertyRange(:isReducibleTo :Problem)
 
 # Object Property: :isReducibleTo_inLogSpace (:isReducibleTo_inLogSpace)
 
+AnnotationAssertion(:comment :isReducibleTo_inLogSpace "Says that the source problem is reducible to the target problem in logarithmic space")
 SubObjectPropertyOf(:isReducibleTo_inLogSpace :isReducibleTo_inPolyTime)
 TransitiveObjectProperty(:isReducibleTo_inLogSpace)
 
 # Object Property: :isReducibleTo_inPolyTime (:isReducibleTo_inPolyTime)
 
+AnnotationAssertion(:comment :isReducibleTo_inPolyTime "Says that the source problem is reducible to the target problem in polynomial time")
 SubObjectPropertyOf(:isReducibleTo_inPolyTime :isReducibleTo)
 TransitiveObjectProperty(:isReducibleTo_inPolyTime)
 
@@ -344,19 +322,27 @@ TransitiveObjectProperty(:isReducibleTo_inPolyTime)
 AnnotationAssertion(fowl:tptp_annotation :isStrictSubClassOf "![X, Y, Z]:(('isStrictSubClassOf'(X, Y) & 'isSubClassOf'(Y, Z)) => 'isStrictSubClassOf'(X, Z))")
 AnnotationAssertion(fowl:tptp_annotation :isStrictSubClassOf "![X, Y, Z]:(('isSubClassOf'(X, Y) & 'isStrictSubClassOf'(Y, Z)) => 'isStrictSubClassOf'(X, Z))")
 AnnotationAssertion(fowl:tptp_annotation :isStrictSubClassOf "![X]:(~ 'isStrictSubClassOf'(X, X))")
+AnnotationAssertion(:comment :isStrictSubClassOf "Sats that the source class is a strict subset of the target class")
 SubObjectPropertyOf(:isStrictSubClassOf :isSubClassOf)
+AsymmetricObjectProperty(:isStrictSubClassOf)
 TransitiveObjectProperty(:isStrictSubClassOf)
+IrreflexiveObjectProperty(:isStrictSubClassOf)
 
 # Object Property: :isSubClassOf (:isSubClassOf)
 
+AnnotationAssertion(:comment :isSubClassOf "Says that the source class is a subset of the target class")
 TransitiveObjectProperty(:isSubClassOf)
+ReflexiveObjectProperty(:isSubClassOf)
 ObjectPropertyDomain(:isSubClassOf :Class)
 ObjectPropertyRange(:isSubClassOf :Class)
 
 # Object Property: :isUnionOf (:isUnionOf)
 
+AnnotationAssertion(:comment :isUnionOf "An abstract relation between a class that is a union of all classes in a certain hierarchy and the object standing for that hierarchy, e.g. :isUnionOf(:PH, :_ph)")
 SubObjectPropertyOf(:isUnionOf :AbstractRelation)
 FunctionalObjectProperty(:isUnionOf)
+AsymmetricObjectProperty(:isUnionOf)
+IrreflexiveObjectProperty(:isUnionOf)
 ObjectPropertyDomain(:isUnionOf :Class)
 ObjectPropertyRange(:isUnionOf :Hierarchy)
 
@@ -364,29 +350,44 @@ ObjectPropertyRange(:isUnionOf :Hierarchy)
 
 AnnotationAssertion(fowl:tptp_annotation :lessless "![X, Y]:(~ ('lessless'(X, Y) & 'lessless'(Y, X) ) )")
 AnnotationAssertion(fowl:tptp_annotation :lessless "![X]:(~ 'lessless'(X, X) )")
+AnnotationAssertion(:comment :lessless "A relation between classes of functions N --> N, :lessless(F, G) means that for every function f from F there is a function g from G such that (f log f) is o(g)")
+AsymmetricObjectProperty(:lessless)
 TransitiveObjectProperty(:lessless)
+IrreflexiveObjectProperty(:lessless)
 ObjectPropertyDomain(:lessless :Bound)
 ObjectPropertyRange(:lessless :Bound)
 
 # Object Property: :modifierRelation (:modifierRelation)
 
+AnnotationAssertion(:comment :modifierRelation "Relations used to express that the definition of the source class is obtained by a modification of the definition of the target class, e.g. going from :P to :[sharp]P")
+AsymmetricObjectProperty(:modifierRelation)
+IrreflexiveObjectProperty(:modifierRelation)
 ObjectPropertyDomain(:modifierRelation :Class)
 ObjectPropertyRange(:modifierRelation :Class)
 
 # Object Property: :nSpace (:nSpace)
 
+AnnotationAssertion(:comment :nSpace "A defining relation standing for NSPACE. E.g. :NL can be defined as :nSpace(:NL, :Log)")
 SubObjectPropertyOf(:nSpace :definitionRelation)
 FunctionalObjectProperty(:nSpace)
+AsymmetricObjectProperty(:nSpace)
+IrreflexiveObjectProperty(:nSpace)
 
 # Object Property: :nTime (:nTime)
 
+AnnotationAssertion(:comment :nTime "A defining relation standing for NSPACE. E.g. :NP can be defined as :nTime(:NP, :Poly)")
 SubObjectPropertyOf(:nTime :definitionRelation)
 FunctionalObjectProperty(:nTime)
+AsymmetricObjectProperty(:nTime)
+IrreflexiveObjectProperty(:nTime)
 
 # Object Property: :rTime (:rTime)
 
+AnnotationAssertion(:comment :rTime "A defining relation standing for RTIME. E.g. :RP can be defined as :rTime(:RP, :Poly)")
 SubObjectPropertyOf(:rTime :definitionRelation)
 FunctionalObjectProperty(:rTime)
+AsymmetricObjectProperty(:rTime)
+IrreflexiveObjectProperty(:rTime)
 
 
 
@@ -396,34 +397,44 @@ FunctionalObjectProperty(:rTime)
 
 # Class: :AbstractEntity (:AbstractEntity)
 
+AnnotationAssertion(:comment :AbstractEntity "The type of abstract objects used for reification and similar purposes. Their names usually start with an _underscore")
 
 # Class: :Bound (:Bound)
 
+AnnotationAssertion(:comment :Bound "The type of classes of functions N --> N, e.g. Poly : Bound represents the class of polynomials")
+
 # Class: :Class (:Class)
 
+AnnotationAssertion(:comment :Class "Complexity classes")
 
 # Class: :Class.Relative (:Class.Relative)
 
 AnnotationAssertion(fowl:tptp_annotation :Class.Relative "![X, Y, Z, U, V]:(('hasPower'(X, Z) & 'hasPower'(Y, Z) & 'hasBase'(X, U) & 'hasBase'(Y, V) & 'isSubClassOf'(U, V)) => 'isSubClassOf'(X, Y) )")
 AnnotationAssertion(fowl:tptp_annotation :Class.Relative "![X, Y]:(('Class'(X) & 'Problem'(Y)) => ( ?[Z]:('hasBase'(Z, X) & 'hasPower'(Z, Y) ) ) )")
+AnnotationAssertion(:comment :Class.Relative "A technical sybtype of type :Class used to mark classes that are defined as relative to oracles, e.g. P[power][sharp]P")
 SubClassOf(:Class.Relative :Class)
 
 # Class: :Hierarchy (:Hierarchy)
 
+AnnotationAssertion(:comment :Hierarchy "Abstract objects representing hierarchies, e.g. _ph for the polynomial hierarchy. Note that _ph is different from PH, which is the union of classes in _ph, and has type :Class")
 SubClassOf(:Hierarchy :AbstractEntity)
 
 # Class: :LevelOfHierarchy (:LevelOfHierarchy)
 
+AnnotationAssertion(:comment :LevelOfHierarchy "Abstract objects representing the levels of hierarchies")
 SubClassOf(:LevelOfHierarchy :AbstractEntity)
 
 # Class: :Oracle (:Oracle)
 
+AnnotationAssertion(:comment :Oracle "A technical subtype of type :Problem used to mark problems that are defined in the literature with a purpose to serve as oracles")
 SubClassOf(:Oracle :Problem)
 
 # Class: :Problem (:Problem)
 
+AnnotationAssertion(:comment :Problem "Decision problems")
 
 
+DisjointClasses(:AbstractEntity :Bound :Class :Problem)
 SubObjectPropertyOf(ObjectPropertyChain(:bpTime ObjectInverseOf(:dTime)) :extendsByBoundedProbability)
 SubObjectPropertyOf(ObjectPropertyChain(:dSpace :lessless ObjectInverseOf(:dSpace)) :SpaceHierarchy)
 SubObjectPropertyOf(ObjectPropertyChain(:dTime :lessless ObjectInverseOf(:dTime)) :TimeHierarchy)

@@ -1,0 +1,158 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(Class(:Class))
+Declaration(Class(:Class.Relative))
+Declaration(Class(:Hierarchy))
+Declaration(Class(:LevelOfHierarchy))
+Declaration(Class(:Oracle))
+Declaration(Class(:Problem))
+Declaration(ObjectProperty(:hasBase))
+Declaration(ObjectProperty(:hasPower))
+Declaration(ObjectProperty(:isEqualTo))
+Declaration(ObjectProperty(:isHardFor))
+Declaration(ObjectProperty(:isLevelOf))
+Declaration(ObjectProperty(:isMemberOf))
+Declaration(ObjectProperty(:isNextLevel))
+Declaration(ObjectProperty(:isOnLevel))
+Declaration(ObjectProperty(:isUnionOf))
+Declaration(AnnotationProperty(:reference))
+Declaration(AnnotationProperty(fowl:tptp_annotation))
+Declaration(AnnotationProperty(rdfs:comment))
+
+
+############################
+#   Named Individuals
+############################
+
+# Individuals for Classes
+Declaration(NamedIndividual(:CH))
+Declaration(NamedIndividual(:C_0P))
+Declaration(NamedIndividual(:C_1P))
+Declaration(NamedIndividual(:C_2P))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:PP))
+Declaration(NamedIndividual(:PP_rel_C0P))
+Declaration(NamedIndividual(:PP_rel_C1P))
+
+# Individuals for Hierarchy and Levels
+Declaration(NamedIndividual(:ch))
+Declaration(NamedIndividual(:_ch_level_0))
+Declaration(NamedIndividual(:_ch_level_1))
+Declaration(NamedIndividual(:_ch_level_2))
+
+# Individuals for Oracles
+Declaration(NamedIndividual(:oracle_for_C0P))
+Declaration(NamedIndividual(:oracle_for_C1P))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :CH)
+ClassAssertion(:Class :C_0P)
+ClassAssertion(:Class :C_1P)
+ClassAssertion(:Class :C_2P)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :PP)
+ClassAssertion(:Class.Relative :PP_rel_C0P)
+ClassAssertion(:Class.Relative :PP_rel_C1P)
+
+AnnotationAssertion(rdfs:comment :CH "The Counting Hierarchy, defined as the union of the C_kP classes.")
+AnnotationAssertion(rdfs:comment :C_0P "The 0-th level of the Counting Hierarchy.")
+AnnotationAssertion(rdfs:comment :C_1P "The 1-st level of the Counting Hierarchy.")
+AnnotationAssertion(rdfs:comment :C_2P "The 2-nd level of the Counting Hierarchy.")
+
+ClassAssertion(:Hierarchy :ch)
+
+ClassAssertion(:LevelOfHierarchy :_ch_level_0)
+ClassAssertion(:LevelOfHierarchy :_ch_level_1)
+ClassAssertion(:LevelOfHierarchy :_ch_level_2)
+
+ClassAssertion(:Oracle :oracle_for_C0P)
+ClassAssertion(:Oracle :oracle_for_C1P)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition of the Counting Hierarchy (ch) and the class CH (its union)
+AnnotationAssertion(:reference :ch "[Wag86]")
+AnnotationAssertion(:reference :ch "[Tor91]")
+AnnotationAssertion(:reference :ch "[AW90]")
+AnnotationAssertion(rdfs:comment :ch "The Counting Hierarchy, an abstract object representing the hierarchy of C_kP classes.")
+# The general recursive definition "C_k+1P is PP with C_kP oracle" is not expressible
+# in OWL by asserting facts about individuals. It is a universally quantified rule.
+# It is stated here using a TPTP formula.
+# It says that for any two adjacent levels Lk, Lk1 in the 'ch' hierarchy,
+# with corresponding classes Ckp and Ckp1, Ckp1 is equal to a class
+# that is a relativization of PP with a Ckp-complete oracle.
+AnnotationAssertion(fowl:tptp_annotation :ch "fof(counting_hierarchy_definition, axiom, (
+![Ckp, Ckp1, Lk, Lk1] : ((isLevelOf(Lk, :ch)
+ & isNextLevel(Lk, Lk1) & isOnLevel(Ckp, Lk) & isOnLevel(Ckp1, Lk1)) => (exists([Oracle, RelClass] : (isHardFor(Oracle, Ckp) & isMemberOf(Oracle, Ckp) & hasBase(RelClass, :PP) & hasPower(RelClass, Oracle) & isEqualTo(Ckp1, RelClass))))))).")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Wag86]")
+    :isUnionOf :CH :ch
+)
+
+# Hierarchy Structure: Levels and their order
+ObjectPropertyAssertion(:isLevelOf :_ch_level_0 :ch)
+ObjectPropertyAssertion(:isLevelOf :_ch_level_1 :ch)
+ObjectPropertyAssertion(:isLevelOf :_ch_level_2 :ch)
+
+ObjectPropertyAssertion(:isNextLevel :_ch_level_0 :_ch_level_1)
+ObjectPropertyAssertion(:isNextLevel :_ch_level_1 :_ch_level_2)
+
+
+# Mapping of C_kP classes to their levels in the hierarchy
+ObjectPropertyAssertion(:isOnLevel :C_0P :_ch_level_0)
+ObjectPropertyAssertion(:isOnLevel :C_1P :_ch_level_1)
+ObjectPropertyAssertion(:isOnLevel :C_2P :_ch_level_2)
+
+
+# Definitions of the first few levels of CH
+# C_0P = P
+ObjectPropertyAssertion(
+    Annotation(:reference "[Wag86]")
+    :isEqualTo :C_0P :P
+)
+
+# C_1P = PP
+ObjectPropertyAssertion(
+    Annotation(:reference "[Wag86]")
+    :isEqualTo :C_1P :PP
+)
+
+# We also explicitly model the first steps of the recursive definition: "C_{k+1}P is PP with C_kP oracle"
+
+# For k=0: C_1P is PP with C_0P oracle. Since C_0P=P, this is PP[power]P.
+# We know PP[power]P = PP, so this is consistent with C_1P = PP.
+AnnotationAssertion(rdfs:comment :oracle_for_C0P "A canonical P-complete problem, used as an oracle for the C_0P class.")
+ObjectPropertyAssertion(:isHardFor :oracle_for_C0P :C_0P)
+ObjectPropertyAssertion(:isMemberOf :oracle_for_C0P :C_0P)
+ObjectPropertyAssertion(:hasBase :PP_rel_C0P :PP)
+ObjectPropertyAssertion(:hasPower :PP_rel_C0P :oracle_for_C0P)
+# This axiom states that C_1P is indeed equivalent to PP relativized to C_0P's oracle.
+ObjectPropertyAssertion(:isEqualTo :C_1P :PP_rel_C0P)
+
+
+# For k=1: C_2P is PP with C_1P oracle. Since C_1P=PP, this is PP[power]PP.
+# This corresponds to the explicit definition C_2P = PP[power]PP given in the text.
+AnnotationAssertion(rdfs:comment :oracle_for_C1P "A canonical PP-complete problem, used as an oracle for the C_1P class.")
+ObjectPropertyAssertion(:isHardFor :oracle_for_C1P :C_1P)
+ObjectPropertyAssertion(:isMemberOf :oracle_for_C1P :C_1P)
+ObjectPropertyAssertion(:hasBase :PP_rel_C1P :PP)
+ObjectPropertyAssertion(:hasPower :PP_rel_C1P :oracle_for_C1P)
+# This axiom provides the definition for C_2P.
+ObjectPropertyAssertion(
+    Annotation(:reference "[Wag86]")
+    :isEqualTo :C_2P :PP_rel_C1P
+)
+
+)

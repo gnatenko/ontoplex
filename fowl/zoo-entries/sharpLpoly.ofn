@@ -1,0 +1,34 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:sharpLslashpoly))
+    Declaration(NamedIndividual(:sharpL))
+    Declaration(NamedIndividual(:Pslashpoly))
+    Declaration(NamedIndividual(:P))
+
+    ClassAssertion(:Class :sharpLslashpoly)
+    AnnotationAssertion(rdfs:label :sharpLslashpoly "#L/poly")
+    AnnotationAssertion(:zoo\/head :sharpLslashpoly "#L/poly: Nonuniform #L")
+    AnnotationAssertion(:zoo\/body :sharpLslashpoly "Has the same relation to #L as P/poly does to P.")
+
+    ClassAssertion(:Class :sharpL)
+    AnnotationAssertion(rdfs:label :sharpL "#L")
+
+    ClassAssertion(:Class :Pslashpoly)
+    AnnotationAssertion(rdfs:label :Pslashpoly "P/poly")
+
+    ClassAssertion(:Class :P)
+    AnnotationAssertion(rdfs:label :P "P")
+
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :sharpLslashpoly :sharpL)
+    AnnotationAssertion(rdfs:comment :extendsByAdvice_polynomial "The relation between #L/poly and #L is the same as the one between P/poly and P, as stated in the text.")
+
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :Pslashpoly :P)
+    AnnotationAssertion(rdfs:comment :extendsByAdvice_polynomial "This is the canonical example for this relation, mentioned in the text as an analogy.")
+)

@@ -1,0 +1,99 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:NP_cc))
+Declaration(NamedIndividual(:P_cc))
+Declaration(NamedIndividual(:coNP_cc))
+Declaration(NamedIndividual(:BPP_cc))
+Declaration(NamedIndividual(:EQUALITY))
+Declaration(NamedIndividual(:SET_INTERSECTION))
+Declaration(NamedIndividual(:SET_DISJOINTNESS))
+Declaration(AnnotationProperty(:comment))
+Declaration(AnnotationProperty(:reference))
+Declaration(AnnotationProperty(:zoo/body))
+Declaration(AnnotationProperty(:zoo/head))
+
+
+############################
+#   Individual Declarations
+############################
+
+ClassAssertion(:Class :NP_cc)
+AnnotationAssertion(rdfs:label :NP_cc "NP[power]cc"^^xsd:string)
+AnnotationAssertion(:zoo/head :NP_cc "NP^cc: Communication Complexity NP"^^xsd:string)
+AnnotationAssertion(:zoo/body :NP_cc "The analogue of P^cc for nondeterministic communication complexity.\nBoth communication bits and nondeterministic guess bits count toward the complexity.\nDoes not equal P^cc or coNP^cc because of the EQUALITY problem.\nAlso, does not contain BPP^cc because of that problem.\nIs not contained in BPP^cc (first shown by [BFS86]).\nSET-INTERSECTION, in which Alice's and Bob's strings are identified with characteristic vectors of sets and yes-inputs are intersecting while no-inputs are disjoint, is the canonical NP^cc-complete problem.\nSometimes SET-DISJOINTNESS also refers to this problem, but sometimes it refers to the complement of this problem.\nThe complexity measure corresponding to NP^cc is equivalent to the log of the number of rectangles needed to cover exactly the set of 1-entries of the communication matrix."^^xsd:string)
+AnnotationAssertion(rdfs:comment :NP_cc "The analogue of P[power]cc for nondeterministic communication complexity. The complexity measure corresponding to NP[power]cc is equivalent to the log of the number of rectangles needed to cover exactly the set of 1-entries of the communication matrix. Both communication bits and nondeterministic guess bits count toward the complexity."^^xsd:string)
+
+ClassAssertion(:Class :P_cc)
+AnnotationAssertion(rdfs:label :P_cc "P[power]cc"^^xsd:string)
+
+ClassAssertion(:Class :coNP_cc)
+AnnotationAssertion(rdfs:label :coNP_cc "coNP[power]cc"^^xsd:string)
+
+ClassAssertion(:Class :BPP_cc)
+AnnotationAssertion(rdfs:label :BPP_cc "BPP[power]cc"^^xsd:string)
+
+ClassAssertion(:Problem :EQUALITY)
+AnnotationAssertion(rdfs:label :EQUALITY "EQUALITY"^^xsd:string)
+AnnotationAssertion(rdfs:comment :EQUALITY "The communication problem where two parties must decide if their respective input strings are identical."^^xsd:string)
+
+ClassAssertion(:Problem :SET_INTERSECTION)
+AnnotationAssertion(rdfs:label :SET_INTERSECTION "SET-INTERSECTION"^^xsd:string)
+AnnotationAssertion(rdfs:comment :SET_INTERSECTION "A communication problem where Alice's and Bob's strings are interpreted as characteristic vectors of sets. The problem is to decide if the intersection of these sets is non-empty."^^xsd:string)
+
+ClassAssertion(:Problem :SET_DISJOINTNESS)
+AnnotationAssertion(rdfs:label :SET_DISJOINTNESS "SET-DISJOINTNESS"^^xsd:string)
+AnnotationAssertion(rdfs:comment :SET_DISJOINTNESS "This name is sometimes used to refer to the SET-INTERSECTION problem, but can also refer to its complement (testing if two sets are disjoint)."^^xsd:string)
+
+
+############################
+#   Property Assertions
+############################
+
+# NP[power]cc is the nondeterministic version of P[power]cc.
+ObjectPropertyAssertion(:extendsByNondeterminism :NP_cc :P_cc)
+
+# coNP[power]cc is the class of complements for NP[power]cc.
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP_cc :NP_cc)
+
+# NP[power]cc does not equal P[power]cc. This is because P[power]cc is a strict subclass of NP[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "The inequality is witnessed by problems such as the complement of EQUALITY."^^xsd:string)
+    :isStrictSubClassOf :P_cc :NP_cc
+)
+
+# NP[power]cc does not equal coNP[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "The inequality is witnessed by the EQUALITY problem and its complement; neither class is believed to be a subset of the other."^^xsd:string)
+    :isNotSubClassOf :NP_cc :coNP_cc
+)
+ObjectPropertyAssertion(
+    Annotation(:comment "The inequality is witnessed by the EQUALITY problem and its complement; neither class is believed to be a subset of the other."^^xsd:string)
+    :isNotSubClassOf :coNP_cc :NP_cc
+)
+
+# NP[power]cc does not contain BPP[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "The non-inclusion is witnessed by the EQUALITY problem."^^xsd:string)
+    :isNotSubClassOf :BPP_cc :NP_cc
+)
+
+# NP[power]cc is not contained in BPP[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:reference "BFS86"^^xsd:string)
+    Annotation(:comment "The non-inclusion is witnessed by problems such as SET-INTERSECTION."^^xsd:string)
+    :isNotSubClassOf :NP_cc :BPP_cc
+)
+
+# SET-INTERSECTION is the canonical NP[power]cc-complete problem.
+ObjectPropertyAssertion(:isMemberOf :SET_INTERSECTION :NP_cc)
+ObjectPropertyAssertion(:isHardFor :SET_INTERSECTION :NP_cc)
+
+)

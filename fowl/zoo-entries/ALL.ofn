@@ -1,0 +1,164 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:extendsByAdvice_randomizedPolynomial))
+SubObjectPropertyOf(:extendsByAdvice_randomizedPolynomial :extendsByAdvice)
+ObjectPropertyDomain(:extendsByAdvice_randomizedPolynomial :Class)
+ObjectPropertyRange(:extendsByAdvice_randomizedPolynomial :Class)
+FunctionalObjectProperty(:extendsByAdvice_randomizedPolynomial)
+AsymmetricObjectProperty(:extendsByAdvice_randomizedPolynomial)
+IrreflexiveObjectProperty(:extendsByAdvice_randomizedPolynomial)
+AnnotationAssertion(rdfs:comment :extendsByAdvice_randomizedPolynomial "Expresses the relation that the source class is an extension of the target class by polynomial-size randomized advice, e.g., for /rpoly.")
+
+Declaration(ObjectProperty(:extendsByAdvice_quantumPolynomial))
+SubObjectPropertyOf(:extendsByAdvice_quantumPolynomial :extendsByAdvice)
+ObjectPropertyDomain(:extendsByAdvice_quantumPolynomial :Class)
+ObjectPropertyRange(:extendsByAdvice_quantumPolynomial :Class)
+FunctionalObjectProperty(:extendsByAdvice_quantumPolynomial)
+AsymmetricObjectProperty(:extendsByAdvice_quantumPolynomial)
+IrreflexiveObjectProperty(:extendsByAdvice_quantumPolynomial)
+AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumPolynomial "Expresses the relation that the source class is an extension of the target class by polynomial-size quantum advice, e.g., for /qpoly.")
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:ALL))
+ClassAssertion(:Class :ALL)
+AnnotationAssertion(rdfs:comment :ALL "The class of all languages.")
+AnnotationAssertion(fowl:tptp_annotation :ALL "fof(rpoly_preserves_inclusion, rule, ( 
+![C1, C2, C1r, C2r]: ((isSubClassOf(C1, C2)
+ & extendsByAdvice_randomizedPolynomial(C1r, C1) & extendsByAdvice_randomizedPolynomial(C2r, C2)) => isSubClassOf(C1r, C2r)) )).")
+AnnotationAssertion(rdfs:comment :ALL "A formalisation of the statement from the text: 'Modification by /rpoly does preserve class inclusions when it is applied after other changes.' This is modelled for the case where '/rpoly' is applied last to both classes, which is represented by the 'extendsByAdvice_randomizedPolynomial' relation.")
+
+Declaration(NamedIndividual(:PP))
+ClassAssertion(:Class :PP)
+
+Declaration(NamedIndividual(:PP/rpoly))
+ClassAssertion(:Class :PP/rpoly)
+AnnotationAssertion(rdfs:comment :PP/rpoly "PP with polynomial-size randomized advice. The text implies the advice is given to the underlying deterministic machine before the counting quantifier is applied.")
+
+Declaration(NamedIndividual(:PostBQP))
+ClassAssertion(:Class :PostBQP)
+
+Declaration(NamedIndividual(:PostBQP/qpoly))
+ClassAssertion(:Class :PostBQP/qpoly)
+AnnotationAssertion(rdfs:comment :PostBQP/qpoly "PostBQP with polynomial-size quantum advice. The text implies the advice is given to the verifier, not the post-selector.")
+
+Declaration(NamedIndividual(:QIP))
+ClassAssertion(:Class :QIP)
+
+Declaration(NamedIndividual(:QIP/qpoly))
+ClassAssertion(:Class :QIP/qpoly)
+AnnotationAssertion(rdfs:comment :QIP/qpoly "QIP with polynomial-size quantum advice.")
+
+Declaration(NamedIndividual(:IP_2_))
+ClassAssertion(:Class :IP_2_)
+AnnotationAssertion(rdfs:comment :IP_2_ "The class IP(2).")
+
+Declaration(NamedIndividual(:IP_2_/rpoly))
+ClassAssertion(:Class :IP_2_/rpoly)
+AnnotationAssertion(rdfs:comment :IP_2_/rpoly "IP(2) with polynomial-size randomized advice.")
+
+Declaration(NamedIndividual(:MA_EXP))
+ClassAssertion(:Class :MA_EXP)
+
+Declaration(NamedIndividual(:MA_EXP/rpoly))
+ClassAssertion(:Class :MA_EXP/rpoly)
+AnnotationAssertion(rdfs:comment :MA_EXP/rpoly "This class is to be interpreted as M(A_EXP/rpoly), where the randomized advice is given to the verifier (Arthur) only, not the prover (Merlin). It is distinct from (MA_EXP)/rpoly. The prover knows a description of the advice state, but not its measured values.")
+
+Declaration(NamedIndividual(:paren_MA_EXP_paren_/rpoly))
+ClassAssertion(:Class :paren_MA_EXP_paren_/rpoly)
+AnnotationAssertion(rdfs:comment :paren_MA_EXP_paren_/rpoly "Represents the class (MA_EXP)/rpoly, where the advice is applied to the whole MA_EXP class. This construction preserves inclusions.")
+
+Declaration(NamedIndividual(:MA_EXP/poly))
+ClassAssertion(:Class :MA_EXP/poly)
+AnnotationAssertion(rdfs:comment :MA_EXP/poly "MA_EXP with polynomial-size advice.")
+
+Declaration(NamedIndividual(:PDQP))
+ClassAssertion(:Class :PDQP)
+
+Declaration(NamedIndividual(:PDQP/qpoly))
+ClassAssertion(:Class :PDQP/qpoly)
+AnnotationAssertion(rdfs:comment :PDQP/qpoly "PDQP with polynomial-size quantum advice.")
+
+Declaration(NamedIndividual(:PSPACE))
+ClassAssertion(:Class :PSPACE)
+
+Declaration(NamedIndividual(:PSPACE/rpoly))
+ClassAssertion(:Class :PSPACE/rpoly)
+AnnotationAssertion(rdfs:comment :PSPACE/rpoly "PSPACE with polynomial-size randomized advice.")
+
+Declaration(NamedIndividual(:PSPACE/poly))
+ClassAssertion(:Class :PSPACE/poly)
+AnnotationAssertion(rdfs:comment :PSPACE/poly "PSPACE with polynomial-size advice.")
+
+Declaration(NamedIndividual(:EXPSPACE))
+ClassAssertion(:Class :EXPSPACE)
+
+Declaration(NamedIndividual(:EXPSPACE/rpoly))
+ClassAssertion(:Class :EXPSPACE/rpoly)
+AnnotationAssertion(rdfs:comment :EXPSPACE/rpoly "EXPSPACE with polynomial-size randomized advice.")
+
+Declaration(NamedIndividual(:EXPSPACE/poly))
+ClassAssertion(:Class :EXPSPACE/poly)
+AnnotationAssertion(rdfs:comment :EXPSPACE/poly "EXPSPACE with polynomial-size advice.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Equality Facts
+ObjectPropertyAssertion(Annotation(:reference "Aar04b") :isEqualTo :PP/rpoly :ALL)
+ObjectPropertyAssertion(Annotation(:reference "Aar04b") :isEqualTo :PostBQP/qpoly :ALL)
+ObjectPropertyAssertion(Annotation(:reference "Raz05") :isEqualTo :QIP/qpoly :ALL)
+ObjectPropertyAssertion(Annotation(:reference "Raz05") :isEqualTo :IP_2_/rpoly :ALL)
+ObjectPropertyAssertion(:isEqualTo :MA_EXP/rpoly :ALL)
+ObjectPropertyAssertion(Annotation(:reference "Aar18") :isEqualTo :PDQP/qpoly :ALL)
+ObjectPropertyAssertion(:isEqualTo :PSPACE/rpoly :PSPACE/poly)
+ObjectPropertyAssertion(:isEqualTo :EXPSPACE/rpoly :EXPSPACE/poly)
+ObjectPropertyAssertion(:isEqualTo :paren_MA_EXP_paren_/rpoly :MA_EXP/poly)
+
+
+# Inequality Facts
+# PSPACE/poly and EXPSPACE/poly are not ALL. Since they are subsets of ALL,
+# this means ALL is not a subset of them.
+ObjectPropertyAssertion(:isNotSubClassOf :ALL :PSPACE/poly)
+ObjectPropertyAssertion(:isNotSubClassOf :ALL :EXPSPACE/poly)
+
+# Inclusion Facts
+ObjectPropertyAssertion(:isSubClassOf :PP :PSPACE)
+ObjectPropertyAssertion(:isSubClassOf :MA_EXP :EXPSPACE)
+
+# Extension Facts (representing class definitions/modifications)
+ObjectPropertyAssertion(:extendsByAdvice_randomizedPolynomial :paren_MA_EXP_paren_/rpoly :MA_EXP)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :MA_EXP/poly :MA_EXP)
+
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :PSPACE/poly :PSPACE)
+ObjectPropertyAssertion(:extendsByAdvice_randomizedPolynomial :PSPACE/rpoly :PSPACE)
+
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :EXPSPACE/poly :EXPSPACE)
+ObjectPropertyAssertion(:extendsByAdvice_randomizedPolynomial :EXPSPACE/rpoly :EXPSPACE)
+
+# The following 'extends' relations are based on the naming convention,
+# but the text clarifies that the advice is applied to an underlying
+# deterministic component of the base class.
+ObjectPropertyAssertion(:extendsByAdvice_randomizedPolynomial :PP/rpoly :PP)
+ObjectPropertyAssertion(:extendsByAdvice_quantumPolynomial :PostBQP/qpoly :PostBQP)
+ObjectPropertyAssertion(:extendsByAdvice_quantumPolynomial :QIP/qpoly :QIP)
+ObjectPropertyAssertion(:extendsByAdvice_randomizedPolynomial :IP_2_/rpoly :IP_2_)
+ObjectPropertyAssertion(:extendsByAdvice_quantumPolynomial :PDQP/qpoly :PDQP)
+
+
+# Other facts
+DifferentIndividuals(:MA_EXP/rpoly :paren_MA_EXP_paren_/rpoly)
+
+)

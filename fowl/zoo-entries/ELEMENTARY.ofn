@@ -1,0 +1,62 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(<ontoplex/ELEMENTARY>
+
+Declaration(NamedIndividual(:ELEMENTARY))
+Declaration(NamedIndividual(:PR))
+Declaration(NamedIndividual(:_elementary_h))
+
+
+############################
+#   Individuals
+############################
+
+# Individual: :ELEMENTARY (:ELEMENTARY)
+
+ClassAssertion(:Class :ELEMENTARY)
+AnnotationAssertion(rdfs:label :ELEMENTARY "ELEMENTARY")
+AnnotationAssertion(rdfs:comment :ELEMENTARY "The complexity class ELEMENTARY, also known as Iterated Exponential Time. It is the union of DTIME classes with an iterated exponential time bound.")
+AnnotationAssertion(:zoo/head :ELEMENTARY "ELEMENTARY: Iterated Exponential Time")
+AnnotationAssertion(:zoo/body :ELEMENTARY "Equals the union of DTIME(2^n), DTIME(2^2n), DTIME(2^22n), and so on.\nContained in PR.")
+
+
+# Individual: :PR (:PR)
+
+ClassAssertion(:Class :PR)
+AnnotationAssertion(rdfs:label :PR "PR")
+AnnotationAssertion(rdfs:comment :PR "The class of all primitive recursive decision problems.")
+
+
+# Individual: :_elementary_h (:_elementary_h)
+
+ClassAssertion(:Hierarchy :_elementary_h)
+AnnotationAssertion(rdfs:comment :_elementary_h "An abstract object representing the hierarchy of DTIME classes with iterated exponential time bounds, i.e., the set of classes { DTIME(f_k) | k >= 1 }, where f_1(n) = 2^n and f_{k+1}(n) = 2^(f_k(n)).")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# ELEMENTARY is the union of the classes in the elementary hierarchy.
+# The text states: "Equals the union of DTIME(2^n), DTIME(2^2n), DTIME(2^22n), and so on."
+# This is formalized by stating that ELEMENTARY is the union of the hierarchy :_elementary_h.
+# The precise nature of this infinite union is captured in the tptp_annotation.
+
+ObjectPropertyAssertion(
+    Annotation(fowl:tptp_annotation "fof(def_ELEMENTARY, axiom, (
+![Prob]:(isMemberOf(Prob, :ELEMENTARY)
+ <=> (? [C,F]:(isMemberOf(Prob, C) & dTime(C, F) & is_elementary_bound(F)))))).")
+    Annotation(rdfs:comment "Defines ELEMENTARY as the union of all DTIME(f) where f is an elementary function (a tower of exponentials of constant height).")
+    :isUnionOf :ELEMENTARY :_elementary_h
+)
+
+# ELEMENTARY is contained in PR.
+
+ObjectPropertyAssertion(:isSubClassOf :ELEMENTARY :PR)
+
+)

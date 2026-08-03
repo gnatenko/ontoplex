@@ -1,0 +1,44 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(ObjectProperty(:isUnrestrictedCommunicationAnalogueOf))
+SubObjectPropertyOf(:isUnrestrictedCommunicationAnalogueOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isUnrestrictedCommunicationAnalogueOf "A modifier relation indicating that the source class is defined by allowing only private (no public) randomness, and not charging for alpha in the cost of a protocol, based on the definition of the target class.")
+
+
+Declaration(NamedIndividual(:USBP[power]cc))
+ClassAssertion(:Class :USBP[power]cc)
+AnnotationAssertion(rdfs:comment :USBP[power]cc "Unrestricted Communication Analogue of SBP")
+
+Declaration(NamedIndividual(:SBP[power]cc))
+ClassAssertion(:Class :SBP[power]cc)
+
+Declaration(NamedIndividual(:UPP[power]cc))
+ClassAssertion(:Class :UPP[power]cc)
+
+Declaration(NamedIndividual(:PP[power]cc))
+ClassAssertion(:Class :PP[power]cc)
+
+
+ObjectPropertyAssertion(
+    Annotation(:comment "Syntactically, USBP[power]cc has the same relationship to SBP[power]cc as UPP[power]cc does to PP[power]cc; i.e., we only allow private (no public) randomness, and do not charge for [alpha] in the cost of a protocol.")
+    :isUnrestrictedCommunicationAnalogueOf :USBP[power]cc :SBP[power]cc
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "GLM+15")
+    :isEqualTo :USBP[power]cc :SBP[power]cc
+)
+
+ObjectPropertyAssertion(
+    :isUnrestrictedCommunicationAnalogueOf :UPP[power]cc :PP[power]cc
+)
+
+)

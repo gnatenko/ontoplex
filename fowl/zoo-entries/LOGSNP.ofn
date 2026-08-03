@@ -1,0 +1,81 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(AnnotationProperty(:zoo/head))
+Declaration(AnnotationProperty(:zoo/body))
+Declaration(AnnotationProperty(:reference))
+Declaration(AnnotationProperty(:hypothesis))
+Declaration(AnnotationProperty(fowl:tptp_annotation))
+Declaration(ObjectProperty(:isClosureOf_wrtPolyTimeReductions))
+Declaration(ObjectProperty(:modifierRelation))
+Declaration(ObjectProperty(:isSubClassOf))
+Declaration(Class(:Class))
+Declaration(NamedIndividual(:LOGNP))
+Declaration(NamedIndividual(:LOGSNP))
+Declaration(NamedIndividual(:LOGSNP_0))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:QPLIN))
+Declaration(NamedIndividual(:SNP))
+
+############################
+#   Object Properties
+############################
+
+SubObjectPropertyOf(:isClosureOf_wrtPolyTimeReductions :modifierRelation)
+AnnotationAssertion(rdfs:comment :isClosureOf_wrtPolyTimeReductions "Expresses that a class is the closure of another class under polynomial-time many-one reductions.")
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :LOGNP)
+ClassAssertion(:Class :LOGSNP)
+ClassAssertion(:Class :LOGSNP_0)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :QPLIN)
+ClassAssertion(:Class :SNP)
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:isSubClassOf :LOGSNP :LOGNP)
+ObjectPropertyAssertion(:isSubClassOf :LOGSNP :QPLIN)
+ObjectPropertyAssertion(:isSubClassOf :LOGSNP_0 :LOGSNP)
+ObjectPropertyAssertion(:isClosureOf_wrtPolyTimeReductions :LOGSNP :LOGSNP_0)
+
+
+############################
+#   Axioms and Annotations
+############################
+
+AnnotationAssertion(:zoo/head :LOGSNP "LOGSNP: Logarithmically-Restricted SNP")
+AnnotationAssertion(:zoo/body :LOGSNP "The class of decision problems expressible in logical form as
+ The set of I for which there exists a subset S={s_1,...,s_log n} of {1,...,n} of size log n, such that for all x there exists j in S such that the predicate [phi](I,s_j,x,j) holds.
+Here x is a logarithmic-length string, or equivalently a polynomially bounded number, and [phi] is computable in P. 
+LOGSNP_0 is the subclass in which [phi] is a first-order predicate without quantifiers and x is a bounded lists of indices of input bits.
+LOGSNP is also the closure of LOGSNP_0 under polynomial-time many-one reductions.
+See LOGNP and SNP for the motivation.
+Defined in [PY96].
+Contained in LOGNP, and therefore QPLIN.
+If P = LOGSNP, then for every constructible f(n) > n, NTIME(f(n)) is contained in DTIME(g(n)[power]sqrt(g(n))), where g(n) = O(f(n) logf(n)) [FK97].
+")
+
+AnnotationAssertion(:reference :LOGSNP "PY96")
+AnnotationAssertion(rdfs:comment :LOGSNP "The class of decision problems expressible in logical form as the set of I for which there exists a subset S={s_1,...,s_log n} of {1,...,n} of size log n, such that for all x there exists j in S such that the predicate [phi](I,s_j,x,j) holds. Here x is a logarithmic-length string, or equivalently a polynomially bounded number, and [phi] is computable in P. Motivation for this class can be found by examining LOGNP and SNP.")
+AnnotationAssertion(rdfs:seeAlso :LOGSNP :SNP)
+
+AnnotationAssertion(rdfs:comment :LOGSNP_0 "The subclass of LOGSNP in which the predicate [phi] from the definition of LOGSNP is a first-order predicate without quantifiers and x is a bounded lists of indices of input bits.")
+
+AnnotationAssertion(
+    Annotation(:hypothesis "This is a conditional statement: the consequence holds under the assumption that P = LOGSNP.")
+    Annotation(:reference "FK97")
+    fowl:tptp_annotation :LOGSNP "fof(logsnp_consequence_fk97, hypothesis, ( isEqualTo(:P, :LOGSNP) => ( ![F,G,C1,C2]: ( ( is_constructible(F) & is_bound_gt_n(F) & big_o(G, mult(F, log(F))) & nTime(C1, F) & dTime(C2, power(G, sqrt(G))) ) => isSubClassOf(C1, C2) ) ) )). % If P = LOGSNP, then for every constructible f(n) > n, NTIME(f(n)) is contained in DTIME(g(n)[power]sqrt(g(n))), where g(n) = O(f(n) logf(n))"
+)
+
+)

@@ -1,0 +1,75 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:EQP))
+Declaration(NamedIndividual(:FACTORING))
+Declaration(NamedIndividual(:FBQP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:RBQP))
+Declaration(NamedIndividual(:RQP))
+Declaration(NamedIndividual(:RP))
+Declaration(NamedIndividual(:SQUARE-FREE-NUMBERS))
+Declaration(NamedIndividual(:ZBQP))
+Declaration(NamedIndividual(:coRBQP))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Class :EQP)
+ClassAssertion(:Class :FBQP)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :RBQP)
+ClassAssertion(:Class :RQP)
+ClassAssertion(:Class :RP)
+ClassAssertion(:Class :ZBQP)
+ClassAssertion(:Class :coRBQP)
+
+ClassAssertion(:Problem :FACTORING)
+ClassAssertion(:Problem :SQUARE-FREE-NUMBERS)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :RBQP "Strict Quantum RP")
+AnnotationAssertion(:comment :RBQP "The class of problems in NP whose witnesses are in FBQP.")
+AnnotationAssertion(:comment :RBQP "Defined to clarify EQP; see also ZBQP.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# RBQP is a subclass of NP, from its definition.
+ObjectPropertyAssertion(:isSubClassOf :RBQP :NP)
+
+# Subclass relationships for RBQP
+ObjectPropertyAssertion(:isSubClassOf :RP :RBQP)
+ObjectPropertyAssertion(:isSubClassOf :ZBQP :RBQP)
+ObjectPropertyAssertion(:isSubClassOf :RBQP :BQP)
+ObjectPropertyAssertion(:isSubClassOf :RBQP :RQP)
+
+# coRBQP is the class of complements for RBQP
+ObjectPropertyAssertion(:isClassOfComplementsFor :coRBQP :RBQP)
+
+# FBQP is the function version of BQP
+ObjectPropertyAssertion(:isFunctionVersionOf :FBQP :BQP)
+
+# Example problem memberships
+ObjectPropertyAssertion(:isMemberOf :FACTORING :FBQP)
+
+ObjectPropertyAssertion(Annotation(:comment "The set of square-free numbers is in coRBQP using only the fact that factoring is in FBQP. (Even without a proof that the factors are prime, the factorization proves that there is a square divisor.)") :isMemberOf :SQUARE-FREE-NUMBERS :coRBQP)
+
+)

@@ -1,0 +1,68 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:SelfNP))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:E))
+    Declaration(NamedIndividual(:NE))
+    Declaration(NamedIndividual(:PermUP))
+    Declaration(NamedIndividual(:SAT))
+    Declaration(NamedIndividual(:_SelfNP_eq_NP_implies_E_eq_NE))
+    
+    Declaration(Class(:SelfNP))
+    Declaration(Class(:NP))
+    Declaration(Class(:Class))
+    Declaration(Class(:Problem))
+    Declaration(Class(:AbstractEntity))
+    
+    Declaration(ObjectProperty(:isClosureUnderPolyManyOneReductionsOf))
+    Declaration(ObjectProperty(:isMemberOf))
+    Declaration(ObjectProperty(:isSubClassOf))
+    
+    Declaration(AnnotationProperty(:comment))
+    Declaration(AnnotationProperty(:reference))
+
+    ClassAssertion(:Class :SelfNP)
+    ClassAssertion(:Class :NP)
+    ClassAssertion(:Class :E)
+    ClassAssertion(:Class :NE)
+    ClassAssertion(:Class :PermUP)
+    ClassAssertion(:Problem :SAT)
+    ClassAssertion(:AbstractEntity :_SelfNP_eq_NP_implies_E_eq_NE)
+
+    AnnotationAssertion(:comment :isClosureUnderPolyManyOneReductionsOf "Expresses that the source class is the closure of the target class under polynomial-time many-one reductions.")
+    ObjectPropertyDomain(:isClosureUnderPolyManyOneReductionsOf :Class)
+    ObjectPropertyRange(:isClosureUnderPolyManyOneReductionsOf :Class)
+
+    ############################
+    #        SelfNP
+    ############################
+
+    AnnotationAssertion(:comment :SelfNP "The class of languages L in NP such that the union, over all x in L, of the set of valid witnesses for x equals L itself.")
+    AnnotationAssertion(:reference :SelfNP "[HT03]")
+    AnnotationAssertion(:comment :SelfNP "See also: PermUP.")
+
+    # SelfNP is a subclass of NP.
+    ObjectPropertyAssertion(:isSubClassOf :SelfNP :NP)
+
+    # The closure of SelfNP under polynomial-time many-one reductions is NP.
+    ObjectPropertyAssertion(
+        Annotation(:reference "[HT03]")
+        :isClosureUnderPolyManyOneReductionsOf :NP :SelfNP
+    )
+
+    # SAT is contained in SelfNP.
+    ObjectPropertyAssertion(
+        Annotation(:reference "[HT03]")
+        :isMemberOf :SAT :SelfNP
+    )
+
+    # if SelfNP = NP, then E = NE
+    AnnotationAssertion(:comment :_SelfNP_eq_NP_implies_E_eq_NE "Represents the fact that if SelfNP = NP, then E = NE.")
+    AnnotationAssertion(:reference :_SelfNP_eq_NP_implies_E_eq_NE "[HT03]")
+    AnnotationAssertion(fowl:tptp_annotation :_SelfNP_eq_NP_implies_E_eq_NE "fof(conditional, axiom, ( ontoplex#isEqualTo(ontoplex#SelfNP, ontoplex#NP) => ontoplex#isEqualTo(ontoplex#E, ontoplex#NE) )).")
+
+)

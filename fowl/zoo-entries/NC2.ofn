@@ -1,0 +1,96 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(Class(:AC1))
+Declaration(Class(:DET))
+Declaration(Class(:NC))
+Declaration(Class(:NC2))
+Declaration(Class(:NL))
+Declaration(Class(:Class))
+Declaration(Class(:Hierarchy))
+Declaration(Class(:LevelOfHierarchy))
+Declaration(ObjectProperty(:isFromHierarchy))
+Declaration(ObjectProperty(:isLevelOf))
+Declaration(ObjectProperty(:isOnLevel))
+Declaration(ObjectProperty(:isUnionOf))
+Declaration(ObjectProperty(:isSubClassOf))
+Declaration(AnnotationProperty(:comment))
+Declaration(AnnotationProperty(:hypothesis))
+Declaration(AnnotationProperty(:reference))
+Declaration(AnnotationProperty(:zoo/body))
+Declaration(AnnotationProperty(:zoo/head))
+Declaration(NamedIndividual(:AC1))
+Declaration(NamedIndividual(:DET))
+Declaration(NamedIndividual(:NC))
+Declaration(NamedIndividual(:NC2))
+Declaration(NamedIndividual(:NL))
+Declaration(NamedIndividual(:_nc))
+Declaration(NamedIndividual(:_nc_level2))
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :AC1 (:AC1)
+ClassAssertion(:Class :AC1)
+
+# Individual: :DET (:DET)
+ClassAssertion(:Class :DET)
+
+# Individual: :NC (:NC)
+ClassAssertion(:Class :NC)
+
+# Individual: :NC2 (:NC2)
+ClassAssertion(:Class :NC2)
+AnnotationAssertion(:zoo/head :NC2 "NC^2: Level 2 of NC")
+AnnotationAssertion(:zoo/body :NC2 "See NC for definition.\nContains AC^1 and DET, both of which contain NL.\nIt seems we currently (as of this writing, 15 Jun 2022) do not know any problem in NC^2 that's not known to be in AC^1∪ DET (see [https://cstheory.stackexchange.com/q/39831/129 this question]).")
+
+# Individual: :NL (:NL)
+ClassAssertion(:Class :NL)
+
+# Individual: :_nc (:_nc)
+ClassAssertion(:Hierarchy :_nc)
+
+# Individual: :_nc_level2 (:_nc_level2)
+ClassAssertion(:LevelOfHierarchy :_nc_level2)
+
+
+############################
+#   Facts
+############################
+
+# "NC[power]2: Level 2 of NC"
+# NC[power]2 is a class from the NC hierarchy, on the second level.
+# NC is the union of all classes in the NC hierarchy.
+
+ObjectPropertyAssertion(:isFromHierarchy :NC2 :_nc)
+ObjectPropertyAssertion(:isLevelOf :_nc_level2 :_nc)
+ObjectPropertyAssertion(:isOnLevel :NC2 :_nc_level2)
+ObjectPropertyAssertion(:isUnionOf :NC :_nc)
+
+
+# "Contains AC[power]1 and DET..."
+ObjectPropertyAssertion(:isSubClassOf :AC1 :NC2)
+ObjectPropertyAssertion(:isSubClassOf :DET :NC2)
+
+# "...both of which contain NL."
+ObjectPropertyAssertion(:isSubClassOf :NL :AC1)
+ObjectPropertyAssertion(:isSubClassOf :NL :DET)
+
+
+# "It seems we currently (as of this writing, 15 Jun 2022) do not know any problem in NC[power]2 that's not known to be in AC[power]1∪ DET"
+# This is an open problem, which can be stated as the hypothesis that NC[power]2 is a subclass of the union of AC[power]1 and DET.
+
+SubClassOf(
+    Annotation(:comment "This axiom represents the open problem of whether NC[power]2 is a subset of the union of AC[power]1 and DET.")
+    Annotation(:hypothesis "true")
+    Annotation(:reference "https://cstheory.stackexchange.com/q/39831/129")
+    :NC2
+    ObjectUnionOf(:AC1 :DET)
+)
+
+)

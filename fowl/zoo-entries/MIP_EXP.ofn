@@ -1,0 +1,126 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:MIP_EXP))
+Declaration(NamedIndividual(:NEEXP))
+Declaration(NamedIndividual(:P_poly))
+Declaration(NamedIndividual(:P_power_NP))
+Declaration(NamedIndividual(:oplusP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:SAT))
+Declaration(NamedIndividual(:OracleBFT98))
+Declaration(NamedIndividual(:MIP_EXP_rel_BFT98))
+Declaration(NamedIndividual(:P_poly_rel_BFT98))
+Declaration(NamedIndividual(:P_power_NP_rel_BFT98))
+Declaration(NamedIndividual(:oplusP_rel_BFT98))
+
+
+############################
+#   Individuals
+############################
+
+# Individual: :MIP_EXP
+ClassAssertion(:Class :MIP_EXP)
+AnnotationAssertion(rdfs:label :MIP_EXP "MIP_EXP")
+AnnotationAssertion(rdfs:comment :MIP_EXP "Exponential-Time Multi-Prover Interactive Proof. The exponential-time analogue of MIP.")
+ObjectPropertyAssertion(:isEqualTo :MIP_EXP :NEEXP)
+
+
+# Individual: :NEEXP
+ClassAssertion(:Class :NEEXP)
+AnnotationAssertion(rdfs:label :NEEXP "NEEXP")
+
+
+# Individual: :P_poly
+ClassAssertion(:Class :P_poly)
+AnnotationAssertion(rdfs:label :P_poly "P/poly")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+
+
+# Individual: :P_power_NP
+ClassAssertion(:Class.Relative :P_power_NP)
+AnnotationAssertion(rdfs:label :P_power_NP "P[power]NP")
+ObjectPropertyAssertion(:hasBase :P_power_NP :P)
+ObjectPropertyAssertion(:hasPower :P_power_NP :SAT)
+
+
+# Individual: :oplusP
+ClassAssertion(:Class :oplusP)
+AnnotationAssertion(rdfs:label :oplusP "⊕P")
+ObjectPropertyAssertion(:isParityVersionOf :oplusP :P)
+
+
+# Individual: :P
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+
+# Individual: :NP
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+
+# Individual: :SAT
+ClassAssertion(:Problem :SAT)
+AnnotationAssertion(rdfs:label :SAT "SAT")
+AnnotationAssertion(rdfs:comment :SAT "The boolean satisfiability problem, a canonical NP-complete problem.")
+ObjectPropertyAssertion(:isMemberOf :SAT :NP)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+
+
+# Individual: :OracleBFT98 (Oracle for the relativization result)
+ClassAssertion(:Oracle :OracleBFT98)
+AnnotationAssertion(rdfs:label :OracleBFT98 "OracleBFT98")
+AnnotationAssertion(rdfs:comment :OracleBFT98 "An oracle, shown to exist in [BFT98], relative to which MIP_EXP collapses to the intersection of P/poly, P[power]NP, and ⊕P.")
+
+
+# Individual: :MIP_EXP_rel_BFT98 (MIP_EXP relativized to OracleBFT98)
+ClassAssertion(:Class.Relative :MIP_EXP_rel_BFT98)
+AnnotationAssertion(rdfs:label :MIP_EXP_rel_BFT98 "MIP_EXP[power]OracleBFT98")
+ObjectPropertyAssertion(:hasBase :MIP_EXP_rel_BFT98 :MIP_EXP)
+ObjectPropertyAssertion(:hasPower :MIP_EXP_rel_BFT98 :OracleBFT98)
+
+
+# Individual: :P_poly_rel_BFT98 ((P/poly) relativized to OracleBFT98)
+ClassAssertion(:Class.Relative :P_poly_rel_BFT98)
+AnnotationAssertion(rdfs:label :P_poly_rel_BFT98 "(P/poly)[power]OracleBFT98")
+ObjectPropertyAssertion(:hasBase :P_poly_rel_BFT98 :P_poly)
+ObjectPropertyAssertion(:hasPower :P_poly_rel_BFT98 :OracleBFT98)
+
+
+# Individual: :P_power_NP_rel_BFT98 ((P[power]NP) relativized to OracleBFT98)
+ClassAssertion(:Class.Relative :P_power_NP_rel_BFT98)
+AnnotationAssertion(rdfs:label :P_power_NP_rel_BFT98 "(P[power]NP)[power]OracleBFT98")
+ObjectPropertyAssertion(:hasBase :P_power_NP_rel_BFT98 :P_power_NP)
+ObjectPropertyAssertion(:hasPower :P_power_NP_rel_BFT98 :OracleBFT98)
+
+
+# Individual: :oplusP_rel_BFT98 ((⊕P) relativized to OracleBFT98)
+ClassAssertion(:Class.Relative :oplusP_rel_BFT98)
+AnnotationAssertion(rdfs:label :oplusP_rel_BFT98 "(⊕P)[power]OracleBFT98")
+ObjectPropertyAssertion(:hasBase :oplusP_rel_BFT98 :oplusP)
+ObjectPropertyAssertion(:hasPower :oplusP_rel_BFT98 :OracleBFT98)
+
+
+############################
+#   Axioms
+############################
+
+# Axiom: Relative to OracleBFT98, MIP_EXP equals the intersection of P/poly, P[power]NP, and ⊕P.
+EquivalentClasses(
+    Annotation(:reference "BFT98")
+    :MIP_EXP_rel_BFT98
+    ObjectIntersectionOf(
+        :P_poly_rel_BFT98
+        :P_power_NP_rel_BFT98
+        :oplusP_rel_BFT98
+    )
+)
+
+)

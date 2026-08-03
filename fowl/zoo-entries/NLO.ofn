@@ -1,0 +1,46 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    # Declaration of individuals
+    Declaration(NamedIndividual(:NLO))
+    Declaration(NamedIndividual(:NL))
+    Declaration(NamedIndividual(:L))
+    Declaration(NamedIndividual(:OptL))
+    Declaration(NamedIndividual(:NPO))
+
+    # --- Assertions for NLO (NL Optimization Problems) ---
+    ClassAssertion(:Class :NLO)
+    AnnotationAssertion(rdfs:comment :NLO "The class of optimization problems which can be solved in nondeterministic logspace. Defined in [TAN07] as the logspace equivalent of NPO, where it is shown that the various logspace approximation classes form a hierarchy iff L ≠ NL. As with the definition of NPO in [ACG+99], NLO is defined as a class of 'structured' problems, comprising both a 'solution relation' (indicating which solutions are acceptable for a given input) and a 'measure function' (computing the value of each solution). The equivalent 'unstructured' class is OptL. See [TAN07] for discussion.")
+    AnnotationAssertion(:reference :NLO "TAN07")
+    AnnotationAssertion(:reference :NLO "ACG+99")
+
+    # --- Assertions for related classes ---
+    ClassAssertion(:Class :NL)
+    ClassAssertion(:Class :L)
+
+    ClassAssertion(:Class :OptL)
+    AnnotationAssertion(rdfs:comment :OptL "The 'unstructured' class equivalent to NLO.")
+
+    ClassAssertion(:Class :NPO)
+
+
+    # --- Axioms ---
+
+    # NLO is defined as the logspace equivalent of NPO. Since NPO is the function/optimization version of NP, NLO is the function version of NL.
+    ObjectPropertyAssertion(
+        Annotation(:reference "TAN07")
+        :isFunctionVersionOf :NLO :NL
+    )
+
+    # The equivalent "unstructured" class is OptL.
+    # The TPTP annotation formalises the theorem from [TAN07] that the various logspace approximation classes form a hierarchy if and only if L is not equal to NL.
+    AnnotationAssertion(
+        Annotation(:reference "TAN07")
+        Annotation(:comment "The TPTP annotation formalises the theorem from [TAN07]: the various logspace approximation classes form a hierarchy if and only if L is not equal to NL. The statement isStrictSubClassOf(i_L, i_NL) is a well-known hypothesis.")
+        fowl:tptp_annotation :NLO "fof(logspace_hierarchy_equivalence, theorem, ( isStrictSubClassOf(i_L, i_NL) <=> logspaceApproximationClassesFormAHierarchy ))."
+    )
+    ObjectPropertyAssertion(:isEqualTo :NLO :OptL)
+)

@@ -1,0 +1,25 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+    Declaration(NamedIndividual(:QMA-plus))
+    Declaration(NamedIndividual(:QMA))
+
+    ClassAssertion(:Class :QMA-plus)
+    ClassAssertion(:Class :QMA)
+
+    AnnotationAssertion(rdfs:label :QMA-plus "QMA With Super-Verifier")
+
+    AnnotationAssertion(
+        Annotation(:reference "AR03")
+        rdfs:comment
+        :QMA-plus
+        "Same as QMA, except now the verifier can directly obtain the probability that a given observable of the certificate state, if measured, would equal 1. (In the usual model, by contrast, one can only sample an observable.)"
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "AR03")
+        :isEqualTo :QMA-plus :QMA
+    )
+)

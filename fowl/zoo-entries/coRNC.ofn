@@ -1,0 +1,27 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:coRNC))
+ClassAssertion(:Class :coRNC)
+AnnotationAssertion(rdfs:comment :coRNC "The class of problems whose complement is in RNC.")
+AnnotationAssertion(:zoo/head :coRNC "coRNC: Complement of RNC")
+AnnotationAssertion(:zoo/body :coRNC "Contains the problem of whether a bipartite graph has a perfect matching [Kar86].")
+
+Declaration(NamedIndividual(:RNC))
+ClassAssertion(:Class :RNC)
+AnnotationAssertion(rdfs:comment :RNC "Randomized Nick's Class")
+
+Declaration(NamedIndividual(:BipartitePerfectMatching))
+ClassAssertion(:Problem :BipartitePerfectMatching)
+AnnotationAssertion(rdfs:comment :BipartitePerfectMatching "The problem of deciding whether a given bipartite graph has a perfect matching.")
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coRNC :RNC)
+
+ObjectPropertyAssertion(Annotation(:reference "Kar86") :isMemberOf :BipartitePerfectMatching :coRNC)
+
+)

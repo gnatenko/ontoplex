@@ -1,0 +1,33 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(ObjectProperty(:extendsByQuantumAdvice_polynomial))
+    AnnotationAssertion(rdfs:comment :extendsByQuantumAdvice_polynomial "Expresses that the source class is an extension of the target class by polynomial-size quantum advice.")
+    SubObjectPropertyOf(:extendsByQuantumAdvice_polynomial :extends)
+
+    Declaration(NamedIndividual(:QMA/qpoly))
+    AnnotationAssertion(rdfs:comment :QMA/qpoly "QMA With Polynomial-Size Quantum Advice.")
+    ClassAssertion(:Class :QMA/qpoly)
+
+    Declaration(NamedIndividual(:PSPACE/poly))
+    AnnotationAssertion(rdfs:comment :PSPACE/poly "PSPACE with polynomial-size advice.")
+    ClassAssertion(:Class :PSPACE/poly)
+
+    Declaration(NamedIndividual(:QMA))
+    AnnotationAssertion(rdfs:comment :QMA "Quantum Merlin Arthur.")
+    ClassAssertion(:Class :QMA)
+
+    Declaration(NamedIndividual(:PSPACE))
+    AnnotationAssertion(rdfs:comment :PSPACE "Polynomial Space.")
+    ClassAssertion(:Class :PSPACE)
+
+    ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial :QMA/qpoly :QMA)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :PSPACE/poly :PSPACE)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Aar06b")
+        :isSubClassOf :QMA/qpoly :PSPACE/poly
+    )
+)

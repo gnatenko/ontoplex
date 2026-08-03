@@ -1,0 +1,44 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:PromiseUP))
+    ClassAssertion(:Class :PromiseUP)
+    AnnotationAssertion(rdfs:label :PromiseUP "Promise-Problem UP"^^xsd:string)
+    AnnotationAssertion(rdfs:comment :PromiseUP "The class of promise problems solvable by an UP machine. I.e., the nondeterministic machine must have a unique accepting path for \"yes\" inputs, and no accepting paths \"no\" inputs, but could have any number of accepting paths for inputs that do not satisfy the promise."^^xsd:string)
+
+    Declaration(NamedIndividual(:NP))
+    ClassAssertion(:Class :NP)
+
+    Declaration(NamedIndividual(:RP))
+    ClassAssertion(:Class :RP)
+
+    # In order to represent the oracle class RP[power]PromiseUP, we need a problem that can serve as the oracle.
+    # Since the ontology requires the range of :hasPower to be a :Problem, not a :Class,
+    # we introduce an abstract problem that is complete for PromiseUP.
+    Declaration(NamedIndividual(:_PromiseUP_complete))
+    ClassAssertion(:Oracle :_PromiseUP_complete)
+    ObjectPropertyAssertion(:isMemberOf :_PromiseUP_complete :PromiseUP)
+    ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :_PromiseUP_complete :PromiseUP)
+    AnnotationAssertion(rdfs:comment :_PromiseUP_complete "An abstract problem that is complete for PromiseUP, used to define relativized classes like RP[power]PromiseUP."^^xsd:string)
+
+
+    # Definition of the relativized class RP[power]PromiseUP
+    Declaration(NamedIndividual(:RP_power_PromiseUP))
+    ClassAssertion(:Class.Relative :RP_power_PromiseUP)
+    AnnotationAssertion(rdfs:label :RP_power_PromiseUP "RP[power]PromiseUP"^^xsd:string)
+    ObjectPropertyAssertion(:hasBase :RP_power_PromiseUP :RP)
+    ObjectPropertyAssertion(:hasPower :RP_power_PromiseUP :_PromiseUP_complete)
+
+
+    # The main result of [VV86] is that NP is contained in RP[power]PromiseUP.
+    ObjectPropertyAssertion(
+        Annotation(:reference "[VV86]"^^xsd:string)
+        Annotation(rdfs:comment "Although not originally stated with this notation, this is the main result of [VV86]."^^xsd:string)
+        :isSubClassOf :NP :RP_power_PromiseUP
+    )
+)

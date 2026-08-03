@@ -1,0 +1,141 @@
+Prefix(:=<ontoplex/>)
+Prefix(ontoplex:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+# Object Property: :isSharpVersionOf
+
+Declaration(ObjectProperty(:isSharpVersionOf))
+AnnotationAssertion(rdfs:comment :isSharpVersionOf "Expresses the relation between a counting complexity class (like #P) and its corresponding decision class (like P). For instance, :isSharpVersionOf(:sharpL, :L). This is based on the '#-version' modifier.")
+SubObjectPropertyOf(:isSharpVersionOf :modifierRelation)
+AsymmetricObjectProperty(:isSharpVersionOf)
+IrreflexiveObjectProperty(:isSharpVersionOf)
+ObjectPropertyDomain(:isSharpVersionOf :Class)
+ObjectPropertyRange(:isSharpVersionOf :Class)
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :sharpL
+
+Declaration(NamedIndividual(:sharpL))
+
+# Individual: :L
+
+Declaration(NamedIndividual(:L))
+
+# Individual: :sharpP
+
+Declaration(NamedIndividual(:sharpP))
+
+# Individual: :P
+
+Declaration(NamedIndividual(:P))
+
+# Individual: :GapL
+
+Declaration(NamedIndividual(:GapL))
+
+# Individual: :FDET
+
+Declaration(NamedIndividual(:FDET))
+
+# Individual: :DET (Class)
+
+Declaration(NamedIndividual(:DET))
+
+# Individual: :Determinant (Problem)
+
+Declaration(NamedIndividual(:Determinant))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :sharpL)
+AnnotationAssertion(rdfs:label :sharpL "#L")
+AnnotationAssertion(rdfs:label :sharpL "Sharp-L")
+AnnotationAssertion(:zoo/body :sharpL "Has the same relation to L as sharpP does to P.
+sharpL is contained in the function class version of DET [AJ93].
+In fact, the determinant is GapL-complete (see refs at GapL), where GapL consists of functions that are the difference of two sharpL functions.")
+
+ClassAssertion(:Class :L)
+AnnotationAssertion(rdfs:label :L "L")
+
+ClassAssertion(:Class :sharpP)
+AnnotationAssertion(rdfs:label :sharpP "#P")
+
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+ClassAssertion(
+    Annotation(fowl:tptp_annotation "fof(gapl_definition, axiom, (
+![F]: (member(F, ontoplex:GapL)
+ <=> (? [G,H]: (member(G, ontoplex:sharpL) & member(H, ontoplex:sharpL) & equal(F, difference(G,H))))))).")
+    Annotation(rdfs:comment "GapL consists of functions that are the difference of two #L functions.")
+    :Class
+    :GapL
+)
+AnnotationAssertion(rdfs:label :GapL "GapL")
+
+ClassAssertion(:Class :FDET)
+AnnotationAssertion(rdfs:label :FDET "FDET")
+AnnotationAssertion(rdfs:comment :FDET "The class of functions reducible to the determinant problem. It is the function version of the class DET.")
+
+ClassAssertion(:Class :DET)
+AnnotationAssertion(rdfs:label :DET "DET")
+AnnotationAssertion(rdfs:comment :DET "The class of problems reducible to computing the determinant.")
+
+ClassAssertion(:Problem :Determinant)
+AnnotationAssertion(rdfs:label :Determinant "DETERMINANT")
+AnnotationAssertion(rdfs:comment :Determinant "The problem of computing the determinant of an integer matrix.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Has the same relation to L as #P does to P.
+ObjectPropertyAssertion(:isSharpVersionOf :sharpL :L)
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "Provided for context, as mentioned in the description of #L.")
+    :isSharpVersionOf
+    :sharpP
+    :P
+)
+
+# #L is contained in the function class version of DET [AJ93].
+ObjectPropertyAssertion(
+    Annotation(:reference "AJ93")
+    :isSubClassOf
+    :sharpL
+    :FDET
+)
+
+# FDET is the function version of DET.
+ObjectPropertyAssertion(:isFunctionVersionOf :FDET :DET)
+
+# The determinant is GapL-complete (see refs at GapL)
+ObjectPropertyAssertion(
+    Annotation(:comment "The determinant problem is a member of GapL.")
+    :isMemberOf
+    :Determinant
+    :GapL
+)
+ObjectPropertyAssertion(
+    Annotation(:comment "The determinant problem is hard for GapL under log-space reductions. See references at GapL for the full proof.")
+    :isHardFor_wrtLogSpaceReductions
+    :Determinant
+    :GapL
+)
+
+)

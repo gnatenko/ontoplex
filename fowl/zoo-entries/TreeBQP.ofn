@@ -1,0 +1,55 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:TreeBQP))
+    Declaration(NamedIndividual(:BQP))
+    Declaration(NamedIndividual(:BPP))
+    Declaration(NamedIndividual(:PH_3))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :TreeBQP)
+    ClassAssertion(:Class :BQP)
+    ClassAssertion(:Class :BPP)
+    ClassAssertion(:Class :PH_3)
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(rdfs:label :TreeBQP "TreeBQP")
+    AnnotationAssertion(:reference :TreeBQP "Aar03b")
+    AnnotationAssertion(rdfs:comment :TreeBQP "The class of languages accepted by a BQP machine subject to the constraint that at every time step t, the machine's state is exponentially close to a tree state -- that is, a state expressible by a polynomial-size tree of additions and tensor products (together with complex constants and |0> and |1> leaf nodes).
+More formally, a uniform classical polynomial-time algorithm generates a sequence of gates g^(1), ... ,g^(p(n)).
+Each g^(t) can be either be selected from some finite universal basis of unitary gates (the choice turns out not to matter), or can be a 1-qubit measurement.
+When we perform a measurement, the state evolves to one of two possible pure states, with the usual probabilities, rather than to a mixed state.
+We require that the final gate g^(p(n)) is a measurement of the first qubit.
+If at least one intermediate state was more than distance 2^-[Omega](n) away from the nearest state of tree size at most p(n), then the outcome of the final measurement is chosen adversarially; otherwise it is given by the usual Born probabilities.
+The measurement must return 1 with probability at least 2/3 if the input is in the language, and with probability at most 1/3 otherwise.")
+
+    AnnotationAssertion(rdfs:label :PH_3 "Third level of the Polynomial Hierarchy")
+    AnnotationAssertion(rdfs:comment :PH_3 "Represents the third level of the polynomial hierarchy, PH.")
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # Contains BPP
+    ObjectPropertyAssertion(Annotation(:reference "Aar03b") :isSubClassOf :BPP :TreeBQP)
+
+    # and is contained in BQP.
+    ObjectPropertyAssertion(Annotation(:reference "Aar03b") :isSubClassOf :TreeBQP :BQP)
+
+    # it was also shown that TreeBQP is contained in the third level of PH
+    ObjectPropertyAssertion(Annotation(:reference "Aar03b") :isSubClassOf :TreeBQP :PH_3)
+
+    # which might provide weak evidence that TreeBQP does not equal BQP.
+    ObjectPropertyAssertion(Annotation(:hypothesis "This might provide weak evidence that TreeBQP does not equal BQP.") :isStrictSubClassOf :TreeBQP :BQP)
+)

@@ -1,0 +1,72 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+
+Ontology(
+
+Declaration(ObjectProperty(:isParameterizedVersionOf))
+SubObjectPropertyOf(:isParameterizedVersionOf :modifierRelation)
+AnnotationAssertion(
+    Annotation(:reference "J. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.")
+    rdfs:comment :isParameterizedVersionOf "Expresses that the source class is a parameterized version of the target class. A language L (of pairs (Q,k)) is in the parameterized class para-C if there is a computable function pi such that (Q,k) is in L if and only if (Q,pi(k)) is in a corresponding language in the base class C. Compare with the slicewise complexity classes X-, such as X-."
+)
+
+
+############################
+#   Individuals
+############################
+
+# Individual: :FPT (:FPT)
+
+Declaration(NamedIndividual(:FPT))
+ClassAssertion(:Class :FPT)
+AnnotationAssertion(
+    Annotation(:reference "J. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.")
+    rdfs:comment :FPT "The class of fixed-parameter tractable problems, defined as DTIME(f(k) * n[power]c) for some computable function f and constant c, where n is the input size and k is the parameter."
+)
+
+# Individual: :para-L (:para-L)
+
+Declaration(NamedIndividual(:para-L))
+ClassAssertion(:Class :para-L)
+AnnotationAssertion(
+    Annotation(:reference "Elberfeld M., Stockhusen C., Tantau T. (2012) On the Space Complexity of Parameterized Problems.")
+    rdfs:comment :para-L "The parameterized version of L, equal to DSPACE(f(k)+log(n)) for some computable function f."
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Elberfeld M., Stockhusen C., Tantau T. (2012) On the Space Complexity of Parameterized Problems.")
+    :isParameterizedVersionOf :para-L :L
+)
+
+
+# Individual: :para-NL (:para-NL)
+
+Declaration(NamedIndividual(:para-NL))
+ClassAssertion(:Class :para-NL)
+AnnotationAssertion(
+    Annotation(:reference "Elberfeld M., Stockhusen C., Tantau T. (2012) On the Space Complexity of Parameterized Problems.")
+    rdfs:comment :para-NL "The parameterized version of NL, equal to NSPACE(f(k)+log(n)) for some computable function f."
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Elberfeld M., Stockhusen C., Tantau T. (2012) On the Space Complexity of Parameterized Problems.")
+    :isParameterizedVersionOf :para-NL :NL
+)
+
+
+# Individual: :para-P (:para-P)
+
+Declaration(NamedIndividual(:para-P))
+ClassAssertion(:Class :para-P)
+AnnotationAssertion(rdfs:comment :para-P "The parameterized version of P. This class is almost always known as FPT. It is the prototypical example (as well the violation of the naming convention).")
+ObjectPropertyAssertion(
+    Annotation(:reference "J. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.")
+    :isEqualTo :para-P :FPT
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "J. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.")
+    :isParameterizedVersionOf :para-P :P
+)
+
+)

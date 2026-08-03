@@ -1,0 +1,53 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:EL_kP))
+Declaration(NamedIndividual(:L_kP))
+Declaration(NamedIndividual(:Sigma_kP))
+Declaration(NamedIndividual(:Sigma_k_minus_1P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:SAT))
+
+AnnotationAssertion(Annotation(:reference "BBS86") fowl:tptp_annotation :EL_kP "fof(el_kp_definition, axiom,
+        (
+            % Formal definition of EL_kP for a given integer k >= 1.
+            % isMemberOf(Problem, Class) is the predicate for membership.
+            % rdf_type(Entity, Type) is the predicate for typing.
+            % isSubClassOf(Class1, Class2) is the subclass predicate.
+            % rel(C,O) is a function denoting class C relativized to oracle O.
+            % oracle_join(O1,O2) is a function denoting the join of oracles O1 and O2.
+            % For k=1, Sigma_k_minus_1P corresponds to P.
+            ! [A] :
+                ( isMemberOf(A, EL_kP)
+            <=> ( rdf_type(A, Problem)
+                & isSubClassOf(rel(Sigma_kP, A), rel(Sigma_k_minus_1P, oracle_join(A, SAT))) )
+                )
+        )).")
+
+ClassAssertion(:Class :EL_kP)
+
+AnnotationAssertion(:comment :EL_kP "The Extended Low Hierarchy (EL_kP). It is an extension of L_kP and is defined as the class of problems A such that ΣₖPᴬ is contained in Σₖ₋₁Pᴬ'ᴺᴾ.")
+
+ClassAssertion(:Class :L_kP)
+
+ClassAssertion(:Class :Sigma_kP)
+ClassAssertion(:Class :Sigma_k_minus_1P)
+ClassAssertion(:Class :NP)
+
+ClassAssertion(:Problem :SAT)
+ClassAssertion(:Oracle :SAT)
+ObjectPropertyAssertion(:isMemberOf :SAT :NP)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+
+ObjectPropertyAssertion(:isSubClassOf :L_kP :EL_kP)
+
+AnnotationAssertion(:zoo/head :EL_kP "EL_kP: Extended Low Hierarchy")
+AnnotationAssertion(:zoo/body :EL_kP "An extension of L_kP.
+The class of problems A such that [Sigma]_kP^A is contained in [Sigma]_k-1P^A,NP.
+Defined in [BBS86].")
+AnnotationAssertion(:reference :EL_kP "BBS86")
+
+)

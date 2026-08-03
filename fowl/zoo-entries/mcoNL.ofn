@@ -1,0 +1,52 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+# Individuals
+############################
+
+Declaration(NamedIndividual(:mcoNL))
+Declaration(NamedIndividual(:mNL))
+Declaration(NamedIndividual(:mL))
+
+
+############################
+# Class Assertions
+############################
+
+ClassAssertion(:Class :mcoNL)
+ClassAssertion(:Class :mNL)
+ClassAssertion(:Class :mL)
+
+
+############################
+# Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :mcoNL "The class of languages whose complement is in mNL. Defined in [GS90]. See also: mL.")
+AnnotationAssertion(rdfs:seeAlso :mcoNL :mL)
+
+
+############################
+# Axioms
+############################
+
+# mcoNL is the class of complements for mNL.
+# Defined in [GS90]
+ObjectPropertyAssertion(
+    Annotation(:reference "GS90")
+    :isClassOfComplementsFor :mcoNL :mNL
+)
+
+# mcoNL does not equal mNL.
+# Shown in [GS90]
+DifferentIndividuals(
+    Annotation(:reference "GS90")
+    :mcoNL :mNL
+)
+
+)

@@ -1,0 +1,14 @@
+Declaration(NamedIndividual(:BQPSPACE))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:PPSPACE))
+
+ClassAssertion(:Class :BQPSPACE)
+AnnotationAssertion(rdfs:comment :BQPSPACE "Bounded-Error Quantum PSPACE")
+AnnotationAssertion(:zoo/head :BQPSPACE "BQPSPACE: Bounded-Error Quantum PSPACE")
+AnnotationAssertion(:zoo/body :BQPSPACE "Equals PSPACE and PPSPACE.")
+
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :PPSPACE)
+
+ObjectPropertyAssertion(:isEqualTo :BQPSPACE :PSPACE)
+ObjectPropertyAssertion(:isEqualTo :BQPSPACE :PPSPACE)

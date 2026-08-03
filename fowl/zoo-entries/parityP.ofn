@@ -1,0 +1,78 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(zoo:=<http://zoology.cs.cas.cz/ontologies/2020/4/ComputationalComplexity.owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:ParityP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:FewP))
+Declaration(NamedIndividual(:GraphIsomorphism))
+Declaration(NamedIndividual(:ParityP_power_GI))
+Declaration(NamedIndividual(:_oracleSeparation1))
+
+
+############################
+#   Class Assertions
+############################
+
+AnnotationAssertion(:zoo/head :ParityP "⊕P: Parity P"^^xsd:string)
+AnnotationAssertion(Annotation(:reference "PZ83"^^xsd:string) :comment :ParityP "Papadimitriou, C. H., and S. K. Zachos. 'Two remarks on the power of counting.' In Proceedings of the 6th GI-Conference on Theoretical Computer Science, pp. 213-220. Springer, 1983."^^xsd:string)
+AnnotationAssertion(
+    fowl:tptp_annotation :ParityP "fof(parityp_is_mod2mp, axiom, (
+![M: $int]: ( (M > 0)
+ => isEqualTo(ontoplex#ParityP, mod_p_class(power(2, M))) )))."^^xsd:string)
+AnnotationAssertion(:zoo/body :ParityP "The class of decision problems solvable by an NP machine such that if the answer is 'yes,' then the number of accepting paths is odd, and if the answer is 'no,' then the number of accepting paths is even. Equals Mod_2[power]mP for every positive integer m."^^xsd:string)
+ClassAssertion(:Class :ParityP)
+
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :FewP)
+AnnotationAssertion(:zoo/head :FewP "FewP"^^xsd:string)
+
+ClassAssertion(:Problem :GraphIsomorphism)
+AnnotationAssertion(:zoo/head :GraphIsomorphism "Graph Isomorphism"^^xsd:string)
+
+ClassAssertion(:Class.Relative :ParityP_power_GI)
+
+ClassAssertion(:AbstractEntity :_oracleSeparation1)
+AnnotationAssertion(Annotation(:reference "BBF98"^^xsd:string) :comment :_oracleSeparation1 "Beigel, Buhrman, and Fortnow, 1998. 'NP might not be as easy as detecting unique solutions.'"^^xsd:string)
+AnnotationAssertion(
+    fowl:tptp_annotation :_oracleSeparation1 "fof(parityp_oracle_separation, conjecture, (? [A]: (is_a(A, ontoplex#Oracle) & ? [PA, ParityPA, NPA, EXPA]: (is_a(PA, ontoplex#Class_Relative) & hasBase(PA, ontoplex#P) & hasPower(PA, A) & is_a(ParityPA, ontoplex#Class_Relative) & hasBase(ParityPA, ontoplex#ParityP) & hasPower(ParityPA, A) & is_a(NPA, ontoplex#Class_Relative) & hasBase(NPA, ontoplex#NP) & hasPower(NPA, A) & is_a(EXPA, ontoplex#Class_Relative) & hasBase(EXPA, ontoplex#EXP) & hasPower(EXPA, A) & isEqualTo(PA, ParityPA) & isEqualTo(NPA, EXPA) & isNotSubClassOf(NPA, PA) ))))."^^xsd:string)
+AnnotationAssertion(:comment :_oracleSeparation1 "There exists an oracle relative to which P = ⊕P but P is not equal to NP (and indeed NP = EXP)."^^xsd:string)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# ⊕P is the parity version of P
+ObjectPropertyAssertion(:isParityVersionOf :ParityP :P)
+
+# FewP is a subclass of ⊕P
+ObjectPropertyAssertion(Annotation(:reference "CH89"^^xsd:string) Annotation(:comment "Cai and Hemachandra, 1989. 'On the power of parity polynomial time.'"^^xsd:string)
+    :isSubClassOf :FewP :ParityP
+)
+
+# Graph Isomorphism is in ⊕P
+ObjectPropertyAssertion(Annotation(:reference "AK02"^^xsd:string) Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'"^^xsd:string)
+    :isMemberOf :GraphIsomorphism :ParityP
+)
+
+# Graph Isomorphism is low for ⊕P, i.e., ⊕P[power]GI = ⊕P
+ObjectPropertyAssertion(:hasBase :ParityP_power_GI :ParityP)
+ObjectPropertyAssertion(:hasPower :ParityP_power_GI :GraphIsomorphism)
+ObjectPropertyAssertion(Annotation(:reference "AK02"^^xsd:string) Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'"^^xsd:string)
+    :isEqualTo :ParityP_power_GI :ParityP
+)
+
+)

@@ -1,0 +1,19 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:PLL))
+    Declaration(NamedIndividual(:TFNP))
+
+    ClassAssertion(:Class :PLL)
+    AnnotationAssertion(rdfs:label :PLL "Polynomial Local Lemma"^^xsd:string)
+    AnnotationAssertion(rdfs:comment :PLL "The class of TFNP function problems that are guaranteed to have a solution because of the Lovász Local Lemma."^^xsd:string)
+    AnnotationAssertion(:reference :PLL "[Pap94b]"^^xsd:string)
+
+    ClassAssertion(:Class :TFNP)
+
+    ObjectPropertyAssertion(:isSubClassOf :PLL :TFNP)
+)

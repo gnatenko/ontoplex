@@ -1,0 +1,45 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(Class(:Class))
+    Declaration(Class(:Problem))
+    
+    Declaration(NamedIndividual(:RNC))
+    Declaration(NamedIndividual(:NC))
+    Declaration(NamedIndividual(:QNC))
+    Declaration(NamedIndividual(:coRNC))
+    Declaration(NamedIndividual(:BipartiteMaximumMatching))
+
+    ClassAssertion(:Class :RNC)
+    ClassAssertion(:Class :NC)
+    ClassAssertion(:Class :QNC)
+    ClassAssertion(:Class :coRNC)
+    ClassAssertion(:Problem :BipartiteMaximumMatching)
+    AnnotationAssertion(rdfs:label :RNC "Randomized NC")
+
+    #################################################################
+    # Facts about RNC
+    #################################################################
+
+    # Has the same relation to NC as RP does to P.
+    # The ontology schema specifies that the relation between RP and P is :extendsByRandomness
+    ObjectPropertyAssertion(:extendsByRandomness :RNC :NC)
+
+    # Contains the maximum matching problem for bipartite graphs [MVV87].
+    ObjectPropertyAssertion(
+        Annotation(:reference "MVV87")
+        :isMemberOf :BipartiteMaximumMatching :RNC
+    )
+
+    # Contained in QNC.
+    ObjectPropertyAssertion(:isSubClassOf :RNC :QNC)
+
+    # See also: coRNC.
+    # This implies that :coRNC is the class of complements for :RNC.
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coRNC :RNC)
+)

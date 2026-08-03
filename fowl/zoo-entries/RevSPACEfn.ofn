@@ -1,0 +1,59 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+Declaration(ObjectProperty(:revSpace))
+AnnotationAssertion(rdfs:comment :revSpace "A defining relation standing for REVSPACE, for problems solvable by a reversible Turing machine using a given space bound.")
+SubObjectPropertyOf(:revSpace :definitionRelation)
+FunctionalObjectProperty(:revSpace)
+AsymmetricObjectProperty(:revSpace)
+IrreflexiveObjectProperty(:revSpace)
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:RevSPACE_fn))
+Declaration(NamedIndividual(:DSPACE_fn))
+Declaration(NamedIndividual(:F_n))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :RevSPACE_fn)
+AnnotationAssertion(:zoo/head :RevSPACE_fn "RevSPACE(f(n)): Reversible f(n)-Space")
+AnnotationAssertion(:zoo/body :RevSPACE_fn "The class of decision problems solvable in space O(f(n)) by a reversible Turing machine (a deterministic Turing machine for which every configuration has at most one immediate predecessor).")
+AnnotationAssertion(rdfs:comment :RevSPACE_fn "Represents the class RevSPACE(f(n)) for a generic function f(n).")
+
+ClassAssertion(:Class :DSPACE_fn)
+AnnotationAssertion(rdfs:comment :DSPACE_fn "Represents the class DSPACE(f(n)) for a generic function f(n).")
+
+ClassAssertion(:Bound :F_n)
+AnnotationAssertion(rdfs:comment :F_n "Represents a generic space-constructible function f(n).")
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:revSpace :RevSPACE_fn :F_n)
+ObjectPropertyAssertion(:dSpace :DSPACE_fn :F_n)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "LMT97")
+    :isEqualTo :RevSPACE_fn :DSPACE_fn
+)
+
+)

@@ -1,0 +1,53 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:SUBEXP))
+    ClassAssertion(:Class :SUBEXP)
+
+    AnnotationAssertion(:zoo/head :SUBEXP "SUBEXP: Deterministic Subexponential-Time")
+    AnnotationAssertion(:zoo/body :SUBEXP "The intersection of DTIME(2[power]n[power][epsilon]) over all [epsilon]>0.[bslash]n(Note that the algorithm used may vary with [epsilon].)")
+
+    # The definition of SUBEXP as an intersection of a family of classes is not directly expressible in OWL.
+    # The following TPTP formula provides a formalisation of this definition.
+    AnnotationAssertion(
+        Annotation(
+            rdfs:comment "This formula formally defines SUBEXP as the intersection of all classes DTIME(2[power](n[power]eps)) for eps > 0. The uninterpreted function 'dtime_class_for_bound_2_n_eps(Eps)' represents the class DTIME(f) where f(n) = 2[power](n[power]Eps)."
+        )
+        fowl:tptp_annotation :SUBEXP
+        "fof(subexp_definition, axiom, (
+![P] : (isMemberOf(P, :SUBEXP)
+ <=> (
+![Eps] : (($greater(Eps, 0)
+) => isMemberOf(P, dtime_class_for_bound_2_n_eps(Eps)))))))."
+    )
+
+    ############################
+    #   Auxiliary Definitions
+    ############################
+
+    # The following individuals are declared to state relationships involving SUBEXP.
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+    Declaration(NamedIndividual(:Poly))
+    ClassAssertion(:Bound :Poly)
+    AnnotationAssertion(rdfs:comment :Poly "The class of all polynomial functions.")
+    ObjectPropertyAssertion(:dTime :P :Poly)
+
+    Declaration(NamedIndividual(:EXP))
+    ClassAssertion(:Class :EXP)
+    Declaration(NamedIndividual(:TwoToThePoly))
+    ClassAssertion(:Bound :TwoToThePoly)
+    AnnotationAssertion(rdfs:comment :TwoToThePoly "The class of functions f(n) = 2[power](p(n)) for some polynomial p.")
+    ObjectPropertyAssertion(:dTime :EXP :TwoToThePoly)
+
+    ############################
+    #   Class Relationships
+    ############################
+
+    # From the definition, it follows that P is a subclass of SUBEXP,
+    # and SUBEXP is a subclass of EXP.
+    ObjectPropertyAssertion(:isSubClassOf :P :SUBEXP)
+    ObjectPropertyAssertion(:isSubClassOf :SUBEXP :EXP)
+)

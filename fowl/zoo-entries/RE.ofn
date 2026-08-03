@@ -1,0 +1,114 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isReducibleTo_ManyOne))
+AnnotationAssertion(rdfs:comment :isReducibleTo_ManyOne "Says that the source problem is many-one reducible to the target problem.")
+SubObjectPropertyOf(:isReducibleTo_ManyOne :isReducibleTo)
+ObjectPropertyDomain(:isReducibleTo_ManyOne :Problem)
+ObjectPropertyRange(:isReducibleTo_ManyOne :Problem)
+
+Declaration(ObjectProperty(:isReducibleTo_Turing))
+AnnotationAssertion(rdfs:comment :isReducibleTo_Turing "Says that the source problem is Turing reducible to the target problem.")
+SubObjectPropertyOf(:isReducibleTo_Turing :isReducibleTo)
+SubObjectPropertyOf(:isReducibleTo_ManyOne :isReducibleTo_Turing)
+ObjectPropertyDomain(:isReducibleTo_Turing :Problem)
+ObjectPropertyRange(:isReducibleTo_Turing :Problem)
+
+Declaration(ObjectProperty(:isHardFor_wrtManyOneReductions))
+AnnotationAssertion(rdfs:comment :isHardFor_wrtManyOneReductions "Says that a problem is hard for a class w.r.t. many-one reductions.")
+SubObjectPropertyOf(:isHardFor_wrtManyOneReductions :isHardFor)
+ObjectPropertyDomain(:isHardFor_wrtManyOneReductions :Problem)
+ObjectPropertyRange(:isHardFor_wrtManyOneReductions :Class)
+
+Declaration(ObjectProperty(:isHardFor_wrtTuringReductions))
+AnnotationAssertion(rdfs:comment :isHardFor_wrtTuringReductions "Says that a problem is hard for a class w.r.t. Turing reductions.")
+SubObjectPropertyOf(:isHardFor_wrtTuringReductions :isHardFor)
+SubObjectPropertyOf(:isHardFor_wrtManyOneReductions :isHardFor_wrtTuringReductions)
+ObjectPropertyDomain(:isHardFor_wrtTuringReductions :Problem)
+ObjectPropertyRange(:isHardFor_wrtTuringReductions :Class)
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:RE))
+ClassAssertion(:Class :RE)
+AnnotationAssertion(rdfs:comment :RE "The class of decision problems for which a yes answer can be verified by a Turing machine in a finite amount of time. (If the answer is 'no,' on the other hand, the machine might never halt.)")
+AnnotationAssertion(rdfs:comment :RE "Equivalently, the class of decision problems for which a Turing machine can list all the yes instances, one by one (this is what enumerable means).")
+AnnotationAssertion(rdfs:comment :RE "A problem C is complete for RE if (1) C is in RE and (2) any problem in RE can be reduced to C by a Turing machine.")
+AnnotationAssertion(rdfs:comment :RE "RE-complete sets are also called creative sets.")
+AnnotationAssertion(
+    Annotation(:comment "This is the resolution of Post's problem [Pos44].")
+    Annotation(:reference "[Fri57]")
+    Annotation(:reference "[Muc56]")
+    fowl:tptp_annotation :RE "fof(re_intermediate_degrees, axiom, (exists([P], (isMemberOf(P, ontoplex#RE) & ~isMemberOf(P, ontoplex#R) & ~isHardFor_wrtTuringReductions(P, ontoplex#RE)))))."
+)
+AnnotationAssertion(rdfs:comment :RE "RE contains infinitely many non-equivalent T-degrees. A T-degree is an equivalence class of problems where all problems in the class are Turing-reducible to one another. The structure of T-degrees is a major topic in computability theory [Sho99].")
+
+
+Declaration(NamedIndividual(:coRE))
+ClassAssertion(:Class :coRE)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coRE :RE)
+
+Declaration(NamedIndividual(:R))
+ClassAssertion(:Class :R)
+AnnotationAssertion(rdfs:comment :R "The class of recursive (or decidable) problems, for which a Turing machine halts on all inputs. It is equivalent to the intersection of RE and coRE.")
+
+Declaration(NamedIndividual(:HaltingProblem))
+ClassAssertion(:Problem :HaltingProblem)
+AnnotationAssertion(rdfs:comment :HaltingProblem "The problem of determining if a given Turing machine halts when started on a blank tape. It is the canonical RE-complete problem.")
+
+Declaration(NamedIndividual(:_ah))
+ClassAssertion(:Hierarchy :_ah)
+AnnotationAssertion(rdfs:comment :_ah "The Arithmetic Hierarchy, which generalizes RE and coRE.")
+
+Declaration(NamedIndividual(:_ah_level_1))
+ClassAssertion(:LevelOfHierarchy :_ah_level_1)
+ObjectPropertyAssertion(:isLevelOf :_ah_level_1 :_ah)
+
+
+############################
+#   Assertions
+############################
+
+# Halting problem is RE-complete w.r.t. Turing reductions.
+ObjectPropertyAssertion(:isMemberOf :HaltingProblem :RE)
+ObjectPropertyAssertion(:isHardFor_wrtTuringReductions :HaltingProblem :RE)
+
+# The unsolvability of the halting problem implies it is not in R.
+# This cannot be expressed directly in OWL for an individual, so we use a TPTP annotation.
+AnnotationAssertion(
+    Annotation(:reference "[Tur36]")
+    fowl:tptp_annotation :HaltingProblem "fof(halting_not_in_r, axiom, (~isMemberOf(ontoplex#HaltingProblem, ontoplex#R)))."
+)
+
+# The unsolvability of the halting problem implies R != RE.
+# As R is a subset of RE, this means R is a strict subclass.
+ObjectPropertyAssertion(
+    Annotation(:reference "[Tur36]")
+    :isStrictSubClassOf :R :RE
+)
+
+# RE != coRE
+ObjectPropertyAssertion(:isNotSubClassOf :RE :coRE)
+ObjectPropertyAssertion(:isNotSubClassOf :coRE :RE)
+
+# RE and coRE form the first level of the Arithmetic Hierarchy.
+ObjectPropertyAssertion(:isFromHierarchy :RE :_ah)
+ObjectPropertyAssertion(:isOnLevel :RE :_ah_level_1)
+AnnotationAssertion(rdfs:comment :RE "RE corresponds to the Σ₁⁰ level of the arithmetical hierarchy.")
+
+ObjectPropertyAssertion(:isFromHierarchy :coRE :_ah)
+ObjectPropertyAssertion(:isOnLevel :coRE :_ah_level_1)
+AnnotationAssertion(rdfs:comment :coRE "coRE corresponds to the Π₁⁰ level of the arithmetical hierarchy.")
+
+)

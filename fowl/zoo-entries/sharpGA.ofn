@@ -1,0 +1,68 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<ontoplex/sharp_GA>
+
+Annotation(:zoo/head "===== sharpGA: Graph Automorphism =====")
+Annotation(:zoo/body "The class of problems (Karp-)reducible to counting the number of automorphisms of a graph.[bslash]nCounterpart of GA.")
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isFunctionProblemOf))
+AnnotationAssertion(rdfs:comment :isFunctionProblemOf "Expresses that a function problem (the source) corresponds to a decision problem (the target), e.g. #SAT is the function problem for SAT.")
+AsymmetricObjectProperty(:isFunctionProblemOf)
+IrreflexiveObjectProperty(:isFunctionProblemOf)
+ObjectPropertyDomain(:isFunctionProblemOf :Problem)
+ObjectPropertyRange(:isFunctionProblemOf :Problem)
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:GA_Class))
+ClassAssertion(:Class :GA_Class)
+AnnotationAssertion(rdfs:label :GA_Class "GA")
+AnnotationAssertion(rdfs:comment :GA_Class "The complexity class for the graph automorphism problem. It contains all problems reducible to the Graph Automorphism decision problem. This class is introduced to formalise the 'Counterpart of GA' statement.")
+
+Declaration(NamedIndividual(:GraphAutomorphism))
+ClassAssertion(:Problem :GraphAutomorphism)
+AnnotationAssertion(rdfs:label :GraphAutomorphism "Graph Automorphism")
+AnnotationAssertion(rdfs:comment :GraphAutomorphism "The decision problem of determining if a given graph has a non-trivial automorphism.")
+
+Declaration(NamedIndividual(:sharp_GA))
+ClassAssertion(:Class :sharp_GA)
+AnnotationAssertion(rdfs:label :sharp_GA "#GA")
+AnnotationAssertion(rdfs:comment :sharp_GA "The class of function problems that are Karp-reducible to counting the number of automorphisms of a graph.")
+
+Declaration(NamedIndividual(:sharp_GraphAutomorphism))
+ClassAssertion(:Problem :sharp_GraphAutomorphism)
+AnnotationAssertion(rdfs:label :sharp_GraphAutomorphism "#GraphAutomorphism")
+AnnotationAssertion(rdfs:comment :sharp_GraphAutomorphism "The function problem of counting the number of automorphisms of a given graph. This is represented as an individual of type :Problem for compatibility with the ontology, which does not have a separate type for function problems.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# The definition of #GA is the class of problems reducible to #GraphAutomorphism.
+# This is modelled by stating that #GraphAutomorphism is complete for #GA.
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :sharp_GraphAutomorphism :sharp_GA)
+ObjectPropertyAssertion(:isMemberOf :sharp_GraphAutomorphism :sharp_GA)
+
+# #GA is the "Counterpart of GA", which is interpreted as being its function version.
+ObjectPropertyAssertion(:isFunctionVersionOf :sharp_GA :GA_Class)
+
+# The counting problem #GraphAutomorphism is the function version of the decision problem GraphAutomorphism.
+ObjectPropertyAssertion(:isFunctionProblemOf :sharp_GraphAutomorphism :GraphAutomorphism)
+
+# The class GA is implicitly defined by its complete problem, GraphAutomorphism.
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :GraphAutomorphism :GA_Class)
+ObjectPropertyAssertion(:isMemberOf :GraphAutomorphism :GA_Class)
+
+)

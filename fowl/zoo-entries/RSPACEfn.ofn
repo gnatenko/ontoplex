@@ -1,0 +1,80 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+# Declaration of new properties for randomized and bounded-probability space,
+# analogous to existing properties like rTime and bpTime.
+Declaration(ObjectProperty(:rSpace))
+AnnotationAssertion(rdfs:comment :rSpace "A defining relation standing for RSPACE. E.g., RSPACE(f(n)) is defined as :rSpace(:RSPACE_f, :f_bound).")
+
+Declaration(ObjectProperty(:bpSpace))
+AnnotationAssertion(rdfs:comment :bpSpace "A defining relation standing for BPSPACE. E.g., BPSPACE(f(n)) is defined as :bpSpace(:BPSPACE_f, :f_bound).")
+
+# Axioms for the new properties, making them consistent with the schema.
+SubObjectPropertyOf(:rSpace :definitionRelation)
+FunctionalObjectProperty(:rSpace)
+AsymmetricObjectProperty(:rSpace)
+IrreflexiveObjectProperty(:rSpace)
+ObjectPropertyDomain(:rSpace :Class)
+ObjectPropertyRange(:rSpace :Bound)
+
+SubObjectPropertyOf(:bpSpace :definitionRelation)
+FunctionalObjectProperty(:bpSpace)
+AsymmetricObjectProperty(:bpSpace)
+IrreflexiveObjectProperty(:bpSpace)
+ObjectPropertyDomain(:bpSpace :Class)
+ObjectPropertyRange(:bpSpace :Bound)
+
+# Declaration of individuals for classes and bounds mentioned in the text.
+# The suffix '_f' denotes parameterization by a function f.
+Declaration(NamedIndividual(:RSPACE_f))
+Declaration(NamedIndividual(:NSPACE_f))
+Declaration(NamedIndividual(:BPSPACE_f))
+Declaration(NamedIndividual(:DTIME_Exp_f))
+Declaration(NamedIndividual(:f_bound))
+Declaration(NamedIndividual(:exp_f_bound))
+
+# Type assertions for the new individuals.
+ClassAssertion(:Class :RSPACE_f)
+AnnotationAssertion(rdfs:comment :RSPACE_f "Represents the class RSPACE(f(n)) for some space-constructible function f. It is analogous to RL (RSPACE(log n)).")
+
+ClassAssertion(:Class :NSPACE_f)
+AnnotationAssertion(rdfs:comment :NSPACE_f "Represents the class NSPACE(f(n)) for some space-constructible function f.")
+
+ClassAssertion(:Class :BPSPACE_f)
+AnnotationAssertion(rdfs:comment :BPSPACE_f "Represents the class BPSPACE(f(n)) for some space-constructible function f.")
+
+ClassAssertion(:Class :DTIME_Exp_f)
+AnnotationAssertion(rdfs:comment :DTIME_Exp_f "Represents the class DTIME(2[power]O(f(n))).")
+
+ClassAssertion(:Bound :f_bound)
+AnnotationAssertion(rdfs:comment :f_bound "Represents the space bound O(f(n)).")
+
+ClassAssertion(:Bound :exp_f_bound)
+AnnotationAssertion(rdfs:comment :exp_f_bound "Represents the time bound 2[power]O(f(n)).")
+
+# Definitional axioms for the classes.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Defines RSPACE(f(n)) as problems solvable by a randomized Turing machine in O(f(n)) space.") :rSpace :RSPACE_f :f_bound)
+
+ObjectPropertyAssertion(:nSpace :NSPACE_f :f_bound)
+
+ObjectPropertyAssertion(:bpSpace :BPSPACE_f :f_bound)
+
+ObjectPropertyAssertion(:dTime :DTIME_Exp_f :exp_f_bound)
+
+# Relational axioms based on the text.
+
+# "Contained in NSPACE(f(n))"
+ObjectPropertyAssertion(:isSubClassOf :RSPACE_f :NSPACE_f)
+
+# "Contained in ... BPSPACE(f(n))"
+ObjectPropertyAssertion(:isSubClassOf :RSPACE_f :BPSPACE_f)
+
+# "an RSPACE(f(n)) machine must run in 2[power]O(f(n)) time"
+ObjectPropertyAssertion(Annotation(rdfs:comment "This captures the constraint that an RSPACE(f(n)) machine must halt in 2[power]O(f(n)) time on any computation path.") :isSubClassOf :RSPACE_f :DTIME_Exp_f)
+
+AnnotationAssertion(:zoo/head :RSPACE_f "RSPACE(f(n)): Randomized f(n)-Space")
+AnnotationAssertion(:zoo/body :RSPACE_f "Same as RL, but for O(f(n))-space instead of logarithmic-space.\n(Just as an RL machine must run in polynomial time, so an RSPACE(f(n)) machine must run in 2[power]O(f(n)) time.)\nContained in NSPACE(f(n)) and BPSPACE(f(n)).")
+)

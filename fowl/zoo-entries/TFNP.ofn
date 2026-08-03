@@ -1,0 +1,91 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(<ontoplex>
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :TFNP (:TFNP)
+
+Declaration(NamedIndividual(:TFNP))
+ClassAssertion(:Class :TFNP)
+AnnotationAssertion(rdfs:label :TFNP "Total Function NP")
+AnnotationAssertion(:zoo/head :TFNP "TFNP: Total Function NP")
+AnnotationAssertion(rdfs:comment :TFNP "The class of function problems of the following form: Given an input x and a polynomial-time predicate F(x,y), output any y satisfying F(x,y). (Such a y is promised to exist.)")
+AnnotationAssertion(:reference :TFNP "MP91")
+
+
+# Individual: :FNP (:FNP)
+
+Declaration(NamedIndividual(:FNP))
+ClassAssertion(:Class :FNP)
+
+
+# Individual: :NP_intersect_coNP (:NP_intersect_coNP)
+
+Declaration(NamedIndividual(:NP_intersect_coNP))
+ClassAssertion(:Class :NP_intersect_coNP)
+AnnotationAssertion(rdfs:comment :NP_intersect_coNP "The intersection of the complexity classes NP and coNP.")
+AnnotationAssertion(fowl:tptp_annotation :NP_intersect_coNP "fof(axiom_np_intersect_conp, ![X] : (isMemberOf(X, :NP_intersect_coNP) <=> (isMemberOf(X, :NP) & isMemberOf(X, :coNP)))).")
+
+
+# Individual: :PPA (:PPA)
+
+Declaration(NamedIndividual(:PPA))
+ClassAssertion(:Class :PPA)
+
+
+# Individual: :PPP (:PPP)
+
+Declaration(NamedIndividual(:PPP))
+ClassAssertion(:Class :PPP)
+
+
+# Individual: :PLS (:PLS)
+
+Declaration(NamedIndividual(:PLS))
+ClassAssertion(:Class :PLS)
+
+
+# Individual: :NP (:NP)
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+
+
+# Individual: :coNP (:coNP)
+
+Declaration(NamedIndividual(:coNP))
+ClassAssertion(:Class :coNP)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# TFNP is a subclass of FNP
+ObjectPropertyAssertion(:isSubClassOf :TFNP :FNP)
+
+# PPA, PPP, and PLS are subclasses of TFNP
+ObjectPropertyAssertion(:isSubClassOf :PPA :TFNP)
+ObjectPropertyAssertion(:isSubClassOf :PPP :TFNP)
+ObjectPropertyAssertion(:isSubClassOf :PLS :TFNP)
+
+# TFNP is the function version of NP intersect coNP
+ObjectPropertyAssertion(:isFunctionVersionOf :TFNP :NP_intersect_coNP)
+
+# Definition of NP intersect coNP
+ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :NP)
+ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :coNP)
+
+# Relation between coNP and NP
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+
+)

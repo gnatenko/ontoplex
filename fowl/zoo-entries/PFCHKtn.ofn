@@ -1,0 +1,67 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(<urn:ontoplex:user:pfchk>
+
+############################
+#   Object Properties
+############################
+
+# A new relation for the specific definition of PFCHK.
+Declaration(ObjectProperty(:pfchkTime))
+SubObjectPropertyOf(:pfchkTime :definitionRelation)
+FunctionalObjectProperty(:pfchkTime)
+AsymmetricObjectProperty(:pfchkTime)
+IrreflexiveObjectProperty(:pfchkTime)
+ObjectPropertyDomain(:pfchkTime :Class)
+ObjectPropertyRange(:pfchkTime :Bound)
+
+
+############################
+#   Individuals
+############################
+
+# Declaration for the class PFCHK(log n).
+Declaration(NamedIndividual(:PFCHK_log))
+ClassAssertion(:Class :PFCHK_log)
+AnnotationAssertion(rdfs:label :PFCHK_log "PFCHK(log n)")
+AnnotationAssertion(:comment :PFCHK_log "The class of decision problems solvable by a proof-checker in logarithmic time, as described in [For94].")
+AnnotationAssertion(:comment :PFCHK_log "Credited in [For94] to S. Arora, R. Impagliazzo, and U. Vazirani.")
+AnnotationAssertion(:reference :PFCHK_log "For94")
+
+# Declaration for the complexity class NP.
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+# Declaration for the bound of logarithmic functions.
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+AnnotationAssertion(rdfs:label :Log "log n")
+AnnotationAssertion(:comment :Log "The class of functions f(n) that are O(log n).")
+
+
+############################
+#   Axioms
+############################
+
+# The definition of PFCHK(log n).
+# The definition is complex and does not fit standard DTIME/NTIME, so a new property is used.
+ObjectPropertyAssertion(
+    Annotation(:comment "PFCHK(t(n)) is defined as the class of decision problems solvable in time O(t(n)) by a nondeterministic Turing machine with oracle access to a proof string of unbounded length. If the answer is 'yes,' then there exists a value of the proof string such that all computation paths accept. If the answer is 'no,' then for all values of the proof string, there exists a computation path that rejects.")
+    :pfchkTime :PFCHK_log :Log
+)
+
+# The open question of whether NP = PFCHK(log n) relative to all oracles.
+# This is a hypothetical statement, qualified by universal quantification over oracles.
+# The universal quantification is not expressible in OWL and is captured in a TPTP annotation.
+AnnotationAssertion(
+    Annotation(:hypothesis "It is an interesting question whether NP = PFCHK(log n) holds relative to all possible oracles.")
+    Annotation(:reference "For94")
+    Annotation(:comment "Fortnow [For94] observes that the answer depends on what oracle access mechanism is used.")
+    fowl:tptp_annotation :NP "fof(np_eq_pfchk_log_relative, hypothesis, ( ![A]: (ClassAssertion(:Oracle, A) => isEqualTo(relativized(:NP, A), relativized(:PFCHK_log, A)))))"
+)
+
+)

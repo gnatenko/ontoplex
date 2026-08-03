@@ -1,0 +1,45 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(ObjectProperty(:isReducibleTo_inOneWayLogSpace))
+AnnotationAssertion(rdfs:comment :isReducibleTo_inOneWayLogSpace "A more specific type of log-space reduction.")
+SubObjectPropertyOf(:isReducibleTo_inOneWayLogSpace :isReducibleTo_inLogSpace)
+ObjectPropertyDomain(:isReducibleTo_inOneWayLogSpace :Problem)
+ObjectPropertyRange(:isReducibleTo_inOneWayLogSpace :Problem)
+
+Declaration(NamedIndividual(:1NAuxPDA[power]p))
+ClassAssertion(:Class :1NAuxPDA[power]p)
+
+Declaration(NamedIndividual(:CFL))
+ClassAssertion(:Class :CFL)
+
+Declaration(NamedIndividual(:LOGCFL))
+ClassAssertion(:Class :LOGCFL)
+
+AnnotationAssertion(:zoo/head :1NAuxPDA[power]p "1NAuxPDA[power]p: One-Way NAuxPDA[power]p")
+AnnotationAssertion(:zoo/body :1NAuxPDA[power]p "Defined in [Bra77], where it was also shown that 1NAuxPDA[power]p strictly contains CFL and is strictly contained in LOGCFL.[bslash]nThe class corresponds to the closure of CFL under one-way log-space reductions.")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Bra77]")
+    :isStrictSubClassOf :CFL :1NAuxPDA[power]p
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Bra77]")
+    :isStrictSubClassOf :1NAuxPDA[power]p :LOGCFL
+)
+
+AnnotationAssertion(
+    Annotation(:reference "[Bra77]")
+    rdfs:comment :1NAuxPDA[power]p "1NAuxPDA[power]p corresponds to the closure of CFL under one-way log-space reductions."
+)
+AnnotationAssertion(
+    Annotation(:reference "[Bra77]")
+    fowl:tptp_annotation :1NAuxPDA[power]p "fof(definition_1NAuxPDA_p_closure, axiom, (! [L]: (isMemberOf(L, '1NAuxPDA[power]p') <=> (? [L_cfl]: (isMemberOf(L_cfl, 'CFL') & isReducibleTo_inOneWayLogSpace(L, L_cfl))))))."
+)
+
+)

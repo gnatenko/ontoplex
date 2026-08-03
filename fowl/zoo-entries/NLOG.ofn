@@ -1,0 +1,74 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Ontology(
+
+    ############################
+    #   Object Properties
+    ############################
+    
+    Declaration(ObjectProperty(:hasDifferentOracleMechanism))
+    AnnotationAssertion(rdfs:comment :hasDifferentOracleMechanism "Expresses that the source class is a variant of the target class, differing in the oracle access mechanism.")
+    SubObjectPropertyOf(:hasDifferentOracleMechanism :modifierRelation)
+
+
+    ############################
+    #   Individuals
+    ############################
+
+    Declaration(NamedIndividual(:NLOG))
+    Declaration(NamedIndividual(:NL))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:_NLOG_P_oracle_separation))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(
+        Annotation(rdfs:label "NL With Nondeterministic Oracle Tape"^^rdf:PlainLiteral)
+        Annotation(rdfs:comment "The definition of NLOG: Same as NL, but with a different oracle access mechanism (nondeterministic queries on a polynomial-size, one-way oracle tape, whereas NL's oracle queries must be deterministic). See referenced papers for details."^^rdf:PlainLiteral)
+        Annotation(:reference "LL76")
+        Annotation(:reference "HCK+88")
+        :Class
+        :NLOG
+    )
+
+    ClassAssertion(:Class :NL)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:AbstractEntity :_NLOG_P_oracle_separation)
+
+    ############################
+    #   Property Assertions
+    ############################
+
+    # NLOG is a variant of NL with a different oracle mechanism.
+    ObjectPropertyAssertion(:hasDifferentOracleMechanism :NLOG :NL)
+    
+    # NLOG is contained in P.
+    ObjectPropertyAssertion(
+        Annotation(rdfs:comment "Stated in the text: 'Although NLOG is contained in P...'"^^rdf:PlainLiteral)
+        :isSubClassOf
+        :NLOG
+        :P
+    )
+
+    ############################
+    #   Annotations for Abstract Entities
+    ############################
+
+    # This entity represents the fact that an oracle separation exists between NLOG and P.
+    AnnotationAssertion(
+        rdfs:comment 
+        :_NLOG_P_oracle_separation 
+        "This entity represents the fact that an oracle exists relative to which NLOG is not a subclass of P. The text uses this to illustrate that 'care is needed when defining oracle access mechanisms'."^^rdf:PlainLiteral
+    )
+
+    # TPTP formalization of the oracle separation fact.
+    AnnotationAssertion(
+        fowl:tptp_annotation 
+        :_NLOG_P_oracle_separation 
+        "fof(nlog_p_oracle_separation, axiom, (? [A, NLOGA, PA] : ( holds(A, rdf:type, :Oracle) & holds(NLOGA, rdf:type, :Class.Relative) & holds(NLOGA, :hasBase, :NLOG) & holds(NLOGA, :hasPower, A) & holds(PA, rdf:type, :Class.Relative) & holds(PA, :hasBase, :P) & holds(PA, :hasPower, A) & holds(NLOGA, :isNotSubClassOf, PA) )))."^^rdf:PlainLiteral
+    )
+)

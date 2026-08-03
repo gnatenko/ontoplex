@@ -1,0 +1,87 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Declarations
+############################
+
+Declaration(NamedIndividual(:LOGNP))
+Declaration(NamedIndividual(:LOGNP_0))
+Declaration(NamedIndividual(:VC-Dimension))
+Declaration(NamedIndividual(:SO-E))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:LOGSNP))
+Declaration(NamedIndividual(:betaP))
+Declaration(NamedIndividual(:beta_2P))
+
+Declaration(ObjectProperty(:isClosureOfUnderPolyTimeReductions))
+
+
+############################
+#   New Property Definition
+############################
+
+AnnotationAssertion(rdfs:comment :isClosureOfUnderPolyTimeReductions "Expresses that the source class is the closure of the target class under polynomial-time many-one reductions.")
+ObjectPropertyDomain(:isClosureOfUnderPolyTimeReductions :Class)
+ObjectPropertyRange(:isClosureOfUnderPolyTimeReductions :Class)
+AsymmetricObjectProperty(:isClosureOfUnderPolyTimeReductions)
+IrreflexiveObjectProperty(:isClosureOfUnderPolyTimeReductions)
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :LOGNP)
+ClassAssertion(:Class :LOGNP_0)
+ClassAssertion(:Problem :VC-Dimension)
+ClassAssertion(:Class :SO-E)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :LOGSNP)
+ClassAssertion(:Class :betaP)
+ClassAssertion(:Class :beta_2P)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(:reference :LOGNP "[PY96]")
+AnnotationAssertion(rdfs:comment :LOGNP "The class of decision problems expressible in logical form as: The set of I for which there exists a subset S={s_1,...,s_log n} of {1,...,n} of size log n, such that for all x there exists y such that for all j in S, the predicate [phi](I,s_j,x,y,j) holds. Here x and y are logarithmic-length strings, or equivalently polynomially bounded numbers, and [phi] is computable in P.")
+AnnotationAssertion(rdfs:comment :LOGNP_0 "A subclass of LOGNP in which [phi] is a first-order predicate without quantifiers and x and y are bounded lists of indices of input bits.")
+AnnotationAssertion(rdfs:comment :VC-Dimension "Given a family F of subsets of a set U, find a subset of S of U of maximum cardinality, such that every subset of S can be written as the intersection of S with some set in F.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# LOGNP is the closure of LOGNP_0 under polynomial-time many-one reductions.
+ObjectPropertyAssertion(Annotation(:reference "[PY96]") :isClosureOfUnderPolyTimeReductions :LOGNP :LOGNP_0)
+
+# LOGNP_0 is the subclass...
+ObjectPropertyAssertion(:isSubClassOf :LOGNP_0 :LOGNP)
+
+# The analogue of LOGNP_0 without the logarithmic bound on |S| is SO-E, which by Fagin's theorem equals NP.
+ObjectPropertyAssertion(Annotation(:reference "[Fag74]") Annotation(rdfs:comment "This equality is known as Fagin's theorem.") :isEqualTo :SO-E :NP)
+
+# Vapnik-Chervonenkis (V-C) Dimension is complete for LOGNP under many-one reductions.
+# This means it is in LOGNP and is hard for LOGNP w.r.t. polynomial time reductions.
+ObjectPropertyAssertion(Annotation(:reference "[PY96]") :isMemberOf :VC-Dimension :LOGNP)
+
+ObjectPropertyAssertion(Annotation(:reference "[PY96]") :isHardFor_wrtPolyTimeReductions :VC-Dimension :LOGNP)
+
+# Contains LOGSNP
+ObjectPropertyAssertion(:isSubClassOf :LOGSNP :LOGNP)
+
+# ...and is contained in [beta]P (indeed [beta]_2P).
+ObjectPropertyAssertion(:isSubClassOf :LOGNP :betaP)
+ObjectPropertyAssertion(:isSubClassOf :LOGNP :beta_2P)
+
+# The phrasing 'indeed [beta]_2P' implies that [beta]_2P is a subclass of [beta]P.
+ObjectPropertyAssertion(:isSubClassOf :beta_2P :betaP)
+
+)

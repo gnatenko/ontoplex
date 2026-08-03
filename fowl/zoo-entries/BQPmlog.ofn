@@ -1,0 +1,49 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(ontoplex:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+Declaration(NamedIndividual(:BQP/mlog))
+Declaration(NamedIndividual(:BQP/qlog))
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:BQP/mpoly))
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(:zoo/head :BQP/mlog "BQP/mlog: BQP With Logarithmic-Size Deterministic Merlin-Like Advice")
+AnnotationAssertion(:zoo/body :BQP/mlog "Same as BQP/mpoly except that the advice is O(log n) bits instead of a polynomial number.
+Strictly contained in BQP/qlog [NY03].")
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BQP/mlog)
+ClassAssertion(:Class :BQP/qlog)
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Class :BQP/mpoly)
+
+############################
+#   Object Property Assertions
+############################
+
+# "BQP With Logarithmic-Size ... Advice" implies BQP/mlog is a version of BQP extended by logarithmic advice.
+ObjectPropertyAssertion(:extendsByAdvice_logarithmic :BQP/mlog :BQP)
+
+# "Same as BQP/mpoly except that the advice is ... instead of a polynomial number."
+# This implies BQP/mpoly is BQP with polynomial advice.
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :BQP/mpoly :BQP)
+
+# "Strictly contained in BQP/qlog [NY03]."
+ObjectPropertyAssertion(
+    Annotation(:reference "NY03")
+    :isStrictSubClassOf :BQP/mlog :BQP/qlog
+)
+
+)

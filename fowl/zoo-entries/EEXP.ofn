@@ -1,0 +1,29 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:EEXP))
+    ClassAssertion(:Class :EEXP)
+    AnnotationAssertion(rdfs:comment :EEXP "Double-Exponential Time")
+
+    Declaration(NamedIndividual(:2-EXP))
+    ClassAssertion(:Class :2-EXP)
+
+    Declaration(NamedIndividual(:EE))
+    ClassAssertion(:Class :EE)
+
+    Declaration(NamedIndividual(:NEEXP))
+    ClassAssertion(:Class :NEEXP)
+
+    Declaration(NamedIndividual(:DoubleExpPoly))
+    ClassAssertion(:Bound :DoubleExpPoly)
+    AnnotationAssertion(rdfs:comment :DoubleExpPoly "The class of functions f(n) = 2[power](2[power]p(n)) for some polynomial p.")
+
+    ObjectPropertyAssertion(:dTime :EEXP :DoubleExpPoly)
+    ObjectPropertyAssertion(:isEqualTo :EEXP :2-EXP)
+    ObjectPropertyAssertion(:isSubClassOf :EE :EEXP)
+    ObjectPropertyAssertion(:isSubClassOf :EEXP :NEEXP)
+)

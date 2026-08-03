@@ -1,0 +1,39 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(zoo:=<ontoplex/zoo/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:HeurNTIME_deltafn))
+Declaration(NamedIndividual(:HeurDTIME_deltafn))
+
+############################
+#   Classes
+############################
+
+ClassAssertion(:Class :HeurNTIME_deltafn)
+AnnotationAssertion(zoo:head :HeurNTIME_deltafn "HeurNTIME_\\delta(f(n)): Heuristic {{zcls|n|ntime}}")
+AnnotationAssertion(zoo:body :HeurNTIME_deltafn "Defined as Heur_\\deltaDTIME, but for non-deterministic heuristic algorithms.\\nPer07.")
+AnnotationAssertion(rdfs:comment :HeurNTIME_deltafn "The complexity class HeurNTIME_delta(f(n)), for some function f and parameter delta.")
+
+ClassAssertion(:Class :HeurDTIME_deltafn)
+AnnotationAssertion(rdfs:comment :HeurDTIME_deltafn "The complexity class HeurDTIME_delta(f(n)), which serves as the base for the definition of HeurNTIME_delta(f(n)).")
+
+
+############################
+#   Object Properties
+############################
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Per07")
+    Annotation(rdfs:comment "HeurNTIME_delta(f(n)) is defined as the non-deterministic version of Heur_deltaDTIME(f(n)).")
+    :extendsByNondeterminism
+    :HeurNTIME_deltafn
+    :HeurDTIME_deltafn
+)
+
+)

@@ -1,0 +1,38 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PBP))
+Declaration(NamedIndividual(:L/poly))
+Declaration(NamedIndividual(:L))
+Declaration(NamedIndividual(:k-PBP))
+Declaration(NamedIndividual(:P-OBDD))
+Declaration(NamedIndividual(:BP_d{P}))
+
+ClassAssertion(:Class :PBP)
+ClassAssertion(:Class :L/poly)
+ClassAssertion(:Class :L)
+ClassAssertion(:Class :k-PBP)
+ClassAssertion(:Class :P-OBDD)
+ClassAssertion(:Class :BP_d{P})
+
+AnnotationAssertion(rdfs:label :PBP "PBP")
+AnnotationAssertion(:zoo/head :PBP "PBP: Polynomial-Size Branching Program")
+AnnotationAssertion(:zoo/body :PBP "Same as k-PBP but with no width restriction. Equals L/poly [Cob66]. Contains P-OBDD, BP_d(P).")
+AnnotationAssertion(rdfs:comment :PBP "Same as k-PBP but with no width restriction.")
+
+ObjectPropertyAssertion(Annotation(:reference "Cob66") :isEqualTo :PBP :L/poly)
+
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :L/poly :L)
+
+ObjectPropertyAssertion(:isSubClassOf :P-OBDD :PBP)
+ObjectPropertyAssertion(:isSubClassOf :BP_d{P} :PBP)
+ObjectPropertyAssertion(:isSubClassOf :k-PBP :PBP)
+
+)

@@ -1,0 +1,53 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    ############################
+    #   Named Individuals
+    ############################
+
+    Declaration(NamedIndividual(:QAC_f[power]0))
+    Declaration(NamedIndividual(:QACC[power]0))
+    Declaration(NamedIndividual(:QNC_f[power]0))
+    Declaration(NamedIndividual(:QNC[power]0))
+
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :QAC_f[power]0)
+    ClassAssertion(:Class :QACC[power]0)
+    ClassAssertion(:Class :QNC_f[power]0)
+    ClassAssertion(:Class :QNC[power]0)
+
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(rdfs:comment :QNC_f[power]0 "Quantum NC[power]0 With Unbounded Fanout. Defined as the class of problems solvable by constant-depth quantum circuits with unbounded-fanout gates. Defined in [Spa02].")
+    AnnotationAssertion(:reference :QNC_f[power]0 "Spa02")
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # QNC_f[power]0 contains QNC[power]0
+    ObjectPropertyAssertion(:isSubClassOf :QNC[power]0 :QNC_f[power]0)
+
+    # QNC_f[power]0 is contained in QACC[power]0
+    ObjectPropertyAssertion(:isSubClassOf :QNC_f[power]0 :QACC[power]0)
+
+    # QNC_f[power]0 is equivalent to QAC_f[power]0 due to [Tak12]
+    ObjectPropertyAssertion(
+        Annotation(:reference "Tak12")
+        :isEqualTo :QNC_f[power]0 :QAC_f[power]0
+    )
+)

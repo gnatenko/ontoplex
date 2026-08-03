@@ -1,0 +1,75 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+# Object Property: :isPromiseVersionOf
+# A new property to denote that a class is the promise-problem version of another class.
+Declaration(ObjectProperty(:isPromiseVersionOf))
+SubObjectPropertyOf(:isPromiseVersionOf :modifierRelation)
+ObjectPropertyDomain(:isPromiseVersionOf :Class)
+ObjectPropertyRange(:isPromiseVersionOf :Class)
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:PromiseRP))
+Declaration(NamedIndividual(:PromiseBPP))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:RP))
+Declaration(NamedIndividual(:_PromiseRP_oracle))
+Declaration(NamedIndividual(:RP[power]PromiseRP))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :PromiseRP)
+ClassAssertion(:Class :PromiseBPP)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :RP)
+ClassAssertion(:Oracle :_PromiseRP_oracle)
+ClassAssertion(:Class.Relative :RP[power]PromiseRP)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :PromiseRP "The class of promise problems solvable by an RP machine. I.e., the machine must accept with probability at least 1/2 for \"yes\" inputs, and with probability 0 for \"no\" inputs, but could have acceptance probability between 0 and 1/2 for inputs that do not satisfy the promise.")
+AnnotationAssertion(rdfs:label :PromiseRP "Promise-Problem RP")
+AnnotationAssertion(:reference :PromiseRP "BF99")
+AnnotationAssertion(rdfs:comment :_PromiseRP_oracle "A stand-in for a complete problem for the class PromiseRP, used as an oracle.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# PromiseRP is the promise version of RP.
+ObjectPropertyAssertion(:isPromiseVersionOf :PromiseRP :RP)
+
+# PromiseBPP is the promise version of BPP (inferred from name).
+ObjectPropertyAssertion(:isPromiseVersionOf :PromiseBPP :BPP)
+
+# Definition of the relativized class RP[power]PromiseRP
+ObjectPropertyAssertion(:hasBase :RP[power]PromiseRP :RP)
+ObjectPropertyAssertion(:hasPower :RP[power]PromiseRP :_PromiseRP_oracle)
+
+# BPP is in RP[power]PromiseRP[1]
+ObjectPropertyAssertion(Annotation(:reference "BF99") Annotation(rdfs:comment "The inclusion holds for a single oracle query.") :isSubClassOf :BPP :RP[power]PromiseRP)
+AnnotationAssertion(fowl:tptp_annotation :PromiseRP "fof(bpp_in_rp_promiserp_one_query, axiom, subclass_relation_holds_with_one_query(:BPP, :RP[power]PromiseRP)).")
+
+# PromiseRP is contained in PromiseBPP.
+ObjectPropertyAssertion(:isSubClassOf :PromiseRP :PromiseBPP)
+
+)

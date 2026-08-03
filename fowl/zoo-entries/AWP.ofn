@@ -1,0 +1,88 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+# Object Property: :isAlternatingVersionOf (:isAlternatingVersionOf)
+# This property is introduced to capture the 'A' in class names like AW[P] or APT,
+# based on the name "Alternating W[P]" given in the text.
+Declaration(ObjectProperty(:isAlternatingVersionOf))
+AnnotationAssertion(rdfs:comment :isAlternatingVersionOf "Expresses that the source class is defined by a machine model with alternation, based on the machine model of the target class. For example, AW[P] is the alternating version of W[P].")
+SubObjectPropertyOf(:isAlternatingVersionOf :modifierRelation)
+AsymmetricObjectProperty(:isAlternatingVersionOf)
+IrreflexiveObjectProperty(:isAlternatingVersionOf)
+ObjectPropertyDomain(:isAlternatingVersionOf :Class)
+ObjectPropertyRange(:isAlternatingVersionOf :Class)
+
+# Object Property: :isCircuitVersionOf (:isCircuitVersionOf)
+# This property is introduced to capture the relationship between classes
+# defined via circuits versus those defined via formulas (e.g., W[P] vs W[SAT]),
+# based on the text "Same as AW[SAT] but with 'circuit' instead of 'formula'".
+Declaration(ObjectProperty(:isCircuitVersionOf))
+AnnotationAssertion(rdfs:comment :isCircuitVersionOf "Expresses that the source class is a 'circuit' version of the target class (which is usually defined via 'formulas'). For example, W[P] is the circuit version of W[SAT].")
+SubObjectPropertyOf(:isCircuitVersionOf :modifierRelation)
+AsymmetricObjectProperty(:isCircuitVersionOf)
+IrreflexiveObjectProperty(:isCircuitVersionOf)
+ObjectPropertyDomain(:isCircuitVersionOf :Class)
+ObjectPropertyRange(:isCircuitVersionOf :Class)
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :AW[P] (:AW[P])
+Declaration(NamedIndividual(:AW[P]))
+AnnotationAssertion(rdfs:label :AW[P] "Alternating W[P]")
+AnnotationAssertion(:zoo/head :AW[P] "AW[P]: Alternating W[P]")
+AnnotationAssertion(:zoo/body :AW[P] "Same as AW[SAT] but with 'circuit' instead of 'formula.'\nHas the same relation to AW[SAT] as W[P] has to W[SAT].\nDefined in [DF99].")
+AnnotationAssertion(:reference :AW[P] "DF99")
+ClassAssertion(:Class :AW[P])
+
+# Individual: :AW[SAT] (:AW[SAT])
+Declaration(NamedIndividual(:AW[SAT]))
+ClassAssertion(:Class :AW[SAT])
+
+# Individual: :W[P] (:W[P])
+Declaration(NamedIndividual(:W[P]))
+ClassAssertion(:Class :W[P])
+
+# Individual: :W[SAT] (:W[SAT])
+Declaration(NamedIndividual(:W[SAT]))
+ClassAssertion(:Class :W[SAT])
+
+
+############################
+#   Object Property Assertions
+############################
+
+# The text states that AW[P] is defined in [DF99] and that it relates to AW[SAT]
+# in the same way W[P] relates to W[SAT]. This is interpreted as the following
+# set of relationships, forming a commutative square.
+
+# From "Same as AW[SAT] but with 'circuit' instead of 'formula.'".
+ObjectPropertyAssertion(
+    Annotation(:reference "DF99")
+    :isCircuitVersionOf :AW[P] :AW[SAT]
+)
+
+# Implied by the name "Alternating W[P]" from the text.
+ObjectPropertyAssertion(
+    Annotation(:reference "DF99")
+    :isAlternatingVersionOf :AW[P] :W[P]
+)
+
+# The following assertions represent the background knowledge assumed by the text
+# to establish the analogy.
+# From "as W[P] has to W[SAT]".
+ObjectPropertyAssertion(:isCircuitVersionOf :W[P] :W[SAT])
+
+# Implied background knowledge on AW[SAT].
+ObjectPropertyAssertion(:isAlternatingVersionOf :AW[SAT] :W[SAT])
+
+)

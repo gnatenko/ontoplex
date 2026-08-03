@@ -1,0 +1,39 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:FP))
+    Declaration(NamedIndividual(:NT))
+    Declaration(NamedIndividual(:NT_star))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:ParityP))
+
+    ClassAssertion(:Class :FP)
+    ClassAssertion(:Class :NT)
+    ClassAssertion(:Class :NT_star)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class :ParityP)
+
+    AnnotationAssertion(rdfs:comment :NT_star "Defined like NT, but with a more general ordering on inputs. A problem L is in NT* if, first, there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest. The size of the lineage of each x must also be bounded by 2[power]poly(|x|). Second, if L(x) is the Boolean answer to L on input x, then L(x)+L(pred(x)) is computable in polynomial time; or if pred(x) does not exist, L(x) is computable in polynomial time. Defined in [GHJ+91].")
+
+    ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+
+    ObjectPropertyAssertion(:isParityVersionOf :ParityP :P)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "GHJ+91")
+        :isSubClassOf :NT :NT_star
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "GHJ+91")
+        :isSubClassOf :NT_star :ParityP
+    )
+
+    AnnotationAssertion(
+        Annotation(:reference "GHJ+91")
+        Annotation(rdfs:comment "The inclusions NT ⊆ NT* and NT* ⊆ ⊕P are either both strict or both equalities. If they are equalities, then ⊕P = P as well.")
+        fowl:tptp_annotation :NT_star "fof(nt_star_inclusions_logic, axiom, ( ( ( isStrictSubClassOf(:NT, :NT_star) & isStrictSubClassOf(:NT_star, :ParityP) ) | ( isEqualTo(:NT, :NT_star) & isEqualTo(:NT_star, :ParityP) ) ) & ( ( isEqualTo(:NT, :NT_star) & isEqualTo(:NT_star, :ParityP) ) => isEqualTo(:ParityP, :P) ) ))."
+    )
+)

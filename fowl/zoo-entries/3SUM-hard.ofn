@@ -1,0 +1,48 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+Declaration(ObjectProperty(:isReducibleTo_inSubQuadraticTime))
+SubObjectPropertyOf(:isReducibleTo_inSubQuadraticTime :isReducibleTo)
+AnnotationAssertion(rdfs:comment :isReducibleTo_inSubQuadraticTime "A reduction from a source problem to a target problem that is computable in sub-quadratic time (o(n[power]2)). This type of reduction, on a real RAM model, is used to define the class 3SUM-hard.")
+
+
+############################
+#   Classes
+############################
+
+Declaration(Class(:3SUM-hard))
+AnnotationAssertion(rdfs:comment :3SUM-hard "Defined in [GO95], 3SUM-hard is the set of problems P for which 3SUM is reducible to a constant number of instances of P with additional time o(n[power]2), using a real RAM model of computation as opposed to a Turing machine. That is, a problem is 3SUM-hard if 3SUM is reducible to it in sub-quadratic time. Known to contain many problems from computational geometry, including: 3SUM (do there exist a,b,c such that a+b=c?) and 3-Points-On-Line (given a set of points on the plane, does a line exist connecting three of them?). In [GO95], the authors list many more computational geometry problems in 3SUM-hard. Using a model of computation strictly weaker than the real RAM machine model, a lower bound of Omega(n[power]2) has been shown, but this model is weak enough that not all problems in 3SUM-hard are even decidable under the model.")
+AnnotationAssertion(:reference :3SUM-hard "GO95")
+AnnotationAssertion(fowl:tptp_annotation :3SUM-hard "fof(definition_3SUM_hard, axiom, ( 
+![P]: ( isMemberOf(P, 'ontoplex:3SUM-hard')
+ <=> isReducibleTo_inSubQuadraticTime('ontoplex:3SUM', P) ) )). % The predicates 'isMemberOf' and 'isReducibleTo_inSubQuadraticTime' correspond to the object properties :isMemberOf and :isReducibleTo_inSubQuadraticTime respectively.")
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:3SUM))
+ClassAssertion(:Problem :3SUM)
+AnnotationAssertion(rdfs:comment :3SUM "The decision problem that asks, for a given set of n numbers, do there exist three elements a, b, c in the set such that a + b = c?")
+ObjectPropertyAssertion(
+    Annotation(:reference "GO95")
+    :isMemberOf :3SUM :3SUM-hard
+)
+
+Declaration(NamedIndividual(:3-Points-On-Line))
+ClassAssertion(:Problem :3-Points-On-Line)
+AnnotationAssertion(rdfs:comment :3-Points-On-Line "The decision problem that asks, for a given set of points on the plane, does a line exist connecting three of them?")
+ObjectPropertyAssertion(
+    Annotation(:reference "GO95")
+    :isMemberOf :3-Points-On-Line :3SUM-hard
+)
+
+)

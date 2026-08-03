@@ -1,0 +1,115 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isComputationalVersionOf))
+SubObjectPropertyOf(:isComputationalVersionOf :modifierRelation)
+AsymmetricObjectProperty(:isComputationalVersionOf)
+IrreflexiveObjectProperty(:isComputationalVersionOf)
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:CZK))
+Declaration(NamedIndividual(:SZK))
+Declaration(NamedIndividual(:PZK))
+Declaration(NamedIndividual(:coCZK))
+Declaration(NamedIndividual(:coSZK))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:IP))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:AVBPP))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :CZK)
+ClassAssertion(:Class :SZK)
+ClassAssertion(:Class :PZK)
+ClassAssertion(:Class :coCZK)
+ClassAssertion(:Class :coSZK)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :IP)
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :AVBPP)
+
+
+############################
+#   Facts about CZK
+############################
+
+AnnotationAssertion(:comment :CZK "A complexity class defined similarly to SZK, but where the real and simulated views of the verifier are required to be computationally indistinguishable by a BPP algorithm, rather than statistically close. (The \"two distributions\" are (1) the distribution over the verifier's view of their interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help.)")
+
+# "Same as SZK, except that now the two distributions are merely required to be computationally indistinguishable..."
+ObjectPropertyAssertion(:isComputationalVersionOf :CZK :SZK)
+
+# "Contains PZK and SZK."
+ObjectPropertyAssertion(:isSubClassOf :PZK :CZK)
+ObjectPropertyAssertion(:isSubClassOf :SZK :CZK)
+
+# "Unlike SZK, it is not known if CZK is closed under complement."
+# This is represented by stating the equality and annotating it as a hypothesis representing an open problem.
+ObjectPropertyAssertion(:isClassOfComplementsFor :coCZK :CZK)
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(:comment "It is not known if CZK is closed under complement.")
+    :isEqualTo :CZK :coCZK
+)
+
+# For comparison, SZK is known to be closed under complement.
+ObjectPropertyAssertion(:isClassOfComplementsFor :coSZK :SZK)
+ObjectPropertyAssertion(:isEqualTo :coSZK :SZK)
+
+
+# "CZK is now known to share other properties with SZK: the verifier may as well be honest and may as well show their coins, and CZK is closed under unions [Vad06]."
+# "Previously, these properties were only established in the presence of one-way functions [GMW91]."
+AnnotationAssertion(
+    Annotation(:reference "[Vad06]")
+    Annotation(:comment "The text states that CZK is closed under unions, and that its definition can be simplified (to use an honest, public-coin verifier). It is also noted that this was previously known only under the assumption that one-way functions exist [GMW91].")
+    fowl:tptp_annotation :CZK "fof(czk_properties, axiom, (closed_under_union(CZK) & has_public_coin_honest_verifier_version(CZK)))."
+)
+
+# "Assuming the existence of one-way functions, CZK contains NP [GMW91], and actually equals IP=PSPACE [BGG+90]."
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(:comment "Assuming the existence of one-way functions.")
+    Annotation(:reference "[GMW91]")
+    :isSubClassOf :NP :CZK
+)
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(:comment "Assuming the existence of one-way functions.")
+    Annotation(:reference "[BGG+90]")
+    :isEqualTo :CZK :IP
+)
+
+# The equality IP = PSPACE is a background fact mentioned in the context of the previous statement.
+ObjectPropertyAssertion(:isEqualTo :IP :PSPACE)
+
+# "However, none of these implications of one-way functions relativize (Impagliazzo, unpublished)."
+AnnotationAssertion(
+    Annotation(:reference "Impagliazzo, unpublished")
+    Annotation(:comment "The implications that CZK contains NP and equals IP if one-way functions exist do not hold in all relativized worlds.")
+    fowl:tptp_annotation :CZK "fof(non_relativizing_implications, axiom, non_relativizing(implies(exists_owf, isSubClassOf(NP, CZK))) & non_relativizing(implies(exists_owf, isEqualTo(CZK, IP))))."
+)
+
+# "On the other hand, if one-way functions do not exist then CZK = AVBPP [OW93]."
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(:comment "Assuming one-way functions do not exist.")
+    Annotation(:reference "[OW93]")
+    :isEqualTo :CZK :AVBPP
+)
+
+)

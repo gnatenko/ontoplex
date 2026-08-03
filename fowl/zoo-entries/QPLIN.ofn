@@ -1,0 +1,56 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(Class(:Class))
+    Declaration(AnnotationProperty(:zoo/head))
+    Declaration(AnnotationProperty(:zoo/body))
+    Declaration(ObjectProperty(:isLinearTimeVersionOf))
+    Declaration(ObjectProperty(:modifierRelation))
+    SubObjectPropertyOf(:isLinearTimeVersionOf :modifierRelation)
+    AnnotationAssertion(rdfs:comment :isLinearTimeVersionOf "Expresses that the source class is a 'linear-time' version of the target class. E.g., if the target class is defined by a time bound f(poly(n)), the source class is defined by a time bound f(O(n)). This relation is introduced to formalize the analogy that QPLIN is to QP as E is to EXP.")
+    AsymmetricObjectProperty(:isLinearTimeVersionOf)
+    IrreflexiveObjectProperty(:isLinearTimeVersionOf)
+    ObjectPropertyDomain(:isLinearTimeVersionOf :Class)
+    ObjectPropertyRange(:isLinearTimeVersionOf :Class)
+
+    ############################
+    #   Individuals
+    ############################
+
+    Declaration(NamedIndividual(:QPLIN))
+    Declaration(NamedIndividual(:QP))
+    Declaration(NamedIndividual(:E))
+    Declaration(NamedIndividual(:EXP))
+    Declaration(NamedIndividual(:n[power]O[log_n]))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :QPLIN)
+    AnnotationAssertion(:zoo/head :QPLIN "QPLIN: Linear Quasipolynomial-Time")
+    AnnotationAssertion(:zoo/body :QPLIN "Equals DTIME(n^O(log n)).\nHas the same relationship to QP that E does to EXP.")
+    AnnotationAssertion(rdfs:comment :QPLIN "Linear Quasipolynomial-Time")
+
+    ClassAssertion(:Class :QP)
+    ClassAssertion(:Class :E)
+    ClassAssertion(:Class :EXP)
+
+    Declaration(Class(:Bound))
+    ClassAssertion(:Bound :n[power]O[log_n])
+    AnnotationAssertion(rdfs:comment :n[power]O[log_n] "The class of functions f(n) = n[power]O(log n).")
+
+    ############################
+    #   Property Assertions
+    ############################
+
+    # Equals DTIME(n[power]O(log n)).
+    Declaration(ObjectProperty(:dTime))
+    ObjectPropertyAssertion(:dTime :QPLIN :n[power]O[log_n])
+
+    # Has the same relationship to QP that E does to EXP.
+    ObjectPropertyAssertion(:isLinearTimeVersionOf :QPLIN :QP)
+    ObjectPropertyAssertion(:isLinearTimeVersionOf :E :EXP)
+)

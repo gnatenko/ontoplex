@@ -1,0 +1,22 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:FPL))
+    ClassAssertion(:Class :FPL)
+    AnnotationAssertion(:comment :FPL "The class of decision problems of the form (x,k), k a parameter, that are solvable in time f(k)|x|, where f is arbitrary. FPL stands for Fixed Parameter Linear.")
+
+    Declaration(NamedIndividual(:FPT))
+    ClassAssertion(:Class :FPT)
+    AnnotationAssertion(:comment :FPT "Fixed-Parameter Tractable. The class of parameterized problems that can be solved in time f(k) * poly(|x|) for some computable function f.")
+
+    Declaration(NamedIndividual(:_fpl_bound))
+    ClassAssertion(:Bound :_fpl_bound)
+    AnnotationAssertion(:comment :_fpl_bound "The class of functions of the form f(k)|x|, where f is an arbitrary computable function, k is a parameter, and x is the input.")
+
+    ObjectPropertyAssertion(Annotation(:comment "FPL is defined as the class of problems solvable in deterministic time f(k)|x|.") :dTime :FPL :_fpl_bound)
+
+    ObjectPropertyAssertion(Annotation(:comment "FPL is contained in FPT.") :isSubClassOf :FPL :FPT)
+)

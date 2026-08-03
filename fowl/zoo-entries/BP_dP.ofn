@@ -1,0 +1,73 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :BP_d_P (BP_d(P))
+
+Declaration(NamedIndividual(:BP_d_P))
+ClassAssertion(:Class :BP_d_P)
+AnnotationAssertion(rdfs:comment :BP_d_P "BP_d(P): Polynomial Size d-Times-Only Branching Program. It is the class of decision problems solvable by a family of polynomial size branching programs, with the additional condition that each bit of the input is tested at most d times. The 'd' is a parameter that can be any integer greater than 0.")
+AnnotationAssertion(:reference :BP_d_P "[Weg88]")
+AnnotationAssertion(rdfs:comment :BP_d_P "See also: :P-OBDD, :k-PBP.")
+
+# Individual: :BP_d_minus_1_P (BP_{d-1}(P))
+
+Declaration(NamedIndividual(:BP_d_minus_1_P))
+ClassAssertion(:Class :BP_d_minus_1_P)
+AnnotationAssertion(rdfs:comment :BP_d_minus_1_P "The class BP_{d-1}(P), representing the class at the level immediately preceding :BP_d_P in its hierarchy.")
+
+# Individual: :PBP
+
+Declaration(NamedIndividual(:PBP))
+ClassAssertion(:Class :PBP)
+
+# Individual: :_bp_d_p_hierarchy
+
+Declaration(NamedIndividual(:_bp_d_p_hierarchy))
+ClassAssertion(:Hierarchy :_bp_d_p_hierarchy)
+AnnotationAssertion(rdfs:comment :_bp_d_p_hierarchy "A hierarchy of BP_d(P) classes, parameterized by the integer d.")
+
+# Individual: :_level_d
+
+Declaration(NamedIndividual(:_level_d))
+ClassAssertion(:LevelOfHierarchy :_level_d)
+AnnotationAssertion(rdfs:comment :_level_d "Represents the d-th level of the BP_d(P) hierarchy.")
+
+# Individual: :_level_d_minus_1
+
+Declaration(NamedIndividual(:_level_d_minus_1))
+ClassAssertion(:LevelOfHierarchy :_level_d_minus_1)
+AnnotationAssertion(rdfs:comment :_level_d_minus_1 "Represents the (d-1)-th level of the BP_d(P) hierarchy.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# BP_d(P) is contained in PBP
+ObjectPropertyAssertion(:isSubClassOf :BP_d_P :PBP)
+
+# BP_d-1(P) is strictly contained in BP_d(P) for d > 1
+ObjectPropertyAssertion(
+    Annotation(:reference "[Tha98]")
+    Annotation(:comment "This strict inclusion holds for every d > 1, meaning any class at a certain level of the BP_d(P) hierarchy is strictly contained in the class at the next level.")
+    Annotation(fowl:tptp_annotation "fof(bp_d_p_hierarchy_strict_inclusion, axiom, ( ![L1, L2, C1, C2]: ((isLevelOf(L1, ':_bp_d_p_hierarchy') & isLevelOf(L2, ':_bp_d_p_hierarchy') & isNextLevel(L1, L2) & isOnLevel(C1, L1) & isOnLevel(C2, L2)) => isStrictSubClassOf(C1, C2)))).")
+    :isStrictSubClassOf :BP_d_minus_1_P :BP_d_P
+)
+
+# Hierarchy structure
+ObjectPropertyAssertion(:isLevelOf :_level_d :_bp_d_p_hierarchy)
+ObjectPropertyAssertion(:isLevelOf :_level_d_minus_1 :_bp_d_p_hierarchy)
+ObjectPropertyAssertion(:isNextLevel :_level_d_minus_1 :_level_d)
+
+# Class-level mapping
+ObjectPropertyAssertion(:isOnLevel :BP_d_P :_level_d)
+ObjectPropertyAssertion(:isOnLevel :BP_d_minus_1_P :_level_d_minus_1)
+
+)

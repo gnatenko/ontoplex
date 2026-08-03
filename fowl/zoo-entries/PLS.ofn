@@ -1,0 +1,136 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:PLS))
+Declaration(NamedIndividual(:TFNP))
+Declaration(NamedIndividual(:FBQP))
+Declaration(NamedIndividual(:PPA))
+Declaration(NamedIndividual(:PPP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:PPAD))
+
+Declaration(NamedIndividual(:_oracle_Aar03))
+Declaration(NamedIndividual(:_oracle_BM04))
+Declaration(NamedIndividual(:_oracle_GHJ22))
+Declaration(NamedIndividual(:_oracle_Mor01_PPA))
+Declaration(NamedIndividual(:_oracle_Mor01_PPP))
+
+Declaration(NamedIndividual(:PLS_rel_Aar03))
+Declaration(NamedIndividual(:FBQP_rel_Aar03))
+Declaration(NamedIndividual(:PLS_rel_BM04))
+Declaration(NamedIndividual(:PPA_rel_BM04))
+Declaration(NamedIndividual(:PLS_rel_GHJ22))
+Declaration(NamedIndividual(:PPP_rel_GHJ22))
+Declaration(NamedIndividual(:PPA_rel_Mor01))
+Declaration(NamedIndividual(:PLS_rel_Mor01_PPA))
+Declaration(NamedIndividual(:PPP_rel_Mor01))
+Declaration(NamedIndividual(:PLS_rel_Mor01_PPP))
+
+Declaration(NamedIndividual(:_ct07_conjecture))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :PLS)
+ClassAssertion(:Class :TFNP)
+ClassAssertion(:Class :FBQP)
+ClassAssertion(:Class :PPA)
+ClassAssertion(:Class :PPP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :PPAD)
+
+ClassAssertion(:Oracle :_oracle_Aar03)
+ClassAssertion(:Oracle :_oracle_BM04)
+ClassAssertion(:Oracle :_oracle_GHJ22)
+ClassAssertion(:Oracle :_oracle_Mor01_PPA)
+ClassAssertion(:Oracle :_oracle_Mor01_PPP)
+
+ClassAssertion(:Class.Relative :PLS_rel_Aar03)
+ClassAssertion(:Class.Relative :FBQP_rel_Aar03)
+ClassAssertion(:Class.Relative :PLS_rel_BM04)
+ClassAssertion(:Class.Relative :PPA_rel_BM04)
+ClassAssertion(:Class.Relative :PLS_rel_GHJ22)
+ClassAssertion(:Class.Relative :PPP_rel_GHJ22)
+ClassAssertion(:Class.Relative :PPA_rel_Mor01)
+ClassAssertion(:Class.Relative :PLS_rel_Mor01_PPA)
+ClassAssertion(:Class.Relative :PPP_rel_Mor01)
+ClassAssertion(:Class.Relative :PLS_rel_Mor01_PPP)
+
+ClassAssertion(:AbstractEntity :_ct07_conjecture)
+
+
+############################
+#   Annotations on Individuals
+############################
+
+AnnotationAssertion(rdfs:label :PLS "PLS")
+AnnotationAssertion(rdfs:comment :PLS "Stands for Polynomial Local Search. The subclass of TFNP function problems that are guaranteed to have a solution because of the lemma that 'every finite directed acyclic graph has a sink.' More precisely, for each input, there's a finite set of solutions (i.e. strings), and a polynomial-time algorithm that computes a cost for each solution, and a neighboring solution of lower cost provided that one exists. The problem is to return any solution that has cost less than or equal to all of its neighbors (a local optimum). Defined in [JPY88], [PY88].")
+AnnotationAssertion(:reference :PLS "[JPY88]")
+AnnotationAssertion(:reference :PLS "[PY88]")
+AnnotationAssertion(Annotation(:reference "[JPY88]") rdfs:comment :PLS "Note on alternative definitions: In the Zookeeper's humble opinion, PLS should have been defined as follows: there exist polynomial-time algorithms that compute the cost of a solution, and the set of all neighbors of a given solution, not just a single solution of lower cost. Of course we'd require that every solution has only polynomially many neighbors. The two definitions are not obviously equivalent, and it's conceivable that knowing all the neighbors would be helpful -- for example, in simulated annealing one sometimes makes uphill moves. The equivalence of these classes was shown (though not stated explicitly) in Theorem 1 of [JPY88].")
+
+AnnotationAssertion(rdfs:comment :_oracle_Aar03 "An oracle whose existence is asserted in [Aar03] relative to which PLS is not contained in FBQP.")
+AnnotationAssertion(rdfs:comment :_oracle_BM04 "An oracle whose existence is asserted in [BM04] relative to which PLS is not contained in PPA.")
+AnnotationAssertion(rdfs:comment :_oracle_GHJ22 "An oracle whose existence is asserted in [GHJ+22] relative to which PLS is not contained in PPP.")
+AnnotationAssertion(rdfs:comment :_oracle_Mor01_PPA "An oracle whose existence is asserted in [Mor01] relative to which PPA is not contained in PLS.")
+AnnotationAssertion(rdfs:comment :_oracle_Mor01_PPP "An oracle whose existence is asserted in [Mor01] relative to which PPP is not contained in PLS.")
+
+AnnotationAssertion(rdfs:comment :_ct07_conjecture "Reification of the conjecture from [CT07] that if PPAD is in P, then PLS is in P.")
+AnnotationAssertion(:reference :_ct07_conjecture "[CT07]")
+AnnotationAssertion(:hypothesis :_ct07_conjecture "true"^^xsd:boolean)
+AnnotationAssertion(fowl:tptp_annotation :_ct07_conjecture "fof(ct07_conjecture, conjecture, ( objectPropertyAssertion(:isSubClassOf, :PPAD, :P) => objectPropertyAssertion(:isSubClassOf, :PLS, :P) )).")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# PLS is a subclass of TFNP
+ObjectPropertyAssertion(:isSubClassOf :PLS :TFNP)
+
+# There exists an oracle relative to which PLS is not contained in FBQP [Aar03].
+ObjectPropertyAssertion(:hasBase :PLS_rel_Aar03 :PLS)
+ObjectPropertyAssertion(:hasPower :PLS_rel_Aar03 :_oracle_Aar03)
+ObjectPropertyAssertion(:hasBase :FBQP_rel_Aar03 :FBQP)
+ObjectPropertyAssertion(:hasPower :FBQP_rel_Aar03 :_oracle_Aar03)
+ObjectPropertyAssertion(Annotation(:reference "[Aar03]") :isNotSubClassOf :PLS_rel_Aar03 :FBQP_rel_Aar03)
+
+# There exist oracles relative to which PLS is not contained in PPA [BM04]
+ObjectPropertyAssertion(:hasBase :PLS_rel_BM04 :PLS)
+ObjectPropertyAssertion(:hasPower :PLS_rel_BM04 :_oracle_BM04)
+ObjectPropertyAssertion(:hasBase :PPA_rel_BM04 :PPA)
+ObjectPropertyAssertion(:hasPower :PPA_rel_BM04 :_oracle_BM04)
+ObjectPropertyAssertion(Annotation(:reference "[BM04]") :isNotSubClassOf :PLS_rel_BM04 :PPA_rel_BM04)
+
+# ...or PPP [GHJ+22]
+ObjectPropertyAssertion(:hasBase :PLS_rel_GHJ22 :PLS)
+ObjectPropertyAssertion(:hasPower :PLS_rel_GHJ22 :_oracle_GHJ22)
+ObjectPropertyAssertion(:hasBase :PPP_rel_GHJ22 :PPP)
+ObjectPropertyAssertion(:hasPower :PPP_rel_GHJ22 :_oracle_GHJ22)
+ObjectPropertyAssertion(Annotation(:reference "[GHJ+22]") :isNotSubClassOf :PLS_rel_GHJ22 :PPP_rel_GHJ22)
+
+# ...and PPA ... not contained in PLS [Mor01].
+ObjectPropertyAssertion(:hasBase :PPA_rel_Mor01 :PPA)
+ObjectPropertyAssertion(:hasPower :PPA_rel_Mor01 :_oracle_Mor01_PPA)
+ObjectPropertyAssertion(:hasBase :PLS_rel_Mor01_PPA :PLS)
+ObjectPropertyAssertion(:hasPower :PLS_rel_Mor01_PPA :_oracle_Mor01_PPA)
+ObjectPropertyAssertion(Annotation(:reference "[Mor01]") :isNotSubClassOf :PPA_rel_Mor01 :PLS_rel_Mor01_PPA)
+
+# ...and ... PPP are not contained in PLS [Mor01].
+ObjectPropertyAssertion(:hasBase :PPP_rel_Mor01 :PPP)
+ObjectPropertyAssertion(:hasPower :PPP_rel_Mor01 :_oracle_Mor01_PPP)
+ObjectPropertyAssertion(:hasBase :PLS_rel_Mor01_PPP :PLS)
+ObjectPropertyAssertion(:hasPower :PLS_rel_Mor01_PPP :_oracle_Mor01_PPP)
+ObjectPropertyAssertion(Annotation(:reference "[Mor01]") :isNotSubClassOf :PPP_rel_Mor01 :PLS_rel_Mor01_PPP)
+
+)

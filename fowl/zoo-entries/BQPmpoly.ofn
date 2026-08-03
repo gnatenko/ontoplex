@@ -1,0 +1,55 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+Declaration(NamedIndividual(:BQP/mpoly))
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:BQP/poly))
+Declaration(NamedIndividual(:BQP/qlog))
+Declaration(NamedIndividual(:BQP/qpoly))
+Declaration(NamedIndividual(:ESPACE))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BQP/mpoly)
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Class :BQP/poly)
+ClassAssertion(:Class :BQP/qlog)
+ClassAssertion(:Class :BQP/qpoly)
+ClassAssertion(:Class :ESPACE)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# BQP/mpoly extends BQP by polynomial advice
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :BQP/mpoly :BQP)
+
+# BQP/mpoly is an alternative name for BQP/poly
+ObjectPropertyAssertion(:isEqualTo :BQP/mpoly :BQP/poly)
+
+# BQP/qlog is a subclass of BQP/mpoly
+ObjectPropertyAssertion(:isSubClassOf :BQP/qlog :BQP/mpoly)
+
+# BQP/mpoly is a subclass of BQP/qpoly
+ObjectPropertyAssertion(:isSubClassOf :BQP/mpoly :BQP/qpoly)
+
+# ESPACE is not a subclass of BQP/mpoly [NY03]
+AnnotationAssertion(Annotation(:reference "NY03") :isNotSubClassOf :ESPACE :BQP/mpoly)
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :BQP/mpoly "The class BQP/mpoly, also known as BQP With Polynomial-Size Deterministic Merlin-Like Advice. 
+It is the class of languages recognized by a syntactic BQP machine with deterministic polynomial advice that depends only on the input length, such that the output is correct with probability 2/3 when the advice is good.
+It can also be defined as the class of problems solvable by a nonuniform family of polynomial-size quantum circuits, just as P/poly is the class solvable by a nonuniform family of polynomial-size classical circuits.
+It is referred to with a variety of other ad hoc names, including BQP/poly on occassion.
+Contains BQP/qlog, and is contained in BQP/qpoly.
+Does not contain ESPACE [NY03].")
+
+)

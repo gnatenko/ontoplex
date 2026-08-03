@@ -1,0 +1,78 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isFewWitnessVersionOf))
+SubObjectPropertyOf(:isFewWitnessVersionOf :modifierRelation)
+AsymmetricObjectProperty(:isFewWitnessVersionOf)
+IrreflexiveObjectProperty(:isFewWitnessVersionOf)
+ObjectPropertyDomain(:isFewWitnessVersionOf :Class)
+ObjectPropertyRange(:isFewWitnessVersionOf :Class)
+AnnotationAssertion(:comment :isFewWitnessVersionOf "Expresses the relation that is e.g. between :FewP and :NP, where the source class is a version of the target class restricted to machines with a 'small' number of accepting paths (witnesses).")
+
+############################
+#   Bound Individuals
+############################
+
+Declaration(NamedIndividual(:Exp))
+ClassAssertion(:Bound :Exp)
+AnnotationAssertion(rdfs:comment :Exp "The class of functions of the form 2[power]p(n) for a polynomial p.")
+
+############################
+#   Class Individuals
+############################
+
+Declaration(NamedIndividual(:FewEXP))
+ClassAssertion(:Class :FewEXP)
+AnnotationAssertion(rdfs:comment :FewEXP "The class of decision problems solvable by an NEXP machine such that, for any 'yes' instance, there are at most exponentially many accepting computation paths. Alternatively, the name can refer to the sparsity of accepting paths in a given instance.")
+ObjectPropertyAssertion(:isFewWitnessVersionOf :FewEXP :NEXP)
+ObjectPropertyAssertion(:isSubClassOf :FewEXP :NEXP)
+
+Declaration(NamedIndividual(:NEXP))
+ClassAssertion(:Class :NEXP)
+AnnotationAssertion(rdfs:comment :NEXP "The class of decision problems solvable by a non-deterministic Turing machine in exponential time.")
+ObjectPropertyAssertion(:nTime :NEXP :Exp)
+
+Declaration(NamedIndividual(:EXP))
+ClassAssertion(:Class :EXP)
+AnnotationAssertion(rdfs:comment :EXP "The class of decision problems solvable by a deterministic Turing machine in exponential time.")
+ObjectPropertyAssertion(:dTime :EXP :Exp)
+
+Declaration(NamedIndividual(:FEXP))
+ClassAssertion(:Class :FEXP)
+AnnotationAssertion(rdfs:comment :FEXP "The class of function problems solvable by a deterministic Turing machine in exponential time.")
+ObjectPropertyAssertion(:isFunctionVersionOf :FEXP :EXP)
+
+Declaration(NamedIndividual(:EXP_poly))
+ClassAssertion(:Class :EXP_poly)
+AnnotationAssertion(rdfs:comment :EXP_poly "The class of decision problems solvable by a deterministic exponential-time Turing machine that takes a polynomial-sized advice string.")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :EXP_poly :EXP)
+
+Declaration(NamedIndividual(:SearchFewEXP))
+ClassAssertion(:Class :SearchFewEXP)
+AnnotationAssertion(rdfs:comment :SearchFewEXP "The class of function problems corresponding to the decision problems in FewEXP, where the task is to find a witness.")
+ObjectPropertyAssertion(:isFunctionVersionOf :SearchFewEXP :FewEXP)
+
+
+Declaration(NamedIndividual(:MangledClass_from_FewEXP_page))
+ClassAssertion(:Class :MangledClass_from_FewEXP_page)
+AnnotationAssertion(rdfs:comment :MangledClass_from_FewEXP_page "Represents a class written as 'n|np^FewEXP]' in the source text, which is likely a typo. It is described as 'MIP where provers are not unbounded in computational power, but are limited to NP^FewEXP'.")
+ObjectPropertyAssertion(Annotation(:reference "AKS+94") :isSubClassOf :FewEXP :MangledClass_from_FewEXP_page)
+
+
+############################
+#   AbstractEntity Individuals
+############################
+
+Declaration(NamedIndividual(:_equivalence_FewEXP_solvability))
+ClassAssertion(:AbstractEntity :_equivalence_FewEXP_solvability)
+AnnotationAssertion(rdfs:comment :_equivalence_FewEXP_solvability "Represents the theorem stating that the search versions of problems in FewEXP are solvable in functional exponential time if and only if the decision versions of problems in FewEXP are solvable in exponential time with polynomial advice. This formalises the statement that for all NEXP machines N, the following are equivalent: (1) There exists an EXP machine M that can find an accepting path of N for any input that has an exponentially bounded number of them. (2) The language accepted by N is in EXP/poly.")
+AnnotationAssertion(fowl:tptp_annotation :FewEXP "fof(fewexp_characterisation, axiom, ( isSubClassOf(<ontoplex/SearchFewEXP>, <ontoplex/FEXP>) <=> isSubClassOf(<ontoplex/FewEXP>, <ontoplex/EXP_poly>) )).")
+
+)

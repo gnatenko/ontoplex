@@ -1,0 +1,22 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:coNL))
+Declaration(NamedIndividual(:NL))
+
+ClassAssertion(:Class :coNL)
+AnnotationAssertion(rdfs:comment :coNL "Complement of NL")
+ClassAssertion(:Class :NL)
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNL :NL)
+
+ObjectPropertyAssertion(
+	Annotation(:reference "Imm88")
+	Annotation(:reference "Sze87")
+	:isEqualTo :coNL :NL
+)
+
+)

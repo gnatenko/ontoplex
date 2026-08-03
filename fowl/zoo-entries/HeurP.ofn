@@ -1,0 +1,31 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:HeurP))
+    ClassAssertion(:Class :HeurP)
+    AnnotationAssertion(rdfs:label :HeurP "Heuristic P")
+
+    Declaration(NamedIndividual(:HP))
+    ClassAssertion(:Class :HP)
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+    Declaration(ObjectProperty(:isHeuristicVersionOf))
+    SubObjectPropertyOf(:isHeuristicVersionOf :modifierRelation)
+    AnnotationAssertion(:comment :isHeuristicVersionOf "Expresses that the source class is a heuristic or average-case version of the target class, containing distributional problems solvable by the machine model of the target class.")
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Imp95")
+        Annotation(:comment "In [Imp95], HeurP is defined under the name HP.")
+        :isEqualTo :HeurP :HP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Imp95")
+        Annotation(:reference "BT06")
+        Annotation(:comment "HeurP is the class of distributional problems solvable by a P machine. Alternately, [BT06] define HeurP as the set of pairs (L,D) (language, distribution) for which an algorithm A exists that for any error rate delta>0, runs in time polynomial in the input size and 1/delta, and correctly decides L with probability at least 1-delta.")
+        :isHeuristicVersionOf :HeurP :P
+    )
+)

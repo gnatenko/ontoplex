@@ -1,0 +1,66 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+Declaration(ObjectProperty(:extendsByRandomnessDependentLogarithmicAdvice))
+SubObjectPropertyOf(:extendsByRandomnessDependentLogarithmicAdvice :extendsByAdvice_logarithmic)
+AnnotationAssertion(:comment :extendsByRandomnessDependentLogarithmicAdvice "Expresses that a class is an extension of another by O(log n) advice bits that can depend on the machine's random coin flips and the input length n, but not on the input itself. E.g., for BPP//log.")
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:BPP_par_log))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:PSPACE))
+
+############################
+#   Class Assertions and Annotations
+############################
+
+ClassAssertion(:Class :BPP_par_log)
+AnnotationAssertion(:comment :BPP_par_log "Represents the complexity class BPP//log. The name BPP_par_log is used because '//' is not a valid character combination in an IRI path segment.")
+AnnotationAssertion(:zoo/head :BPP_par_log "BPP//log: BPP With Logarithmic Randomness-Dependent Advice")
+AnnotationAssertion(:zoo/body :BPP_par_log "The class of problems solvable by a BPP machine that is given O(log n) advice bits, which can depend on both the machine's random coin flips and the input length n, but not on the input itself.\nDefined in [TV02], where it was also shown that if EXP is in BPP//log then\nEXP = BPP, and if PSPACE is in BPP//log then PSPACE = BPP.")
+
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :PSPACE)
+
+
+############################
+#   Property Assertions
+############################
+
+# The definition of BPP//log from [TV02].
+ObjectPropertyAssertion(
+    Annotation(:reference "TV02")
+    Annotation(:comment "BPP//log is defined as the class of problems solvable by a BPP machine that is given O(log n) advice bits, which can depend on both the machine's random coin flips and the input length n, but not on the input itself.")
+    :extendsByRandomnessDependentLogarithmicAdvice :BPP_par_log :BPP
+)
+
+# It was shown in [TV02] that if EXP is in BPP//log then EXP = BPP.
+AnnotationAssertion(
+    Annotation(:reference "TV02")
+    fowl:tptp_annotation
+    :BPP_par_log
+    "fof(exp_in_bpp_par_log_implies_exp_eq_bpp, axiom, ( isSubClassOf('EXP', 'BPP_par_log') => isEqualTo('EXP', 'BPP') ))."
+)
+
+# It was shown in [TV02] that if PSPACE is in BPP//log then PSPACE = BPP.
+AnnotationAssertion(
+    Annotation(:reference "TV02")
+    fowl:tptp_annotation
+    :BPP_par_log
+    "fof(pspace_in_bpp_par_log_implies_pspace_eq_bpp, axiom, ( isSubClassOf('PSPACE', 'BPP_par_log') => isEqualTo('PSPACE', 'BPP') ))."
+)
+
+)

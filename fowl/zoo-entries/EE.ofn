@@ -1,0 +1,50 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:EE))
+Declaration(NamedIndividual(:BPE))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:EEXP))
+Declaration(NamedIndividual(:NEE))
+Declaration(NamedIndividual(:TwoTwoToLin))
+
+ClassAssertion(:Class :EE)
+ClassAssertion(:Class :BPE)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :EEXP)
+ClassAssertion(:Class :NEE)
+ClassAssertion(:Bound :TwoTwoToLin)
+
+AnnotationAssertion(rdfs:label :EE "Double-Exponential Time With Linear Exponent"^^xsd:string)
+AnnotationAssertion(:zoo/head :EE "===== EE: Double-Exponential Time With Linear Exponent =====")
+AnnotationAssertion(:zoo/body :EE "Equals DTIME(2^2O(n)) (though some authors alternatively define it as being equal to DTIME(2^O(2n))).[bslash]nEE = BPE if and only if EXP = BPP [IKW01].[bslash]nContained in EEXP and NEE.")
+AnnotationAssertion(:reference :EE "[IKW01]")
+AnnotationAssertion(:comment :TwoTwoToLin "The class of functions f(n) in 2[power]{2[power]{O(n)}}"^^xsd:string)
+
+# Definition: EE equals DTIME(2[power]2O(n))
+ObjectPropertyAssertion(
+    Annotation(:comment "The text mentions that some authors alternatively define EE as being equal to DTIME(2[power]O(2n))."^^xsd:string)
+    :dTime :EE :TwoTwoToLin
+)
+
+# Inclusions: EE is contained in EEXP and NEE
+ObjectPropertyAssertion(:isSubClassOf :EE :EEXP)
+ObjectPropertyAssertion(:isSubClassOf :EE :NEE)
+
+# Equivalence: EE = BPE if and only if EXP = BPP [IKW01]
+# This conditional equivalence cannot be expressed in OWL directly, so a TPTP annotation is used on the individual :EE.
+# The following AnnotationAssertion axiom is annotated with a reference and a comment.
+AnnotationAssertion(
+    Annotation(:reference "IKW01")
+    Annotation(:comment "This TPTP formula expresses the statement that EE = BPE if and only if EXP = BPP."^^xsd:string)
+    fowl:tptp_annotation :EE "fof(ee_bpe_iff_exp_bpp, axiom, ( isEqualTo(EE, BPE) <=> isEqualTo(EXP, BPP) ))."
+)
+
+)

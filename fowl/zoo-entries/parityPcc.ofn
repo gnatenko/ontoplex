@@ -1,0 +1,53 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:ParityP_cc))
+Declaration(NamedIndividual(:UPP_cc))
+Declaration(NamedIndividual(:ZPP_cc))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :ParityP_cc)
+ClassAssertion(:Class :UPP_cc)
+ClassAssertion(:Class :ZPP_cc)
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :ParityP_cc "⊕P[power]cc"^^xsd:string)
+AnnotationAssertion(:zoo\/head :ParityP_cc "⊕P[power]cc: Communication Complexity ⊕P"^^xsd:string)
+AnnotationAssertion(:zoo\/body :ParityP_cc "The complexity measure associated with ⊕P[power]cc is equivalent to the log of the rank of the communication matrix over GF(2)."^^xsd:string)
+
+AnnotationAssertion(rdfs:label :UPP_cc "UPP[power]cc"^^xsd:string)
+AnnotationAssertion(rdfs:comment :UPP_cc "The communication complexity version of UPP."^^xsd:string)
+
+AnnotationAssertion(rdfs:label :ZPP_cc "ZPP[power]cc"^^xsd:string)
+AnnotationAssertion(rdfs:comment :ZPP_cc "The communication complexity version of ZPP."^^xsd:string)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Is not contained in UPP[power]cc [For02].
+AnnotationAssertion(
+    Annotation(:reference "For02")
+    :isNotSubClassOf :ParityP_cc :UPP_cc
+)
+
+# Does not contain ZPP[power]cc if partial functions are allowed [GPW16b].
+# This is equivalent to: ZPP[power]cc is not a subclass of ⊕P[power]cc.
+AnnotationAssertion(
+    Annotation(:reference "GPW16b")
+    Annotation(:comment "This holds if partial functions are allowed.")
+    :isNotSubClassOf :ZPP_cc :ParityP_cc
+)
+
+)

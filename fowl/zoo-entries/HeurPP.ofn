@@ -1,0 +1,57 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    ############################
+    #   Object Properties
+    ############################
+
+    Declaration(ObjectProperty(:isHeuristicVersionOf))
+    SubObjectPropertyOf(:isHeuristicVersionOf :modifierRelation)
+    AsymmetricObjectProperty(:isHeuristicVersionOf)
+    IrreflexiveObjectProperty(:isHeuristicVersionOf)
+
+
+    ############################
+    #   Individuals
+    ############################
+    
+    Declaration(NamedIndividual(:HeurPP))
+    Declaration(NamedIndividual(:PP))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :PP)
+
+    ClassAssertion(
+        Annotation(:reference "Ill95")
+        :Class 
+        :HeurPP
+    )
+
+    AnnotationAssertion(
+        Annotation(:comment "HeurPP is a class of distributional problems, not decision problems as is standard for most classes in this ontology. This TPTP axiom formalises this.")
+        fowl:tptp_annotation 
+        :HeurPP 
+        "fof(heurpp_is_distributional, axiom, ( ! [X] : ( isMemberOf(X, HeurPP) => distributional_problem(X) ) ))."
+    )
+
+    ############################
+    #   Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Ill95")
+        :isHeuristicVersionOf :HeurPP :PP
+    )
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(rdfs:comment :HeurPP "The class of distributional problems solvable by a PP machine. Defined in [Ill95], though he calls the class HPP.")
+    AnnotationAssertion(rdfs:label :HeurPP "Heuristic PP")
+)

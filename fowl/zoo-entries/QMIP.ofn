@@ -1,0 +1,94 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:extendsByQuantum))
+SubObjectPropertyOf(:extendsByQuantum :extends)
+AnnotationAssertion(rdfs:comment :extendsByQuantum "Expresses that the source class is a quantum version of the target class.")
+
+Declaration(ObjectProperty(:extendsByMultiProver))
+SubObjectPropertyOf(:extendsByMultiProver :extends)
+AnnotationAssertion(rdfs:comment :extendsByMultiProver "Expresses that the source class is a multi-prover version of the target class.")
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:QMIP))
+Declaration(NamedIndividual(:MIP))
+Declaration(NamedIndividual(:QIP))
+Declaration(NamedIndividual(:MIP*))
+Declaration(NamedIndividual(:RE))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:QMIP_ne))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :QMIP)
+ClassAssertion(:Class :MIP)
+ClassAssertion(:Class :QIP)
+ClassAssertion(:Class :MIP*)
+ClassAssertion(:Class :RE)
+ClassAssertion(:Class :NEXP)
+ClassAssertion(:Class :QMIP_ne)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :QMIP "QMIP")
+AnnotationAssertion(:comment :QMIP "Quantum Multi-Prover Interactive Proofs. A quantum multi-prover interactive proof system is the same as a classical one, except that all messages and verifier computations are quantum. As in MIP, there is no communication among the provers; however, the provers share unlimited prior entanglement. The number of provers and number of rounds can both be polynomial in n.")
+AnnotationAssertion(Annotation(:reference "KM02") :comment :QMIP "Defined in [KM02].")
+
+AnnotationAssertion(rdfs:label :MIP "MIP")
+AnnotationAssertion(rdfs:label :QIP "QIP")
+AnnotationAssertion(rdfs:label :MIP* "MIP*")
+AnnotationAssertion(rdfs:label :RE "RE")
+AnnotationAssertion(rdfs:label :NEXP "NEXP")
+
+AnnotationAssertion(rdfs:label :QMIP_ne "QMIP_ne")
+AnnotationAssertion(:comment :QMIP_ne "QMIP where the provers do not share prior entanglement.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# "The quantum generalization of MIP"
+ObjectPropertyAssertion(:extendsByQuantum :QMIP :MIP)
+
+# "and the multi-prover generalization of QIP"
+ObjectPropertyAssertion(:extendsByMultiProver :QMIP :QIP)
+
+# "Shown to be equal to MIP* in [RUV12]"
+ObjectPropertyAssertion(Annotation(:reference "RUV12") :isEqualTo :QMIP :MIP*)
+
+# "and thus RE [JNVWY20]"
+ObjectPropertyAssertion(Annotation(:reference "JNVWY20") :isEqualTo :QMIP :RE)
+
+# "QMIP contains NEXP simply because MIP* contains NEXP [IV12]."
+ObjectPropertyAssertion(:isSubClassOf :NEXP :QMIP)
+
+# The premise for the previous statement:
+ObjectPropertyAssertion(Annotation(:reference "IV12") :isSubClassOf :NEXP :MIP*)
+
+# "Since we know that NEXP = QMIP_ne"
+ObjectPropertyAssertion(:isEqualTo :NEXP :QMIP_ne)
+
+)

@@ -1,0 +1,52 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    ############################
+    #   Object Properties
+    ############################
+
+    Declaration(ObjectProperty(:extendsByQuantumAdvice_polynomial))
+    SubObjectPropertyOf(:extendsByQuantumAdvice_polynomial :extendsByAdvice)
+    AnnotationAssertion(rdfs:comment :extendsByQuantumAdvice_polynomial "Expresses that the source class is an extension of the target class by polynomial-size quantum advice.")
+
+
+    ############################
+    #   Named Individuals
+    ############################
+
+    Declaration(NamedIndividual(:QNC[power]0[slash]qpoly))
+    Declaration(NamedIndividual(:QNC[power]0))
+    Declaration(NamedIndividual(:QNC[power]0[slash][cat]))
+
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :QNC[power]0[slash]qpoly)
+    ClassAssertion(:Class :QNC[power]0)
+    ClassAssertion(:Class :QNC[power]0[slash][cat])
+
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(:zoo/head :QNC[power]0[slash]qpoly "QNC^0/qpoly: Quantum NC^0 With Polynomial-Size Quantum Advice")
+    AnnotationAssertion(:zoo/body :QNC[power]0[slash]qpoly "Constant-depth quantum circuits with bounded fan-in, with polynomial size quantum advice.")
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # Definition of QNC[power]0/qpoly as QNC[power]0 with polynomial quantum advice
+    ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial :QNC[power]0[slash]qpoly :QNC[power]0)
+
+    # Containments
+    ObjectPropertyAssertion(:isSubClassOf :QNC[power]0 :QNC[power]0[slash]qpoly)
+    ObjectPropertyAssertion(:isSubClassOf :QNC[power]0[slash][cat] :QNC[power]0[slash]qpoly)
+
+)

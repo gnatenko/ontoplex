@@ -1,0 +1,25 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:FNL/poly))
+    ClassAssertion(:Class :FNL/poly)
+    AnnotationAssertion(rdfs:label :FNL/poly "FNL/poly")
+    AnnotationAssertion(:zoo/head :FNL/poly "FNL/poly: Nonuniform FNL")
+    AnnotationAssertion(:zoo/body :FNL/poly "Has the same relation to FNL as P/poly does to P.\nContained in sharpL/poly [RA00].")
+    AnnotationAssertion(:comment :FNL/poly "The class FNL/poly is the nonuniform version of FNL, analogous to how P/poly relates to P.")
+
+    Declaration(NamedIndividual(:FNL))
+    ClassAssertion(:Class :FNL)
+    AnnotationAssertion(rdfs:label :FNL "FNL")
+
+    Declaration(NamedIndividual(:SharpL/poly))
+    ClassAssertion(:Class :SharpL/poly)
+    AnnotationAssertion(rdfs:label :SharpL/poly "#L/poly")
+
+
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :FNL/poly :FNL)
+
+    ObjectPropertyAssertion(Annotation(:reference "RA00") :isSubClassOf :FNL/poly :SharpL/poly)
+)

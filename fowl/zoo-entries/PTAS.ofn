@@ -1,0 +1,50 @@
+Prefix(:=<http://complexityzoo.net/ontology#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(Class(:Class))
+    Declaration(Class(:Problem))
+    Declaration(ObjectProperty(:isSubClassOf))
+    Declaration(ObjectProperty(:isMemberOf))
+    Declaration(AnnotationProperty(:reference))
+    Declaration(AnnotationProperty(rdfs:comment))
+    Declaration(AnnotationProperty(rdfs:label))
+    Declaration(AnnotationProperty(:zoo/head))
+    Declaration(AnnotationProperty(:zoo/body))
+
+    Declaration(NamedIndividual(:PTAS))
+    Declaration(NamedIndividual(:FPTAS))
+    Declaration(NamedIndividual(:APX))
+    Declaration(NamedIndividual(:NPO))
+    Declaration(NamedIndividual(:EuclideanTSP))
+
+    ClassAssertion(:Class :PTAS)
+    AnnotationAssertion(rdfs:label :PTAS "PTAS")
+    AnnotationAssertion(rdfs:label :PTAS "Polynomial-Time Approximation Scheme")
+    AnnotationAssertion(:zoo/head :PTAS "===== PTAS: Polynomial-Time Approximation Scheme =====")
+    AnnotationAssertion(:zoo/body :PTAS "The subclass of NPO problems that admit an approximation scheme in the following sense.[bslash]nFor any [epsilon]>0, there is a polynomial-time algorithm that is guaranteed to find a solution whose cost is within a 1+[epsilon] factor of the optimum cost.[bslash]n(However, the exponent of the polynomial might depend strongly on [epsilon].)[bslash]nContains FPTAS, and is contained in APX.[bslash]nAs an example, the Traveling Salesman Problem in the Euclidean plane is in PTAS [Aro96].[bslash]nDefined in [ACG+99].")
+    AnnotationAssertion(:reference :PTAS "[ACG+99]")
+    AnnotationAssertion(:reference :PTAS "[Aro96]")
+    AnnotationAssertion(rdfs:comment :PTAS "The subclass of NPO problems that admit a polynomial-time approximation scheme. For any epsilon>0, there is a polynomial-time algorithm that is guaranteed to find a solution whose cost is within a 1+epsilon factor of the optimum cost. However, the exponent of the polynomial might depend strongly on epsilon.")
+
+    ClassAssertion(:Class :FPTAS)
+    ClassAssertion(:Class :APX)
+    ClassAssertion(:Class :NPO)
+
+    ClassAssertion(:Problem :EuclideanTSP)
+    AnnotationAssertion(rdfs:comment :EuclideanTSP "The Traveling Salesman Problem in the Euclidean plane.")
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "ACG+99")
+        :isSubClassOf :PTAS :NPO
+    )
+
+    ObjectPropertyAssertion(:isSubClassOf :FPTAS :PTAS)
+
+    ObjectPropertyAssertion(:isSubClassOf :PTAS :APX)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Aro96")
+        :isMemberOf :EuclideanTSP :PTAS
+    )
+)

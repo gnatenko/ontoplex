@@ -1,0 +1,74 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:DQP))
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:DynamicalSimulator))
+Declaration(NamedIndividual(:SZK))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:NP))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class.Relative :DQP)
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Oracle :DynamicalSimulator)
+ClassAssertion(:Class :SZK)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :NP)
+
+############################
+#   Entity Annotations
+############################
+
+AnnotationAssertion(rdfs:label :DQP "Dynamical Quantum Polynomial-Time")
+AnnotationAssertion(rdfs:comment :DQP "The class of decision problems solvable by a BQP machine with oracle access to a dynamical simulator. When given a polynomial-size quantum circuit, the simulator returns a sample from the distribution over \"classical histories\" induced by the circuit. The simulator can adversarially choose any history distribution that satisfies the axioms of \"symmetry\" and \"locality\" -- so that the DQP algorithm has to work for any distribution satisfying these axioms.")
+AnnotationAssertion(rdfs:comment :DynamicalSimulator "An oracle that provides samples from a \"classical history\" distribution that satisfies the axioms of \"symmetry\" and \"locality\".")
+
+# The following axiom is annotated with a TPTP formula because it expresses
+# an existential statement about relativization, which is outside the expressivity of OWL.
+AnnotationAssertion(
+    Annotation(:comment "This TPTP axiom formalises the statement that there exists an oracle A such that NP[power]A is not contained in DQP[power]A. The function relativize(C, A) represents the class C relativized to the oracle A.")
+    Annotation(:reference "Aar05")
+    fowl:tptp_annotation :DQP "fof(dqp_rel_np, axiom, (? [A] : (Oracle(A) & isNotSubClassOf(relativize(NP, A), relativize(DQP, A)))))"
+)
+
+############################
+#   Object Property Assertions (Axioms)
+############################
+
+# Definition of DQP as BQP with a dynamical simulator oracle [Aar05].
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05")
+    :hasBase :DQP :BQP
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05")
+    :hasPower :DQP :DynamicalSimulator
+)
+
+# SZK is contained in DQP [Aar05].
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05")
+    :isSubClassOf :SZK :DQP
+)
+
+# DQP contains BQP [Aar05].
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05")
+    :isSubClassOf :BQP :DQP
+)
+
+# DQP is contained in EXP [Aar05].
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05")
+    :isSubClassOf :DQP :EXP
+)
+
+)

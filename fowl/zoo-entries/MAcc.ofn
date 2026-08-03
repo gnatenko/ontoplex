@@ -1,0 +1,30 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:MA[power]cc))
+Declaration(NamedIndividual(:coNP[power]cc))
+
+ClassAssertion(:Class :MA[power]cc)
+AnnotationAssertion(:zoo/head :MA[power]cc "MA^cc: Communication Complexity MA")
+AnnotationAssertion(rdfs:comment :MA[power]cc "Here, Alice and Bob collectively constitute \"Arthur\", and the cost of an MA[power]cc communication protocol is defined as the bit length of Merlin's message plus the communication cost of the ensuing randomized protocol between Alice and Bob. (Not charging for the length of Merlin's message would enable every function to be computed with constant cost in this model.)")
+AnnotationAssertion(
+    Annotation(:hypothesis "true"^^xsd:boolean)
+    Annotation(rdfs:comment "It is open to prove that there exists an explicit two-party function whose MA[power]cc-type communication complexity is omega(n[power]1/2).")
+    fowl:tptp_annotation :MA[power]cc "fof(open_problem_ma_cc, conjecture, (exists_explicit_function_with_ma_cc_lower_bound_omega_sqrt_n))."
+)
+
+ClassAssertion(:Class :coNP[power]cc)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Kla03")
+    :isNotSubClassOf :coNP[power]cc :MA[power]cc
+)
+
+)

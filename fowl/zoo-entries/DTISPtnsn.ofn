@@ -1,0 +1,78 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+Declaration(ObjectProperty(:simultaneousTimeBound))
+AnnotationAssertion(rdfs:comment :simultaneousTimeBound "Represents the simultaneous time bound O(t(n)) for a class from the DTISP(t(n),s(n)) family.")
+ObjectPropertyDomain(:simultaneousTimeBound :Class)
+ObjectPropertyRange(:simultaneousTimeBound :Bound)
+
+Declaration(ObjectProperty(:simultaneousSpaceBound))
+AnnotationAssertion(rdfs:comment :simultaneousSpaceBound "Represents the simultaneous space bound O(s(n)) for a class from the DTISP(t(n),s(n)) family.")
+ObjectPropertyDomain(:simultaneousSpaceBound :Class)
+ObjectPropertyRange(:simultaneousSpaceBound :Bound)
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:SC))
+ClassAssertion(:Class :SC)
+AnnotationAssertion(rdfs:label :SC "SC")
+AnnotationAssertion(:zoo/head :SC "DTISP(t(n),s(n)): Simultaneous t(n)-Time and s(n)-Space")
+AnnotationAssertion(:zoo/body :SC "The class of decision problems solvable by a Turing machine that uses time O(t(n)) and space O(s(n)) simultaneously. Thus SC = DTISP(poly,polylog) for example. Defined in [Nis92], where it was also shown that for all space-constructible s(n)=Omega(log n), BPSPACE(s(n)) is contained in DTISP(2[power]O(s(n)),s[power]2(n)).")
+AnnotationAssertion(:reference :SC "Nis92")
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:label :Poly "poly")
+
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
+AnnotationAssertion(rdfs:label :PolyLog "polylog")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Nis92")
+    Annotation(rdfs:comment "Defines SC as an instance of the DTISP(t(n),s(n)) family, where t(n) is polynomial. The DTISP family was defined in [Nis92].")
+    :simultaneousTimeBound :SC :Poly
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Nis92")
+    Annotation(rdfs:comment "Defines SC as an instance of the DTISP(t(n),s(n)) family, where s(n) is polylogarithmic. The DTISP family was defined in [Nis92].")
+    :simultaneousSpaceBound :SC :PolyLog
+)
+
+Declaration(NamedIndividual(:_BpspaceInDtispTheorem))
+ClassAssertion(:AbstractEntity :_BpspaceInDtispTheorem)
+
+AnnotationAssertion(
+    :reference
+    :_BpspaceInDtispTheorem
+    "Nis92"
+)
+
+AnnotationAssertion(
+    rdfs:comment
+    :_BpspaceInDtispTheorem
+    "Represents the theorem from [Nis92]: For all space-constructible s(n) = Omega(log n), BPSPACE(s(n)) is contained in DTISP(2[power]O(s(n)), s[power]2(n))."
+)
+
+AnnotationAssertion(
+    fowl:tptp_annotation
+    :_BpspaceInDtispTheorem
+    "fof(bpspace_in_dtisp, axiom, ( ![S]: ((is_bound(S) & is_space_constructible(S) & is_omega_log(S)) => is_subclass_of(class_bpspace(S), class_dtisp(exponential(S), square(S))))))."
+)
+
+)

@@ -1,0 +1,86 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:BPP[power]cc))
+Declaration(NamedIndividual(:EQUALITY))
+Declaration(NamedIndividual(:NP[power]cc))
+Declaration(NamedIndividual(:NP[power]cc_int_coNP[power]cc))
+Declaration(NamedIndividual(:NPcc-complete-problem))
+Declaration(NamedIndividual(:P[power]NPcc))
+Declaration(NamedIndividual(:P[power]cc))
+Declaration(NamedIndividual(:coNP[power]cc))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BPP[power]cc)
+ClassAssertion(:Problem :EQUALITY)
+ClassAssertion(:Class :NP[power]cc)
+ClassAssertion(:Class :NP[power]cc_int_coNP[power]cc)
+ClassAssertion(:Oracle :NPcc-complete-problem)
+ClassAssertion(:Class.Relative :P[power]NPcc)
+ClassAssertion(:Class :P[power]cc)
+ClassAssertion(:Class :coNP[power]cc)
+
+
+############################
+#   Class Definitions
+############################
+
+EquivalentClasses(:NP[power]cc_int_coNP[power]cc ObjectIntersectionOf(:NP[power]cc :coNP[power]cc))
+
+
+############################
+#   Object Property Assertions
+############################
+
+# BPP[power]cc is the bounded-error probabilistic analogue of P[power]cc.
+ObjectPropertyAssertion(:extendsByBoundedProbability :BPP[power]cc :P[power]cc)
+
+# coNP[power]cc is the class of complements of problems in NP[power]cc.
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP[power]cc :NP[power]cc)
+
+# P[power]NPcc is the class P[power]cc with an oracle for NP[power]cc.
+# We introduce a placeholder problem that is hard for NP[power]cc to serve as the oracle.
+ObjectPropertyAssertion(:hasBase :P[power]NPcc :P[power]cc)
+ObjectPropertyAssertion(:hasPower :P[power]NPcc :NPcc-complete-problem)
+ObjectPropertyAssertion(:isHardFor :NPcc-complete-problem :NP[power]cc)
+
+# BPP[power]cc does not equal P[power]cc, because of the EQUALITY problem.
+ObjectPropertyAssertion(
+    Annotation(fowl:tptp_annotation "fof(witness_equality_p, axiom, (isMemberOf(:EQUALITY, :BPP[power]cc) & ~isMemberOf(:EQUALITY, :P[power]cc))).")
+    Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in P[power]cc.")
+    :isNotSubClassOf :BPP[power]cc :P[power]cc
+)
+
+# BPP[power]cc is not contained in NP[power]cc, because of the EQUALITY problem.
+ObjectPropertyAssertion(
+    Annotation(fowl:tptp_annotation "fof(witness_equality, axiom, (isMemberOf(:EQUALITY, :BPP[power]cc) & ~isMemberOf(:EQUALITY, :NP[power]cc))).")
+    Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in NP[power]cc.")
+    :isNotSubClassOf :BPP[power]cc :NP[power]cc
+)
+
+# If classes are defined via partial functions, BPP[power]cc is not in P[power]NPcc.
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "The classes are defined in terms of partial functions")
+    Annotation(:reference "PPS14")
+    :isNotSubClassOf :BPP[power]cc :P[power]NPcc
+)
+
+# If classes are defined via partial functions, NP[power]cc intersect coNP[power]cc is not in BPP[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "The classes are defined in terms of partial functions")
+    Annotation(:reference "Kla03")
+    :isNotSubClassOf :NP[power]cc_int_coNP[power]cc :BPP[power]cc
+)
+
+)

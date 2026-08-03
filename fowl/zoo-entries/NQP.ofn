@@ -1,0 +1,43 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:NQP))
+ClassAssertion(:Class :NQP)
+AnnotationAssertion(rdfs:comment :NQP "NQP (Nondeterministic Quantum Polynomial-Time) is the class of decision problems solvable by a quantum Turing machine in polynomial time such that a particular |Accept> state has nonzero amplitude at the end of the computation, if and only if the answer is yes.")
+AnnotationAssertion(:reference :NQP "Defined in [ADH97].")
+AnnotationAssertion(rdfs:comment :NQP "Since it has an exact amplitude condition, NQP has the same technical caveats as EQP.")
+AnnotationAssertion(rdfs:comment :NQP "Or it would, except that it turns out to equal coC_=P [FGH+98].")
+AnnotationAssertion(rdfs:comment :NQP "Contrast with QMA.")
+
+Declaration(NamedIndividual(:coC_[equals]P))
+ClassAssertion(:Class :coC_[equals]P)
+
+Declaration(NamedIndividual(:C_[equals]P))
+ClassAssertion(:Class :C_[equals]P)
+
+Declaration(NamedIndividual(:QMA))
+ClassAssertion(:Class :QMA)
+
+Declaration(NamedIndividual(:EQP))
+ClassAssertion(:Class :EQP)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "FGH+98")
+    :isEqualTo :NQP :coC_[equals]P
+)
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coC_[equals]P :C_[equals]P)
+
+Declaration(ObjectProperty(:nqTime))
+SubObjectPropertyOf(:nqTime :definitionRelation)
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+
+ObjectPropertyAssertion(:nqTime :NQP :Poly)
+
+)

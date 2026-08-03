@@ -1,0 +1,42 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(ObjectProperty(:isDeterministicVersionOf))
+SubObjectPropertyOf(:isDeterministicVersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isDeterministicVersionOf "Expresses that the source class is a version of the target class with an added determinism constraint.")
+AsymmetricObjectProperty(:isDeterministicVersionOf)
+IrreflexiveObjectProperty(:isDeterministicVersionOf)
+ObjectPropertyDomain(:isDeterministicVersionOf :Class)
+ObjectPropertyRange(:isDeterministicVersionOf :Class)
+
+
+Declaration(NamedIndividual(:FO_DTC))
+Declaration(NamedIndividual(:FO_TC))
+Declaration(NamedIndividual(:L))
+
+ClassAssertion(:Class :FO_DTC)
+AnnotationAssertion(:zoo/head :FO_DTC "FO(DTC): First-order with deterministic transitive closure")
+AnnotationAssertion(:zoo/body :FO_DTC "FO(DTC) is defined as FO(tc) where the transitive closure operator is deterministic, which means that when we apply DTC([bslash]phi_{u,v}), we know that for all u, there exist at most one v such that phi(u,v).[bslash]nWe can suppose that DTC([bslash]phi_{u,v}) is syntactic sugar for TC([bslash]psi_{u,v}) where [bslash]psi(u,v)=[bslash]phi(u,v)[bslash]wedge [bslash]forall x, (x=v [bslash]vee [bslash]neg [bslash]psi(u,x)).[bslash]nIt was shown in [Imm98] on page 144 that this class is equal to L.")
+AnnotationAssertion(rdfs:comment :FO_DTC "A complexity class defined as first-order logic with a deterministic transitive closure operator. The determinism means that for the relation φ(u,v) on which closure is taken, for every u there is at most one v such that φ(u,v) holds.")
+AnnotationAssertion(fowl:tptp_annotation :FO_DTC "fof(deterministic_closure_condition, axiom, (
+![U,V1,V2]: ((phi(U,V1)
+ & phi(U,V2)) => (V1 = V2)))).")
+
+
+ClassAssertion(:Class :FO_TC)
+AnnotationAssertion(rdfs:comment :FO_TC "First-order logic with a transitive closure operator.")
+
+ClassAssertion(:Class :L)
+
+ObjectPropertyAssertion(:isDeterministicVersionOf :FO_DTC :FO_TC)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Imm98, page 144")
+    :isEqualTo :FO_DTC :L
+)
+
+)

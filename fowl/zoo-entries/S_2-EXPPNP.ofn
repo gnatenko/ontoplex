@@ -1,0 +1,99 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:'S_2-EXP.P-pow-NP'))
+Declaration(NamedIndividual(:'AM[polylog]'))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:EH))
+Declaration(NamedIndividual(:_eh))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:'NP/poly'))
+Declaration(NamedIndividual(:'S_2-p'))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:'P-pow-NP'))
+Declaration(NamedIndividual(:SAT))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :'S_2-EXP.P-pow-NP')
+AnnotationAssertion(:zoo/head :'S_2-EXP.P-pow-NP' "S_2-EXP•P^NP: Don't Ask")
+AnnotationAssertion(:zoo/body :'S_2-EXP.P-pow-NP' "One of the caged classes of the Complexity Zoo.\nHas been implicated in a collapse scandal involving AM[polylog], coNP, and EH.")
+AnnotationAssertion(rdfs:comment :'S_2-EXP.P-pow-NP' "One of the caged classes of the Complexity Zoo. The name is S_2-EXP•P[power]NP.")
+
+ClassAssertion(:Class :'AM[polylog]')
+AnnotationAssertion(rdfs:comment :'AM[polylog]' "The class AM with a polylogarithmic number of rounds of interaction.")
+
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Class :EH)
+AnnotationAssertion(rdfs:comment :EH "The Exponential-Time Hierarchy.")
+
+ClassAssertion(:Hierarchy :_eh)
+AnnotationAssertion(rdfs:comment :_eh "An abstract object representing the Exponential-Time Hierarchy.")
+
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :'NP/poly')
+ClassAssertion(:Class :'S_2-p')
+AnnotationAssertion(rdfs:comment :'S_2-p' "The second level of the symmetric alternation hierarchy, S_2[power]p.")
+
+ClassAssertion(:Class :P)
+ClassAssertion(:Class.Relative :'P-pow-NP')
+AnnotationAssertion(rdfs:comment :'P-pow-NP' "The class P with oracle access to an NP-complete problem.")
+
+ClassAssertion(:Oracle :SAT)
+AnnotationAssertion(rdfs:comment :SAT "The Boolean satisfiability problem, a canonical NP-complete problem often used as an oracle for NP.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition of P[power]NP
+ObjectPropertyAssertion(:hasBase :'P-pow-NP' :P)
+ObjectPropertyAssertion(:hasPower :'P-pow-NP' :SAT)
+
+# SAT is NP-complete
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+ObjectPropertyAssertion(:isMemberOf :SAT :NP)
+
+# Definition of coNP in relation to NP
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+
+# Definition of NP/poly in relation to NP
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :'NP/poly' :NP)
+
+# Definition of EH as the union of the hierarchy _eh
+ObjectPropertyAssertion(:isUnionOf :EH :_eh)
+
+############################
+#   The "Collapse Scandal"
+############################
+
+# The text "Has been implicated in a collapse scandal involving AM[polylog], coNP, and EH"
+# is formalized as a chain of two hypothetical implications.
+
+# First part of the implication chain: If S_2-EXP•P[power]NP is in AM[polylog], then coNP is in NP/poly.
+AnnotationAssertion(
+    Annotation(:hypothesis "true"^^xsd:string)
+    Annotation(:reference "[Vin04]")
+    Annotation(rdfs:comment "This formalizes the first part of the 'scandal': a hypothetical inclusion of S_2-EXP.P-pow-NP in AM[polylog] would imply coNP is contained in NP/poly.")
+    fowl:tptp_annotation :'S_2-EXP.P-pow-NP'
+    "fof(vinodchandran_2004, axiom, ( is_subclass_of(ontoplex:'S_2-EXP.P-pow-NP', ontoplex:'AM[polylog]') => is_subclass_of(ontoplex:coNP, ontoplex:'NP/poly') ))."
+)
+
+# Second part of the implication chain: If coNP is in NP/poly, then EH "collapses" into S_2-p.
+AnnotationAssertion(
+    Annotation(:hypothesis "true"^^xsd:string)
+    Annotation(:reference "[AW90]")
+    Annotation(rdfs:comment "This formalizes the second part of the 'scandal': the consequence of the hypothetical inclusion of coNP in NP/poly is a 'collapse' (in a broad sense) of the Exponential Hierarchy EH into S_2-p.")
+    fowl:tptp_annotation :coNP
+    "fof(arora_watanabe_1990, axiom, ( is_subclass_of(ontoplex:coNP, ontoplex:'NP/poly') => is_subclass_of(ontoplex:EH, ontoplex:'S_2-p') ))."
+)
+
+)

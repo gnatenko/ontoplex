@@ -1,0 +1,69 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isNonSignalingVersionOf))
+SubObjectPropertyOf(:isNonSignalingVersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isNonSignalingVersionOf "Expresses that the source class is a variant of the target class where provers are restricted to non-signaling strategies, e.g., the relation between MIP[power]ns and MIP.")
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:MIPns))
+Declaration(NamedIndividual(:MIP))
+Declaration(NamedIndividual(:MIPns_2provers))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:MIPns_polylog_provers))
+Declaration(NamedIndividual(:EXP))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :MIPns)
+ClassAssertion(:Class :MIP)
+ClassAssertion(:Class :MIPns_2provers)
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :MIPns_polylog_provers)
+ClassAssertion(:Class :EXP)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# MIP[power]ns is the non-signaling version of MIP
+ObjectPropertyAssertion(:isNonSignalingVersionOf :MIPns :MIP)
+
+# MIP[power]ns with two provers is equal to PSPACE [Ito10].
+ObjectPropertyAssertion(
+    Annotation(:reference "Ito10")
+    :isEqualTo :MIPns_2provers :PSPACE
+)
+
+# MIP[power]ns with polylogarithmically many provers is equal to EXP [KRR13].
+ObjectPropertyAssertion(
+    Annotation(:reference "KRR13")
+    :isEqualTo :MIPns_polylog_provers :EXP
+)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(:zoo/head :MIPns "MIP[power]ns: MIP with Non-Signaling Provers")
+AnnotationAssertion(:zoo/body :MIPns "Same as MIP, except that the provers can have non-signaling strategies.\nMIP[power]ns with two provers is equal to PSPACE [Ito10].\nMIP[power]ns with polylogarithmically many provers is equal to EXP [KRR13].")
+AnnotationAssertion(rdfs:comment :MIPns_2provers "The class MIP[power]ns where the number of provers is two.")
+AnnotationAssertion(rdfs:comment :MIPns_polylog_provers "The class MIP[power]ns where the number of provers is polylogarithmic.")
+
+)

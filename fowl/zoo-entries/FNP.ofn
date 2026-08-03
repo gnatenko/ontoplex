@@ -1,0 +1,95 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:FNP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:FP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:TFNP))
+Declaration(NamedIndividual(:EE))
+Declaration(NamedIndividual(:NEE))
+Declaration(NamedIndividual(:NE))
+Declaration(NamedIndividual(:coNE))
+Declaration(NamedIndividual(:NPC))
+
+Declaration(NamedIndividual(:_fp_fnp_iff_p_np))
+Declaration(NamedIndividual(:_npc_self_reducibility))
+Declaration(NamedIndividual(:_fnp_self_reducibility_under_ee_neq_nee))
+Declaration(NamedIndividual(:_fnp_self_reducibility_under_ne_neq_cone))
+
+############################
+#   New Object Properties
+############################
+
+# A new property is introduced to relate a function problem to its corresponding decision problem.
+# This is necessary because the ontology's :isFunctionVersionOf only relates classes,
+# but the text describes a relationship between individual problems.
+Declaration(ObjectProperty(:isFunctionVersionProblemOf))
+ObjectPropertyDomain(:isFunctionVersionProblemOf :Problem)
+ObjectPropertyRange(:isFunctionVersionProblemOf :Problem)
+AsymmetricObjectProperty(:isFunctionVersionProblemOf)
+IrreflexiveObjectProperty(:isFunctionVersionProblemOf)
+FunctionalObjectProperty(:isFunctionVersionProblemOf)
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :FNP)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :FP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :TFNP)
+ClassAssertion(:Class :EE)
+ClassAssertion(:Class :NEE)
+ClassAssertion(:Class :NE)
+ClassAssertion(:Class :coNE)
+ClassAssertion(:Class :NPC)
+
+ClassAssertion(:AbstractEntity :_fp_fnp_iff_p_np)
+ClassAssertion(:AbstractEntity :_npc_self_reducibility)
+ClassAssertion(:AbstractEntity :_fnp_self_reducibility_under_ee_neq_nee)
+ClassAssertion(:AbstractEntity :_fnp_self_reducibility_under_ne_neq_cone)
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:isFunctionVersionOf :FNP :NP)
+ObjectPropertyAssertion(:isSubClassOf :TFNP :FNP)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNE :NE)
+ObjectPropertyAssertion(:isSubClassOf :NPC :NP)
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :FNP "The class of function problems where for a given input x and a polynomial-time predicate F(x,y), the goal is to find a y satisfying F(x,y) if one exists. The name 'function' is a misnomer, as multiple valid outputs y may exist for a given x.")
+
+# FP = FNP if and only if P = NP.
+AnnotationAssertion(fowl:tptp_annotation :_fp_fnp_iff_p_np "fof(axiom, axiom, ( isEqualTo(FP, FNP) <=> isEqualTo(P, NP) )).")
+
+# Self-reducibility holds for all NPC problems.
+AnnotationAssertion(fowl:tptp_annotation :_npc_self_reducibility "fof(axiom, axiom, ! [D] : ( isMemberOf(D, NPC) => ! [F] : ( ( isMemberOf(F, FNP) & isFunctionVersionProblemOf(F, D) ) => isReducibleTo(F, D) ) )).")
+
+# [BG94] shows that if EE does not equal NEE, then there is a problem in NP such that no corresponding FNP problem can be reduced to it.
+AnnotationAssertion(
+    Annotation(:reference "[BG94]")
+    fowl:tptp_annotation :_fnp_self_reducibility_under_ee_neq_nee "fof(axiom, axiom, ( isNotSubClassOf(EE, NEE) => ( ? [PNP, PFNP] : ( isMemberOf(PNP, NP) & isFunctionVersionProblemOf(PFNP, PNP) & ~isReducibleTo(PFNP, PNP) ) ) )).")
+
+# [BG94] cites Impagliazzo and Sudan as giving the same conclusion under the assumption that NE does not equal coNE.
+AnnotationAssertion(
+    Annotation(:reference "[BG94]")
+    Annotation(rdfs:comment "This result is attributed to Impagliazzo and Sudan in [BG94].")
+    fowl:tptp_annotation :_fnp_self_reducibility_under_ne_neq_cone "fof(axiom, axiom, ( isNotSubClassOf(NE, coNE) => ( ? [PNP, PFNP] : ( isMemberOf(PNP, NP) & isFunctionVersionProblemOf(PFNP, PNP) & ~isReducibleTo(PFNP, PNP) ) ) )).")
+
+)

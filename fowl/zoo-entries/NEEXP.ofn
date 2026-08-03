@@ -1,0 +1,53 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Declarations
+############################
+
+Declaration(NamedIndividual(:NEEXP))
+Declaration(NamedIndividual(:MIP_EXP))
+Declaration(NamedIndividual(:DoubleExp))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :NEEXP)
+ClassAssertion(:Class :MIP_EXP)
+ClassAssertion(:Bound :DoubleExp)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :NEEXP "NEEXP"^^xsd:string)
+AnnotationAssertion(rdfs:comment :NEEXP "Nondeterministic double-exponential time."^^xsd:string)
+AnnotationAssertion(:zoo/head :NEEXP "NEEXP: Nondeterministic EEXP"^^xsd:string)
+AnnotationAssertion(:zoo/body :NEEXP "Nondeterministic double-exponential time (i.e.\nNTIME(2^2p(n)) for p a polynomial).\nEquals MIP_EXP (unrelativized)."^^xsd:string)
+
+AnnotationAssertion(rdfs:label :DoubleExp "DoubleExp"^^xsd:string)
+AnnotationAssertion(rdfs:comment :DoubleExp "The class of functions of the form 2[power]{2[power]{p(n)}} for some polynomial p."^^xsd:string)
+
+AnnotationAssertion(rdfs:label :MIP_EXP "MIP_EXP"^^xsd:string)
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition: NEEXP is NTIME(2[power]2p(n)) for p a polynomial
+ObjectPropertyAssertion(:nTime :NEEXP :DoubleExp)
+
+# Equals MIP_EXP (unrelativized).
+ObjectPropertyAssertion(:isEqualTo :NEEXP :MIP_EXP)
+
+)

@@ -1,0 +1,40 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+    ############################
+    #   Object Properties
+    ############################
+
+    Declaration(ObjectProperty(:isProb1inRelativizedVersionOf))
+    AnnotationAssertion(rdfs:comment :isProb1inRelativizedVersionOf "A relation between a class C1 and a class C2, where C1 is the class of problems that are in C2[power]A with probability 1, for a randomly chosen oracle A.")
+    SubObjectPropertyOf(:isProb1inRelativizedVersionOf :modifierRelation)
+
+
+    ############################
+    #   Individuals
+    ############################
+
+    Declaration(NamedIndividual(:AlmostP))
+    ClassAssertion(:Class :AlmostP)
+    AnnotationAssertion(rdfs:label :AlmostP "Almost-P")
+    AnnotationAssertion(rdfs:comment :AlmostP "The class of problems that are in P[power]A with probability 1, where A is an oracle chosen uniformly at random.")
+    ObjectPropertyAssertion(:isProb1inRelativizedVersionOf :AlmostP :P)
+
+    Declaration(NamedIndividual(:BPP))
+    ClassAssertion(:Class :BPP)
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+
+    ############################
+    #   Axioms
+    ############################
+
+    ObjectPropertyAssertion(Annotation(:reference "BG81") :isEqualTo :AlmostP :BPP)
+
+)

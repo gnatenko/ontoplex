@@ -1,0 +1,56 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:PQUERY))
+    ClassAssertion(:Class :PQUERY)
+    AnnotationAssertion(rdfs:label :PQUERY "PQUERY")
+    AnnotationAssertion(:zoo/head :PQUERY "PQUERY: PSPACE With Polynomial Queries")
+    AnnotationAssertion(:zoo/body :PQUERY "The class of decision problems solvable in polynomial space using at most a polynomial number of queries to the oracle.\nThus, PQUERY = PSPACE, but PQUERY[power]A does not equal PSPACE[power]A for some oracles A.\nDefined in [Kur83], where it was actually put forward as a serious argument (!!) against believing relativization results.")
+
+    Declaration(NamedIndividual(:PSPACE))
+    ClassAssertion(:Class :PSPACE)
+    AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
+
+    Declaration(NamedIndividual(:Poly))
+    ClassAssertion(:Bound :Poly)
+    AnnotationAssertion(rdfs:label :Poly "Poly")
+
+    # PQUERY = PSPACE
+    ObjectPropertyAssertion(Annotation(:reference "[Kur83]") :isEqualTo :PQUERY :PSPACE)
+
+    # Since PQUERY = PSPACE, it has the same resource-bounded definition as PSPACE
+    ObjectPropertyAssertion(Annotation(:reference "[Kur83]") :dSpace :PQUERY :Poly)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "This follows from PQUERY = PSPACE and the standard definition of PSPACE.") :dSpace :PQUERY :Poly)
+
+    # Formalization of "PQUERY[power]A does not equal PSPACE[power]A for some oracles A"
+    # We introduce a witness individual for "some oracle A"
+    Declaration(NamedIndividual(:oracle_A_for_PQUERY))
+    ClassAssertion(:Oracle :oracle_A_for_PQUERY)
+    AnnotationAssertion(rdfs:comment :oracle_A_for_PQUERY "A witness oracle A for which PQUERY[power]A does not equal PSPACE[power]A, as mentioned in [Kur83].")
+
+    # The relativized class PQUERY[power]A
+    Declaration(NamedIndividual(:PQUERY_rel_A))
+    ClassAssertion(:Class.Relative :PQUERY_rel_A)
+    ObjectPropertyAssertion(:hasBase :PQUERY_rel_A :PQUERY)
+    ObjectPropertyAssertion(:hasPower :PQUERY_rel_A :oracle_A_for_PQUERY)
+    AnnotationAssertion(rdfs:label :PQUERY_rel_A "PQUERY[power]A")
+    AnnotationAssertion(rdfs:comment :PQUERY_rel_A "The class PQUERY relativized by the witness oracle :oracle_A_for_PQUERY.")
+
+    # The relativized class PSPACE[power]A
+    Declaration(NamedIndividual(:PSPACE_rel_A))
+    ClassAssertion(:Class.Relative :PSPACE_rel_A)
+    ObjectPropertyAssertion(:hasBase :PSPACE_rel_A :PSPACE)
+    ObjectPropertyAssertion(:hasPower :PSPACE_rel_A :oracle_A_for_PQUERY)
+    AnnotationAssertion(rdfs:label :PSPACE_rel_A "PSPACE[power]A")
+    AnnotationAssertion(rdfs:comment :PSPACE_rel_A "The class PSPACE relativized by the witness oracle :oracle_A_for_PQUERY.")
+
+    # The fact of the inequality itself. We reify it to attach annotations.
+    Declaration(NamedIndividual(:fact_PQUERY_rel_neq_PSPACE_rel))
+    AnnotationAssertion(:reference :fact_PQUERY_rel_neq_PSPACE_rel "[Kur83]")
+    AnnotationAssertion(:comment :fact_PQUERY_rel_neq_PSPACE_rel "This inequality was put forward as a serious argument against believing relativization results.")
+    # Since OWL cannot directly express negation of equality between individuals,
+    # we use a TPTP annotation to formalize PQUERY[power]A != PSPACE[power]A for the witness oracle.
+    AnnotationAssertion(fowl:tptp_annotation :fact_PQUERY_rel_neq_PSPACE_rel "fof(pquery_rel_inequality, axiom, ( ~ :isEqualTo(:PQUERY_rel_A, :PSPACE_rel_A) )).")
+)

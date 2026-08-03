@@ -1,0 +1,69 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:MAPrime))
+Declaration(NamedIndividual(:MA))
+Declaration(NamedIndividual(:GI))
+Declaration(NamedIndividual(:coGI))
+Declaration(NamedIndividual(:Pslashpoly))
+Declaration(NamedIndividual(:P))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :MAPrime)
+ClassAssertion(:Class :MA)
+ClassAssertion(:Problem :GI)
+ClassAssertion(:Problem :coGI)
+ClassAssertion(:Class :Pslashpoly)
+ClassAssertion(:Class :P)
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :MAPrime "MA': Sparse MA")
+AnnotationAssertion(rdfs:comment :MAPrime "The subclass of MA such that for each input size n, there is a sparse set S_n that Merlin's proof string always belongs to (no matter what the input is). Also known as Sparse MA.")
+AnnotationAssertion(:zoo/head :MAPrime "MA': Sparse MA")
+AnnotationAssertion(:zoo/body :MAPrime "The subclass of MA such that for each input size n, there is a sparse set S_n that Merlin's proof string always belongs to (no matter what the input is).\nDefined in [KST93], where it is also observed that if graph isomorphism is in P/poly, then the complement of graph isomorphism is in MA'.")
+AnnotationAssertion(:reference :MAPrime "KST93")
+
+AnnotationAssertion(rdfs:label :MA "MA")
+AnnotationAssertion(rdfs:label :GI "Graph Isomorphism")
+AnnotationAssertion(rdfs:label :coGI "Complement of Graph Isomorphism")
+AnnotationAssertion(rdfs:label :Pslashpoly "P/poly")
+AnnotationAssertion(rdfs:label :P "P")
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:isSubClassOf :MAPrime :MA)
+
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :Pslashpoly :P)
+
+
+############################
+#   Complex Axioms
+############################
+
+# It is observed in [KST93] that if graph isomorphism is in P/poly, 
+# then the complement of graph isomorphism is in MA'.
+# This conditional statement is not directly expressible in OWL,
+# so it is represented as a TPTP annotation on a comment.
+AnnotationAssertion(
+    Annotation(
+        :reference "KST93"
+    )
+    Annotation(
+        fowl:tptp_annotation "fof(gi_in_pslashpoly_implies_cogi_in_maprime, axiom, ( isMemberOf(GI, Pslashpoly) => isMemberOf(coGI, MAPrime) ))."
+    )
+    rdfs:comment :MAPrime "If graph isomorphism is in P/poly, then the complement of graph isomorphism is in MA'."
+)
+
+)

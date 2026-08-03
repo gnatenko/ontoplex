@@ -1,0 +1,29 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:PCD_log_1))
+    Declaration(NamedIndividual(:GPCD_log_1))
+    Declaration(NamedIndividual(:PSPACE))
+
+    ClassAssertion(
+        Annotation(:reference "[CFL+93]")
+        :Class
+        :PCD_log_1
+    )
+    AnnotationAssertion(rdfs:comment :PCD_log_1 "An instance of the PCD(r(n),q(n)) (Probabilistically Checkable Debate) class family. It is the class of decision problems decidable by a probabilistically checkable debate system. Two debaters B and C alternate writing strings on a 'debate tape', with B arguing that the answer is 'yes' and C arguing the answer is 'no'. A polynomial-time verifier flips O(log n) random coins and makes O(1) nonadaptive queries to the debate tape (meaning that they depend only on the input and the random coins, not the results of previous queries). The verifier then outputs an answer, which should be correct with high probability.")
+
+    ClassAssertion(:Class :GPCD_log_1)
+    AnnotationAssertion(rdfs:comment :GPCD_log_1 "An instance of the GPCD(r(n),q(n)) class family, which is a generalization of PCD(r(n),q(n)).")
+
+    ClassAssertion(:Class :PSPACE)
+
+    ObjectPropertyAssertion(:isSubClassOf :PCD_log_1 :GPCD_log_1)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[CFL+93]")
+        Annotation(:comment "This result was used to show that certain problems are PSPACE-hard even to approximate.")
+        :isEqualTo :PCD_log_1 :PSPACE
+    )
+)

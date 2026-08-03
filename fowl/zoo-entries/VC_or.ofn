@@ -1,0 +1,28 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:VC_or))
+    Declaration(NamedIndividual(:VC_k))
+    Declaration(NamedIndividual(:SAT))
+    Declaration(AnnotationProperty(rdfs:label))
+    Declaration(AnnotationProperty(rdfs:comment))
+    Declaration(AnnotationProperty(rdfs:seeAlso))
+    Declaration(AnnotationProperty(:reference))
+    Declaration(AnnotationProperty(fowl:tptp_annotation))
+
+    ClassAssertion(:Class :VC_or)
+    AnnotationAssertion(rdfs:label :VC_or "Verification Class With OR"@en)
+    AnnotationAssertion(rdfs:comment :VC_or "The class of languages that have verification presentable as the OR of m instances of SAT, each of size n. (m is the witness length of an instance and n is the instance length.)"@en)
+    AnnotationAssertion(:reference :VC_or "[HN06]")
+    AnnotationAssertion(rdfs:seeAlso :VC_or :VC_k)
+    AnnotationAssertion(fowl:tptp_annotation :VC_or "fof(vc_or_definition, axiom, has_definition(VC_or, 'The class of languages that have verification presentable as the OR of m instances of SAT, each of size n, where m is the witness length of an instance and n is the instance length')).")
+
+    ClassAssertion(:Class :VC_k)
+
+    ClassAssertion(:Problem :SAT)
+)

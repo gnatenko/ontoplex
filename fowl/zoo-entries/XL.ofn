@@ -1,0 +1,61 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:XL))
+Declaration(NamedIndividual(:p-MDFA-ACCEPTANCE))
+Declaration(NamedIndividual(:FptLog))
+
+############################
+#   Individual: :FptLog
+############################
+
+ClassAssertion(:Bound :FptLog)
+AnnotationAssertion(rdfs:label :FptLog "f(k)*log(n)")
+AnnotationAssertion(rdfs:comment :FptLog "A class of functions representing parameterized logarithmic space bounds of the form O(f(k)*log(n)) for some computable function f, where k is a parameter and n is the input size.")
+
+
+############################
+#   Individual: :XL
+############################
+
+ClassAssertion(:Class :XL)
+AnnotationAssertion(rdfs:label :XL "XL")
+AnnotationAssertion(rdfs:comment :XL "Fixed-Parameter Logspace for Each Parameter. The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k)*log(n)) for some function f. The algorithm used may depend on k. Analogous to XP, as L is to P.")
+AnnotationAssertion(:reference :XL "https://eccc.weizmann.ac.il/report/2012/150/download/")
+
+
+############################
+#   Individual: :p-MDFA-ACCEPTANCE
+############################
+
+ClassAssertion(:Problem :p-MDFA-ACCEPTANCE)
+AnnotationAssertion(rdfs:label :p-MDFA-ACCEPTANCE "p-MDFA-ACCEPTANCE")
+AnnotationAssertion(rdfs:comment :p-MDFA-ACCEPTANCE "The problem of deciding if a given string x is accepted by a finite two-way deterministic automaton A with k heads. It is a natural complete problem for the class XL.")
+AnnotationAssertion(:reference :p-MDFA-ACCEPTANCE "https://eccc.weizmann.ac.il/report/2012/150/download/")
+
+
+############################
+#   Assertions
+############################
+
+# Definition of XL
+ObjectPropertyAssertion(Annotation(:reference "https://eccc.weizmann.ac.il/report/2012/150/download/") :dSpace :XL :FptLog)
+ObjectPropertyAssertion(Annotation(rdfs:comment "XL is defined as the class of problems solvable in deterministic space bounded by a function from the class :FptLog. Since the ontology does not natively support parameterized complexity bounds, this relationship is further specified in a TPTP annotation.") :dSpace :XL :FptLog)
+ObjectPropertyAssertion(:dSpace :XL :FptLog)
+AnnotationAssertion(fowl:tptp_annotation :XL "fof(xl_definition, axiom, ( forall([L], ( isMemberOf(L, :XL) <=> ( is_parameterized_problem(L) & exists([F], ( is_computable_function(F) & forall([K], ( is_in_DSPACE(slice(L,K), 'lambda N: F(K)*log(N)')) )))))))).")
+
+# p-MDFA-ACCEPTANCE is complete for XL
+ObjectPropertyAssertion(Annotation(:reference "https://eccc.weizmann.ac.il/report/2012/150/download/") :isMemberOf :p-MDFA-ACCEPTANCE :XL)
+ObjectPropertyAssertion(Annotation(rdfs:comment "The text states that p-MDFA-ACCEPTANCE is a complete problem for XL, which implies membership in the class.") :isMemberOf :p-MDFA-ACCEPTANCE :XL)
+
+ObjectPropertyAssertion(Annotation(:reference "https://eccc.weizmann.ac.il/report/2012/150/download/") :isHardFor :p-MDFA-ACCEPTANCE :XL)
+ObjectPropertyAssertion(Annotation(rdfs:comment "The text states that p-MDFA-ACCEPTANCE is a complete problem for XL, which implies hardness for the class. The type of reduction is not specified.") :isHardFor :p-MDFA-ACCEPTANCE :XL)
+
+)

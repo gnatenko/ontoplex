@@ -1,0 +1,99 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:MIPstar))
+    Declaration(NamedIndividual(:MIP))
+    Declaration(NamedIndividual(:NEXP))
+    Declaration(NamedIndividual(:MIP_2_1))
+    Declaration(NamedIndividual(:MIPstar_4_poly))
+    Declaration(NamedIndividual(:MIP_5_1))
+    Declaration(NamedIndividual(:MIPstar_2_1))
+    Declaration(NamedIndividual(:XOR-MIPstar_2_1))
+    Declaration(NamedIndividual(:QMIP))
+    Declaration(NamedIndividual(:RE))
+
+    ClassAssertion(:Class :MIPstar)
+    ClassAssertion(:Class :MIP)
+    ClassAssertion(:Class :NEXP)
+    ClassAssertion(:Class :MIP_2_1)
+    ClassAssertion(:Class :MIPstar_4_poly)
+    ClassAssertion(:Class :MIP_5_1)
+    ClassAssertion(:Class :MIPstar_2_1)
+    ClassAssertion(:Class :XOR-MIPstar_2_1)
+    ClassAssertion(:Class :QMIP)
+    ClassAssertion(:Class :RE)
+
+    AnnotationAssertion(rdfs:label :MIPstar "MIP*")
+    AnnotationAssertion(rdfs:label :MIP "MIP")
+    AnnotationAssertion(rdfs:label :NEXP "NEXP")
+    AnnotationAssertion(rdfs:label :MIP_2_1 "MIP[2,1]")
+    AnnotationAssertion(rdfs:comment :MIP_2_1 "MIP with two provers and one round")
+    AnnotationAssertion(rdfs:label :MIPstar_4_poly "MIP*[4,poly]")
+    AnnotationAssertion(rdfs:label :MIP_5_1 "MIP[5,1]")
+    AnnotationAssertion(rdfs:label :MIPstar_2_1 "MIP*[2,1]")
+    AnnotationAssertion(rdfs:label :XOR-MIPstar_2_1 "XOR-MIP*[2,1]")
+    AnnotationAssertion(rdfs:label :QMIP "QMIP")
+    AnnotationAssertion(rdfs:label :RE "RE")
+
+    # "Same as MIP, except that the provers can share arbitrarily many entangled qubits. The verifier is classical, as are all messages between the provers and verifier. Defined in [CHT+04]"
+    AnnotationAssertion(
+        Annotation(:reference "[CHT+04]"^^xsd:string)
+        rdfs:comment :MIPstar "Same as MIP, except that the provers can share arbitrarily many entangled qubits. The verifier is classical, as are all messages between the provers and verifier."
+    )
+    
+    # "By contrast, MIP, the corresponding class without entanglement, equals NEXP"
+    AnnotationAssertion(rdfs:comment :MIP "The multi-prover interactive proof class corresponding to MIP*, but without entanglement.")
+
+    # "...where evidence was given suggesting that MIP* does not "obviously" equal NEXP. [CHT+04]"
+    # This is formalized as a hypothetical statement. Since we know NEXP is a subclass of MIP*, for them to not be equal, MIP* must not be a subclass of NEXP.
+    ObjectPropertyAssertion(
+        Annotation(:hypothesis "true"^^xsd:boolean)
+        Annotation(:reference "[CHT+04]"^^xsd:string)
+        :isNotSubClassOf :MIPstar :NEXP
+    )
+
+    # "MIP* contains NEXP [IV12]."
+    ObjectPropertyAssertion(
+        Annotation(:reference "[IV12]"^^xsd:string)
+        :isSubClassOf :NEXP :MIPstar
+    )
+
+    # "MIP, the corresponding class without entanglement, equals NEXP"
+    ObjectPropertyAssertion(:isEqualTo :MIP :NEXP)
+
+    # "...and even MIP[2,1] with two provers and one round equals NEXP"
+    ObjectPropertyAssertion(:isEqualTo :MIP_2_1 :NEXP)
+
+    # "Even MIP*[4,poly] ... contain NEXP [IV12]."
+    ObjectPropertyAssertion(
+        Annotation(:reference "[IV12]"^^xsd:string)
+        :isSubClassOf :NEXP :MIPstar_4_poly
+    )
+
+    # "... and MIP[5,1] contain NEXP [IV12]."
+    ObjectPropertyAssertion(
+        Annotation(:reference "[IV12]"^^xsd:string)
+        :isSubClassOf :NEXP :MIP_5_1
+    )
+
+    # "MIP*[2,1] contains XOR-MIP*[2,1]."
+    ObjectPropertyAssertion(
+        :isSubClassOf :XOR-MIPstar_2_1 :MIPstar_2_1
+    )
+
+    # "In 2012 it was shown that QMIP = MIP* [RUV12]"
+    ObjectPropertyAssertion(
+        Annotation(:reference "[RUV12]"^^xsd:string)
+        :isEqualTo :QMIP :MIPstar
+    )
+
+    # "In 2020 it was shown that MIP* = RE [JNVWY20]."
+    ObjectPropertyAssertion(
+        Annotation(:reference "[JNVWY20]"^^xsd:string)
+        :isEqualTo :MIPstar :RE
+    )
+)

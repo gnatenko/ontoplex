@@ -1,0 +1,71 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(ObjectProperty(:aTime))
+Declaration(NamedIndividual(:AP))
+Declaration(NamedIndividual(:ALOGTIME))
+Declaration(NamedIndividual(:Poly))
+Declaration(NamedIndividual(:Log))
+Declaration(NamedIndividual(:_ATIME_DSPACE_Theorem_CKS81))
+
+
+############################
+#   Object Properties
+############################
+
+# Object Property: :aTime (:aTime)
+AnnotationAssertion(rdfs:comment :aTime "A defining relation standing for ATIME. ATIME(f(n)) is the class of problems for which there are alternating Turing machines (see AP) which decide the problem in time bounded by f(n). E.g. :AP is defined as :aTime(:AP, :Poly)")
+AnnotationAssertion(rdfs:seeAlso :aTime :aSpace)
+SubObjectPropertyOf(:aTime :definitionRelation)
+FunctionalObjectProperty(:aTime)
+AsymmetricObjectProperty(:aTime)
+IrreflexiveObjectProperty(:aTime)
+ObjectPropertyDomain(:aTime :Class)
+ObjectPropertyRange(:aTime :Bound)
+
+
+############################
+#   Individuals
+############################
+
+# Individual: :AP (:AP)
+ClassAssertion(:Class :AP)
+ObjectPropertyAssertion(Annotation(rdfs:comment "AP = ATIME(poly(n))") :aTime :AP :Poly)
+
+# Individual: :ALOGTIME (:ALOGTIME)
+ClassAssertion(:Class :ALOGTIME)
+ObjectPropertyAssertion(Annotation(rdfs:comment "ALOGTIME = ATIME(log(n))") :aTime :ALOGTIME :Log)
+
+# Individual: :Poly (:Poly)
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:comment :Poly "Represents the class of polynomials, poly(n).")
+
+# Individual: :Log (:Log)
+ClassAssertion(:Bound :Log)
+AnnotationAssertion(rdfs:comment :Log "Represents the class of logarithms, log(n).")
+
+# Individual: :_ATIME_DSPACE_Theorem_CKS81 (:_ATIME_DSPACE_Theorem_CKS81)
+ClassAssertion(:AbstractEntity :_ATIME_DSPACE_Theorem_CKS81)
+AnnotationAssertion(rdfs:comment :_ATIME_DSPACE_Theorem_CKS81 "Reification of the theorem stating that for any polynomial time constructable function f(n) > n, ATIME(poly(f(n))) = SPACE(poly(f(n))). SPACE is interpreted as DSPACE.")
+AnnotationAssertion(:reference :_ATIME_DSPACE_Theorem_CKS81 "[CKS81]")
+AnnotationAssertion(fowl:tptp_annotation :_ATIME_DSPACE_Theorem_CKS81 "%% TPTP formalisation of the statement: For any polynomial time constructable f(n) > n, ATIME(poly(f(n))) = DSPACE(poly(f(n))).
+%% Uninterpreted predicates used:
+%% is_poly_time_constructible(F): F is a poly-time constructible function from N to N.
+%% is_superlinear(F): F(n) > n for all n.
+%% represents_poly_of(B, F): The bound B represents the class of functions poly(F(n)).
+%% Ontology properties :aTime, :dSpace, :isEqualTo are used as binary predicates.
+fof(atime_dspace_theorem_CKS81, axiom, 
+  
+![F, B, C1, C2]:
+    ( ( is_poly_time_constructible(F)
+
+      & is_superlinear(F)
+      & represents_poly_of(B, F)
+      & :aTime(C1, B)
+      & :dSpace(C2, B) )
+   => :isEqualTo(C1, C2) )).")
+
+)

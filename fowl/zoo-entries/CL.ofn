@@ -1,0 +1,51 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:CL))
+Declaration(NamedIndividual(:TC[power]1))
+Declaration(NamedIndividual(:ZPP))
+Declaration(NamedIndividual(:Log))
+Declaration(NamedIndividual(:Poly))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(
+    Annotation(rdfs:label "Catalytic Logspace")
+    Annotation(:reference "BCKLS14")
+    Annotation(:comment "CL is defined as the class CSPACE with work space O(log n) and catalytic space n[power]{O(1)}. This two-parameter resource definition is captured via the TPTP annotation, as it cannot be directly expressed using the provided OWL schema properties.")
+    :Class :CL
+)
+
+AnnotationAssertion(
+    Annotation(:reference "BCKLS14")
+    Annotation(:comment "CL is defined as the class CSPACE with work space O(log n) and catalytic space n[power]{O(1)}. This two-parameter resource definition is captured via the TPTP annotation, as it cannot be directly expressed using the provided OWL schema properties.")
+    fowl:tptp_annotation :CL "fof(cl_definition, axiom, ( cspace(ontoplex_cl, ontoplex_log, ontoplex_poly) )).")
+
+ClassAssertion(:Class :TC[power]1)
+ClassAssertion(:Class :ZPP)
+
+ClassAssertion(:Bound :Log)
+ClassAssertion(:Bound :Poly)
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(
+    Annotation(:reference "BCKLS14")
+    :isSubClassOf :TC[power]1 :CL
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "BCKLS14")
+    :isSubClassOf :CL :ZPP
+)
+
+)

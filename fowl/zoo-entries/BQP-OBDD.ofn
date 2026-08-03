@@ -1,0 +1,69 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+    ############################
+    #   New Object Properties
+    ############################
+
+    Declaration(ObjectProperty(:extendsByQuantumness))
+    AnnotationAssertion(rdfs:comment :extendsByQuantumness "A relation used to express that the definition of the source class is obtained by extending the definition of the target class with quantum computation.")
+    SubObjectPropertyOf(:extendsByQuantumness :extends)
+
+
+    ############################
+    #   Named Individuals
+    ############################
+
+    # Declaration of BQP-OBDD
+    Declaration(NamedIndividual(:BQP-OBDD))
+    ClassAssertion(:Class :BQP-OBDD)
+    AnnotationAssertion(rdfs:label :BQP-OBDD "BQP-OBDD")
+    AnnotationAssertion(rdfs:comment :BQP-OBDD "Polynomial-Size Bounded-Error Quantum Ordered Binary Decision Diagram")
+    AnnotationAssertion(:zoo/head :BQP-OBDD "BQP-OBDD: Polynomial-Size Bounded-Error Quantum Ordered Binary Decision Diagram")
+    AnnotationAssertion(:zoo/body :BQP-OBDD "Same as P-OBDD, except that unitary (quantum) transitions are allowed and the OBDD need only accept with probability at least 2/3.\nStrictly contains BPP-OBDD [NHK00].")
+
+
+    # Declaration of BPP-OBDD
+    Declaration(NamedIndividual(:BPP-OBDD))
+    ClassAssertion(:Class :BPP-OBDD)
+    AnnotationAssertion(rdfs:label :BPP-OBDD "BPP-OBDD")
+
+
+    # Declaration of P-OBDD
+    Declaration(NamedIndividual(:P-OBDD))
+    ClassAssertion(:Class :P-OBDD)
+    AnnotationAssertion(rdfs:label :P-OBDD "P-OBDD")
+
+
+    # Declaration of an auxiliary class QP-OBDD
+    Declaration(NamedIndividual(:QP-OBDD))
+    ClassAssertion(
+        Annotation(rdfs:comment "Auxiliary class representing the quantum version of P-OBDD. It is introduced to model the definition of BQP-OBDD as a class that extends P-OBDD by both quantumness and bounded-error probability, which is modelled as a chain of extensions due to the ontology's structure.")
+        :Class
+        :QP-OBDD
+    )
+    AnnotationAssertion(rdfs:label :QP-OBDD "QP-OBDD")
+
+
+    ############################
+    #   Axioms
+    ############################
+
+    # "Same as P-OBDD, except that unitary (quantum) transitions are allowed and the OBDD need only accept with probability at least 2/3."
+    # This is modelled as a chained extension: P-OBDD is first extended by quantumness to QP-OBDD,
+    # which is then extended by bounded probability to BQP-OBDD.
+    ObjectPropertyAssertion(:extendsByQuantumness :QP-OBDD :P-OBDD)
+    ObjectPropertyAssertion(:extendsByBoundedProbability :BQP-OBDD :QP-OBDD)
+
+    # "Strictly contains BPP-OBDD [NHK00]."
+    # This means BPP-OBDD is a strict subclass of BQP-OBDD.
+    ObjectPropertyAssertion(Annotation(:reference "NHK00") :isStrictSubClassOf :BPP-OBDD :BQP-OBDD)
+
+)

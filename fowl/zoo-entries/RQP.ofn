@@ -1,0 +1,49 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+Declaration(NamedIndividual(:RQP))
+Declaration(NamedIndividual(:EQP))
+Declaration(NamedIndividual(:ZQP))
+Declaration(NamedIndividual(:RBQP))
+Declaration(NamedIndividual(:BQP))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :RQP)
+ClassAssertion(:Class :EQP)
+ClassAssertion(:Class :ZQP)
+ClassAssertion(:Class :RBQP)
+ClassAssertion(:Class :BQP)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# RQP is a one-sided error extension of EQP
+ObjectPropertyAssertion(:extendsByRandomness :RQP :EQP)
+
+# RQP contains ZQP and RBQP
+ObjectPropertyAssertion(:isSubClassOf :ZQP :RQP)
+ObjectPropertyAssertion(:isSubClassOf :RBQP :RQP)
+
+# RQP is contained in BQP
+ObjectPropertyAssertion(:isSubClassOf :RQP :BQP)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :RQP "The class of questions that can be answered by a QTM that accepts with probability 0 when the true answer is no, and accepts with probability at least 1/2 when the true answer is yes.")
+AnnotationAssertion(rdfs:comment :RQP "Since one of the probabilities has to vanish, RQP has the same technical caveats as EQP.")
+AnnotationAssertion(:zoo/head :RQP "RQP: One-sided Error Extension of EQP")
+
+)

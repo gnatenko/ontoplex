@@ -1,0 +1,108 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   Declarations from Schema
+############################
+
+Declaration(Class(:Class))
+Declaration(Class(:Class.Relative))
+Declaration(Class(:Bound))
+Declaration(ObjectProperty(:definitionRelation))
+Declaration(ObjectProperty(:isEqualTo))
+Declaration(ObjectProperty(:hasBase))
+Declaration(AnnotationProperty(:reference))
+
+
+############################
+#   New Object Properties
+############################
+
+# Object Property: :pqTime (:pqTime)
+Declaration(ObjectProperty(:pqTime))
+AnnotationAssertion(rdfs:comment :pqTime "A defining relation standing for PQTIME (Probabilistic Quantum Time). E.g. :PQP is defined as :pqTime(:PQP, :Poly)")
+SubObjectPropertyOf(:pqTime :definitionRelation)
+FunctionalObjectProperty(:pqTime)
+AsymmetricObjectProperty(:pqTime)
+IrreflexiveObjectProperty(:pqTime)
+ObjectPropertyDomain(:pqTime :Class)
+ObjectPropertyRange(:pqTime :Bound)
+
+# Object Property: :hasPowerClass (:hasPowerClass)
+Declaration(ObjectProperty(:hasPowerClass))
+AnnotationAssertion(rdfs:comment :hasPowerClass "Expresses the relation between the relativised class and the oracle class. A variant of :hasPower for when the oracle is a class, not a problem.")
+FunctionalObjectProperty(:hasPowerClass)
+AsymmetricObjectProperty(:hasPowerClass)
+IrreflexiveObjectProperty(:hasPowerClass)
+ObjectPropertyDomain(:hasPowerClass :Class)
+ObjectPropertyRange(:hasPowerClass :Class)
+
+
+############################
+#   Individuals
+############################
+
+# Class: PQP
+Declaration(NamedIndividual(:PQP))
+ClassAssertion(:Class :PQP)
+AnnotationAssertion(rdfs:comment :PQP "PQP: Probabilistic Quantum Polynomial-Time. The class of decision problems solvable in polynomial time by a quantum Turing machine, with less than 1/2 probability of error. Similar to BQP in definition, but without bounded error.")
+
+# Class: PP
+Declaration(NamedIndividual(:PP))
+ClassAssertion(:Class :PP)
+
+# Class: BPP
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+
+# Class: PostBQP
+Declaration(NamedIndividual(:PostBQP))
+ClassAssertion(:Class :PostBQP)
+
+# Relativised Class: PP[power]BPP
+Declaration(NamedIndividual(:PP_BPP))
+ClassAssertion(:Class.Relative :PP_BPP)
+
+# Bound: Poly
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+
+
+############################
+#   Facts
+############################
+
+# Definition of PQP. Defined in [Wat09].
+ObjectPropertyAssertion(
+    Annotation(:reference "Wat09")
+    :pqTime :PQP :Poly
+)
+
+# PQP = PP [Wat09]
+ObjectPropertyAssertion(
+    Annotation(:reference "Wat09")
+    :isEqualTo :PQP :PP
+)
+
+# PQP = PostBQP [Aar05b]
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05b")
+    :isEqualTo :PQP :PostBQP
+)
+
+# Definition of the relativised class PP[power]BPP
+ObjectPropertyAssertion(:hasBase :PP_BPP :PP)
+ObjectPropertyAssertion(:hasPowerClass :PP_BPP :BPP)
+
+
+# PP = PP[power]BPP [KST+89b].
+# The text says "PQP equals PP and therefore PP[power]BPP [KST+89b]", which implies PP = PP[power]BPP is the fact from [KST+89b].
+ObjectPropertyAssertion(
+    Annotation(:reference "KST+89b")
+    :isEqualTo :PP :PP_BPP
+)
+
+)

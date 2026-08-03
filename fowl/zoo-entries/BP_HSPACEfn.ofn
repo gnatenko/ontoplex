@@ -1,0 +1,72 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+Declaration(ObjectProperty(:bpSpace))
+AnnotationAssertion(rdfs:comment :bpSpace "A defining relation standing for Bounded-error Probabilistic SPACE. E.g. :BPSPACE can be defined as :bpSpace(:BPSPACE, :Poly). The _H in names like BP_HSPACE indicates halting, which is not captured by this relation but by the class name itself.")
+SubObjectPropertyOf(:bpSpace :definitionRelation)
+FunctionalObjectProperty(:bpSpace)
+AsymmetricObjectProperty(:bpSpace)
+IrreflexiveObjectProperty(:bpSpace)
+ObjectPropertyDomain(:bpSpace :Class)
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:BP_HSPACE{f}))
+Declaration(NamedIndividual(:R_HSPACE{f}))
+Declaration(NamedIndividual(:DSPACE{f[power]{3/2}}))
+Declaration(NamedIndividual(:_f))
+Declaration(NamedIndividual(:_f[power]{3/2}))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BP_HSPACE{f})
+ClassAssertion(:Class :R_HSPACE{f})
+ClassAssertion(:Class :DSPACE{f[power]{3/2}})
+ClassAssertion(:Bound :_f)
+ClassAssertion(:Bound :_f[power]{3/2})
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :BP_HSPACE{f} "The class of decision problems solvable in O(f(n))-space with error probability at most 1/3, by a Turing machine that halts on every input and every random tape setting.")
+AnnotationAssertion(:zoo/head :BP_HSPACE{f} "BP_HSPACE(f(n)): Bounded-Error Halting Probabilistic f(n)-Space")
+AnnotationAssertion(:zoo/body :BP_HSPACE{f} "The class of decision problems solvable in O(f(n))-space with error probability at most 1/3, by a Turing machine that halts on every input and every random tape setting.
+Contains R_HSPACE(f(n)).
+Is contained in DSPACE(f(n)^3/2) [SZ95].")
+AnnotationAssertion(rdfs:comment :_f "Represents the function class O(f(n)) for some function f.")
+AnnotationAssertion(rdfs:comment :_f[power]{3/2} "Represents the function class O(f(n)[power]3/2) for some function f.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition of BP_HSPACE{f}
+ObjectPropertyAssertion(:bpSpace :BP_HSPACE{f} :_f)
+
+# Definition of DSPACE(f[power]{3/2})
+ObjectPropertyAssertion(:dSpace :DSPACE{f[power]{3/2}} :_f[power]{3/2})
+
+# R_HSPACE(f(n)) is contained in BP_HSPACE(f(n))
+ObjectPropertyAssertion(:isSubClassOf :R_HSPACE{f} :BP_HSPACE{f})
+
+# BP_HSPACE(f(n)) is contained in DSPACE{f{n}[power]3/2} [SZ95]
+ObjectPropertyAssertion(Annotation(:reference "SZ95") :isSubClassOf :BP_HSPACE{f} :DSPACE{f[power]{3/2}})
+
+)

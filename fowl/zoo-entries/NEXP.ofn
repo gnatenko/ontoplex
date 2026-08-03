@@ -1,0 +1,206 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Classes
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:MIP))
+Declaration(NamedIndividual(:MIPstar))
+Declaration(NamedIndividual(:Pslashpoly))
+Declaration(NamedIndividual(:MA))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:RP))
+Declaration(NamedIndividual(:SAC_poly))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:SPARSE))
+
+# Relativized Classes
+Declaration(NamedIndividual(:P_power_Perm))
+Declaration(NamedIndividual(:EXP_power_DekkersOracle))
+Declaration(NamedIndividual(:NEXP_power_DekkersOracle))
+Declaration(NamedIndividual(:P_power_DekkersOracle))
+Declaration(NamedIndividual(:NP_power_DekkersOracle))
+
+# Problems and Oracles
+Declaration(NamedIndividual(:BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX))
+Declaration(NamedIndividual(:Perm))
+Declaration(NamedIndividual(:DekkersOracle))
+Declaration(NamedIndividual(:ThRA))
+
+# Bounds
+Declaration(NamedIndividual(:Exp))
+
+# Abstract Entities for Complex Axioms
+Declaration(NamedIndividual(:_NEXP_fact_1))
+Declaration(NamedIndividual(:_NEXP_fact_2))
+Declaration(NamedIndividual(:_NEXP_fact_3))
+Declaration(NamedIndividual(:_NEXP_fact_4))
+Declaration(NamedIndividual(:_NEXP_fact_5))
+
+
+############################
+#   Class Assertions
+############################
+
+# Classes
+ClassAssertion(:Class :NEXP)
+ClassAssertion(:Class :MIP)
+ClassAssertion(:Class :MIPstar)
+ClassAssertion(:Class :Pslashpoly)
+ClassAssertion(:Class :MA)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :RP)
+ClassAssertion(:Class :SAC_poly)
+AnnotationAssertion(rdfs:comment :SAC_poly "The class of problems computable by polynomial-size arithmetic circuits.")
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :SPARSE)
+AnnotationAssertion(rdfs:comment :SPARSE "The class of problems that have a sparse set of 'yes' instances.")
+
+# Relativized Classes
+ClassAssertion(:Class.Relative :P_power_Perm)
+ClassAssertion(Annotation(:reference "Dek76") :Class.Relative :EXP_power_DekkersOracle)
+ClassAssertion(Annotation(:reference "Dek76") :Class.Relative :NEXP_power_DekkersOracle)
+ClassAssertion(Annotation(:reference "Dek76") :Class.Relative :P_power_DekkersOracle)
+ClassAssertion(Annotation(:reference "Dek76") :Class.Relative :NP_power_DekkersOracle)
+
+
+# Problems and Oracles
+ClassAssertion(:Problem :BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX)
+AnnotationAssertion(rdfs:comment :BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX "The problem of checking whether a Boolean circuit computes a function that is close to a low-degree polynomial over a finite field.")
+ClassAssertion(:Oracle :Perm)
+AnnotationAssertion(rdfs:comment :Perm "The problem of computing the permanent of a matrix.")
+ClassAssertion(Annotation(:reference "Dek76") :Oracle :DekkersOracle)
+ClassAssertion(:Problem :ThRA)
+AnnotationAssertion(rdfs:comment :ThRA "The decision problem for the theory of reals with addition.")
+
+
+# Bounds
+ClassAssertion(:Bound :Exp)
+AnnotationAssertion(rdfs:comment :Exp "The class of functions of the form 2[power]p(n) for a polynomial p(n).")
+
+# Abstract Entities
+ClassAssertion(:AbstractEntity :_NEXP_fact_1)
+ClassAssertion(:AbstractEntity :_NEXP_fact_2)
+ClassAssertion(:AbstractEntity :_NEXP_fact_3)
+ClassAssertion(:AbstractEntity :_NEXP_fact_4)
+ClassAssertion(:AbstractEntity :_NEXP_fact_5)
+
+
+############################
+#   Property Assertions
+############################
+
+# Definition of NEXP
+# Nondeterministic exponential time (i.e. NTIME(2[power]p(n)) for p a polynomial).
+ObjectPropertyAssertion(:nTime :NEXP :Exp)
+
+# NEXP = MIP [BFL91] (but not relative to all oracles).
+ObjectPropertyAssertion(
+    Annotation(:reference "BFL91")
+    Annotation(rdfs:comment "This equality is known not to hold relative to all oracles.")
+    :isEqualTo :NEXP :MIP
+)
+
+# NEXP is in MIP* [IV12].
+ObjectPropertyAssertion(
+    Annotation(:reference "IV12")
+    :isSubClassOf :NEXP :MIPstar
+)
+
+# NEXP is in P/poly if and only if NEXP = MA [IKW01].
+AnnotationAssertion(Annotation(:reference "IKW01") owl:annotatedSource :_NEXP_fact_1 "NEXP in P/poly iff NEXP = MA")
+AnnotationAssertion(Annotation(:reference "IKW01") fowl:tptp_annotation :NEXP "fof(nexp_in_p_poly_iff_nexp_eq_ma, axiom, ((isSubClassOf(:NEXP, :Pslashpoly)) <=> (isEqualTo(:NEXP, :MA)))).")
+
+
+# [KI02] show the following:
+# If P = RP, then NEXP is not computable by polynomial-size arithmetic circuits.
+AnnotationAssertion(Annotation(:reference "KI02") owl:annotatedSource :_NEXP_fact_2 "P = RP => NEXP not in SAC_poly")
+AnnotationAssertion(Annotation(:reference "KI02") fowl:tptp_annotation :NEXP "fof(p_eq_rp_implies_nexp_not_in_sac, axiom, ((isEqualTo(:P, :RP)) => (isNotSubClassOf(:NEXP, :SAC_poly)))).")
+
+
+# If P = BPP and if checking whether a Boolean circuit computes a function that is close to a low-degree polynomial over a finite field is in P, then NEXP is not in P/poly.
+AnnotationAssertion(Annotation(:reference "KI02") owl:annotatedSource :_NEXP_fact_3 "P = BPP and problem in P => NEXP not in P/poly")
+AnnotationAssertion(Annotation(:reference "KI02") fowl:tptp_annotation :NEXP "fof(bpp_and_problem_in_p_implies_nexp_not_in_pslashpoly, axiom, (((isEqualTo(:P, :BPP)) & (isMemberOf(:BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX, :P))) => (isNotSubClassOf(:NEXP, :Pslashpoly)))).")
+
+
+# If NEXP is in P/poly, then NEXP is in P[power]Perm.
+ObjectPropertyAssertion(:hasBase :P_power_Perm :P)
+ObjectPropertyAssertion(:hasPower :P_power_Perm :Perm)
+AnnotationAssertion(Annotation(:reference "KI02") owl:annotatedSource :_NEXP_fact_4 "NEXP in P/poly => NEXP in P[power]Perm")
+AnnotationAssertion(Annotation(:reference "KI02") fowl:tptp_annotation :NEXP "fof(nexp_in_pslashpoly_implies_nexp_in_p_power_perm, axiom, ((isSubClassOf(:NEXP, :Pslashpoly)) => (isSubClassOf(:NEXP, :P_power_Perm)))).")
+
+
+# Does not equal NP [SFM78].
+ObjectPropertyAssertion(
+    Annotation(:reference "SFM78")
+    :isStrictSubClassOf :NP :NEXP
+)
+
+# Does not equal EXP if and only if there is a sparse set in NP that is not in P.
+AnnotationAssertion(owl:annotatedSource :_NEXP_fact_5 "NEXP != EXP iff a sparse set is in NP [bslash][bslash] P")
+AnnotationAssertion(fowl:tptp_annotation :NEXP "fof(nexp_neq_exp_iff_sparse_in_np_not_p, axiom, ((not(isEqualTo(:NEXP, :EXP))) <=> (exists([S], (isMemberOf(S, :SPARSE) & isMemberOf(S, :NP) & not(isMemberOf(S, :P))))) )).")
+
+
+# There exists an oracle relative to which EXP = NEXP but still P does not equal NP [Dek76].
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasBase :EXP_power_DekkersOracle :EXP
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasPower :EXP_power_DekkersOracle :DekkersOracle
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasBase :NEXP_power_DekkersOracle :NEXP
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasPower :NEXP_power_DekkersOracle :DekkersOracle
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasBase :P_power_DekkersOracle :P
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasPower :P_power_DekkersOracle :DekkersOracle
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasBase :NP_power_DekkersOracle :NP
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :hasPower :NP_power_DekkersOracle :DekkersOracle
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    :isEqualTo :EXP_power_DekkersOracle :NEXP_power_DekkersOracle
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Dek76")
+    Annotation(rdfs:comment "P != NP is formalized as NP is not a subclass of P, which is how such oracle separations are constructed.")
+    :isNotSubClassOf :NP_power_DekkersOracle :P_power_DekkersOracle
+)
+
+
+# The theory of reals with addition (see EXPSPACE) is hard for NEXP [FR74].
+ObjectPropertyAssertion(
+    Annotation(:reference "FR74")
+    Annotation(rdfs:comment "see EXPSPACE")
+    :isHardFor :ThRA :NEXP
+)
+
+)

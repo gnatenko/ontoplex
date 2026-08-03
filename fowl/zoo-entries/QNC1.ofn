@@ -1,0 +1,66 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+    Declaration(Class(:QNC[power]1))
+    Declaration(Class(:QNC))
+    Declaration(Class(:NC[power]1))
+    Declaration(NamedIndividual(:Log))
+    Declaration(NamedIndividual(:PolyLog))
+    Declaration(ObjectProperty(:qDepth))
+
+    ############################
+    #   Property Declarations
+    ############################
+
+    SubObjectPropertyOf(:qDepth :definitionRelation)
+    FunctionalObjectProperty(:qDepth)
+    AsymmetricObjectProperty(:qDepth)
+    IrreflexiveObjectProperty(:qDepth)
+
+    ############################
+    #   Class and Individual Assertions
+    ############################
+
+    ClassAssertion(:QNC[power]1 :Class)
+    ClassAssertion(:QNC :Class)
+    ClassAssertion(:NC[power]1 :Class)
+    ClassAssertion(:Log :Bound)
+    ClassAssertion(:PolyLog :Bound)
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # Definition of QNC[power]1: Quantum NC with logarithmic depth.
+    ObjectPropertyAssertion(:qDepth :QNC[power]1 :Log)
+
+    # Implied definition of QNC from the text: Quantum NC with polylogarithmic depth.
+    ObjectPropertyAssertion(:qDepth :QNC :PolyLog)
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(:zoo/head :QNC[power]1 "QNC^1: Quantum NC^1")
+    AnnotationAssertion(:zoo/body :QNC[power]1 "Same as QNC, but logarithmic depth instead of polylogarithmic depth.
+At one point, this wiki incorrectly said that it was QNC but with exact answers instead of bounded error; this was probably someone's confusion with classes like QCMA_1 vs QCMA and QMA_1 vs QMA.
+In theory this could be QNC_1, but such a class does not seem to appear in the literature (yet)!
+In contrast to NC^1, it is not clear how to simulate QNC^1 on a quantum computer in which one qubit is initialized to a pure state, and the remaining qubits are in the maximally mixed state [ASV00].
+See also [MN02].")
+
+    AnnotationAssertion(rdfs:comment :QNC "The definition of QNC with polylogarithmic depth is inferred from the text's description of QNC[power]1 as having logarithmic depth 'instead of' polylogarithmic.")
+
+    AnnotationAssertion(rdfs:comment :QNC[power]1 "A past incorrect definition described QNC[power]1 as QNC with exact answers instead of bounded error, which was likely a confusion with other classes like QCMA_1 vs QCMA and QMA_1 vs QMA.")
+
+    AnnotationAssertion(rdfs:comment :QNC[power]1 "The name QNC_1 could theoretically be used, but this variant does not seem to appear in the literature yet.")
+
+    AnnotationAssertion(
+        Annotation(:reference "[ASV00]")
+        rdfs:comment :QNC[power]1 "In contrast to NC[power]1, it is not clear how to simulate QNC[power]1 on a quantum computer in which one qubit is initialized to a pure state, and the remaining qubits are in the maximally mixed state."
+    )
+
+    AnnotationAssertion(:reference :QNC[power]1 "[MN02]")
+)

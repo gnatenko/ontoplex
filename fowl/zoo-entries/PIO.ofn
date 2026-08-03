@@ -1,0 +1,30 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(ObjectProperty(:dTimeInOut))
+SubObjectPropertyOf(:dTimeInOut :definitionRelation)
+AnnotationAssertion(rdfs:comment :dTimeInOut "A defining relation for classes of function problems where the time complexity is bounded by a function of both input and output size. E.g., :dTimeInOut(:PIO, :Poly) means PIO is the class of function problems computable in time polynomial in the sum of input and output lengths.")
+
+Declaration(NamedIndividual(:PIO))
+ClassAssertion(:Class :PIO)
+AnnotationAssertion(rdfs:label :PIO "Polynomial Input Output")
+AnnotationAssertion(rdfs:comment :PIO "The class of function problems, f:{0,1}[power]n->{0,1}[power]m, such that f(x) is computable in time polynomial in n and m. Allows us to discuss whether a function is 'efficiently computable' or not, even if the output is too long to write down in polynomial time.")
+
+Declaration(NamedIndividual(:PINC))
+ClassAssertion(:Class :PINC)
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Yan81")
+    :dTimeInOut :PIO :Poly
+)
+
+ObjectPropertyAssertion(:isStrictSubClassOf :PINC :PIO)
+
+)

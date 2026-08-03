@@ -1,0 +1,77 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :UL/poly (:UL/poly)
+
+Declaration(NamedIndividual(:UL/poly))
+ClassAssertion(:Class :UL/poly)
+AnnotationAssertion(:zoo/head :UL/poly "UL/poly: Nonuniform UL")
+AnnotationAssertion(:zoo/body :UL/poly "Has the same relation to UL as P/poly does to P. Equals NL/poly [RA00]. (A corollary is that UL/poly is closed under complement). Note that in UL/poly, the witness must be unique even for bad advice. UL/mpoly (as in BQP/mpoly) is a more natural definition, but this is a moot distinction here because [RA00] show that they both equal NL/poly.")
+AnnotationAssertion(rdfs:comment :UL/poly "In UL/poly, the witness must be unique even for bad advice.")
+
+# Individual: :UL (:UL)
+
+Declaration(NamedIndividual(:UL))
+ClassAssertion(:Class :UL)
+
+# Individual: :NL/poly (:NL/poly)
+
+Declaration(NamedIndividual(:NL/poly))
+ClassAssertion(:Class :NL/poly)
+
+# Individual: :co-UL/poly (:co-UL/poly)
+
+Declaration(NamedIndividual(:co-UL/poly))
+ClassAssertion(:Class :co-UL/poly)
+
+# Individual: :UL/mpoly (:UL/mpoly)
+
+Declaration(NamedIndividual(:UL/mpoly))
+ClassAssertion(:Class :UL/mpoly)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# UL/poly extends UL by polynomial advice
+# "Has the same relation to UL as P/poly does to P."
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :UL/poly :UL)
+
+# UL/poly equals NL/poly
+# "Equals NL/poly [RA00]."
+ObjectPropertyAssertion(
+    Annotation(:reference "RA00")
+    :isEqualTo :UL/poly :NL/poly
+)
+
+# UL/poly is closed under complement
+# "(A corollary is that UL/poly is closed under complement)."
+ObjectPropertyAssertion(:isClassOfComplementsFor :co-UL/poly :UL/poly)
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This is a corollary of the fact that UL/poly = NL/poly and that NL/poly is closed under complement (since NL = coNL).")
+    :isEqualTo :UL/poly :co-UL/poly
+)
+
+# UL/mpoly also equals NL/poly
+# "UL/mpoly ... [RA00] show that they both equal NL/poly."
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "UL/mpoly is considered a more natural definition than UL/poly.")
+    Annotation(:reference "RA00")
+    :isEqualTo :UL/mpoly :NL/poly
+)
+
+# As a consequence of both UL/poly and UL/mpoly being equal to NL/poly, they are equal to each other.
+ObjectPropertyAssertion(:isEqualTo :UL/poly :UL/mpoly)
+
+)

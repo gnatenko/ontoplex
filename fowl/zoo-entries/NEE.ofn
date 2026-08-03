@@ -1,0 +1,62 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(<ontoplex>
+
+Declaration(NamedIndividual(:NEE))
+Declaration(NamedIndividual(:DoubleExp_LinearExp))
+Declaration(NamedIndividual(:NEEXP))
+Declaration(NamedIndividual(:MA_E))
+Declaration(NamedIndividual(:MA))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:coNEXP))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :NEE)
+ClassAssertion(:Class :NEEXP)
+ClassAssertion(:Class :MA_E)
+ClassAssertion(:Class :MA)
+ClassAssertion(:Class :NEXP)
+ClassAssertion(:Class :coNEXP)
+ClassAssertion(:Bound :DoubleExp_LinearExp)
+
+
+############################
+#   Property Assertions
+############################
+
+# Definition of NEE: NTIME(2[power]2O(n))
+ObjectPropertyAssertion(:nTime :NEE :DoubleExp_LinearExp)
+
+# NEE is contained in NEEXP
+ObjectPropertyAssertion(:isSubClassOf :NEE :NEEXP)
+
+# coNEXP is the class of complements for NEXP
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNEXP :NEXP)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :NEE "Nondeterministic EE")
+AnnotationAssertion(rdfs:comment :NEE "Nondeterministic double-exponential time with linear exponent (i.e. NTIME(2[power]2O(n))).")
+AnnotationAssertion(rdfs:comment :DoubleExp_LinearExp "The class of functions f(n) such that f(n) is in 2[power]{2[power]{O(n)}}, i.e. double-exponential with a linear exponent.")
+
+# If MA_E = NEE then MA = NEXP ∩ coNEXP [IKW01].
+# This is a conditional statement, which is not directly expressible in OWL's axiom system.
+# We formalise it using a TPTP annotation. The reference is attached to this specific fact.
+AnnotationAssertion(
+    Annotation(:reference "IKW01")
+    fowl:tptp_annotation :NEE "fof(ma_equals_nexp_conexp_if_ma_e_equals_nee, axiom, ( isEqualTo(MA_E, NEE) => ( ! [X] : ( isMemberOf(X, MA) <=> ( isMemberOf(X, NEXP) & isMemberOf(X, coNEXP) ) ) ) ))."
+)
+
+)

@@ -1,0 +1,55 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :DQC1
+
+Declaration(NamedIndividual(:DQC1))
+ClassAssertion(:Class :DQC1)
+AnnotationAssertion(rdfs:label :DQC1 "Deterministic Quantum Computing with 1 Clean Bit"@en)
+AnnotationAssertion(rdfs:comment :DQC1 "The class of problems solvable by a BQP machine in which a single qubit is initialized to the '0' state, and the remaining qubits are initialized to the maximally mixed state. We need to stipulate that there are no \"strong measurements\" -- intermediate measurements on which later operations are conditioned -- since otherwise we can do all of BQP by first initializing the computer to the all-0 state."@en)
+
+# Individual: :BQP
+
+Declaration(NamedIndividual(:BQP))
+ClassAssertion(:Class :BQP)
+AnnotationAssertion(rdfs:label :BQP "Bounded-Error Quantum Polynomial-Time"@en)
+
+# Individual: :ApproximateJonesPolynomialAtFifthRoot
+
+Declaration(NamedIndividual(:ApproximateJonesPolynomialAtFifthRoot))
+ClassAssertion(:Problem :ApproximateJonesPolynomialAtFifthRoot)
+AnnotationAssertion(rdfs:label :ApproximateJonesPolynomialAtFifthRoot "Approximating the Jones polynomial at a fifth root of unity for the trace closure of a braid"@en)
+
+
+############################
+#   Axioms
+############################
+
+# if DQC1 = BQP, something other than gate-by-gate simulation will be needed to show this.
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:reference "[ASV00]")
+    Annotation(rdfs:comment "It was shown that if DQC1 = BQP, something other than gate-by-gate simulation will be needed to show this.")
+    :isEqualTo :DQC1 :BQP
+)
+
+# Approximating the Jones polynomial ... is complete for DQC1.
+ObjectPropertyAssertion(
+    Annotation(:reference "[SJ08]")
+    :isMemberOf :ApproximateJonesPolynomialAtFifthRoot :DQC1
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[SJ08]")
+    :isHardFor :ApproximateJonesPolynomialAtFifthRoot :DQC1
+)
+
+)

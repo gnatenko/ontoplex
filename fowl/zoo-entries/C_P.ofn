@@ -1,0 +1,14 @@
+Declaration(NamedIndividual(:C_=P))
+ClassAssertion(:Class :C_=P)
+AnnotationAssertion(rdfs:label :C_=P "Exact-Counting Polynomial-Time")
+AnnotationAssertion(rdfs:comment :C_=P "The class of decision problems solvable by an NP machine such that the number of accepting paths exactly equals the number of rejecting paths, if and only if the answer is 'yes.'")
+
+Declaration(NamedIndividual(:coNQP))
+ClassAssertion(:Class :coNQP)
+
+Declaration(NamedIndividual(:NQP))
+ClassAssertion(:Class :NQP)
+
+ObjectPropertyAssertion(Annotation(:reference "[FGH+98]") :isEqualTo :C_=P :coNQP)
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNQP :NQP)

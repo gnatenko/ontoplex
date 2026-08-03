@@ -1,0 +1,21 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:LC[power]0))
+    Declaration(NamedIndividual(:WLC[power]0))
+    Declaration(NamedIndividual(:AC[power]0))
+
+    ClassAssertion(:Class :LC[power]0)
+    ClassAssertion(:Class :WLC[power]0)
+    ClassAssertion(:Class :AC[power]0)
+
+    AnnotationAssertion(rdfs:label :LC[power]0 "Unbounded Fanin Linear Size (gates) Constant-Depth Circuits"@en)
+    AnnotationAssertion(rdfs:comment :LC[power]0 "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a linear number of gates, constant depth and unbounded fanin."@en)
+    AnnotationAssertion(rdfs:comment :LC[power]0 "Not to be confused with WLC[power]0, which has a linear number of wires."@en)
+
+    ObjectPropertyAssertion(Annotation(:reference "CR96")
+        :isStrictSubClassOf :LC[power]0 :AC[power]0
+    )
+)

@@ -1,0 +1,114 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+AnnotationAssertion(:reference :P "[Edm65]")
+AnnotationAssertion(:reference :P "[Cob64]")
+AnnotationAssertion(:reference :P "[Rab60]")
+AnnotationAssertion(:comment :P "The class of decision problems solvable in polynomial time by a Turing machine.")
+AnnotationAssertion(:comment :P "P is the class of decision problems solvable by a (logspace) ''uniform'' family of polynomial-size Boolean circuits.")
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+ObjectPropertyAssertion(:dTime :P :Poly)
+
+Declaration(NamedIndividual(:FP))
+ClassAssertion(:Class :FP)
+ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+
+Declaration(NamedIndividual(:LinearProgramming))
+ClassAssertion(:Problem :LinearProgramming)
+ObjectPropertyAssertion(Annotation(:reference  "[Kha79]") :isMemberOf :LinearProgramming :P)
+
+
+Declaration(NamedIndividual(:MaxMatching))
+ClassAssertion(:Problem :MaxMatching)
+ObjectPropertyAssertion(Annotation(:reference "[Edm65]") :isMemberOf :MaxMatching :P)
+
+
+Declaration(NamedIndividual(:PrimalityTesting))
+ClassAssertion(:Problem :PrimalityTesting)
+ObjectPropertyAssertion(Annotation(:comment "Improved on a proof requiring an assumption of the generalized Riemann hypothesis [Mil76]") Annotation(:reference "[AKS02]") :isMemberOf :PrimalityTesting :P)
+
+
+
+Declaration(NamedIndividual(:CircuitEvaluation))
+ClassAssertion(:Problem :CircuitEvaluation)
+ObjectPropertyAssertion(:isMemberOf :CircuitEvaluation :P)
+ObjectPropertyAssertion(:isHardFor_wrtLogSpaceReductions :CircuitEvaluation :P)
+AnnotationAssertion(:comment :CircuitEvaluation "The canonical P-complete problem")
+
+Declaration(NamedIndividual(:L))
+ClassAssertion(:Class :L)
+ObjectPropertyAssertion(:isSubClassOf :L :P)
+
+Declaration(NamedIndividual(:NL))
+ClassAssertion(:Class :NL)
+ObjectPropertyAssertion(:isSubClassOf :NL :P)
+
+Declaration(NamedIndividual(:NC))
+ClassAssertion(:Class :NC)
+ObjectPropertyAssertion(:isSubClassOf :NC :P)
+
+Declaration(NamedIndividual(:SC))
+ClassAssertion(:Class :SC)
+ObjectPropertyAssertion(:isSubClassOf :SC :P)
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+ObjectPropertyAssertion(:isSubClassOf :P :NP)
+
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+ObjectPropertyAssertion(:extendsByBoundedProbability :BPP :P)
+
+Declaration(NamedIndividual(:BQP))
+ClassAssertion(:Class :BQP)
+ObjectPropertyAssertion(:extends :BQP :P)
+AnnotationAssertion(:comment :BQP "Generalization of P (Quantum)")
+
+Declaration(NamedIndividual(:P_poly))
+ClassAssertion(:Class :P_poly)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+
+Declaration(NamedIndividual(:mP))
+ClassAssertion(:Class :mP)
+AnnotationAssertion(:comment :mP "The monotone version of P")
+
+Declaration(NamedIndividual(:P_R))
+ClassAssertion(:Class :P_R)
+AnnotationAssertion(:comment :P_R "Version of P over the real number field")
+
+Declaration(NamedIndividual(:P_C))
+ClassAssertion(:Class :P_C)
+AnnotationAssertion(:comment :P_C "Version of P over the complex number field")
+
+Declaration(NamedIndividual(:FO_lfp))
+ClassAssertion(:Class :FO_lfp)
+ObjectPropertyAssertion(:isEqualTo :P :FO_lfp)
+
+Declaration(NamedIndividual(:FO_poly))
+ClassAssertion(:Class :FO_poly)
+ObjectPropertyAssertion(:isEqualTo :P :FO_poly)
+
+Declaration(NamedIndividual(:SO_Horn))
+ClassAssertion(:Class :SO_Horn)
+ObjectPropertyAssertion(:isEqualTo :P :SO_Horn)
+
+Declaration(NamedIndividual(:While_cons))
+ClassAssertion(:Class :While_cons)
+ObjectPropertyAssertion(:isEqualTo :P :While_cons)
+
+Declaration(NamedIndividual(:IP_log))
+ClassAssertion(:Class :IP_log)
+AnnotationAssertion(:comment :IP_log "Class computed by interactive protocols where the verifier runs in log space")
+AnnotationAssertion(:reference :IP_log "[GKR15]")
+# Not explicitly stated as equal in all contexts without clarification, but 'can be computed by' suggests inclusion or equality. 
+# "P can be computed by interactive protocols... (see L and BPL) [GKR15]" often implies P is contained in or equal to.
+# We will use an annotation for the relationship if no precise property fits, or assume definition context implies equality/containment.
+# Given "P can be computed by", it usually means P \subseteq Class.
+ObjectPropertyAssertion(:isSubClassOf :P :IP_log)
+)

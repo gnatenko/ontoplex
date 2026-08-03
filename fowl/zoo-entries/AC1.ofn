@@ -1,0 +1,58 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:AC[power]1))
+Declaration(NamedIndividual(:NL))
+Declaration(NamedIndividual(:NC[power]1))
+Declaration(NamedIndividual(:NC[power]2))
+Declaration(NamedIndividual(:DET))
+Declaration(NamedIndividual(:AC))
+
+ClassAssertion(:Class :AC[power]1)
+ClassAssertion(:Class :NL)
+ClassAssertion(:Class :NC[power]1)
+ClassAssertion(:Class :NC[power]2)
+ClassAssertion(:Class :DET)
+ClassAssertion(:Class :AC)
+
+AnnotationAssertion(rdfs:comment :AC[power]1 "Unbounded Fanin Log-Depth Circuits")
+AnnotationAssertion(rdfs:label :AC[power]1 "AC^1")
+AnnotationAssertion(:zoo/head :AC[power]1 "AC^1: Unbounded Fanin Log-Depth Circuits")
+AnnotationAssertion(:zoo/body :AC[power]1 "See AC for definition.\nContains NL (hence also NC^1).\nContained in NC^2.\nThe complexity class DET also obeys all these containment relationships, but no containment is known in either direction between AC^1 and DET.")
+
+# "See AC for definition."
+# This is formalised by creating a hierarchy for AC classes,
+# with AC[power]1 being on the first level and AC being the union of the hierarchy.
+Declaration(NamedIndividual(:_ac))
+ClassAssertion(:Hierarchy :_ac)
+AnnotationAssertion(rdfs:comment :_ac "The hierarchy of AC classes.")
+
+Declaration(NamedIndividual(:_ac_1))
+ClassAssertion(:LevelOfHierarchy :_ac_1)
+ObjectPropertyAssertion(:isLevelOf :_ac_1 :_ac)
+ObjectPropertyAssertion(:isOnLevel :AC[power]1 :_ac_1)
+
+ObjectPropertyAssertion(:isUnionOf :AC :_ac)
+
+# "Contains NL (hence also NC[power]1)."
+ObjectPropertyAssertion(:isSubClassOf :NL :AC[power]1)
+ObjectPropertyAssertion(:isSubClassOf :NC[power]1 :AC[power]1)
+# The "hence" implies the background knowledge that NC[power]1 is a subclass of NL.
+ObjectPropertyAssertion(:isSubClassOf :NC[power]1 :NL)
+
+# "Contained in NC[power]2."
+ObjectPropertyAssertion(:isSubClassOf :AC[power]1 :NC[power]2)
+
+# "The complexity class DET also obeys all these containment relationships"
+ObjectPropertyAssertion(:isSubClassOf :NL :DET)
+ObjectPropertyAssertion(:isSubClassOf :DET :NC[power]2)
+
+# "...but no containment is known in either direction between AC[power]1 and DET."
+# This is expressed by stating that the two inclusion relationships are open problems (conjectures).
+AnnotationAssertion(fowl:tptp_annotation :AC[power]1 "fof(ac1_in_det_conjecture, conjecture, ( isSubClassOf(ontoplex#AC[power]1, ontoplex#DET) )).")
+AnnotationAssertion(fowl:tptp_annotation :AC[power]1 "fof(det_in_ac1_conjecture, conjecture, ( isSubClassOf(ontoplex#DET, ontoplex#AC[power]1) )).")
+
+)

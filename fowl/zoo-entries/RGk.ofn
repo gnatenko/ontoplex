@@ -1,0 +1,69 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+
+Ontology(<ontoplex/rg_k>
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :RG (:RG)
+
+Declaration(NamedIndividual(:RG))
+ClassAssertion(:Class :RG)
+AnnotationAssertion(rdfs:comment :RG "The complexity class of problems solvable by a multi-prover refereed game system, where the number of rounds is polynomially bounded. It is a known fact that RG = IP = PSPACE.")
+
+# Individual: :RG_1 (:RG_1)
+
+Declaration(NamedIndividual(:RG_1))
+ClassAssertion(:Class :RG_1)
+AnnotationAssertion(rdfs:comment :RG_1 "An instance of the RG(k) family for k=1. See also :MA.")
+
+# Individual: :RG_2 (:RG_2)
+
+Declaration(NamedIndividual(:RG_2))
+ClassAssertion(:Class :RG_2)
+AnnotationAssertion(rdfs:comment :RG_2 "An instance of the RG(k) family for k=2.")
+
+# Individual: :RG_poly (:RG_poly)
+
+Declaration(NamedIndividual(:RG_poly))
+ClassAssertion(:Class :RG_poly)
+AnnotationAssertion(rdfs:comment :RG_poly "An instance of the RG(k) family where k is a polynomial-bounded function. By definition, this class is equal to RG.")
+
+# Individual: :PSPACE (:PSPACE)
+
+Declaration(NamedIndividual(:PSPACE))
+ClassAssertion(:Class :PSPACE)
+
+# Individual: :_RG_k_family (:_RG_k_family)
+
+Declaration(NamedIndividual(:_RG_k_family))
+ClassAssertion(:AbstractEntity :_RG_k_family)
+AnnotationAssertion(rdfs:label :_RG_k_family "RG(k): k-turn Refereed Games")
+AnnotationAssertion(:zoo/head :_RG_k_family "RG(k): k-turn Refereed Games")
+AnnotationAssertion(:zoo/body :_RG_k_family "Same as RG, except that now the verifier exchanges exactly k messages with each prover where k is a polynomial-bounded function of the input length.\nMessages are exchanged in parallel.\nBy definition, RG(poly) = RG.\nSee also RG(1) and RG(2).\nOther than trivial bounds, very little is known of RG(k) for intermediate values of k. For example, does RG(k) = PSPACE for each constant k\\geq 2?")
+AnnotationAssertion(rdfs:comment :_RG_k_family "Represents the family of classes RG(k). The definition is the same as for RG, with the exception that the verifier exchanges exactly k messages with each prover. Messages are exchanged in parallel. Other than trivial bounds, very little is known of RG(k) for intermediate values of k.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Object Property Assertion: :isEqualTo(:RG_poly, :RG)
+# By definition, RG(poly) = RG.
+
+ObjectPropertyAssertion(:isEqualTo :RG_poly :RG)
+
+# Object Property Assertion: :isEqualTo(:RG_2, :PSPACE)
+# This is an instance of the open question: does RG(k) = PSPACE for each constant k >= 2?
+
+ObjectPropertyAssertion(Annotation(fowl:tptp_annotation "fof(rg_k_pspace_conjecture, conjecture, ![K:$int]: ((K >= 2) => isEqualTo(rg_k(K), :PSPACE))).") Annotation(rdfs:comment "This is the k=2 instance of the open question: 'does RG(k) = PSPACE for each constant k >= 2?'. The TPTP annotation formalizes the general conjecture.") Annotation(:hypothesis "true") :isEqualTo :RG_2 :PSPACE)
+
+)

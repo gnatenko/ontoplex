@@ -1,0 +1,37 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:oplusSAC1))
+    Declaration(NamedIndividual(:SAC1))
+
+    ############################
+    #   Individual Axioms
+    ############################
+
+    # Declaration and definition of the class ⊕SAC[power]1.
+    ClassAssertion(:Class :oplusSAC1)
+    AnnotationAssertion(rdfs:label :oplusSAC1 "paritySAC^1")
+    AnnotationAssertion(:zoo/head :oplusSAC1 "paritySAC^1: AC^1 With Unbounded Parity Gates")
+    AnnotationAssertion(:comment :oplusSAC1 "The class of problems solvable by a nonuniform family of polynomial-size, polylog-depth circuits with unbounded-fanin XOR and bounded-fanin AND gates.")
+    AnnotationAssertion(:reference :oplusSAC1 "GW96")
+
+    # Declaration of the class SAC[power]1, which is related to ⊕SAC[power]1.
+    ClassAssertion(:Class :SAC1)
+
+    ############################
+    #   Property Assertions
+    ############################
+
+    # The name ⊕SAC[power]1 and its description suggest it is a parity version of SAC[power]1.
+    # The :isParityVersionOf relation is used to model this.
+    ObjectPropertyAssertion(:isParityVersionOf :oplusSAC1 :SAC1)
+
+    # The text states that "⊕SAC[power]1 contains SAC[power]1", which means SAC[power]1 is a subclass of ⊕SAC[power]1.
+    # This fact is annotated with its source.
+    ObjectPropertyAssertion(
+        Annotation(:reference "GW96")
+        :isSubClassOf :SAC1 :oplusSAC1
+    )
+)

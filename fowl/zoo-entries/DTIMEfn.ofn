@@ -1,0 +1,102 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Classes
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+Declaration(NamedIndividual(:E))
+ClassAssertion(:Class :E)
+Declaration(NamedIndividual(:EXP))
+ClassAssertion(:Class :EXP)
+Declaration(NamedIndividual(:DTime_n))
+ClassAssertion(:Class :DTime_n)
+Declaration(NamedIndividual(:NTime_n))
+ClassAssertion(:Class :NTime_n)
+Declaration(NamedIndividual(:P/poly))
+ClassAssertion(:Class :P/poly)
+
+# Problems (Oracles)
+Declaration(NamedIndividual(:PP_oracle))
+ClassAssertion(:Oracle :PP_oracle)
+AnnotationAssertion(rdfs:comment :PP_oracle "An oracle for the class PP, typically a PP-complete problem.")
+
+# Bounds
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:comment :Poly "The class of polynomial functions.")
+
+Declaration(NamedIndividual(:Lin))
+ClassAssertion(:Bound :Lin)
+AnnotationAssertion(rdfs:comment :Lin "The class of linear functions f(n) = c*n.")
+
+Declaration(NamedIndividual(:ExpLin))
+ClassAssertion(:Bound :ExpLin)
+AnnotationAssertion(rdfs:comment :ExpLin "The class of functions of the form 2[power](c*n) for a constant c > 0.")
+
+Declaration(NamedIndividual(:ExpPoly))
+ClassAssertion(:Bound :ExpPoly)
+AnnotationAssertion(rdfs:comment :ExpPoly "The class of functions of the form 2[power](p(n)) for a polynomial p.")
+
+# Abstract Entities for Theorems
+Declaration(NamedIndividual(:TimeHierarchyTheorem))
+ClassAssertion(:AbstractEntity :TimeHierarchyTheorem)
+
+Declaration(NamedIndividual(:DtimeDspaceInclusion))
+ClassAssertion(:AbstractEntity :DtimeDspaceInclusion)
+
+Declaration(NamedIndividual(:DtimeOracleNotInPPoly))
+ClassAssertion(:AbstractEntity :DtimeOracleNotInPPoly)
+
+
+############################
+#   Axioms
+############################
+
+# General definition of DTIME(f(n))
+# "The class of decision problems solvable by a Turing machine in time O(f(n)). Note that some authors choose to call this class TIME."
+AnnotationAssertion(rdfs:comment :dTime "DTIME(f(n)) is the class of decision problems solvable by a Turing machine in time O(f(n)). Some authors refer to DTIME as TIME.")
+
+
+# Time Hierarchy Theorem: For any constructible function f(n) greater than n, DTIME(f(n)) is strictly contained in DTIME(f(n) [bslash]log(f(n)) [bslash]log[bslash]log(f(n))) [HS65].
+AnnotationAssertion(:reference :TimeHierarchyTheorem "[HS65]")
+AnnotationAssertion(rdfs:comment :TimeHierarchyTheorem "Represents the Time Hierarchy Theorem. The TPTP annotation formalises that for any time-constructible function f(n) > n, DTIME(f(n)) is a strict subset of DTIME(g(n)), where g is f(n)*log(f(n))*log(log(f(n))). In the TPTP formula, dtime_class(F) represents the class DTIME with bound F, and time_hierarchy_successor(F) represents the function g defined from F.")
+AnnotationAssertion(fowl:tptp_annotation :TimeHierarchyTheorem "fof(time_hierarchy_theorem, axiom, (! [F] : ((is_time_constructible(F) & is_greater_than_n(F)) => isStrictSubClassOf(dtime_class(F), dtime_class(time_hierarchy_successor(F)))))).")
+
+
+# As a corollary, E != EXP.
+ObjectPropertyAssertion(:dTime :E :ExpLin)
+ObjectPropertyAssertion(:dTime :EXP :ExpPoly)
+ObjectPropertyAssertion(Annotation(rdfs:comment "This inequality is a corollary of the Time Hierarchy Theorem.") :isStrictSubClassOf :E :EXP)
+
+
+# For any space constructible f(n), DTIME(f(n)) is strictly contained in DSPACE(f(n)) [HPV77].
+AnnotationAssertion(:reference :DtimeDspaceInclusion "[HPV77]")
+AnnotationAssertion(rdfs:comment :DtimeDspaceInclusion "Represents the theorem that for any space-constructible f(n), DTIME(f(n)) is strictly contained in DSPACE(f(n)). In the TPTP formula, dtime_class(F) and dspace_class(F) represent DTIME and DSPACE with bound F respectively.")
+AnnotationAssertion(fowl:tptp_annotation :DtimeDspaceInclusion "fof(dtime_dspace_inclusion, axiom, (! [F] : (is_space_constructible(F) => isStrictSubClassOf(dtime_class(F), dspace_class(F))))).")
+
+
+# Also, DTIME(n) is strictly contained in NTIME(n) [PPS+83] (this result does not work for arbitrary f(n)).
+ObjectPropertyAssertion(:dTime :DTime_n :Lin)
+ObjectPropertyAssertion(:nTime :NTime_n :Lin)
+ObjectPropertyAssertion(
+    Annotation(:reference "[PPS+83]")
+    Annotation(rdfs:comment "This result does not work for arbitrary f(n).")
+    :isStrictSubClassOf :DTime_n :NTime_n
+)
+
+
+# For any constructible superpolynomial f(n), DTIME(f(n)) with PP oracle is not in P/poly (see [All96]).
+ObjectPropertyAssertion(:dTime :P :Poly)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P/poly :P)
+AnnotationAssertion(:reference :DtimeOracleNotInPPoly "[All96]")
+AnnotationAssertion(rdfs:comment :DtimeOracleNotInPPoly "Represents the theorem that for any constructible superpolynomial f(n), DTIME(f(n)) with a PP oracle is not contained in P/poly. In the TPTP formula, dtime_class_relativized(F, O) represents the class DTIME with bound F relativized to oracle O. The constants 'pp_oracle' and 'p_slash_poly' refer to the individuals :PP_oracle and :P/poly respectively.")
+AnnotationAssertion(fowl:tptp_annotation :DtimeOracleNotInPPoly "fof(dtime_oracle_not_in_p_poly, axiom, (! [F] : ((is_time_constructible(F) & is_superpolynomial(F)) => isNotSubClassOf(dtime_class_relativized(F, pp_oracle), p_slash_poly)))).")
+
+)

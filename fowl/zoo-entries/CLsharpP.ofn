@@ -1,0 +1,60 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:CL#P))
+    Declaration(NamedIndividual(:#P))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(
+        :Class :CL#P
+    )
+
+    AnnotationAssertion(
+        rdfs:label :CL#P "Cluster Sharp-P"
+    )
+
+    AnnotationAssertion(
+        Annotation(rdfs:comment "The class of #P function problems such that some underlying NP machine M witnessing membership in #P has \"clustered\" accepting paths. That is: There exists a polynomial p such that each computation path of M on each input x is exactly p(|x|) bits long. There is a length-respecting total order A having polynomial-time computable adjacency checks on the computation paths of M. The accepting paths of M on any input x are contiguous with respect to A.")
+        Annotation(:reference "[HHK+05]")
+        fowl:tptp_annotation :CL#P "fof(cl_sharp_p_definition, axiom,
+  ( 
+![F]:
+      ( is_member_of(F, cl_sharp_p)
+
+    <=> ( is_member_of(F, sharp_p)
+        & ( ?[M]:
+              ( is_nptm_for(M, F)
+              & ( ?[P]:
+                    ( is_polynomial(P)
+                    & ( 
+![X, PATH]:
+                          ( is_computation_path(PATH, M, X)
+
+                         => ( path_length(PATH) = apply(P, input_length(X)) ) ) ) ) )
+              & ( ?[A]:
+                    ( is_total_order_on_paths(A, M)
+                    & is_length_respecting(A)
+                    & has_poly_time_adjacency_check(A)
+                    & ( 
+![X]:
+                          ( is_contiguous(accepted_paths(M, X)
+, A) ) ) ) ) ) ) ) ) ))."
+    )
+
+    ClassAssertion(:Class :#P)
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[HHK+05]")
+        :isSubClassOf :CL#P :#P
+    )
+)

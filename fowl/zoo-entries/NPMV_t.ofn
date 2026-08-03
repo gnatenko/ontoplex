@@ -1,0 +1,26 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+
+Ontology(
+Declaration(NamedIndividual(:NPMV_t))
+Declaration(NamedIndividual(:NP))
+
+############################
+#   Individual: NPMV_t
+############################
+
+ClassAssertion(:Class :NPMV_t)
+AnnotationAssertion(rdfs:label :NPMV_t "NPMV_t")
+AnnotationAssertion(:zoo/head :NPMV_t "NPMV_t: NPMV Total")
+AnnotationAssertion(:zoo/body :NPMV_t "The class of all (possibly multivalued) NPMV functions that are total (that is, defined for every input).")
+AnnotationAssertion(rdfs:comment :NPMV_t "The class of all (possibly multivalued) NPMV functions that are total (that is, defined for every input).")
+
+# NPMV_t is the class of total, multi-valued functions computable by a non-deterministic polynomial-time Turing machine.
+# This is captured by the :isFunctionVersionOf relation to :NP.
+# The totality is implied by the use of :isFunctionVersionOf, analogous to the relationship between :FP and :P.
+ObjectPropertyAssertion(:isFunctionVersionOf :NPMV_t :NP)
+
+)

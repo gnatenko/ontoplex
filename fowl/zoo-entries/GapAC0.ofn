@@ -1,0 +1,56 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+Declaration(ObjectProperty(:isGapVersionOf))
+AnnotationAssertion(rdfs:comment :isGapVersionOf "Expresses the relation that is e.g. between GapP and [sharp]P, where the value of a function is the number of accepting paths minus the number of rejecting paths.")
+SubObjectPropertyOf(:isGapVersionOf :modifierRelation)
+FunctionalObjectProperty(:isGapVersionOf)
+AsymmetricObjectProperty(:isGapVersionOf)
+IrreflexiveObjectProperty(:isGapVersionOf)
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:GapAC[power]0))
+Declaration(NamedIndividual(:DiffAC[power]0))
+Declaration(NamedIndividual(:[sharp]AC[power]0))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :GapAC[power]0)
+ClassAssertion(:Class :DiffAC[power]0)
+ClassAssertion(:Class :[sharp]AC[power]0)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :GapAC[power]0 "The class of functions from {0,1}[power]n to integers computable by constant-depth, polynomial-size arithmetic circuits with addition and multiplication gates and the constants 0, 1, and -1. (The only difference from sharpAC[power]0 is the ability to subtract, using the constant -1.)")
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[ABL98]")
+    Annotation(:comment "This equality holds under logspace uniformity.")
+    :isEqualTo :GapAC[power]0 :DiffAC[power]0
+)
+
+ObjectPropertyAssertion(:isGapVersionOf :GapAC[power]0 :[sharp]AC[power]0)
+
+)

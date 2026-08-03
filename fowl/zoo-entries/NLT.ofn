@@ -1,0 +1,23 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:NLT))
+    AnnotationAssertion(rdfs:label :NLT "Nearly Linear Time")
+    AnnotationAssertion(rdfs:comment :NLT "Class of functions computable in nearly linear time n(log n)^O(1) on deterministic random access machines.")
+    ClassAssertion(:Class :NLT)
+
+    Declaration(NamedIndividual(:QL))
+    ClassAssertion(:Class :QL)
+
+    Declaration(NamedIndividual(:nLogPowConst))
+    AnnotationAssertion(rdfs:label :nLogPowConst "n(log n)^O(1)")
+    ClassAssertion(:Bound :nLogPowConst)
+
+    ObjectPropertyAssertion(Annotation(:reference "GS89"^^xsd:string) :dTime :NLT :nLogPowConst)
+
+    ObjectPropertyAssertion(:isEqualTo :NLT :QL)
+)

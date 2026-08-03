@@ -1,0 +1,89 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PZK))
+Declaration(NamedIndividual(:SZK))
+Declaration(NamedIndividual(:HVPZK))
+Declaration(NamedIndividual(:coPZK))
+Declaration(NamedIndividual(:NIPZK))
+Declaration(NamedIndividual(:coSBP))
+Declaration(NamedIndividual(:CZK))
+
+Declaration(ObjectProperty(:isPerfectVersionOf))
+SubObjectPropertyOf(:isPerfectVersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isPerfectVersionOf "Expresses the relation that is e.g. between :PZK and :SZK")
+AsymmetricObjectProperty(:isPerfectVersionOf)
+IrreflexiveObjectProperty(:isPerfectVersionOf)
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :PZK)
+ClassAssertion(:Class :SZK)
+ClassAssertion(:Class :HVPZK)
+ClassAssertion(:Class :coPZK)
+ClassAssertion(:Class :NIPZK)
+ClassAssertion(:Class :coSBP)
+ClassAssertion(:Class :CZK)
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:isSubClassOf :PZK :SZK)
+ObjectPropertyAssertion(:isSubClassOf :PZK :HVPZK)
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coPZK :PZK)
+
+ObjectPropertyAssertion(:isPerfectVersionOf :PZK :SZK)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :PZK "Same as SZK, but now the two distributions must be identical, not merely statistically close. The 'two distributions' are (1) the distribution over the verifier's view of his interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help. See also: CZK.")
+
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to SZK[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_szk_separation, axiom, ( ? [O] : ( v_is_a(O, :Oracle) & ? [RelPZK, RelSZK] : ( v_is_a(RelPZK, :Class.Relative) & v_is_a(RelSZK, :Class.Relative) & p_hasBase(RelPZK, :PZK) & p_hasPower(RelPZK, O) & p_hasBase(RelSZK, :SZK) & p_hasPower(RelSZK, O) & ( p_isNotSubClassOf(RelPZK, RelSZK) | p_isNotSubClassOf(RelSZK, RelPZK) ) ) ) ))."
+)
+
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to coPZK[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_copzk_separation, axiom, ( ? [O] : ( v_is_a(O, :Oracle) & ? [RelPZK, RelCoPZK] : ( v_is_a(RelPZK, :Class.Relative) & v_is_a(RelCoPZK, :Class.Relative) & p_hasBase(RelPZK, :PZK) & p_hasPower(RelPZK, O) & p_hasBase(RelCoPZK, :coPZK) & p_hasPower(RelCoPZK, O) & ( p_isNotSubClassOf(RelPZK, RelCoPZK) | p_isNotSubClassOf(RelCoPZK, RelPZK) ) ) ) ))."
+)
+
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to NIPZK[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_nipzk_separation, axiom, ( ? [O] : ( v_is_a(O, :Oracle) & ? [RelPZK, RelNIPZK] : ( v_is_a(RelPZK, :Class.Relative) & v_is_a(RelNIPZK, :Class.Relative) & p_hasBase(RelPZK, :PZK) & p_hasPower(RelPZK, O) & p_hasBase(RelNIPZK, :NIPZK) & p_hasPower(RelNIPZK, O) & ( p_isNotSubClassOf(RelPZK, RelNIPZK) | p_isNotSubClassOf(RelNIPZK, RelPZK) ) ) ) ))."
+)
+
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to coSBP[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_cosbp_separation, axiom, ( ? [O] : ( v_is_a(O, :Oracle) & ? [RelPZK, RelCoSBP] : ( v_is_a(RelPZK, :Class.Relative) & v_is_a(RelCoSBP, :Class.Relative) & p_hasBase(RelPZK, :PZK) & p_hasPower(RelPZK, O) & p_hasBase(RelCoSBP, :coSBP) & p_hasPower(RelCoSBP, O) & ( p_isNotSubClassOf(RelPZK, RelCoSBP) | p_isNotSubClassOf(RelCoSBP, RelPZK) ) ) ) ))."
+)
+
+)

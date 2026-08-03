@@ -1,0 +1,29 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:coSPARSE))
+    Declaration(NamedIndividual(:SPARSE))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :coSPARSE)
+    ClassAssertion(:Class :SPARSE)
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coSPARSE :SPARSE)
+
+    ############################
+    #   Annotation Assertions
+    ############################
+
+    AnnotationAssertion(:zoo/head :coSPARSE "coSPARSE: Complement of SPARSE")
+)

@@ -1,0 +1,27 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+Declaration(ObjectProperty(:isSelectiveVersionOf))
+AnnotationAssertion(rdfs:comment :isSelectiveVersionOf "Expresses that the source class is the selective version of the target class. This is analogous to the relationship between P-Sel and P.")
+SubObjectPropertyOf(:isSelectiveVersionOf :modifierRelation)
+AsymmetricObjectProperty(:isSelectiveVersionOf)
+IrreflexiveObjectProperty(:isSelectiveVersionOf)
+FunctionalObjectProperty(:isSelectiveVersionOf)
+
+Declaration(NamedIndividual(:NPMV-sel))
+AnnotationAssertion(rdfs:label :NPMV-sel "NPMV-sel")
+AnnotationAssertion(:comment :NPMV-sel "NPMV Selective. It has the same relation to NPMV as P-Sel does to P.")
+AnnotationAssertion(:reference :NPMV-sel "HHN+95")
+ClassAssertion(:Class :NPMV-sel)
+
+Declaration(NamedIndividual(:NPMV))
+ClassAssertion(:Class :NPMV)
+
+
+ObjectPropertyAssertion(
+    Annotation(:reference "HHN+95")
+    :isSelectiveVersionOf :NPMV-sel :NPMV
+)
+)

@@ -1,0 +1,57 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:delta-BPP))
+Declaration(NamedIndividual(:0-BPP))
+Declaration(NamedIndividual(:1/2-BPP))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:P))
+
+ClassAssertion(:Class :delta-BPP)
+ClassAssertion(:Class :0-BPP)
+ClassAssertion(:Class :1/2-BPP)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :P)
+
+AnnotationAssertion(:zoo/head :delta-BPP "[delta]-BPP: [delta]-Semi-Random BPP")
+AnnotationAssertion(:zoo/body :delta-BPP "Same as BPP, except that the random bit source is biased as follows.
+Each bit could depend on all the previous bits in arbitrarily complicated ways; the only promise is that the bit is 1 with probability in the range [[delta],1-[delta]], conditioned on all previous bits.
+So clearly 0-BPP = P and 1/2-BPP = BPP.
+It turns out that, for any [delta]>0, [delta]-BPP = BPP [VV85], [Zuc91].")
+AnnotationAssertion(rdfs:comment :delta-BPP "This individual represents the family of classes [delta]-BPP parameterized by delta in [0, 1/2].")
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This follows from the definition of [delta]-BPP. For delta=0, the probability for a bit being 1 is in [0,1]. A worst-case (adversarial) source can be deterministic, removing the power of randomness and collapsing the class to P.")
+    :isEqualTo :0-BPP :P
+)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This follows from the definition of [delta]-BPP. For delta=1/2, the probability for a bit being 1 is in [1/2, 1/2], i.e., exactly 1/2. This corresponds to the standard definition of BPP with an unbiased random source.")
+    :isEqualTo :1/2-BPP :BPP
+)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "Same as BPP, except that the random bit source is biased.")
+    :modifierRelation :delta-BPP :BPP
+)
+
+AnnotationAssertion(:reference :delta-BPP "[VV85]")
+AnnotationAssertion(:reference :delta-BPP "[Zuc91]")
+
+AnnotationAssertion(
+    Annotation(:reference "[VV85]")
+    Annotation(:reference "[Zuc91]")
+    Annotation(rdfs:comment "This axiom formalizes the main result that for any delta strictly between 0 and 1/2 (inclusive), the class [delta]-BPP is equal to BPP. This is not expressible directly in OWL as it involves quantification over a parameter of a class. A function `delta_bpp` is introduced in FOL to map a real number to a class.")
+    fowl:tptp_annotation :delta-BPP "fof(delta_bpp_is_bpp_for_positive_delta, axiom, ! [Delta:$real] : ( ( $greater(Delta,0) & $lesseq(Delta,0.5) ) => ( isEqualTo(delta_bpp(Delta), :BPP) ) ))."
+)
+
+AnnotationAssertion(
+    Annotation(rdfs:comment "These axioms define the specific named classes as instances of the parameterized family delta_bpp(Delta).")
+    fowl:tptp_annotation :delta-BPP "fof(def_of_0_bpp, axiom, ( :0-BPP = delta_bpp(0) )).
+fof(def_of_1_2_bpp, axiom, ( :1/2-BPP = delta_bpp(0.5) ))."
+)
+
+)

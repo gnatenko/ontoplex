@@ -1,0 +1,135 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(<ontoplex/sbp>
+
+    ############################
+    #   Named Individuals
+    ############################
+
+    # Classes
+    Declaration(NamedIndividual(:SBP))
+    Declaration(NamedIndividual(:MA))
+    Declaration(NamedIndividual(:WAPP))
+    Declaration(NamedIndividual(:existsBPP))
+    Declaration(NamedIndividual(:AM))
+    Declaration(NamedIndividual(:BPP_path))
+    Declaration(NamedIndividual(:Sigma_2_p))
+    Declaration(NamedIndividual(:sharpP))
+    Declaration(NamedIndividual(:FP))
+
+    # Problems
+    Declaration(NamedIndividual(:SAT))
+
+    # Hierarchies and Levels
+    Declaration(NamedIndividual(:_ph))
+    Declaration(NamedIndividual(:_ph_level_2))
+
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :SBP)
+    AnnotationAssertion(rdfs:comment :SBP "Small Bounded-Error Probability")
+    AnnotationAssertion(:zoo/head :SBP "SBP: Small Bounded-Error Probability")
+    AnnotationAssertion(
+        :zoo/body :SBP
+        "The class of decision problems for which the following holds.
+There exists a sharpP function f and an FP function g such that, for all inputs x,
+If the answer is \"yes\" then f(x) > g(x).
+If the answer is \"no\" then f(x) < g(x)/2."
+    )
+    AnnotationAssertion(
+        Annotation(:reference "[BGM02]")
+        fowl:tptp_annotation :SBP
+        "fof(sbp_definition, axiom, ( forall([L:$i], (is_member_of(L, sbp) <=> (exists([F:$i, G:$i], (is_function_in_class(F, sharp_p) & is_function_in_class(G, fp) & forall([X:$i], ((is_yes_instance(X,L) => (apply(F,X) > apply(G,X))) & (is_no_instance(X,L) => (product(2, apply(F,X)) < apply(G,X))))))))))))."
+    )
+
+    ClassAssertion(:Class :MA)
+    ClassAssertion(:Class :WAPP)
+    ClassAssertion(:Class :existsBPP)
+    ClassAssertion(:Class :AM)
+    ClassAssertion(:Class :BPP_path)
+    ClassAssertion(:Class :Sigma_2_p)
+    ClassAssertion(:Class :sharpP)
+    ClassAssertion(:Class :FP)
+
+    ClassAssertion(:Problem :SAT)
+
+    ClassAssertion(:Hierarchy :_ph)
+    ClassAssertion(:LevelOfHierarchy :_ph_level_2)
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # SBP contains MA, WAPP, and [exists]BPP. [BGM02]
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :MA :SBP
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :WAPP :SBP
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :existsBPP :SBP
+    )
+
+    # SBP is contained in AM and BPP_path. [BGM02]
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :SBP :AM
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :SBP :BPP_path
+    )
+
+    # There exists an oracle relative to which SBP is not contained in [Sigma]_2P. [BGM02]
+    AnnotationAssertion(
+        Annotation(:reference "[BGM02]")
+        Annotation(rdfs:comment "There exists an oracle O such that SBP[power]O is not a subset of Sigma_2_p[power]O.")
+        fowl:tptp_annotation :SBP
+        "fof(sbp_not_in_sigma2p_relativized, axiom, (exists [O:$i] : ( is_a(O, oracle) & is_not_subclass_of(relativize(sbp, O), relativize(sigma_2_p, O)) )))."
+    )
+    ObjectPropertyAssertion(:isFromHierarchy :Sigma_2_p :_ph)
+    ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
+    ObjectPropertyAssertion(:isOnLevel :Sigma_2_p :_ph_level_2)
+
+    # SBP is closed under union. [BGM02]
+    AnnotationAssertion(
+        Annotation(:reference "[BGM02]")
+        Annotation(rdfs:comment "For any two languages L1, L2 in SBP, their union L1 U L2 is also in SBP.")
+        fowl:tptp_annotation :SBP
+        "fof(sbp_closed_under_union, axiom, (forall([L1:$i, L2:$i], ((is_member_of(L1, sbp) & is_member_of(L2, sbp)) => is_member_of(union(L1,L2), sbp)))))."
+    )
+
+    # There exists an oracle relative to which SBP is not closed under intersection [GLM+15].
+    AnnotationAssertion(
+        Annotation(:reference "[GLM+15]")
+        Annotation(rdfs:comment "There exists an oracle O such that SBP[power]O is not closed under intersection.")
+        fowl:tptp_annotation :SBP
+        "fof(sbp_not_closed_under_intersection_relative, axiom, (exists [O:$i] : ( is_a(O, oracle) & exists [L1:$i, L2:$i] : ( is_member_of(L1, relativize(sbp, O)) & is_member_of(L2, relativize(sbp, O)) & ~is_member_of(intersection(L1, L2), relativize(sbp, O)) ) )))."
+    )
+
+    # If SAT can be solved by an NP-machine with sub-exponential number of accepting paths, then SBP = AM [Vol20]
+    ObjectPropertyAssertion(
+        Annotation(:hypothesis "true"^^xsd:boolean)
+        Annotation(:reference "[Vol20]")
+        Annotation(rdfs:comment "This equality holds under the hypothesis that SAT can be solved by an NP-machine with a sub-exponential number of accepting paths.")
+        :isEqualTo :SBP :AM
+    )
+    AnnotationAssertion(
+        Annotation(:hypothesis "true"^^xsd:boolean)
+        Annotation(:reference "[Vol20]")
+        fowl:tptp_annotation :SBP
+        "fof(conditional_sbp_eq_am, axiom, ( (sat_in_np_subexp_paths) => is_equal_to(sbp, am) ))."
+    )
+)

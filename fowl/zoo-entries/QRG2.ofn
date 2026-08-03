@@ -1,0 +1,66 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(<ontoplex>
+
+Declaration(ObjectProperty(:isQuantumVersionOf))
+SubObjectPropertyOf(:isQuantumVersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isQuantumVersionOf "Expresses the relation that is e.g. between :BQP and :BPP, or :QMA and :MA.")
+FunctionalObjectProperty(:isQuantumVersionOf)
+AsymmetricObjectProperty(:isQuantumVersionOf)
+IrreflexiveObjectProperty(:isQuantumVersionOf)
+
+Declaration(NamedIndividual(:QRG[2]))
+ClassAssertion(:Class :QRG[2])
+AnnotationAssertion(rdfs:label :QRG[2] "Two-turn (one-round) Quantum Refereed Games"@en)
+AnnotationAssertion(rdfs:comment :QRG[2] "Same as QRG, except that now the verifier can exchange only two messages with each prover. Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other."@en)
+AnnotationAssertion(rdfs:seeAlso :QRG[2] :QRG[k])
+AnnotationAssertion(:zoo/head :QRG[2] "QRG(2): Two-turn (one-round) Quantum Refereed Games")
+AnnotationAssertion(:zoo/body :QRG[2] "Same as QRG, except that now the verifier can exchange only two messages with each prover.
+Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other.
+QRG(2) is the quantum version of RG(2).
+See also QRG(k).
+QRG(2) trivially contains RG(2) (and hence PSPACE).
+QRG(2) is trivially contained in SQG (and hence PSPACE).
+Hence QRG(2) = RG(2) = PSPACE and finding optimal strategies for two-turn zero-sum quantum games is no harder than finding optimal strategies for two-turn zero-sum classical games.")
+
+Declaration(NamedIndividual(:QRG))
+ClassAssertion(:Class :QRG)
+
+Declaration(NamedIndividual(:QRG[k]))
+ClassAssertion(:Class :QRG[k])
+
+Declaration(NamedIndividual(:RG[2]))
+ClassAssertion(:Class :RG[2])
+
+Declaration(NamedIndividual(:SQG))
+ClassAssertion(:Class :SQG)
+
+Declaration(NamedIndividual(:PSPACE))
+ClassAssertion(:Class :PSPACE)
+
+
+ObjectPropertyAssertion(:isQuantumVersionOf :QRG[2] :RG[2])
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "The text states this inclusion is trivial and implies that QRG[2] contains PSPACE.")
+    :isSubClassOf :RG[2] :QRG[2]
+)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "The text states this inclusion is trivial and implies that QRG[2] is contained in PSPACE.")
+    :isSubClassOf :QRG[2] :SQG
+)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "A consequence of this equality is that finding optimal strategies for two-turn zero-sum quantum games is no harder than finding optimal strategies for two-turn zero-sum classical games.")
+    :isEqualTo :QRG[2] :PSPACE
+)
+
+ObjectPropertyAssertion(:isEqualTo :RG[2] :PSPACE)
+
+ObjectPropertyAssertion(:isEqualTo :QRG[2] :RG[2])
+
+)

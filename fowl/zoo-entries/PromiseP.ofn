@@ -1,0 +1,24 @@
+Prefix(:=<ontoplex/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+Declaration(NamedIndividual(:PromiseP))
+ClassAssertion(:Class :PromiseP)
+AnnotationAssertion(:zoo/head :PromiseP "PromiseP: Promise-Problem P")
+AnnotationAssertion(:zoo/body :PromiseP "The class of promise problems solvable by a P machine.")
+
+Declaration(ObjectProperty(:isPromiseVersionOf))
+AnnotationAssertion(rdfs:comment :isPromiseVersionOf "Expresses that the source class is the promise-problem equivalent of the target class (e.g. between :PromiseP and :P).")
+SubObjectPropertyOf(:isPromiseVersionOf :modifierRelation)
+FunctionalObjectProperty(:isPromiseVersionOf)
+AsymmetricObjectProperty(:isPromiseVersionOf)
+IrreflexiveObjectProperty(:isPromiseVersionOf)
+
+ObjectPropertyAssertion(:isPromiseVersionOf :PromiseP :P)
+
+)

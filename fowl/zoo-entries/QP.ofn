@@ -1,0 +1,30 @@
+Prefix(:=<ontoplex/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    ############################
+    #   Named Individuals
+    ############################
+
+    # Individual: :QP (:QP)
+    Declaration(NamedIndividual(:QP))
+    ClassAssertion(:Class :QP)
+    AnnotationAssertion(rdfs:label :QP "Quasipolynomial-Time")
+    AnnotationAssertion(:zoo/head :QP "QP: Quasipolynomial-Time")
+    AnnotationAssertion(:zoo/body :QP "Equals DTIME(2^polylog(n)).")
+    AnnotationAssertion(rdfs:comment :QP "The class of problems solvable in quasipolynomial time on a deterministic Turing machine.")
+
+    # Individual: :QuasiPoly (:QuasiPoly)
+    Declaration(NamedIndividual(:QuasiPoly))
+    ClassAssertion(:Bound :QuasiPoly)
+    AnnotationAssertion(rdfs:comment :QuasiPoly "The class of quasipolynomial functions, i.e., functions of the form 2[power]polylog(n) = 2[power]((log n)[power]O(1)).")
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # QP equals DTIME(2[power]polylog(n))
+    ObjectPropertyAssertion(:dTime :QP :QuasiPoly)
+
+)

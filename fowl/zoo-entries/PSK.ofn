@@ -1,0 +1,40 @@
+Prefix(: = <ontoplex/>)
+Prefix(fowl: = <https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl: = <http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs: = <http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml: = <http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd: = <http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:PSK))
+    AnnotationAssertion(:zoo/head :PSK "PSK: Polynomial Sink")
+    AnnotationAssertion(:zoo/body :PSK "Yeah, I'm told that's what the S and K stand for. Go figure.\nThe class of total function problems definable as follows: given a directed graph of indegree and outdegree at most 1, and given a source, find a sink.\nDefined in [Pap90].\nEquals PPADS.")
+    AnnotationAssertion(rdfs:label :PSK "Polynomial Sink")
+    AnnotationAssertion(rdfs:comment :PSK "Yeah, I'm told that's what the S and K stand for. Go figure.")
+    AnnotationAssertion(rdfs:comment :PSK "PSK is a class of total function problems. Its definition is based on the SINK problem.")
+    ClassAssertion(:Class :PSK)
+
+    Declaration(NamedIndividual(:PPADS))
+    ClassAssertion(:Class :PPADS)
+
+    Declaration(NamedIndividual(:SINK))
+    ClassAssertion(:Problem :SINK)
+    AnnotationAssertion(rdfs:label :SINK "Find a sink in a graph with indegree/outdegree at most 1")
+    AnnotationAssertion(rdfs:comment :SINK "The problem of, given a directed graph of indegree and outdegree at most 1 and a given source, finding the corresponding sink. Although this is a function problem, it is represented with the type :Problem for compatibility with the ontology.")
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Pap90]")
+        :isHardFor
+        :SINK
+        :PSK
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Pap90]")
+        :isMemberOf
+        :SINK
+        :PSK
+    )
+
+    ObjectPropertyAssertion(:isEqualTo :PSK :PPADS)
+)

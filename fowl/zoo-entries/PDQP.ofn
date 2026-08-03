@@ -1,0 +1,68 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PDQP))
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:SZK))
+Declaration(NamedIndividual(:GI))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:DQP))
+
+ClassAssertion(:Class :PDQP)
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Class :SZK)
+ClassAssertion(:Problem :GI)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :DQP)
+
+AnnotationAssertion(rdfs:label :PDQP "PDQP")
+AnnotationAssertion(rdfs:comment :PDQP "Product Dynamical Quantum Polynomial time")
+AnnotationAssertion(rdfs:label :GI "Graph Isomorphism")
+
+AnnotationAssertion(
+    Annotation(:reference "ABFL14")
+    rdfs:comment :PDQP "This class is a generalization of BQP where one is allowed to perform measuresments without collapsing the wavefunction."
+)
+AnnotationAssertion(rdfs:comment :PDQP "Unlike, BQP this is likely to be a not physically realizable class.")
+AnnotationAssertion(rdfs:comment :PDQP "PDQP can perform unordered searches faster than BQP.")
+AnnotationAssertion(rdfs:comment :PDQP "Compare DQP.")
+
+AnnotationAssertion(
+    fowl:tptp_annotation :PDQP "fof(bqp_neq_pdqp_relative, axiom, (? [O, BQP_O, PDQP_O] : ( is_a(O, :Oracle) & is_a(BQP_O, :Class.Relative) & prop(BQP_O, :hasBase, :BQP) & prop(BQP_O, :hasPower, O) & is_a(PDQP_O, :Class.Relative) & prop(PDQP_O, :hasBase, :PDQP) & prop(PDQP_O, :hasPower, O) & ( prop(BQP_O, :isNotSubClassOf, PDQP_O) | prop(PDQP_O, :isNotSubClassOf, BQP_O) ) )))."
+)
+AnnotationAssertion(
+    :comment :PDQP "There is an oracle relative to which BQP is not equal to PDQP."
+)
+
+AnnotationAssertion(
+    fowl:tptp_annotation :PDQP "fof(np_not_in_pdqp_relative, axiom, (? [O, NP_O, PDQP_O] : ( is_a(O, :Oracle) & is_a(NP_O, :Class.Relative) & prop(NP_O, :hasBase, :NP) & prop(NP_O, :hasPower, O) & is_a(PDQP_O, :Class.Relative) & prop(PDQP_O, :hasBase, :PDQP) & prop(PDQP_O, :hasPower, O) & prop(NP_O, :isNotSubClassOf, PDQP_O) )))."
+)
+AnnotationAssertion(
+    :comment :PDQP "There is an oracle relative to which NP is not contained in PDQP."
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "ABFL14")
+    Annotation(rdfs:comment "This class is a generalization of BQP where one is allowed to perform measuresments without collapsing the wavefunction.")
+    :isSubClassOf :BQP :PDQP
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "ABFL14")
+    :isSubClassOf :SZK :PDQP
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "ABFL14")
+    :isMemberOf :GI :PDQP
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "ABFL14")
+    :isMemberOf :GI :SZK
+)
+
+)

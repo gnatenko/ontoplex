@@ -1,0 +1,77 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:betaFOLL))
+    Declaration(NamedIndividual(:beta_kFOLL))
+    Declaration(NamedIndividual(:beta_2FOLL))
+    Declaration(NamedIndividual(:NFOLL_logk_n))
+    Declaration(NamedIndividual(:NFOLL_log_2_n))
+    Declaration(NamedIndividual(:beta_kFOLL_loglogn_c))
+    Declaration(NamedIndividual(:QuasigroupIsomorphism))
+    Declaration(NamedIndividual(:Parity))
+    Declaration(NamedIndividual(:GraphIsomorphism))
+    Declaration(NamedIndividual(:_betaFOLL_hierarchy))
+    Declaration(ObjectProperty(:isReducibleTo_inAC0_manyone))
+
+    ClassAssertion(:Class :betaFOLL)
+    ClassAssertion(:Class :beta_kFOLL)
+    ClassAssertion(:Class :beta_2FOLL)
+    ClassAssertion(:Class :NFOLL_logk_n)
+    ClassAssertion(:Class :NFOLL_log_2_n)
+    ClassAssertion(:Problem :QuasigroupIsomorphism)
+    ClassAssertion(:Problem :Parity)
+    ClassAssertion(:Problem :GraphIsomorphism)
+    ClassAssertion(:Hierarchy :_betaFOLL_hierarchy)
+
+    # Definition of [beta]_kFOLL from the text.
+    AnnotationAssertion(rdfs:comment :beta_kFOLL "[beta]_kFOLL is the class of decision problems solvable by a uniform family of polynomial-sized FOLL circuits that accept O(log[power]k n) nondeterministic input bits, with the same acceptance mechanism as FOLL.")
+
+    # Definition of the new reduction type.
+    SubObjectPropertyOf(:isReducibleTo_inAC0_manyone :isReducibleTo)
+    AnnotationAssertion(rdfs:comment :isReducibleTo_inAC0_manyone "Represents many-to-one AC[power]0-computable reductions.")
+
+    # [beta]FOLL is the union of [beta]_kFOLL over all constant k.
+    ObjectPropertyAssertion(:isUnionOf :betaFOLL :_betaFOLL_hierarchy)
+
+    # [beta]_2FOLL is one of the classes in the [beta]FOLL hierarchy.
+    ObjectPropertyAssertion(:isFromHierarchy :beta_2FOLL :_betaFOLL_hierarchy)
+
+    # We note that [beta]_kFOLL = NFOLL(log[power]k n).
+    # The notion of a non-deterministic NC circuit was introduced in [Wol94]; see NNC(f(n)).
+    ObjectPropertyAssertion(
+        Annotation(:reference "Wol94")
+        Annotation(rdfs:comment "The equality is from the text. The reference [Wol94] is for the related notion of a non-deterministic NC circuit, mentioned as context in the source text.")
+        :isEqualTo :beta_kFOLL :NFOLL_logk_n
+    )
+    ObjectPropertyAssertion(:isEqualTo :beta_2FOLL :NFOLL_log_2_n)
+
+    # Chattopadhyay, Torán, and Wagner [CTW13] showed that [beta]_2FOLL contains
+    # Quasigroup Isomorphism when the inputs are given by their multiplication tables.
+    ObjectPropertyAssertion(
+        Annotation(:reference "CTW13")
+        Annotation(:comment "The problem instance for Quasigroup Isomorphism is specified as being given by its multiplication table.")
+        :isMemberOf :QuasigroupIsomorphism :beta_2FOLL
+    )
+
+    # Additionally, Chattopadhyay, Torán, and Wagner [CTW13] showed that
+    # [beta]_kFO((log log n)[power]c) cannot compute Parity for any constants c and k.
+    # This negative statement is attached as an annotation to the class assertion.
+    AnnotationAssertion(
+        Annotation(:reference "CTW13")
+        Annotation(rdfs:comment "States that the problem Parity is not a member of the class [beta]_kFO((log log n)[power]c) for any constants c and k.")
+        fowl:tptp_annotation :betaFOLL "not isMemberOf(Parity, beta_kFOLL_loglogn_c)"
+    )
+    ClassAssertion(:Class :beta_kFOLL_loglogn_c)
+
+    # As a consequence, this rules out many-to-one AC[power]0-computable reduction
+    # from Graph Isomorphism to Quasigroup Isomorphism.
+    # This negative statement is attached as an annotation to a relevant problem assertion.
+    AnnotationAssertion(
+        Annotation(:reference "CTW13")
+        Annotation(rdfs:comment "States that Graph Isomorphism is not reducible to Quasigroup Isomorphism via many-to-one AC[power]0 reductions. This is a consequence of the fact that Parity is not in [beta]_kFO((log log n)[power]c).")
+        fowl:tptp_annotation :GraphIsomorphism "not isReducibleTo_inAC0_manyone(GraphIsomorphism, QuasigroupIsomorphism)"
+    )
+    ClassAssertion(:Problem :GraphIsomorphism)
+)

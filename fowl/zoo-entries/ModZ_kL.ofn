@@ -1,0 +1,33 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:ModZkL))
+    Declaration(NamedIndividual(:LogFewNL))
+    Declaration(NamedIndividual(:ModkL))
+    Declaration(NamedIndividual(:NL))
+
+    ClassAssertion(:Class :ModZkL)
+    ClassAssertion(:Class :LogFewNL)
+    ClassAssertion(:Class :ModkL)
+    ClassAssertion(:Class :NL)
+
+    AnnotationAssertion(rdfs:label :ModZkL "ModZ_kL")
+    AnnotationAssertion(rdfs:label :ModZkL "Restricted Mod_kL")
+    AnnotationAssertion(rdfs:comment :ModZkL "The class of decision problems solvable by a nondeterministic logspace Turing machine, such that if the answer is 'yes,' then the number of accepting paths is not congruent to 0 mod k, and if the answer is 'no,' then there are no accepting paths. The parameter k is an integer greater than 1.")
+
+    Declaration(ObjectProperty(:isModZVersionOf))
+    SubObjectPropertyOf(:isModZVersionOf :modifierRelation)
+    AnnotationAssertion(rdfs:comment :isModZVersionOf "Expresses that the source class is a 'zero-sided error' mod-counting version of the target class. For 'yes' instances, the number of accepting paths is non-zero modulo k; for 'no' instances, the number of accepting paths is exactly zero. For example, the relation between :ModZkL and :NL.")
+
+    ObjectPropertyAssertion(Annotation(:reference "[BDH+92]") :isModZVersionOf :ModZkL :NL)
+
+    ObjectPropertyAssertion(:isSubClassOf :ModZkL :ModkL)
+    ObjectPropertyAssertion(:isSubClassOf :ModZkL :NL)
+
+    ObjectPropertyAssertion(Annotation(:reference "[BDH+92]") :isSubClassOf :LogFewNL :ModZkL)
+    ObjectPropertyAssertion(Annotation(fowl:tptp_annotation "fof(logfewnl_in_modzkl, axiom, ( ![K: $int]: (($greatereq(K, 2) ) => is_subclass_of(log_few_nl, mod_z_l(K))))).") :isSubClassOf :LogFewNL :ModZkL)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "This relation holds for any integer k > 1.") :isSubClassOf :LogFewNL :ModZkL)
+)

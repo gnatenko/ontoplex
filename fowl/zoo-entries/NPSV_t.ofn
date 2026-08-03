@@ -1,0 +1,24 @@
+Declaration(ObjectProperty(:isTotalVersionOf))
+AnnotationAssertion(rdfs:comment :isTotalVersionOf "Expresses that the source class is the subset of the target (function) class containing only total functions.")
+SubObjectPropertyOf(:isTotalVersionOf :modifierRelation)
+FunctionalObjectProperty(:isTotalVersionOf)
+AsymmetricObjectProperty(:isTotalVersionOf)
+IrreflexiveObjectProperty(:isTotalVersionOf)
+
+Declaration(NamedIndividual(:NPSV_t))
+Declaration(NamedIndividual(:NPMV_t))
+Declaration(NamedIndividual(:NPSV))
+
+ClassAssertion(:Class :NPSV_t)
+AnnotationAssertion(rdfs:label :NPSV_t "NPSV Total"^^xsd:string)
+AnnotationAssertion(rdfs:comment :NPSV_t "The class of all NPSV functions that are total (that is, defined on every input)."^^xsd:string)
+
+ClassAssertion(:Class :NPMV_t)
+
+ClassAssertion(:Class :NPSV)
+AnnotationAssertion(rdfs:comment :NPSV "The class of (possibly partial) single-valued functions computable by nondeterministic polynomial-time Turing machines."^^xsd:string)
+
+
+ObjectPropertyAssertion(:isTotalVersionOf :NPSV_t :NPSV)
+
+ObjectPropertyAssertion(:isSubClassOf :NPSV_t :NPMV_t)

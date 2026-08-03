@@ -1,0 +1,97 @@
+Prefix(:=<ontoplex/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    ############################
+    # Individuals
+    ############################
+
+    Declaration(NamedIndividual(:A_0PP))
+    ClassAssertion(:Class :A_0PP)
+    AnnotationAssertion(:zoo/head :A_0PP "A_0PP: One-Sided Analog of AWPP")
+    AnnotationAssertion(:zoo/body :A_0PP "Same as SBP, except that f is a nonnegative-valued GapP function rather than a sharpP function. Defined in [Vya03], where the following was also shown: A_0PP contains QMA, AWPP, and coC_=P. A_0PP is contained in PP. If A_0PP = PP then PH is contained in PP. Kuperberg ([Kup09]) showed that A_0PP = SBQP.")
+
+
+    Declaration(NamedIndividual(:AWPP))
+    ClassAssertion(:Class :AWPP)
+
+    Declaration(NamedIndividual(:C_[equals]P))
+    ClassAssertion(:Class :C_[equals]P)
+
+    Declaration(NamedIndividual(:GapP))
+    ClassAssertion(:Class :GapP)
+
+    Declaration(NamedIndividual(:PH))
+    ClassAssertion(:Class :PH)
+
+    Declaration(NamedIndividual(:PP))
+    ClassAssertion(:Class :PP)
+
+    Declaration(NamedIndividual(:QMA))
+    ClassAssertion(:Class :QMA)
+
+    Declaration(NamedIndividual(:SBQP))
+    ClassAssertion(:Class :SBQP)
+
+    Declaration(NamedIndividual(:SBP))
+    ClassAssertion(:Class :SBP)
+
+    Declaration(NamedIndividual(:coC_[equals]P))
+    ClassAssertion(:Class :coC_[equals]P)
+
+    Declaration(NamedIndividual(:sharpP))
+    ClassAssertion(:Class :sharpP)
+
+    ############################
+    # Axioms
+    ############################
+
+    AnnotationAssertion(
+        Annotation(:reference "Vya03")
+        :comment
+        :A_0PP
+        "A_0PP is defined as a variant of SBP, where the function f is a nonnegative-valued GapP function rather than a sharpP function."
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Vya03")
+        :isSubClassOf :QMA :A_0PP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Vya03")
+        :isSubClassOf :AWPP :A_0PP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Vya03")
+        :isSubClassOf :coC_[equals]P :A_0PP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Vya03")
+        :isSubClassOf :A_0PP :PP
+    )
+
+    AnnotationAssertion(
+        Annotation(:reference "Vya03")
+        Annotation(
+            fowl:tptp_annotation
+            "fof(a0pp_eq_pp_implies_ph_in_pp, axiom, ( ontoplex_isEqualTo(ontoplex_A_0PP, ontoplex_PP) => ontoplex_isSubClassOf(ontoplex_PH, ontoplex_PP) ))."
+        )
+        :comment
+        :A_0PP
+        "It was shown in [Vya03] that if A_0PP = PP, then PH is contained in PP."
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Kup09")
+        :isEqualTo :A_0PP :SBQP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "This relation is inferred from the 'co' prefix in the class name.")
+        :isClassOfComplementsFor :coC_[equals]P :C_[equals]P
+    )
+)
