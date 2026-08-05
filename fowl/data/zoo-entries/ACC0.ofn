@@ -1,0 +1,101 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:4-PBP))
+Declaration(NamedIndividual(:NTIME_2_pow_n))
+Declaration(NamedIndividual(:Exp))
+Declaration(NamedIndividual(<https://ontoplex.org/ACC0/poly>))
+Declaration(NamedIndividual(:E_NP))
+Declaration(NamedIndividual(:E))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:SAT))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class <https://ontoplex.org/ACC^0>)
+ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+ClassAssertion(:Class :4-PBP)
+ClassAssertion(:Class :NTIME_2_pow_n)
+ClassAssertion(:Bound :Exp)
+ClassAssertion(:Class <https://ontoplex.org/ACC0/poly>)
+ClassAssertion(:Class.Relative :E_NP)
+ClassAssertion(:Class :E)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Oracle :SAT)
+
+
+############################
+#   Annotations on Individuals
+############################
+
+AnnotationAssertion(:comment <https://ontoplex.org/ACC^0> "ACC[power]0 is the class of problems solvable by constant-depth, polynomial-size circuits with AND, OR, NOT, and MOD_m gates for arbitrary m.")
+AnnotationAssertion(:comment <https://ontoplex.org/ACC^0> "Same as AC[power]0[m], but now the constant-depth circuit can contain MOD m gates for any m.")
+AnnotationAssertion(Annotation(:reference "All96") :comment <https://ontoplex.org/ACC^0> "There is no good evidence for the existence of cryptographically secure functions in ACC[power]0.")
+AnnotationAssertion(:comment <https://ontoplex.org/ACC^0> "See also: QACC[power]0 and CC[power]0.")
+
+AnnotationAssertion(:comment :NTIME_2_pow_n "The class of problems solvable in nondeterministic time O(2[power]n).")
+AnnotationAssertion(:comment :Exp "The class of functions f(n) that are O(2[power]p(n)) for some polynomial p. Used here to represent the bound for NTIME[2[power]n].")
+AnnotationAssertion(:comment <https://ontoplex.org/ACC0/poly> "Non-uniform ACC[power]0 with polynomial-size advice.")
+AnnotationAssertion(:comment :E_NP "The class E with an NP oracle.")
+AnnotationAssertion(:comment :SAT "The Boolean satisfiability problem, used as a canonical oracle for the class NP.")
+
+
+############################
+#   Property Assertions
+############################
+
+# Definition of NTIME[2[power]n]
+ObjectPropertyAssertion(:nTime :NTIME_2_pow_n :Exp)
+
+# Definition of ACC[power]0/poly
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/ACC0/poly> <https://ontoplex.org/ACC^0>)
+
+# Definition of E[power]NP
+ObjectPropertyAssertion(:hasBase :E_NP :E)
+ObjectPropertyAssertion(:hasPower :E_NP :SAT)
+
+# ACC[power]0 is contained in TC[power]0.
+ObjectPropertyAssertion(
+    Annotation(:reference "Yao90")
+    Annotation(:comment "ACC[power]0 can be simulated by depth-3 threshold circuits of quasipolynomial size.")
+    :isSubClassOf <https://ontoplex.org/ACC^0> <https://ontoplex.org/TC^0>
+)
+
+# ACC[power]0 contains 4-PBP.
+ObjectPropertyAssertion(
+    Annotation(:reference "BT88")
+    :isSubClassOf :4-PBP <https://ontoplex.org/ACC^0>
+)
+
+# Lower Bound: NTIMES[2[power]n] is not in non-uniform ACC[power]0 with polynomial size circuits.
+ObjectPropertyAssertion(
+    Annotation(:reference "Wil11")
+    Annotation(:comment "This is one of the only two known nontrivial lower bounds against ACC[power]0.")
+    :isNotSubClassOf :NTIME_2_pow_n <https://ontoplex.org/ACC0/poly>
+)
+
+# Lower Bound: E[power]NP is not in ACC[power]0.
+ObjectPropertyAssertion(
+    Annotation(:reference "Wil11")
+    Annotation(:comment "The text states 'no ACC[power]0 circuit of size 2[power]nO(1) for E[power]NP'. This implies E[power]NP is not in ACC[power]0, as ACC[power]0 is defined with polynomial-size circuits. This is one of the only two known nontrivial lower bounds against ACC[power]0.")
+    :isNotSubClassOf :E_NP <https://ontoplex.org/ACC^0>
+)
+
+)

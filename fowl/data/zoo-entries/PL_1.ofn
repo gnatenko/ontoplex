@@ -1,0 +1,41 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PL_1))
+Declaration(NamedIndividual(:PT_1))
+
+############################
+#   Individual: PL_1
+############################
+
+ClassAssertion(:Class :PL_1)
+
+# The name/title of the class from the text header.
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PL_1 "PL_1: Polynomially-Bounded L_1 Spectral Norm")
+
+# The definition of the class.
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL_1 "The class of Boolean functions f:{-1,1}^n->{-1,1} such that the sum of absolute values of Fourier coefficients of f is bounded by a polynomial in n.")
+
+# Reference for the definition of the class.
+AnnotationAssertion(:reference :PL_1 "[BS90]")
+
+
+############################
+#   Individual: PT_1
+############################
+
+ClassAssertion(:Class :PT_1)
+
+
+############################
+#   Axioms
+############################
+
+# It was shown in [BS90] that PL_1 is a strict subclass of PT_1.
+ObjectPropertyAssertion(Annotation(:reference "[BS90]") :isStrictSubClassOf :PL_1 :PT_1)
+
+)

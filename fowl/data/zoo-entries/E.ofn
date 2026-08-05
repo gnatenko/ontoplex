@@ -1,0 +1,169 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    Declaration(NamedIndividual(:E))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:PSPACE))
+    Declaration(NamedIndividual(:EXP))
+    Declaration(NamedIndividual(:BPP))
+    Declaration(NamedIndividual(:NE))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:FE))
+    Declaration(NamedIndividual(:ExpLin))
+    Declaration(NamedIndividual(:_oracle_E_in_NP))
+    Declaration(NamedIndividual(<https://ontoplex.org/E^oracle_E_in_NP>))
+    Declaration(NamedIndividual(<https://ontoplex.org/NP^oracle_E_in_NP>))
+    Declaration(NamedIndividual(:_oracle_PSPACE_in_E))
+    Declaration(NamedIndividual(<https://ontoplex.org/PSPACE^oracle_PSPACE_in_E>))
+    Declaration(NamedIndividual(<https://ontoplex.org/E^oracle_PSPACE_in_E>))
+    Declaration(NamedIndividual(:_prob_E_complete_Turing_not_tt))
+    Declaration(NamedIndividual(:_fact_BPP_hard_measure_in_E))
+    Declaration(NamedIndividual(:_implication_measure_bpp_exp))
+    Declaration(NamedIndividual(:_oracle_IT89))
+    Declaration(NamedIndividual(<https://ontoplex.org/E^oracle_IT89>))
+    Declaration(NamedIndividual(<https://ontoplex.org/NE^oracle_IT89>))
+    Declaration(NamedIndividual(:_decision_prob_IT89))
+    Declaration(NamedIndividual(:_search_prob_IT89))
+    Declaration(NamedIndividual(<https://ontoplex.org/FE^oracle_IT89>))
+
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+
+    ClassAssertion(:Class :E)
+    AnnotationAssertion(rdfs:label :E "E")
+    AnnotationAssertion(rdfs:comment :E "The complexity class of problems solvable in Exponential Time with a Linear Exponent.")
+
+    ClassAssertion(:Class :NP)
+    ClassAssertion(:Class :PSPACE)
+    ClassAssertion(:Class :EXP)
+    ClassAssertion(:Class :BPP)
+    ClassAssertion(:Class :NE)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class :FE)
+
+    ClassAssertion(:Bound :ExpLin)
+    AnnotationAssertion(rdfs:comment :ExpLin "The class of functions 2[power]O(n), i.e., exponential with a linear exponent.")
+    ObjectPropertyAssertion(:dTime :E :ExpLin)
+
+    
+    
+
+    ClassAssertion(:Oracle :_oracle_E_in_NP)
+    AnnotationAssertion(rdfs:comment :_oracle_E_in_NP "An oracle A such that E[power]A is a subclass of NP[power]A. (See ZPP).")
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/E^oracle_E_in_NP>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/E^oracle_E_in_NP> :E)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/E^oracle_E_in_NP> :_oracle_E_in_NP)
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/NP^oracle_E_in_NP>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP^oracle_E_in_NP> :NP)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP^oracle_E_in_NP> :_oracle_E_in_NP)
+
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/E^oracle_E_in_NP> <https://ontoplex.org/NP^oracle_E_in_NP>)
+
+    ClassAssertion(:Oracle :_oracle_PSPACE_in_E)
+    AnnotationAssertion(rdfs:comment :_oracle_PSPACE_in_E "An oracle B such that PSPACE[power]B is a subclass of E[power]B. This oracle equates PSPACE with P.")
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/PSPACE^oracle_PSPACE_in_E>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PSPACE^oracle_PSPACE_in_E> :PSPACE)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PSPACE^oracle_PSPACE_in_E> :_oracle_PSPACE_in_E)
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/E^oracle_PSPACE_in_E>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/E^oracle_PSPACE_in_E> :E)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/E^oracle_PSPACE_in_E> :_oracle_PSPACE_in_E)
+
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/PSPACE^oracle_PSPACE_in_E> <https://ontoplex.org/E^oracle_PSPACE_in_E>)
+
+    ClassAssertion(:Problem :_prob_E_complete_Turing_not_tt)
+    AnnotationAssertion(rdfs:comment :_prob_E_complete_Turing_not_tt "A problem that is complete for E under polynomial-time Turing reductions but not under polynomial-time truth-table reductions.")
+    AnnotationAssertion(:reference :_prob_E_complete_Turing_not_tt "[Wat87]")
+
+    ObjectPropertyAssertion(Annotation(:reference "[Wat87]") :isMemberOf :_prob_E_complete_Turing_not_tt :E)
+    ObjectPropertyAssertion(Annotation(:reference "[Wat87]") :isHardFor_wrtPolyTimeTuringReductions :_prob_E_complete_Turing_not_tt :E)
+    NegativeObjectPropertyAssertion(Annotation(:reference "[Wat87]") :isHardFor_wrtPolyTimeTruthTableReductions :_prob_E_complete_Turing_not_tt :E)
+
+    ClassAssertion(:AbstractEntity :_fact_BPP_hard_measure_in_E)
+    AnnotationAssertion(rdfs:comment :_fact_BPP_hard_measure_in_E "The fact that the set of problems hard for BPP under Turing reductions has measure 1 in E. This is represented as an abstract entity as the concept of 'measure' is not in the ontology.")
+    AnnotationAssertion(:reference :_fact_BPP_hard_measure_in_E "[AS94]")
+
+    ClassAssertion(:AbstractEntity :_implication_measure_bpp_exp)
+    AnnotationAssertion(rdfs:comment :_implication_measure_bpp_exp "The implication: IF (the set of problems complete for E under Turing reductions does not have measure 1 in E) THEN (BPP != EXP).")
+    AnnotationAssertion(:reference :_implication_measure_bpp_exp "[AS94]")
+
+    ClassAssertion(:Oracle :_oracle_IT89)
+    AnnotationAssertion(rdfs:comment :_oracle_IT89 "An oracle relative to which E=NE, but for which the search problem corresponding to a certain exponential-time predicate is not in FE. From [IT89].")
+    AnnotationAssertion(:reference :_oracle_IT89 "[IT89]")
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/E^oracle_IT89>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/E^oracle_IT89> :E)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/E^oracle_IT89> :_oracle_IT89)
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/NE^oracle_IT89>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NE^oracle_IT89> :NE)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NE^oracle_IT89> :_oracle_IT89)
+
+    ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/E^oracle_IT89> <https://ontoplex.org/NE^oracle_IT89>)
+
+    ClassAssertion(:Problem :_decision_prob_IT89)
+    AnnotationAssertion(rdfs:comment :_decision_prob_IT89 "An exponential-time binary predicate (decision problem) from [IT89] that exists relative to oracle _oracle_IT89.")
+    AnnotationAssertion(:reference :_decision_prob_IT89 "[IT89]")
+    ObjectPropertyAssertion(:isMemberOf :_decision_prob_IT89 <https://ontoplex.org/E^oracle_IT89>)
+
+    ClassAssertion(:Problem :_search_prob_IT89)
+    AnnotationAssertion(rdfs:comment :_search_prob_IT89 "The search problem corresponding to the exponential-time binary predicate from [IT89].")
+    ObjectPropertyAssertion(:isSearchVersionOf :_search_prob_IT89 :_decision_prob_IT89)
+
+    ObjectPropertyAssertion(:isFunctionVersionOf :FE :E)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/FE^oracle_IT89>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/FE^oracle_IT89> :FE)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/FE^oracle_IT89> :_oracle_IT89)
+
+    NegativeObjectPropertyAssertion(:isMemberOf :_search_prob_IT89 <https://ontoplex.org/FE^oracle_IT89>)
+
+    AnnotationAssertion(:hypothesis :E "The following TPTP axiom is conditional on E != NE. It defines the 'collapsing' property and states that no sparse set is collapsing. It requires an external definition for the predicate 'p_is_sparse'.")
+    
+
+    AnnotationAssertion(rdfs:seeAlso :E :EXP)
+)

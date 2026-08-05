@@ -1,0 +1,41 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+    
+    
+    
+    
+
+    
+    
+
+    Declaration(NamedIndividual(:P_C))
+    ClassAssertion(Annotation(:reference "BCS+97") :Class :P_C)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_C "===== P_C: Polynomial-Time Over The Complex Numbers =====")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_C "An analog of P for Turing machines over a complex number field.\\nDefined in [BCS+97].\\nSee also P_R, NP_C, NP_R, VP_k.")
+    AnnotationAssertion(rdfs:comment :P_C "An analog of P for Turing machines over a complex number field. Stands for Polynomial-Time Over The Complex Numbers.")
+    AnnotationAssertion(rdfs:seeAlso :P_C :P_R)
+    AnnotationAssertion(rdfs:seeAlso :P_C :NP_C)
+    AnnotationAssertion(rdfs:seeAlso :P_C :NP_R)
+    AnnotationAssertion(rdfs:seeAlso :P_C :VP_k)
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+    Declaration(NamedIndividual(:P_R))
+    ClassAssertion(:Class :P_R)
+
+    Declaration(NamedIndividual(:NP_C))
+    ClassAssertion(:Class :NP_C)
+
+    Declaration(NamedIndividual(:NP_R))
+    ClassAssertion(:Class :NP_R)
+
+    Declaration(NamedIndividual(:VP_k))
+    ClassAssertion(:Class :VP_k)
+
+    ObjectPropertyAssertion(:isAnalogOf :P_C :P)
+)

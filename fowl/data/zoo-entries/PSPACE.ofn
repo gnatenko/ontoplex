@@ -1,0 +1,103 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individuals
+Declaration(NamedIndividual(:AP))
+Declaration(NamedIndividual(:CZK))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:FO_PFP))
+Declaration(NamedIndividual(:IP))
+Declaration(NamedIndividual(:NPSPACE))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:PH))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(<https://ontoplex.org/P^#P>))
+Declaration(NamedIndividual(:Poly))
+Declaration(NamedIndividual(:QBF))
+Declaration(NamedIndividual(:SO_TC))
+Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :AP)
+ClassAssertion(:Class :CZK)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :FO_PFP)
+AnnotationAssertion(rdfs:comment :FO_PFP "The class of problems expressible in first-order logic with a partial fixed-point operator, also denoted FO(PFP) or FO(2[power]{n[power]{O(1)}}).")
+ClassAssertion(:Class :IP)
+ClassAssertion(:Class :NPSPACE)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :PH)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^#P>)
+ClassAssertion(:Bound :Poly)
+ClassAssertion(:Problem :QBF)
+ClassAssertion(:Class :SO_TC)
+AnnotationAssertion(rdfs:comment :SO_TC "The class of problems expressible in second-order logic with a transitive closure operator, also denoted SO(TC) or SO(n[power]{O(1)}).")
+
+
+# PSPACE Class Assertions and Annotations
+
+
+
+
+ClassAssertion(:Class :PSPACE)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition of PSPACE
+# The class of decision problems solvable by a Turing machine in polynomial space.
+ObjectPropertyAssertion(:dSpace :PSPACE :Poly)
+
+# PSPACE = NPSPACE [Sav70]
+ObjectPropertyAssertion(Annotation(:reference "Sav70") :isEqualTo :PSPACE :NPSPACE)
+
+# PSPACE = AP [CKS81]
+ObjectPropertyAssertion(Annotation(:reference "CKS81") :isEqualTo :PSPACE :AP)
+
+# PSPACE = CZK assuming the existence of one-way functions [BGG+90]
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "Assuming the existence of one-way functions")
+    Annotation(:reference "BGG+90")
+    :isEqualTo :PSPACE :CZK
+)
+
+# PSPACE = IP [Sha90]
+ObjectPropertyAssertion(Annotation(:reference "Sha90") :isEqualTo :PSPACE :IP)
+
+# Contains P[power]#P
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^#P> :PSPACE)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^#P> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^#P> <https://ontoplex.org/#SAT>)
+
+# A canonical PSPACE-complete problem is QBF.
+ObjectPropertyAssertion(:isMemberOf :QBF :PSPACE)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :QBF :PSPACE)
+
+# Contained in EXP.
+# There exists an oracle relative to which this containment is proper [Dek76].
+
+ObjectPropertyAssertion(:isSubClassOf :PSPACE :EXP)
+
+# In descriptive complexity, PSPACE can be defined with ... FO(PFP) and ... SO(TC).
+ObjectPropertyAssertion(:isEqualTo :PSPACE :FO_PFP)
+ObjectPropertyAssertion(:isEqualTo :PSPACE :SO_TC)
+
+)

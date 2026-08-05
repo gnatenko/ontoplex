@@ -1,0 +1,56 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:PhP))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:BPP))
+    Declaration(NamedIndividual(:BQP))
+
+    ClassAssertion(:Class :PhP)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class :BPP)
+    ClassAssertion(:Class :BQP)
+
+    AnnotationAssertion(rdfs:label :PhP "Physical Polynomial-Time")
+
+    AnnotationAssertion(
+        Annotation(:reference "[Val03]")
+        :comment :PhP "Defined by Valiant to be the class of physically constructible polynomial resource computers (characterizing what can be computed in the physical world in practice)."
+    )
+
+    AnnotationAssertion(
+        :comment :PhP "The present zookeeper has more qualms about admitting DTIME(n[power]1000) into PhP than BQTIME(n[power]2)."
+    )
+
+    AnnotationAssertion(
+        :comment :PhP "It is very possible that the total number of bits or bit tranisitions that can be witnessed by any one observer in the universe is finite. (Recent observations of the cosmological constant combined with plausible fundamental physics yields a bound of 10[power]k with k in the low hundreds.) In practice, less than 10[power]50 bits and less than 10[power]80 bit transitions are available for human use."
+    )
+
+    AnnotationAssertion(
+        :comment :PhP "(This is combining the number of atoms in the Earth with the number of signals that they can exchange in a millenium.)"
+    )
+
+    AnnotationAssertion(
+        :comment :PhP "The present veterinarian concurs that PhP is an unhealthy animal, although it is valid to ask whether BQP is a realistic class."
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Val03]")
+        :isSubClassOf :P :PhP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Val03]")
+        :isSubClassOf :BPP :PhP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:hypothesis "It is open whether PhP contains BQP.")
+        Annotation(:reference "[Val03]")
+        Annotation(:comment "The question is open because no scalable quantum computing proposal has been demonstrated beyond reasonable doubt.")
+        :isSubClassOf :BQP :PhP
+    )
+)

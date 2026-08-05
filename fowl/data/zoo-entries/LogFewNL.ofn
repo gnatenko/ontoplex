@@ -1,0 +1,44 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:FewP))
+ClassAssertion(:Class :FewP)
+AnnotationAssertion(rdfs:label :FewP "FewP")
+
+Declaration(NamedIndividual(:LogFewNL))
+ClassAssertion(
+    Annotation(:reference "BDH+92")
+    Annotation(rdfs:comment "LogFewNL is the same as FewP, but for logspace-bounded (i.e. NL) machines.")
+    :Class
+    :LogFewNL
+)
+AnnotationAssertion(rdfs:label :LogFewNL "LogFewNL")
+AnnotationAssertion(rdfs:label :LogFewNL "Logspace-Bounded FewP")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :LogFewNL "===== LogFewNL: Logspace-Bounded FewP =====")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LogFewNL "Same as FewP but for logspace-bounded (i.e. NL) machines.[bslash]nDefined in [BDH+92], where it was also shown that LogFewNL is contained in ModZ_kL for all k>1.")
+AnnotationAssertion(:reference :LogFewNL "[BDH+92]")
+
+Declaration(NamedIndividual(:ModZ_kL))
+ClassAssertion(
+    Annotation(rdfs:comment "This individual stands for the family of complexity classes ModZ_kL, for any integer k > 1.")
+    :Class
+    :ModZ_kL
+)
+AnnotationAssertion(rdfs:label :ModZ_kL "ModZ_kL")
+
+Declaration(NamedIndividual(:NL))
+ClassAssertion(:Class :NL)
+AnnotationAssertion(rdfs:label :NL "NL")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "BDH+92")
+    Annotation(rdfs:comment "This containment holds for all integers k > 1.")
+    
+    :isSubClassOf :LogFewNL :ModZ_kL
+)
+
+)

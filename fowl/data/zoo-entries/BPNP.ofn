@@ -1,0 +1,25 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+  Declaration(NamedIndividual(:bpdotnp))
+  ClassAssertion(:Class :bpdotnp)
+  AnnotationAssertion(rdfs:comment :bpdotnp "Probabilistic NP")
+  AnnotationAssertion(rdfs:label :bpdotnp "BP•NP")
+  AnnotationAssertion(<https://ontoplex.org/zoo/head> :bpdotnp "BP•NP: Probabilistic NP")
+  AnnotationAssertion(<https://ontoplex.org/zoo/body> :bpdotnp "Equals AM.")
+
+  Declaration(NamedIndividual(:AM))
+  ClassAssertion(:Class :AM)
+
+  Declaration(NamedIndividual(:NP))
+  ClassAssertion(:Class :NP)
+
+  ObjectPropertyAssertion(:extendsByBoundedProbability :bpdotnp :NP)
+  ObjectPropertyAssertion(:isEqualTo :bpdotnp :AM)
+)

@@ -1,0 +1,61 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:L))
+AnnotationAssertion(rdfs:label :L "L")
+AnnotationAssertion(:comment :L "The class of problems decidable in logarithmic space on a deterministic Turing machine.")
+
+Declaration(NamedIndividual(:para-L))
+AnnotationAssertion(rdfs:label :para-L "para-L")
+AnnotationAssertion(:comment :para-L "Parameterized Logspace. para- version of L. Equivalent to DSPACE(f(k)+log(n)) for some computable function f. Compare with slicewise parameterized logspace, :XL.")
+
+Declaration(NamedIndividual(:XL))
+AnnotationAssertion(rdfs:label :XL "XL")
+AnnotationAssertion(:comment :XL "Slicewise parameterized logspace.")
+
+Declaration(NamedIndividual(:ParameterizedVertexCover))
+AnnotationAssertion(rdfs:label :ParameterizedVertexCover "Parameterized Vertex Cover")
+AnnotationAssertion(:comment :ParameterizedVertexCover "The problem of deciding if a graph has a vertex cover of size at most k, where k is the parameter.")
+
+Declaration(NamedIndividual(:FkPlusLog))
+AnnotationAssertion(:comment :FkPlusLog "Represents the class of functions g(n) of the form f(k) + log(n), where k is a parameter and f is any computable function.")
+
+
+
+
+
+
+
+ClassAssertion(:Class :para-L)
+ClassAssertion(:Class :L)
+ClassAssertion(:Class :XL)
+ClassAssertion(:Problem :ParameterizedVertexCover)
+ClassAssertion(:Bound :FkPlusLog)
+
+# para-L is the parameterized version of L.
+ObjectPropertyAssertion(:isParameterizedVersionOf :para-L :L)
+
+# Equivalent to DSPACE(f(k)+log(n)) for some computable function f.
+ObjectPropertyAssertion(:dSpace :para-L :FkPlusLog)
+
+# Parameterized vertex cover [...] is complete for para-L. (Elberfeld et al, 2012)
+ObjectPropertyAssertion(
+    Annotation(:reference "Elberfeld et al, 2012")
+    :isMemberOf :ParameterizedVertexCover :para-L
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Elberfeld et al, 2012")
+    Annotation(:comment "The completeness is with respect to parameterized logspace many-one reductions.")
+    :isHardFor_wrtLogSpaceReductions :ParameterizedVertexCover :para-L
+)
+
+)

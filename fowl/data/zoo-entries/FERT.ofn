@@ -1,0 +1,51 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:FERT))AnnotationAssertion(:reference :FERT "[KW15]")AnnotationAssertion(rdfs:comment :FERT "Fixed Error Randomized Time. FERT is a parameterized complexity class, formally defined as the class of decision problems of the form (x, k), decidable in polynomial time by a probabilistic Turing Machine such that if the answer is yes, the probability of acceptance is at least 1/2 + min(f(k),1/|x|[power]c), and if the answer is no, the probability of acceptance is at most 1/2. Here, f is an arbitrary function (from the reals to <0,1/2]).")
+Declaration(NamedIndividual(:FPERT))AnnotationAssertion(:reference :FPERT "[KW15]")AnnotationAssertion(rdfs:comment :FPERT "FPERT is a parameterized complexity class.")
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:Poly))
+Declaration(NamedIndividual(:para-PP))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :FERT)
+ClassAssertion(:Class :FPERT)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :para-PP)
+ClassAssertion(:Bound :Poly)
+
+
+############################
+#   Property Assertions
+############################
+
+ObjectPropertyAssertion(Annotation(:reference "[KW15]") :fertTime :FERT :Poly)
+
+ObjectPropertyAssertion(Annotation(:reference "[KW15]") :isSubClassOf :BPP :FERT)
+
+ObjectPropertyAssertion(Annotation(:reference "[KW15]") :isSubClassOf :FERT :para-PP)
+
+ObjectPropertyAssertion(Annotation(:reference "[KW15]") :isSubClassOf :FERT :FPERT)
+
+)

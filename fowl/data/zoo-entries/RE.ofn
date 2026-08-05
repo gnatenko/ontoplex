@@ -1,0 +1,107 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:RE))
+ClassAssertion(:Class :RE)
+AnnotationAssertion(rdfs:comment :RE "The class of decision problems for which a yes answer can be verified by a Turing machine in a finite amount of time. (If the answer is 'no,' on the other hand, the machine might never halt.)")
+AnnotationAssertion(rdfs:comment :RE "Equivalently, the class of decision problems for which a Turing machine can list all the yes instances, one by one (this is what enumerable means).")
+AnnotationAssertion(rdfs:comment :RE "A problem C is complete for RE if (1) C is in RE and (2) any problem in RE can be reduced to C by a Turing machine.")
+AnnotationAssertion(rdfs:comment :RE "RE-complete sets are also called creative sets.")
+
+AnnotationAssertion(rdfs:comment :RE "RE contains infinitely many non-equivalent T-degrees. A T-degree is an equivalence class of problems where all problems in the class are Turing-reducible to one another. The structure of T-degrees is a major topic in computability theory [Sho99].")
+
+
+Declaration(NamedIndividual(:coRE))
+ClassAssertion(:Class :coRE)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coRE :RE)
+
+Declaration(NamedIndividual(:R))
+ClassAssertion(:Class :R)
+AnnotationAssertion(rdfs:comment :R "The class of recursive (or decidable) problems, for which a Turing machine halts on all inputs. It is equivalent to the intersection of RE and coRE.")
+
+Declaration(NamedIndividual(:HaltingProblem))
+ClassAssertion(:Problem :HaltingProblem)
+AnnotationAssertion(rdfs:comment :HaltingProblem "The problem of determining if a given Turing machine halts when started on a blank tape. It is the canonical RE-complete problem.")
+
+Declaration(NamedIndividual(:_ah))
+ClassAssertion(:Hierarchy :_ah)
+AnnotationAssertion(rdfs:comment :_ah "The Arithmetic Hierarchy, which generalizes RE and coRE.")
+
+Declaration(NamedIndividual(:_ah_level_1))
+ClassAssertion(:LevelOfHierarchy :_ah_level_1)
+ObjectPropertyAssertion(:isLevelOf :_ah_level_1 :_ah)
+
+
+############################
+#   Assertions
+############################
+
+# Halting problem is RE-complete w.r.t. Turing reductions.
+ObjectPropertyAssertion(:isMemberOf :HaltingProblem :RE)
+ObjectPropertyAssertion(:isHardFor_wrtTuringReductions :HaltingProblem :RE)
+
+# The unsolvability of the halting problem implies it is not in R.
+# This cannot be expressed directly in OWL for an individual, so we use a TPTP annotation.
+
+
+# The unsolvability of the halting problem implies R != RE.
+# As R is a subset of RE, this means R is a strict subclass.
+ObjectPropertyAssertion(
+    Annotation(:reference "[Tur36]")
+    :isStrictSubClassOf :R :RE
+)
+
+# RE != coRE
+ObjectPropertyAssertion(:isNotSubClassOf :RE :coRE)
+ObjectPropertyAssertion(:isNotSubClassOf :coRE :RE)
+
+# RE and coRE form the first level of the Arithmetic Hierarchy.
+ObjectPropertyAssertion(:isFromHierarchy :RE :_ah)
+ObjectPropertyAssertion(:isOnLevel :RE :_ah_level_1)
+AnnotationAssertion(rdfs:comment :RE "RE corresponds to the Σ₁⁰ level of the arithmetical hierarchy.")
+
+ObjectPropertyAssertion(:isFromHierarchy :coRE :_ah)
+ObjectPropertyAssertion(:isOnLevel :coRE :_ah_level_1)
+AnnotationAssertion(rdfs:comment :coRE "coRE corresponds to the Π₁⁰ level of the arithmetical hierarchy.")
+
+)

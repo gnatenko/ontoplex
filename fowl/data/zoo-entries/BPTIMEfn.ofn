@@ -1,0 +1,173 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Property Declarations
+############################
+
+# Declaration of a new property for constant advice, as it is not in the schema
+
+
+
+
+
+############################
+#   Individual Declarations
+############################
+
+# Classes
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:BPQP))
+Declaration(NamedIndividual(:BPTIME_2_pow_n_eps))
+Declaration(NamedIndividual(:BPTIME_n))
+Declaration(NamedIndividual(:BPTIME_n_d))
+Declaration(NamedIndividual(:BPTIME_n_d_div_1))
+Declaration(NamedIndividual(:BPTIME_n_d_div_log_n))
+Declaration(NamedIndividual(:BPTIME_n_d_plus_1))
+Declaration(NamedIndividual(:BPTIME_n_d_plus_1_div_1))
+Declaration(NamedIndividual(:BPTIME_n_d_plus_1_div_log_n))
+Declaration(NamedIndividual(:BPTIME_n_log_n))
+Declaration(NamedIndividual(:HeurBPTIME))
+Declaration(NamedIndividual(:NP))
+
+# Bounds
+Declaration(NamedIndividual(:n_bound))
+Declaration(NamedIndividual(:n_d))
+Declaration(NamedIndividual(:n_d_plus_1))
+Declaration(NamedIndividual(:n_log_n))
+Declaration(NamedIndividual(:two_pow_n_eps))
+
+# Abstract Entities
+Declaration(NamedIndividual(:_bar02_conditional_hierarchy_fact))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :BPQP)
+ClassAssertion(:Class :BPTIME_2_pow_n_eps)
+ClassAssertion(:Class :BPTIME_n)
+ClassAssertion(:Class :BPTIME_n_d)
+ClassAssertion(:Class :BPTIME_n_d_div_1)
+ClassAssertion(:Class :BPTIME_n_d_div_log_n)
+ClassAssertion(:Class :BPTIME_n_d_plus_1)
+ClassAssertion(:Class :BPTIME_n_d_plus_1_div_1)
+ClassAssertion(:Class :BPTIME_n_d_plus_1_div_log_n)
+ClassAssertion(:Class :BPTIME_n_log_n)
+ClassAssertion(:Class :HeurBPTIME)
+ClassAssertion(:Class :NP)
+
+ClassAssertion(:Bound :n_bound)
+ClassAssertion(:Bound :n_d)
+ClassAssertion(:Bound :n_d_plus_1)
+ClassAssertion(:Bound :n_log_n)
+ClassAssertion(:Bound :two_pow_n_eps)
+
+ClassAssertion(:AbstractEntity :_bar02_conditional_hierarchy_fact)
+
+
+############################
+#   Facts and Axioms
+############################
+
+# BPTIME(f(n)) is defined in [Gil77]. BPP is BPTIME(poly(n)).
+AnnotationAssertion(:comment :BPTIME_n "BPTIME(f(n)), defined in [Gil77], is the class of problems decidable by a probabilistic Turing machine in O(f(n)) time with error probability at most 1/3. The individuals here represent specific instances of this class family.")
+AnnotationAssertion(:reference :BPTIME_n "Gil77")
+
+# Fact: BPTIME(n[power]log n) does not equal BPTIME(2[power]n[power][epsilon]) for any [epsilon]>0 [KV88].
+# We create individuals for the classes and bounds involved.
+ObjectPropertyAssertion(:bpTime :BPTIME_n_log_n :n_log_n)
+AnnotationAssertion(rdfs:label :n_log_n "n[power]log n")
+
+ObjectPropertyAssertion(:bpTime :BPTIME_2_pow_n_eps :two_pow_n_eps)
+AnnotationAssertion(:comment :BPTIME_2_pow_n_eps "Represents the class BPTIME(2[power](n[power]epsilon)) for some epsilon > 0.")
+AnnotationAssertion(rdfs:label :two_pow_n_eps "2[power](n[power]epsilon)")
+
+# The inequality is captured by a strict subclass assertion, given the asymptotic bounds.
+ObjectPropertyAssertion(
+    Annotation(:reference "KV88")
+    Annotation(:comment "This axiom represents the inequality BPTIME(n[power]log n) != BPTIME(2[power]n[power]epsilon) for any epsilon>0. Given the asymptotic dominance, this implies a strict subclass relation.")
+    
+    :isStrictSubClassOf :BPTIME_n_log_n :BPTIME_2_pow_n_eps
+)
+
+
+# Open Problem: Proving a stronger time hierarchy theorem for BPTIME is a longstanding open problem [BH97].
+# This concerns whether BPTIME(n[power]d) is a strict subclass of BPTIME(n[power](d+1)) in the uniform setting.
+ObjectPropertyAssertion(:bpTime :BPTIME_n_d :n_d)
+AnnotationAssertion(:comment :BPTIME_n_d "Represents the class BPTIME(n[power]d) for some d >= 1.")
+AnnotationAssertion(rdfs:label :n_d "n[power]d")
+
+ObjectPropertyAssertion(:bpTime :BPTIME_n_d_plus_1 :n_d_plus_1)
+AnnotationAssertion(:comment :BPTIME_n_d_plus_1 "Represents the class BPTIME(n[power](d+1)) for some d >= 1.")
+AnnotationAssertion(rdfs:label :n_d_plus_1 "n[power](d+1)")
+
+ObjectPropertyAssertion(:isSubClassOf :BPTIME_n_d :BPTIME_n_d_plus_1)
+
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:reference "BH97")
+    Annotation(:comment "This axiom represents the conjecture that the BPTIME hierarchy is strict, i.e., BPTIME(n[power]d) is a strict subclass of BPTIME(n[power](d+1)). Proving this is a longstanding open problem.")
+    
+    :isStrictSubClassOf :BPTIME_n_d :BPTIME_n_d_plus_1
+)
+
+# Fact: for every d >= 1, BPTIME(n[power]d)/(log n) is a strict subclass of BPTIME(n[power](d+1))/(log n) [Bar02].
+ObjectPropertyAssertion(:extendsByAdvice_logarithmic :BPTIME_n_d_div_log_n :BPTIME_n_d)
+ObjectPropertyAssertion(:extendsByAdvice_logarithmic :BPTIME_n_d_plus_1_div_log_n :BPTIME_n_d_plus_1)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Bar02")
+    Annotation(:comment "Represents the strict hierarchy for BPTIME with logarithmic advice. The axiom uses representative individuals; the TPTP annotation expresses the full universal quantification over d.")
+    
+    :isStrictSubClassOf :BPTIME_n_d_div_log_n :BPTIME_n_d_plus_1_div_log_n
+)
+
+
+# Fact: If BPP has complete problems then BPTIME(n[power]d) is a strict subclass of BPTIME(n[power]d+1) [Bar02].
+AnnotationAssertion(:reference :_bar02_conditional_hierarchy_fact "Bar02")
+AnnotationAssertion(:comment :_bar02_conditional_hierarchy_fact "Represents the fact: If BPP has complete problems, then BPTIME(n[power]d) is a strict subclass of BPTIME(n[power](d+1)) for all d>=1. This conditional, universally-quantified statement is expressed in TPTP.")
+
+
+
+# Fact: BPTIME(n) does not equal NP [Bar02].
+ObjectPropertyAssertion(:bpTime :BPTIME_n :n_bound)
+AnnotationAssertion(rdfs:label :n_bound "n")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Bar02")
+    :isNotSubClassOf :BPTIME_n :NP
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Bar02")
+    :isNotSubClassOf :NP :BPTIME_n
+)
+
+
+# Fact: BPTIME(n[power]d)/1 is a strict subclass of BPTIME(n[power]d+1)/1 [FS04].
+ObjectPropertyAssertion(:extendsByAdvice_constant :BPTIME_n_d_div_1 :BPTIME_n_d)
+ObjectPropertyAssertion(:extendsByAdvice_constant :BPTIME_n_d_plus_1_div_1 :BPTIME_n_d_plus_1)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "FS04")
+    Annotation(:comment "Represents the strict hierarchy for BPTIME with constant (1 bit) advice. The axiom uses representative individuals; the TPTP annotation expresses the full universal quantification over d.")
+    
+    :isStrictSubClassOf :BPTIME_n_d_div_1 :BPTIME_n_d_plus_1_div_1
+)
+
+
+# Fact: A hierarchy theorem for HeurBPTIME was also proved [FS04].
+AnnotationAssertion(:comment :HeurBPTIME "A class for which a hierarchy theorem was proved in [FS04].")
+AnnotationAssertion(:reference :HeurBPTIME "FS04")
+
+
+# Pointer: For another bounded-error hierarchy result, see BPQP.
+AnnotationAssertion(:comment :BPQP "A quantum complexity class that also has a bounded-error hierarchy result.")
+
+)

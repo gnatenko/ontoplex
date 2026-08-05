@@ -1,0 +1,66 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PZK))
+Declaration(NamedIndividual(:SZK))
+Declaration(NamedIndividual(:HVPZK))
+Declaration(NamedIndividual(:coPZK))
+Declaration(NamedIndividual(:NIPZK))
+Declaration(NamedIndividual(:coSBP))
+Declaration(NamedIndividual(:CZK))
+
+
+
+
+
+
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :PZK)
+ClassAssertion(:Class :SZK)
+ClassAssertion(:Class :HVPZK)
+ClassAssertion(:Class :coPZK)
+ClassAssertion(:Class :NIPZK)
+ClassAssertion(:Class :coSBP)
+ClassAssertion(:Class :CZK)
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:isSubClassOf :PZK :SZK)
+ObjectPropertyAssertion(:isSubClassOf :PZK :HVPZK)
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coPZK :PZK)
+
+ObjectPropertyAssertion(:isPerfectVersionOf :PZK :SZK)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :PZK "Same as SZK, but now the two distributions must be identical, not merely statistically close. The 'two distributions' are (1) the distribution over the verifier's view of his interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help. See also: CZK.")
+
+
+
+
+
+
+
+
+
+)

@@ -1,0 +1,100 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:HkP))
+Declaration(NamedIndividual(:Hkplus1P))
+Declaration(NamedIndividual(:H_0P))
+Declaration(NamedIndividual(:H_1P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:Sigma_k_p))
+Declaration(NamedIndividual(:Sigma_kplus1_p))
+Declaration(NamedIndividual(:NPC_Cook))
+Declaration(NamedIndividual(:NPC_strong_ND_Turing))
+Declaration(NamedIndividual(:_ph))
+Declaration(NamedIndividual(:_ph_level_k))
+Declaration(NamedIndividual(:_ph_level_kplus1))
+Declaration(NamedIndividual(:L_kP))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :HkP)
+ClassAssertion(:Class :Hkplus1P)
+ClassAssertion(:Class :H_0P)
+ClassAssertion(:Class :H_1P)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :Sigma_k_p)
+ClassAssertion(:Class :Sigma_kplus1_p)
+ClassAssertion(:Class :NPC_Cook)
+ClassAssertion(:Class :NPC_strong_ND_Turing)
+ClassAssertion(:Hierarchy :_ph)
+ClassAssertion(:LevelOfHierarchy :_ph_level_k)
+ClassAssertion(:LevelOfHierarchy :_ph_level_kplus1)
+
+
+############################
+#   General Assertions
+############################
+
+AnnotationAssertion(:reference :HkP "Sch83")
+AnnotationAssertion(rdfs:seeAlso :HkP :L_kP)
+AnnotationAssertion(rdfs:comment :HkP "The class of problems A in NP such that [Sigma]_kP^A = [Sigma]_k+1P; that is, adding A as an oracle increases the power of the k^th level of the polynomial hierarchy by a maximum amount.")
+
+ObjectPropertyAssertion(:isSubClassOf :HkP :NP)
+
+
+# For all k, H_k is contained in H_k+1.
+ObjectPropertyAssertion(:isSubClassOf :HkP :Hkplus1P)
+
+
+# H_0 consists exactly of the problems complete for NP under Cook reductions.
+ObjectPropertyAssertion(:isEqualTo :H_0P :NPC_Cook)
+ObjectPropertyAssertion( :isEqualTo :H_0P :NPC_Cook)
+AnnotationAssertion(rdfs:comment :NPC_Cook "The class of problems complete for NP under Cook reductions (polynomial-time Turing reductions).")
+
+
+# H_1 consists exactly of the problems complete for NP under strong non-deterministic Turing reductions [Sch83].
+ObjectPropertyAssertion(:isEqualTo :H_1P :NPC_strong_ND_Turing)
+ObjectPropertyAssertion(Annotation(:reference "Sch83") :isEqualTo :H_1P :NPC_strong_ND_Turing)
+ObjectPropertyAssertion( :isEqualTo :H_1P :NPC_strong_ND_Turing)
+AnnotationAssertion(rdfs:comment :NPC_strong_ND_Turing "The class of problems complete for NP under strong non-deterministic Turing reductions.")
+
+
+############################
+#   Background Knowledge (Polynomial Hierarchy)
+############################
+
+ObjectPropertyAssertion(:isLevelOf :_ph_level_k :_ph)
+ObjectPropertyAssertion(:isLevelOf :_ph_level_kplus1 :_ph)
+ObjectPropertyAssertion(:isNextLevel :_ph_level_kplus1 :_ph_level_k)
+
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_k_p :_ph)
+ObjectPropertyAssertion(:isOnLevel :Sigma_k_p :_ph_level_k)
+
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_kplus1_p :_ph)
+ObjectPropertyAssertion(:isOnLevel :Sigma_kplus1_p :_ph_level_kplus1)
+
+)

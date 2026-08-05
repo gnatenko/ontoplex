@@ -1,0 +1,24 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/coC=P>))
+    Declaration(NamedIndividual(<https://ontoplex.org/C=P>))
+    Declaration(NamedIndividual(:NQP))
+
+    ClassAssertion(:Class <https://ontoplex.org/coC=P>)
+    ClassAssertion(:Class <https://ontoplex.org/C=P>)
+    ClassAssertion(:Class :NQP)
+
+    AnnotationAssertion(:comment <https://ontoplex.org/coC=P> "Complement of C_=P")
+    ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coC=P> <https://ontoplex.org/C=P>)
+
+    ObjectPropertyAssertion(Annotation(:reference "[FGH+98]") :isEqualTo <https://ontoplex.org/coC=P> :NQP)
+
+)

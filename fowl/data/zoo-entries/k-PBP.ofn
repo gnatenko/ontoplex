@@ -1,0 +1,62 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:k-PBP))
+    ClassAssertion(:Class :k-PBP)
+    AnnotationAssertion(rdfs:comment :k-PBP "A branching program is a directed acyclic graph with a designated start vertex. Each (non-sink) vertex is labeled by the name of an input bit, and has two outgoing edges, one of which is followed if that input bit is 0, the other if the bit is 1. A sink vertex can be either an 'accept' or a 'reject' vertex. The size of the branching program is the number of vertices. The branching program has width k if the vertices can be sorted into levels, each with at most k vertices, such that each edge goes from a level to the one immediately after it. Then k-PBP is the class of decision problems solvable by a family of polynomial-size, width-k branching programs. (A uniformity condition may also be imposed.)")
+    AnnotationAssertion(rdfs:comment :k-PBP "See also the class BP_d(P).")
+
+    Declaration(NamedIndividual(:4-PBP))
+    ClassAssertion(:Class :4-PBP)
+    AnnotationAssertion(rdfs:comment :4-PBP "The complexity class k-PBP for k=4.")
+
+    ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/NC^1> "Problems solvable by uniform boolean circuits of logarithmic depth and polynomial size, with fan-in 2.")
+
+    Declaration(NamedIndividual(:nonuniform-NC1))
+    ClassAssertion(:Class :nonuniform-NC1)
+    AnnotationAssertion(rdfs:comment :nonuniform-NC1 "The nonuniform version of NC[power]1.")
+
+    ClassAssertion(:Class <https://ontoplex.org/ACC^0>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/ACC^0> "The class of problems solvable by a family of uniform, constant-depth, polynomial-size circuits with AND, OR, NOT, and MOD_m gates for some fixed m.")
+
+    Declaration(NamedIndividual(:k-EQBP))
+    ClassAssertion(:Class :k-EQBP)
+    AnnotationAssertion(rdfs:comment :k-EQBP "The class of problems solvable by polynomial-size width-k quantum branching programs with unbounded error.")
+
+    Declaration(NamedIndividual(:PBP))
+    ClassAssertion(:Class :PBP)
+    AnnotationAssertion(rdfs:comment :PBP "The class of decision problems solvable by a family of polynomial-size branching programs (of unrestricted width).")
+    
+    Declaration(NamedIndividual(:BP_d_P))
+    ClassAssertion(:Class :BP_d_P)
+    AnnotationAssertion(rdfs:comment :BP_d_P "A class related to k-PBP mentioned in the 'See also' section.")
+
+    # k-PBP equals (nonuniform) NC[power]1 for constant k at least 5 [Bar89].
+    # First, we state that nonuniform-NC1 is the nonuniform version of NC1.
+    # The text "(nonuniform) NC[power]1" implies polynomial advice.
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :nonuniform-NC1 <https://ontoplex.org/NC^1>)
+
+    # Then, we state the equality, annotating the condition on k and the reference.
+    ObjectPropertyAssertion(
+        Annotation(:comment "This equality holds for constant k at least 5.")
+        Annotation(:reference "Bar89")
+        :isEqualTo :k-PBP :nonuniform-NC1
+    )
+
+    # On the other hand, 4-PBP is in ACC[power]0 [BT88].
+    # "in" is formalized as isSubClassOf.
+    ObjectPropertyAssertion(
+        Annotation(:reference "BT88")
+        :isSubClassOf :4-PBP <https://ontoplex.org/ACC^0>
+    )
+
+    # Contained in k-EQBP, as well as PBP.
+    # "Contained in" is formalized as isSubClassOf.
+    ObjectPropertyAssertion(:isSubClassOf :k-PBP :k-EQBP)
+    ObjectPropertyAssertion(:isSubClassOf :k-PBP :PBP)
+)

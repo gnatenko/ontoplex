@@ -1,0 +1,45 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+    ############################
+    #   Named Individuals
+    ############################
+
+    # Individual: :NEXP/poly
+    Declaration(NamedIndividual(<https://ontoplex.org/NEXP/poly>))
+    ClassAssertion(:Class <https://ontoplex.org/NEXP/poly>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/NEXP/poly> "Nonuniform NEXP. The class of problems solvable in nondeterministic exponential time with polynomial-size advice.")
+
+    # Individual: :coNEXP
+    Declaration(NamedIndividual(:coNEXP))
+    ClassAssertion(:Class :coNEXP)
+    AnnotationAssertion(rdfs:comment :coNEXP "The class of problems whose complement is in NEXP.")
+
+    # Individual: :NEXP
+    Declaration(NamedIndividual(:NEXP))
+    ClassAssertion(:Class :NEXP)
+    AnnotationAssertion(rdfs:comment :NEXP "The class of problems solvable in nondeterministic exponential time.")
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # NEXP/poly is a nonuniform version of NEXP.
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NEXP/poly> :NEXP)
+
+    # coNEXP is the class of complements for NEXP.
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coNEXP :NEXP)
+
+    # coNEXP is contained in NEXP/poly.
+    ObjectPropertyAssertion(
+        Annotation(:reference "http://oldblog.computationalcomplexity.org/2004/01/little-theorem.html Fortnow's weblog")
+        Annotation(rdfs:comment "Folklore result.")
+        :isSubClassOf :coNEXP <https://ontoplex.org/NEXP/poly>
+    )
+
+)

@@ -1,0 +1,47 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+
+Declaration(NamedIndividual(:NPOPB))
+Declaration(NamedIndividual(:NPO))
+Declaration(NamedIndividual(:MaxPB))
+Declaration(NamedIndividual(:MaxPB_PTAS_Closure))
+
+############################
+#   Individual Axioms
+############################
+
+# Individual: :NPOPB (:NPOPB)
+
+ClassAssertion(:Class :NPOPB)
+AnnotationAssertion(rdfs:label :NPOPB "NPOPB")
+AnnotationAssertion(rdfs:comment :NPOPB "NPO Polynomially Bounded. The subclass of NPO problems for which the cost function is guaranteed always to be bounded by a polynomial in n (the input size).")
+
+# Individual: :NPO (:NPO)
+
+ClassAssertion(:Class :NPO)
+
+# Individual: :MaxPB (:MaxPB)
+
+ClassAssertion(:Class :MaxPB)
+
+# Individual: :MaxPB_PTAS_Closure (:MaxPB_PTAS_Closure)
+
+ClassAssertion(:Class :MaxPB_PTAS_Closure)
+AnnotationAssertion(rdfs:comment :MaxPB_PTAS_Closure "The closure of MaxPB under PTAS reductions.")
+
+
+############################
+#   Axioms
+############################
+
+ObjectPropertyAssertion(Annotation(:reference "[ACG+99]") :isSubClassOf :NPOPB :NPO)
+
+ObjectPropertyAssertion(Annotation(:reference "[CKS+99]") :isEqualTo :NPOPB :MaxPB_PTAS_Closure)
+
+)

@@ -1,0 +1,37 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:NPSV))
+    Declaration(NamedIndividual(:NPMV))
+    Declaration(NamedIndividual(:NPSV_t))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:FP))
+
+    ClassAssertion(:Class :NPSV)
+    ClassAssertion(:Class :NPMV)
+    ClassAssertion(:Class :NPSV_t)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class :NP)
+    ClassAssertion(:Class :FP)
+
+    # Metadata and definition for NPSV
+    AnnotationAssertion(rdfs:label :NPSV "NP Single Value")
+    AnnotationAssertion(rdfs:comment :NPSV "The class of NPMV functions that are single-valued (i.e., such that every accepting path outputs the same value).")
+    AnnotationAssertion(:reference :NPSV "BLS84")
+
+    # "The class of NPMV functions that are single-valued" implies NPSV is a subclass of NPMV.
+    ObjectPropertyAssertion(:isSubClassOf :NPSV :NPMV)
+
+    # "Contains NPSV_t."
+    ObjectPropertyAssertion(:isSubClassOf :NPSV_t :NPSV)
+
+    # "P = NP if and only if FP = NPSV."
+    # This conditional equivalence is not expressible in OWL and is captured with a TPTP annotation.
+    
+)

@@ -1,0 +1,109 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Classes
+Declaration(NamedIndividual(:SZK))
+ClassAssertion(:Class :SZK)
+AnnotationAssertion(:comment :SZK "The class of decision problems for which a yes answer can be verified by a statistical zero-knowledge proof protocol. This involves an interactive proof with a probabilistic polynomial-time verifier and an unbounded prover, where the verifier's view is statistically close to a distribution they could generate themselves. (Here \"statistically close\" means that, say, the trace distance is at most 1/10.)")
+
+Declaration(NamedIndividual(:IP))
+ClassAssertion(:Class :IP)
+
+Declaration(NamedIndividual(:PZK))
+ClassAssertion(:Class :PZK)
+
+Declaration(NamedIndividual(:NISZK))
+ClassAssertion(:Class :NISZK)
+
+Declaration(NamedIndividual(:AM))
+ClassAssertion(:Class :AM)
+
+Declaration(NamedIndividual(:coAM))
+ClassAssertion(:Class :coAM)
+
+Declaration(NamedIndividual(:CZK))
+ClassAssertion(:Class :CZK)
+
+Declaration(NamedIndividual(:QSZK))
+ClassAssertion(:Class :QSZK)
+
+Declaration(NamedIndividual(:BQP))
+ClassAssertion(:Class :BQP)
+
+Declaration(NamedIndividual(:DQP))
+ClassAssertion(:Class :DQP)
+
+Declaration(NamedIndividual(:coSZK))
+ClassAssertion(:Class :coSZK)
+
+Declaration(NamedIndividual(:ZK))
+ClassAssertion(:Class :ZK)
+
+# Problems
+Declaration(NamedIndividual(:GraphNonisomorphism))
+ClassAssertion(:Problem :GraphNonisomorphism)
+AnnotationAssertion(:comment :GraphNonisomorphism "Problem: Given two graphs G and H, determine whether they are not isomorphic.")
+
+Declaration(NamedIndividual(:StatisticalDifference))
+ClassAssertion(:Problem :StatisticalDifference)
+AnnotationAssertion(:comment :StatisticalDifference "Promise problem: Given two polynomial-size circuits, C_0 and C_1, let D_0 and D_1 be the distributions over their respective outputs when they're given as input a uniformly random n-bit string. We're promised that D_0 and D_1 have trace distance either at most 1/3 or at least 2/3; the problem is to decide which is the case.")
+
+Declaration(NamedIndividual(:EntropyDifference))
+ClassAssertion(:Problem :EntropyDifference)
+AnnotationAssertion(:comment :EntropyDifference "Promise problem: Given two distributions D_0 and D_1 from circuits, promised that either H(D_0)>H(D_1)+1 or H(D_1)>H(D_0)+1, where H denotes Shannon entropy. The problem is to determine which is the case.")
+
+############################
+#   Axioms
+############################
+
+# SZK is a type of interactive proof.
+ObjectPropertyAssertion(:isSubClassOf :SZK :IP)
+
+# Graph Nonisomorphism is in SZK.
+ObjectPropertyAssertion(:isMemberOf :GraphNonisomorphism :SZK)
+
+# SZK is closed under complement [Oka96].
+ObjectPropertyAssertion(:isClassOfComplementsFor :coSZK :SZK)
+ObjectPropertyAssertion(Annotation(:reference "[Oka96]") :isEqualTo :coSZK :SZK)
+
+# Statistical Difference (SD) is a complete promise problem for SZK [SV97].
+ObjectPropertyAssertion(Annotation(:reference "[SV97]") :isMemberOf :StatisticalDifference :SZK)
+ObjectPropertyAssertion(Annotation(:reference "[SV97]") :isHardFor :StatisticalDifference :SZK)
+
+# Entropy Difference (ED) is another complete promise problem for SZK [GV99].
+ObjectPropertyAssertion(Annotation(:reference "[GV99]") :isMemberOf :EntropyDifference :SZK)
+ObjectPropertyAssertion(Annotation(:reference "[GV99]") :isHardFor :EntropyDifference :SZK)
+
+# If any hard-on-average language is in SZK, then one-way functions exist [Ost91].
+
+ObjectPropertyAssertion(:isSubClassOf :SZK :SZK)
+
+# Inclusions: PZK and NISZK are contained in SZK.
+ObjectPropertyAssertion(:isSubClassOf :PZK :SZK)
+ObjectPropertyAssertion(:isSubClassOf :NISZK :SZK)
+
+# Inclusions: SZK is contained in AM intersect coAM.
+ObjectPropertyAssertion(:isClassOfComplementsFor :coAM :AM)
+ObjectPropertyAssertion(:isSubClassOf :SZK :AM)
+ObjectPropertyAssertion(:isSubClassOf :SZK :coAM)
+
+# Inclusions: SZK is contained in CZK and QSZK.
+ObjectPropertyAssertion(:isSubClassOf :SZK :CZK)
+ObjectPropertyAssertion(:isSubClassOf :SZK :QSZK)
+
+# There exists an oracle relative to which SZK is not in BQP [Aar02].
+
+ObjectPropertyAssertion(:isSubClassOf :BQP :BQP)
+
+# SZK is contained in DQP [Aar02b].
+ObjectPropertyAssertion(Annotation(:reference "[Aar02b]") :isSubClassOf :SZK :DQP)
+
+)

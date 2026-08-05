@@ -1,0 +1,61 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:S_2E))
+Declaration(NamedIndividual(:O_2E))
+Declaration(NamedIndividual(:S_2P))
+Declaration(NamedIndividual(:O_2P))
+Declaration(NamedIndividual(:_sle))
+Declaration(NamedIndividual(:_sle_2))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :S_2E)
+ClassAssertion(:Class :O_2E)
+ClassAssertion(:Class :S_2P)
+ClassAssertion(:Class :O_2P)
+ClassAssertion(:Hierarchy :_sle)
+ClassAssertion(:LevelOfHierarchy :_sle_2)
+
+############################
+#   Object Property Assertions
+############################
+
+# S_2E is the second level of the Symmetric Linear Exponent Hierarchy.
+ObjectPropertyAssertion(:isOnLevel :S_2E :_sle_2)
+ObjectPropertyAssertion(:isLevelOf :_sle_2 :_sle)
+
+# O_2E is a more general class than S_2E.
+ObjectPropertyAssertion(:isSubClassOf :S_2E :O_2E)
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :S_2E "S_2E: Second Level of the Symmetric Linear Exponent Hierarchy")
+AnnotationAssertion(rdfs:label :_sle "Symmetric Linear Exponent Hierarchy")
+
+AnnotationAssertion(rdfs:comment :S_2E "Same as S_2P, except that the predicate P may be exponential.")
+AnnotationAssertion(rdfs:comment :O_2E "Defined analogously to O_2P.")
+
+AnnotationAssertion(
+    Annotation(:reference "Li23")
+    rdfs:comment :S_2E "Requires maximal sized circuits (that is, size [Omega](2[power]n/n))."
+)
+
+AnnotationAssertion(
+    Annotation(:reference "Li23")
+    rdfs:comment :O_2E "Requires maximal sized circuits (that is, size [Omega](2[power]n/n))."
+)
+
+)

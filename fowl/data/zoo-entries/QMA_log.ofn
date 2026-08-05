@@ -1,0 +1,39 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:QMA_log))
+Declaration(NamedIndividual(:QMA))
+Declaration(NamedIndividual(:BQP))
+
+ClassAssertion(:Class :QMA_log)
+ClassAssertion(:Class :QMA)
+ClassAssertion(:Class :BQP)
+
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QMA_log "QMA_log: QMA With Logarithmic-Size Proofs")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMA_log "Same as QMA except that the quantum proof has O(log n) qubits instead of a polynomial number.[bslash]nEquals BQP [MW05].")
+
+# The ontology does not provide a property to express that a class is a version of another
+# with a modified proof/witness size. A new property is introduced for this purpose.
+
+
+
+
+# Formalization of "Same as QMA except that the quantum proof has O(log n) qubits instead of a polynomial number."
+# This axiom states that QMA_log is a version of QMA with a restricted proof.
+# The annotation provides the specific detail of the restriction.
+ObjectPropertyAssertion(
+    Annotation(:comment "The quantum proof is restricted from a polynomial number of qubits (for QMA) to O(log n) qubits.")
+    :isVersionWithRestrictedProofOf :QMA_log :QMA
+)
+
+# Formalization of "Equals BQP [MW05]."
+ObjectPropertyAssertion(
+    Annotation(:reference "[MW05]")
+    :isEqualTo :QMA_log :BQP
+)
+
+)

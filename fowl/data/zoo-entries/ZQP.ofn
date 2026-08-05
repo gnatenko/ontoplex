@@ -1,0 +1,85 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Relations
+############################
+
+
+
+
+
+
+############################
+#   Entity Declarations
+############################
+
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:EQP))
+Declaration(NamedIndividual(:RQP))
+Declaration(NamedIndividual(:ZBQP))
+Declaration(NamedIndividual(:ZQP))
+Declaration(NamedIndividual(:ZQP_oracle))
+Declaration(NamedIndividual(:ZQP_pow_ZQP))
+Declaration(NamedIndividual(:coRQP))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Class :EQP)
+ClassAssertion(:Class :RQP)
+ClassAssertion(:Class :ZBQP)
+ClassAssertion(:Class :ZQP)
+ClassAssertion(:Oracle :ZQP_oracle)
+ClassAssertion(:Class.Relative :ZQP_pow_ZQP)
+ClassAssertion(:Class :coRQP)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :ZQP "The class of questions that can be answered by a QTM that answers yes, no, or \"maybe\". If the correct answer is yes, then P[no] = 0, and vice-versa; and the probability of maybe is at most 1/2. Since some of the probabilities have to vanish, ZQP has the same technical caveats as EQP.")
+AnnotationAssertion(:reference :ZQP "BW03")
+AnnotationAssertion(:reference :ZQP "Nis02")
+
+
+
+
+############################
+#   Object Property Assertions
+############################
+
+# ZQP: Zero-Error Extension Of EQP
+ObjectPropertyAssertion(:extendsByZeroError :ZQP :EQP)
+
+# Contains EQP and ZBQP
+ObjectPropertyAssertion(:isSubClassOf :EQP :ZQP)
+ObjectPropertyAssertion(:isSubClassOf :ZBQP :ZQP)
+
+# Is contained in BQP
+ObjectPropertyAssertion(:isSubClassOf :ZQP :BQP)
+
+# Equals RQP ∩ coRQP
+ObjectPropertyAssertion(:isClassOfComplementsFor :coRQP :RQP)
+ObjectPropertyAssertion(:isSubClassOf :ZQP :RQP)
+ObjectPropertyAssertion(:isSubClassOf :ZQP :coRQP)
+
+# There is an oracle such that ZQP[power]ZQP is larger than ZQP
+ObjectPropertyAssertion(:hasBase :ZQP_pow_ZQP :ZQP)
+ObjectPropertyAssertion(:hasPower :ZQP_pow_ZQP :ZQP_oracle)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "BW03")
+    Annotation(rdfs:comment "c.f. with ZBQP.")
+    :isStrictSubClassOf :ZQP :ZQP_pow_ZQP
+)
+
+)

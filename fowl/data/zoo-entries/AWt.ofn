@@ -1,0 +1,43 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ObjectPropertyAssertion(Annotation(rdfs:comment "The name of the class is 'Alternating W[t]'. The relation to W[t] is analogous to the relation of PSPACE to NP.")
+    :isAlternatingVersionOf <https://ontoplex.org/AW[t]> <https://ontoplex.org/W[t]>
+)
+
+ObjectPropertyAssertion(Annotation(rdfs:comment "This follows from the analogy that AW[t] has the same relation to W[t] as PSPACE does to NP, where NP is a subclass of PSPACE.")
+    :isSubClassOf <https://ontoplex.org/W[t]> <https://ontoplex.org/AW[t]>
+)
+
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AW[t]> <https://ontoplex.org/AW*>)
+
+ObjectPropertyAssertion(Annotation(:reference "[DFT98]")
+    Annotation(rdfs:comment "The equality holds for all values of t, meaning the AW[t] hierarchy collapses.")
+    
+    :isEqualTo <https://ontoplex.org/AW[t]> <https://ontoplex.org/AW*>
+)
+
+)

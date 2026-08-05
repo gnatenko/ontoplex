@@ -1,0 +1,62 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:RG_1))
+Declaration(NamedIndividual(:RG_2))
+Declaration(NamedIndividual(:S_2P))
+Declaration(NamedIndividual(:PSpace))
+
+############################
+#   Individual: RG_1
+############################
+
+ClassAssertion(:Class :RG_1)
+AnnotationAssertion(rdfs:label :RG_1 "RG(1)")
+AnnotationAssertion(rdfs:label :RG_1 "One-turn Refereed Games")
+AnnotationAssertion(rdfs:comment :RG_1 "The class of problems for which there exists a BPP machine M such that, on input x: If the answer is 'yes,' then there exists a distribution Y such that for all distributions Z, M(x,Y,Z) accepts with probability at least 2/3. If the answer is 'no,' then there exists a distribution Z such that for all distributions Y, M(x,Y,Z) rejects with probability at least 2/3. In other words, it's the same as RG(k) for k = 1, the class of problems that admit interactive proofs with competing provers in which there's no communication from the verifier back to the provers.")
+
+############################
+#   Individual: RG_2
+############################
+
+ClassAssertion(:Class :RG_2)
+AnnotationAssertion(rdfs:label :RG_2 "RG(2)")
+
+
+############################
+#   Individual: S_2P
+############################
+
+ClassAssertion(:Class :S_2P)
+AnnotationAssertion(rdfs:label :S_2P "S₂P")
+
+
+############################
+#   Individual: PSpace
+############################
+
+ClassAssertion(:Class :PSpace)
+AnnotationAssertion(rdfs:label :PSpace "PSPACE")
+
+
+############################
+#   Axioms
+############################
+
+# RG(1) trivially contains S_2P.
+ObjectPropertyAssertion(:isSubClassOf :S_2P :RG_1)
+
+# Indeed, RG(1) can be viewed as a randomized version of S_2P.
+ObjectPropertyAssertion(:extendsByBoundedProbability :RG_1 :S_2P)
+
+# RG(1) is trivially contained in RG(2) (and hence PSPACE).
+ObjectPropertyAssertion(:isSubClassOf :RG_1 :RG_2)
+ObjectPropertyAssertion(:isSubClassOf :RG_1 :PSpace)
+
+)

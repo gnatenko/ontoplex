@@ -1,0 +1,45 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:coNQP))
+Declaration(NamedIndividual(:NQP))
+Declaration(NamedIndividual(<https://ontoplex.org/C=P>))
+
+############################
+#   Individual: coNQP
+############################
+
+ClassAssertion(:Class :coNQP)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNQP :NQP)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNQP "coNQP: Complement of NQP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNQP "Equals C_=P [FGH+98].")
+
+
+############################
+#   Individual: NQP
+############################
+
+ClassAssertion(:Class :NQP)
+
+
+############################
+#   Individual: C[equals]P
+############################
+
+ClassAssertion(:Class <https://ontoplex.org/C=P>)
+
+
+############################
+#   Axioms
+############################
+
+ObjectPropertyAssertion(Annotation(:reference "FGH+98") :isEqualTo :coNQP <https://ontoplex.org/C=P>)
+
+)

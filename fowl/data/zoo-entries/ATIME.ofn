@@ -1,0 +1,57 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+
+Declaration(NamedIndividual(:AP))
+Declaration(NamedIndividual(:ALOGTIME))
+Declaration(NamedIndividual(:Poly))
+Declaration(NamedIndividual(:Log))
+
+
+
+############################
+#   Object Properties
+############################
+
+# Object Property: :aTime (:aTime)
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+# Individual: :AP (:AP)
+ClassAssertion(:Class :AP)
+ObjectPropertyAssertion(Annotation(rdfs:comment "AP = ATIME(poly(n))") :aTime :AP :Poly)
+
+# Individual: :ALOGTIME (:ALOGTIME)
+ClassAssertion(:Class :ALOGTIME)
+ObjectPropertyAssertion(Annotation(rdfs:comment "ALOGTIME = ATIME(log(n))") :aTime :ALOGTIME :Log)
+
+# Individual: :Poly (:Poly)
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:comment :Poly "Represents the class of polynomials, poly(n).")
+
+# Individual: :Log (:Log)
+ClassAssertion(:Bound :Log)
+AnnotationAssertion(rdfs:comment :Log "Represents the class of logarithms, log(n).")
+
+# Individual: :_ATIME_DSPACE_Theorem_CKS81 (:_ATIME_DSPACE_Theorem_CKS81)
+
+
+
+
+
+)

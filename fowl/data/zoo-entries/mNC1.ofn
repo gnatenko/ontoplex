@@ -1,0 +1,79 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(<https://ontoplex.org/mNC^1>))
+Declaration(NamedIndividual(<https://ontoplex.org/NC^1>))
+Declaration(NamedIndividual(:mNL))
+Declaration(NamedIndividual(:mL))
+Declaration(NamedIndividual(<https://ontoplex.org/mTC^0>))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class <https://ontoplex.org/mNC^1>)
+ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+ClassAssertion(:Class :mNL)
+ClassAssertion(:Class :mL)
+ClassAssertion(:Class <https://ontoplex.org/mTC^0>)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/mNC^1> "Monotone NC[power]1")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/mNC^1> "The class of decision problems solvable by a family of monotone NC[power]1 circuits (i.e. AND and OR gates only). A uniformity condition could also be imposed.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition of mNC[power]1
+# Defined in [GS90].
+ObjectPropertyAssertion(
+    Annotation(:reference "GS90")
+    :isMonotoneVersionOf <https://ontoplex.org/mNC^1> <https://ontoplex.org/NC^1>
+)
+
+# Strictly contained in mNL [KW88]
+ObjectPropertyAssertion(
+    Annotation(:reference "KW88")
+    :isStrictSubClassOf <https://ontoplex.org/mNC^1> :mNL
+)
+
+# and indeed in mL [GS91].
+ObjectPropertyAssertion(
+    Annotation(:reference "GS91")
+    :isStrictSubClassOf <https://ontoplex.org/mNC^1> :mL
+)
+
+# Strictly contains mTC[power]0 [Yao89].
+ObjectPropertyAssertion(
+    Annotation(:reference "Yao89")
+    :isStrictSubClassOf <https://ontoplex.org/mTC^0> <https://ontoplex.org/mNC^1>
+)
+
+)

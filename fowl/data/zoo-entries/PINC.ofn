@@ -1,0 +1,28 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:PINC))
+    AnnotationAssertion(rdfs:label :PINC "Polynomial Ignorance of Names of Classes")
+    AnnotationAssertion(rdfs:comment :PINC "The name 'PINC' is also said to stand for 'Incremental Polynomial-Time'.")
+    AnnotationAssertion(rdfs:comment :PINC "The class of function problems, f:{0,1}[power]n->{0,1}[power]m, such that the k[power]th output bit is computable in time polynomial in n and k.")
+    AnnotationAssertion(:reference :PINC "JY88")
+    ClassAssertion(:Class :PINC)
+
+    Declaration(NamedIndividual(:PIO))
+    ClassAssertion(:Class :PIO)
+
+    Declaration(NamedIndividual(:EXP))
+    ClassAssertion(:Class :EXP)
+
+    ObjectPropertyAssertion(
+        Annotation(rdfs:comment "This containment is strict, since if m=2[power]n (say), then computing the first bit of f(x) might be EXP-complete.")
+        :isStrictSubClassOf :PINC :PIO
+    )
+)

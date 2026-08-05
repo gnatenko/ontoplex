@@ -1,0 +1,60 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    
+    Declaration(NamedIndividual(:SAPTIME))
+    AnnotationAssertion(rdfs:label :SAPTIME "Stochastic Alternating Polynomial-Time")
+    AnnotationAssertion(:comment :SAPTIME "The class of problems solvable by a polynomial-time Turing machine with three kinds of quantifiers: existential, universal, and randomized.")
+    AnnotationAssertion(:reference :SAPTIME "Pap83")
+    
+    Declaration(NamedIndividual(:PSPACE))
+    Declaration(NamedIndividual(:Poly))
+    
+    # Declaration of a new property to represent the specific definition of SAPTIME
+    
+    
+    # Declaration of a comment property as used in instructions, mapping to ontoplex/comment via the empty prefix
+    
+    
+    
+    
+    ############################
+    #   Property Axioms
+    ############################
+    
+    
+    
+    
+    
+    
+    
+    ############################
+    #   Class Assertions
+    ############################
+    
+    ClassAssertion(:Class :SAPTIME)
+    ClassAssertion(:Class :PSPACE)
+    ClassAssertion(:Bound :Poly)
+    
+    
+    ############################
+    #   Object Property Assertions
+    ############################
+    
+    # Definition of PSPACE = DSPACE(Poly)
+    ObjectPropertyAssertion(:dSpace :PSPACE :Poly)
+    
+    # Formalisation of the text: "The class of problems solvable by a polynomial-time Turing machine 
+    # with three kinds of quantifiers: existential, universal, and randomized. Defined in [Pap83]"
+    ObjectPropertyAssertion(:sapTime :SAPTIME :Poly)
+    
+    # Formalisation of the text: "[in Pap83] it was also observed that SAPTIME = PSPACE"
+    ObjectPropertyAssertion(
+        Annotation(:reference "Pap83")
+        :isEqualTo :SAPTIME :PSPACE
+    )
+)

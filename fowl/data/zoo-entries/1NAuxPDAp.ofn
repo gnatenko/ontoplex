@@ -1,0 +1,43 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+
+
+
+
+
+
+Declaration(NamedIndividual(<https://ontoplex.org/1NAuxPDA^p>))
+ClassAssertion(:Class <https://ontoplex.org/1NAuxPDA^p>)
+
+Declaration(NamedIndividual(:CFL))
+ClassAssertion(:Class :CFL)
+
+Declaration(NamedIndividual(:LOGCFL))
+ClassAssertion(:Class :LOGCFL)
+
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/1NAuxPDA^p> "1NAuxPDA[power]p: One-Way NAuxPDA[power]p")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/1NAuxPDA^p> "Defined in [Bra77], where it was also shown that 1NAuxPDA[power]p strictly contains CFL and is strictly contained in LOGCFL.[bslash]nThe class corresponds to the closure of CFL under one-way log-space reductions.")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Bra77]")
+    :isStrictSubClassOf :CFL <https://ontoplex.org/1NAuxPDA^p>
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Bra77]")
+    :isStrictSubClassOf <https://ontoplex.org/1NAuxPDA^p> :LOGCFL
+)
+
+AnnotationAssertion(
+    Annotation(:reference "[Bra77]")
+    rdfs:comment <https://ontoplex.org/1NAuxPDA^p> "1NAuxPDA[power]p corresponds to the closure of CFL under one-way log-space reductions."
+)
+
+
+)

@@ -1,0 +1,38 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:mNP))
+ClassAssertion(:Class :mNP)
+AnnotationAssertion(rdfs:comment :mNP "The class of decision problems for which a 'yes' answer can be verified in mP (that is, monotone polynomial-time). The monotonicity requirement applies only to the input bits, not to the bits that are guessed nondeterministically. So, in the corresponding circuit, one can have NOT gates so long as they depend only on the nondeterministic guess bits.")
+AnnotationAssertion(rdfs:label :mNP "Monotone NP")
+
+Declaration(NamedIndividual(:mP))
+ClassAssertion(:Class :mP)
+AnnotationAssertion(rdfs:comment :mP "Monotone polynomial-time.")
+
+Declaration(NamedIndividual(:_monotone_problems_in_NP))
+ClassAssertion(:Class :_monotone_problems_in_NP)
+AnnotationAssertion(rdfs:comment :_monotone_problems_in_NP "The class containing exactly the monotone problems in NP.")
+
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[GS90]")
+    :extendsByNondeterminism :mNP :mP
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[GS90]")
+    Annotation(rdfs:comment "mNP is 'trivial': that is, it contains exactly the monotone problems in NP.")
+    :isEqualTo :mNP :_monotone_problems_in_NP
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Raz85]")
+    :isStrictSubClassOf :mP :mNP
+)
+
+)

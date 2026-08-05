@@ -1,0 +1,31 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:= <https://ontoplex.org/>)
+Prefix(fowl:= <https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:= <http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:CFL))
+    Declaration(NamedIndividual(:DCFL))
+    Declaration(NamedIndividual(:LOGCFL))
+    Declaration(NamedIndividual(:QCFL))
+    Declaration(NamedIndividual(:UCFL))
+
+    AnnotationAssertion(rdfs:label :CFL "Context-Free Languages")
+    ClassAssertion(:Class :CFL)
+    ClassAssertion(:Class :DCFL)
+    ClassAssertion(:Class :LOGCFL)
+    ClassAssertion(:Class :QCFL)
+    ClassAssertion(:Class :UCFL)
+
+    ############################
+    #   Axioms
+    ############################
+
+    NegativeObjectPropertyAssertion(Annotation(:reference "[MC00]") :isEqualTo :CFL :QCFL)
+
+    ObjectPropertyAssertion(:isSubClassOf :CFL :LOGCFL)
+
+    ObjectPropertyAssertion(Annotation(:reference "[Bra77]") :isStrictSubClassOf :DCFL :CFL)
+
+    ObjectPropertyAssertion(:isStrictSubClassOf :UCFL :CFL)
+)

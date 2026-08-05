@@ -1,0 +1,59 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(<https://ontoplex.org/AC^1>))
+Declaration(NamedIndividual(:NL))
+Declaration(NamedIndividual(<https://ontoplex.org/NC^1>))
+Declaration(NamedIndividual(<https://ontoplex.org/NC^2>))
+Declaration(NamedIndividual(:DET))
+Declaration(NamedIndividual(:AC))
+
+ClassAssertion(:Class <https://ontoplex.org/AC^1>)
+ClassAssertion(:Class :NL)
+ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+ClassAssertion(:Class :DET)
+ClassAssertion(:Class :AC)
+
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^1> "Unbounded Fanin Log-Depth Circuits")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^1> "AC^1")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AC^1> "AC^1: Unbounded Fanin Log-Depth Circuits")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AC^1> "See AC for definition.\\nContains NL (hence also NC^1).\\nContained in NC^2.\\nThe complexity class DET also obeys all these containment relationships, but no containment is known in either direction between AC^1 and DET.")
+
+# "See AC for definition."
+# This is formalised by creating a hierarchy for AC classes,
+# with AC[power]1 being on the first level and AC being the union of the hierarchy.
+Declaration(NamedIndividual(:_ac))
+ClassAssertion(:Hierarchy :_ac)
+AnnotationAssertion(rdfs:comment :_ac "The hierarchy of AC classes.")
+
+Declaration(NamedIndividual(:_ac_1))
+ClassAssertion(:LevelOfHierarchy :_ac_1)
+ObjectPropertyAssertion(:isLevelOf :_ac_1 :_ac)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/AC^1> :_ac_1)
+
+ObjectPropertyAssertion(:isUnionOf :AC :_ac)
+
+# "Contains NL (hence also NC[power]1)."
+ObjectPropertyAssertion(:isSubClassOf :NL <https://ontoplex.org/AC^1>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NC^1> <https://ontoplex.org/AC^1>)
+# The "hence" implies the background knowledge that NC[power]1 is a subclass of NL.
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NC^1> :NL)
+
+# "Contained in NC[power]2."
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AC^1> <https://ontoplex.org/NC^2>)
+
+# "The complexity class DET also obeys all these containment relationships"
+ObjectPropertyAssertion(:isSubClassOf :NL :DET)
+ObjectPropertyAssertion(:isSubClassOf :DET <https://ontoplex.org/NC^2>)
+
+# "...but no containment is known in either direction between AC[power]1 and DET."
+# This is expressed by stating that the two inclusion relationships are open problems (conjectures).
+
+
+
+)

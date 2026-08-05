@@ -1,0 +1,51 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    
+
+    Declaration(NamedIndividual(:E))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:PermUP))
+    Declaration(NamedIndividual(:SelfNP))
+    Declaration(NamedIndividual(:UE))
+    Declaration(NamedIndividual(:UP))
+
+    
+    
+    
+    
+    
+
+    ClassAssertion(:Class :E)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class :PermUP)
+    ClassAssertion(:Class :SelfNP)
+    ClassAssertion(:Class :UE)
+    ClassAssertion(:Class :UP)
+
+    # ===== PermUP: Self-Permuting UP =====
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :PermUP "PermUP: Self-Permuting UP")
+
+    # The class of languages L in UP such that the mapping from an input x to the unique witness for x is a permutation of L.
+    AnnotationAssertion(Annotation(:reference "[HT03]") <https://ontoplex.org/zoo/body> :PermUP "The class of languages L in UP such that the mapping from an input x to the unique witness for x is a permutation of L.")
+
+    # This also implies that PermUP is a subclass of UP.
+    ObjectPropertyAssertion(Annotation(:reference "[HT03]") :isSubClassOf :PermUP :UP)
+
+    # Contains P.
+    ObjectPropertyAssertion(:isSubClassOf :P :PermUP)
+
+    # ... it was also shown that the closure of PermUP under polynomial-time one-to-one reductions is UP.
+    ObjectPropertyAssertion(Annotation(:reference "[HT03]") :isClosureOf_wrtPTimeOneToOneReductions :UP :PermUP)
+
+    # On the other hand, they show that if PermUP = UP then E = UE.
+    AnnotationAssertion(Annotation(:reference "[HT03]") :comment :PermUP "It was shown that if PermUP = UP then E = UE.")
+    
+    
+
+    # See also: SelfNP.
+    AnnotationAssertion(:comment :PermUP "See also: SelfNP.")
+)

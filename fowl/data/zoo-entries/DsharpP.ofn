@@ -1,0 +1,19 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(ontoplex:=<https://ontoplex.org/>)
+
+Ontology(
+
+    Declaration(NamedIndividual(<https://ontoplex.org/D#P>))
+    ClassAssertion(:Class <https://ontoplex.org/D#P>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/D#P> "DsharpP")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/D#P> "Alternate Name for P^sharpP")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/P#P>))
+    ClassAssertion(:Class <https://ontoplex.org/P#P>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/P#P> "P^sharpP")
+
+    ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/D#P> <https://ontoplex.org/P#P>)
+)

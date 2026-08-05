@@ -1,0 +1,53 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    ############################
+    #   Object Properties
+    ############################
+
+    
+    
+    
+    
+
+
+    ############################
+    #   Individuals
+    ############################
+    
+    Declaration(NamedIndividual(:HeurPP))
+    Declaration(NamedIndividual(:PP))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :PP)
+
+    ClassAssertion(
+        Annotation(:reference "Ill95")
+        :Class 
+        :HeurPP
+    )
+
+    
+
+    ############################
+    #   Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Ill95")
+        :isHeuristicVersionOf :HeurPP :PP
+    )
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(rdfs:comment :HeurPP "The class of distributional problems solvable by a PP machine. Defined in [Ill95], though he calls the class HPP.")
+    AnnotationAssertion(rdfs:label :HeurPP "Heuristic PP")
+)

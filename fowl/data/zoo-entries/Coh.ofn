@@ -1,0 +1,84 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :Coh (:Coh)
+Declaration(NamedIndividual(:Coh))
+ClassAssertion(:Class :Coh)
+AnnotationAssertion(rdfs:label :Coh "Coh")
+AnnotationAssertion(:comment :Coh "The class of Coherent Languages.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Coh "The class of problems L that are efficiently autoreducible, in the sense that given an input x and access to an oracle for L, a BPP machine can compute L(x) by querying L only on points that differ from x.")
+AnnotationAssertion(:reference :Coh "[Yao90b]")
+
+# Individual: :NEE (:NEE)
+Declaration(NamedIndividual(:NEE))
+ClassAssertion(:Class :NEE)
+AnnotationAssertion(rdfs:label :NEE "NEE")
+
+# Individual: :BPEE (:BPEE)
+Declaration(NamedIndividual(:BPEE))
+ClassAssertion(:Class :BPEE)
+AnnotationAssertion(rdfs:label :BPEE "BPEE")
+
+# Individual: :NP (:NP)
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+# Individual: :compNP (:compNP)
+Declaration(NamedIndividual(:compNP))
+ClassAssertion(:Class :compNP)
+AnnotationAssertion(rdfs:label :compNP "compNP")
+
+# Individual: :Check (:Check)
+Declaration(NamedIndividual(:Check))
+ClassAssertion(:Class :Check)
+AnnotationAssertion(rdfs:label :Check "Check")
+
+# Individual: :frIP (:frIP)
+Declaration(NamedIndividual(:frIP))
+ClassAssertion(:Class :frIP)
+AnnotationAssertion(rdfs:label :frIP "frIP")
+
+# Individual: :Coh_intersect_NP (:Coh_intersect_NP)
+# This abstract individual represents the intersection of Coh and NP.
+Declaration(NamedIndividual(:Coh_intersect_NP))
+ClassAssertion(:Class :Coh_intersect_NP)
+AnnotationAssertion(rdfs:label :Coh_intersect_NP "Coh ∩ NP")
+AnnotationAssertion(:comment :Coh_intersect_NP "This individual represents the intersection of the complexity classes Coh and NP. Its formal definition is provided in the tptp_annotation.")
+
+
+
+############################
+#   Facts
+############################
+
+# Fact: [BG94] show that, assuming NEE is not contained in BPEE, Coh ∩ NP is not contained in any of compNP, Check, or frIP.
+Declaration(NamedIndividual(:_fact_BG94_Coh_noninclusion))
+ClassAssertion(:AbstractEntity :_fact_BG94_Coh_noninclusion)
+AnnotationAssertion(:comment :_fact_BG94_Coh_noninclusion "Represents the theorem from [BG94]: Assuming NEE is not a subclass of BPEE, the intersection of Coh and NP is not a subclass of compNP, Check, or frIP.")
+AnnotationAssertion(:reference :_fact_BG94_Coh_noninclusion "[BG94]")
+
+
+)

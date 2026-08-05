@@ -1,0 +1,35 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:NPO))
+    AnnotationAssertion(rdfs:label :NPO "NP Optimization")
+    AnnotationAssertion(:comment :NPO "The class of function problems of the form, \"Find any n-bit string x that maximizes a cost function C(x), where C is computable in FP (i.e. polynomial-time).\"")
+    AnnotationAssertion(:reference :NPO "ACG+99")
+    Declaration(NamedIndividual(:APX))
+    Declaration(NamedIndividual(:NPOPB))
+    Declaration(NamedIndividual(:NP))
+
+    ClassAssertion(:Class :NPO)
+    ClassAssertion(:Class :APX)
+    ClassAssertion(:Class :NPOPB)
+    ClassAssertion(:Class :NP)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "ACG+99")
+        Annotation(:comment "NPO is the class of NP optimization problems. This is represented by stating that NPO is the function version of the decision class NP. The natural language definition describes NPO as the class of function problems that involve maximizing a polynomial-time computable cost function, which corresponds to the standard definition of optimization problems whose decision versions are in NP.")
+        :isFunctionVersionOf :NPO :NP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "ACG+99")
+        :isSubClassOf :APX :NPO
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "ACG+99")
+        :isSubClassOf :NPOPB :NPO
+    )
+)

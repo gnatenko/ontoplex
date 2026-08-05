@@ -1,0 +1,33 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/G[t]>))
+    ClassAssertion(
+        Annotation(rdfs:label "G[t]")
+        Annotation(:reference "DF99")
+        Annotation(rdfs:comment "Represents a stratification of fixed-parameter tractable problems. It is defined as the class of decision problems of the form (x,k) (where k is a parameter), that are solvable by a parameterized family of circuits with unbounded fan-in and depth t. A uniformity condition may also be imposed.")
+        :Class <https://ontoplex.org/G[t]>
+    )
+
+    Declaration(NamedIndividual(<https://ontoplex.org/uniformG[P]>))
+    ClassAssertion(
+        Annotation(rdfs:label "Uniform G[P]")
+        Annotation(rdfs:comment "Represents the class 'Uniform G[P]', which is a variant of G[t] with no restriction on depth (i.e. polynomial depth) and with a uniformity condition imposed.")
+        :Class <https://ontoplex.org/uniformG[P]>
+    )
+
+    Declaration(NamedIndividual(:FPT))
+    ClassAssertion(
+        Annotation(rdfs:label "FPT")
+        Annotation(rdfs:comment "The class of fixed-parameter tractable problems.")
+        :Class :FPT
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "DF99")
+        :isEqualTo <https://ontoplex.org/uniformG[P]> :FPT
+    )
+)

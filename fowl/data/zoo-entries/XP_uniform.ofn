@@ -1,0 +1,30 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    
+    
+    
+    
+    
+    
+    
+    
+
+    Declaration(NamedIndividual(:XP_uniform))
+    ClassAssertion(:Class :XP_uniform)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :XP_uniform "XP_uniform: Uniform XP")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :XP_uniform "Same as XP except that the algorithm used must be the same for each k (though it can take k as input). Defined in [DF99].")
+
+    Declaration(NamedIndividual(:XP))
+    ClassAssertion(:Class :XP)
+
+    ObjectPropertyAssertion(Annotation(:reference "[DF99]")
+                            Annotation(:comment "The class XP_uniform is defined as the uniform version of XP.")
+                            :isUniformVersionOf :XP_uniform :XP)
+
+    ObjectPropertyAssertion(Annotation(:comment "It follows from the definition that XP_uniform is a subclass of XP.")
+                            :isSubClassOf :XP_uniform :XP)
+)

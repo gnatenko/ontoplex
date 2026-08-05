@@ -1,0 +1,85 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:BPP_KT))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:KT))
+Declaration(NamedIndividual(:FACTORING))
+Declaration(NamedIndividual(:DLOG))
+Declaration(NamedIndividual(:P_K))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:K))
+
+############################
+#   Class: BPP[power]KT
+############################
+
+AnnotationAssertion(rdfs:label :BPP_KT "BPP[power]KT")
+AnnotationAssertion(rdfs:comment :BPP_KT "BPP with an oracle that, given a string x, returns the minimum over all programs P that output x_i on input i, of the length of P plus the maximum time taken by P on any input.")
+AnnotationAssertion(rdfs:comment :BPP_KT "See also: P[power]K.")
+ClassAssertion(
+    Annotation(:reference "ABK+02")
+    Annotation(:comment "A similar class was defined in [ABK+02].")
+    
+    :Class.Relative :BPP_KT
+)
+
+# Relativization structure of BPP[power]KT
+ObjectPropertyAssertion(:hasBase :BPP_KT :BPP)
+ObjectPropertyAssertion(:hasPower :BPP_KT :KT)
+
+# Problems in BPP[power]KT
+ObjectPropertyAssertion(
+    Annotation(:reference "ABK+02")
+    :isMemberOf :FACTORING :BPP_KT
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "ABK+02")
+    :isMemberOf :DLOG :BPP_KT
+)
+
+
+############################
+#   Base Class and Oracle
+############################
+
+ClassAssertion(:Class :BPP)
+AnnotationAssertion(rdfs:label :BPP "BPP")
+
+ClassAssertion(:Oracle :KT)
+AnnotationAssertion(rdfs:label :KT "KT")
+AnnotationAssertion(rdfs:comment :KT "Time-Bounded Kolmogorov Complexity Oracle. Given a string x, returns the minimum over all programs P that output x_i on input i, of the length of P plus the maximum time taken by P on any input.")
+
+
+############################
+#   Problems
+############################
+
+ClassAssertion(:Problem :FACTORING)
+AnnotationAssertion(rdfs:label :FACTORING "FACTORING")
+AnnotationAssertion(rdfs:comment :FACTORING "The integer factorization problem.")
+
+ClassAssertion(:Problem :DLOG)
+AnnotationAssertion(rdfs:label :DLOG "DLOG")
+AnnotationAssertion(rdfs:comment :DLOG "The discrete logarithm problem.")
+
+
+############################
+#   Related Class: P[power]K
+############################
+
+AnnotationAssertion(rdfs:label :P_K "P[power]K")
+ClassAssertion(:Class.Relative :P_K)
+ObjectPropertyAssertion(:hasBase :P_K :P)
+ObjectPropertyAssertion(:hasPower :P_K :K)
+
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+AnnotationAssertion(rdfs:label :K "K")
+
+)

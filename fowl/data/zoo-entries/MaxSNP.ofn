@@ -1,0 +1,57 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:MaxSNP))
+    Declaration(NamedIndividual(:MaxSNP_0))
+    Declaration(NamedIndividual(:APX))
+    Declaration(NamedIndividual(:Max3SAT))
+    Declaration(NamedIndividual(:_fact_apx_is_ptas_closure_of_maxsnp))
+
+    ClassAssertion(:Class :MaxSNP)
+    ClassAssertion(:Class :MaxSNP_0)
+    ClassAssertion(:Class :APX)
+    ClassAssertion(:Problem :Max3SAT)
+    ClassAssertion(:AbstractEntity :_fact_apx_is_ptas_closure_of_maxsnp)
+
+    
+    
+
+    
+
+    AnnotationAssertion(:comment :MaxSNP "Maximization SNP")
+    AnnotationAssertion(:comment :Max3SAT "The problem of finding an assignment that maximizes the number of satisfied clauses in a CNF formula with at most 3 literals per clause.")
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[PY88]")
+        :isClosureOfUnderLReductions :MaxSNP :MaxSNP_0
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "This statement formalises that any problem in MaxSNP can be approximated to within a fixed ratio.")
+        Annotation(:reference "[PY88]")
+        :isSubClassOf :MaxSNP :APX
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[PY88]")
+        :isMemberOf :Max3SAT :MaxSNP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "This states that Max3SAT is MaxSNP-hard, with respect to L-reductions. Completeness follows from this and Max3SAT being a member of MaxSNP.")
+        Annotation(:reference "[PY88]")
+        :isHardFor :Max3SAT :MaxSNP
+    )
+
+    AnnotationAssertion(:comment :_fact_apx_is_ptas_closure_of_maxsnp "Represents the fact that APX is the closure of MaxSNP under PTAS reduction.")
+    
+    AnnotationAssertion(:reference :_fact_apx_is_ptas_closure_of_maxsnp "[KMS+99]")
+    AnnotationAssertion(:reference :_fact_apx_is_ptas_closure_of_maxsnp "[CT94]")
+)

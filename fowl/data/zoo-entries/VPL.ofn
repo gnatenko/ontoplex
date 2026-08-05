@@ -1,0 +1,58 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:VPL))
+    ClassAssertion(:Class :VPL)
+    AnnotationAssertion(rdfs:label :VPL "Visibly pushdown languages")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :VPL "VPL: Visibly pushdown languages")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :VPL "The class of problems that can be decided by a visibly pushdown automaton.
+In a visibly pushdown automaton, all push and pop transitions have to be triggered by special alphabet symbols, and thus are visible in the input word.
+Nondeterminism does not add to the expressive power of this automaton model, and the complexity class is closed under all Boolean operations.
+Originated in [AM04].
+See also [AM09].
+Properly contains REG.
+Properly contained in DCFL.")
+    AnnotationAssertion(rdfs:comment :VPL "The class of problems that can be decided by a visibly pushdown automaton.")
+    AnnotationAssertion(rdfs:comment :VPL "In a visibly pushdown automaton, all push and pop transitions have to be triggered by special alphabet symbols, and thus are visible in the input word.")
+    AnnotationAssertion(rdfs:comment :VPL "Nondeterminism does not add to the expressive power of this automaton model.")
+    AnnotationAssertion(rdfs:comment :VPL "The complexity class is closed under all Boolean operations.")
+    AnnotationAssertion(:reference :VPL "[AM04]")
+    AnnotationAssertion(:reference :VPL "[AM09]")
+
+    Declaration(NamedIndividual(:REG))
+    ClassAssertion(:Class :REG)
+    AnnotationAssertion(rdfs:label :REG "Regular languages")
+
+    Declaration(NamedIndividual(:DCFL))
+    ClassAssertion(:Class :DCFL)
+    AnnotationAssertion(rdfs:label :DCFL "Deterministic context-free languages")
+
+    Declaration(NamedIndividual(:coVPL))
+    ClassAssertion(:Class :coVPL)
+    AnnotationAssertion(rdfs:label :coVPL "co-VPL")
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coVPL :VPL)
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "This axiom formalises that VPL is closed under complement, which is one of the Boolean operations mentioned in the text.")
+        Annotation(:reference "[AM04]")
+        Annotation(:reference "[AM09]")
+        :isEqualTo :VPL :coVPL
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "This fact asserts that VPL is properly contained in DCFL.")
+        Annotation(:reference "[AM04]")
+        Annotation(:reference "[AM09]")
+        :isStrictSubClassOf :VPL :DCFL
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "This fact asserts that REG is properly contained in VPL.")
+        Annotation(:reference "[AM04]")
+        Annotation(:reference "[AM09]")
+        :isStrictSubClassOf :REG :VPL
+    )
+)

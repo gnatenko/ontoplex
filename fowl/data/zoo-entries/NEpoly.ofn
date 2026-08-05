@@ -1,0 +1,55 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/NE/poly>))
+    Declaration(NamedIndividual(:coNE))
+    Declaration(NamedIndividual(<https://ontoplex.org/NEXP/poly>))
+    Declaration(NamedIndividual(:coNEXP))
+    Declaration(NamedIndividual(:NE))
+    Declaration(NamedIndividual(:NEXP))
+
+    ############################
+    # Class Assertions
+    ############################
+
+    ClassAssertion(:Class <https://ontoplex.org/NE/poly>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/NE/poly> "NE/poly")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NE/poly> "NE/poly: Nonuniform NE")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NE/poly> "Contains coNE, just as NEXP/poly contains coNEXP.")
+
+    ClassAssertion(:Class :coNE)
+    AnnotationAssertion(rdfs:label :coNE "coNE")
+
+    ClassAssertion(:Class <https://ontoplex.org/NEXP/poly>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/NEXP/poly> "NEXP/poly")
+    
+    ClassAssertion(:Class :coNEXP)
+    AnnotationAssertion(rdfs:label :coNEXP "coNEXP")
+
+    ClassAssertion(:Class :NE)
+    AnnotationAssertion(rdfs:label :NE "NE")
+
+    ClassAssertion(:Class :NEXP)
+    AnnotationAssertion(rdfs:label :NEXP "NEXP")
+
+    ############################
+    # Object Property Assertions
+    ############################
+
+    # NE/poly is the nonuniform version of NE
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NE/poly> :NE)
+
+    # NE/poly contains coNE
+    ObjectPropertyAssertion(:isSubClassOf :coNE <https://ontoplex.org/NE/poly>)
+
+    # ...just as NEXP/poly contains coNEXP.
+    ObjectPropertyAssertion(:isSubClassOf :coNEXP <https://ontoplex.org/NEXP/poly>)
+
+    # Implicit facts from names
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NEXP/poly> :NEXP)
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coNE :NE)
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coNEXP :NEXP)
+)

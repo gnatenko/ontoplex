@@ -1,0 +1,57 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:OIP))
+Declaration(NamedIndividual(:IP))
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+Declaration(NamedIndividual(:P))
+
+
+############################
+#   Assertions
+############################
+
+ClassAssertion(:Class :OIP)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :OIP "Oblivious IP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :OIP "IP where only the input size is known during the interaction with the prover, and after that interaction, the verifier gets the specific input.[bslash]nL is in OIP if there exists a randomized, polynomial time interrogator I which takes an input size and interacts with a prover to produce a witness, and polynomial time verifier V that takes an input and a witness so that[bslash]nGiven an input size n, there is prover so that I given n and interacting with the prover produces a witness w so that, for any input x of length n where x is in L, V accepts on x and w.[bslash]nFor any x not in L of length n, for any prover interacting with I on input n gives a witness w' which V will reject with x and w' with probability at least 2/3.")
+
+ClassAssertion(:Class :IP)
+
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
+
+ClassAssertion(:Class :P)
+
+
+############################
+#   Axioms
+############################
+
+# OIP is the intersection of IP and P/poly.
+# The full intersection semantics are captured by a TPTP annotation (see axioms.ofn);
+# here we state the inclusion in each of the two intersected classes.
+ObjectPropertyAssertion(Annotation(:reference "GM15") :isSubClassOf :OIP :IP)
+ObjectPropertyAssertion(Annotation(:reference "GM15") :isSubClassOf :OIP <https://ontoplex.org/P/poly>)
+
+)

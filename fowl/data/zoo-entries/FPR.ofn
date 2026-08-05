@@ -1,0 +1,31 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+
+Ontology(
+Declaration(NamedIndividual(:FPR))
+Declaration(NamedIndividual(:FPT))
+Declaration(NamedIndividual(:RP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(<https://ontoplex.org/W[P]>))
+
+ClassAssertion(:Class :FPR)
+ClassAssertion(:Class :FPT)
+ClassAssertion(:Class :RP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class <https://ontoplex.org/W[P]>)
+
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPR "FPR: Fixed-Parameter Randomized")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPR "Has the same relation to FPT as RP does to P. Defined in [AR01], where it was shown that, if the Resolution proof system is automatizable (that is, if a refutation can always be found in time polynomial in the length of the shortest refutation), then W[P] is contained in FPR.")
+
+ObjectPropertyAssertion(Annotation(:reference "[AR01]") :extendsByRandomness :FPR :FPT)
+
+ObjectPropertyAssertion(Annotation(:hypothesis "the Resolution proof system is automatizable") Annotation(:reference "[AR01]") Annotation(rdfs:comment "The condition 'the Resolution proof system is automatizable' means that a refutation can always be found in time polynomial in the length of the shortest refutation.") :isSubClassOf <https://ontoplex.org/W[P]> :FPR)
+
+)

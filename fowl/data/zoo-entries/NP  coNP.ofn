@@ -1,0 +1,118 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   Declarations
+############################
+
+Declaration(NamedIndividual(:NP_intersect_coNP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:factoring))
+Declaration(NamedIndividual(:graph_isomorphism))
+Declaration(NamedIndividual(<https://ontoplex.org/P^NP_intersect_coNP>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^NP>))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:_NP_complete_problem))
+Declaration(NamedIndividual(:Low_NP))
+Declaration(NamedIndividual(:NE))
+Declaration(NamedIndividual(:coNE))
+Declaration(NamedIndividual(:NE_intersect_coNE))
+
+############################
+#   Class and Problem Assertions
+############################
+
+ClassAssertion(:Class :NP_intersect_coNP)
+AnnotationAssertion(rdfs:comment :NP_intersect_coNP "The complexity class NP ∩ coNP, containing all decision problems that are members of both NP and coNP.")
+
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Problem :factoring)
+ClassAssertion(:Problem :graph_isomorphism)
+ClassAssertion(:Class <https://ontoplex.org/P^NP_intersect_coNP>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP>)
+ClassAssertion(:Class :P)
+ClassAssertion(:Oracle :_NP_complete_problem)
+AnnotationAssertion(rdfs:comment :_NP_complete_problem "An abstract problem standing for any NP-complete problem, used as an oracle.")
+ClassAssertion(:Class :Low_NP)
+AnnotationAssertion(rdfs:comment :Low_NP "The class of problems L such that using L as an oracle does not increase the power of NP (i.e., NP[power]L = NP).")
+ClassAssertion(:Class :NE)
+ClassAssertion(:Class :coNE)
+ClassAssertion(:Class :NE_intersect_coNE)
+
+############################
+#   Formalisation of the text
+############################
+
+# "The class of problems in both NP and coNP."
+# This is captured by stating that NP_intersect_coNP is a subclass of both,
+# with a TPTP annotation for the full semantics of intersection.
+ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :NP)
+ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :coNP)
+
+
+
+# "Contains factoring [Pra75]."
+ObjectPropertyAssertion(Annotation(:reference "Pra75") :isMemberOf :factoring :NP_intersect_coNP)
+
+
+# "Contains graph isomorphism under the assumption that some language in NE ∩ coNE
+#  requires nondeterministic circuits of size 2[power][Omega](n) ([MV99], improving [KM99])."
+# (A nondeterministic circuit C has two inputs, x and y, and accepts on x if there exists a y such that C(x,y)=1.)
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "Some language in NE ∩ coNE requires nondeterministic circuits of size 2[power]Ω(n).")
+    Annotation(:reference "MV99, KM99")
+    Annotation(rdfs:comment "A nondeterministic circuit C has two inputs, x and y, and accepts on x if there exists a y such that C(x,y)=1.")
+    :isMemberOf :graph_isomorphism :NP_intersect_coNP
+)
+
+
+# "Equals P[power]NP ∩ coNP [Bra79]."
+# First, we characterize the class P[power]NP.
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP> :_NP_complete_problem)
+# Second, we characterize the intersection P[power]NP ∩ coNP.
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^NP_intersect_coNP> <https://ontoplex.org/P^NP>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^NP_intersect_coNP> :coNP)
+
+# Finally, we state the equality.
+ObjectPropertyAssertion(Annotation(:reference "Bra79") :isEqualTo :NP_intersect_coNP <https://ontoplex.org/P^NP_intersect_coNP>)
+
+
+# "In particular, if a problem in NP ∩ coNP is NP-hard with Turing reduction, then NP = coNP."
+# This is a general rule, attached as a TPTP annotation to the relevant class.
+
+
+
+# "Is not believed to contain complete problems."
+# This is a hypothetical statement (a conjecture), attached as a TPTP formula and a natural language comment.
+AnnotationAssertion(:hypothesis :NP_intersect_coNP "It is conjectured that NP ∩ coNP does not contain any problems that are complete for it.")
+
+
+
+# "Is equal to Low(NP)={L : NP[power]L=NP} [Sch83]."
+# First, we define Low(NP) via a TPTP annotation. Low(NP) is a class of problems.
+
+# Then, we state the equality.
+ObjectPropertyAssertion(Annotation(:reference "Sch83") :isEqualTo :NP_intersect_coNP :Low_NP)
+
+
+############################
+#   Auxiliary Assertions
+############################
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNE :NE)
+
+ObjectPropertyAssertion(:isSubClassOf :NE_intersect_coNE :NE)
+ObjectPropertyAssertion(:isSubClassOf :NE_intersect_coNE :coNE)
+
+)

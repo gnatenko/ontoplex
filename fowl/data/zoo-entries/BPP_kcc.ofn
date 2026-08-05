@@ -1,0 +1,73 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+# Declaration of new properties to formalize communication complexity classes based on the text.
+
+
+
+
+
+
+
+
+
+# Declarations of individuals
+Declaration(NamedIndividual(<https://ontoplex.org/BPP_k^cc>))
+ClassAssertion(:Class <https://ontoplex.org/BPP_k^cc>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/BPP_k^cc> "BPP^cc in NOF model, k players")
+
+Declaration(NamedIndividual(<https://ontoplex.org/BPP^cc>))
+ClassAssertion(:Class <https://ontoplex.org/BPP^cc>)
+
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+
+Declaration(NamedIndividual(<https://ontoplex.org/P_k^cc>))
+ClassAssertion(:Class <https://ontoplex.org/P_k^cc>)
+
+Declaration(NamedIndividual(<https://ontoplex.org/P^cc>))
+ClassAssertion(:Class <https://ontoplex.org/P^cc>)
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+Declaration(NamedIndividual(<https://ontoplex.org/NP_k^cc>))
+ClassAssertion(:Class <https://ontoplex.org/NP_k^cc>)
+
+
+# --- Formalization of the text ---
+
+# "Has the same relation to BPP[power]cc and BPP as P_k[power]cc does to P[power]cc and P."
+# This is captured by asserting the analogous relations for the BPP-family of classes.
+# The relation between BPP_k[power]cc and BPP is analogous to that between P_k[power]cc and P.
+ObjectPropertyAssertion(:isKPlayerCommunicationVersionOf <https://ontoplex.org/BPP_k^cc> :BPP)
+
+# The relation between BPP_k[power]cc and BPP[power]cc is analogous to that between P_k[power]cc and P[power]cc.
+ObjectPropertyAssertion(:isMultiPlayerVersionOf <https://ontoplex.org/BPP_k^cc> <https://ontoplex.org/BPP^cc>)
+
+# Analogous relations for the P-family, serving as the basis for the definition.
+ObjectPropertyAssertion(:isKPlayerCommunicationVersionOf <https://ontoplex.org/P_k^cc> :P)
+ObjectPropertyAssertion(:isMultiPlayerVersionOf <https://ontoplex.org/P_k^cc> <https://ontoplex.org/P^cc>)
+
+
+# Relationships strongly implied by the naming conventions, providing context for the analogy.
+# BPP is the bounded-probability version of P.
+ObjectPropertyAssertion(:extendsByBoundedProbability :BPP :P)
+# BPP[power]cc is the bounded-probability version of P[power]cc.
+ObjectPropertyAssertion(:extendsByBoundedProbability <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^cc>)
+# BPP_k[power]cc is the bounded-probability version of P_k[power]cc.
+ObjectPropertyAssertion(:extendsByBoundedProbability <https://ontoplex.org/BPP_k^cc> <https://ontoplex.org/P_k^cc>)
+
+
+# "NP_k[power]cc is not contained in BPP_k[power]cc for k[bslash]le(1-[bslash]delta)[bslash]cdot[bslash]log n players, for any constant [bslash]delta>0 {{zcite|DP08}}."
+# The core fact is the non-containment. The condition on 'k' is added as a comment annotation.
+ObjectPropertyAssertion(
+    Annotation(:reference "DP08")
+    Annotation(:comment "This is asserted to hold for k <= (1-delta)*log(n) players, for any constant delta > 0.")
+    :isNotSubClassOf <https://ontoplex.org/NP_k^cc> <https://ontoplex.org/BPP_k^cc>
+)
+
+)

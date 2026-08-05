@@ -1,0 +1,61 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :ParityL_slash_poly (⊕L/poly)
+
+Declaration(NamedIndividual(<https://ontoplex.org/ParityL_/_poly>))
+ClassAssertion(:Class <https://ontoplex.org/ParityL_/_poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ParityL_/_poly> "⊕L/poly")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/ParityL_/_poly> "The complexity class Nonuniform ⊕L.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/ParityL_/_poly> "parityL/poly: Nonuniform parityL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/ParityL_/_poly> "Has the same relation to parityL as P/poly does to P.\\nContains NL/poly [GW96].")
+
+# Individual: :ParityL (⊕L)
+
+Declaration(NamedIndividual(:ParityL))
+ClassAssertion(:Class :ParityL)
+AnnotationAssertion(rdfs:label :ParityL "⊕L")
+
+# Individual: :NL_slash_poly (NL/poly)
+
+Declaration(NamedIndividual(<https://ontoplex.org/NL_/_poly>))
+ClassAssertion(:Class <https://ontoplex.org/NL_/_poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NL_/_poly> "NL/poly")
+
+# Individual: :NL (NL)
+
+Declaration(NamedIndividual(:NL))
+ClassAssertion(:Class :NL)
+AnnotationAssertion(rdfs:label :NL "NL")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# ⊕L/poly has the same relation to ⊕L as P/poly does to P.
+# This means ⊕L/poly is the polynomial-advice extension of ⊕L.
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/ParityL_/_poly> :ParityL)
+
+# ⊕L/poly contains NL/poly [GW96].
+ObjectPropertyAssertion(
+    Annotation(:reference "GW96")
+    :isSubClassOf <https://ontoplex.org/NL_/_poly> <https://ontoplex.org/ParityL_/_poly>
+)
+
+# For completeness, we state that NL/poly is the polynomial-advice extension of NL.
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NL_/_poly> :NL)
+
+)

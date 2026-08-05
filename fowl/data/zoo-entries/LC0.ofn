@@ -1,0 +1,22 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/LC^0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/WLC^0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
+
+    ClassAssertion(:Class <https://ontoplex.org/LC^0>)
+    ClassAssertion(:Class <https://ontoplex.org/WLC^0>)
+    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/LC^0> "Unbounded Fanin Linear Size (gates) Constant-Depth Circuits")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/LC^0> "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a linear number of gates, constant depth and unbounded fanin.")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/LC^0> "Not to be confused with WLC[power]0, which has a linear number of wires.")
+
+    ObjectPropertyAssertion(Annotation(:reference "CR96")
+        :isStrictSubClassOf <https://ontoplex.org/LC^0> <https://ontoplex.org/AC^0>
+    )
+)

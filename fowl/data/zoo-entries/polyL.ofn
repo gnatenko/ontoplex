@@ -1,0 +1,47 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:polyL))
+Declaration(NamedIndividual(:PolyLog))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:L))
+Declaration(NamedIndividual(:axiom_polyL_not_P))
+
+############################
+#   Individual: polyL
+############################
+
+ClassAssertion(:Class :polyL)
+AnnotationAssertion(rdfs:label :polyL "Polylogarithmic Space")
+AnnotationAssertion(rdfs:comment :polyL "In contrast to L, which is contained in P, it is not known if polyL is contained in P or vice versa (or if none of the inclusions hold).")
+
+# Definition: polyL = DSPACE((log n)[power]c)
+ObjectPropertyAssertion(:dSpace :polyL :PolyLog)
+
+# polyL != P
+NegativeObjectPropertyAssertion(Annotation(rdfs:comment "polyL is not equal to P because polyL does not have complete problems under many-to-one logspace reductions.") :isEqualTo :polyL :P)
+
+
+############################
+#   Individual: PolyLog
+############################
+
+ClassAssertion(:Bound :PolyLog)
+AnnotationAssertion(rdfs:label :PolyLog "The class of polylogarithmic functions, (log n)[power]c for c>0.")
+
+
+############################
+#   Other Individuals
+############################
+
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :L)
+
+# Context from the text: L is a subclass of P
+ObjectPropertyAssertion(:isSubClassOf :L :P)
+
+)

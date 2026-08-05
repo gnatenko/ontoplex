@@ -1,0 +1,13 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+
+Ontology(
+    Declaration(NamedIndividual(:coMod_kP))
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :coMod_kP "coMod_kP: Complement of Mod_kP")
+    ClassAssertion(:Class :coMod_kP)
+
+    Declaration(NamedIndividual(:Mod_kP))
+    ClassAssertion(:Class :Mod_kP)
+
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coMod_kP :Mod_kP)
+)

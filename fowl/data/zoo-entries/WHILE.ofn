@@ -1,0 +1,54 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:comment :P "The class of decision problems solvable in polynomial time on a deterministic Turing machine.")
+
+Declaration(NamedIndividual(:L))
+ClassAssertion(:Class :L)
+AnnotationAssertion(rdfs:comment :L "The class of decision problems solvable in logarithmic space on a deterministic Turing machine.")
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:comment :Poly "The class of polynomial functions.")
+
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+AnnotationAssertion(rdfs:comment :Log "The class of logarithmic functions.")
+
+ObjectPropertyAssertion(:dTime :P :Poly)
+ObjectPropertyAssertion(:dSpace :L :Log)
+
+Declaration(NamedIndividual(:WHILE_no_cons_no_rec_Class))
+ClassAssertion(:Class :WHILE_no_cons_no_rec_Class)
+AnnotationAssertion(rdfs:comment :WHILE_no_cons_no_rec_Class "The class of problems solvable by WHILE programs without the 'cons' primitive and without recursion (or more generally, non-recursive procedure calls). This restriction of the WHILE language, denoted WHILE[power]/cons-rec, provides a syntactic characterization of the class L.")
+AnnotationAssertion(:reference :WHILE_no_cons_no_rec_Class "[jon98]")
+
+
+Declaration(NamedIndividual(:WHILE_rec_no_cons_Class))
+ClassAssertion(:Class :WHILE_rec_no_cons_Class)
+AnnotationAssertion(rdfs:comment :WHILE_rec_no_cons_Class "The class of problems solvable by WHILE programs without the 'cons' primitive but with recursive procedure calls. This restriction of the WHILE language is denoted WHILE[power]rec/cons.")
+AnnotationAssertion(:reference :WHILE_rec_no_cons_Class "[jon98]")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[jon98]")
+    Annotation(rdfs:comment "This equivalence is based on the fact that without recursion and 'cons', a WHILE program uses a fixed number of variables that are pointers to the input, thus taking logarithmic space. Conversely, a logspace TM with a fixed number of read heads can be simulated by such a program.")
+    :isEqualTo
+    :WHILE_no_cons_no_rec_Class
+    :L
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[jon98]")
+    Annotation(rdfs:comment "This equivalence is based on the fact that a computation in WHILE[power]rec/cons can be done in polynomial time by using memoization. Since new data cannot be created without 'cons', the number of distinct procedure calls is polynomial, allowing loops to be detected. Simulating P in WHILE[power]rec/cons is more subtle: P TMs are equivalent to counter machines (which can be simulated by WHILE programs with 'cons'), and the 'cons' primitive can be simulated using the call stack.")
+    :isEqualTo
+    :WHILE_rec_no_cons_Class
+    :P
+)
+
+)

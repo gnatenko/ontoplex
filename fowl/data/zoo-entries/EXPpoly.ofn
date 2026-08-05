@@ -1,0 +1,46 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/EXP/poly>))
+    Declaration(NamedIndividual(<https://ontoplex.org/BQP/qpoly>))
+    Declaration(NamedIndividual(:EXP))
+
+    ############################
+    #   Individual: :EXP/poly
+    ############################
+
+    ClassAssertion(:Class <https://ontoplex.org/EXP/poly>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/EXP/poly> "EXP/poly")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/EXP/poly> "Exponential Time With Polynomial-Size Advice")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/EXP/poly> "===== EXP/poly: Exponential Time With Polynomial-Size Advice =====")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/EXP/poly> "The class of decision problems solvable in EXP with the help of a polynomial-length advice string that depends only on the input length.")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/EXP/poly> "The class of decision problems solvable in EXP with the help of a polynomial-length advice string that depends only on the input length.")
+
+    # The definition of EXP/poly is EXP extended by polynomial-size advice.
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/EXP/poly> :EXP)
+
+
+    ############################
+    #   Individual: :BQP/qpoly
+    ############################
+
+    ClassAssertion(:Class <https://ontoplex.org/BQP/qpoly>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/BQP/qpoly> "BQP/qpoly")
+
+    # "Contains BQP/qpoly [Aar04b]."
+    ObjectPropertyAssertion(
+        Annotation(:reference "Aar04b")
+        :isSubClassOf <https://ontoplex.org/BQP/qpoly> <https://ontoplex.org/EXP/poly>
+    )
+
+
+    ############################
+    #   Individual: :EXP
+    ############################
+
+    ClassAssertion(:Class :EXP)
+    AnnotationAssertion(rdfs:label :EXP "EXP")
+)

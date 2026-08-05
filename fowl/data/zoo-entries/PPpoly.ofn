@@ -1,0 +1,48 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+    Annotation(<https://ontoplex.org/zoo/head> "PP/poly: Nonuniform PP")
+    Annotation(<https://ontoplex.org/zoo/body> "Contains BQP/qpoly [Aar04b].\\nIf PP/poly = P/poly then PP is contained in P/poly.\\nIndeed this is true with any syntactically defined class in place of PP.\\nAn implication is that any unrelativized separation of BQP/qpoly from BQP/mpoly would imply that PP does not have polynomial-size circuits.")
+    Annotation(
+        Annotation(:comment "This is a formalisation of the statement 'If PP/poly = P/poly then PP is contained in P/poly'. The subsequent sentence 'Indeed this is true with any syntactically defined class in place of PP.' is added as a comment to this annotation.")
+        fowl:tptp_annotation "fof(if_pp_poly_eq_p_poly_then_pp_in_p_poly, axiom, ( :isEqualTo(:PP/poly, :P/poly) => :isSubClassOf(:PP, :P/poly) ))."
+    )
+    Annotation(
+        Annotation(:comment "This is a formalisation of the statement 'any unrelativized separation of BQP/qpoly from BQP/mpoly would imply that PP does not have polynomial-size circuits'. 'PP does not have polynomial-size circuits' is formalised as PP not being a subclass of P/poly.")
+        fowl:tptp_annotation "fof(bqp_separation_implies_pp_no_poly_circuits, axiom, ( :isNotSubClassOf(:BQP/qpoly, :BQP/mpoly) => :isNotSubClassOf(:PP, :P/poly) ))."
+    )
+
+    Declaration(NamedIndividual(<https://ontoplex.org/PP/poly>))
+    Declaration(NamedIndividual(:PP))
+    Declaration(NamedIndividual(<https://ontoplex.org/BQP/qpoly>))
+    Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(<https://ontoplex.org/BQP/mpoly>))
+
+    ClassAssertion(:Class <https://ontoplex.org/PP/poly>)
+    ClassAssertion(:Class :PP)
+    ClassAssertion(:Class <https://ontoplex.org/BQP/qpoly>)
+    ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class <https://ontoplex.org/BQP/mpoly>)
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "Formalisation of 'PP/poly: Nonuniform PP'")
+        :extendsByAdvice_polynomial <https://ontoplex.org/PP/poly> :PP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Aar04b")
+        :isSubClassOf <https://ontoplex.org/BQP/qpoly> <https://ontoplex.org/PP/poly>
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "Definition of P/poly, which is mentioned in the text, added for completeness.")
+        :extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P
+    )
+)

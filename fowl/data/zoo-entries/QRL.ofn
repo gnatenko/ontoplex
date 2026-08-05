@@ -1,0 +1,60 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:QRL))
+Declaration(NamedIndividual(:NMCL))
+Declaration(NamedIndividual(:NQL))
+Declaration(NamedIndividual(:NQP))
+Declaration(NamedIndividual(:EQP))
+Declaration(NamedIndividual(:REG))
+Declaration(NamedIndividual(:Finite))
+
+ClassAssertion(:Class :QRL)
+ClassAssertion(:Class :NMCL)
+ClassAssertion(:Class :NQL)
+ClassAssertion(:Class :NQP)
+ClassAssertion(:Class :EQP)
+ClassAssertion(:Class :REG)
+ClassAssertion(:Class :Finite)
+
+AnnotationAssertion(rdfs:label :QRL "QRL")
+AnnotationAssertion(rdfs:label :QRL "Quantum Regular Languages")
+AnnotationAssertion(rdfs:comment :QRL "The class of problems nondeterministically recognized by Moore-Crutchfield Quantum Finite Automata. These are automata that undergo a unitary transformation for each symbol consumed, and at the end are observed to be in an accepting state or not. The nondeterminism refers to the fact that the automaton will accept with positive probability if in the language, or with exactly zero probability otherwise.")
+AnnotationAssertion(rdfs:comment :QRL "Has the same caveats as NQP and EQP because of the exact acceptance probabilities.")
+AnnotationAssertion(rdfs:comment :QRL "Contrast with NQL, which is an analogous class for a different model of quantum finite automaton: there the automaton is measured after each step for acceptance or rejection.")
+AnnotationAssertion(rdfs:label :NMCL "NMCL")
+AnnotationAssertion(rdfs:label :REG "REG")
+AnnotationAssertion(rdfs:comment :REG "The class of regular languages.")
+AnnotationAssertion(rdfs:label :Finite "Finite")
+AnnotationAssertion(rdfs:comment :Finite "The class of all finite-sized languages.")
+
+SameIndividual(
+    Annotation(:reference "Abuzer Yakaryilmaz, A. C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081")
+    Annotation(:comment "The name NMCL was introduced in order to disambiguate from NQL.")
+    :QRL :NMCL
+)
+
+AnnotationAssertion(
+    Annotation(:comment "In this paper, the authors described QRL as probabilities over words, rather a language in the strict sense.")
+    :reference :QRL "Cristopher Moore and James P. Crutchfield. Quantum automata and quantum grammars.Theoretical ComputerScience, 237(1-2):275–306, 2000."
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Alberto Bertoni and Marco Carpentieri. Analogies and differences between quantum and stochastic automata.Theoretical Computer Science, 262(1-2):69–81, 2001")
+    :isNotSubClassOf :QRL :Finite
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Alberto Bertoni and Marco Carpentieri. Analogies and differences between quantum and stochastic automata.Theoretical Computer Science, 262(1-2):69–81, 2001")
+    :isNotSubClassOf :Finite :QRL
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Alberto Bertoni and Marco Carpentieri. Analogies and differences between quantum and stochastic automata.Theoretical Computer Science, 262(1-2):69–81, 2001")
+    :isNotSubClassOf :QRL :REG
+)
+
+)

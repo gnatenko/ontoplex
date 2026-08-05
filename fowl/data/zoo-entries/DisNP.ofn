@@ -1,0 +1,87 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Individual Declarations
+############################
+
+Declaration(NamedIndividual(:DisNP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:UP))
+Declaration(NamedIndividual(:_OracleGSS03))
+Declaration(NamedIndividual(:_OracleHS92))
+Declaration(NamedIndividual(:NPRelHS92))
+Declaration(NamedIndividual(:PRelHS92))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :DisNP)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :UP)
+ClassAssertion(:Oracle :_OracleGSS03)
+ClassAssertion(:Oracle :_OracleHS92)
+ClassAssertion(:Class.Relative :NPRelHS92)
+ClassAssertion(:Class.Relative :PRelHS92)
+
+############################
+#   Annotations and Facts
+############################
+
+# Class: DisNP
+# The class of pairs (A,B), where A and B are NP problems whose sets of "yes" instances are nonempty and disjoint.
+AnnotationAssertion(rdfs:label :DisNP "Disjoint NP Pairs")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :DisNP "===== DisNP: Disjoint NP Pairs =====")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :DisNP "The class of pairs (A,B), where A and B are NP problems whose sets of \"yes\" instances are nonempty and disjoint.[bslash]nIf there exists an optimal propositional proof system, then DisNP has a complete pair [Raz94].[bslash]nOn the other hand, there exists an oracle relative to which DisNP does not have a complete pair [GSS+03].[bslash]nIf P does not equal UP, then DisNP contains pairs not separated by any set in P [GS88].[bslash]nOn the other hand, there exists an oracle relative to which P does not equal NP but still DisNP does not contain any P-inseparable pairs [HS92].")
+AnnotationAssertion(rdfs:comment :DisNP "The class of pairs (A,B), where A and B are NP problems whose sets of 'yes' instances are nonempty and disjoint.")
+
+# Fact: If there exists an optimal propositional proof system, then DisNP has a complete pair [Raz94].
+# This conditional statement is formalized using a TPTP annotation, as it is not directly expressible in OWL's property-based language.
+# The predicates 'optimal_propositional_proof_system_exists' and 'has_complete_pair' are introduced for the logical formula.
+
+
+# Fact: There exists an oracle relative to which DisNP does not have a complete pair [GSS+03].
+# An individual is declared to witness the existence of this oracle.
+AnnotationAssertion(rdfs:comment :_OracleGSS03 "A witness oracle from [GSS+03] relative to which DisNP does not have a complete pair.")
+# The property is asserted using a TPTP annotation on the oracle individual. The predicate 'has_complete_pair_relative_to'
+# expresses the property of DisNP in the relativized world.
+
+
+# Fact: If P does not equal UP, then DisNP contains pairs not separated by any set in P [GS88].
+# This implication, whose antecedent is a major hypothesis, is formalized using TPTP.
+# The predicate 'contains_inseparable_pairs(X, Y)' means that the class of pairs X contains pairs that are inseparable by any set in class Y.
+
+
+
+# Fact: There exists an oracle relative to which P != NP but DisNP does not contain any P-inseparable pairs [HS92].
+# A witness oracle is declared.
+AnnotationAssertion(rdfs:comment :_OracleHS92 "A witness oracle from [HS92] separating P from NP, and for which a property of DisNP holds.")
+
+# Relativized classes P[power]O and NP[power]O are declared.
+ObjectPropertyAssertion(:hasBase :PRelHS92 :P)
+ObjectPropertyAssertion(:hasPower :PRelHS92 :_OracleHS92)
+AnnotationAssertion(rdfs:label :PRelHS92 "P[power](_OracleHS92)")
+
+ObjectPropertyAssertion(:hasBase :NPRelHS92 :NP)
+ObjectPropertyAssertion(:hasPower :NPRelHS92 :_OracleHS92)
+AnnotationAssertion(rdfs:label :NPRelHS92 "NP[power](_OracleHS92)")
+
+# First part of the conjunction: P[power]O is a strict subclass of NP[power]O. This is expressed using the ontology's properties.
+ObjectPropertyAssertion(
+    Annotation(:reference "[HS92]")
+    Annotation(rdfs:comment "Relative to oracle _OracleHS92, P is a strict subclass of NP.")
+    :isStrictSubClassOf :PRelHS92 :NPRelHS92
+)
+
+# Second part of the conjunction: DisNP[power]O does not contain any P[power]O-inseparable pairs. This is formalized using TPTP.
+# The predicate 'contains_inseparable_pairs_relative(A, B, O)' means that A[power]O contains pairs inseparable by B[power]O.
+
+
+)

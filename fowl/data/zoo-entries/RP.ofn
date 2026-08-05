@@ -1,0 +1,86 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individuals for classes
+Declaration(NamedIndividual(:RP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:coRP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:ZPP))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:VPP))
+
+# Individuals for bounds
+Declaration(NamedIndividual(:Poly))
+
+# Individuals for problems
+Declaration(NamedIndividual(:PRIMES))
+
+
+############################
+#   Class Assertions
+############################
+
+# Class assertions for complexity classes
+ClassAssertion(Annotation(:comment "RP: Randomized Polynomial-Time. The class of decision problems solvable by an NP machine such that if the answer is 'yes,' at least 1/2 of computation paths accept, and if the answer is 'no,' all computation paths reject.") :Class :RP)
+
+
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :coRP)
+
+ClassAssertion(:Class :ZPP)
+
+
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :VPP)
+
+# Class assertions for bounds
+ClassAssertion(:Bound :Poly)
+
+# Class assertions for problems
+ClassAssertion(:Problem :PRIMES)
+
+
+############################
+#   Property Assertions
+############################
+
+# --- Properties of RP ---
+
+# Definition of RP
+ObjectPropertyAssertion(Annotation(:reference "Gil77") Annotation(:comment "Defined implicitly in [Gil77] as VPP, which is equivalent to RP.") :rTime :RP :Poly)
+ObjectPropertyAssertion(:extendsByRandomness :RP :P)
+
+# Relation to other classes
+ObjectPropertyAssertion(:isSubClassOf :RP :BPP)
+ObjectPropertyAssertion(:isSubClassOf :RP :NP)
+
+# General reference for problems in RP
+AnnotationAssertion(Annotation(:comment "For other problems in RP") :reference :RP "MR95")
+
+
+# --- Properties of other entities related to RP ---
+
+# coRP is the class of complements for RP
+ObjectPropertyAssertion(:isClassOfComplementsFor :coRP :RP)
+
+# VPP is equivalent to RP
+ObjectPropertyAssertion(Annotation(:reference "Gil77") Annotation(:comment "VPP is equivalent to RP by running the recognizer as many times as necessary to reach probability 1/2.") :isEqualTo :VPP :RP)
+
+# The primality testing problem
+ObjectPropertyAssertion(Annotation(:reference "AH87") :isMemberOf :PRIMES :RP)
+ObjectPropertyAssertion(Annotation(:reference "AKS02") :isMemberOf :PRIMES :P)
+
+)

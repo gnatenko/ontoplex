@@ -1,0 +1,60 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+    
+    
+    
+    Declaration(NamedIndividual(:Log))
+    Declaration(NamedIndividual(:PolyLog))
+    
+
+    ############################
+    #   Property Declarations
+    ############################
+
+    
+    
+    
+    
+
+    ############################
+    #   Class and Individual Assertions
+    ############################
+
+    ClassAssertion(:Class <https://ontoplex.org/QNC^1>)
+    ClassAssertion(:Class :QNC)
+    ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+    ClassAssertion(:Bound :Log)
+    ClassAssertion(:Bound :PolyLog)
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # Definition of QNC[power]1: Quantum NC with logarithmic depth.
+    ObjectPropertyAssertion(:qDepth <https://ontoplex.org/QNC^1> :Log)
+
+    # Implied definition of QNC from the text: Quantum NC with polylogarithmic depth.
+    ObjectPropertyAssertion(:qDepth :QNC :PolyLog)
+
+    ############################
+    #   Annotations
+    ############################
+
+    
+    
+
+    AnnotationAssertion(rdfs:comment :QNC "The definition of QNC with polylogarithmic depth is inferred from the text's description of QNC[power]1 as having logarithmic depth 'instead of' polylogarithmic.")
+
+    
+
+    
+
+    
+
+    
+)

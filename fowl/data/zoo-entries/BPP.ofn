@@ -1,0 +1,180 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:BPP))
+AnnotationAssertion(rdfs:label :BPP "BPP")
+AnnotationAssertion(rdfs:comment :BPP "Bounded-Error Probabilistic Polynomial-Time")
+AnnotationAssertion(rdfs:comment :BPP "The class of decision problems solvable by an NP machine such that If the answer is 'yes' then at least 2/3 of the computation paths accept. If the answer is 'no' then at most 1/3 of the computation paths accept. (Here all computation paths have the same length.)")
+AnnotationAssertion(rdfs:comment :BPP "Often identified as the class of feasible problems for a computer with access to a genuine random-number source.")
+AnnotationAssertion(rdfs:comment :BPP "It is not known whether BPP contains complete languages.")
+AnnotationAssertion(rdfs:comment :BPP "In contrast to the case of P, it is unknown whether BPP collapses to BPTIME(n[power]c) for some fixed constant c.")
+AnnotationAssertion(rdfs:comment :BPP "See also: BPP_path.")
+
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:RP))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:Sigma_2_p))
+Declaration(NamedIndividual(:Pi_2_p))
+Declaration(NamedIndividual(:PH))
+Declaration(NamedIndividual(:ZPP))
+Declaration(NamedIndividual(:E))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:P_poly))
+Declaration(NamedIndividual(<https://ontoplex.org/#_P>))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:Almost-P))
+Declaration(NamedIndividual(<https://ontoplex.org/ZPP^NP>))
+
+Declaration(NamedIndividual(:NP_complete_problem))
+Declaration(NamedIndividual(:Poly))
+
+Declaration(NamedIndividual(:_if_BPP_contains_NP_then_RP_eq_NP))
+Declaration(NamedIndividual(:_if_BPP_contains_NP_then_PH_in_BPP))
+Declaration(NamedIndividual(:_if_E_has_hard_problems_then_BPP_eq_P))
+Declaration(NamedIndividual(:_proof_requirement_for_BPP_eq_P))
+Declaration(NamedIndividual(:_oracle_for_BPP_no_complete_languages))
+Declaration(NamedIndividual(:_oracle_for_P_eq_RP_neq_BPP))
+
+Declaration(NamedIndividual(:_zero_one_law_for_BPP))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+# Individuals
+############################
+
+# Class Assertions
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :RP)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :Sigma_2_p)
+ClassAssertion(:Class :Pi_2_p)
+ClassAssertion(:Class :PH)
+ClassAssertion(:Class :ZPP)
+ClassAssertion(:Class :E)
+ClassAssertion(:Class :NEXP)
+ClassAssertion(:Class :P_poly)
+ClassAssertion(:Class <https://ontoplex.org/#_P>)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :Almost-P)
+ClassAssertion(:Class.Relative <https://ontoplex.org/ZPP^NP>)
+
+# Oracle Assertion
+ClassAssertion(:Oracle :NP_complete_problem)
+AnnotationAssertion(rdfs:comment :NP_complete_problem "A placeholder for any NP-complete problem to serve as an oracle.")
+
+# Bound Assertions
+ClassAssertion(:Bound :Poly)
+
+# Abstract Entity Assertions
+ClassAssertion(:AbstractEntity :_if_BPP_contains_NP_then_RP_eq_NP)
+ClassAssertion(:AbstractEntity :_if_BPP_contains_NP_then_PH_in_BPP)
+ClassAssertion(:AbstractEntity :_if_E_has_hard_problems_then_BPP_eq_P)
+ClassAssertion(:AbstractEntity :_proof_requirement_for_BPP_eq_P)
+ClassAssertion(:AbstractEntity :_oracle_for_BPP_no_complete_languages)
+ClassAssertion(:AbstractEntity :_oracle_for_P_eq_RP_neq_BPP)
+
+ClassAssertion(:AbstractEntity :_zero_one_law_for_BPP)
+
+
+############################
+# Facts about BPP
+############################
+
+# Definition of BPP
+ObjectPropertyAssertion(Annotation(:reference "Gil77") :bpTime :BPP :Poly)
+
+# BPP is contained in Sigma_2[power]P intersect Pi_2[power]P
+ObjectPropertyAssertion(Annotation(:reference "Lau83") :isSubClassOf :BPP :Sigma_2_p)
+ObjectPropertyAssertion(Annotation(:reference "Lau83") :isSubClassOf :BPP :Pi_2_p)
+
+# BPP is contained in ZPP[power]NP
+ObjectPropertyAssertion(Annotation(:reference "GZ97") :isSubClassOf :BPP <https://ontoplex.org/ZPP^NP>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ZPP^NP> :ZPP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ZPP^NP> :NP_complete_problem)
+
+# If BPP contains NP, then RP = NP
+AnnotationAssertion(:reference :_if_BPP_contains_NP_then_RP_eq_NP "Ko82")
+AnnotationAssertion(:reference :_if_BPP_contains_NP_then_RP_eq_NP "Gil77")
+AnnotationAssertion(:hypothesis :_if_BPP_contains_NP_then_RP_eq_NP "True")
+AnnotationAssertion(rdfs:comment :_if_BPP_contains_NP_then_RP_eq_NP "If BPP contains NP, then RP = NP.")
+
+
+# If BPP contains NP, then PH is contained in BPP
+AnnotationAssertion(:reference :_if_BPP_contains_NP_then_PH_in_BPP "Zac88")
+AnnotationAssertion(:hypothesis :_if_BPP_contains_NP_then_PH_in_BPP "True")
+AnnotationAssertion(rdfs:comment :_if_BPP_contains_NP_then_PH_in_BPP "If BPP contains NP, then PH is contained in BPP.")
+
+
+# If any problem in E requires circuits of size 2[power]Omega(n), then BPP = P
+AnnotationAssertion(:reference :_if_E_has_hard_problems_then_BPP_eq_P "IW97")
+AnnotationAssertion(:hypothesis :_if_E_has_hard_problems_then_BPP_eq_P "True")
+AnnotationAssertion(rdfs:comment :_if_E_has_hard_problems_then_BPP_eq_P "The consequent, BPP = P, means that BPP can be derandomized.")
+AnnotationAssertion(rdfs:comment :_if_E_has_hard_problems_then_BPP_eq_P "If any problem in E requires circuits of size 2[power]Omega(n), then BPP = P.")
+
+AnnotationAssertion(:comment :_if_E_has_hard_problems_then_BPP_eq_P "The predicate 'requires_2_to_Omega_n_circuits_for_e' stands for the proposition 'Any problem in E requires circuits of size 2[power]Omega(n)'.")
+
+# Proof requirements for BPP = P
+AnnotationAssertion(:reference :_proof_requirement_for_BPP_eq_P "KI02")
+
+AnnotationAssertion(rdfs:comment :_proof_requirement_for_BPP_eq_P "Indeed, any proof that BPP = P requires showing either that NEXP is not in P/poly, or else that sharpP requires superpolynomial-size arithmetic circuits.")
+AnnotationAssertion(:comment :_proof_requirement_for_BPP_eq_P "The TPTP atom 'sharp_p_req_superpoly_arith_circuits' represents the statement that #P requires superpolynomial-size arithmetic circuits.")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#_P> :NP)
+
+# Oracle results
+AnnotationAssertion(:reference :_oracle_for_BPP_no_complete_languages "Sip82")
+AnnotationAssertion(:reference :_oracle_for_BPP_no_complete_languages "HH86")
+AnnotationAssertion(rdfs:comment :_oracle_for_BPP_no_complete_languages "There exists an oracle relative to which BPP has no complete languages.")
+
+AnnotationAssertion(:comment :_oracle_for_BPP_no_complete_languages "bpp_power(O) is a function symbol representing the relativized class BPP[power]O.")
+
+AnnotationAssertion(:reference :_oracle_for_P_eq_RP_neq_BPP "BF99")
+AnnotationAssertion(rdfs:comment :_oracle_for_P_eq_RP_neq_BPP "There exists an oracle relative to which P = RP but still P != BPP.")
+
+AnnotationAssertion(:comment :_oracle_for_P_eq_RP_neq_BPP "p_power(O), rp_power(O), and bpp_power(O) are function symbols representing the respective relativized classes.")
+
+
+# Hierarchy theorems for BPP with advice
+
+
+
+
+# Zero-one law for BPP
+AnnotationAssertion(:reference :_zero_one_law_for_BPP "Mel00")
+AnnotationAssertion(:comment :_zero_one_law_for_BPP "A zero-one law exists stating that BPP has p-measure zero unless BPP = EXP. The reference 'Mel00' in the original text is likely a typo, but is preserved here.")
+
+
+# Equality
+ObjectPropertyAssertion(:isEqualTo :BPP :Almost-P)
+
+)

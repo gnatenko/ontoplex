@@ -1,0 +1,157 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:AC))
+Declaration(NamedIndividual(:AC2))
+Declaration(NamedIndividual(:NC))
+Declaration(NamedIndividual(:NC3))
+Declaration(NamedIndividual(:NL))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:uniform_AC))
+Declaration(NamedIndividual(:_ac_hierarchy))
+Declaration(NamedIndividual(:_ac_level_0))
+Declaration(NamedIndividual(:_ac_level_1))
+Declaration(NamedIndividual(:_ac_level_2))
+Declaration(NamedIndividual(:Oracle_for_AC_separation))
+Declaration(NamedIndividual(:AC0_rel_A))
+Declaration(NamedIndividual(:AC1_rel_A))
+Declaration(NamedIndividual(:AC2_rel_A))
+Declaration(NamedIndividual(:P_rel_A))
+Declaration(NamedIndividual(:uniform_AC_rel_A))
+Declaration(NamedIndividual(:_fact_FO_uniform_AC_equality))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :AC)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AC "AC: Unbounded Fanin Polylogarithmic-Depth Circuits")
+AnnotationAssertion(rdfs:comment :AC "The class AC, defined as the union of AC[power]i over all nonnegative integers i.")
+
+ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "The class AC[power]0, of decision problems solvable by a nonuniform family of polynomial-size, constant-depth, unbounded-fanin Boolean circuits with AND, OR, and NOT gates.")
+
+ClassAssertion(:Class <https://ontoplex.org/AC^1>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^1> "The class AC[power]1, of decision problems solvable by a nonuniform family of polynomial-size, O(log n)-depth, unbounded-fanin Boolean circuits with AND, OR, and NOT gates.")
+
+ClassAssertion(:Class :AC2)
+AnnotationAssertion(rdfs:comment :AC2 "The class AC[power]2, of decision problems solvable by a nonuniform family of polynomial-size, O(log[power]2 n)-depth, unbounded-fanin Boolean circuits with AND, OR, and NOT gates.")
+
+ClassAssertion(:Class :NC)
+ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+ClassAssertion(:Class :NC3)
+ClassAssertion(:Class :NL)
+ClassAssertion(:Class :P)
+
+ClassAssertion(:Class :uniform_AC)
+AnnotationAssertion(rdfs:comment :uniform_AC "The uniform version of the class AC.")
+
+ClassAssertion(:Hierarchy :_ac_hierarchy)
+AnnotationAssertion(rdfs:comment :_ac_hierarchy "An abstract object representing the AC[power]i hierarchy.")
+
+ClassAssertion(:LevelOfHierarchy :_ac_level_0)
+AnnotationAssertion(rdfs:comment :_ac_level_0 "Represents the 0-th level of the AC hierarchy.")
+ClassAssertion(:LevelOfHierarchy :_ac_level_1)
+AnnotationAssertion(rdfs:comment :_ac_level_1 "Represents the 1st level of the AC hierarchy.")
+ClassAssertion(:LevelOfHierarchy :_ac_level_2)
+AnnotationAssertion(rdfs:comment :_ac_level_2 "Represents the 2nd level of the AC hierarchy.")
+
+ClassAssertion(:Oracle :Oracle_for_AC_separation)
+AnnotationAssertion(rdfs:comment :Oracle_for_AC_separation "An oracle A relative to which certain separations hold with probability 1.")
+
+ClassAssertion(:Class.Relative :AC0_rel_A)
+AnnotationAssertion(rdfs:comment :AC0_rel_A "The class (AC[power]0)[power]A, i.e., AC[power]0 relativized by an oracle A.")
+ClassAssertion(:Class.Relative :AC1_rel_A)
+AnnotationAssertion(rdfs:comment :AC1_rel_A "The class (AC[power]1)[power]A, i.e., AC[power]1 relativized by an oracle A.")
+ClassAssertion(:Class.Relative :AC2_rel_A)
+AnnotationAssertion(rdfs:comment :AC2_rel_A "The class (AC[power]2)[power]A, i.e., AC[power]2 relativized by an oracle A.")
+ClassAssertion(:Class.Relative :P_rel_A)
+AnnotationAssertion(rdfs:comment :P_rel_A "The class P[power]A, i.e., P relativized by an oracle A.")
+ClassAssertion(:Class.Relative :uniform_AC_rel_A)
+AnnotationAssertion(rdfs:comment :uniform_AC_rel_A "The class (uniform AC)[power]A, i.e., uniform AC relativized by an oracle A.")
+
+ClassAssertion(:AbstractEntity :_fact_FO_uniform_AC_equality)
+
+
+############################
+#   Facts (Object Property Assertions)
+############################
+
+# AC is the union of AC[power]i over all nonnegative i.
+ObjectPropertyAssertion(:isUnionOf :AC :_ac_hierarchy)
+
+# The structure of the AC hierarchy.
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/AC^0> :_ac_level_0)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/AC^1> :_ac_level_1)
+ObjectPropertyAssertion(:isOnLevel :AC2 :_ac_level_2)
+ObjectPropertyAssertion(:isLevelOf :_ac_level_0 :_ac_hierarchy)
+ObjectPropertyAssertion(:isLevelOf :_ac_level_1 :_ac_hierarchy)
+ObjectPropertyAssertion(:isLevelOf :_ac_level_2 :_ac_hierarchy)
+ObjectPropertyAssertion(:isNextLevel :_ac_level_0 :_ac_level_1)
+ObjectPropertyAssertion(:isNextLevel :_ac_level_1 :_ac_level_2)
+
+# AC[power]i is contained in NC[power](i+1).
+# This is stated for i=0, 1, and 2. A comment notes the general nature of the statement.
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This inclusion holds for all i >= 0. Representing this universal quantification would require capabilities beyond OWL, e.g., rules or first-order logic.")
+    :isSubClassOf <https://ontoplex.org/AC^0> <https://ontoplex.org/NC^1>
+)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AC^1> <https://ontoplex.org/NC^2>)
+ObjectPropertyAssertion(:isSubClassOf :AC2 :NC3)
+
+# Thus, AC = NC.
+ObjectPropertyAssertion(:isEqualTo :AC :NC)
+
+# AC[power]1 contains NL.
+ObjectPropertyAssertion(:isSubClassOf :NL <https://ontoplex.org/AC^1>)
+
+# For a random oracle A, (AC[power]i)[power]A is strictly contained in (AC[power]i+1)[power]A.
+ObjectPropertyAssertion(:hasBase :AC0_rel_A <https://ontoplex.org/AC^0>)
+ObjectPropertyAssertion(:hasPower :AC0_rel_A :Oracle_for_AC_separation)
+ObjectPropertyAssertion(:hasBase :AC1_rel_A <https://ontoplex.org/AC^1>)
+ObjectPropertyAssertion(:hasPower :AC1_rel_A :Oracle_for_AC_separation)
+ObjectPropertyAssertion(:hasBase :AC2_rel_A :AC2)
+ObjectPropertyAssertion(:hasPower :AC2_rel_A :Oracle_for_AC_separation)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Mil92]")
+    Annotation(rdfs:comment "This strict inclusion holds for any i with probability 1 for a random oracle. Here instantiated for i=0.")
+    :isStrictSubClassOf :AC0_rel_A :AC1_rel_A
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "[Mil92]")
+    Annotation(rdfs:comment "This strict inclusion holds for any i with probability 1 for a random oracle. Here instantiated for i=1.")
+    :isStrictSubClassOf :AC1_rel_A :AC2_rel_A
+)
+
+# For a random oracle A, (uniform) AC[power]A is strictly contained in P[power]A, with probability 1 [Mil92].
+ObjectPropertyAssertion(:hasBase :uniform_AC_rel_A :uniform_AC)
+ObjectPropertyAssertion(:hasPower :uniform_AC_rel_A :Oracle_for_AC_separation)
+ObjectPropertyAssertion(:hasBase :P_rel_A :P)
+ObjectPropertyAssertion(:hasPower :P_rel_A :Oracle_for_AC_separation)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "[Mil92]")
+    Annotation(rdfs:comment "This strict inclusion holds with probability 1 for a random oracle A.")
+    :isStrictSubClassOf :uniform_AC_rel_A :P_rel_A
+)
+
+# FO-uniform AC with depth t(n) is equal to FO[t(n)].
+# This general statement about a class parameterized by a function t(n) is not directly expressible.
+# It is attached to an abstract entity representing the fact.
+AnnotationAssertion(
+    rdfs:comment :_fact_FO_uniform_AC_equality "This entity represents the fact that for any constructible function t(n), the class of problems solvable by a FO-uniform family of circuits of depth t(n) is equal to the descriptive complexity class FO[t(n)]."
+)
+
+
+)

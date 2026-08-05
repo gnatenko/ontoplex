@@ -1,0 +1,26 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/MAC^0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
+
+    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+    ClassAssertion(:Class <https://ontoplex.org/MAC^0>)
+    ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/MAC^0> "Majority of AC^0")
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "MAC[power]0 is defined as AC[power]0 with an added single unbounded-fanin majority gate at the root.")
+        Annotation(:reference "JKS02")
+        :extends <https://ontoplex.org/MAC^0> <https://ontoplex.org/AC^0>
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "ABF+94")
+        :isStrictSubClassOf <https://ontoplex.org/MAC^0> <https://ontoplex.org/TC^0>
+    )
+)

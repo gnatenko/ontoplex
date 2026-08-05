@@ -1,0 +1,79 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:TC))
+    ClassAssertion(:Class :TC)
+    AnnotationAssertion(rdfs:label :TC "TC")
+    AnnotationAssertion(:comment :TC "Threshold Circuits")
+
+    Declaration(NamedIndividual(:AC))
+    ClassAssertion(:Class :AC)
+    AnnotationAssertion(rdfs:label :AC "AC")
+    
+    Declaration(NamedIndividual(:NC))
+    ClassAssertion(:Class :NC)
+    AnnotationAssertion(rdfs:label :NC "NC")
+
+    Declaration(NamedIndividual(:_tc))
+    ClassAssertion(:Hierarchy :_tc)
+    AnnotationAssertion(:comment :_tc "The hierarchy of TC[power]i classes. TC[power]i is the class of decision problems solvable by polynomial-size, depth O(log[power]i n) circuits with unbounded fanin AND, OR, and threshold (THR) gates. A uniformity requirement is sometimes also placed.")
+    
+    Declaration(NamedIndividual(:_ac))
+    ClassAssertion(:Hierarchy :_ac)
+    AnnotationAssertion(:comment :_ac "The hierarchy of AC[power]i classes.")
+    
+    Declaration(NamedIndividual(:_nc))
+    ClassAssertion(:Hierarchy :_nc)
+    AnnotationAssertion(:comment :_nc "The hierarchy of NC[power]i classes.")
+    
+    Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
+    ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/TC^0> "TC[power]0")
+    AnnotationAssertion(:comment <https://ontoplex.org/TC^0> "This is the class TC[power]i for i=0. A threshold gate returns 1 if at least half of its inputs are 1, and 0 otherwise. Other gates that can be used in place of threshold (up to polynomial size equivalence) are majority (MAJ) and MOD_pn, where p_n is the nth prime.")
+    
+    Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
+    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/ACC^0>))
+    ClassAssertion(:Class <https://ontoplex.org/ACC^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/ACC^0> "ACC[power]0")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/NC^1>))
+    ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
+
+    Declaration(NamedIndividual(:_tc_0))
+    ClassAssertion(:LevelOfHierarchy :_tc_0)
+    ObjectPropertyAssertion(:isLevelOf :_tc_0 :_tc)
+    ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/TC^0> :_tc_0)
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "This is an instance for i=0 of the general fact that AC[power]i is contained in TC[power]i for any i >= 0.")
+        :isSubClassOf <https://ontoplex.org/AC^0> <https://ontoplex.org/TC^0>
+    )
+    
+    ObjectPropertyAssertion(
+        Annotation(:comment "This is an instance for i=0 of the general fact that ACC[power]i is contained in TC[power]i for any i >= 0.")
+        :isSubClassOf <https://ontoplex.org/ACC^0> <https://ontoplex.org/TC^0>
+    )
+    
+    ObjectPropertyAssertion(
+        Annotation(:comment "This is an instance for i=0 of the general fact that TC[power]i is contained in NC[power](i+1) for any i >= 0.")
+        :isSubClassOf <https://ontoplex.org/TC^0> <https://ontoplex.org/NC^1>
+    )
+    
+    ObjectPropertyAssertion(:isUnionOf :TC :_tc)
+    ObjectPropertyAssertion(:isUnionOf :AC :_ac)
+    ObjectPropertyAssertion(:isUnionOf :NC :_nc)
+    
+    ObjectPropertyAssertion(:isEqualTo :NC :AC)
+    ObjectPropertyAssertion(:isEqualTo :AC :TC)
+)

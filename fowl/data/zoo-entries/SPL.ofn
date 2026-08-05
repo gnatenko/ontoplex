@@ -1,0 +1,76 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+
+
+
+Declaration(NamedIndividual(:SPL))
+Declaration(NamedIndividual(:PL))
+Declaration(NamedIndividual(:SPP))
+Declaration(NamedIndividual(:PP))
+Declaration(NamedIndividual(:UL))
+Declaration(NamedIndividual(:C_eq_L))
+Declaration(NamedIndividual(:Mod_kL))
+Declaration(NamedIndividual(:GapL))
+Declaration(NamedIndividual(:LowForGapL))
+Declaration(NamedIndividual(:MaxMatching))
+Declaration(NamedIndividual(:PerfectMatching))
+
+ClassAssertion(:Class :SPL)
+AnnotationAssertion(rdfs:label :SPL "Stoic PL")
+
+ClassAssertion(:Class :PL)
+ClassAssertion(:Class :SPP)
+ClassAssertion(:Class :PP)
+ClassAssertion(:Class :UL)
+ClassAssertion(:Class :C_eq_L)
+ClassAssertion(:Class :Mod_kL)
+AnnotationAssertion(rdfs:comment :Mod_kL "The class Mod_kL, for any integer k >= 2.")
+ClassAssertion(:Class :GapL)
+ClassAssertion(:Class :LowForGapL)
+AnnotationAssertion(rdfs:comment :LowForGapL "The class of problems L for which GapL[power]L = GapL.")
+
+
+ClassAssertion(:Problem :MaxMatching)
+AnnotationAssertion(rdfs:label :MaxMatching "maximum matching problem")
+ClassAssertion(:Problem :PerfectMatching)
+AnnotationAssertion(rdfs:label :PerfectMatching "perfect matching problem")
+
+
+
+
+
+
+
+ObjectPropertyAssertion(:isStoicVersionOf :SPL :PL)
+ObjectPropertyAssertion(:isStoicVersionOf :SPP :PP)
+
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "This membership holds under a pseudorandom assumption.")
+    Annotation(:reference "[ARZ99]")
+    :isMemberOf :MaxMatching :SPL
+)
+
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "This membership holds under a pseudorandom assumption.")
+    Annotation(:reference "[ARZ99]")
+    :isMemberOf :PerfectMatching :SPL
+)
+
+ObjectPropertyAssertion(:isSubClassOf :UL :SPL)
+
+ObjectPropertyAssertion(:isSubClassOf :SPL :C_eq_L)
+ObjectPropertyAssertion(:isSubClassOf :SPL :Mod_kL)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "SPL is the class of problems A such that GapL with oracle A is equal to GapL. The TPTP annotation formalizes this equality, where rel_class(C, P) denotes the class C[power]P.")
+    
+    :isEqualTo :SPL :LowForGapL
+)
+
+)

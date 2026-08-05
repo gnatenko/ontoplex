@@ -1,0 +1,49 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+Declaration(NamedIndividual(:IOP))
+Declaration(NamedIndividual(:IP))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:PCP))
+
+############################
+#   Individual: :IOP
+############################
+
+ClassAssertion(:Class :IOP)
+AnnotationAssertion(rdfs:label :IOP "Interactive Oracle Proof")
+AnnotationAssertion(rdfs:comment :IOP "An interactive oracle proof (IOP) is a proof system that combines concepts from Interactive Proofs (IP) and Probabilistically Checkable Proofs (PCP). In an IOP, the prover and verifier exchange messages as in an IP, but the verifier has oracle access to the prover's messages, similar to a PCP. Unlike a PCP with a single fixed proof, the IOP prover can send multiple proofs during the interaction, with their content potentially depending on the verifier's messages. The verifier can then randomly query symbols from these proofs. While IOPs solve the same class of problems as PCPs (NEXP), they can achieve better parameters like total proof length, alphabet size, and query complexity. The parameters of an IOP are determined by simply summing up the parameters at each round. IOPs can be converted to standard Interactive Proofs (IPs) using Merkle trees via the BCS compiler, the same way PCPs are converted.")
+AnnotationAssertion(rdfs:seeAlso :IOP :IP)
+AnnotationAssertion(rdfs:seeAlso :IOP :NEXP)
+AnnotationAssertion(rdfs:seeAlso :IOP :PCP)
+ObjectPropertyAssertion(:isEqualTo :IOP :NEXP)
+
+
+############################
+#   Individual: :IP
+############################
+
+ClassAssertion(:Class :IP)
+
+
+############################
+#   Individual: :NEXP
+############################
+
+ClassAssertion(:Class :NEXP)
+
+
+############################
+#   Individual: :PCP
+############################
+
+ClassAssertion(:Class :PCP)
+ObjectPropertyAssertion(:isEqualTo :PCP :NEXP)
+
+)

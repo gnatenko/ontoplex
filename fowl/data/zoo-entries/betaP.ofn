@@ -1,0 +1,76 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:betaP))
+    Declaration(NamedIndividual(:beta_1P))
+    Declaration(NamedIndividual(:beta_2P))
+    Declaration(NamedIndividual(:LOGNP))
+    Declaration(NamedIndividual(:LOGSNP))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:_betaP_h))
+    Declaration(NamedIndividual(:_beta_level_1))
+    Declaration(NamedIndividual(:_beta_level_2))
+
+    ############################
+    #   Individual Axioms
+    ############################
+
+    # Individuals
+    ClassAssertion(:Class :betaP)
+    AnnotationAssertion(rdfs:label :betaP "[beta]P")
+    AnnotationAssertion(rdfs:label :betaP "Limited-Nondeterminism NP")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :betaP "===== [beta]P: Limited-Nondeterminism NP =====")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaP "[beta]_kP is the class of decision problems solvable by a polynomial-time Turing machine that makes O(log^kn) nondeterministic transitions, with the same acceptance mechanism as NP.[bslash]nEquivalently, the machine receives a purported proof of size O(log^kn) that the answer is 'yes.'[bslash]nThen [beta]P is the union of [beta]_kP over all constant k.[bslash]nDefined in [KF84].[bslash]nSee also the survey [GLM96].[bslash]nThere exist oracles relative to which basically any consistent inclusion structure among the [beta]_kP's can be realized [BG98].[bslash]n[beta]_2P contains LOGNP and LOGSNP.")
+    AnnotationAssertion(rdfs:comment :betaP "[beta]P is the class of decision problems solvable by a polynomial-time Turing machine that makes O(log[power]k n) nondeterministic transitions for some constant k, with the same acceptance mechanism as NP. Equivalently, the machine receives a purported proof of size O(log[power]k n) that the answer is 'yes.' Then [beta]P is the union of [beta]_kP over all constant k.")
+    AnnotationAssertion(Annotation(rdfs:comment "Original definition of [beta]P") :reference :betaP "KF84")
+    AnnotationAssertion(Annotation(rdfs:comment "Survey article") :reference :betaP "GLM96")
+
+    ClassAssertion(:Class :beta_1P)
+    AnnotationAssertion(rdfs:label :beta_1P "[beta]_1P")
+    AnnotationAssertion(rdfs:comment :beta_1P "[beta]_1P is the class of decision problems solvable by a polynomial-time Turing machine that makes O(log n) nondeterministic transitions.")
+
+    ClassAssertion(:Class :beta_2P)
+    AnnotationAssertion(rdfs:label :beta_2P "[beta]_2P")
+    AnnotationAssertion(rdfs:comment :beta_2P "[beta]_2P is the class of decision problems solvable by a polynomial-time Turing machine that makes O(log[power]2 n) nondeterministic transitions.")
+
+    ClassAssertion(:Class :LOGNP)
+    AnnotationAssertion(rdfs:label :LOGNP "LOGNP")
+    ClassAssertion(:Class :LOGSNP)
+    AnnotationAssertion(rdfs:label :LOGSNP "LOGSNP")
+    ClassAssertion(:Class :NP)
+    AnnotationAssertion(rdfs:label :NP "NP")
+
+    # Hierarchy
+    
+    
+    ClassAssertion(:Hierarchy :_betaP_h)
+
+    ClassAssertion(:LevelOfHierarchy :_beta_level_1)
+    ClassAssertion(:LevelOfHierarchy :_beta_level_2)
+
+
+    # Relationships
+    ObjectPropertyAssertion(:isUnionOf :betaP :_betaP_h)
+
+    ObjectPropertyAssertion(:isLevelOf :_beta_level_1 :_betaP_h)
+    ObjectPropertyAssertion(:isOnLevel :beta_1P :_beta_level_1)
+
+    ObjectPropertyAssertion(:isLevelOf :_beta_level_2 :_betaP_h)
+    ObjectPropertyAssertion(:isOnLevel :beta_2P :_beta_level_2)
+
+    ObjectPropertyAssertion(:isNextLevel :_beta_level_1 :_beta_level_2)
+
+
+    # Inclusions
+    ObjectPropertyAssertion(:isSubClassOf :beta_1P :beta_2P)
+    ObjectPropertyAssertion(:isSubClassOf :beta_2P :betaP)
+    
+    # [beta]P is a limited-nondeterminism version of NP, so it's a subclass of NP.
+    ObjectPropertyAssertion(:isSubClassOf :betaP :NP)
+
+    ObjectPropertyAssertion(:isSubClassOf :LOGNP :beta_2P)
+    ObjectPropertyAssertion(:isSubClassOf :LOGSNP :beta_2P)
+)

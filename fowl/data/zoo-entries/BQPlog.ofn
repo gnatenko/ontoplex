@@ -1,0 +1,35 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :BQP (:BQP)
+
+Declaration(NamedIndividual(:BQP))
+ClassAssertion(:Class :BQP)
+
+# Individual: :BQP/log (:BQP/log)
+
+Declaration(NamedIndividual(<https://ontoplex.org/BQP/log>))
+ClassAssertion(:Class <https://ontoplex.org/BQP/log>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP/log> "BQP With Logarithmic-Size Karp-Lipton Advice. Same as BQP/poly except that the advice is O(log n) bits instead of a polynomial number.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BQP/log> "BQP With Logarithmic-Size Karp-Lipton Advice")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BQP/log> "Same as BQP/poly except that the advice is O(log n) bits instead of a polynomial number.\\nContained in BQP/mlog.")
+ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/BQP/log> :BQP)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/log> <https://ontoplex.org/BQP/mlog>)
+
+# Individual: :BQP/mlog (:BQP/mlog)
+
+Declaration(NamedIndividual(<https://ontoplex.org/BQP/mlog>))
+ClassAssertion(:Class <https://ontoplex.org/BQP/mlog>)
+
+)

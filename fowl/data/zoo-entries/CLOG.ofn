@@ -1,0 +1,72 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    ############################
+    # Declaration of New Properties
+    ############################
+
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    ############################
+    # Declaration of Individuals
+    ############################
+
+    Declaration(NamedIndividual(:CLOG))
+    ClassAssertion(:Class :CLOG)
+    AnnotationAssertion(rdfs:label :CLOG "Continuous Logarithmic-Time")
+    AnnotationAssertion(:reference :CLOG "[BSF02]")
+    AnnotationAssertion(rdfs:comment :CLOG "Roughly, the class of continuous problems solvable by an ordinary differential equation (ODE) with convergence time logarithmic in the size of the input. The vector field of the ODE is specified by an NC[power]1 formula, with n parameters that represent the input. The point to which the ODE converges (assuming it does) is the output.")
+    
+
+    Declaration(NamedIndividual(:Log))
+    ClassAssertion(:Bound :Log)
+    AnnotationAssertion(rdfs:label :Log "Logarithmic functions")
+
+    Declaration(NamedIndividual(:CP))
+    ClassAssertion(:Class :CP)
+    AnnotationAssertion(rdfs:label :CP "CP")
+
+    Declaration(NamedIndividual(:MAX))
+    ClassAssertion(:Problem :MAX)
+    AnnotationAssertion(rdfs:label :MAX "Finding the maximum of n integers")
+
+    ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
+
+    Declaration(NamedIndividual(:DTIMELog))
+    ClassAssertion(:Class :DTIMELog)
+    AnnotationAssertion(rdfs:label :DTIMELog "DTIME(log n)")
+
+
+    ############################
+    # Assertions
+    ############################
+
+    # Definition of CLOG: continuous time logarithmic in the input size
+    ObjectPropertyAssertion(:cTime :CLOG :Log)
+
+    # CLOG is contained in CP.
+    ObjectPropertyAssertion(:isSubClassOf :CLOG :CP)
+
+    # CLOG is the continuous-time analog of NC[power]1
+    ObjectPropertyAssertion(:isContinuousAnalogOf :CLOG <https://ontoplex.org/NC^1>)
+
+    # Finding the maximum of n integers is in CLOG.
+    ObjectPropertyAssertion(Annotation(:reference "[BSF02]") :isMemberOf :MAX :CLOG)
+)

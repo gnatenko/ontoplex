@@ -1,0 +1,47 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:HeurBPP))
+ClassAssertion(:Class :HeurBPP)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurBPP "HeurBPP: Heuristic BPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurBPP "The class of problems for which a 1-1/poly(n) fraction of instances are solvable by a BPP machine.")
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+############################
+#   Facts
+############################
+
+# HeurBPP is the heuristic version of BPP.
+ObjectPropertyAssertion(:isHeuristicVersionOf :HeurBPP :BPP)
+
+# The hierarchy theorem for HeurBPP from [FS04] implies that
+# HeurBPP is the union of its time hierarchy levels (HeurBPTIME(n[power]c)).
+# This implies HeurBPP != HeurBPTIME(n[power]c) for any fixed c.
+Declaration(NamedIndividual(:_heurbpp_th))
+ClassAssertion(:Hierarchy :_heurbpp_th)
+AnnotationAssertion(rdfs:comment :_heurbpp_th "The strict time hierarchy for HeurBPP, comprised of classes HeurBPTIME(n[power]c) for constants c.")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "FS04")
+    Annotation(rdfs:comment "This axiom formalises the statement that [FS04] showed a strict hierarchy theorem for HeurBPP, and thus HeurBPP is not equal to HeurBPTIME(n[power]c) for any fixed c. This is modeled by stating that HeurBPP is the union of the corresponding hierarchy.")
+    :isUnionOf :HeurBPP :_heurbpp_th
+)
+
+)

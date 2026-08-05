@@ -1,0 +1,34 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+
+
+
+
+
+
+
+Declaration(NamedIndividual(:AvgE))
+Declaration(NamedIndividual(:E))
+Declaration(NamedIndividual(:AvgP))
+Declaration(NamedIndividual(:P))
+
+ClassAssertion(:Class :AvgE)
+AnnotationAssertion(rdfs:comment :AvgE "Average Exponential-Time With Linear Exponent")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AvgE "AvgE: Average Exponential-Time With Linear Exponent")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AvgE "Has the same relation to E as AvgP does to P.")
+
+ClassAssertion(:Class :E)
+ClassAssertion(:Class :AvgP)
+ClassAssertion(:Class :P)
+
+ObjectPropertyAssertion(Annotation(rdfs:comment "AvgE has the same relation to E as AvgP does to P.") :isAverageCaseVersionOf :AvgE :E)
+
+# This relation is stated for context, as per the definition of AvgE.
+ObjectPropertyAssertion(:isAverageCaseVersionOf :AvgP :P)
+
+)

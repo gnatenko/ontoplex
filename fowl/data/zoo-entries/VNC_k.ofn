@@ -1,0 +1,42 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:VNC_k))
+    Declaration(NamedIndividual(:VP_k))
+
+    ############################
+    #   Individual Declarations
+    ############################
+
+    ClassAssertion(:Class :VNC_k)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :VNC_k "VNC_k: Valiant NC Over Field k")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNC_k "Has the same relation to VP_k as NC does to P.\\nMore formally, the class of VP_k problems computable by a straight-line program of depth polylogarithmic in n.\\nSurprisingly, VNC_k = VP_k for any k [VSB+83].")
+    AnnotationAssertion(:comment :VNC_k "VNC_k stands for Valiant NC Over Field k. It has the same relation to VP_k as NC does to P. More formally, it is the class of VP_k problems computable by a straight-line program of depth polylogarithmic in n.")
+
+    ClassAssertion(:Class :VP_k)
+    AnnotationAssertion(:comment :VP_k "VP_k stands for Valiant P over field k.")
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # From the definition "the class of VP_k problems...", it follows that VNC_k is a subclass of VP_k.
+    ObjectPropertyAssertion(
+        Annotation(:comment "This subclass relationship follows from the definition of VNC_k as 'the class of VP_k problems computable by a straight-line program of depth polylogarithmic in n', which makes it a subset of VP_k by definition.")
+        :isSubClassOf :VNC_k :VP_k
+    )
+
+    # Surprisingly, VNC_k = VP_k for any k [VSB+83].
+    ObjectPropertyAssertion(
+        Annotation(:reference "VSB+83")
+        Annotation(:comment "This equality holds for any field k.")
+        :isEqualTo :VNC_k :VP_k
+    )
+)

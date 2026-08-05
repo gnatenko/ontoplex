@@ -1,0 +1,51 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:UE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :UE "UE: Unambiguous Exponential-Time With Linear Exponent")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :UE "Has the same relation to E as UP does to P.")
+AnnotationAssertion(rdfs:comment :UE "Unambiguous Exponential-Time With Linear Exponent")
+ClassAssertion(:Class :UE)
+
+Declaration(NamedIndividual(:E))
+ClassAssertion(:Class :E)
+
+Declaration(NamedIndividual(:UP))
+ClassAssertion(:Class :UP)
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+
+############################
+#   Facts
+############################
+
+# The text states that UE has the same relation to E as UP does to P.
+# We model this relationship with the :extendsByUnambiguousNondeterminism property.
+# The relationship between UP and P is the canonical example of this property.
+
+ObjectPropertyAssertion(:extendsByUnambiguousNondeterminism :UP :P)
+ObjectPropertyAssertion(:extendsByUnambiguousNondeterminism :UE :E)
+
+)

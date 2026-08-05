@@ -1,0 +1,123 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Declarations
+############################
+
+Declaration(NamedIndividual(:Tower))
+Declaration(NamedIndividual(:ELEMENTARY))
+Declaration(NamedIndividual(:PR))
+Declaration(NamedIndividual(:NTower))
+Declaration(NamedIndividual(:DSpaceTower))
+Declaration(NamedIndividual(:SFEq))
+Declaration(NamedIndividual(:WS1S))
+Declaration(NamedIndividual(:TetrationalBound))
+
+
+
+
+############################
+#   Class and Property Definitions
+############################
+
+
+
+
+############################
+#   Individuals
+############################
+
+# Class: Tower
+ClassAssertion(:Class :Tower)
+AnnotationAssertion(rdfs:label :Tower "Tower")
+AnnotationAssertion(rdfs:comment :Tower "The class of problems that are not in ELEMENTARY but only barely so. Defined as the union of DTIME(F_3(p(n))) over all elementary functions p(n), where F_3 is a single application of the third level of the extended Grzegorczyk hierarchy.")
+
+# Class: NTower (for NTIME characterization)
+ClassAssertion(:Class :NTower)
+AnnotationAssertion(rdfs:comment :NTower "Auxiliary class representing the union of NTIME(F_3(p(n))) over all elementary functions p(n). This class is equal to Tower.")
+
+# Class: DSpaceTower (for DSPACE characterization)
+ClassAssertion(:Class :DSpaceTower)
+AnnotationAssertion(rdfs:comment :DSpaceTower "Auxiliary class representing the union of DSPACE(F_3(p(n))) over all elementary functions p(n). This class is equal to Tower.")
+
+# Class: ELEMENTARY
+ClassAssertion(:Class :ELEMENTARY)
+
+AnnotationAssertion(rdfs:comment :ELEMENTARY "The fact that ELEMENTARY has no complete problems with respect to elementary reductions is expressed in the TPTP annotation.")
+
+# Class: PR
+ClassAssertion(:Class :PR)
+
+AnnotationAssertion(rdfs:comment :PR "The fact that PR has no complete problems with respect to elementary reductions is expressed in the TPTP annotation.")
+
+# Bound: TetrationalBound
+ClassAssertion(:Bound :TetrationalBound)
+AnnotationAssertion(rdfs:comment :TetrationalBound "The class of functions f(n) of the form F_3(p(n)), where F_3 is a single application of the third level of the extended Grzegorczyk hierarchy and p(n) is an elementary function.")
+
+# Problem: SFEq
+ClassAssertion(:Problem :SFEq)
+AnnotationAssertion(rdfs:label :SFEq "Star-Free Expression Equivalence")
+
+# Problem: WS1S
+ClassAssertion(:Problem :WS1S)
+AnnotationAssertion(rdfs:label :WS1S "Weak Monadic Theory of One Successor satisfiability")
+
+
+############################
+#   Facts
+############################
+
+# Definition of Tower and its equivalent characterizations
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :dTime :Tower :TetrationalBound
+)
+ObjectPropertyAssertion(:nTime :NTower :TetrationalBound)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isEqualTo :Tower :NTower
+)
+ObjectPropertyAssertion(:dSpace :DSpaceTower :TetrationalBound)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isEqualTo :Tower :DSpaceTower
+)
+
+# Class hierarchy
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isStrictSubClassOf :ELEMENTARY :Tower
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isStrictSubClassOf :Tower :PR
+)
+
+# Tower-complete problems
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isMemberOf :SFEq :Tower
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isHardFor_wrtElementaryReductions :SFEq :Tower
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isMemberOf :WS1S :Tower
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch16")
+    :isHardFor_wrtElementaryReductions :WS1S :Tower
+)
+
+)

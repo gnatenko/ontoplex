@@ -1,0 +1,68 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:ZPE))
+Declaration(NamedIndividual(:ZPP))
+Declaration(NamedIndividual(:EE))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:Poly))
+Declaration(NamedIndividual(:ExpTime))
+
+ClassAssertion(:Class :ZPE)
+AnnotationAssertion(rdfs:label :ZPE "Zero-Error Probabilistic E")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ZPE "ZPE: Zero-Error Probabilistic E")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPE "Same as ZPP, but with 2[power]O(n)-time instead of polynomial-time.\\nZPE = EE if and only if ZPP = EXP [IKW01].")
+ClassAssertion(:Class :ZPP)
+ClassAssertion(:Class :EE)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Bound :Poly)
+ClassAssertion(
+    Annotation(:comment "The class of functions f: N -> N such that f(n) is in 2[power]O(n). Corresponds to exponential time.")
+    :Bound 
+    :ExpTime
+)
+
+############################
+#   New Object Property
+############################
+
+
+
+
+
+
+
+
+
+
+############################
+#   Property Assertions
+############################
+
+# "Same as ZPP, but with 2[power]O(n)-time instead of polynomial-time."
+# This is formalised by defining ZPE using a new ZPTIME relation with an exponential time bound,
+# analogous to how ZPP would be defined with a polynomial time bound.
+ObjectPropertyAssertion(
+    Annotation(:comment "ZPE is the class of problems solvable by a zero-error probabilistic Turing machine in expected exponential time (2[power]O(n)).")
+    :zTime :ZPE :ExpTime
+)
+
+ObjectPropertyAssertion(
+    Annotation(:comment "ZPP is the class of problems solvable by a zero-error probabilistic Turing machine in expected polynomial time. This assertion is added to make the analogy with ZPE explicit.")
+    :zTime :ZPP :Poly
+)
+
+############################
+#   Annotations
+############################
+
+# "ZPE = EE if and only if ZPP = EXP [IKW01]."
+# This equivalence is a theorem that cannot be directly expressed in OWL.
+# It is represented as a TPTP formula attached to the :ZPE individual, with a reference.
+
+
+)

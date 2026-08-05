@@ -1,0 +1,30 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+
+
+
+
+Declaration(NamedIndividual(<https://ontoplex.org/UWAPP^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/WAPP^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/UPP^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/PP^cc>))
+
+ClassAssertion(:Class <https://ontoplex.org/UWAPP^cc>)
+ClassAssertion(:Class <https://ontoplex.org/WAPP^cc>)
+ClassAssertion(:Class <https://ontoplex.org/UPP^cc>)
+ClassAssertion(:Class <https://ontoplex.org/PP^cc>)
+
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/UWAPP^cc> "Unrestricted Communication Analogue of WAPP. Syntactically, this has the same relationship to WAPP^cc as UPP^cc does to PP^cc; i.e., we only allow private (no public) randomness, and do not charge for [alpha] in the cost of a protocol.")
+
+ObjectPropertyAssertion(Annotation(:comment "The relationship between UWAPP[power]cc and WAPP[power]cc is analogous to the one between UPP[power]cc and PP[power]cc.") :isUnrestrictedCommunicationAnalogueOf <https://ontoplex.org/UWAPP^cc> <https://ontoplex.org/WAPP^cc>)
+
+ObjectPropertyAssertion(:isUnrestrictedCommunicationAnalogueOf <https://ontoplex.org/UPP^cc> <https://ontoplex.org/PP^cc>)
+
+ObjectPropertyAssertion(Annotation(:reference "[GLM+15]") Annotation(:comment "UWAPP[power]cc protocols can be efficiently simulated by WAPP[power]cc protocols with a slightly larger [epsilon] parameter.") :isSubClassOf <https://ontoplex.org/UWAPP^cc> <https://ontoplex.org/WAPP^cc>)
+
+)

@@ -1,0 +1,95 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(<https://ontoplex.org/NC^1>))
+Declaration(NamedIndividual(:NC))
+Declaration(NamedIndividual(:_nc))
+Declaration(NamedIndividual(:_nc_1))
+Declaration(NamedIndividual(:5-PBP))
+Declaration(NamedIndividual(<https://ontoplex.org/ACC^0>))
+Declaration(NamedIndividual(:2-EQBP))
+Declaration(NamedIndividual(:L))
+Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
+Declaration(NamedIndividual(:IntegerDivision))
+Declaration(NamedIndividual(<https://ontoplex.org/L-uniform-NC^1>))
+Declaration(NamedIndividual(<https://ontoplex.org/UE*-uniform-NC^1>))
+Declaration(NamedIndividual(:ALOGTIME))
+
+ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+ClassAssertion(:Class :NC)
+ClassAssertion(:Hierarchy :_nc)
+ClassAssertion(:LevelOfHierarchy :_nc_1)
+ClassAssertion(:Class :5-PBP)
+ClassAssertion(:Class <https://ontoplex.org/ACC^0>)
+ClassAssertion(:Class :2-EQBP)
+ClassAssertion(:Class :L)
+ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+ClassAssertion(:Problem :IntegerDivision)
+ClassAssertion(:Class <https://ontoplex.org/L-uniform-NC^1>)
+ClassAssertion(:Class <https://ontoplex.org/UE*-uniform-NC^1>)
+ClassAssertion(:Class :ALOGTIME)
+
+
+# NC[power]1 is level 1 of the NC hierarchy
+ObjectPropertyAssertion(:isUnionOf :NC :_nc)
+ObjectPropertyAssertion(:isLevelOf :_nc_1 :_nc)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/NC^1> :_nc_1)
+
+# [KV94] give a family of functions that is computable in NC[power]1, but not efficiently learnable unless there exists an efficient algorithm for factoring Blum integers.
+
+
+# Was shown to equal 5-PBP [Bar89].
+ObjectPropertyAssertion(
+    Annotation(:reference "[Bar89]")
+    :isEqualTo <https://ontoplex.org/NC^1> :5-PBP
+)
+
+# On the other hand, width 5 is necessary unless NC[power]1 = ACC[power]0 [BT88].
+
+
+# As an application of this result, NC[power]1 can be simulated on a quantum computer with three qubits, one initialized to a pure state and the remaining two in the maximally mixed state [ASV00].
+
+
+# Surprisingly, [AMP02] showed that only a single qubit is needed to simulate NC[power]1 - i.e. that NC[power]1 is contained in 2-EQBP. (Complex amplitudes are needed for this result.)
+ObjectPropertyAssertion(
+    Annotation(:reference "[AMP02]")
+    Annotation(:comment "Complex amplitudes are needed for this result.")
+    :isSubClassOf <https://ontoplex.org/NC^1> :2-EQBP
+)
+
+# Is contained in L [Bor77].
+ObjectPropertyAssertion(
+    Annotation(:reference "[Bor77]")
+    :isSubClassOf <https://ontoplex.org/NC^1> :L
+)
+
+# Contains TC[power]0.
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/TC^0> <https://ontoplex.org/NC^1>)
+
+# NC[power]1 contains the integer division problem [BCH86]...
+ObjectPropertyAssertion(
+    Annotation(:reference "[BCH86]")
+    :isMemberOf :IntegerDivision <https://ontoplex.org/NC^1>
+)
+
+# ...even if an L-uniformity condition is imposed [CDL01].
+ObjectPropertyAssertion(
+    Annotation(:comment "L-uniform NC[power]1 is a subclass of (the default, P-uniform) NC[power]1.")
+    :isSubClassOf <https://ontoplex.org/L-uniform-NC^1> <https://ontoplex.org/NC^1>
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "[CDL01]")
+    :isMemberOf :IntegerDivision <https://ontoplex.org/L-uniform-NC^1>
+)
+
+# U_E[power]*-uniform NC[power]1 is equal to ALOGTIME [RUZ81].
+ObjectPropertyAssertion(
+    Annotation(:reference "[RUZ81]")
+    :isEqualTo <https://ontoplex.org/UE*-uniform-NC^1> :ALOGTIME
+)
+
+)

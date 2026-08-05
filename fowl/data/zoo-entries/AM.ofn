@@ -1,0 +1,168 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Classes
+Declaration(NamedIndividual(:AM))
+ClassAssertion(:Class :AM)
+AnnotationAssertion(rdfs:label :AM "AM")
+AnnotationAssertion(rdfs:comment :AM "The class of decision problems for which a \"yes\" answer can be verified by an Arthur-Merlin protocol, as follows. Arthur, a BPP (i.e. probabilistic polynomial-time) verifier, generates a \"challenge\" based on the input, and sends it together with his random coins to Merlin. Merlin sends back a response, and then Arthur decides whether to accept. Given an algorithm for Arthur, we require that: If the answer is \"yes,\" then Merlin can act in such a way that Arthur accepts with probability at least 2/3 (over the choice of Arthur's random bits). If the answer is \"no,\" then however Merlin acts, Arthur will reject with probability at least 2/3.")
+
+Declaration(NamedIndividual(:AM_2))
+ClassAssertion(:Class :AM_2)
+AnnotationAssertion(rdfs:label :AM_2 "AM[2]")
+
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+AnnotationAssertion(rdfs:label :BPP "BPP")
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+Declaration(NamedIndividual(:coNP))
+ClassAssertion(:Class :coNP)
+AnnotationAssertion(rdfs:label :coNP "coNP")
+
+Declaration(NamedIndividual(:SZK))
+ClassAssertion(:Class :SZK)
+AnnotationAssertion(rdfs:label :SZK "SZK")
+
+Declaration(NamedIndividual(:NP_poly))
+ClassAssertion(:Class :NP_poly)
+AnnotationAssertion(rdfs:label :NP_poly "NP/poly")
+
+Declaration(NamedIndividual(:Pi_2_p))
+ClassAssertion(:Class :Pi_2_p)
+AnnotationAssertion(rdfs:label :Pi_2_p "Π₂ᴾ")
+
+Declaration(NamedIndividual(:Sigma_2_p))
+ClassAssertion(:Class :Sigma_2_p)
+AnnotationAssertion(rdfs:label :Sigma_2_p "Σ₂ᴾ")
+
+Declaration(NamedIndividual(:PH))
+ClassAssertion(:Class :PH)
+AnnotationAssertion(rdfs:label :PH "PH")
+
+Declaration(NamedIndividual(:PP))
+ClassAssertion(:Class :PP)
+AnnotationAssertion(rdfs:label :PP "PP")
+
+Declaration(NamedIndividual(:NE))
+ClassAssertion(:Class :NE)
+AnnotationAssertion(rdfs:label :NE "NE")
+
+Declaration(NamedIndividual(:coNE))
+ClassAssertion(:Class :coNE)
+AnnotationAssertion(rdfs:label :coNE "coNE")
+
+# Problems
+Declaration(NamedIndividual(:GNI))
+ClassAssertion(:Problem :GNI)
+AnnotationAssertion(rdfs:label :GNI "Graph Nonisomorphism")
+
+# Abstract Entities
+Declaration(NamedIndividual(:_ph))
+ClassAssertion(:Hierarchy :_ph)
+AnnotationAssertion(rdfs:label :_ph "Polynomial Hierarchy")
+
+Declaration(NamedIndividual(:_level_2))
+ClassAssertion(:LevelOfHierarchy :_level_2)
+AnnotationAssertion(rdfs:label :_level_2 "Level 2 of a hierarchy")
+
+Declaration(NamedIndividual(:_fact_ipk_in_amkplus2))
+ClassAssertion(:AbstractEntity :_fact_ipk_in_amkplus2)
+
+Declaration(NamedIndividual(:_fact_am_conp_ph_collapse))
+ClassAssertion(:AbstractEntity :_fact_am_conp_ph_collapse)
+
+Declaration(NamedIndividual(:_fact_oracle_am_not_in_pp))
+ClassAssertion(:AbstractEntity :_fact_oracle_am_not_in_pp)
+
+Declaration(NamedIndividual(:_fact_derandomization_am_np))
+ClassAssertion(:AbstractEntity :_fact_derandomization_am_np)
+
+Declaration(NamedIndividual(:_fact_public_vs_private_coins))
+ClassAssertion(:AbstractEntity :_fact_public_vs_private_coins)
+
+
+############################
+#   Facts
+############################
+
+# Surprisingly, it turns out that such a system is just as powerful as a private-coin one [GS86].
+AnnotationAssertion(rdfs:comment :_fact_public_vs_private_coins "Surprisingly, it turns out that such a system is just as powerful as a private-coin one, in which Arthur does not need to send his random coins to Merlin. So, Arthur never needs to hide information from Merlin.")
+AnnotationAssertion(:reference :_fact_public_vs_private_coins "[GS86]")
+
+# AM[k] = AM[2] = AM for constant k>2 [BM88]
+ObjectPropertyAssertion(
+    Annotation(:reference "[BM88]")
+    Annotation(rdfs:comment "For any constant k > 2, AM[k] = AM[2]. As AM[2] = AM, it follows that AM[k] = AM for constant k > 2. This is represented as a TPTP annotation on the base fact.")
+    
+    :isEqualTo :AM :AM_2
+)
+
+# The result of [GS86] can then be stated as follows: IP[k] is contained in AM[k+2] for every k (constant or non-constant).
+AnnotationAssertion(rdfs:comment :_fact_ipk_in_amkplus2 "The statement 'IP[k] is contained in AM[k+2] for every k (constant or non-constant)'.")
+AnnotationAssertion(:reference :_fact_ipk_in_amkplus2 "[GS86]")
+
+
+# AM contains graph nonisomorphism.
+ObjectPropertyAssertion(:isMemberOf :GNI :AM)
+
+# AM contains NP, BPP, and SZK.
+ObjectPropertyAssertion(:isSubClassOf :NP :AM)
+ObjectPropertyAssertion(:isSubClassOf :BPP :AM)
+ObjectPropertyAssertion(:isSubClassOf :SZK :AM)
+
+# AM is contained in NP/poly.
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :NP_poly :NP)
+ObjectPropertyAssertion(:isSubClassOf :AM :NP_poly)
+
+# AM is also contained in [Pi]_2P and this proof relativizes so the containment holds relative to any oracle.
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This containment holds relative to any oracle.")
+    
+    :isSubClassOf :AM :Pi_2_p
+)
+
+# If AM contains coNP then PH collapses to [Sigma]_2P ∩ [Pi]_2P [BHZ87].
+AnnotationAssertion(rdfs:comment :_fact_am_conp_ph_collapse "If AM contains coNP then PH collapses to Σ₂ᴾ ∩ Π₂ᴾ.")
+AnnotationAssertion(:reference :_fact_am_conp_ph_collapse "[BHZ87]")
+
+
+# There exists an oracle relative to which AM is not contained in PP [Ver92].
+AnnotationAssertion(rdfs:comment :_fact_oracle_am_not_in_pp "There exists an oracle relative to which AM is not contained in PP.")
+AnnotationAssertion(:reference :_fact_oracle_am_not_in_pp "[Ver92]")
+
+
+# AM = NP under a strong derandomization assumption... ([MV99], improving [KM99]).
+AnnotationAssertion(rdfs:comment :_fact_derandomization_am_np "AM = NP under the derandomization assumption that some language in NE ∩ coNE requires nondeterministic circuits of size 2[power]Ω(n). (A nondeterministic circuit C has two inputs, x and y, and accepts on x if there exists a y such that C(x,y)=1.)")
+AnnotationAssertion(:reference :_fact_derandomization_am_np "[MV99], improving [KM99]")
+
+
+
+############################
+#   Background Knowledge
+############################
+
+# Complement class relationships
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNE :NE)
+
+# Polynomial Hierarchy structure for level 2
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_2_p :_ph)
+ObjectPropertyAssertion(:isOnLevel :Sigma_2_p :_level_2)
+ObjectPropertyAssertion(:isFromHierarchy :Pi_2_p :_ph)
+ObjectPropertyAssertion(:isOnLevel :Pi_2_p :_level_2)
+ObjectPropertyAssertion(:isClassOfComplementsFor :Pi_2_p :Sigma_2_p)
+ObjectPropertyAssertion(:isUnionOf :PH :_ph)
+
+)

@@ -1,0 +1,72 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+
+
+
+
+
+
+
+
+Declaration(NamedIndividual(<https://ontoplex.org/AC[power]0[m]>))
+ClassAssertion(:Class <https://ontoplex.org/AC[power]0[m]>)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AC[power]0[m]> "AC[power]0[m]: AC[power]0 With MOD m Gates")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AC[power]0[m]> "Same as AC[power]0, but now [bslash]\"MOD m[bslash]\" gates (for a specific m) are allowed in addition to AND, OR, and NOT gates.[bslash]n(A MOD m gate outputs 0 if the sum of its inputs is congruent to 0 modulo m, and 1 otherwise.)")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC[power]0[m]> "See also: QAC[power]0[m].")
+
+Declaration(NamedIndividual(<https://ontoplex.org/AC[power]0>))
+ClassAssertion(:Class <https://ontoplex.org/AC[power]0>)
+
+Declaration(NamedIndividual(<https://ontoplex.org/AC[power]0[p[power]k]>))
+ClassAssertion(:Class <https://ontoplex.org/AC[power]0[p[power]k]>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC[power]0[p[power]k]> "The class AC[power]0[m] where m is a power of a prime p.")
+
+Declaration(NamedIndividual(<https://ontoplex.org/AC[power]0[prod_distinct_primes]>))
+ClassAssertion(:Class <https://ontoplex.org/AC[power]0[prod_distinct_primes]>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC[power]0[prod_distinct_primes]> "The class AC[power]0[m] where m is a product of distinct primes (i.e. m is square-free).")
+
+Declaration(NamedIndividual(<https://ontoplex.org/NC[power]1>))
+ClassAssertion(:Class <https://ontoplex.org/NC[power]1>)
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+
+Declaration(NamedIndividual(<https://ontoplex.org/QAC[power]0[m]>))
+ClassAssertion(:Class <https://ontoplex.org/QAC[power]0[m]>)
+
+Declaration(NamedIndividual(:MOD-q))
+ClassAssertion(:Problem :MOD-q)
+AnnotationAssertion(rdfs:comment :MOD-q "The problem of deciding whether the sum of n bits is congruent to 0 modulo q, for some prime q.")
+
+ObjectPropertyAssertion(:extendsByModGates <https://ontoplex.org/AC[power]0[p[power]k]> <https://ontoplex.org/AC[power]0>)
+ObjectPropertyAssertion(:extendsByModGates <https://ontoplex.org/AC[power]0[prod_distinct_primes]> <https://ontoplex.org/AC[power]0>)
+ObjectPropertyAssertion(:extendsByModGates <https://ontoplex.org/AC[power]0[m]> <https://ontoplex.org/AC[power]0>)
+
+NegativeObjectPropertyAssertion(
+    Annotation(:reference "[Raz87]")
+    Annotation(:reference "[Smo87]")
+    
+    Annotation(rdfs:comment "If m is a power of a prime p, then for any prime q not equal to p, the MOD-q problem is not in AC[power]0[m].")
+    :isMemberOf :MOD-q <https://ontoplex.org/AC[power]0[p[power]k]>
+)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "It follows from the non-containment of the MOD-q problem that for m being a power of a prime, AC[power]0[m] is strictly contained in NC[power]1.")
+    :isStrictSubClassOf <https://ontoplex.org/AC[power]0[p[power]k]> <https://ontoplex.org/NC[power]1>
+)
+
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(rdfs:comment "If m is a product of distinct primes (e.g. 6), then it is not known whether AC[power]0[m] = NP.")
+    :isEqualTo <https://ontoplex.org/AC[power]0[prod_distinct_primes]> :NP
+)
+
+)

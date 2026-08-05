@@ -1,0 +1,37 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    
+    
+    
+
+    Declaration(NamedIndividual(:PostBPP_cc))
+    Declaration(NamedIndividual(:PP_cc))
+    Declaration(NamedIndividual(:PH_cc))
+    Declaration(NamedIndividual(:extended_discrepancy_bound))
+
+    ClassAssertion(:Class :PostBPP_cc)
+    ClassAssertion(:Class :PP_cc)
+    ClassAssertion(:Class :PH_cc)
+    ClassAssertion(:AbstractEntity :extended_discrepancy_bound)
+
+    AnnotationAssertion(rdfs:label :PostBPP_cc "PostBPP[power]cc")
+    AnnotationAssertion(rdfs:comment :PostBPP_cc "Communication Complexity PostBPP")
+    AnnotationAssertion(rdfs:comment :PostBPP_cc "The corresponding model consists of randomized protocols that may output 0, 1, or abort, such that on every input, the non-abort probability is at least some alpha > 0 (which is to be thought of as a function of n), and conditioned on not aborting, the output is correct with probability at least 2/3. The cost of a protocol is defined to be its communication cost plus log(1/alpha).")
+    AnnotationAssertion(rdfs:label :PP_cc "PP[power]cc")
+    AnnotationAssertion(rdfs:label :PH_cc "PH[power]cc")
+    AnnotationAssertion(rdfs:label :extended_discrepancy_bound "extended discrepancy bound")
+
+    ObjectPropertyAssertion(Annotation(:reference "[Kla03]") :isStrictSubClassOf :PostBPP_cc :PP_cc)
+
+    ObjectPropertyAssertion(:isSubClassOf :PostBPP_cc :PH_cc)
+
+    ObjectPropertyAssertion(Annotation(:reference "[GL14]") :hasEquivalentMeasure :PostBPP_cc :extended_discrepancy_bound)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "The complexity measure corresponding to PostBPP[power]cc is equivalent to the extended discrepancy bound.") :hasEquivalentMeasure :PostBPP_cc :extended_discrepancy_bound)
+)

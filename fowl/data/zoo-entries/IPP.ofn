@@ -1,0 +1,99 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:IPP))
+Declaration(NamedIndividual(:IP))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:PPSPACE))
+Declaration(NamedIndividual(:RandomOracle))
+Declaration(NamedIndividual(:IP_rel_RandomOracle))
+Declaration(NamedIndividual(:PSPACE_rel_RandomOracle))
+
+
+############################
+#   New Properties
+############################
+
+# In the absence of a property to denote the "unbounded error" version of a class
+# (similar to how :extendsByBoundedProbability works), we introduce one.
+
+
+
+
+
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :IPP)
+AnnotationAssertion(rdfs:label :IPP "IPP")
+AnnotationAssertion(rdfs:comment :IPP "Unbounded IP. Same as IP, except that if the answer is \"yes,\" there need only be a prover strategy that causes the verifier to accept with probability greater than 1/2, while if the answer is \"no,\" then for all prover strategies the verifier accepts with probability less than 1/2.")
+
+ClassAssertion(:Class :IP)
+AnnotationAssertion(rdfs:label :IP "IP")
+
+ClassAssertion(:Class :PSPACE)
+AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
+
+ClassAssertion(:Class :PPSPACE)
+AnnotationAssertion(rdfs:label :PPSPACE "PPSPACE")
+
+ClassAssertion(:Oracle :RandomOracle)
+AnnotationAssertion(rdfs:comment :RandomOracle "An abstract individual representing the concept of a random oracle, i.e., an oracle chosen uniformly at random from the set of all possible oracles.")
+
+ClassAssertion(:Class.Relative :IP_rel_RandomOracle)
+AnnotationAssertion(rdfs:label :IP_rel_RandomOracle "IP[power]RandomOracle")
+
+ClassAssertion(:Class.Relative :PSPACE_rel_RandomOracle)
+AnnotationAssertion(rdfs:label :PSPACE_rel_RandomOracle "PSPACE[power]RandomOracle")
+
+
+############################
+#   Facts
+############################
+
+# "Same as IP, except that..."
+# IPP is the unbounded-error version of IP. This relationship is part of its definition.
+ObjectPropertyAssertion(Annotation(:reference "[CCG+94]")
+    :isUnboundedErrorVersionOf :IPP :IP
+)
+
+# "See also: PPSPACE."
+# PPSPACE is another name for IPP.
+ObjectPropertyAssertion(:isEqualTo :IPP :PPSPACE)
+
+# "it was also shown that IPP = PSPACE relative to all oracles."
+# This is a statement about all relativizations, which is not directly expressible
+# in OWL. We state the base classes are equal and add a TPTP annotation to formalize
+# the "relative to all oracles" part. The comment explains the interpretation
+# regarding the Random Oracle Hypothesis.
+ObjectPropertyAssertion(
+    Annotation(:reference "[CCG+94]")
+    
+    Annotation(rdfs:comment "The equality IPP = PSPACE holds relative to all oracles. The authors of [CCG+94] interpreted this, in contrast with the fact that IP is strictly contained in PSPACE relative to a random oracle, as evidence against the Random Oracle Hypothesis.")
+    :isEqualTo :IPP :PSPACE
+)
+
+# Relativization of IP to a random oracle
+ObjectPropertyAssertion(:hasBase :IP_rel_RandomOracle :IP)
+ObjectPropertyAssertion(:hasPower :IP_rel_RandomOracle :RandomOracle)
+
+# Relativization of PSPACE to a random oracle
+ObjectPropertyAssertion(:hasBase :PSPACE_rel_RandomOracle :PSPACE)
+ObjectPropertyAssertion(:hasPower :PSPACE_rel_RandomOracle :RandomOracle)
+
+# "Since IP is strictly contained in PSPACE relative to a random oracle..."
+ObjectPropertyAssertion(:isStrictSubClassOf :IP_rel_RandomOracle :PSPACE_rel_RandomOracle)
+
+)

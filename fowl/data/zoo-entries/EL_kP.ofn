@@ -1,0 +1,40 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:EL_kP))
+Declaration(NamedIndividual(:L_kP))
+Declaration(NamedIndividual(:Sigma_kP))
+Declaration(NamedIndividual(:Sigma_k_minus_1P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:SAT))
+
+
+
+ClassAssertion(:Class :EL_kP)
+
+AnnotationAssertion(:comment :EL_kP "The Extended Low Hierarchy (EL_kP). It is an extension of L_kP and is defined as the class of problems A such that ΣₖPᴬ is contained in Σₖ₋₁Pᴬ'ᴺᴾ.")
+
+ClassAssertion(:Class :L_kP)
+
+ClassAssertion(:Class :Sigma_kP)
+ClassAssertion(:Class :Sigma_k_minus_1P)
+ClassAssertion(:Class :NP)
+
+ClassAssertion(:Problem :SAT)
+ClassAssertion(:Oracle :SAT)
+ObjectPropertyAssertion(:isMemberOf :SAT :NP)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+
+ObjectPropertyAssertion(:isSubClassOf :L_kP :EL_kP)
+
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :EL_kP "EL_kP: Extended Low Hierarchy")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EL_kP "An extension of L_kP.
+The class of problems A such that [Sigma]_kP^A is contained in [Sigma]_k-1P^A,NP.
+Defined in [BBS86].")
+AnnotationAssertion(:reference :EL_kP "BBS86")
+
+)

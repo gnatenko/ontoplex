@@ -1,0 +1,107 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:coNP_poly))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNP_poly "coNP/poly: Complement of NP/poly")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNP_poly "If NP is contained in coNP/poly then PH collapses to S_2P^NP [CCH+01].\\nNP^NP^NP^(coNP/poly ∩ NP) = NP^NP^NP [HNO+96]\\nNote: At the suggestion of Luis Antu~es, the above specimen of the Complexity Zoo has been locked in a cage.")
+AnnotationAssertion(:comment :coNP_poly "Represents the complexity class coNP/poly. The name coNP_poly is used instead of coNP/poly to be a valid NCName.")
+AnnotationAssertion(:comment :coNP_poly "Note from the Complexity Zoo: At the suggestion of Luis Antu~es, the above specimen of the Complexity Zoo has been locked in a cage.")
+ClassAssertion(:Class :coNP_poly)
+
+Declaration(NamedIndividual(:NP_poly))
+AnnotationAssertion(:comment :NP_poly "Represents the complexity class NP/poly. The name NP_poly is used instead of NP/poly to be a valid NCName.")
+ClassAssertion(:Class :NP_poly)
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+
+Declaration(NamedIndividual(:coNP))
+ClassAssertion(:Class :coNP)
+
+Declaration(NamedIndividual(:PH))
+ClassAssertion(:Class :PH)
+
+Declaration(NamedIndividual(:S_2P))
+ClassAssertion(:Class :S_2P)
+
+Declaration(NamedIndividual(<https://ontoplex.org/S_2P^NP>))
+AnnotationAssertion(:comment <https://ontoplex.org/S_2P^NP> "Represents the complexity class S_2P^NP.")
+ClassAssertion(:Class.Relative <https://ontoplex.org/S_2P^NP>)
+
+Declaration(NamedIndividual(:_ph))
+ClassAssertion(:Hierarchy :_ph)
+
+Declaration(NamedIndividual(:SAT))
+AnnotationAssertion(:comment :SAT "The Boolean satisfiability problem, used as a canonical oracle for NP.")
+ClassAssertion(:Problem :SAT)
+ClassAssertion(:Oracle :SAT)
+
+# Basic class relations
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP_poly :NP_poly)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :NP_poly :NP)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+ObjectPropertyAssertion(:isUnionOf :PH :_ph)
+
+# Relativized class definition
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/S_2P^NP> :S_2P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/S_2P^NP> :SAT)
+
+# Oracle completeness
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+ObjectPropertyAssertion(:isMemberOf :SAT :NP)
+
+# Fact 1: If NP is contained in coNP/poly then PH collapses to S_2P[power]NP [CCH+01].
+Declaration(NamedIndividual(:_fact_coNP_poly_collapse))
+ClassAssertion(:AbstractEntity :_fact_coNP_poly_collapse)
+AnnotationAssertion(:comment :_fact_coNP_poly_collapse "Represents the fact that if NP is contained in coNP/poly then PH collapses to S_2P[power]NP.")
+
+AnnotationAssertion(:reference :_fact_coNP_poly_collapse "[CCH+01]")
+
+# Fact 2: NP[power]NP[power]NP[power](coNP/poly ∩ NP) = NP[power]NP[power]NP [HNO+96]
+
+# Define the class for the intersection 'coNP/poly ∩ NP'
+Declaration(NamedIndividual(:coNP_poly_intersect_NP))
+ClassAssertion(:Class :coNP_poly_intersect_NP)
+AnnotationAssertion(:comment :coNP_poly_intersect_NP "This class represents the intersection of coNP/poly and NP.")
+
+
+# Define a complete problem for this intersection class to serve as an oracle.
+Declaration(NamedIndividual(:P_coNP_poly_intersect_NP))
+ClassAssertion(:Problem :P_coNP_poly_intersect_NP)
+ClassAssertion(:Oracle :P_coNP_poly_intersect_NP)
+AnnotationAssertion(:comment :P_coNP_poly_intersect_NP "A canonical problem that is complete for the class :coNP_poly_intersect_NP.")
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :P_coNP_poly_intersect_NP :coNP_poly_intersect_NP)
+ObjectPropertyAssertion(:isMemberOf :P_coNP_poly_intersect_NP :coNP_poly_intersect_NP)
+
+# Define the tower of relativized classes for the equality.
+# NP[power]NP
+Declaration(NamedIndividual(<https://ontoplex.org/NP^NP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/NP^NP>)
+AnnotationAssertion(:comment <https://ontoplex.org/NP^NP> "Represents the class NP^NP.")
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP^NP> :NP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP^NP> :SAT)
+
+# NP[power]NP[power]NP
+Declaration(NamedIndividual(<https://ontoplex.org/NP^NP^NP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/NP^NP^NP>)
+AnnotationAssertion(:comment <https://ontoplex.org/NP^NP^NP> "Represents the class NP^NP^NP.")
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP^NP^NP> <https://ontoplex.org/NP^NP>)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP^NP^NP> :SAT)
+
+# NP[power]NP[power]NP[power](coNP/poly ∩ NP)
+Declaration(NamedIndividual(<https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP>)
+AnnotationAssertion(:comment <https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP> "Represents the class NP^NP^NP^(coNP/poly ∩ NP).")
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP> <https://ontoplex.org/NP^NP^NP>)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP> :P_coNP_poly_intersect_NP)
+
+# State the equality from Fact 2
+ObjectPropertyAssertion(
+    Annotation(:reference "[HNO+96]")
+    :isEqualTo <https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP> <https://ontoplex.org/NP^NP^NP>
+)
+)

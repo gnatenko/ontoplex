@@ -1,0 +1,35 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/CL#P>))
+    Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(
+        :Class <https://ontoplex.org/CL#P>
+    )
+
+    AnnotationAssertion(
+        rdfs:label <https://ontoplex.org/CL#P> "Cluster Sharp-P"
+    )
+
+    
+
+    ClassAssertion(:Class <https://ontoplex.org/#P>)
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "[HHK+05]")
+        :isSubClassOf <https://ontoplex.org/CL#P> <https://ontoplex.org/#P>
+    )
+)

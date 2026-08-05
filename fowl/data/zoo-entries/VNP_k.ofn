@@ -1,0 +1,100 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:VNP_k))
+    Declaration(NamedIndividual(:VP_k))
+    Declaration(NamedIndividual(:PERMANENT))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:P_poly))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:NP_poly))
+    Declaration(NamedIndividual(:NC2_poly))
+    Declaration(NamedIndividual(:NC3))
+    Declaration(NamedIndividual(:NC3_poly))
+    Declaration(NamedIndividual(:PH))
+    Declaration(NamedIndividual(:PH_poly))
+    Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+    Declaration(NamedIndividual(<https://ontoplex.org/#P_poly>))
+    Declaration(NamedIndividual(:FP))
+    Declaration(NamedIndividual(:FP_poly))
+    Declaration(NamedIndividual(:Sigma_2_p))
+    Declaration(NamedIndividual(:_ph))
+    
+    
+    
+
+    ClassAssertion(:Class :VNP_k)
+    AnnotationAssertion(:reference :VNP_k "Val79b")
+    AnnotationAssertion(rdfs:comment :VNP_k "VNP_k stands for Valiant NP Over a Field k. A superclass of VP_k in Valiant's algebraic complexity theory, but not quite the analogue of NP. A problem is in VNP_k if there exists a polynomial p computable in VP_k (i.e., by a polynomial-size straight-line program) such that the result is obtained by summing p over all 2^h possible boolean assignments to a subset of its variables. The properties of this class may depend on the underlying field k, which is not explicitly modeled.")
+
+    ClassAssertion(:Class :VP_k)
+    AnnotationAssertion(rdfs:comment :VP_k "VP_k stands for Valiant P Over a Field k. A class in Valiant's algebraic complexity theory, analogous to P.")
+
+    ClassAssertion(:Problem :PERMANENT)
+    AnnotationAssertion(rdfs:comment :PERMANENT "The problem of computing the permanent of an n-by-n matrix of indeterminates.")
+
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class :P_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+
+    ClassAssertion(:Class :NP)
+    ClassAssertion(:Class :NP_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NP_poly :NP)
+
+    ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+    ClassAssertion(:Class :NC2_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NC2_poly <https://ontoplex.org/NC^2>)
+
+    ClassAssertion(:Class :NC3)
+    ClassAssertion(:Class :NC3_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NC3_poly :NC3)
+
+    ClassAssertion(:Class :PH)
+    ClassAssertion(:Class :PH_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :PH_poly :PH)
+
+    ClassAssertion(:Class <https://ontoplex.org/#P>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/#P> "A class of counting functions associated with NP decision problems. Although a function class, it is represented here as a :Class for its relation to other complexity classes.")
+    
+    ClassAssertion(:Class <https://ontoplex.org/#P_poly>)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/#P_poly> <https://ontoplex.org/#P>)
+
+    ClassAssertion(:Class :FP)
+    ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+
+    ClassAssertion(:Class :FP_poly)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :FP_poly :FP)
+
+    ClassAssertion(:Class :Sigma_2_p)
+
+    ClassAssertion(:Hierarchy :_ph)
+    ObjectPropertyAssertion(:isUnionOf :PH :_ph)
+
+    
+    
+    
+
+    ObjectPropertyAssertion(:isSubClassOf :VP_k :VNP_k)
+
+    ObjectPropertyAssertion(Annotation(:reference "Val79b") Annotation(:reference "Bur00") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2. The hardness is with respect to p-projections.") :isHardFor :PERMANENT :VNP_k)
+    ObjectPropertyAssertion(Annotation(:reference "Val79b") Annotation(:reference "Bur00") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2.") :isMemberOf :PERMANENT :VNP_k)
+
+    ObjectPropertyAssertion(Annotation(:hypothesis "true") Annotation(rdfs:comment "A central conjecture is that VP_k is not equal to VNP_k.") :isStrictSubClassOf :VP_k :VNP_k)
+    
+    
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+)

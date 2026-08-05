@@ -1,0 +1,63 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:NE))
+Declaration(NamedIndividual(:LinExp))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:P_NE))
+Declaration(NamedIndividual(:NP_NE))
+Declaration(NamedIndividual(:NE-complete_problem))
+
+ClassAssertion(:Class :NE)
+AnnotationAssertion(rdfs:comment :NE "Nondeterministic E, or nondeterministic exponential time with linear exponent (i.e. NTIME(2[power]O(n))).")
+
+ClassAssertion(:Bound :LinExp)
+AnnotationAssertion(rdfs:comment :LinExp "The class of functions f(n) of the form 2[power]O(n).")
+
+ClassAssertion(:Class :NEXP)
+AnnotationAssertion(rdfs:comment :NEXP "Nondeterministic exponential time.")
+
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :NP)
+
+ClassAssertion(:Class.Relative :P_NE)
+AnnotationAssertion(rdfs:comment :P_NE "The class of problems solvable in polynomial time with an oracle for NE, denoted P[power]NE.")
+
+ClassAssertion(:Class.Relative :NP_NE)
+AnnotationAssertion(rdfs:comment :NP_NE "The class of problems solvable in nondeterministic polynomial time with an oracle for NE, denoted NP[power]NE.")
+
+ClassAssertion(:Oracle :NE-complete_problem)
+AnnotationAssertion(rdfs:comment :NE-complete_problem "A representative problem that is complete for the class NE, used as an oracle.")
+
+
+# Definition of NE as NTIME(2[power]O(n))
+ObjectPropertyAssertion(:nTime :NE :LinExp)
+
+# NE is contained in NEXP
+ObjectPropertyAssertion(:isSubClassOf :NE :NEXP)
+
+# P[power]NE = NP[power]NE [Hem89]
+
+ObjectPropertyAssertion(:hasBase :P_NE :P)
+ObjectPropertyAssertion(:hasPower :P_NE :NE-complete_problem)
+
+ObjectPropertyAssertion(:hasBase :NP_NE :NP)
+ObjectPropertyAssertion(:hasPower :NP_NE :NE-complete_problem)
+
+# The equality assertion with its reference
+ObjectPropertyAssertion(
+    Annotation(:reference "Hem89")
+    :isEqualTo :P_NE :NP_NE
+)
+
+# Completeness of the oracle problem (implied by the P[power]NE notation)
+ObjectPropertyAssertion(:isHardFor :NE-complete_problem :NE)
+ObjectPropertyAssertion(:isMemberOf :NE-complete_problem :NE)
+
+)

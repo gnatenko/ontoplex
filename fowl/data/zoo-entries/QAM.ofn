@@ -1,0 +1,70 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+    ############################
+    # Individuals
+    ############################
+
+    Declaration(NamedIndividual(:QAM))
+    Declaration(NamedIndividual(:QMA))
+    Declaration(NamedIndividual(:QIP_2))
+    Declaration(NamedIndividual(:BP_PP))
+    Declaration(NamedIndividual(:PSPACE))
+
+    ############################
+    # Class Assertions
+    ############################
+
+    ClassAssertion(:Class :QAM)
+    ClassAssertion(:Class :QMA)
+    ClassAssertion(:Class :QIP_2)
+    ClassAssertion(:Class :BP_PP)
+    ClassAssertion(:Class :PSPACE)
+
+    ############################
+    # Annotations
+    ############################
+
+    AnnotationAssertion(rdfs:label :QAM "QAM")
+    AnnotationAssertion(rdfs:label :QAM "Quantum AM")
+    AnnotationAssertion(rdfs:comment :QAM "The class of decision problems for which a 'yes' answer can be verified by a public-coin quantum AM protocol, as follows. Arthur generates a uniformly random (classical) string and sends it to Merlin. Merlin responds with a polynomial-size quantum certificate, on which Arthur can perform any BQP operation. The completeness and soundness requirements are the same as for AM.")
+    AnnotationAssertion(
+        Annotation(:reference "MW05")
+        rdfs:comment :QAM "Defined by Marriott and Watrous [MW05]."
+    )
+
+    AnnotationAssertion(rdfs:label :QIP_2 "QIP[2]")
+    AnnotationAssertion(rdfs:comment :QIP_2 "The class of problems having a quantum interactive proof system with 2 messages (one from verifier to prover, one from prover to verifier).")
+
+    AnnotationAssertion(rdfs:label :BP_PP "BP.PP")
+    AnnotationAssertion(rdfs:comment :BP_PP "The complexity class BP[bullet]PP.")
+
+
+    ############################
+    # Object Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "MW05")
+        :isSubClassOf :QMA :QAM
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "MW05")
+        :isSubClassOf :QAM :QIP_2
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "MW05")
+        :isSubClassOf :QAM :BP_PP
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "MW05")
+        :isSubClassOf :QAM :PSPACE
+    )
+)

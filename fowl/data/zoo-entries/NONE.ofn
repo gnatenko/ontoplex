@@ -1,0 +1,70 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+# Declarations
+############################
+
+Declaration(NamedIndividual(:NONE))
+Declaration(NamedIndividual(:ALL))
+Declaration(NamedIndividual(:coALL))
+Declaration(NamedIndividual(:SPARSE))
+Declaration(NamedIndividual(:coSPARSE))
+Declaration(NamedIndividual(:TALLY))
+Declaration(NamedIndividual(:coTALLY))
+Declaration(NamedIndividual(:_fact_none_closed_poly_reduc))
+Declaration(NamedIndividual(:_fact_none_eq_sparse_cosparse))
+Declaration(NamedIndividual(:_fact_none_eq_tally_cotally))
+
+
+############################
+# Class Assertions
+############################
+
+ClassAssertion(:Class :NONE)
+ClassAssertion(:Class :ALL)
+ClassAssertion(:Class :coALL)
+ClassAssertion(:Class :SPARSE)
+ClassAssertion(:Class :coSPARSE)
+ClassAssertion(:Class :TALLY)
+ClassAssertion(:Class :coTALLY)
+ClassAssertion(:AbstractEntity :_fact_none_closed_poly_reduc)
+ClassAssertion(:AbstractEntity :_fact_none_eq_sparse_cosparse)
+ClassAssertion(:AbstractEntity :_fact_none_eq_tally_cotally)
+
+
+############################
+# Axioms and Annotations
+############################
+
+# Axioms about NONE
+AnnotationAssertion(rdfs:comment :NONE "The class that does not contain any languages. Is the opposite of ALL, but does not equal the complement coALL = ALL.")
+
+# Fact: "Is closed under polynomial-time Turing reductions"
+AnnotationAssertion(rdfs:comment :_fact_none_closed_poly_reduc "Represents the fact that NONE is closed under polynomial-time Turing reductions. This is vacuously true as NONE is the empty class.")
+
+
+# Fact: "Equals SPARSE ∩ coSPARSE"
+AnnotationAssertion(rdfs:comment :_fact_none_eq_sparse_cosparse "Represents the fact that NONE = SPARSE ∩ coSPARSE. Since class intersection is not directly expressible using the schema's relations, this equality is asserted with a TPTP axiom on membership.")
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coSPARSE :SPARSE)
+
+# Fact: "and TALLY ∩ coTALLY"
+AnnotationAssertion(rdfs:comment :_fact_none_eq_tally_cotally "Represents the fact that NONE = TALLY ∩ coTALLY.")
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coTALLY :TALLY)
+
+
+# Axioms about ALL
+AnnotationAssertion(rdfs:comment :ALL "The class of all languages.")
+AnnotationAssertion(rdfs:comment :coALL "Represents the complement of ALL.")
+# Fact: "the complement coALL = ALL"
+ObjectPropertyAssertion(:isClassOfComplementsFor :coALL :ALL)
+ObjectPropertyAssertion(:isEqualTo :coALL :ALL)
+
+)

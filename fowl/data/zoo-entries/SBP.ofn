@@ -1,0 +1,112 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+    ############################
+    #   Named Individuals
+    ############################
+
+    # Classes
+    Declaration(NamedIndividual(:SBP))
+    Declaration(NamedIndividual(:MA))
+    Declaration(NamedIndividual(:WAPP))
+    Declaration(NamedIndividual(:existsBPP))
+    Declaration(NamedIndividual(:AM))
+    Declaration(NamedIndividual(:BPP_path))
+    Declaration(NamedIndividual(:Sigma_2_p))
+    Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+    Declaration(NamedIndividual(:FP))
+
+    # Problems
+    Declaration(NamedIndividual(:SAT))
+
+    # Hierarchies and Levels
+    Declaration(NamedIndividual(:_ph))
+    Declaration(NamedIndividual(:_ph_level_2))
+
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :SBP)
+    AnnotationAssertion(rdfs:comment :SBP "Small Bounded-Error Probability")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :SBP "SBP: Small Bounded-Error Probability")
+    AnnotationAssertion(
+        <https://ontoplex.org/zoo/body> :SBP
+        "The class of decision problems for which the following holds.
+There exists a sharpP function f and an FP function g such that, for all inputs x,
+If the answer is \"yes\" then f(x) > g(x).
+If the answer is \"no\" then f(x) < g(x)/2."
+    )
+    
+
+    ClassAssertion(:Class :MA)
+    ClassAssertion(:Class :WAPP)
+    ClassAssertion(:Class :existsBPP)
+    ClassAssertion(:Class :AM)
+    ClassAssertion(:Class :BPP_path)
+    ClassAssertion(:Class :Sigma_2_p)
+    ClassAssertion(:Class <https://ontoplex.org/#P>)
+    ClassAssertion(:Class :FP)
+
+    ClassAssertion(:Problem :SAT)
+
+    ClassAssertion(:Hierarchy :_ph)
+    ClassAssertion(:LevelOfHierarchy :_ph_level_2)
+
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # SBP contains MA, WAPP, and [exists]BPP. [BGM02]
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :MA :SBP
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :WAPP :SBP
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :existsBPP :SBP
+    )
+
+    # SBP is contained in AM and BPP_path. [BGM02]
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :SBP :AM
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[BGM02]")
+        :isSubClassOf :SBP :BPP_path
+    )
+
+    # There exists an oracle relative to which SBP is not contained in [Sigma]_2P. [BGM02]
+    
+    ObjectPropertyAssertion(:isFromHierarchy :Sigma_2_p :_ph)
+    ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
+    ObjectPropertyAssertion(:isOnLevel :Sigma_2_p :_ph_level_2)
+
+    # SBP is closed under union. [BGM02]
+    
+
+    # There exists an oracle relative to which SBP is not closed under intersection [GLM+15].
+    
+
+    # If SAT can be solved by an NP-machine with sub-exponential number of accepting paths, then SBP = AM [Vol20]
+    ObjectPropertyAssertion(
+        Annotation(:hypothesis "true")
+        Annotation(:reference "[Vol20]")
+        Annotation(rdfs:comment "This equality holds under the hypothesis that SAT can be solved by an NP-machine with a sub-exponential number of accepting paths.")
+        :isEqualTo :SBP :AM
+    )
+    
+)

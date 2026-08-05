@@ -1,0 +1,75 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:MaxPB))
+ClassAssertion(:Class :MaxPB)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :MaxPB "MaxPB: MaxNP Polynomially Bounded")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxPB "The subclass of MaxNP problems for which the cost function is guaranteed always to be bounded by a polynomial.\\nMinPB can be defined similarly.\\nDefined in [KT94].\\nThe closure of MaxPB under PTAS reductions equals NPOPB [CKS+99].")
+AnnotationAssertion(:comment :MaxPB "The class of MaxNP problems for which the cost function is guaranteed always to be bounded by a polynomial.")
+
+Declaration(NamedIndividual(:MaxNP))
+ClassAssertion(:Class :MaxNP)
+
+Declaration(NamedIndividual(:MinPB))
+ClassAssertion(:Class :MinPB)
+AnnotationAssertion(:comment :MinPB "The class of MinNP problems for which the cost function is guaranteed always to be bounded by a polynomial, analogous to MaxPB.")
+
+Declaration(NamedIndividual(:MinNP))
+ClassAssertion(:Class :MinNP)
+AnnotationAssertion(:comment :MinNP "The class of minimization problems corresponding to MaxNP. Its existence is assumed by analogy with MaxPB.")
+
+Declaration(NamedIndividual(:NPOPB))
+ClassAssertion(:Class :NPOPB)
+
+Declaration(NamedIndividual(:_closure_MaxPB_PTAS))
+ClassAssertion(:Class :_closure_MaxPB_PTAS)
+AnnotationAssertion(:comment :_closure_MaxPB_PTAS "An abstract individual standing for the class representing the closure of MaxPB under PTAS reductions.")
+
+
+############################
+#   Axioms
+############################
+
+# "The subclass of MaxNP problems for which the cost function is guaranteed always to be bounded by a polynomial."
+# This is captured by two statements: a definitional one and a subclass one.
+ObjectPropertyAssertion(Annotation(:reference "KT94") :isPolynomiallyBoundedVersionOf :MaxPB :MaxNP)
+
+ObjectPropertyAssertion(:isSubClassOf :MaxPB :MaxNP)
+
+
+# "MinPB can be defined similarly."
+ObjectPropertyAssertion(Annotation(:reference "KT94") Annotation(:comment "This fact is stated by analogy with MaxPB, as mentioned in the text.") :isPolynomiallyBoundedVersionOf :MinPB :MinNP)
+
+ObjectPropertyAssertion(:isSubClassOf :MinPB :MinNP)
+
+
+# "The closure of MaxPB under PTAS reductions equals NPOPB [CKS+99]."
+ObjectPropertyAssertion(Annotation(:reference "CKS+99")  :isEqualTo :_closure_MaxPB_PTAS :NPOPB)
+
+# A consequence of the above equality is that MaxPB is a subclass of NPOPB.
+ObjectPropertyAssertion(Annotation(:reference "CKS+99") Annotation(:comment "This follows from the fact that the closure of a class contains the class itself, and that this closure is equal to NPOPB.") :isSubClassOf :MaxPB :NPOPB)
+
+)

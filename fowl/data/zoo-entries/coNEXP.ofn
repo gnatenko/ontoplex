@@ -1,0 +1,29 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+Declaration(NamedIndividual(:coNEXP))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(<https://ontoplex.org/NEXP/poly>))
+
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNEXP "coNEXP: Complement of NEXP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNEXP "Contained in NEXP/poly (folklore result reported in [[http://oldblog.computationalcomplexity.org/2004/01/little-theorem.html Fortnow's weblog]]).")
+AnnotationAssertion(:comment :coNEXP "Complement of NEXP")
+
+ClassAssertion(:Class :coNEXP)
+ClassAssertion(:Class :NEXP)
+ClassAssertion(:Class <https://ontoplex.org/NEXP/poly>)
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNEXP :NEXP)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NEXP/poly> :NEXP)
+
+ObjectPropertyAssertion(
+    Annotation(:comment "folklore result reported in Fortnow's weblog")
+    Annotation(:reference "http://oldblog.computationalcomplexity.org/2004/01/little-theorem.html")
+    :isSubClassOf :coNEXP <https://ontoplex.org/NEXP/poly>
+)
+)

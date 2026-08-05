@@ -1,0 +1,66 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:NC))
+ClassAssertion(:Class :NC)
+AnnotationAssertion(rdfs:comment :NC "The class of problems solvable by a uniform family of polynomial-size, polylogarithmic-depth Boolean circuits.")
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
+
+Declaration(NamedIndividual(:NNC_poly))
+ClassAssertion(:Class :NNC_poly)
+AnnotationAssertion(rdfs:comment :NNC_poly "The class NNC(f(n)) for f(n) being a polynomial. NNC(f(n)) is the class of problems solvable by uniform NC-style circuits with O(f(n)) nondeterministic gates. A nondeterministic gate has no inputs and a single output bit. Defined in [Wol94].")
+AnnotationAssertion(:reference :NNC_poly "Wol94")
+
+AnnotationAssertion(:comment :NNC_poly "The TPTP predicate nnc_definition(C, Base, Bound) expresses that class C is defined similarly to class Base, but with an additional resource of nondeterministic gates, where the number of gates is bounded by a function from the class Bound.")
+
+
+Declaration(NamedIndividual(:NNC_log))
+ClassAssertion(:Class :NNC_log)
+AnnotationAssertion(rdfs:comment :NNC_log "The class NNC(f(n)) for f(n) = log(n). Defined in [Wol94].")
+AnnotationAssertion(:reference :NNC_log "Wol94")
+
+
+Declaration(NamedIndividual(:NNC_polylog))
+ClassAssertion(:Class :NNC_polylog)
+AnnotationAssertion(rdfs:comment :NNC_polylog "The class NNC(f(n)) for f(n) = polylog(n). Defined in [Wol94].")
+AnnotationAssertion(:reference :NNC_polylog "Wol94")
+
+
+Declaration(NamedIndividual(:DSPACE_polylog))
+ClassAssertion(:Class :DSPACE_polylog)
+AnnotationAssertion(rdfs:comment :DSPACE_polylog "The class DSPACE(polylog(n)).")
+
+
+# Axioms from [Wol94]
+
+ObjectPropertyAssertion(Annotation(:reference "Wol94") :isEqualTo :NNC_poly :NP)
+
+ObjectPropertyAssertion(Annotation(:reference "Wol94") :isEqualTo :NNC_log :NC)
+
+ObjectPropertyAssertion(Annotation(:reference "Wol94") :isSubClassOf :NNC_polylog :DSPACE_polylog)
+
+
+# Definition of DSPACE(polylog)
+
+ObjectPropertyAssertion(:dSpace :DSPACE_polylog :PolyLog)
+
+)

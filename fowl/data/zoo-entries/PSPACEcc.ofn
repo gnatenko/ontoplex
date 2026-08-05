@@ -1,0 +1,28 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(zoo:=<http://www.complexityzoo.net/Complexipedia:>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/PSPACE^cc>))
+    ClassAssertion(:Class <https://ontoplex.org/PSPACE^cc>)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/PSPACE^cc> "PSPACE[power]cc: Communication Complexity PSPACE")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PSPACE^cc> "This class is not defined in terms of space, but rather by analogy with the characterization PSPACE=AP. Specifically, a protocol corresponds to a boolean formula where each leaf represents (the indicator function of) a rectangle; the cost of a protocol is the log of the size of the formula. Contains PH^cc.")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/PSPACE^cc> "A communication complexity class. The definition of PSPACE[power]cc is by analogy with the characterization PSPACE = AP. The class itself is not defined in terms of space or time bounds on a Turing machine.")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/PH^cc>))
+    ClassAssertion(:Class <https://ontoplex.org/PH^cc>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/PH^cc> "The communication complexity analogue of the polynomial hierarchy PH.")
+
+    # PSPACE[power]cc contains PH[power]cc.
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/PH^cc> <https://ontoplex.org/PSPACE^cc>)
+
+    # The background fact PSPACE = AP, which is mentioned as the basis for the analogical definition of PSPACE[power]cc.
+    Declaration(NamedIndividual(:PSPACE))
+    ClassAssertion(:Class :PSPACE)
+    Declaration(NamedIndividual(:AP))
+    ClassAssertion(:Class :AP)
+    ObjectPropertyAssertion(:isEqualTo :PSPACE :AP)
+)

@@ -1,0 +1,90 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    Declaration(NamedIndividual(:QRG))
+    ClassAssertion(:Class :QRG)
+    AnnotationAssertion(:comment :QRG "Quantum Refereed Games. By definition, equal to QRG[poly].")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/QRG[1]>))
+    ClassAssertion(:Class <https://ontoplex.org/QRG[1]>)
+    AnnotationAssertion(:comment <https://ontoplex.org/QRG[1]> "Quantum Refereed Games with 1 turn.")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/QRG[2]>))
+    ClassAssertion(:Class <https://ontoplex.org/QRG[2]>)
+    AnnotationAssertion(:comment <https://ontoplex.org/QRG[2]> "Quantum Refereed Games with 2 turns.")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/QRG[4]>))
+    ClassAssertion(:Class <https://ontoplex.org/QRG[4]>)
+    AnnotationAssertion(:comment <https://ontoplex.org/QRG[4]> "Quantum Refereed Games with 4 turns.")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/QRG[poly]>))
+    ClassAssertion(:Class <https://ontoplex.org/QRG[poly]>)
+    AnnotationAssertion(:comment <https://ontoplex.org/QRG[poly]> "Quantum Refereed Games with a polynomial number of turns. Messages are exchanged in parallel.")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/RG[1]>))
+    ClassAssertion(:Class <https://ontoplex.org/RG[1]>)
+    AnnotationAssertion(:comment <https://ontoplex.org/RG[1]> "Refereed Games with 1 turn. The classical counterpart to QRG[1].")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/RG[2]>))
+    ClassAssertion(:Class <https://ontoplex.org/RG[2]>)
+    AnnotationAssertion(:comment <https://ontoplex.org/RG[2]> "Refereed Games with 2 turns. The classical counterpart to QRG[2].")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/RG[poly]>))
+    ClassAssertion(:Class <https://ontoplex.org/RG[poly]>)
+    AnnotationAssertion(:comment <https://ontoplex.org/RG[poly]> "Refereed Games with a polynomial number of turns. The classical counterpart to QRG[poly].")
+
+    Declaration(NamedIndividual(:SQG))
+    ClassAssertion(:Class :SQG)
+
+    Declaration(NamedIndividual(:PSPACE))
+    ClassAssertion(:Class :PSPACE)
+
+    Declaration(NamedIndividual(:EXP))
+    ClassAssertion(:Class :EXP)
+
+    ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/QRG[poly]> :QRG)
+
+    ObjectPropertyAssertion(:isQuantumVersionOf <https://ontoplex.org/QRG[1]> <https://ontoplex.org/RG[1]>)
+    
+    ObjectPropertyAssertion(:isQuantumVersionOf <https://ontoplex.org/QRG[2]> <https://ontoplex.org/RG[2]>)
+    ObjectPropertyAssertion(:isQuantumVersionOf <https://ontoplex.org/QRG[poly]> <https://ontoplex.org/RG[poly]>)
+
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/RG[1]> <https://ontoplex.org/QRG[1]>)
+    
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/RG[2]> <https://ontoplex.org/QRG[2]>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/RG[poly]> <https://ontoplex.org/QRG[poly]>)
+
+    ObjectPropertyAssertion(Annotation(:comment "This follows from PSPACE being contained in RG[k] for k >= 2, and RG[k] being contained in QRG[k].") :isSubClassOf :PSPACE <https://ontoplex.org/QRG[2]>)
+    ObjectPropertyAssertion(:isSubClassOf :PSPACE <https://ontoplex.org/QRG[4]>)
+
+    ObjectPropertyAssertion(:isSubClassOf :SQG <https://ontoplex.org/QRG[4]>)
+
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QRG[1]> :QRG)
+    
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QRG[2]> :QRG)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QRG[4]> :QRG)
+
+    ObjectPropertyAssertion(Annotation(:comment "This follows from QRG[k] being contained in QRG for all k, and QRG itself being contained in EXP.") :isSubClassOf :QRG :EXP)
+
+    ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/QRG[2]> <https://ontoplex.org/RG[2]>)
+    
+)

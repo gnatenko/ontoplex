@@ -1,0 +1,46 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:P-Close))
+Declaration(NamedIndividual(:Almost-P))
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :P-Close)
+ClassAssertion(:Class :Almost-P)
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+
+
+############################
+#   P-Close
+############################
+
+AnnotationAssertion(rdfs:label :P-Close "P-Close")
+AnnotationAssertion(rdfs:comment :P-Close "The class of decision problems solvable by a polynomial-time algorithm that outputs the wrong answer on only a sparse (that is, polynomially-bounded) set of instances.")
+AnnotationAssertion(:reference :P-Close "Yes83")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Contains Almost-P
+ObjectPropertyAssertion(:isSubClassOf :Almost-P :P-Close)
+
+# is contained in P/poly [Sch86].
+ObjectPropertyAssertion(
+    Annotation(:reference "Sch86")
+    :isSubClassOf :P-Close <https://ontoplex.org/P/poly>)
+
+)

@@ -1,0 +1,93 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Annotation Properties
+############################
+
+# As per prompt instructions "put appropriate comments to annotations with ontoplex/comment",
+# but :comment is not declared as an annotation property in the provided schema. We declare it here.
+
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:AW_SAT_))
+Declaration(NamedIndividual(:W_SAT_))
+Declaration(NamedIndividual(<https://ontoplex.org/AW_*_>))
+Declaration(NamedIndividual(:AW_P_))
+Declaration(NamedIndividual(:Parameterized_QBFSAT))
+
+############################
+#   Class and Problem Assertions
+############################
+
+# AW[SAT] is defined in [DF99].
+ClassAssertion(Annotation(Annotation(:comment "The class AW[SAT] was defined in [DF99].") :reference "[DF99]") :Class :AW_SAT_)
+AnnotationAssertion(rdfs:label :AW_SAT_ "AW[SAT]")
+AnnotationAssertion(rdfs:comment :AW_SAT_ "The class Alternating W[SAT].")
+
+# W[SAT]
+ClassAssertion(:Class :W_SAT_)
+AnnotationAssertion(rdfs:label :W_SAT_ "W[SAT]")
+
+# AW[*]
+ClassAssertion(:Class <https://ontoplex.org/AW_*_>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AW_*_> "AW[*]")
+
+# AW[P]
+ClassAssertion(:Class :AW_P_)
+AnnotationAssertion(rdfs:label :AW_P_ "AW[P]")
+
+# Parameterized QBFSAT
+ClassAssertion(:Problem :Parameterized_QBFSAT)
+AnnotationAssertion(rdfs:label :Parameterized_QBFSAT "Parameterized QBFSAT")
+AnnotationAssertion(rdfs:comment :Parameterized_QBFSAT "Given a Boolean formula F (with no restriction on depth), over disjoint variable sets S_1,...,S_r. Does there exist an assignment to S_1 of Hamming weight k_1, such that for all assignments to S_2 of Hamming weight k_2, etc. (alternating 'there exists' and 'for all'), F is satisfied?")
+
+
+############################
+#   Statements from the text
+############################
+
+# "Basically has the same relation to W[SAT] as PSPACE does to NP."
+# This is modeled by stating that AW[SAT] is the alternating version of W[SAT].
+ObjectPropertyAssertion(Annotation(Annotation(:comment "The defining paper [DF99] establishes the relationship between AW[SAT] and W[SAT] as being analogous to that between PSPACE and NP.") :reference "[DF99]") :isAlternatingVersionOf :AW_SAT_ :W_SAT_)
+
+
+# "The class of decision problems ... that are fixed-parameter reducible to ... Parameterized QBFSAT"
+# This is modeled by stating that Parameterized QBFSAT is complete for AW[SAT] w.r.t. fixed-parameter reducibility.
+ObjectPropertyAssertion(Annotation(Annotation(:comment "Parameterized QBFSAT is the canonical hard problem for AW[SAT] under fixed-parameter reductions, as per its definition in [DF99].") :reference "[DF99]") :isHardFor_wrtFptReductions :Parameterized_QBFSAT :AW_SAT_)
+
+ObjectPropertyAssertion(Annotation(:comment "As the canonical complete problem, Parameterized QBFSAT is by definition a member of AW[SAT].") Annotation(:reference "[DF99]") :isMemberOf :Parameterized_QBFSAT :AW_SAT_)
+
+
+# "Contains AW[*], and is contained in AW[P]."
+ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[*] in AW[SAT] is stated in [DF99].") :reference "[DF99]") :isSubClassOf <https://ontoplex.org/AW_*_> :AW_SAT_)
+
+ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[SAT] in AW[P] is stated in [DF99].") :reference "[DF99]") :isSubClassOf :AW_SAT_ :AW_P_)
+
+)

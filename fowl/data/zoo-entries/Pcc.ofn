@@ -1,0 +1,41 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:Pcc))
+ClassAssertion(:Class :Pcc)
+AnnotationAssertion(rdfs:comment :Pcc "The class of (infinite families of) Boolean functions f(x,y) such that the amount of communication needed is only O(polylog(n)), even if Alice and Bob are restricted to a deterministic protocol.")
+AnnotationAssertion(:reference :Pcc "[BFS86]")
+
+
+Declaration(NamedIndividual(:NPcc))
+ClassAssertion(:Class :NPcc)
+
+
+Declaration(NamedIndividual(:BPPcc))
+ClassAssertion(:Class :BPPcc)
+
+
+Declaration(NamedIndividual(:coNPcc))
+ClassAssertion(:Class :coNPcc)
+
+
+Declaration(NamedIndividual(:UPcc))
+ClassAssertion(:Class :UPcc)
+
+Declaration(NamedIndividual(:EQUALITY))
+ClassAssertion(:Problem :EQUALITY)
+
+ObjectPropertyAssertion(Annotation(rdfs:comment "Strict containment because of the EQUALITY problem") :isStrictSubClassOf :Pcc :NPcc)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Strict containment because of the EQUALITY problem") :isStrictSubClassOf :Pcc :BPPcc)
+
+ObjectPropertyAssertion(Annotation(:hypothesis "If the classes are defined in terms of total functions") :isEqualTo :Pcc :UPcc)
+
+# Under the same hypothesis, Pcc is the intersection of NPcc and coNPcc.
+# The full intersection semantics are captured by a TPTP annotation (see axioms.ofn).
+ObjectPropertyAssertion(Annotation(:hypothesis "If the classes are defined in terms of total functions") :isSubClassOf :Pcc :NPcc)
+ObjectPropertyAssertion(Annotation(:hypothesis "If the classes are defined in terms of total functions") :isSubClassOf :Pcc :coNPcc)
+)

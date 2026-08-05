@@ -1,0 +1,92 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Property Declarations
+############################
+
+# Declaration of a new property for deterministic communication complexity
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individual Declarations
+############################
+
+Declaration(NamedIndividual(<https://ontoplex.org/P_k^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP_k^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/RP_k^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/NP_k^cc>))
+Declaration(NamedIndividual(:PolyLog))
+
+############################
+#   Individual Axioms
+############################
+
+# Individual: :P_k[power]cc (:P_k[power]cc)
+ClassAssertion(:Class <https://ontoplex.org/P_k^cc>)
+AnnotationAssertion(:comment <https://ontoplex.org/P_k^cc> "P[power]cc in the Number-on-Forehead (NOF) model with k players. P_k[power]cc is the class of functions F:X_1 x ... x X_k -> {0,1} where X_i are in {0,1}[power]n, such that F is solvable deterministically by k players. Each player is aware of all inputs X_j other than their own (X_i), and O(poly(log n)) bits of communication are used.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P_k^cc> "P_k^cc: P^cc in NOF model, k players")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P_k^cc> "Like P^cc, but with k players, where each player can see all of the other player's bits, but not their own.
+Intuitively, each player has their bits written on their forehead.
+More formally, P_k^cc is the class of functions F:X_1\\times X_2 \\times \\cdots \\times X_k \\to \\{0,1\\} where for all i\\in[1..k], X_k\\in\\{0,1\\}^n, such that F is solvable in a deterministic sense by k players, each of which is aware of all inputs X_i other than his own, and such that O\\left(\\mathrm{poly}(\\log n)\\right) bits of communication are used.
+P_k^cc is trivially contained in BPP_k^cc, RP_k^cc and NP_k^cc.")
+ObjectPropertyAssertion(:dComm <https://ontoplex.org/P_k^cc> :PolyLog)
+
+# Individual: :BPP_k[power]cc (:BPP_k[power]cc)
+ClassAssertion(:Class <https://ontoplex.org/BPP_k^cc>)
+AnnotationAssertion(:comment <https://ontoplex.org/BPP_k^cc> "The bounded-probability version of P_k[power]cc, where players may use randomness and have a bounded error probability.")
+ObjectPropertyAssertion(:extendsByBoundedProbability <https://ontoplex.org/BPP_k^cc> <https://ontoplex.org/P_k^cc>)
+
+# Individual: :RP_k[power]cc (:RP_k[power]cc)
+ClassAssertion(:Class <https://ontoplex.org/RP_k^cc>)
+AnnotationAssertion(:comment <https://ontoplex.org/RP_k^cc> "The randomized one-sided error version of P_k[power]cc.")
+ObjectPropertyAssertion(:extendsByRandomness <https://ontoplex.org/RP_k^cc> <https://ontoplex.org/P_k^cc>)
+
+# Individual: :NP_k[power]cc (:NP_k[power]cc)
+ClassAssertion(:Class <https://ontoplex.org/NP_k^cc>)
+AnnotationAssertion(:comment <https://ontoplex.org/NP_k^cc> "The nondeterministic version of P_k[power]cc, where players can guess bits and must accept if there is a valid proof.")
+ObjectPropertyAssertion(:extendsByNondeterminism <https://ontoplex.org/NP_k^cc> <https://ontoplex.org/P_k^cc>)
+
+# Individual: :PolyLog (:PolyLog)
+ClassAssertion(:Bound :PolyLog)
+AnnotationAssertion(:comment :PolyLog "The class of functions f(n) that are bounded by a polynomial in log(n), i.e., f(n) is in O(poly(log n)).")
+
+
+############################
+#   Relational Axioms
+############################
+
+# P_k[power]cc is trivially contained in BPP_k[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "This is a trivial containment.")
+    :isSubClassOf <https://ontoplex.org/P_k^cc> <https://ontoplex.org/BPP_k^cc>
+)
+
+# P_k[power]cc is trivially contained in RP_k[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "This is a trivial containment.")
+    :isSubClassOf <https://ontoplex.org/P_k^cc> <https://ontoplex.org/RP_k^cc>
+)
+
+# P_k[power]cc is trivially contained in NP_k[power]cc.
+ObjectPropertyAssertion(
+    Annotation(:comment "This is a trivial containment.")
+    :isSubClassOf <https://ontoplex.org/P_k^cc> <https://ontoplex.org/NP_k^cc>
+)
+
+)

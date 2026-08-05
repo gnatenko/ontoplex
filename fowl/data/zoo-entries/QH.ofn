@@ -1,0 +1,59 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+Declaration(NamedIndividual(:sat))
+ClassAssertion(:Oracle :sat)
+AnnotationAssertion(rdfs:label :sat "SAT")
+AnnotationAssertion(:comment :sat "A canonical NP-complete problem, such as SAT, used to represent an NP oracle.")
+
+Declaration(NamedIndividual(:QH_k))
+ClassAssertion(:Class.Relative :QH_k)
+AnnotationAssertion(rdfs:label :QH_k "QH_k")
+AnnotationAssertion(:comment :QH_k "Represents a class at level k of the Query Hierarchy, defined as P with k queries to an NP oracle (where k is a constant). Formally, this is the class P[power]NP[k].")
+ObjectPropertyAssertion(:hasBase :QH_k :P)
+ObjectPropertyAssertion(:hasPower :QH_k :sat)
+
+Declaration(NamedIndividual(:_qh))
+ClassAssertion(:Hierarchy :_qh)
+AnnotationAssertion(rdfs:label :_qh "Query Hierarchy (hierarchy object)")
+
+Declaration(NamedIndividual(:_qh_k_level))
+ClassAssertion(:LevelOfHierarchy :_qh_k_level)
+AnnotationAssertion(:comment :_qh_k_level "Represents a generic level 'k' of the Query Hierarchy.")
+ObjectPropertyAssertion(:isLevelOf :_qh_k_level :_qh)
+ObjectPropertyAssertion(:isOnLevel :QH_k :_qh_k_level)
+
+Declaration(NamedIndividual(:QH))
+ClassAssertion(:Class :QH)
+AnnotationAssertion(rdfs:label :QH "QH")
+AnnotationAssertion(:comment :QH "The Query Hierarchy Over NP, which is the union of all classes QH_k for all nonnegative constants k.")
+ObjectPropertyAssertion(:isUnionOf :QH :_qh)
+
+Declaration(NamedIndividual(:BH))
+ClassAssertion(:Class :BH)
+AnnotationAssertion(rdfs:label :BH "BH")
+AnnotationAssertion(:comment :BH "The Boolean Hierarchy.")
+
+Declaration(NamedIndividual(:_bh))
+ClassAssertion(:Hierarchy :_bh)
+AnnotationAssertion(rdfs:label :_bh "Boolean Hierarchy (hierarchy object)")
+ObjectPropertyAssertion(:isUnionOf :BH :_bh)
+
+ObjectPropertyAssertion(Annotation(:reference "[Wag88]") :isEqualTo :QH :BH)
+
+
+
+)

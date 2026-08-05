@@ -1,0 +1,55 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Declarations
+############################
+
+
+
+
+Declaration(NamedIndividual(:AlgP))
+Declaration(NamedIndividual(<https://ontoplex.org/AlgP/poly>))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:NE))
+Declaration(NamedIndividual(:NEXP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+Declaration(NamedIndividual(:PERMANENT))
+
+ClassAssertion(:Class :AlgP)
+ClassAssertion(:Class <https://ontoplex.org/AlgP/poly>)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :NE)
+ClassAssertion(:Class :NEXP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+ClassAssertion(:Problem :PERMANENT)
+
+
+############################
+#   AlgP/poly Axioms
+############################
+
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "The class of multivariate polynomials over the integers that can be evaluated using a polynomial (in the input size n) number of additions, subtractions, and multiplications, together with the constants -1 and 1.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "The class is nonuniform, in the sense that the polynomial for each input size n can be completely different.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "Named in [Imp02], though it has been considered since the 1970's.")
+AnnotationAssertion(:reference <https://ontoplex.org/AlgP/poly> "[Imp02]")
+
+# Formalises that AlgP/poly is the polynomial-advice version of a uniform class AlgP.
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/AlgP/poly> :AlgP)
+
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "If P = BPP (or even BPP is contained in NE), then either NEXP is not in P/poly, or else the permanent polynomial of a matrix is not in AlgP/poly [KI02].")
+
+# This conditional statement is not expressible in OWL and is captured by a TPTP annotation.
+
+
+)

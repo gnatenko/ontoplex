@@ -1,0 +1,37 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/⊕SAC1>))
+
+    ############################
+    #   Individual Axioms
+    ############################
+
+    # Declaration and definition of the class ⊕SAC[power]1.
+    ClassAssertion(:Class <https://ontoplex.org/⊕SAC1>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/⊕SAC1> "paritySAC^1")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/⊕SAC1> "paritySAC^1: AC^1 With Unbounded Parity Gates")
+    AnnotationAssertion(:comment <https://ontoplex.org/⊕SAC1> "The class of problems solvable by a nonuniform family of polynomial-size, polylog-depth circuits with unbounded-fanin XOR and bounded-fanin AND gates.")
+    AnnotationAssertion(:reference <https://ontoplex.org/⊕SAC1> "GW96")
+
+    # Declaration of the class SAC[power]1, which is related to ⊕SAC[power]1.
+    ClassAssertion(:Class <https://ontoplex.org/SAC^1>)
+
+    ############################
+    #   Property Assertions
+    ############################
+
+    # The name ⊕SAC[power]1 and its description suggest it is a parity version of SAC[power]1.
+    # The :isParityVersionOf relation is used to model this.
+    ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/⊕SAC1> <https://ontoplex.org/SAC^1>)
+
+    # The text states that "⊕SAC[power]1 contains SAC[power]1", which means SAC[power]1 is a subclass of ⊕SAC[power]1.
+    # This fact is annotated with its source.
+    ObjectPropertyAssertion(
+        Annotation(:reference "GW96")
+        :isSubClassOf <https://ontoplex.org/SAC^1> <https://ontoplex.org/⊕SAC1>
+    )
+)

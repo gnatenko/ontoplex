@@ -1,0 +1,121 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :CC (:CC)
+
+Declaration(NamedIndividual(:CC))
+ClassAssertion(:Class :CC)
+AnnotationAssertion(rdfs:comment :CC "The class of problems log-space many-one reducible to the Comparator Circuit Value Problem (CCVP).")
+AnnotationAssertion(rdfs:comment :CC "CC is an example of a complexity class that is not known to be in NC, nor is it known to be P-complete.")
+
+
+
+# Individual: :CCVP (:CCVP)
+
+Declaration(NamedIndividual(:CCVP))
+ClassAssertion(:Problem :CCVP)
+AnnotationAssertion(rdfs:comment :CCVP "The Comparator Circuit Value Problem. A comparator gate consists of two inputs and outputs the minimum of its two inputs on its first output wire and outputs the maximum of its two inputs on its second output wire. One important restriction is that each output of a comparator gate has fanout at most one. The Comparator Circuit Value Problem (CCVP) is defined as following. Given a circuit composed of comparator gates, the inputs to the circuit, and one output of the circuit, calculate the value of this output.")
+
+
+# Individual: :LexFirstMaximalMatching (:LexFirstMaximalMatching)
+
+Declaration(NamedIndividual(:LexFirstMaximalMatching))
+ClassAssertion(:Problem :LexFirstMaximalMatching)
+
+
+# Individual: :NL (:NL)
+
+Declaration(NamedIndividual(:NL))
+ClassAssertion(:Class :NL)
+
+
+# Individual: :P (:P)
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+
+# Individual: :StableMarriage (:StableMarriage)
+
+Declaration(NamedIndividual(:StableMarriage))
+ClassAssertion(:Problem :StableMarriage)
+AnnotationAssertion(rdfs:comment :StableMarriage "The Stable Marriage Problem.")
+
+
+# Individual: :StableRoommate (:StableRoommate)
+
+Declaration(NamedIndividual(:StableRoommate))
+ClassAssertion(:Problem :StableRoommate)
+AnnotationAssertion(rdfs:comment :StableRoommate "The Stable Roommate Problem.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Object Property Assertions for :CCVP
+ObjectPropertyAssertion(
+    Annotation(:reference "MS89")
+    :isHardFor_wrtLogSpaceReductions :CCVP :CC
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "MS89")
+    :isMemberOf :CCVP :CC
+)
+
+# Object Property Assertions for :LexFirstMaximalMatching
+ObjectPropertyAssertion(
+    Annotation(:reference "Sub94")
+    :isHardFor_wrtLogSpaceReductions :LexFirstMaximalMatching :CC
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sub94")
+    :isMemberOf :LexFirstMaximalMatching :CC
+)
+
+# Object Property Assertions for :NL
+ObjectPropertyAssertion(
+    Annotation(:reference "MS89")
+    :isSubClassOf :NL :CC
+)
+
+# Object Property Assertions for :CC
+ObjectPropertyAssertion(
+    Annotation(:reference "MS89")
+    :isSubClassOf :CC :P
+)
+
+# Object Property Assertions for :StableMarriage
+ObjectPropertyAssertion(
+    Annotation(:reference "Sub94")
+    :isHardFor_wrtLogSpaceReductions :StableMarriage :CC
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sub94")
+    :isMemberOf :StableMarriage :CC
+)
+
+# Object Property Assertions for :StableRoommate
+ObjectPropertyAssertion(
+    Annotation(:reference "Sub94")
+    :isHardFor_wrtLogSpaceReductions :StableRoommate :CC
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "Sub94")
+    :isMemberOf :StableRoommate :CC
+)
+
+)

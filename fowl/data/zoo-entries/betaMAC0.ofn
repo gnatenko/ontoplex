@@ -1,0 +1,102 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    ############################
+    # Individuals
+    ############################
+
+    Declaration(NamedIndividual(:betaMAC0))
+    Declaration(NamedIndividual(:beta_k_MAC0))
+    Declaration(NamedIndividual(:beta_1_MAC0))
+    Declaration(NamedIndividual(:beta_k_TC0))
+    Declaration(NamedIndividual(:beta_1_TC0))
+    Declaration(NamedIndividual(:NMAC0_logk_n))
+    Declaration(NamedIndividual(:_betaMAC0_h))
+    Declaration(NamedIndividual(:_level_k_of_betaMAC0_h))
+    Declaration(NamedIndividual(:_level_1_of_betaMAC0_h))
+
+
+    ############################
+    # Class Assertions
+    ############################
+
+    ClassAssertion(:Class :betaMAC0)
+    ClassAssertion(:Class :beta_k_MAC0)
+    ClassAssertion(:Class :beta_1_MAC0)
+    ClassAssertion(:Class :beta_k_TC0)
+    ClassAssertion(:Class :beta_1_TC0)
+    ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+    ClassAssertion(:Class <https://ontoplex.org/MAC^0>)
+    ClassAssertion(:Class :NMAC0_logk_n)
+
+    ClassAssertion(:Hierarchy :_betaMAC0_h)
+    ClassAssertion(:LevelOfHierarchy :_level_k_of_betaMAC0_h)
+    ClassAssertion(:LevelOfHierarchy :_level_1_of_betaMAC0_h)
+
+
+    ############################
+    # Annotations for Readability
+    ############################
+
+    AnnotationAssertion(rdfs:label :betaMAC0 "[beta]MAC[power]0")
+    AnnotationAssertion(:comment :betaMAC0 "The class [beta]MAC[power]0, Limited-Nondeterminism MAC[power]0. It is defined as the union of [beta]_kMAC[power]0 over all constant k.")
+
+    AnnotationAssertion(rdfs:label :beta_k_MAC0 "[beta]_kMAC[power]0")
+    AnnotationAssertion(:comment :beta_k_MAC0 "The class [beta]_kMAC[power]0 for a generic constant k. It is the class of decision problems solvable by a uniform family of polynomial-sized MAC[power]0 circuits that accept O(log[power]k n) nondeterministic input bits, with the same acceptance mechanism as MAC[power]0.")
+
+    AnnotationAssertion(rdfs:label :beta_1_MAC0 "[beta]_1MAC[power]0")
+    AnnotationAssertion(:comment :beta_1_MAC0 "The first level of the [beta]MAC[power]0 hierarchy.")
+
+    AnnotationAssertion(rdfs:label :beta_k_TC0 "[beta]_kTC[power]0")
+    AnnotationAssertion(:comment :beta_k_TC0 "The class [beta]_kTC[power]0 for a generic constant k.")
+    
+    AnnotationAssertion(rdfs:label :beta_1_TC0 "[beta]_1TC[power]0")
+    
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/TC^0> "TC[power]0")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/MAC^0> "MAC[power]0")
+    
+    AnnotationAssertion(rdfs:label :NMAC0_logk_n "NMAC[power]0(log[power]k n)")
+
+    AnnotationAssertion(rdfs:label :_betaMAC0_h "The hierarchy of [beta]_kMAC[power]0 classes.")
+
+
+    ############################
+    # Object Property Assertions
+    ############################
+
+    # [beta]MAC[power]0 is the union of [beta]_kMAC[power]0 over all constant k.
+    ObjectPropertyAssertion(:isUnionOf :betaMAC0 :_betaMAC0_h)
+
+    # [beta]_kMAC[power]0 for a generic k is a level of the hierarchy.
+    ObjectPropertyAssertion(:isLevelOf :_level_k_of_betaMAC0_h :_betaMAC0_h)
+    ObjectPropertyAssertion(:isOnLevel :beta_k_MAC0 :_level_k_of_betaMAC0_h)
+
+    # [beta]_1MAC[power]0 is a specific level of the hierarchy.
+    ObjectPropertyAssertion(:isLevelOf :_level_1_of_betaMAC0_h :_betaMAC0_h)
+    ObjectPropertyAssertion(:isOnLevel :beta_1_MAC0 :_level_1_of_betaMAC0_h)
+
+    # For any constant k, [beta]_kMAC[power]0 is contained in [beta]_kTC[power]0.
+    # This is stated for the generic individuals representing the classes for any k.
+    ObjectPropertyAssertion(:isSubClassOf :beta_k_MAC0 :beta_k_TC0)
+
+    # In particular, [beta]_1MAC[power]0 is contained in [beta]_1TC[power]0.
+    ObjectPropertyAssertion(:isSubClassOf :beta_1_MAC0 :beta_1_TC0)
+
+    # and [beta]_1TC[power]0 = TC[power]0.
+    ObjectPropertyAssertion(:isEqualTo :beta_1_TC0 <https://ontoplex.org/TC^0>)
+
+    # [beta]_kMAC[power]0 extends MAC[power]0 by nondeterminism.
+    ObjectPropertyAssertion(:extendsByNondeterminism :beta_k_MAC0 <https://ontoplex.org/MAC^0>)
+
+    # We note that [beta]_kMAC[power]0 = NMAC[power]0(log[power]k n).
+    # The notion of a non-deterministic NC circuit was introduced in [Wol94]; see NNC(f(n)).
+    ObjectPropertyAssertion(
+        Annotation(:reference "Wol94")
+        Annotation(:comment "The reference [Wol94] introduced the notion of a non-deterministic NC circuit (see NNC(f(n))), which is used in this definition.")
+        :isEqualTo :beta_k_MAC0 :NMAC0_logk_n
+    )
+)

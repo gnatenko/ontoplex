@@ -1,0 +1,134 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PPAD))
+Declaration(NamedIndividual(:PPA))
+Declaration(NamedIndividual(:PPADS))
+Declaration(NamedIndividual(:NASH))
+Declaration(NamedIndividual(:NASH-4P))
+Declaration(NamedIndividual(:NASH-3P))
+Declaration(NamedIndividual(:PPP))
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:_oracle_BCE95_1))
+Declaration(NamedIndividual(:PPP_rel_BCE95_1))
+Declaration(NamedIndividual(:PPAD_rel_BCE95_1))
+Declaration(NamedIndividual(:_oracle_Li11_1))
+Declaration(NamedIndividual(:PPAD_rel_Li11_1))
+Declaration(NamedIndividual(:BQP_rel_Li11_1))
+
+############################
+#   Individuals
+############################
+
+# Class: PPAD
+ClassAssertion(:Class :PPAD)
+AnnotationAssertion(rdfs:label :PPAD "Polynomial Parity Argument (Directed)")
+AnnotationAssertion(rdfs:comment :PPAD "Same as PPA, except now the graph is directed, and we're asked to find either a source or a sink.")
+AnnotationAssertion(:reference :PPAD "Pap94b")
+AnnotationAssertion(:reference :PPAD "BCE+95")
+
+# Class: PPA
+ClassAssertion(:Class :PPA)
+
+# Class: PPADS
+ClassAssertion(:Class :PPADS)
+
+# Class: PPP
+ClassAssertion(:Class :PPP)
+
+# Class: BQP
+ClassAssertion(:Class :BQP)
+
+# Problem: NASH
+ClassAssertion(:Problem :NASH)
+AnnotationAssertion(rdfs:comment :NASH "The problem of finding a Nash equilibrium in a normal form game of two or more players with specified utilities.")
+
+# Problem: NASH-4P (NASH for 4 players)
+ClassAssertion(:Problem :NASH-4P)
+AnnotationAssertion(rdfs:comment :NASH-4P "The problem of finding a Nash equilibrium in a normal form game with four players.")
+
+# Problem: NASH-3P (NASH for 3 players)
+ClassAssertion(:Problem :NASH-3P)
+AnnotationAssertion(rdfs:comment :NASH-3P "The problem of finding a Nash equilibrium in a normal form game with three players.")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# PPAD is contained in PPA and PPADS.
+ObjectPropertyAssertion(:isSubClassOf :PPAD :PPA)
+ObjectPropertyAssertion(:isSubClassOf :PPAD :PPADS)
+
+# NASH is in PPAD.
+ObjectPropertyAssertion(
+    Annotation(:reference "Pap94b")
+    :isMemberOf :NASH :PPAD
+)
+
+# NASH with four players is complete for PPAD.
+ObjectPropertyAssertion(
+    Annotation(:reference "DGP05")
+    :isMemberOf :NASH-4P :PPAD
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "DGP05")
+    :isHardFor :NASH-4P :PPAD
+)
+
+# NASH with three players is complete for PPAD.
+ObjectPropertyAssertion(
+    Annotation(:reference "DP05")
+    Annotation(:reference "CD05")
+    :isMemberOf :NASH-3P :PPAD
+)
+ObjectPropertyAssertion(
+    Annotation(:reference "DP05")
+    Annotation(:reference "CD05")
+    :isHardFor :NASH-3P :PPAD
+)
+
+
+# There exists an oracle relative to which PPP is not contained in PPAD [BCE+95].
+# This is modeled by introducing a named individual for the witness oracle.
+ClassAssertion(:Oracle :_oracle_BCE95_1)
+AnnotationAssertion(rdfs:comment :_oracle_BCE95_1 "A witness oracle for the statement that there exists an oracle relative to which PPP is not contained in PPAD.")
+
+ClassAssertion(:Class.Relative :PPP_rel_BCE95_1)
+ObjectPropertyAssertion(:hasBase :PPP_rel_BCE95_1 :PPP)
+ObjectPropertyAssertion(:hasPower :PPP_rel_BCE95_1 :_oracle_BCE95_1)
+
+ClassAssertion(:Class.Relative :PPAD_rel_BCE95_1)
+ObjectPropertyAssertion(:hasBase :PPAD_rel_BCE95_1 :PPAD)
+ObjectPropertyAssertion(:hasPower :PPAD_rel_BCE95_1 :_oracle_BCE95_1)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "BCE+95")
+    :isNotSubClassOf :PPP_rel_BCE95_1 :PPAD_rel_BCE95_1
+)
+
+
+# There exists an oracle relative to which PPAD is not contained in BQP [Li11].
+# This is modeled by introducing a named individual for the witness oracle.
+ClassAssertion(:Oracle :_oracle_Li11_1)
+AnnotationAssertion(rdfs:comment :_oracle_Li11_1 "A witness oracle for the statement that there exists an oracle relative to which PPAD is not contained in BQP.")
+
+ClassAssertion(:Class.Relative :PPAD_rel_Li11_1)
+ObjectPropertyAssertion(:hasBase :PPAD_rel_Li11_1 :PPAD)
+ObjectPropertyAssertion(:hasPower :PPAD_rel_Li11_1 :_oracle_Li11_1)
+
+ClassAssertion(:Class.Relative :BQP_rel_Li11_1)
+ObjectPropertyAssertion(:hasBase :BQP_rel_Li11_1 :BQP)
+ObjectPropertyAssertion(:hasPower :BQP_rel_Li11_1 :_oracle_Li11_1)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Li11")
+    :isNotSubClassOf :PPAD_rel_Li11_1 :BQP_rel_Li11_1
+)
+
+)

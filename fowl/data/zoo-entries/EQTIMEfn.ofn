@@ -1,0 +1,41 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    ############################
+    #   Object Properties
+    ############################
+
+    
+    
+    
+    
+    
+    
+    
+
+
+    ############################
+    #   Individuals
+    ############################
+
+    Declaration(NamedIndividual(:EQTIME_f))
+    ClassAssertion(:Class :EQTIME_f)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :EQTIME_f "EQTIME(f(n)): Exact Quantum f(n)-Time")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :EQTIME_f "Same as EQP, but with f(n)-time (for some constructible function f) rather than polynomial-time machines.\\nDefined in [BV97].")
+    AnnotationAssertion(rdfs:label :EQTIME_f "EQTIME(f(n))")
+    AnnotationAssertion(rdfs:comment :EQTIME_f "Represents the family of classes EQTIME(f(n)), where f is a time-constructible function. This individual stands for a generic member of this family, defined with a generic time bound :f.")
+
+    Declaration(NamedIndividual(:f))
+    ClassAssertion(:Bound :f)
+    AnnotationAssertion(rdfs:comment :f "A placeholder for a single time-constructible function f(n), used as the time bound in the definition of the class EQTIME(f(n)).")
+
+
+    ############################
+    #   Axioms
+    ############################
+
+    ObjectPropertyAssertion(Annotation(Annotation(rdfs:comment "The text states: 'Same as EQP, but with f(n)-time (for some constructible function f) rather than polynomial-time machines'. This is captured by using the same definitional relation :eqTime as would be used for EQP, but with a generic bound :f instead of :Poly.") :reference "BV97") :eqTime :EQTIME_f :f)
+)

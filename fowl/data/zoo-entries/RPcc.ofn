@@ -1,0 +1,65 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:RP_cc))
+Declaration(NamedIndividual(:P_cc))
+Declaration(NamedIndividual(:EQUALITY))
+Declaration(NamedIndividual(:coEQUALITY))
+
+
+############################
+#   Classes
+############################
+
+ClassAssertion(:Class :RP_cc)
+AnnotationAssertion(rdfs:label :RP_cc "RP[power]cc")
+AnnotationAssertion(rdfs:comment :RP_cc "Communication Complexity RP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :RP_cc "RP^cc: Communication Complexity RP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RP_cc "The analogue of P^cc for bounded one-sided error probabilistic communication complexity.\\nContains the complement of the EQUALITY problem.")
+
+ClassAssertion(:Class :P_cc)
+AnnotationAssertion(rdfs:label :P_cc "P[power]cc")
+AnnotationAssertion(rdfs:comment :P_cc "Communication Complexity P.")
+
+ClassAssertion(:Problem :EQUALITY)
+AnnotationAssertion(rdfs:label :EQUALITY "EQUALITY")
+AnnotationAssertion(rdfs:comment :EQUALITY "The EQUALITY communication problem.")
+
+ClassAssertion(:Problem :coEQUALITY)
+AnnotationAssertion(rdfs:label :coEQUALITY "co-EQUALITY")
+AnnotationAssertion(rdfs:comment :coEQUALITY "The complement of the EQUALITY communication problem.")
+
+
+############################
+#   Object Properties
+############################
+
+# Custom property to state that one problem is the complement of another.
+# This mirrors :isClassOfComplementsFor, but for problems instead of classes.
+
+
+
+
+
+
+############################
+#   Facts
+############################
+
+# "The analogue of P[power]cc for bounded one-sided error probabilistic communication complexity."
+# This is analogous to the relationship between RP and P, which is :extendsByRandomness.
+ObjectPropertyAssertion(:extendsByRandomness :RP_cc :P_cc)
+
+# "Contains the complement of the EQUALITY problem."
+ObjectPropertyAssertion(:isMemberOf :coEQUALITY :RP_cc)
+
+# Stating the relationship between coEQUALITY and EQUALITY.
+ObjectPropertyAssertion(:isComplementOf :coEQUALITY :EQUALITY)
+
+)

@@ -1,0 +1,125 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    Declaration(NamedIndividual(:LWPP))
+    Declaration(NamedIndividual(:WPP))
+    Declaration(NamedIndividual(:AWPP))
+    Declaration(NamedIndividual(:SPP))
+    Declaration(NamedIndividual(:PP))
+    Declaration(NamedIndividual(:C_EQ_P))
+    Declaration(NamedIndividual(:FP))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(:GI))
+    Declaration(NamedIndividual(:GroupIntersection))
+    Declaration(NamedIndividual(:GroupFactorization))
+    Declaration(NamedIndividual(:CosetIntersection))
+    Declaration(NamedIndividual(:DoubleCosetMembership))
+    Declaration(NamedIndividual(<https://ontoplex.org/PP^LWPP>))
+    Declaration(NamedIndividual(<https://ontoplex.org/C_EQ_P^LWPP>))
+
+    ############################
+    #   Individual: LWPP
+    ############################
+
+    ClassAssertion(:Class :LWPP)
+    AnnotationAssertion(rdfs:label :LWPP "Length-Dependent Wide PP")
+    AnnotationAssertion(
+        Annotation(rdfs:comment "LWPP was defined in this paper.")
+        :reference :LWPP "[FFK94]"
+    )
+    AnnotationAssertion(rdfs:comment :LWPP "The class of decision problems solvable by an NP machine such that if the answer is no, the number of accepting computation paths exactly equals the number of rejecting paths. If the answer is yes, then the difference of these numbers equals a function f(|x|) computable in polynomial time (i.e. FP). Here |x| is the length of the input x, and ``polynomial time'' means polynomial in |x|, the length of x, rather than the length of |x|.")
+
+    ############################
+    #   Other Individuals
+    ############################
+
+    ClassAssertion(:Class :WPP)
+    ClassAssertion(:Class :AWPP)
+    ClassAssertion(:Class :SPP)
+    ClassAssertion(:Class :PP)
+    ClassAssertion(:Class :C_EQ_P)
+    AnnotationAssertion(rdfs:label :C_EQ_P "C_=P")
+    ClassAssertion(:Class :FP)
+    ClassAssertion(:Class :P)
+
+    ClassAssertion(:Problem :GI)
+    AnnotationAssertion(rdfs:label :GI "Graph Isomorphism Problem")
+
+    ClassAssertion(:Problem :GroupIntersection)
+    AnnotationAssertion(rdfs:label :GroupIntersection "Group Intersection for solvable black-box groups")
+    ClassAssertion(:Problem :GroupFactorization)
+    AnnotationAssertion(rdfs:label :GroupFactorization "Group Factorization for solvable black-box groups")
+    ClassAssertion(:Problem :CosetIntersection)
+    AnnotationAssertion(rdfs:label :CosetIntersection "Coset Intersection for solvable black-box groups")
+    ClassAssertion(:Problem :DoubleCosetMembership)
+    AnnotationAssertion(rdfs:label :DoubleCosetMembership "Double-Coset Membership for solvable black-box groups")
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/PP^LWPP>)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/C_EQ_P^LWPP>)
+
+    ############################
+    #   LWPP Properties
+    ############################
+
+    # LWPP is low for PP.
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP^LWPP> :PP)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^LWPP> :LWPP)
+    ObjectPropertyAssertion(
+        Annotation(:reference "[FFK94]")
+        :isEqualTo <https://ontoplex.org/PP^LWPP> :PP
+    )
+
+    # LWPP is low for C_=P.
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_EQ_P^LWPP> :C_EQ_P)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/C_EQ_P^LWPP> :LWPP)
+    ObjectPropertyAssertion(
+        Annotation(:reference "[FFK94]")
+        :isEqualTo <https://ontoplex.org/C_EQ_P^LWPP> :C_EQ_P
+    )
+
+    # Contained in WPP and AWPP.
+    ObjectPropertyAssertion(:isSubClassOf :LWPP :WPP)
+    ObjectPropertyAssertion(:isSubClassOf :LWPP :AWPP)
+
+    # Contains SPP.
+    ObjectPropertyAssertion(:isSubClassOf :SPP :LWPP)
+
+    # Contains the graph isomorphism problem.
+    ObjectPropertyAssertion(
+        Annotation(:reference "[KST92]")
+        :isMemberOf :GI :LWPP
+    )
+
+    # Contains problems for solvable black-box groups.
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Vin04]")
+        :isMemberOf :GroupIntersection :LWPP
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Vin04]")
+        :isMemberOf :GroupFactorization :LWPP
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Vin04]")
+        :isMemberOf :CosetIntersection :LWPP
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Vin04]")
+        :isMemberOf :DoubleCosetMembership :LWPP
+    )
+    
+    ############################
+    #   Background Knowledge
+    ############################
+
+    # FP is the function version of P.
+    ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+
+)

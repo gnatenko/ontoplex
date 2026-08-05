@@ -1,0 +1,47 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+
+
+
+
+
+############################
+#   Classes
+############################
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:3SUM))
+ClassAssertion(:Problem :3SUM)
+AnnotationAssertion(rdfs:comment :3SUM "The decision problem that asks, for a given set of n numbers, do there exist three elements a, b, c in the set such that a + b = c?")
+ObjectPropertyAssertion(
+    Annotation(:reference "GO95")
+    :isMemberOf :3SUM :3SUM-hard
+)
+
+Declaration(NamedIndividual(:3-Points-On-Line))
+ClassAssertion(:Problem :3-Points-On-Line)
+AnnotationAssertion(rdfs:comment :3-Points-On-Line "The decision problem that asks, for a given set of points on the plane, does a line exist connecting three of them?")
+ObjectPropertyAssertion(
+    Annotation(:reference "GO95")
+    :isMemberOf :3-Points-On-Line :3SUM-hard
+)
+
+)

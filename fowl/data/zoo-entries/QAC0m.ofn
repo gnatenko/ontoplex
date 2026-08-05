@@ -1,0 +1,31 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+
+
+
+
+ClassAssertion(:Class <https://ontoplex.org/QAC^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC^0> "QAC[power]0")
+
+Declaration(NamedIndividual(:QAC0m))
+ClassAssertion(:Class :QAC0m)
+AnnotationAssertion(rdfs:label :QAC0m "QAC[power]0[m]")
+AnnotationAssertion(rdfs:comment :QAC0m "Quantum AC[power]0[m]. Same as QAC[power]0, except that now Mod-m gates are also allowed. A Mod-m gate computes whether the sum of a given set of bits is congruent to 0 modulo m, and exclusive-OR's the answer into another bit.")
+AnnotationAssertion(:reference :QAC0m "Moo99")
+
+ObjectPropertyAssertion(
+    :extendsByModmGate :QAC0m <https://ontoplex.org/QAC^0>
+)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "This inclusion is inferred from the definition 'Same as QAC[power]0, except that now Mod-m gates are also allowed', which implies any QAC[power]0 circuit is trivially a QAC[power]0[m] circuit (with zero Mod-m gates).")
+    :isSubClassOf <https://ontoplex.org/QAC^0> :QAC0m
+)
+
+)

@@ -1,0 +1,18 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:coUP))
+    ClassAssertion(:Class :coUP)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :coUP "coUP: Complement of UP")
+
+    Declaration(NamedIndividual(:UP))
+    ClassAssertion(:Class :UP)
+
+    ObjectPropertyAssertion(:isClassOfComplementsFor :coUP :UP)
+
+)

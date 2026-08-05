@@ -1,0 +1,42 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(ontoplex:=<https://ontoplex.org/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP/mlog>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP/rlog>))
+
+############################
+#   Individual: BPP/mlog
+############################
+
+ClassAssertion(
+  
+  :Class <https://ontoplex.org/BPP/mlog>
+)
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP/mlog> "BPP/mlog")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/BPP/mlog> "BPP With Logarithmic Deterministic Merlin-Like Advice. The class of problems solvable by a syntactic BPP machine with O(log n) advice bits that depend only on the input length n. If the advice is good, the output must be correct with probability at least 2/3. If it is bad, it need not be.")
+
+############################
+#   Relations for BPP/mlog
+############################
+
+# BPP/mlog is a logarithmic advice version of BPP
+ObjectPropertyAssertion(
+  Annotation(rdfs:comment "The advice for BPP/mlog is Merlin-like, meaning for each input length n, there must exist a good advice string that makes the machine work correctly for all inputs of that length. If the advice string is bad, no guarantees are made.")
+  :extendsByAdvice_logarithmic <https://ontoplex.org/BPP/mlog> :BPP
+)
+
+# BPP/mlog is contained in BPP/rlog
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BPP/mlog> <https://ontoplex.org/BPP/rlog>)
+
+)

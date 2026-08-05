@@ -1,0 +1,62 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+# Object Property: :isUniqueVersionOf (:isUniqueVersionOf)
+
+
+
+
+
+
+
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :US (:US)
+
+Declaration(NamedIndividual(:US))
+ClassAssertion(:Class :US)
+AnnotationAssertion(rdfs:label :US "Unique Polynomial-Time")
+AnnotationAssertion(rdfs:comment :US "The all-American counting class.
+The class of decision problems solvable by an NP machine such that the answer is 'yes' if and only if exactly one computation path accepts.
+In contrast to UP, a machine can legally have more than one accepting path - that just means that the corresponding input is not in the language.")
+
+# Individual: :coNP (:coNP)
+
+Declaration(NamedIndividual(:coNP))
+ClassAssertion(:Class :coNP)
+
+
+# Individual: :NP (:NP)
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+
+
+############################
+#   Facts
+############################
+
+# US is the unique-path version of NP. Defined in [BG82]
+
+ObjectPropertyAssertion(Annotation(:reference "BG82") :isUniqueVersionOf :US :NP)
+
+
+# coNP is a subclass of US
+
+ObjectPropertyAssertion(:isSubClassOf :coNP :US)
+
+)

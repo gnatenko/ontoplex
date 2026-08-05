@@ -1,0 +1,79 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Object Properties
+############################
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:ModL))
+Declaration(NamedIndividual(:L))
+Declaration(NamedIndividual(:FL))
+Declaration(NamedIndividual(:GapL))
+Declaration(NamedIndividual(:Mod_p_alpha_L))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(
+    Annotation(:reference "AV04")
+    Annotation(<https://ontoplex.org/zoo/head> "ModL: Mod{{zcls|l|l}}")
+    Annotation(<https://ontoplex.org/zoo/body> "A language L\\in\\mathsf{ModL} if there are functions f\\in\\mathsf{GapL} and g\\in\\mathsf{FL} such that for all strings x:
+* There exists a prime p and a natural number \\alpha such that g(x)=0^{p^{\\alpha}}.
+* x\\in L if and only if f(x)\\equiv0(\\left|g(x)\\right|).
+Thus, for any prime p and natural number \\alpha, \\mathsf{Mod}_{p^{\\alpha}}\\mathsf{L}\\subseteq\\mathsf{ModL}.
+Moreover, f|fl^GapL {{zcite|AV04}}.
+Defined in {{zcite|AV04}}.")
+    Annotation(:comment "ModL is defined based on a generic class L. A language is in ModL if there are functions f in GapL and g in FL such that for all strings x: 1. There exists a prime p and a natural number alpha s.t. the length of g(x) is p[power]alpha. 2. x is in the language if and only if f(x) is congruent to 0 modulo the length of g(x).")
+    
+    :Class :ModL
+)
+
+ClassAssertion(Annotation(rdfs:comment "A generic complexity class used as a parameter for the ModL definition.") :Class :L)
+
+ClassAssertion(Annotation(rdfs:comment "The class of functions computable by a machine for the class L.") :Class :FL)
+
+ClassAssertion(Annotation(rdfs:comment "The class of functions that are the difference of two #L functions.") :Class :GapL)
+
+ClassAssertion(Annotation(rdfs:comment "A class Mod_k L where k is a prime power (p[power]alpha).") :Class :Mod_p_alpha_L)
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(
+    Annotation(:reference "AV04")
+    :isModularVersionOf :ModL :L
+)
+
+ObjectPropertyAssertion(:isFunctionVersionOf :FL :L)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "AV04")
+    Annotation(:comment "This statement represents the fact that for any prime p and natural number alpha, the class Mod_{p[power]alpha}L is a subclass of ModL.")
+    :isSubClassOf :Mod_p_alpha_L :ModL
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "AV04")
+    :isSubClassOf :FL :GapL
+)
+
+)

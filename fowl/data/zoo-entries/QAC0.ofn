@@ -1,0 +1,29 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/QAC^0>))
+    ClassAssertion(Annotation(:reference "Moo99") :Class <https://ontoplex.org/QAC^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC^0> "QAC^0")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/QAC^0> "Quantum AC^0. The class of decision problems solvable by a family of constant-depth, polynomial-size quantum circuits. Here each layer of the circuit is a tensor product of one-qubit gates and Toffoli gates, or is a tensor product of controlled-NOT gates. A uniformity condition may also be imposed.")
+
+    ClassAssertion(:Class <https://ontoplex.org/QAC_f^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC_f^0> "QAC_f^0")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
+    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC^0")
+
+    # QAC[power]0 is contained in QAC_f[power]0
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QAC^0> <https://ontoplex.org/QAC_f^0>)
+
+    # It is not known if AC[power]0 is contained in QAC[power]0
+    ObjectPropertyAssertion(
+        Annotation(:hypothesis "true")
+        Annotation(:comment "The containment AC^0 in QAC^0 is not obvious, since the set of gates in QAC^0 do not allow to implement fanout in any way we may take for granted.")
+        :isSubClassOf <https://ontoplex.org/AC^0> <https://ontoplex.org/QAC^0>
+    )
+)

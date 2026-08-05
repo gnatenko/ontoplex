@@ -1,0 +1,25 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+Declaration(NamedIndividual(:PLF))
+ClassAssertion(:Class :PLF)
+AnnotationAssertion(rdfs:comment :PLF "Polynomial Leaf")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PLF "PLF: Polynomial Leaf")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PLF "Defined in [Pap90].\\nI believe it's the same as PPA.")
+AnnotationAssertion(:reference :PLF "Pap90")
+
+Declaration(NamedIndividual(:PPA))
+ClassAssertion(:Class :PPA)
+
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:comment "I believe it's the same as PPA.")
+    :isEqualTo :PLF :PPA
+)
+)

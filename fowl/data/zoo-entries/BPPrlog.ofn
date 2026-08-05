@@ -1,0 +1,55 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+# Declaration of a new property needed to formalise the text.
+# It follows the pattern of existing properties like :extendsByAdvice_logarithmic
+# for deterministic advice.
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(<https://ontoplex.org/BPP/rlog>))
+ClassAssertion(:Class <https://ontoplex.org/BPP/rlog>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/BPP/rlog> "BPP With Logarithmic Probabilistically Sampled Random Advice. The class of problems solvable by a syntactic BPP machine with O(log n) random advice bits whose probability distribution depends only on the input length n. For each n, there exists good advice such that the output is correct with probability at least 2/3.")
+
+Declaration(NamedIndividual(<https://ontoplex.org/BPP/mlog>))
+ClassAssertion(:Class <https://ontoplex.org/BPP/mlog>)
+
+Declaration(NamedIndividual(<https://ontoplex.org/BPP//log>))
+ClassAssertion(:Class <https://ontoplex.org/BPP//log>)
+
+# BPP is the base class for BPP/rlog
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+
+
+############################
+#   Facts
+############################
+
+# The definition of BPP/rlog is captured as an extension of BPP by random logarithmic advice.
+ObjectPropertyAssertion(:extendsByRandomAdvice_logarithmic <https://ontoplex.org/BPP/rlog> :BPP)
+
+# BPP/mlog is a strict subclass of BPP/rlog.
+ObjectPropertyAssertion(Annotation(rdfs:comment "The inclusion is strict, because BPP/rlog contains any finitely sparse language by fingerprinting; see the discussion for ALL.") :isStrictSubClassOf <https://ontoplex.org/BPP/mlog> <https://ontoplex.org/BPP/rlog>)
+
+# BPP/rlog is contained in BPP//log.
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BPP/rlog> <https://ontoplex.org/BPP//log>)
+
+)

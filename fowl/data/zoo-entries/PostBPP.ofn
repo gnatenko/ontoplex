@@ -1,0 +1,31 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:PostBPP))
+Declaration(NamedIndividual(:BPP_path))
+
+############################
+#   Individual Axioms
+############################
+
+# Individual: :PostBPP (:PostBPP)
+
+ClassAssertion(:Class :PostBPP)
+AnnotationAssertion(rdfs:comment :PostBPP "BPP With Postselection")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PostBPP "PostBPP: BPP With Postselection")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PostBPP "Alias for BPP_path.")
+ObjectPropertyAssertion(:isEqualTo :PostBPP :BPP_path)
+
+
+# Individual: :BPP_path (:BPP_path)
+
+ClassAssertion(:Class :BPP_path)
+
+)

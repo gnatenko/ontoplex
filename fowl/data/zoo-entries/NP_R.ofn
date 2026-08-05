@@ -1,0 +1,61 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:NP_R))
+Declaration(NamedIndividual(:P_R))
+Declaration(NamedIndividual(:NP_C))
+Declaration(NamedIndividual(:P_C))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(<https://ontoplex.org/NP/poly>))
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+Declaration(NamedIndividual(:VNP_k))
+
+
+ClassAssertion(:Class :NP_R)
+AnnotationAssertion(rdfs:label :NP_R "NP_R")
+AnnotationAssertion(rdfs:comment :NP_R "An analog of NP for Turing machines over a real number field. It is not known if there are implications between the P vs NP problem in the classical, real, and complex settings.")
+AnnotationAssertion(:reference :NP_R "[BCS+97]")
+
+AnnotationAssertion(rdfs:seeAlso :NP_R :VNP_k)
+
+ClassAssertion(:Class :P_R)
+AnnotationAssertion(rdfs:label :P_R "P_R")
+AnnotationAssertion(rdfs:comment :P_R "An analog of P for Turing machines over a real number field.")
+
+ClassAssertion(:Class :NP_C)
+AnnotationAssertion(rdfs:label :NP_C "NP_C")
+AnnotationAssertion(rdfs:comment :NP_C "An analog of NP for Turing machines over a complex number field.")
+
+
+ClassAssertion(:Class :P_C)
+AnnotationAssertion(rdfs:label :P_C "P_C")
+AnnotationAssertion(rdfs:comment :P_C "An analog of P for Turing machines over a complex number field.")
+
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+ClassAssertion(:Class <https://ontoplex.org/NP/poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP/poly> "NP/poly")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP/poly> :NP)
+
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P/poly> "P/poly")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
+
+ClassAssertion(:Class :VNP_k)
+AnnotationAssertion(rdfs:label :VNP_k "VNP_k")
+
+ObjectPropertyAssertion(Annotation(:hypothesis "It is unknown whether P_R = NP_R.") :isEqualTo :P_R :NP_R)
+
+ObjectPropertyAssertion(Annotation(:hypothesis "It is unknown whether P_C = NP_C.") :isEqualTo :P_C :NP_C)
+
+ObjectPropertyAssertion(Annotation(:hypothesis "It is unknown whether P = NP.") :isEqualTo :P :NP)
+)

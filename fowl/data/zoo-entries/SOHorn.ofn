@@ -1,0 +1,25 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:SO_Horn))
+ClassAssertion(:Class :SO_Horn)
+AnnotationAssertion(rdfs:label :SO_Horn "SO(Horn)")
+AnnotationAssertion(rdfs:comment :SO_Horn "SO(horn) is the set of boolean queries definable with second-order formulae in normal form such that the quantifier-free part of the formula is in conjunctive normal form with at most one positive instance of a quantified relation per clause. (Atomic queries to the database don't count.) Those formulae can be made in prenex form where the second order is existential and the first order universal without loss of generality.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SO_Horn "SO(Horn): Second-order in Horn form")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SO_Horn "SO(horn) is the set of boolean queries definable with second-order formulae in normal form such that the quantifier-free part of the formula is in conjunctive normal form with at most one positive instance of a quantified relation per clause.\\n(Atomic queries to the database don't count.)\\nIt was shown in [Grä92] that this class is equal to P.\\nThose formulae can be made in prenex form where the second order is existential and the first order universal without loss of generality.")
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Grä92")
+    :isEqualTo :SO_Horn :P
+)
+
+)

@@ -1,0 +1,63 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+
+
+
+
+
+
+
+Declaration(NamedIndividual(:ZPTIME_f))
+ClassAssertion(:Class :ZPTIME_f)
+AnnotationAssertion(rdfs:label :ZPTIME_f "ZPTIME(f(n))")
+AnnotationAssertion(rdfs:comment :ZPTIME_f "Represents the class ZPTIME(f(n)), defined as problems solvable by a zero-error probabilistic Turing machine in O(f(n)) time. The properties of this class are typically stated for f being a member of a certain function class (e.g. superpolynomial).")
+
+Declaration(NamedIndividual(:ZPP))
+ClassAssertion(:Class :ZPP)
+AnnotationAssertion(rdfs:label :ZPP "ZPP")
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:label :Poly "Poly")
+
+ObjectPropertyAssertion(:zTime :ZPP :Poly)
+ObjectPropertyAssertion(Annotation(rdfs:comment "The statement 'Same as ZPP, but with O(f(n))-time instead of polynomial-time' implies that ZPP is the polynomial-time version of ZPTIME(f(n)).") :zTime :ZPP :Poly)
+
+Declaration(NamedIndividual(:ZPTIME_f_NP))
+ClassAssertion(:Class.Relative :ZPTIME_f_NP)
+AnnotationAssertion(rdfs:label :ZPTIME_f_NP "ZPTIME(f)[power]NP")
+AnnotationAssertion(rdfs:comment :ZPTIME_f_NP "The class ZPTIME(f(n)) with an oracle for a problem in NP (typically an NP-complete problem like SAT). The statement this individual is part of holds for any constructible superpolynomial function f.")
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+Declaration(NamedIndividual(:SAT))
+ClassAssertion(:Problem :SAT)
+AnnotationAssertion(rdfs:label :SAT "SAT")
+AnnotationAssertion(rdfs:comment :SAT "The Boolean satisfiability problem, a canonical NP-complete problem often used as an oracle for the class NP.")
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+Declaration(NamedIndividual(:P_poly))
+ClassAssertion(:Class :P_poly)
+AnnotationAssertion(rdfs:label :P_poly "P/poly")
+
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Definition of the non-uniform class P/poly.") :extendsByAdvice_polynomial :P_poly :P)
+
+ObjectPropertyAssertion(:hasBase :ZPTIME_f_NP :ZPTIME_f)
+ObjectPropertyAssertion(:hasPower :ZPTIME_f_NP :SAT)
+
+
+ObjectPropertyAssertion(:isNotSubClassOf :ZPTIME_f_NP :P_poly)
+ObjectPropertyAssertion(Annotation(:reference "KW98") :isNotSubClassOf :ZPTIME_f_NP :P_poly)
+
+)

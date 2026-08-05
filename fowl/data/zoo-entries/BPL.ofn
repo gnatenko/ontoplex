@@ -1,0 +1,81 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:BPL))
+Declaration(NamedIndividual(:L))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:SC))
+Declaration(NamedIndividual(:PL))
+Declaration(NamedIndividual(:BP.L))
+Declaration(NamedIndividual(:ZP.L))
+Declaration(NamedIndividual(:DET))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BPL)
+ClassAssertion(:Class :L)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :SC)
+ClassAssertion(:Class :PL)
+ClassAssertion(:Class :BP.L)
+ClassAssertion(:Class :ZP.L)
+ClassAssertion(:Class :DET)
+ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :BPL "Bounded-Error Probabilistic L. The Turing machine has to halt for every input and every randomness. The randomness is read once. That is, each random bit is only given once and to be referenced again it must be stored in the working space. This in contrast to the two way randomness of BP•L.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPL "BPL: Bounded-Error Probabilistic L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPL "Has the same relation to L as BPP does to P. The Turing machine has to halt for every input and every randomness.
+The randomness is read once.
+That is, each random bit is only given once and to be referenced again it must be stored in the working space.
+This in contrast to the two way randomness of BP•L.
+Contained in SC [Nis92], PL, BP•L, ZP•L  [Nis93], DET [Coo85], NC^2 and P [BCP83].")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Has the same relation to L as BPP does to P.
+ObjectPropertyAssertion(Annotation(rdfs:comment "This relation is analogous to the relation between BPP and P.") :extendsByBoundedProbability :BPL :L)
+
+# Contained in SC [Nis92]
+ObjectPropertyAssertion(Annotation(:reference "Nis92") :isSubClassOf :BPL :SC)
+
+# Contained in PL
+ObjectPropertyAssertion(:isSubClassOf :BPL :PL)
+
+# Contained in BP•L
+ObjectPropertyAssertion(:isSubClassOf :BPL :BP.L)
+
+# Contained in ZP•L [Nis93]
+ObjectPropertyAssertion(Annotation(:reference "Nis93") :isSubClassOf :BPL :ZP.L)
+
+# Contained in DET [Coo85]
+ObjectPropertyAssertion(Annotation(:reference "Coo85") :isSubClassOf :BPL :DET)
+
+# Contained in NC[power]2
+ObjectPropertyAssertion(Annotation(rdfs:comment "NC[power]2 is represented as NC2.") :isSubClassOf :BPL <https://ontoplex.org/NC^2>)
+
+# Contained in P [BCP83]
+ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :BPL :P)
+
+)

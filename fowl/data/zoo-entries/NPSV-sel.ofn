@@ -1,0 +1,57 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    ############################
+    #   Object Properties
+    ############################
+
+    # Object Property: :extendsBySelectivity
+    
+    
+    
+    
+    
+    
+
+
+    ############################
+    #   Individuals
+    ############################
+
+    # Individual: :NPSV-sel
+    Declaration(NamedIndividual(:NPSV-sel))
+    ClassAssertion(:Class :NPSV-sel)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :NPSV-sel "NPSV-sel: NPSV Selective")
+    AnnotationAssertion(rdfs:comment :NPSV-sel "NPSV Selective. Has the same relation to NPSV as P-Sel does to P.")
+    AnnotationAssertion(:reference :NPSV-sel "[HHN+95]")
+
+    # Individual: :NPSV
+    Declaration(NamedIndividual(:NPSV))
+    ClassAssertion(:Class :NPSV)
+
+    # Individual: :P-Sel
+    Declaration(NamedIndividual(:P-Sel))
+    ClassAssertion(:Class :P-Sel)
+    AnnotationAssertion(rdfs:comment :P-Sel "The class of P-selective languages.")
+
+    # Individual: :P
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+
+    ############################
+    #   Axioms
+    ############################
+
+    # The text states: "Has the same relation to NPSV as P-Sel does to P."
+    # This implies a specific relation, which we model as :extendsBySelectivity,
+    # that holds for both pairs.
+    # The definition of NPSV-sel is the primary fact from the text.
+    ObjectPropertyAssertion(Annotation(:reference "[HHN+95]") :extendsBySelectivity :NPSV-sel :NPSV)
+
+    # The relationship for P-Sel and P is provided as context for the definition of NPSV-sel.
+    ObjectPropertyAssertion(:extendsBySelectivity :P-Sel :P)
+)

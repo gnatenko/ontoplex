@@ -1,0 +1,108 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:NSPACE_f))
+Declaration(NamedIndividual(:DSPACE_f_squared))
+Declaration(NamedIndividual(:RevSPACE_f_squared))
+Declaration(NamedIndividual(:f))
+Declaration(NamedIndividual(:f_squared))
+
+Declaration(NamedIndividual(:NSPACE_n_k))
+Declaration(NamedIndividual(:NSPACE_n_k_plus_eps))
+Declaration(NamedIndividual(:n_k))
+Declaration(NamedIndividual(:n_k_plus_eps))
+
+############################
+#   Class and Bound Assertions
+############################
+
+ClassAssertion(:Class :NSPACE_f)
+ClassAssertion(:Class :DSPACE_f_squared)
+ClassAssertion(:Class :RevSPACE_f_squared)
+ClassAssertion(:Bound :f)
+ClassAssertion(:Bound :f_squared)
+AnnotationAssertion(:comment :NSPACE_f "Nondeterministic f(n)-Space. Same as NPSPACE, but with f(n)-space (for some constructible function f) rather than polynomial-space machines.")
+AnnotationAssertion(:comment :f "A generic space-constructible function f(n).")
+AnnotationAssertion(:comment :f_squared "The function f(n)[power]2, where f is a generic space-constructible function.")
+
+ClassAssertion(:Class :NSPACE_n_k)
+ClassAssertion(:Class :NSPACE_n_k_plus_eps)
+ClassAssertion(:Bound :n_k)
+ClassAssertion(:Bound :n_k_plus_eps)
+AnnotationAssertion(:comment :n_k "The function n[power]k, for some constant k>0.")
+AnnotationAssertion(:comment :n_k_plus_eps "The function n[power](k+epsilon), for some constant k>0 and epsilon>0.")
+AnnotationAssertion(:comment :NSPACE_n_k "The class NSPACE(n[power]k).")
+AnnotationAssertion(:comment :NSPACE_n_k_plus_eps "The class NSPACE(n[power](k+epsilon)).")
+
+
+############################
+#   Facts
+############################
+
+# For a generic space-constructible function f:
+ObjectPropertyAssertion(:nSpace :NSPACE_f :f)
+ObjectPropertyAssertion(:dSpace :DSPACE_f_squared :f_squared)
+ObjectPropertyAssertion(:revSpace :RevSPACE_f_squared :f_squared)
+ObjectPropertyAssertion(:isSquareOf :f_squared :f)
+
+# NSPACE(f(n)) is contained in DSPACE(f(n)[power]2) [Sav70]
+ObjectPropertyAssertion(Annotation(:reference "[Sav70]") :isSubClassOf :NSPACE_f :DSPACE_f_squared)
+
+
+
+
+# NSPACE(f(n)) is contained in RevSPACE(f(n)[power]2) [CP95]
+ObjectPropertyAssertion(Annotation(:reference "[CP95]") :isSubClassOf :NSPACE_f :RevSPACE_f_squared)
+
+AnnotationAssertion(:comment :RevSPACE_f_squared "The class of problems decidable by a reversible Turing machine in space f(n)[power]2.")
+
+
+# NSPACE(n[power]k) is strictly contained in NSPACE(n[power]k+epsilon) for epsilon>0 [Iba72]
+ObjectPropertyAssertion(:nSpace :NSPACE_n_k :n_k)
+ObjectPropertyAssertion(:nSpace :NSPACE_n_k_plus_eps :n_k_plus_eps)
+ObjectPropertyAssertion(:is_o_of :n_k :n_k_plus_eps)
+
+ObjectPropertyAssertion(Annotation(:reference "[Iba72]") Annotation(:comment "This is an instance of the Nondeterministic Space Hierarchy Theorem. The full theorem is stronger, but more technical to state.") :isStrictSubClassOf :NSPACE_n_k :NSPACE_n_k_plus_eps)
+
+
+
+)

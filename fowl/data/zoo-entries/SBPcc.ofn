@@ -1,0 +1,49 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    
+    
+
+    Declaration(NamedIndividual(:SBP_cc))
+    Declaration(NamedIndividual(:coNP_cc))
+    Declaration(NamedIndividual(:MA_cc))
+    Declaration(NamedIndividual(:AM_cc))
+    Declaration(NamedIndividual(:PostBPP_cc))
+
+    ClassAssertion(:Class :SBP_cc)
+    AnnotationAssertion(rdfs:label :SBP_cc "SBP[power]cc")
+    AnnotationAssertion(rdfs:comment :SBP_cc "Communication Complexity SBP. The corresponding model consists of randomized protocols such that yes-inputs are accepted with probability at least [alpha] and no-inputs are accepted with probability at most [alpha]/2 where [alpha] is to be thought of as a function of n. The cost of a protocol is defined to be its communication cost plus log(1/[alpha]).")
+    AnnotationAssertion(Annotation(:reference "GW14") :hasEquivalentComplexityMeasure :SBP_cc "corruption bound")
+
+    ClassAssertion(:Class :coNP_cc)
+    AnnotationAssertion(rdfs:label :coNP_cc "coNP[power]cc")
+
+    ClassAssertion(:Class :MA_cc)
+    AnnotationAssertion(rdfs:label :MA_cc "MA[power]cc")
+
+    ClassAssertion(:Class :AM_cc)
+    AnnotationAssertion(rdfs:label :AM_cc "AM[power]cc")
+
+    ClassAssertion(:Class :PostBPP_cc)
+    AnnotationAssertion(rdfs:label :PostBPP_cc "PostBPP[power]cc")
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Raz92")
+        Annotation(:reference "GW14")
+        :isNotSubClassOf :coNP_cc :SBP_cc
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "GLM+15")
+        Annotation(:comment "The inequality follows from the fact that SBP[power]cc is not closed under intersection.")
+        :isStrictSubClassOf :MA_cc :SBP_cc
+    )
+
+    ObjectPropertyAssertion(:isSubClassOf :SBP_cc :AM_cc)
+
+    ObjectPropertyAssertion(:isSubClassOf :SBP_cc :PostBPP_cc)
+)

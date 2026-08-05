@@ -1,0 +1,61 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+
+
+
+
+
+Declaration(NamedIndividual(:QMA_1))
+ClassAssertion(:Class :QMA_1)
+AnnotationAssertion(:comment :QMA_1 "Same as QMA except that for a 'yes' instance, there exists a state that is accepted with probability 1.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QMA_1 "QMA_1: One Sided QMA")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMA_1 "Same as QMA except that for a \"yes\" instance, there exists a state that is accepted with probability 1.
+Defined in [Bra06].
+It was shown there that Quantum k-SAT is QMA_1-complete for any  k \\geq 4.
+It was also shown there that Quantum 2-SAT is in P. 
+This result was later improved in [GN13] where it was shown that Quantum 3-SAT is QMA_1-complete.")
+
+Declaration(NamedIndividual(:QMA))
+ClassAssertion(:Class :QMA)
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+Declaration(NamedIndividual(:Quantum-2-SAT))
+ClassAssertion(:Problem :Quantum-2-SAT)
+
+Declaration(NamedIndividual(:Quantum-3-SAT))
+ClassAssertion(:Problem :Quantum-3-SAT)
+
+Declaration(NamedIndividual(:_fact_Quantum_k-SAT_completeness))
+ClassAssertion(:AbstractEntity :_fact_Quantum_k-SAT_completeness)
+
+
+ObjectPropertyAssertion(Annotation(:reference "[Bra06]")
+    :isOneSidedVersionOf :QMA_1 :QMA
+)
+
+
+
+ObjectPropertyAssertion(Annotation(:reference "[Bra06]")
+    Annotation(rdfs:comment "It was shown there that Quantum 2-SAT is in P.")
+    :isMemberOf :Quantum-2-SAT :P
+)
+
+ObjectPropertyAssertion(Annotation(:reference "[GN13]")
+    Annotation(rdfs:comment "It was shown that Quantum 3-SAT is QMA_1-complete.")
+    :isHardFor :Quantum-3-SAT :QMA_1
+)
+
+ObjectPropertyAssertion(Annotation(:reference "[GN13]")
+    Annotation(rdfs:comment "It was shown that Quantum 3-SAT is QMA_1-complete.")
+    :isMemberOf :Quantum-3-SAT :QMA_1
+)
+
+)

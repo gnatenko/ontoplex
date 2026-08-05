@@ -1,0 +1,118 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individual: :BQP (:BQP)
+
+Declaration(NamedIndividual(:BQP))
+ClassAssertion(:Class :BQP)
+
+
+# Individual: :Delta_2_p (:Delta_2_p)
+
+Declaration(NamedIndividual(:Delta_2_p))
+ClassAssertion(:Class :Delta_2_p)
+
+
+# Individual: :EQP (:EQP)
+
+Declaration(NamedIndividual(:EQP))
+ClassAssertion(:Class :EQP)
+AnnotationAssertion(:comment :EQP "Exact Quantum Polynomial-Time. The same as BQP, except that the quantum algorithm must return the correct answer with probability 1, and run in polynomial time with probability 1. Unlike bounded-error quantum computing, there is no theory of universal QTMs for exact quantum computing models.")
+AnnotationAssertion(:comment :EQP "In the original definition in [BV97], each language in EQP is computed by a single QTM, equivalently to a uniform family of quantum circuits with a finite gate set K whose amplitudes can be computed in polynomial time. However, some results require an infinite gate set. The official definition here is that the gate set should be finite.")
+AnnotationAssertion(:comment :EQP "Without loss of generality, the amplitudes in the gate set K are algebraic numbers [ADH97].")
+AnnotationAssertion(rdfs:seeAlso :EQP :EQP_K)
+AnnotationAssertion(rdfs:seeAlso :EQP :ZBQP)
+AnnotationAssertion(:reference :EQP "[ADH97]")
+AnnotationAssertion(:reference :EQP "[BV97]")
+
+
+# Individual: :EQP_K (:EQP_K)
+
+Declaration(NamedIndividual(:EQP_K))
+ClassAssertion(:Class :EQP_K)
+AnnotationAssertion(:comment :EQP_K "EQP with a specific gate set K.")
+
+
+# Individual: :LWPP (:LWPP)
+
+Declaration(NamedIndividual(:LWPP))
+ClassAssertion(:Class :LWPP)
+
+
+# Individual: :Mod_pP (:Mod_pP)
+
+Declaration(NamedIndividual(:Mod_pP))
+ClassAssertion(:Class :Mod_pP)
+AnnotationAssertion(:comment :Mod_pP "The class Mod_pP. The oracle separation result from EQP holds when p is a prime number.")
+
+
+# Individual: :NP (:NP)
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+
+
+# Individual: :P (:P)
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+
+# Individual: :ZBQP (:ZBQP)
+
+Declaration(NamedIndividual(:ZBQP))
+ClassAssertion(:Class :ZBQP)
+
+
+# Individual: :_inclusion_P_rel_NP_in_EQP_rel_NP (:_inclusion_P_rel_NP_in_EQP_rel_NP)
+
+Declaration(NamedIndividual(:_inclusion_P_rel_NP_in_EQP_rel_NP))
+ClassAssertion(:AbstractEntity :_inclusion_P_rel_NP_in_EQP_rel_NP)
+AnnotationAssertion(:comment :_inclusion_P_rel_NP_in_EQP_rel_NP "P[power]||NP[2k] is contained in EQP[power]||NP[k], where '||NP[k]' denotes k nonadaptive oracle queries to NP.")
+
+AnnotationAssertion(:reference :_inclusion_P_rel_NP_in_EQP_rel_NP "[BD99]")
+
+
+# Individual: :_oracle_separation_EQP_Delta_2_p (:_oracle_separation_EQP_Delta_2_p)
+
+Declaration(NamedIndividual(:_oracle_separation_EQP_Delta_2_p))
+ClassAssertion(:AbstractEntity :_oracle_separation_EQP_Delta_2_p)
+AnnotationAssertion(:comment :_oracle_separation_EQP_Delta_2_p "There is an oracle that separates EQP from Delta_2[power]P.")
+
+AnnotationAssertion(:reference :_oracle_separation_EQP_Delta_2_p "[GP01]")
+
+
+# Individual: :_oracle_separation_EQP_Mod_pP (:_oracle_separation_EQP_Mod_pP)
+
+Declaration(NamedIndividual(:_oracle_separation_EQP_Mod_pP))
+ClassAssertion(:AbstractEntity :_oracle_separation_EQP_Mod_pP)
+AnnotationAssertion(:comment :_oracle_separation_EQP_Mod_pP "There is an oracle relative to which EQP is not in Mod_pP where p is prime.")
+
+AnnotationAssertion(:reference :_oracle_separation_EQP_Mod_pP "[GV02]")
+
+
+# Individual: :_oracle_separation_EQP_NP (:_oracle_separation_EQP_NP)
+
+Declaration(NamedIndividual(:_oracle_separation_EQP_NP))
+ClassAssertion(:AbstractEntity :_oracle_separation_EQP_NP)
+AnnotationAssertion(:comment :_oracle_separation_EQP_NP "There is an oracle that separates EQP from NP.")
+
+AnnotationAssertion(:reference :_oracle_separation_EQP_NP "[BV97]")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Object Property Assertion: :isSubClassOf(:EQP, :LWPP)
+ObjectPropertyAssertion(Annotation(:reference "[FR98]") :isSubClassOf :EQP :LWPP)
+
+)

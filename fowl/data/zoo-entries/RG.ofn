@@ -1,0 +1,52 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    
+    
+    
+    
+    
+    Declaration(NamedIndividual(:RG))
+    Declaration(NamedIndividual(:EXP))
+    Declaration(NamedIndividual(:PSPACE))
+    Declaration(NamedIndividual(:SAPTIME))
+    Declaration(NamedIndividual(:PublicCoinRG))
+    Declaration(NamedIndividual(:PCD))
+    Declaration(NamedIndividual(:GPCD))
+    Declaration(NamedIndividual(:_fact_rg_in_exp_relative))
+
+    ClassAssertion(:Class :RG)
+    AnnotationAssertion(rdfs:comment :RG "The class of problems solvable by a probabilistic polynomial-time verifier who can exchange a polynomial number of messages with two competing, computationally-unbounded provers -- one trying to convince the verifier that the answer is \"yes,\" the other that the answer is \"no.\" Note that the verifier can hide information from the provers. See also: PCD, GPCD.")
+
+    ClassAssertion(:Class :EXP)
+    ClassAssertion(:Class :PSPACE)
+    ClassAssertion(:Class :SAPTIME)
+    ClassAssertion(:Class :PublicCoinRG)
+    AnnotationAssertion(rdfs:label :PublicCoinRG "Public-coin RG")
+    ClassAssertion(:Class :PCD)
+    ClassAssertion(:Class :GPCD)
+
+    # The statement "RG is in EXP relative to any oracle [KM92]" is not directly expressible in OWL,
+    # as it requires quantification over all oracles.
+    # It is reified as an AbstractEntity, and the logical content is provided in a TPTP annotation.
+    ClassAssertion(:AbstractEntity :_fact_rg_in_exp_relative)
+    
+
+    # "Public-coin RG amounts to SAPTIME"
+    ObjectPropertyAssertion(:isEqualTo :PublicCoinRG :SAPTIME)
+
+    # "...which equals PSPACE [Pap83]"
+    ObjectPropertyAssertion(
+        Annotation(:reference "Pap83")
+        :isEqualTo :SAPTIME :PSPACE
+    )
+
+    # "RG ... and EXP ... are equal, unrelativized [FK97b]"
+    ObjectPropertyAssertion(
+        Annotation(:reference "FK97b")
+        :isEqualTo :RG :EXP
+    )
+)

@@ -1,0 +1,138 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Individuals for Classes
+Declaration(NamedIndividual(:Sigma_2P))
+Declaration(NamedIndividual(:Pi_2P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:NP_relative_coNP))
+Declaration(NamedIndividual(:PH))
+Declaration(NamedIndividual(:BH_relative_NP))
+
+# Individuals for Problems
+Declaration(NamedIndividual(:MIN_EQUIVALENT_DNF))
+Declaration(NamedIndividual(:SHORTEST_IMPLICANT))
+Declaration(NamedIndividual(:SHORTEST_IMPLICANT_DNF))
+Declaration(NamedIndividual(:PERFECT_GRAPH_2_CLIQUE_COLORABLE))
+
+# Individuals for Oracles
+Declaration(NamedIndividual(:NP_Oracle))
+Declaration(NamedIndividual(:coNP_Oracle))
+
+# Individuals for Hierarchies and Levels
+Declaration(NamedIndividual(:_ph))
+Declaration(NamedIndividual(:_ph_level_2))
+
+# Individuals for Reification
+Declaration(NamedIndividual(:_circuit_lower_bound_for_S2P_cap_P2P))
+Declaration(NamedIndividual(:_shortest_implicant_dnf_axiom))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :Sigma_2P)
+ClassAssertion(:Class.Relative :Sigma_2P)
+AnnotationAssertion(rdfs:comment :Sigma_2P "NP With NP Oracle. Contains languages whose complements are in Pi_2P. Along with Pi_2P, comprises the second level of PH, the polynomial hierarchy. Note that this is equal to NP with a coNP oracle.")
+ClassAssertion(:Class :Pi_2P)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Class.Relative :NP_relative_coNP)
+ClassAssertion(:Class :PH)
+ClassAssertion(:Class :BH_relative_NP)
+
+ClassAssertion(:Problem :MIN_EQUIVALENT_DNF)
+AnnotationAssertion(rdfs:comment :MIN_EQUIVALENT_DNF "Minimum equivalent DNF. Given a DNF formula F and integer k, is there a DNF formula equivalent to F with k or fewer occurences of literals?")
+
+ClassAssertion(:Problem :SHORTEST_IMPLICANT)
+AnnotationAssertion(rdfs:comment :SHORTEST_IMPLICANT "Shortest implicant. Given a formula F and integer k, is there a conjunction of k or fewer literals that implies F?")
+
+ClassAssertion(:Problem :SHORTEST_IMPLICANT_DNF)
+AnnotationAssertion(rdfs:comment :SHORTEST_IMPLICANT_DNF "A variant of the Shortest Implicant problem where the input formula F is restricted to be a DNF formula.")
+
+
+ClassAssertion(:Problem :PERFECT_GRAPH_2_CLIQUE_COLORABLE)
+AnnotationAssertion(rdfs:comment :PERFECT_GRAPH_2_CLIQUE_COLORABLE "The problem of deciding if a perfect graph is 2-clique-colorable (defined in [FMF16]).")
+
+ClassAssertion(:Oracle :NP_Oracle)
+AnnotationAssertion(rdfs:comment :NP_Oracle "An oracle representing a generic NP-complete problem, used for relativization.")
+ClassAssertion(:Oracle :coNP_Oracle)
+AnnotationAssertion(rdfs:comment :coNP_Oracle "An oracle representing a generic coNP-complete problem, used for relativization.")
+
+ClassAssertion(:Hierarchy :_ph)
+AnnotationAssertion(rdfs:comment :_ph "The polynomial hierarchy.")
+ClassAssertion(:LevelOfHierarchy :_ph_level_2)
+AnnotationAssertion(rdfs:comment :_ph_level_2 "The second level of the polynomial hierarchy.")
+
+ClassAssertion(:AbstractEntity :_circuit_lower_bound_for_S2P_cap_P2P)
+ClassAssertion(:AbstractEntity :_shortest_implicant_dnf_axiom)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Definition of Sigma_2P as NP with an NP oracle.
+ObjectPropertyAssertion(:hasBase :Sigma_2P :NP)
+ObjectPropertyAssertion(:hasPower :Sigma_2P :NP_Oracle)
+# The oracle is hard for the class NP
+ObjectPropertyAssertion(:isHardFor :NP_Oracle :NP)
+
+# Sigma_2P contains languages whose complements are in Pi_2P.
+ObjectPropertyAssertion(:isClassOfComplementsFor :Pi_2P :Sigma_2P)
+
+# Sigma_2P and Pi_2P form the second level of the polynomial hierarchy (PH).
+ObjectPropertyAssertion(:isUnionOf :PH :_ph)
+ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
+ObjectPropertyAssertion(:isOnLevel :Sigma_2P :_ph_level_2)
+ObjectPropertyAssertion(:isOnLevel :Pi_2P :_ph_level_2)
+
+# Sigma_2P is equal to NP with a coNP oracle.
+ObjectPropertyAssertion(:isEqualTo :Sigma_2P :NP_relative_coNP)
+ObjectPropertyAssertion(:hasBase :NP_relative_coNP :NP)
+ObjectPropertyAssertion(:hasPower :NP_relative_coNP :coNP_Oracle)
+# The oracle is hard for the class coNP
+ObjectPropertyAssertion(:isHardFor :coNP_Oracle :coNP)
+# Standard relation between coNP and NP
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+
+
+# Completeness results for Sigma_2P.
+ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isMemberOf :MIN_EQUIVALENT_DNF :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isHardFor_wrtPolyTimeReductions :MIN_EQUIVALENT_DNF :Sigma_2P)
+
+ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isMemberOf :SHORTEST_IMPLICANT :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isHardFor_wrtPolyTimeReductions :SHORTEST_IMPLICANT :Sigma_2P)
+
+ObjectPropertyAssertion(Annotation(:reference "[FMF16]") :isMemberOf :PERFECT_GRAPH_2_CLIQUE_COLORABLE :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference "[FMF16]") :isHardFor_wrtPolyTimeReductions :PERFECT_GRAPH_2_CLIQUE_COLORABLE :Sigma_2P)
+
+# Conditional completeness for SHORTEST_IMPLICANT on DNF formulas.
+# "(Note that this problem cannot be [Sigma]_2P-complete for DNF formulas unless [Sigma]_2P equals [beta]P[power]NP.)"
+# This translates to: IF SHORTEST_IMPLICANT_DNF is Sigma_2P-complete THEN Sigma_2P = BH[power]NP.
+
+AnnotationAssertion(rdfs:comment :_shortest_implicant_dnf_axiom "Represents the fact that if the SHORTEST_IMPLICANT_DNF problem were complete for Sigma_2P, it would imply a collapse of Sigma_2P to BH[power]NP.")
+
+
+# Circuit lower bound for problems in Sigma_2P intersect Pi_2P.
+# "For any fixed k, there is a problem in [Sigma]_2P ∩ [Pi]_2P that cannot be solved by circuits of size n[power]k [Kan82]."
+# This requires quantification, which is outside the expressivity of OWL.
+
+
+AnnotationAssertion(rdfs:comment :_circuit_lower_bound_for_S2P_cap_P2P "Represents the proven fact from [Kan82] that for any fixed integer k, there exists a problem that is in both Sigma_2P and Pi_2P but cannot be solved by circuits of size n[power]k. The TPTP annotation captures the quantification over k.")
+
+)

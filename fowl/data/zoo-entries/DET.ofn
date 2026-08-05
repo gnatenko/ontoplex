@@ -1,0 +1,91 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Declarations
+############################
+
+Declaration(NamedIndividual(:DET))
+Declaration(NamedIndividual(:FDET))
+Declaration(NamedIndividual(:GapL))
+Declaration(NamedIndividual(:GraphIsomorphism))
+Declaration(NamedIndividual(:IntegerMatrixDeterminant))
+Declaration(NamedIndividual(:NL))
+Declaration(NamedIndividual(:PL))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :DET)
+ClassAssertion(:Class :FDET)
+ClassAssertion(:Class :GapL)
+ClassAssertion(:Problem :GraphIsomorphism)
+ClassAssertion(:Problem :IntegerMatrixDeterminant)
+ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+ClassAssertion(:Class :NL)
+ClassAssertion(:Class :PL)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :DET "DET")
+AnnotationAssertion(rdfs:label :DET "Determinant")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :DET "===== DET: Determinant =====")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :DET "The class of decision problems reducible in L to the problem of computing the determinant of an n-by-n matrix of n-bit integers.[bslash]nDefined in [Coo85].[bslash]n(Cook used NC[power]1 reductions in his definition)[bslash]nContained in NC[power]2, and contains NL and PL [BCP83].[bslash]nGraph isomorphism is hard for DET under L-reductions [Tor00].[bslash]nThe corresponding function class turns out to be equal to GapL (see refs at GapL), that is, the determinant of integer matrices is GapL-complete.")
+AnnotationAssertion(rdfs:label :FDET "FDET")
+AnnotationAssertion(rdfs:label :GapL "GapL")
+AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism")
+AnnotationAssertion(rdfs:label :IntegerMatrixDeterminant "Integer Matrix Determinant")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^2> "NC2")
+AnnotationAssertion(rdfs:label :NL "NL")
+AnnotationAssertion(rdfs:label :PL "PL")
+
+AnnotationAssertion(
+    Annotation(:reference "Coo85")
+    Annotation(rdfs:comment "Cook used NC[power]1 reductions in his definition.")
+    rdfs:comment :DET "The class of decision problems reducible in L to the problem of computing the determinant of an n-by-n matrix of n-bit integers."
+)
+AnnotationAssertion(rdfs:comment :IntegerMatrixDeterminant "Represents the decision problem version of computing the determinant of an n-by-n matrix of n-bit integers. Reductions to this problem are defined in [Coo85].")
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Formalization of the definition of DET: the problem of computing the determinant is complete for DET under L-reductions.
+# This is based on the definition in [Coo85].
+ObjectPropertyAssertion(Annotation(:reference "Coo85") :isHardFor_wrtLogSpaceReductions :IntegerMatrixDeterminant :DET)
+ObjectPropertyAssertion(Annotation(:reference "Coo85") :isMemberOf :IntegerMatrixDeterminant :DET)
+
+# Contained in NC[power]2 [BCP83].
+ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :DET <https://ontoplex.org/NC^2>)
+
+# Contains NL [BCP83].
+ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :NL :DET)
+
+# Contains PL [BCP83].
+ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :PL :DET)
+
+# Graph isomorphism is hard for DET under L-reductions [Tor00].
+ObjectPropertyAssertion(Annotation(:reference "Tor00") :isHardFor_wrtLogSpaceReductions :GraphIsomorphism :DET)
+
+# The corresponding function class turns out to be equal to GapL.
+# First, we state that FDET is the function version of DET.
+ObjectPropertyAssertion(:isFunctionVersionOf :FDET :DET)
+# Then, we state that FDET is equal to GapL.
+ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isEqualTo :FDET :GapL)
+
+# that is, the determinant of integer matrices is GapL-complete.
+# Completeness is hardness plus membership. Reductions are log-space.
+ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isHardFor_wrtLogSpaceReductions :IntegerMatrixDeterminant :GapL)
+ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isMemberOf :IntegerMatrixDeterminant :GapL)
+
+)

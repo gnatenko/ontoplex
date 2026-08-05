@@ -1,0 +1,26 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:MPC))
+
+ClassAssertion(:Class :MPC)
+
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :MPC "MPC: Monotone Planar Circuits")
+AnnotationAssertion(rdfs:label :MPC "Monotone Planar Circuits")
+
+AnnotationAssertion(
+    Annotation(:reference "[DC89]")
+    rdfs:comment :MPC "The class of decision problems solvable by a family of monotone stratified planar circuits (a uniformity condition may also be imposed). Such a circuit can contain only AND and OR gates of bounded fanin. It must be embeddable in the plane with no wires crossing. Furthermore, the input bits can only be accessed at the bottom level, where they are listed in order (x_1,...,x_n)."
+)
+
+AnnotationAssertion(
+    Annotation(:reference "[BLM+99]")
+    rdfs:comment :MPC "It can be assumed without loss of generality that the circuit has width n and depth n[power]3."
+)
+
+)

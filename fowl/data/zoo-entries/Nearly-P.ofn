@@ -1,0 +1,31 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    
+    
+    
+    
+    
+    
+
+    Declaration(NamedIndividual(:Nearly-P))
+    ClassAssertion(:Class :Nearly-P)
+    
+    AnnotationAssertion(rdfs:comment :Nearly-P "The set of languages L such that for every k, there is a language L_k in P that differs from L on at most 2[power]n/n[power]k inputs of length n.")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :Nearly-P "Nearly-P: Languages Superpolynomially Close to P")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :Nearly-P "The set of languages L such that for every k, there is a language L_k in P that differs from L on at most 2^n/n^k inputs of length n.  Discussed in [NS05] and implicitly defined in [Yam99].")
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "NS05")
+        Annotation(:reference "Yam99")
+        Annotation(rdfs:comment "Nearly-P is discussed in [NS05] and implicitly defined in [Yam99].")
+        :isSuperpolynomiallyCloseTo :Nearly-P :P
+    )
+)

@@ -1,0 +1,28 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:existsR))AnnotationAssertion(:reference :existsR "Sha10")AnnotationAssertion(<https://ontoplex.org/zoo/head> :existsR "[exists]R: Existential theory of the reals")AnnotationAssertion(<https://ontoplex.org/zoo/body> :existsR "Problems reducible to the language of multivariate polynomials with integer coefficients that have a real solution.
+Equivalently, it is the problem of testing whether a given semialgebraic set is non-empty.
+Defined in [Sha10].
+Contains NP and is contained in PSPACE.
+Many problems in discrete and computational geometry are contained in this class.")AnnotationAssertion(rdfs:label :existsR "[exists]R")AnnotationAssertion(rdfs:comment :existsR "Existential theory of the reals. Problems reducible to the language of multivariate polynomials with integer coefficients that have a real solution. Equivalently, it is the problem of testing whether a given semialgebraic set is non-empty. Many problems in discrete and computational geometry are contained in this class.")
+    ClassAssertion(:Class :existsR)
+
+    Declaration(NamedIndividual(:NP))
+    ClassAssertion(:Class :NP)
+
+    Declaration(NamedIndividual(:PSPACE))
+    ClassAssertion(:Class :PSPACE)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Sha10")
+        :isSubClassOf :NP :existsR
+    )
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Sha10")
+        :isSubClassOf :existsR :PSPACE
+    )
+)

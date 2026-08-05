@@ -1,0 +1,30 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+
+
+
+
+
+
+Declaration(NamedIndividual(:FPT_su))
+ClassAssertion(:Class :FPT_su)
+AnnotationAssertion(rdfs:comment :FPT_su "Fixed-Parameter Tractable (strongly uniform)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPT_su "Same as FPT except that f has to be recursive.")
+
+Declaration(NamedIndividual(:FPT))
+ClassAssertion(:Class :FPT)
+
+ObjectPropertyAssertion(Annotation(
+    :reference "DF99"
+)
+Annotation(
+    :comment "Defined in [DF99], though they did not use the FPT_su notation."
+) :isStronglyUniformVersionOf :FPT_su :FPT)
+
+)

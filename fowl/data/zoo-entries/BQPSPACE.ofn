@@ -1,0 +1,26 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+Declaration(NamedIndividual(:BQPSPACE))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:PPSPACE))
+
+ClassAssertion(:Class :BQPSPACE)
+AnnotationAssertion(rdfs:comment :BQPSPACE "Bounded-Error Quantum PSPACE")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BQPSPACE "BQPSPACE: Bounded-Error Quantum PSPACE")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BQPSPACE "Equals PSPACE and PPSPACE.")
+
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :PPSPACE)
+
+ObjectPropertyAssertion(:isEqualTo :BQPSPACE :PSPACE)
+ObjectPropertyAssertion(:isEqualTo :BQPSPACE :PPSPACE)
+
+)

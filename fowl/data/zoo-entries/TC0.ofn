@@ -1,0 +1,147 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(
+
+############################
+#   Property Declarations
+############################
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individual Declarations
+############################
+
+# Classes
+ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/TC^0> "TC[power]0")
+
+ClassAssertion(:Class <https://ontoplex.org/ACC^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ACC^0> "ACC[power]0")
+
+ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
+
+Declaration(NamedIndividual(:TC0_2))
+ClassAssertion(:Class :TC0_2)
+AnnotationAssertion(rdfs:label :TC0_2 "TC[power]0_2")
+AnnotationAssertion(rdfs:comment :TC0_2 "The class of problems solvable by TC[power]0 circuits of depth 2.")
+
+Declaration(NamedIndividual(:TC0_3))
+ClassAssertion(:Class :TC0_3)
+AnnotationAssertion(rdfs:label :TC0_3 "TC[power]0_3")
+AnnotationAssertion(rdfs:comment :TC0_3 "The class of problems solvable by TC[power]0 circuits of depth 3.")
+
+Declaration(NamedIndividual(:TC0_3_qpoly))
+ClassAssertion(:Class :TC0_3_qpoly)
+AnnotationAssertion(rdfs:label :TC0_3_qpoly "TC[power]0_3_qpoly")
+AnnotationAssertion(rdfs:comment :TC0_3_qpoly "The class of problems solvable by TC[power]0 circuits of depth 3 and quasipolynomial size.")
+
+ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
+
+Declaration(NamedIndividual(:P_poly))
+ClassAssertion(:Class :P_poly)
+AnnotationAssertion(rdfs:label :P_poly "P/poly")
+
+Declaration(NamedIndividual(:uniform_TC0))
+ClassAssertion(:Class :uniform_TC0)
+AnnotationAssertion(rdfs:label :uniform_TC0 "uniform TC[power]0")
+
+Declaration(NamedIndividual(:UD_uniform_TC0))
+ClassAssertion(:Class :UD_uniform_TC0)
+AnnotationAssertion(rdfs:label :UD_uniform_TC0 "U_D-uniform TC[power]0")
+
+# Problems
+Declaration(NamedIndividual(:Permanent))
+ClassAssertion(:Problem :Permanent)
+AnnotationAssertion(rdfs:label :Permanent "Permanent")
+AnnotationAssertion(rdfs:comment :Permanent "The problem of computing the permanent of a 0-1 matrix.")
+
+Declaration(NamedIndividual(:Division))
+ClassAssertion(:Problem :Division)
+AnnotationAssertion(rdfs:label :Division "Division")
+AnnotationAssertion(rdfs:comment :Division "The problem of integer division.")
+
+Declaration(NamedIndividual(:NR97_PRF_Family))
+ClassAssertion(:Problem :NR97_PRF_Family)
+AnnotationAssertion(rdfs:label :NR97_PRF_Family "NR97_PRF_Family")
+AnnotationAssertion(rdfs:comment :NR97_PRF_Family "A candidate pseudorandom function family from [NR97], treated as a problem for the purpose of this formalization.")
+
+
+############################
+#   Axioms
+############################
+
+# TC[power]0 contains ACC[power]0, and is contained in NC[power]1.
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/ACC^0> <https://ontoplex.org/TC^0>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/TC^0> <https://ontoplex.org/NC^1>)
+
+# TC[power]0 circuits of depth 3 are strictly more powerful than TC[power]0 circuits of depth 2 [HMP+93].
+ObjectPropertyAssertion(
+    Annotation(:reference "HMP+93")
+    :isStrictSubClassOf :TC0_2 :TC0_3
+)
+
+# TC[power]0 circuits of depth 3 and quasipolynomial size can simulate all of ACC[power]0 [Yao90].
+ObjectPropertyAssertion(
+    Annotation(:reference "Yao90")
+    :isSubClassOf <https://ontoplex.org/ACC^0> :TC0_3_qpoly
+)
+
+# There is a function in AC[power]0 ... whose computation with TC[power]0 circuits of depth 2 requires an exponential number of gates [She08].
+# This implies AC[power]0 is not a subclass of (poly-size) TC[power]0_2.
+ObjectPropertyAssertion(
+    Annotation(:reference "She08")
+    :isNotSubClassOf <https://ontoplex.org/AC^0> :TC0_2
+)
+
+# [NR97] give a candidate pseudorandom function family computable in TC[power]0...
+ObjectPropertyAssertion(
+    Annotation(:reference "NR97")
+    Annotation(:reference "NRR01")
+    Annotation(:reference "Kha93")
+    Annotation(:reference "RR97")
+    Annotation(:hypothesis "true")
+    Annotation(Annotation(:hypothesis "true") :comment "The construction is secure assuming a subexponential lower bound on the hardness of factoring.")
+    Annotation(:comment "The existence of this PRF family in TC[power]0 implies that, assuming a subexponential lower bound on the hardness of factoring, there is no 'natural proof' [RR97] separating TC[power]0 from P/poly. (It is important for this that a function family, and not just a candidate pseudorandom generator, is computable in TC[power]0.) Another implication is that functions in TC[power]0 are likely to be difficult to learn. An improved construction is given in [NRR01].")
+    :isMemberOf :NR97_PRF_Family <https://ontoplex.org/TC^0>
+)
+
+# The permanent of a 0-1 matrix cannot be computed in uniform TC[power]0 [All99].
+NegativeObjectPropertyAssertion(
+    Annotation(:reference "All99")
+    :isMemberOf :Permanent :uniform_TC0
+)
+
+# integer division was shown to be in U_D-uniform TC[power]0 [Hes01] (building on [BCH86] and [CDL01]).
+ObjectPropertyAssertion(
+    Annotation(:reference "Hes01")
+    Annotation(:reference "BCH86")
+    Annotation(:reference "CDL01")
+    :isMemberOf :Division :UD_uniform_TC0
+)
+
+# Indeed division is complete for this class under AC[power]0 reductions.
+ObjectPropertyAssertion(
+    Annotation(:reference "Hes01")
+    Annotation(:comment "Completeness implies membership in the class.")
+    :isHardFor_wrtAC0Reductions :Division :UD_uniform_TC0
+)
+
+# Standard assumptions about uniformity
+ObjectPropertyAssertion(:isSubClassOf :uniform_TC0 <https://ontoplex.org/TC^0>)
+ObjectPropertyAssertion(:isSubClassOf :UD_uniform_TC0 :uniform_TC0)
+
+)

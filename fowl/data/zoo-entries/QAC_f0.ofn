@@ -1,0 +1,67 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(<https://ontoplex.org/QAC^0>))
+Declaration(NamedIndividual(<https://ontoplex.org/QAC^0[2]>))
+Declaration(NamedIndividual(<https://ontoplex.org/QACC^0>))
+Declaration(NamedIndividual(<https://ontoplex.org/QNC_f^0>))
+
+############################
+#   Class Individuals
+############################
+
+ClassAssertion(:Class <https://ontoplex.org/QAC_f^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC_f^0> "QAC_f[power]0")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/QAC_f^0> "QAC[power]0 With Fanout. Same as QAC[power]0, except that an additional quantum fanout gate is available, which CNOT's a qubit into arbitrarily many target qubits in a single step.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QAC_f^0> "QAC_f[power]0: QAC[power]0 With Fanout")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QAC_f^0> "Same as QAC[power]0, except that an additional quantum fanout gate is available, which CNOT's a qubit into arbitrarily many target qubits in a single step. Defined in [Moo99], where it was also shown that QAC_f[power]0 = QAC[power]0[2] = QACC[power]0. Is equivalent to QNC_f[power]0 due to [Tak12].")
+
+ClassAssertion(:Class <https://ontoplex.org/QAC^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC^0> "QAC[power]0")
+
+ClassAssertion(:Class <https://ontoplex.org/QAC^0[2]>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC^0[2]> "QAC[power]0[2]")
+
+ClassAssertion(:Class <https://ontoplex.org/QACC^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QACC^0> "QACC[power]0")
+
+ClassAssertion(:Class <https://ontoplex.org/QNC_f^0>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC_f^0> "QNC_f[power]0")
+
+############################
+#   Object Property Assertions
+############################
+
+# The definition of QAC_f[power]0 is as an extension of QAC[power]0
+ObjectPropertyAssertion(
+    Annotation(:reference "Moo99")
+    :extends <https://ontoplex.org/QAC_f^0> <https://ontoplex.org/QAC^0>
+)
+
+# QAC_f[power]0 = QAC[power]0[2]
+ObjectPropertyAssertion(
+    Annotation(:comment "This equality was shown in [Moo99].")
+    Annotation(:reference "Moo99")
+    :isEqualTo <https://ontoplex.org/QAC_f^0> <https://ontoplex.org/QAC^0[2]>
+)
+
+# QAC[power]0[2] = QACC[power]0
+ObjectPropertyAssertion(
+    Annotation(:comment "This equality was shown in [Moo99].")
+    Annotation(:reference "Moo99")
+    :isEqualTo <https://ontoplex.org/QAC^0[2]> <https://ontoplex.org/QACC^0>
+)
+
+# QAC_f[power]0 is equivalent to QNC_f[power]0
+ObjectPropertyAssertion(
+    Annotation(:comment "This equivalence was shown in [Tak12].")
+    Annotation(:reference "Tak12")
+    :isEqualTo <https://ontoplex.org/QAC_f^0> <https://ontoplex.org/QNC_f^0>
+)
+
+)

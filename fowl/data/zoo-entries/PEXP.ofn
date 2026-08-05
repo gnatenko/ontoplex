@@ -1,0 +1,59 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+# Individuals
+Declaration(NamedIndividual(:PEXP))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:PP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :PEXP)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PEXP "PEXP: Probabilistic Exponential-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PEXP "Has the same relation to EXP as PP does to P.[bslash]nIs not contained in P/poly [BFT98].")
+
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :PP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+
+
+############################
+#   Object Property Assertions
+############################
+
+# Has the same relation to EXP as PP does to P.
+# This is captured by creating a new property :extendsByUnboundedProbability
+# and asserting it for both pairs.
+ObjectPropertyAssertion(:extendsByUnboundedProbability :PEXP :EXP)
+ObjectPropertyAssertion(:extendsByUnboundedProbability :PP :P)
+
+
+# Is not contained in P/poly [BFT98].
+ObjectPropertyAssertion(Annotation(:reference "[BFT98]") :isNotSubClassOf :PEXP <https://ontoplex.org/P/poly>)
+
+)

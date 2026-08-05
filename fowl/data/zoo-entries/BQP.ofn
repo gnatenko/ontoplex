@@ -1,0 +1,288 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+
+############################
+#   Named Individuals
+############################
+
+# Classes
+Declaration(NamedIndividual(:BQP))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^#PComplete>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^BQPComplete>))
+Declaration(NamedIndividual(:PP))
+Declaration(NamedIndividual(:AWPP))
+Declaration(NamedIndividual(:MA))
+Declaration(NamedIndividual(:PH))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:NP_intersect_coNP))
+Declaration(NamedIndividual(:SZK))
+Declaration(NamedIndividual(:BPP_path))
+Declaration(NamedIndividual(:PPAD))
+Declaration(NamedIndividual(:Mod_pP))
+
+# Problems
+Declaration(NamedIndividual(:FACTORING))
+Declaration(NamedIndividual(:DLOG))
+Declaration(NamedIndividual(:HLS))
+Declaration(NamedIndividual(:PELL))
+Declaration(NamedIndividual(:PIP))
+
+# Oracles
+Declaration(NamedIndividual(<https://ontoplex.org/#PComplete>))
+Declaration(NamedIndividual(:BQPComplete))
+Declaration(NamedIndividual(:_oracle_BV97))
+Declaration(NamedIndividual(:_oracle_Wat00))
+Declaration(NamedIndividual(:_oracle_RT18))
+Declaration(NamedIndividual(:_oracle_GV02))
+Declaration(NamedIndividual(:_random_oracle_BBB97))
+Declaration(NamedIndividual(:_random_permutation_oracle_BBB97))
+Declaration(NamedIndividual(:_oracle_Aar02))
+Declaration(NamedIndividual(:_oracle_CCD03))
+Declaration(NamedIndividual(:_oracle_Aar10))
+Declaration(NamedIndividual(:_oracle_Li11))
+Declaration(NamedIndividual(:_oracle_FR98_1))
+
+# Relativized Classes (used in oracle separations)
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^BV97>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP^BV97>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^BV97>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^BV97_poly>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^Wat00>))
+Declaration(NamedIndividual(<https://ontoplex.org/MA^Wat00>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^RT18>))
+Declaration(NamedIndividual(<https://ontoplex.org/PH^RT18>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^GV02>))
+Declaration(NamedIndividual(<https://ontoplex.org/Mod_pP^GV02>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^random_oracle_BBB97>))
+Declaration(NamedIndividual(<https://ontoplex.org/NP^random_oracle_BBB97>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^random_permutation_oracle_BBB97>))
+Declaration(NamedIndividual(<https://ontoplex.org/NP_intersect_coNP^random_permutation_oracle_BBB97>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^Aar02>))
+Declaration(NamedIndividual(<https://ontoplex.org/SZK^Aar02>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^CCD03>))
+Declaration(NamedIndividual(<https://ontoplex.org/SZK^CCD03>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^Aar10>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP_path^Aar10>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^Li11>))
+Declaration(NamedIndividual(<https://ontoplex.org/PPAD^Li11>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP^FR98_1>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^FR98_1>))
+
+# Bounds
+Declaration(NamedIndividual(:Poly))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BQP)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class <https://ontoplex.org/#P>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^#PComplete>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^BQPComplete>)
+ClassAssertion(:Class :PP)
+ClassAssertion(:Class :AWPP)
+ClassAssertion(:Class :MA)
+ClassAssertion(:Class :PH)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Class :NP_intersect_coNP)
+ClassAssertion(:Class :SZK)
+ClassAssertion(:Class :BPP_path)
+ClassAssertion(:Class :PPAD)
+ClassAssertion(:Class :Mod_pP)
+
+ClassAssertion(:Problem :FACTORING)
+ClassAssertion(:Problem :DLOG)
+ClassAssertion(:Problem :HLS)
+ClassAssertion(:Problem :PELL)
+ClassAssertion(:Problem :PIP)
+
+ClassAssertion(:Oracle <https://ontoplex.org/#PComplete>)
+ClassAssertion(:Oracle :BQPComplete)
+ClassAssertion(:Oracle :_oracle_BV97)
+ClassAssertion(:Oracle :_oracle_Wat00)
+ClassAssertion(:Oracle :_oracle_RT18)
+ClassAssertion(:Oracle :_oracle_GV02)
+ClassAssertion(:Oracle :_random_oracle_BBB97)
+ClassAssertion(:Oracle :_random_permutation_oracle_BBB97)
+ClassAssertion(:Oracle :_oracle_Aar02)
+ClassAssertion(:Oracle :_oracle_CCD03)
+ClassAssertion(:Oracle :_oracle_Aar10)
+ClassAssertion(:Oracle :_oracle_Li11)
+ClassAssertion(:Oracle :_oracle_FR98_1)
+
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^BV97>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BPP^BV97>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^BV97>)
+ClassAssertion(:Class <https://ontoplex.org/P^BV97_poly>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^Wat00>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/MA^Wat00>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^RT18>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/PH^RT18>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^GV02>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/Mod_pP^GV02>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^random_oracle_BBB97>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/NP^random_oracle_BBB97>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^random_permutation_oracle_BBB97>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/NP_intersect_coNP^random_permutation_oracle_BBB97>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^Aar02>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/SZK^Aar02>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^CCD03>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/SZK^CCD03>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^Aar10>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BPP_path^Aar10>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^Li11>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/PPAD^Li11>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP^FR98_1>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^FR98_1>)
+
+ClassAssertion(:Bound :Poly)
+
+############################
+#        Facts
+############################
+
+# BQP Definition and Comments
+AnnotationAssertion(:reference :BQP "BV97")
+AnnotationAssertion(rdfs:comment :BQP "Bounded-Error Quantum Polynomial-Time. The class of decision problems solvable in polynomial time by a quantum Turing machine, with at most 1/3 probability of error. One can equivalently define BQP as the class of decision problems solvable by a uniform family of polynomial-size quantum circuits, with at most 1/3 probability of error [Yao93]. The transition amplitudes must be efficiently computable, since otherwise one could use them to encode the solutions to hard problems [ADH97]. BQP is often identified as the class of feasible problems for quantum computers.")
+ObjectPropertyAssertion(:bqTime :BQP :Poly)
+
+# Problems in BQP
+ObjectPropertyAssertion(Annotation(:reference "Sho97") :isMemberOf :FACTORING :BQP)
+ObjectPropertyAssertion(Annotation(:reference "Sho97") :isMemberOf :DLOG :BQP)
+ObjectPropertyAssertion(Annotation(:reference "DHI02") :isMemberOf :HLS :BQP)
+ObjectPropertyAssertion(Annotation(:reference "Hal02") :isMemberOf :PELL :BQP)
+ObjectPropertyAssertion(Annotation(:reference "Hal02") :isMemberOf :PIP :BQP)
+
+# Unrelativized Class Relations
+ObjectPropertyAssertion(Annotation(:reference "BV97") :isSubClassOf :BPP :BQP)
+ObjectPropertyAssertion(Annotation(:reference "ADH97") :isSubClassOf :BQP :PP)
+ObjectPropertyAssertion(Annotation(:reference "FR98") :isSubClassOf :BQP :AWPP)
+
+ObjectPropertyAssertion(Annotation(:reference "BV97") :isSubClassOf :BQP <https://ontoplex.org/P^#PComplete>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^#PComplete> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^#PComplete> <https://ontoplex.org/#PComplete>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/#PComplete> "A #P-complete problem, used as an oracle.")
+
+ObjectPropertyAssertion(Annotation(:reference "BV97") :isEqualTo <https://ontoplex.org/BQP^BQPComplete> :BQP)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^BQPComplete> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^BQPComplete> :BQPComplete)
+ObjectPropertyAssertion(:isMemberOf :BQPComplete :BQP)
+ObjectPropertyAssertion(:isHardFor :BQPComplete :BQP)
+
+ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+
+
+
+# Relativized Statements
+AnnotationAssertion(rdfs:comment :_oracle_BV97 "An oracle relative to which BQP is not equal to BPP and BQP is not contained in P/poly.")
+ObjectPropertyAssertion(Annotation(:reference "BV97") :isNotSubClassOf <https://ontoplex.org/BQP^BV97> <https://ontoplex.org/BPP^BV97>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^BV97> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^BV97> :_oracle_BV97)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP^BV97> :BPP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BPP^BV97> :_oracle_BV97)
+
+ObjectPropertyAssertion(Annotation(:reference "BV97") :isNotSubClassOf <https://ontoplex.org/BQP^BV97> <https://ontoplex.org/P^BV97_poly>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^BV97> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^BV97> :_oracle_BV97)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P^BV97_poly> <https://ontoplex.org/P^BV97>)
+
+AnnotationAssertion(rdfs:comment :_oracle_Wat00 "An oracle relative to which BQP is not contained in MA.")
+ObjectPropertyAssertion(Annotation(:reference "Wat00") :isNotSubClassOf <https://ontoplex.org/BQP^Wat00> <https://ontoplex.org/MA^Wat00>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^Wat00> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^Wat00> :_oracle_Wat00)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/MA^Wat00> :MA)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/MA^Wat00> :_oracle_Wat00)
+
+AnnotationAssertion(rdfs:comment :_oracle_RT18 "An oracle relative to which BQP is not contained in PH.")
+ObjectPropertyAssertion(Annotation(:reference "RT18") Annotation(:reference "Wu18") :isNotSubClassOf <https://ontoplex.org/BQP^RT18> <https://ontoplex.org/PH^RT18>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^RT18> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^RT18> :_oracle_RT18)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PH^RT18> :PH)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PH^RT18> :_oracle_RT18)
+
+AnnotationAssertion(rdfs:comment :_oracle_GV02 "An oracle relative to which BQP is not contained in Mod_pP for any prime p.")
+AnnotationAssertion(rdfs:comment :Mod_pP "Represents the class Mod_p P for a prime p.")
+ObjectPropertyAssertion(Annotation(:reference "GV02") :isNotSubClassOf <https://ontoplex.org/BQP^GV02> <https://ontoplex.org/Mod_pP^GV02>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^GV02> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^GV02> :_oracle_GV02)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_pP^GV02> :Mod_pP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/Mod_pP^GV02> :_oracle_GV02)
+
+AnnotationAssertion(rdfs:comment :_random_oracle_BBB97 "A random oracle, relative to which NP is not contained in BQP with probability 1.")
+ObjectPropertyAssertion(Annotation(:reference "BBB+97") :isNotSubClassOf <https://ontoplex.org/NP^random_oracle_BBB97> <https://ontoplex.org/BQP^random_oracle_BBB97>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP^random_oracle_BBB97> :NP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP^random_oracle_BBB97> :_random_oracle_BBB97)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^random_oracle_BBB97> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^random_oracle_BBB97> :_random_oracle_BBB97)
+
+AnnotationAssertion(rdfs:comment :_random_permutation_oracle_BBB97 "A random permutation oracle, relative to which NP intersect coNP is not contained in BQP with probability 1.")
+ObjectPropertyAssertion(Annotation(:reference "BBB+97") :isNotSubClassOf <https://ontoplex.org/NP_intersect_coNP^random_permutation_oracle_BBB97> <https://ontoplex.org/BQP^random_permutation_oracle_BBB97>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP_intersect_coNP^random_permutation_oracle_BBB97> :NP_intersect_coNP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP_intersect_coNP^random_permutation_oracle_BBB97> :_random_permutation_oracle_BBB97)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^random_permutation_oracle_BBB97> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^random_permutation_oracle_BBB97> :_random_permutation_oracle_BBB97)
+
+AnnotationAssertion(rdfs:comment :_oracle_Aar02 "An oracle relative to which SZK is not contained in BQP.")
+ObjectPropertyAssertion(Annotation(:reference "Aar02") :isNotSubClassOf <https://ontoplex.org/SZK^Aar02> <https://ontoplex.org/BQP^Aar02>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/SZK^Aar02> :SZK)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/SZK^Aar02> :_oracle_Aar02)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^Aar02> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^Aar02> :_oracle_Aar02)
+
+AnnotationAssertion(rdfs:comment :_oracle_CCD03 "An oracle relative to which BQP is not contained in SZK (follows easily using the quantum walk problem).")
+ObjectPropertyAssertion(Annotation(:reference "CCD+03") :isNotSubClassOf <https://ontoplex.org/BQP^CCD03> <https://ontoplex.org/SZK^CCD03>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^CCD03> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^CCD03> :_oracle_CCD03)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/SZK^CCD03> :SZK)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/SZK^CCD03> :_oracle_CCD03)
+
+AnnotationAssertion(rdfs:comment :_oracle_Aar10 "An oracle relative to which BQP is not contained in BPP_path.")
+ObjectPropertyAssertion(Annotation(:reference "Aar10") Annotation(:reference "Che16") :isNotSubClassOf <https://ontoplex.org/BQP^Aar10> <https://ontoplex.org/BPP_path^Aar10>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^Aar10> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^Aar10> :_oracle_Aar10)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP_path^Aar10> :BPP_path)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BPP_path^Aar10> :_oracle_Aar10)
+
+AnnotationAssertion(rdfs:comment :_oracle_Li11 "An oracle relative to which PPAD is not contained in BQP.")
+ObjectPropertyAssertion(Annotation(:reference "Li11") :isNotSubClassOf <https://ontoplex.org/PPAD^Li11> <https://ontoplex.org/BQP^Li11>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PPAD^Li11> :PPAD)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PPAD^Li11> :_oracle_Li11)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^Li11> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^Li11> :_oracle_Li11)
+
+AnnotationAssertion(rdfs:comment :_oracle_FR98_1 "An oracle relative to which P=BQP and the Polynomial Hierarchy is infinite.")
+ObjectPropertyAssertion(Annotation(:reference "FR98") :isEqualTo <https://ontoplex.org/P^FR98_1> <https://ontoplex.org/BQP^FR98_1>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^FR98_1> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^FR98_1> :_oracle_FR98_1)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP^FR98_1> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP^FR98_1> :_oracle_FR98_1)
+
+# Conditional Statements
+AnnotationAssertion( Annotation(rdfs:comment "A theorem stating that if P=BQP relative to a random oracle, then BQP=BPP (unrelativized).") :reference :BQP "FR98")
+
+)

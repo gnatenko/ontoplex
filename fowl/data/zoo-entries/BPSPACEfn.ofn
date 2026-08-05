@@ -1,0 +1,76 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(zoo:=<http://complexityzoo.net/Complexipedia/>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+# Represents the class BPSPACE(f(n)) for a generic space bound f(n).
+Declaration(NamedIndividual(:BPSPACE_f))
+ClassAssertion(:Class :BPSPACE_f)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPSPACE_f "BPSPACE(f(n)): Bounded-Error Probabilistic f(n)-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPSPACE_f "The class of decision problems solvable in O(f(n))-space with error probability at most 1/3, by a Turing machine that halts with probability 1 on every input.")
+
+# Represents the class RSPACE(f(n)) for the same generic space bound f(n).
+Declaration(NamedIndividual(:RSPACE_f))
+ClassAssertion(:Class :RSPACE_f)
+
+# Represents the class BP_HSPACE(f(n)) for the same generic space bound f(n).
+Declaration(NamedIndividual(:BP_HSPACE_f))
+ClassAssertion(:Class :BP_HSPACE_f)
+
+# Represents a generic space-constructible function bound f(n).
+Declaration(NamedIndividual(:f))
+ClassAssertion(:Bound :f)
+AnnotationAssertion(rdfs:comment :f "Represents a generic function bound f(n).")
+
+
+############################
+#   Axioms
+############################
+
+# Definition of BPSPACE(f(n)).
+ObjectPropertyAssertion(:bpSpace :BPSPACE_f :f)
+
+# Definition of RSPACE(f(n)), implied by its name and relation to BPSPACE(f(n)).
+ObjectPropertyAssertion(:rSpace :RSPACE_f :f)
+
+# BPSPACE(f(n)) contains RSPACE(f(n)).
+ObjectPropertyAssertion(:isSubClassOf :RSPACE_f :BPSPACE_f)
+
+# BPSPACE(f(n)) contains BP_HSPACE(f(n)).
+ObjectPropertyAssertion(:isSubClassOf :BP_HSPACE_f :BPSPACE_f)
+
+)

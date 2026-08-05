@@ -1,0 +1,201 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Classes
+Declaration(NamedIndividual(:SPP))
+ClassAssertion(:Class :SPP)
+AnnotationAssertion(rdfs:label :SPP "SPP")
+AnnotationAssertion(rdfs:comment :SPP "The class of decision problems solvable by an NP machine such that If the answer is 'no,' then the number of accepting computation paths exactly equals the number of rejecting paths. If the answer is 'yes,' then these numbers differ by 2. (A technicality: If the total number of paths is even then the numbers can't differ by 1.)")
+AnnotationAssertion(:reference :SPP "[FFK94]")
+AnnotationAssertion(:reference :SPP "[OH93]")
+
+Declaration(NamedIndividual(:PP))
+ClassAssertion(:Class :PP)
+AnnotationAssertion(rdfs:label :PP "PP")
+
+Declaration(NamedIndividual(:C_eq_P))
+ClassAssertion(:Class :C_eq_P)
+AnnotationAssertion(rdfs:label :C_eq_P "C_=P")
+
+Declaration(NamedIndividual(:Mod_kP))
+ClassAssertion(:Class :Mod_kP)
+AnnotationAssertion(rdfs:label :Mod_kP "Mod_kP")
+
+Declaration(NamedIndividual(:LWPP))
+ClassAssertion(:Class :LWPP)
+AnnotationAssertion(rdfs:label :LWPP "LWPP")
+
+Declaration(NamedIndividual(:WPP))
+ClassAssertion(:Class :WPP)
+AnnotationAssertion(rdfs:label :WPP "WPP")
+
+Declaration(NamedIndividual(:FewP))
+ClassAssertion(:Class :FewP)
+AnnotationAssertion(rdfs:label :FewP "FewP")
+
+Declaration(NamedIndividual(:XP))
+ClassAssertion(:Class :XP)
+AnnotationAssertion(rdfs:label :XP "XP")
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+Declaration(NamedIndividual(:FP))
+ClassAssertion(:Class :FP)
+AnnotationAssertion(rdfs:label :FP "FP")
+
+# Problems
+Declaration(NamedIndividual(:GraphNontrivialAutomorphism))
+ClassAssertion(:Problem :GraphNontrivialAutomorphism)
+AnnotationAssertion(rdfs:label :GraphNontrivialAutomorphism "Graph Nontrivial Automorphism")
+
+Declaration(NamedIndividual(:GraphIsomorphism))
+ClassAssertion(:Problem :GraphIsomorphism)
+AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism")
+
+Declaration(NamedIndividual(:SBBG_Solvability))
+ClassAssertion(:Problem :SBBG_Solvability)
+AnnotationAssertion(rdfs:label :SBBG_Solvability "Solvability testing for solvable black-box groups")
+
+Declaration(NamedIndividual(:SBBG_Membership))
+ClassAssertion(:Problem :SBBG_Membership)
+AnnotationAssertion(rdfs:label :SBBG_Membership "Membership testing for solvable black-box groups")
+
+Declaration(NamedIndividual(:SBBG_Subgroup))
+ClassAssertion(:Problem :SBBG_Subgroup)
+AnnotationAssertion(rdfs:label :SBBG_Subgroup "Subgroup testing for solvable black-box groups")
+
+Declaration(NamedIndividual(:SBBG_Normality))
+ClassAssertion(:Problem :SBBG_Normality)
+AnnotationAssertion(rdfs:label :SBBG_Normality "Normality testing for solvable black-box groups")
+
+Declaration(NamedIndividual(:SBBG_OrderVerification))
+ClassAssertion(:Problem :SBBG_OrderVerification)
+AnnotationAssertion(rdfs:label :SBBG_OrderVerification "Order verification for solvable black-box groups")
+
+Declaration(NamedIndividual(:SBBG_Nilpotence))
+ClassAssertion(:Problem :SBBG_Nilpotence)
+AnnotationAssertion(rdfs:label :SBBG_Nilpotence "Nilpotence testing for solvable black-box groups")
+
+Declaration(NamedIndividual(:SBBG_GroupIsomorphism))
+ClassAssertion(:Problem :SBBG_GroupIsomorphism)
+AnnotationAssertion(rdfs:label :SBBG_GroupIsomorphism "Group isomorphism for solvable black-box groups")
+
+Declaration(NamedIndividual(:SBBG_GroupIntersection))
+ClassAssertion(:Problem :SBBG_GroupIntersection)
+AnnotationAssertion(rdfs:label :SBBG_GroupIntersection "Group intersection for solvable black-box groups")
+
+Declaration(NamedIndividual(:HSP_Permutation))
+ClassAssertion(:Problem :HSP_Permutation)
+AnnotationAssertion(rdfs:label :HSP_Permutation "Hidden Subgroup Problem for permutation groups")
+
+
+# Oracles
+Declaration(NamedIndividual(:c_SPP))
+ClassAssertion(:Oracle :c_SPP)
+AnnotationAssertion(rdfs:comment :c_SPP "An oracle for the class SPP.")
+
+Declaration(NamedIndividual(:c_FewP))
+ClassAssertion(:Oracle :c_FewP)
+AnnotationAssertion(rdfs:comment :c_FewP "An oracle for the class FewP.")
+
+
+# Relativized Classes
+Declaration(NamedIndividual(:PP_rel_SPP))
+ClassAssertion(:Class.Relative :PP_rel_SPP)
+AnnotationAssertion(rdfs:label :PP_rel_SPP "PP[power]SPP")
+
+Declaration(NamedIndividual(:C_eq_P_rel_SPP))
+ClassAssertion(:Class.Relative :C_eq_P_rel_SPP)
+AnnotationAssertion(rdfs:label :C_eq_P_rel_SPP "C_=P[power]SPP")
+
+Declaration(NamedIndividual(:Mod_kP_rel_SPP))
+ClassAssertion(:Class.Relative :Mod_kP_rel_SPP)
+AnnotationAssertion(rdfs:label :Mod_kP_rel_SPP "Mod_kP[power]SPP")
+
+Declaration(NamedIndividual(:SPP_rel_SPP))
+ClassAssertion(:Class.Relative :SPP_rel_SPP)
+AnnotationAssertion(rdfs:label :SPP_rel_SPP "SPP[power]SPP")
+
+Declaration(NamedIndividual(:SPP_rel_FewP))
+ClassAssertion(:Class.Relative :SPP_rel_FewP)
+AnnotationAssertion(rdfs:label :SPP_rel_FewP "SPP[power]FewP")
+
+Declaration(NamedIndividual(:FP_rel_SPP))
+ClassAssertion(:Class.Relative :FP_rel_SPP)
+AnnotationAssertion(rdfs:label :FP_rel_SPP "FP[power]SPP")
+
+
+############################
+#         Axioms
+############################
+
+# "Independently defined in [OH93], who called the class XP."
+ObjectPropertyAssertion(Annotation(:reference "[OH93]") :isEqualTo :SPP :XP)
+
+# "SPP is low for PP, C_=P, Mod_kP, and SPP itself. [FFK94]"
+# PP[power]SPP = PP
+ObjectPropertyAssertion(:hasBase :PP_rel_SPP :PP)
+ObjectPropertyAssertion(:hasPower :PP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(Annotation(:reference "[FFK94]") :isEqualTo :PP_rel_SPP :PP)
+
+# C_=P[power]SPP = C_=P
+ObjectPropertyAssertion(:hasBase :C_eq_P_rel_SPP :C_eq_P)
+ObjectPropertyAssertion(:hasPower :C_eq_P_rel_SPP :c_SPP)
+ObjectPropertyAssertion(Annotation(:reference "[FFK94]") :isEqualTo :C_eq_P_rel_SPP :C_eq_P)
+
+# Mod_kP[power]SPP = Mod_kP
+ObjectPropertyAssertion(:hasBase :Mod_kP_rel_SPP :Mod_kP)
+ObjectPropertyAssertion(:hasPower :Mod_kP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(Annotation(:reference "[FFK94]") :isEqualTo :Mod_kP_rel_SPP :Mod_kP)
+
+# SPP[power]SPP = SPP
+ObjectPropertyAssertion(:hasBase :SPP_rel_SPP :SPP)
+ObjectPropertyAssertion(:hasPower :SPP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(Annotation(:reference "[FFK94]") :isEqualTo :SPP_rel_SPP :SPP)
+
+# "Contained in LWPP, C_=P, and WPP"
+ObjectPropertyAssertion(:isSubClassOf :SPP :LWPP)
+ObjectPropertyAssertion(:isSubClassOf :SPP :C_eq_P)
+ObjectPropertyAssertion(:isSubClassOf :SPP :WPP)
+
+# "Contains FewP"
+ObjectPropertyAssertion(:isSubClassOf :FewP :SPP)
+
+# "FewP is low for SPP, so that SPP[power]FewP = SPP [FFK94]"
+ObjectPropertyAssertion(:hasBase :SPP_rel_FewP :SPP)
+ObjectPropertyAssertion(:hasPower :SPP_rel_FewP :c_FewP)
+ObjectPropertyAssertion(Annotation(:reference "[FFK94]") :isEqualTo :SPP_rel_FewP :SPP)
+
+# "Contains the problem of deciding whether a graph has any nontrivial automorphisms [KST92]."
+ObjectPropertyAssertion(Annotation(:reference "[KST92]") :isMemberOf :GraphNontrivialAutomorphism :SPP)
+
+# "Indeed, contains graph isomorphism [AK02]."
+ObjectPropertyAssertion(Annotation(:reference "[AK02]") :isMemberOf :GraphIsomorphism :SPP)
+
+# "Contains a whole gaggle of problems for solvable black-box groups [Vin04]"
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_Solvability :SPP)
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_Membership :SPP)
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_Subgroup :SPP)
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_Normality :SPP)
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_OrderVerification :SPP)
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_Nilpotence :SPP)
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_GroupIsomorphism :SPP)
+ObjectPropertyAssertion(Annotation(:reference "[Vin04]") :isMemberOf :SBBG_GroupIntersection :SPP)
+
+# "[AK02] also showed that the Hidden Subgroup Problem for permutation groups ... is in FP[power]SPP."
+ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+ObjectPropertyAssertion(:hasBase :FP_rel_SPP :FP)
+ObjectPropertyAssertion(:hasPower :FP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(Annotation(:reference "[AK02]") :isMemberOf :HSP_Permutation :FP_rel_SPP)
+
+)

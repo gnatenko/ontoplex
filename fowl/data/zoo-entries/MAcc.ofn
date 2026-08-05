@@ -1,0 +1,27 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+
+Ontology(
+
+Declaration(NamedIndividual(<https://ontoplex.org/MA^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/coNP^cc>))
+
+ClassAssertion(:Class <https://ontoplex.org/MA^cc>)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/MA^cc> "MA^cc: Communication Complexity MA")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/MA^cc> "Here, Alice and Bob collectively constitute \"Arthur\", and the cost of an MA[power]cc communication protocol is defined as the bit length of Merlin's message plus the communication cost of the ensuing randomized protocol between Alice and Bob. (Not charging for the length of Merlin's message would enable every function to be computed with constant cost in this model.)")
+
+
+ClassAssertion(:Class <https://ontoplex.org/coNP^cc>)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Kla03")
+    :isNotSubClassOf <https://ontoplex.org/coNP^cc> <https://ontoplex.org/MA^cc>
+)
+
+)

@@ -1,0 +1,41 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+    ############################
+    #   Object Properties
+    ############################
+
+    
+    
+    
+
+
+    ############################
+    #   Individuals
+    ############################
+
+    Declaration(NamedIndividual(:AlmostP))
+    ClassAssertion(:Class :AlmostP)
+    AnnotationAssertion(rdfs:label :AlmostP "Almost-P")
+    AnnotationAssertion(rdfs:comment :AlmostP "The class of problems that are in P[power]A with probability 1, where A is an oracle chosen uniformly at random.")
+    ObjectPropertyAssertion(:isProb1inRelativizedVersionOf :AlmostP :P)
+
+    Declaration(NamedIndividual(:BPP))
+    ClassAssertion(:Class :BPP)
+
+    Declaration(NamedIndividual(:P))
+    ClassAssertion(:Class :P)
+
+
+    ############################
+    #   Axioms
+    ############################
+
+    ObjectPropertyAssertion(Annotation(:reference "BG81") :isEqualTo :AlmostP :BPP)
+
+)

@@ -1,0 +1,47 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:existsNISZK))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:NISZK))
+    Declaration(NamedIndividual(:Sigma_3_p))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :existsNISZK)
+    ClassAssertion(:Class :NP)
+    ClassAssertion(:Class :NISZK)
+    ClassAssertion(:Class :Sigma_3_p)
+
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(rdfs:comment :existsNISZK "The class [exists]NISZK, also known as NISZK With Existential Operator.")
+    AnnotationAssertion(rdfs:label :existsNISZK "[exists]NISZK")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :existsNISZK "===== [exists]NISZK: NISZK With Existential Operator =====")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :existsNISZK "Contains NP and NISZK, and is contained in the third level of PH.")
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    # Contains NP
+    ObjectPropertyAssertion(:isSubClassOf :NP :existsNISZK)
+
+    # Contains NISZK
+    ObjectPropertyAssertion(:isSubClassOf :NISZK :existsNISZK)
+
+    # Contained in the third level of PH
+    ObjectPropertyAssertion(:isSubClassOf :existsNISZK :Sigma_3_p)
+)

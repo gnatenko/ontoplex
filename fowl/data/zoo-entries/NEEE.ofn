@@ -1,0 +1,25 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:NEEE))
+    ClassAssertion(:Class :NEEE)
+    AnnotationAssertion(rdfs:label :NEEE "NEEE")
+    AnnotationAssertion(rdfs:comment :NEEE "Nondeterministic triple-exponential time with linear exponent.")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :NEEE "NEEE: Nondeterministic EEE")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :NEEE "Nondeterministic triple-exponential time with linear exponent.")
+
+    Declaration(NamedIndividual(:EEE_exp))
+    ClassAssertion(:Bound :EEE_exp)
+    AnnotationAssertion(rdfs:comment :EEE_exp "The class of functions of the form 2[power](2[power](2[power](c*n))) for some constant c > 0.")
+
+    Declaration(NamedIndividual(:EEE))
+    ClassAssertion(:Class :EEE)
+
+    ObjectPropertyAssertion(:nTime :NEEE :EEE_exp)
+    ObjectPropertyAssertion(:extendsByNondeterminism :NEEE :EEE)
+)

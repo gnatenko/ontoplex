@@ -1,0 +1,23 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(<https://ontoplex.org/mTC^0>))
+    ClassAssertion(:Class <https://ontoplex.org/mTC^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/mTC^0> "mTC[power]0")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/mTC^0> "Monotone TC^0")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/mTC^0> "===== mTC^0: Monotone TC^0 =====")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/mTC^0> "The class of decision problems solvable by a family of monotone TC^0 circuits (i.e. constant-depth, polynomial-size, AND, OR, and threshold gates, but no NOT gates).[bslash]nA uniformity condition could also be imposed.[bslash]nDefined in [GS90].[bslash]nStrictly contained in mNC^1 [Yao89].")
+    AnnotationAssertion(:reference <https://ontoplex.org/mTC^0> "[GS90]")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/mTC^0> "The class of decision problems solvable by a family of monotone TC[power]0 circuits (i.e. constant-depth, polynomial-size, AND, OR, and threshold gates, but no NOT gates). A uniformity condition could also be imposed.")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/mNC^1>))
+    ClassAssertion(:Class <https://ontoplex.org/mNC^1>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/mNC^1> "mNC[power]1")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/mNC^1> "The class Monotone NC[power]1.")
+
+    ObjectPropertyAssertion(Annotation(:reference "[Yao89]") :isStrictSubClassOf <https://ontoplex.org/mTC^0> <https://ontoplex.org/mNC^1>)
+)

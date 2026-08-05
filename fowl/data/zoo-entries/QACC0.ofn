@@ -1,0 +1,45 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+
+ClassAssertion(
+    Annotation(:reference "[Moo99]")
+    Annotation(:comment "The class QACC[power]0 (Quantum ACC[power]0) was defined in [Moo99].")
+    :Class
+    <https://ontoplex.org/QACC^0>
+)
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QACC^0> "QACC^0")
+AnnotationAssertion(:comment <https://ontoplex.org/QACC^0> "Same as QAC[power]0[m], except that Mod-m gates are allowed for any m.")
+
+Declaration(NamedIndividual(:QAC0_p))
+
+ClassAssertion(
+    :Class
+    :QAC0_p
+)
+
+AnnotationAssertion(rdfs:label :QAC0_p "QAC^0[p]")
+AnnotationAssertion(:comment :QAC0_p "Represents the class QAC[power]0[p] for an arbitrary prime p.")
+
+
+ObjectPropertyAssertion(
+    Annotation(
+        :reference "[GHP00]"
+    )
+    Annotation(
+        :comment "The equality QACC[power]0 = QAC[power]0[p] holds for any prime p. This was shown in [GHP00]. The universal quantification 'for any prime p' is captured in the tptp_annotation."
+    )
+    :isEqualTo
+    <https://ontoplex.org/QACC^0>
+    :QAC0_p
+)
+
+
+
+)

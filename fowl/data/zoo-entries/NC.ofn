@@ -1,0 +1,204 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Declarations
+############################
+
+# Classes
+
+
+
+
+
+
+
+# Individuals
+Declaration(NamedIndividual(:NC))
+Declaration(NamedIndividual(:AC))
+Declaration(NamedIndividual(:NC_i))
+Declaration(NamedIndividual(:AC_i))
+Declaration(NamedIndividual(:NC_2))
+Declaration(NamedIndividual(<https://ontoplex.org/NC_i+1>))
+Declaration(NamedIndividual(:NL))
+Declaration(NamedIndividual(:RNC))
+Declaration(NamedIndividual(:QNC))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:NC_L))
+Declaration(NamedIndividual(:ATIME_polylog))
+Declaration(NamedIndividual(:polyL))
+
+# Relativized Classes
+Declaration(NamedIndividual(:NC_i_rel_A))
+Declaration(NamedIndividual(<https://ontoplex.org/NC_i+1_rel_A>))
+Declaration(NamedIndividual(:NC_rel_A))
+Declaration(NamedIndividual(:P_rel_A))
+
+# Problems/Oracles
+Declaration(NamedIndividual(:candidate_prg_from_IN96))
+Declaration(NamedIndividual(:RandomOracleA))
+
+# Hierarchy and levels
+Declaration(NamedIndividual(:_nc_hierarchy))
+Declaration(NamedIndividual(:_nc_level_i))
+Declaration(NamedIndividual(<https://ontoplex.org/_nc_level_i+1>))
+
+# Properties
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :NC)
+ClassAssertion(:Class :AC)
+ClassAssertion(:Class :NC_i)
+ClassAssertion(:Class :AC_i)
+ClassAssertion(:Class :NC_2)
+ClassAssertion(:Class <https://ontoplex.org/NC_i+1>)
+ClassAssertion(:Class :NL)
+ClassAssertion(:Class :RNC)
+ClassAssertion(:Class :QNC)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :NC_L)
+ClassAssertion(:Class :ATIME_polylog)
+ClassAssertion(:Class :polyL)
+
+ClassAssertion(:Class.Relative :NC_i_rel_A)
+ClassAssertion(:Class.Relative <https://ontoplex.org/NC_i+1_rel_A>)
+ClassAssertion(:Class.Relative :NC_rel_A)
+ClassAssertion(:Class.Relative :P_rel_A)
+
+ClassAssertion(:Problem :candidate_prg_from_IN96)
+ClassAssertion(:Oracle :RandomOracleA)
+
+ClassAssertion(:Hierarchy :_nc_hierarchy)
+ClassAssertion(:LevelOfHierarchy :_nc_level_i)
+ClassAssertion(:LevelOfHierarchy <https://ontoplex.org/_nc_level_i+1>)
+
+
+############################
+#   Property Definitions
+############################
+
+
+
+
+
+############################
+#   Annotations and Axioms
+############################
+
+# Annotations for :NC
+AnnotationAssertion(rdfs:label :NC "NC")
+AnnotationAssertion(rdfs:comment :NC "(Named in honor of Nick Pippenger.)")
+AnnotationAssertion(rdfs:comment :NC "NC[power]i is the class of decision problems solvable by a uniform family of Boolean circuits, with polynomial size, depth O(log[power]i(n)), and fan-in 2.")
+AnnotationAssertion(rdfs:comment :NC "Then NC is the union of NC[power]i over all nonnegative i.")
+AnnotationAssertion(rdfs:comment :NC "In descriptive complexity, NC can be defined by FO[log(n)[power]O(1)].")
+AnnotationAssertion(rdfs:comment :NC "Also, NC equals the union of PT/WK(log[power]kn, n[power]k)/poly over all constants k.")
+
+# Annotations for other individuals
+AnnotationAssertion(rdfs:label :AC "AC")
+AnnotationAssertion(rdfs:label :NC_i "NC[power]i")
+AnnotationAssertion(rdfs:label :AC_i "AC[power]i")
+AnnotationAssertion(rdfs:label :NC_2 "NC[power]2")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC_i+1> "NC[power](i+1)")
+AnnotationAssertion(rdfs:label :NL "NL")
+AnnotationAssertion(rdfs:label :RNC "RNC")
+AnnotationAssertion(rdfs:label :QNC "QNC")
+AnnotationAssertion(rdfs:label :P "P")
+AnnotationAssertion(rdfs:label :NC_L "Log space uniform NC")
+AnnotationAssertion(rdfs:label :ATIME_polylog "ATIME(poly(log(n)))")
+AnnotationAssertion(rdfs:label :polyL "polyL")
+AnnotationAssertion(rdfs:label :NC_i_rel_A "(NC[power]i)[power]A")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC_i+1_rel_A> "(NC[power](i+1))[power]A")
+AnnotationAssertion(rdfs:label :NC_rel_A "NC[power]A")
+AnnotationAssertion(rdfs:label :P_rel_A "P[power]A")
+AnnotationAssertion(rdfs:label :candidate_prg_from_IN96 "Candidate pseudorandom generator from [IN96]")
+AnnotationAssertion(rdfs:comment :candidate_prg_from_IN96 "A candidate pseudorandom generator based on the subset sum problem.")
+AnnotationAssertion(rdfs:label :RandomOracleA "A")
+AnnotationAssertion(rdfs:comment :RandomOracleA "A random oracle.")
+AnnotationAssertion(rdfs:label :_nc_hierarchy "The NC hierarchy")
+AnnotationAssertion(rdfs:label :_nc_level_i "i-th level of the NC hierarchy")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/_nc_level_i+1> "(i+1)-th level of the NC hierarchy")
+
+
+# NC is the union of NC[power]i over all nonnegative i.
+ObjectPropertyAssertion(:isUnionOf :NC :_nc_hierarchy)
+ObjectPropertyAssertion(:isFromHierarchy :NC_i :_nc_hierarchy)
+ObjectPropertyAssertion(:isOnLevel :NC_i :_nc_level_i)
+ObjectPropertyAssertion(:isLevelOf :_nc_level_i :_nc_hierarchy)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/NC_i+1> :_nc_hierarchy)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/NC_i+1> <https://ontoplex.org/_nc_level_i+1>)
+ObjectPropertyAssertion(:isLevelOf <https://ontoplex.org/_nc_level_i+1> :_nc_hierarchy)
+ObjectPropertyAssertion(:isNextLevel :_nc_level_i <https://ontoplex.org/_nc_level_i+1>)
+
+
+# NC[power]i is contained in AC[power]i; thus, NC = AC.
+ObjectPropertyAssertion(:isSubClassOf :NC_i :AC_i)
+AnnotationAssertion(rdfs:comment :NC_i "This represents a generic level i of the hierarchy. The subclass relationship with AC[power]i holds for all i >= 0.")
+ObjectPropertyAssertion(:isEqualTo :NC :AC)
+
+
+# Contains NL, in fact NL is contained in NC[power]2.
+ObjectPropertyAssertion(:isSubClassOf :NL :NC)
+ObjectPropertyAssertion(:isSubClassOf :NL :NC_2)
+
+
+# Generalizations include RNC and QNC.
+ObjectPropertyAssertion(:extendsByRandomness :RNC :NC)
+ObjectPropertyAssertion(:extendsByQuantumness :QNC :NC)
+
+
+# [IN96] construct a candidate pseudorandom generator in NC based on the subset sum problem.
+ObjectPropertyAssertion(Annotation(:reference "IN96") :isMemberOf :candidate_prg_from_IN96 :NC)
+
+
+# For a random oracle A, (NC[power]i)[power]A is strictly contained in (NC[power]i+1)[power]A...
+ObjectPropertyAssertion(
+  Annotation(:reference "Mil92")
+  Annotation(rdfs:comment "This strict inclusion holds with probability 1 for a random oracle A, for any i >= 0.")
+  :isStrictSubClassOf :NC_i_rel_A <https://ontoplex.org/NC_i+1_rel_A>
+)
+ObjectPropertyAssertion(:hasBase :NC_i_rel_A :NC_i)
+ObjectPropertyAssertion(:hasPower :NC_i_rel_A :RandomOracleA)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NC_i+1_rel_A> <https://ontoplex.org/NC_i+1>)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NC_i+1_rel_A> :RandomOracleA)
+
+
+# ...and uniform NC[power]A is strictly contained in P[power]A, with probability 1 [Mil92].
+ObjectPropertyAssertion(
+  Annotation(:reference "Mil92")
+  Annotation(rdfs:comment "This holds with probability 1 for a random oracle A.")
+  :isStrictSubClassOf :NC_rel_A :P_rel_A
+)
+ObjectPropertyAssertion(:hasBase :NC_rel_A :NC)
+ObjectPropertyAssertion(:hasPower :NC_rel_A :RandomOracleA)
+ObjectPropertyAssertion(:hasBase :P_rel_A :P)
+ObjectPropertyAssertion(:hasPower :P_rel_A :RandomOracleA)
+
+
+# Log space uniform NC is contained in ATIME(poly(log(n))) = polyL [RUZ81].
+ObjectPropertyAssertion(Annotation(:reference "RUZ81") :isSubClassOf :NC_L :ATIME_polylog)
+ObjectPropertyAssertion(Annotation(:reference "RUZ81") :isEqualTo :ATIME_polylog :polyL)
+
+)

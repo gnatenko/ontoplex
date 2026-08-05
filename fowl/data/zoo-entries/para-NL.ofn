@@ -1,0 +1,47 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    
+    
+    
+    
+    
+
+    Declaration(NamedIndividual(:para-NL))
+    ClassAssertion(:Class :para-NL)
+    AnnotationAssertion(rdfs:label :para-NL "para-NL")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :para-NL "para-NL: Parameterized Nondeterministic Logspace")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :para-NL "para- version of NL.\\nEquivalent to NDSPACE(f(k)+log(n)) for some computable function f. Compare with slicewise parameterized nondeterministic logspace, XNL.\\nIt seems open whether there are natural complete problems for para-NL.\\nHowever, the related class para-NL[f log] has many natural complete problems.")
+    AnnotationAssertion(rdfs:comment :para-NL "Stands for Parameterized Nondeterministic Logspace.")
+    AnnotationAssertion(rdfs:comment :para-NL "Compare with slicewise parameterized nondeterministic logspace, XNL.")
+
+    Declaration(NamedIndividual(:NL))
+    ClassAssertion(:Class :NL)
+
+    Declaration(NamedIndividual(:XNL))
+    ClassAssertion(:Class :XNL)
+
+    Declaration(NamedIndividual(:_fk_plus_logn))
+    ClassAssertion(:Bound :_fk_plus_logn)
+    AnnotationAssertion(rdfs:comment :_fk_plus_logn "Represents the class of functions of the form f(k)+log(n) for some computable function f.")
+
+    Declaration(NamedIndividual(:_NDSPACE_fk_plus_logn))
+    ClassAssertion(:Class :_NDSPACE_fk_plus_logn)
+    AnnotationAssertion(rdfs:comment :_NDSPACE_fk_plus_logn "Represents the complexity class NDSPACE(f(k)+log(n)) for some computable function f.")
+
+    ObjectPropertyAssertion(:isParameterizedVersionOf :para-NL :NL)
+    ObjectPropertyAssertion(:nSpace :_NDSPACE_fk_plus_logn :_fk_plus_logn)
+    ObjectPropertyAssertion(:isEqualTo :para-NL :_NDSPACE_fk_plus_logn)
+
+    ClassAssertion(Annotation(:hypothesis "It is an open question whether there are natural complete problems for para-NL.") :Class :para-NL)
+    
+
+    Declaration(NamedIndividual(:para-NL_f_log))
+    ClassAssertion(:Class :para-NL_f_log)
+    AnnotationAssertion(rdfs:label :para-NL_f_log "para-NL[f log]")
+    AnnotationAssertion(rdfs:comment :para-NL_f_log "A class related to para-NL which has many natural complete problems.")
+    
+)

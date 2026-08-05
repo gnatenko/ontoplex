@@ -1,0 +1,205 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+# Classes
+Declaration(NamedIndividual(:PH))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:PP))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_0^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Pi_0^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Delta_0^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_k^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Pi_k^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Delta_k^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_k_minus_1^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_k_plus_1^p>))
+
+# Relativized Classes
+Declaration(NamedIndividual(<https://ontoplex.org/P^Sigma_k_minus_1^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/NP^Sigma_k_minus_1^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/coNP^Sigma_k_minus_1^p>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^PP>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^SAT_1>))
+Declaration(NamedIndividual(<https://ontoplex.org/P^SAT_2>))
+
+# Alternative Characterization Classes
+Declaration(NamedIndividual(:CRAM_EXP_CONSTTIME))
+Declaration(NamedIndividual(:SO))
+Declaration(NamedIndividual(:SO_E))
+
+# Problems / Oracles
+Declaration(NamedIndividual(:SAT))
+Declaration(NamedIndividual(:MAJSAT))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_k_minus_1^p_complete>))
+
+# Abstract Entities
+Declaration(NamedIndividual(:_ph))
+Declaration(NamedIndividual(:_ph_level_0))
+Declaration(NamedIndividual(:_ph_level_k))
+Declaration(NamedIndividual(:_cpo07_implication))
+
+############################
+#   New Properties
+############################
+
+
+
+
+
+
+
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :PH)
+AnnotationAssertion(rdfs:comment :PH "PH can also be defined using alternating quantifiers: it's the class of problems of the form, \"given an input x, does there exist a y such that for all z, there exists a w ... such that [phi](x,y,z,w,...),\" where y,z,w,... are polynomial-size strings and [phi] is a polynomial-time computable predicate.")
+AnnotationAssertion(rdfs:comment :PH "It's not totally obvious that this is equivalent to the first definition, since the first one involves adaptive NP oracle queries and the second one doesn't, but it is.")
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :PP)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_0^p>)
+ClassAssertion(:Class <https://ontoplex.org/Pi_0^p>)
+ClassAssertion(:Class <https://ontoplex.org/Delta_0^p>)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_k^p>)
+ClassAssertion(:Class <https://ontoplex.org/Pi_k^p>)
+ClassAssertion(:Class <https://ontoplex.org/Delta_k^p>)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_k_minus_1^p>)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_k_plus_1^p>)
+
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^Sigma_k_minus_1^p>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/NP^Sigma_k_minus_1^p>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/coNP^Sigma_k_minus_1^p>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^PP>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^SAT_1>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^SAT_1> "This class represents P with one query to a SAT oracle.")
+ClassAssertion(:Class.Relative <https://ontoplex.org/P^SAT_2>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^SAT_2> "This class represents P with two queries to a SAT oracle.")
+
+ClassAssertion(:Class :CRAM_EXP_CONSTTIME)
+AnnotationAssertion(rdfs:comment :CRAM_EXP_CONSTTIME "The class of boolean queries recognizable by a concurrent random access machine using exponentially many processors and constant time.")
+ClassAssertion(:Class :SO)
+AnnotationAssertion(rdfs:comment :SO "The class of queries expressible in second-order logic.")
+ClassAssertion(:Class :SO_E)
+AnnotationAssertion(rdfs:comment :SO_E "The class of queries expressible in second-order existential logic.")
+
+ClassAssertion(:Oracle :SAT)
+ClassAssertion(:Oracle :MAJSAT)
+ClassAssertion(:Oracle <https://ontoplex.org/Sigma_k_minus_1^p_complete>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/Sigma_k_minus_1^p_complete> "A generic problem that is complete for the class Sigma_k_minus_1[power]p.")
+
+
+ClassAssertion(:Hierarchy :_ph)
+AnnotationAssertion(rdfs:comment :_ph "The polynomial-time hierarchy.")
+ClassAssertion(:LevelOfHierarchy :_ph_level_0)
+ClassAssertion(:LevelOfHierarchy :_ph_level_k)
+ClassAssertion(:AbstractEntity :_cpo07_implication)
+
+############################
+#   Facts
+############################
+
+# PH Definition
+ObjectPropertyAssertion(Annotation(:reference "Sto76") :isUnionOf :PH :_ph)
+
+# Hierarchy Structure
+ObjectPropertyAssertion(:isLevelOf :_ph_level_0 :_ph)
+ObjectPropertyAssertion(:isLevelOf :_ph_level_k :_ph)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_0^p> :_ph_level_0)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Pi_0^p> :_ph_level_0)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Delta_0^p> :_ph_level_0)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_k^p> :_ph)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Pi_k^p> :_ph)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Delta_k^p> :_ph)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_k^p> :_ph_level_k)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Pi_k^p> :_ph_level_k)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Delta_k^p> :_ph_level_k)
+
+# Level 0 definition
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Delta_0^p> :P)
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Sigma_0^p> :P)
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Pi_0^p> :P)
+
+# Recursive definition for level k > 0
+# Create a complete problem for the oracle class
+ObjectPropertyAssertion(:isHardFor <https://ontoplex.org/Sigma_k_minus_1^p_complete> <https://ontoplex.org/Sigma_k_minus_1^p>)
+ObjectPropertyAssertion(:isMemberOf <https://ontoplex.org/Sigma_k_minus_1^p_complete> <https://ontoplex.org/Sigma_k_minus_1^p>)
+
+# Delta_k[power]p = P[power](Sigma_k-1[power]p)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^Sigma_k_minus_1^p> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^Sigma_k_minus_1^p> <https://ontoplex.org/Sigma_k_minus_1^p_complete>)
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Delta_k^p> <https://ontoplex.org/P^Sigma_k_minus_1^p>)
+
+# Sigma_k[power]p = NP[power](Sigma_k-1[power]p)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP^Sigma_k_minus_1^p> :NP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP^Sigma_k_minus_1^p> <https://ontoplex.org/Sigma_k_minus_1^p_complete>)
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Sigma_k^p> <https://ontoplex.org/NP^Sigma_k_minus_1^p>)
+
+# Pi_k[power]p = coNP[power](Sigma_k-1[power]p)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/coNP^Sigma_k_minus_1^p> :coNP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/coNP^Sigma_k_minus_1^p> <https://ontoplex.org/Sigma_k_minus_1^p_complete>)
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Pi_k^p> <https://ontoplex.org/coNP^Sigma_k_minus_1^p>)
+
+# Pi_k[power]p is the complement of Sigma_k[power]p
+ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/Pi_k^p> <https://ontoplex.org/Sigma_k^p>)
+
+# PH Containments
+ObjectPropertyAssertion(Annotation(:reference "Tod89") :isSubClassOf :PH <https://ontoplex.org/P^PP>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PP> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PP> :MAJSAT)
+ObjectPropertyAssertion(:isHardFor :MAJSAT :PP)
+ObjectPropertyAssertion(:isMemberOf :MAJSAT :PP)
+
+ObjectPropertyAssertion(Annotation(:reference "Lau83") :isSubClassOf :BPP :PH)
+
+# Relativized Results
+
+
+
+
+# Oracle Separations
+ObjectPropertyAssertion(:isSeparableByOracleFrom <https://ontoplex.org/Sigma_k_plus_1^p> <https://ontoplex.org/Sigma_k^p>)
+
+
+# Hypothetical Results
+
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^SAT_1> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^SAT_1> :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^SAT_2> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^SAT_2> :SAT)
+
+# Alternative Characterizations of PH
+ObjectPropertyAssertion(Annotation(:reference "Imm89") :isEqualTo :PH :CRAM_EXP_CONSTTIME)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Since NP is the class of query expressible in second-order existantial logic, PH can also be defined as the query expressible in second-order logic.") :isEqualTo :PH :SO)
+
+# Related Characterizations
+ObjectPropertyAssertion(:isEqualTo :NP :SO_E)
+
+# Meta-information and References
+AnnotationAssertion(
+    Annotation(:reference "Sch02a")
+    Annotation(:reference "Sch02b")
+    rdfs:comment :_ph "A compendium of problems complete for different classes of the Polynomial Hierarchy."
+)
+)

@@ -1,0 +1,39 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(
+
+    Declaration(NamedIndividual(:XP))
+    Declaration(NamedIndividual(:XP_uniform))
+    Declaration(NamedIndividual(:FPT))
+
+    ############################
+    #   Class Assertions
+    ############################
+
+    ClassAssertion(:Class :XP)
+    ClassAssertion(:Class :XP_uniform)
+    ClassAssertion(:Class :FPT)
+
+    ############################
+    #   Annotations
+    ############################
+
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :XP "XP: Fixed-Parameter Tractable for Each Parameter")
+    AnnotationAssertion(
+        Annotation(:reference "[DF99]")
+        <https://ontoplex.org/zoo/body> :XP "The class of decision problems of the form (x,k) (k a parameter) that are solvable in time O(|x|[power]f(k)) for some function f.  The algorithm used may depend on k."
+    )
+
+    ############################
+    #   Object Property Assertions
+    ############################
+
+    ObjectPropertyAssertion(:isSubClassOf :XP_uniform :XP)
+
+    ObjectPropertyAssertion(
+        Annotation(:comment "by diagonalization")
+        :isStrictSubClassOf :FPT :XP
+    )
+)

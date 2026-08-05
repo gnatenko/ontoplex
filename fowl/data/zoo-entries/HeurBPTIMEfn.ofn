@@ -1,0 +1,46 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Declaration(NamedIndividual(:HeurBPP))
+ClassAssertion(:Class :HeurBPP)
+AnnotationAssertion(rdfs:label :HeurBPP "HeurBPP")
+AnnotationAssertion(rdfs:comment :HeurBPP "The class of problems for which a 1-1/poly(n) fraction of instances are solvable by a BPTIME machine that runs in time polynomial in the input size. It is the heuristic version of BPP and is defined as the union of HeurBPTIME(n[power]c) over all c.")
+
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
+AnnotationAssertion(rdfs:label :BPP "BPP")
+
+ObjectPropertyAssertion(:isHeuristicVersionOf :HeurBPP :BPP)
+ObjectPropertyAssertion(:heurBpTime :HeurBPP :Poly)
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+
+)

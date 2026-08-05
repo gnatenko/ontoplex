@@ -1,0 +1,34 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    
+    
+    
+
+    Declaration(NamedIndividual(<https://ontoplex.org/QMA/qpoly>))
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/QMA/qpoly> "QMA With Polynomial-Size Quantum Advice.")
+    ClassAssertion(:Class <https://ontoplex.org/QMA/qpoly>)
+
+    Declaration(NamedIndividual(<https://ontoplex.org/PSPACE/poly>))
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/PSPACE/poly> "PSPACE with polynomial-size advice.")
+    ClassAssertion(:Class <https://ontoplex.org/PSPACE/poly>)
+
+    Declaration(NamedIndividual(:QMA))
+    AnnotationAssertion(rdfs:comment :QMA "Quantum Merlin Arthur.")
+    ClassAssertion(:Class :QMA)
+
+    Declaration(NamedIndividual(:PSPACE))
+    AnnotationAssertion(rdfs:comment :PSPACE "Polynomial Space.")
+    ClassAssertion(:Class :PSPACE)
+
+    ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial <https://ontoplex.org/QMA/qpoly> :QMA)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/PSPACE/poly> :PSPACE)
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "Aar06b")
+        :isSubClassOf <https://ontoplex.org/QMA/qpoly> <https://ontoplex.org/PSPACE/poly>
+    )
+)

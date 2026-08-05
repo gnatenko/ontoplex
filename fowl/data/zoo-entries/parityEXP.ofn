@@ -1,0 +1,31 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(<https://ontoplex.org/⊕EXP>))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:ZPP))
+Declaration(NamedIndividual(<https://ontoplex.org/_rel_⊕EXP_eq_ZPP>))
+
+
+ClassAssertion(:Class <https://ontoplex.org/⊕EXP>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/⊕EXP> "Parity EXP")
+AnnotationAssertion(:comment <https://ontoplex.org/⊕EXP> "The exponential-time analogue of ⊕P.")
+
+ClassAssertion(:Class :EXP)
+
+ClassAssertion(:Class :ZPP)
+
+ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/⊕EXP> :EXP)
+
+ClassAssertion(
+    Annotation(:comment "A reified statement asserting the existence of an oracle A such that ⊕EXP[power]A = ZPP[power]A.")
+    Annotation(:reference "[BBF98]")
+    
+    :AbstractEntity <https://ontoplex.org/_rel_⊕EXP_eq_ZPP>
+)
+
+)

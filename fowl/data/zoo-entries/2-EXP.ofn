@@ -1,0 +1,17 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:2-EXP))
+    ClassAssertion(:Class :2-EXP)
+    AnnotationAssertion(rdfs:label :2-EXP "Double-Exponential Time")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :2-EXP "See EEXP.")
+
+    Declaration(NamedIndividual(:EEXP))
+    ClassAssertion(:Class :EEXP)
+    
+    ObjectPropertyAssertion(:isEqualTo :2-EXP :EEXP)
+)

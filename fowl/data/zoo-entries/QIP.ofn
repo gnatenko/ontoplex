@@ -1,0 +1,55 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+
+
+
+Declaration(NamedIndividual(:QIP))
+Declaration(NamedIndividual(<https://ontoplex.org/QIP[1]>))
+Declaration(NamedIndividual(<https://ontoplex.org/QIP[2]>))
+Declaration(NamedIndividual(<https://ontoplex.org/QIP[3]>))
+Declaration(NamedIndividual(:QMA))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:IP))
+Declaration(NamedIndividual(:EXP))
+Declaration(NamedIndividual(:QSZK))
+
+ClassAssertion(:Class :QIP)
+ClassAssertion(:Class <https://ontoplex.org/QIP[1]>)
+ClassAssertion(:Class <https://ontoplex.org/QIP[2]>)
+ClassAssertion(:Class <https://ontoplex.org/QIP[3]>)
+ClassAssertion(:Class :QMA)
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :IP)
+ClassAssertion(:Class :EXP)
+ClassAssertion(:Class :QSZK)
+
+AnnotationAssertion(rdfs:comment :QIP "The class of decision problems such that a 'yes' answer can be verified by a quantum interactive proof. Here the verifier is a BQP (i.e. quantum polynomial-time) algorithm, while the prover has unbounded computational resources (though cannot violate the linearity of quantum mechanics). The prover and verifier exchange a polynomial number of messages, which can be quantum states. Thus, the verifier's and prover's states may become entangled during the course of the protocol. Given the verifier's algorithm, we require that if the answer is 'yes,' then the prover can behave in such a way that the verifier accepts with probability at least 2/3. If the answer is 'no,' then however the prover behaves, the verifier rejects with probability at least 2/3.")
+AnnotationAssertion(:reference :QIP "Wat99")
+
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/QIP[1]> "The class QIP where the prover and verifier are restricted to exchanging 1 message. It is more commonly known as QMA.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/QIP[2]> "The class QIP where the prover and verifier are restricted to exchanging 2 messages (with the prover going last).")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/QIP[3]> "The class QIP where the prover and verifier are restricted to exchanging 3 messages (with the prover going last).")
+
+ObjectPropertyAssertion(Annotation(:reference "Wat99") :isSubClassOf :PSPACE <https://ontoplex.org/QIP[3]>)
+
+ObjectPropertyAssertion(Annotation(:reference "KW00") Annotation(rdfs:comment "It was also shown that for all k>3, QIP[k] = QIP[3].") :isEqualTo <https://ontoplex.org/QIP[3]> :QIP)
+
+
+ObjectPropertyAssertion(Annotation(:reference "KW00") :isSubClassOf :QIP :EXP)
+
+ObjectPropertyAssertion(Annotation(:reference "JJUW09") Annotation(rdfs:comment "This implies that quantum computing adds no power to single-prover interactive proofs.") :isEqualTo :QIP :IP)
+
+ObjectPropertyAssertion(Annotation(:reference "JJUW09") :isEqualTo :IP :PSPACE)
+
+ObjectPropertyAssertion(Annotation(:reference "JJUW09") :isEqualTo :QIP :PSPACE)
+
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/QIP[1]> :QMA)
+
+AnnotationAssertion(rdfs:seeAlso :QIP <https://ontoplex.org/QIP[2]>)
+AnnotationAssertion(rdfs:seeAlso :QIP :QSZK)
+)

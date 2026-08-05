@@ -1,0 +1,36 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:P_CTC))
+Declaration(NamedIndividual(:BQP_CTC))
+
+
+
+
+
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :BQP_CTC)
+
+ClassAssertion(:Class :P_CTC)
+AnnotationAssertion(rdfs:comment :P_CTC "P With Closed Time Curves.")
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05c")
+    Annotation(rdfs:comment "P_CTC is implicitly defined as P with access to bits along a closed time curve.")
+    :extendsByCTC :P_CTC :P
+)
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Aar05c")
+    :isEqualTo :P_CTC :PSPACE
+)
+
+AnnotationAssertion(rdfs:comment :P_CTC "See also BQP_CTC.")
+
+)

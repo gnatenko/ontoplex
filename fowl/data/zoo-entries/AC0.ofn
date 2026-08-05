@@ -1,0 +1,67 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC^0")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "Unbounded Fanin Constant-Depth Circuits")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "An especially important subclass of AC, corresponding to constant-depth, unbounded-fanin, polynomial-size circuits with AND, OR, and NOT gates.")
+
+    Declaration(NamedIndividual(:AC))
+    ClassAssertion(:Class :AC)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AC^0> :AC)
+
+    Declaration(NamedIndividual(:Parity))
+    ClassAssertion(:Problem :Parity)
+    NegativeObjectPropertyAssertion(Annotation(:reference "[FSS84]") :isMemberOf :Parity <https://ontoplex.org/AC^0>)
+
+    Declaration(NamedIndividual(:Majority))
+    ClassAssertion(:Problem :Majority)
+    NegativeObjectPropertyAssertion(Annotation(:reference "[FSS84]") :isMemberOf :Majority <https://ontoplex.org/AC^0>)
+
+    Declaration(NamedIndividual(:QP))
+    ClassAssertion(:Class :QP)
+
+    
+    AnnotationAssertion(:reference <https://ontoplex.org/AC^0> "[NW94]")
+
+    
+    AnnotationAssertion(:reference <https://ontoplex.org/AC^0> "[LMN93]")
+
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "Functions with AC^0 circuits of depth d are learnable in QP, given their outputs on O(2^log(n)^O(d)) randomly chosen inputs.")
+    AnnotationAssertion(:reference <https://ontoplex.org/AC^0> "[LMN93]")
+
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "This learning algorithm is essentially optimal, unless there is a 2^n^o(1) algorithm for factoring.")
+    AnnotationAssertion(:reference <https://ontoplex.org/AC^0> "[Kha93]")
+
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "Although there are no good pseudorandom functions in AC^0, there are pseudorandom generators that stretch n bits to n+Theta(log n), assuming the hardness of a problem based on subset sum.")
+    AnnotationAssertion(:reference <https://ontoplex.org/AC^0> "[IN96]")
+
+    Declaration(NamedIndividual(:NC0))
+    ClassAssertion(:Class :NC0)
+    ObjectPropertyAssertion(:isSubClassOf :NC0 <https://ontoplex.org/AC^0>)
+
+    Declaration(NamedIndividual(<https://ontoplex.org/QAC_f^0>))
+    ClassAssertion(:Class <https://ontoplex.org/QAC_f^0>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AC^0> <https://ontoplex.org/QAC_f^0>)
+
+    ClassAssertion(:Class <https://ontoplex.org/MAC^0>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AC^0> <https://ontoplex.org/MAC^0>)
+
+    Declaration(NamedIndividual(:FO))
+    ClassAssertion(:Class :FO)
+    ObjectPropertyAssertion(Annotation(:reference "[Lee02]") :isEqualTo <https://ontoplex.org/AC^0> :FO)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "In descriptive complexity, uniform AC^0 can be characterized as the class of problems expressible by first-order predicates with addition and multiplication operators.")
+
+    Declaration(NamedIndividual(:ALOGTIME))
+    ClassAssertion(:Class :ALOGTIME)
+    ObjectPropertyAssertion(Annotation(:reference "[Lee02]") :isEqualTo <https://ontoplex.org/AC^0> :ALOGTIME)
+
+    Declaration(NamedIndividual(:GridGraphReachabilityWidthK))
+    ClassAssertion(:Problem :GridGraphReachabilityWidthK)
+    AnnotationAssertion(rdfs:comment :GridGraphReachabilityWidthK "Given a grid graph of polynomial length and width k, decide whether there is a path between vertices s and t (which can be given as part of the input).")
+    AnnotationAssertion(rdfs:comment :GridGraphReachabilityWidthK "Complete for depth-k AC^0 circuits (with a uniformity condition).")
+    AnnotationAssertion(:reference :GridGraphReachabilityWidthK "[BLM+98]")
+)

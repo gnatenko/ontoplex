@@ -1,0 +1,21 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(ontoplex:=<https://ontoplex.org/>)
+
+Ontology(
+    Declaration(NamedIndividual(:coNE))
+    ClassAssertion(:Class :coNE)
+    AnnotationAssertion(rdfs:comment :coNE "The class of problems whose complement is in NE.")
+
+    Declaration(NamedIndividual(:NE))
+    ClassAssertion(:Class :NE)
+
+    ObjectPropertyAssertion(
+        Annotation(<https://ontoplex.org/zoo/head> "coNE: Complement of NE")
+        :isClassOfComplementsFor :coNE :NE
+    )
+)

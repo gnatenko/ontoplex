@@ -1,0 +1,29 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    
+    
+    
+    
+    
+
+    Declaration(NamedIndividual(:FPT))
+    ClassAssertion(:Class :FPT)
+
+    Declaration(NamedIndividual(:XP))
+    ClassAssertion(:Class :XP)
+
+    Declaration(NamedIndividual(:para-P))
+    ClassAssertion(:Class :para-P)
+    AnnotationAssertion(rdfs:label :para-P "Parameterized Polynomial time")
+    AnnotationAssertion(rdfs:comment :para-P "para-P is a less common name for FPT, but in line with other para- classes naming conventions.")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :para-P "para-P: Parameterized Polynomial time.")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :para-P "para-P is a less common name for FPT, but in line with other para- classes naming conventions.\\nIts slicewise counterpart is still called XP.")
+
+    ObjectPropertyAssertion(:isEqualTo :para-P :FPT)
+
+    ObjectPropertyAssertion(:isSlicewiseCounterpartOf :XP :para-P)
+)

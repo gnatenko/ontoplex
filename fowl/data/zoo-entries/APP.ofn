@@ -1,0 +1,73 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+    Declaration(NamedIndividual(:APP))
+    Declaration(NamedIndividual(:PP))
+    Declaration(NamedIndividual(:AWPP))
+    Declaration(NamedIndividual(<https://ontoplex.org/PP^APP>))
+    Declaration(NamedIndividual(:AxPP))
+    Declaration(NamedIndividual(:app_complete_problem))
+
+    ############################
+    #   Class: APP
+    ############################
+
+    ClassAssertion(:Class :APP)
+    AnnotationAssertion(rdfs:label :APP "Amplified PP")
+    AnnotationAssertion(rdfs:comment :APP "Roughly, the class of decision problems for which the following holds. For all polynomials p(n), there exist GapP functions f and g such that for all inputs x with n=|x|, If the answer is 'yes' then 1 > f(x)/g(1[power]n) > 1-2[power]-p(n). If the answer is 'no' then 0 < f(x)/g(1[power]n) < 2[power]-p(n).")
+    AnnotationAssertion(:reference :APP "Li93")
+    AnnotationAssertion(rdfs:comment :APP "The abbreviation APP is also used for Approximable in Probabilistic Polynomial Time, see AxPP.")
+
+    # APP is contained in PP. [Li93]
+    ObjectPropertyAssertion(Annotation(:reference "Li93") :isSubClassOf :APP :PP)
+
+    # APP is low for PP. [Li93]
+    # This is formalised as PP[power]APP = PP.
+    ObjectPropertyAssertion(Annotation(:reference "Li93") :isEqualTo <https://ontoplex.org/PP^APP> :PP)
+
+    # APP is closed under complement. [Li93]
+    ObjectPropertyAssertion(Annotation(:reference "Li93") :isClassOfComplementsFor :APP :APP)
+
+    # APP is closed under intersection. [Li93]
+    ObjectPropertyAssertion(
+        Annotation(:reference "Li93")
+        Annotation(rdfs:comment "This axiom expresses that APP is closed under intersection. As there is no direct way to state this in OWL, it is encoded as a TPTP annotation on a tautological axiom.")
+        
+        :isSubClassOf :APP :APP
+    )
+
+    # APP is closed under union. [Li93]
+    ObjectPropertyAssertion(
+        Annotation(:reference "Li93")
+        Annotation(rdfs:comment "This axiom expresses that APP is closed under union. As there is no direct way to state this in OWL, it is encoded as a TPTP annotation on a tautological axiom.")
+        
+        :isSubClassOf :APP :APP
+    )
+
+    # APP contains AWPP. [Fen02]
+    ObjectPropertyAssertion(Annotation(:reference "Fen02") :isSubClassOf :AWPP :APP)
+
+    ############################
+    #   Other Individuals
+    ############################
+
+    ClassAssertion(:Class :PP)
+
+    ClassAssertion(:Class :AWPP)
+
+    ClassAssertion(:Class :AxPP)
+
+    # Helper individual for the oracle in PP[power]APP
+    ClassAssertion(:Oracle :app_complete_problem)
+    AnnotationAssertion(rdfs:comment :app_complete_problem "A generic problem that is complete for the class APP, used as an oracle for relativization.")
+
+    # Helper individual for the relativised class PP[power]APP
+    ClassAssertion(:Class.Relative <https://ontoplex.org/PP^APP>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP^APP> :PP)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^APP> :app_complete_problem)
+)

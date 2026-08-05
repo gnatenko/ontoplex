@@ -1,0 +1,33 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+
+
+
+
+
+
+
+Declaration(NamedIndividual(<https://ontoplex.org/C_=AC^0>))
+Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
+Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
+Declaration(NamedIndividual(<https://ontoplex.org/PAC^0>))
+
+ClassAssertion(:Class <https://ontoplex.org/C_=AC^0>)
+ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+ClassAssertion(:Class <https://ontoplex.org/PAC^0>)
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=AC^0> "Exact-Counting AC^0")
+AnnotationAssertion(:comment <https://ontoplex.org/C_=AC^0> "The class of problems for which there exists a DiffAC[power]0 function f such that the answer is 'yes' on input x if and only if f(x)=0.")
+
+ObjectPropertyAssertion(:isExactCountingVersionOf <https://ontoplex.org/C_=AC^0> <https://ontoplex.org/AC^0>)
+
+ObjectPropertyAssertion(Annotation(:reference "ABL98") Annotation(:comment "This equality holds under logspace uniformity.") :isEqualTo <https://ontoplex.org/C_=AC^0> <https://ontoplex.org/TC^0>)
+
+ObjectPropertyAssertion(Annotation(:reference "ABL98") Annotation(:comment "This equality holds under logspace uniformity.") :isEqualTo <https://ontoplex.org/C_=AC^0> <https://ontoplex.org/PAC^0>)
+)

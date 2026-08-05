@@ -1,0 +1,69 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+    
+    ############################
+    # Individuals
+    ############################
+    
+    Declaration(NamedIndividual(:RNC1))
+    Declaration(NamedIndividual(:RNC))
+    Declaration(NamedIndividual(:BPL))
+    Declaration(NamedIndividual(:_rnc))
+    Declaration(NamedIndividual(:_rnc_1))
+
+    ############################
+    # Class Assertions
+    ############################
+    
+    ClassAssertion(:Class :RNC1)
+    ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+    ClassAssertion(:Class :RNC)
+    ClassAssertion(:Class :BPL)
+    ClassAssertion(:Hierarchy :_rnc)
+    ClassAssertion(:LevelOfHierarchy :_rnc_1)
+
+    ############################
+    # Annotations
+    ############################
+    
+    AnnotationAssertion(rdfs:label :RNC1 "RNC[power]1")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :RNC1 "RNC[power]1: Randomized NC1")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :RNC1 "Has the same relation to RNC as NC[power]1 does to NC.[bslash]nAnd the same relation to NC[power]1 as RP does to P.[bslash]nContained in BP•L.")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
+    AnnotationAssertion(rdfs:label :RNC "RNC")
+    AnnotationAssertion(rdfs:label :BPL "BP.L")
+
+    ############################
+    # Object Property Assertions
+    ############################
+    
+    # "Has the same relation to RNC as NC[power]1 does to NC."
+    # This implies that RNC[power]1 is a class within the RNC hierarchy (_rnc),
+    # analogous to how NC[power]1 is a class within the NC hierarchy.
+    ObjectPropertyAssertion(
+        Annotation(:comment "Derived from the analogy: RNC[power]1 is to RNC as NC[power]1 is to NC.")
+        :isFromHierarchy :RNC1 :_rnc
+    )
+    ObjectPropertyAssertion(:isOnLevel :RNC1 :_rnc_1)
+    ObjectPropertyAssertion(:isLevelOf :_rnc_1 :_rnc)
+
+    # "And the same relation to NC[power]1 as RP does to P."
+    # The relation between RP and P is that RP is a randomized (one-sided error)
+    # version of P. This is captured by :extendsByRandomness.
+    ObjectPropertyAssertion(
+        Annotation(:comment "Derived from the analogy: RNC[power]1 is to NC[power]1 as RP is to P.")
+        :extendsByRandomness :RNC1 <https://ontoplex.org/NC^1>
+    )
+
+    # "Contained in BP•L."
+    # This is a subclass relationship.
+    ObjectPropertyAssertion(:isSubClassOf :RNC1 :BPL)
+    ObjectPropertyAssertion(:isUnionOf :RNC :_rnc)
+
+)

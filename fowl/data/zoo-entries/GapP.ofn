@@ -1,0 +1,68 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+
+############################
+#   New Object Properties
+############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+############################
+#   Individuals
+############################
+
+Declaration(NamedIndividual(:GapP))
+AnnotationAssertion(rdfs:label :GapP "Gap Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :GapP "GapP: Gap Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :GapP "The class of functions f(x) such that for some NP machine, f(x) is the number of accepting paths minus the number of rejecting paths.\\nEquivalently, the closure of the sharpP functions under subtraction.\\nDefined in {{zcite|FFK94}} and independently {{zcite|Gup95}}.")
+AnnotationAssertion(:reference :GapP "FFK94")
+AnnotationAssertion(:reference :GapP "Gup95")
+AnnotationAssertion(rdfs:comment :GapP "GapP is the class of functions f(x) = acc(M,x) - rej(M,x) for some NPTM M. The corresponding decision class, where one asks if f(x)>0, is PP. Hence, GapP is the function version of PP.")
+
+ClassAssertion(:Class :GapP)
+
+ObjectPropertyAssertion(:isFunctionVersionOf :GapP :PP)
+
+ObjectPropertyAssertion(Annotation(rdfs:comment "This fact is a consequence of the equivalent definition of GapP as the closure of #P under subtraction.") :isSubClassOf <https://ontoplex.org/#P> :GapP)
+
+
+Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+ClassAssertion(:Class <https://ontoplex.org/#P>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/#P> "#P (sharp-P) is the class of functions that count the number of accepting paths of a polynomial-time non-deterministic Turing machine.")
+ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#P> :NP)
+
+Declaration(NamedIndividual(:PP))
+ClassAssertion(:Class :PP)
+AnnotationAssertion(rdfs:comment :PP "PP (Probabilistic Polynomial-Time) is the class of decision problems solvable by a probabilistic Turing machine in polynomial time, with an error probability of less than 1/2.")
+ObjectPropertyAssertion(:extendsByUnboundedProbability :PP :P)
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+ObjectPropertyAssertion(:dTime :P :Poly)
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+ObjectPropertyAssertion(:extendsByNondeterminism :NP :P)
+
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+
+)

@@ -1,0 +1,184 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Individuals
+############################
+
+# Individual: :EXP
+
+Declaration(NamedIndividual(:EXP))
+ClassAssertion(:Class :EXP)
+AnnotationAssertion(rdfs:label :EXP "EXP")
+AnnotationAssertion(rdfs:label :EXP "Exponential Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :EXP "===== EXP: Exponential Time =====")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EXP "Equals the union of DTIME(2^p(n)) over all polynomials p.[bslash]nAlso equals P with E oracle.")
+
+# Individual: :Exp
+
+Declaration(NamedIndividual(:Exp))
+ClassAssertion(:Bound :Exp)
+AnnotationAssertion(rdfs:label :Exp "2^{poly}")
+AnnotationAssertion(rdfs:comment :Exp "Functions of the form 2^p(n) where p is a polynomial.")
+
+# Individual: :P
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+AnnotationAssertion(rdfs:label :P "P")
+
+# Individual: :E
+
+Declaration(NamedIndividual(:E))
+ClassAssertion(:Class :E)
+AnnotationAssertion(rdfs:label :E "E")
+
+# Individual: :OracleForE
+
+Declaration(NamedIndividual(:OracleForE))
+ClassAssertion(:Oracle :OracleForE)
+ObjectPropertyAssertion(:isHardFor :OracleForE :E)
+
+# Individual: :P_E (P^E)
+
+Declaration(NamedIndividual(:P_E))
+ClassAssertion(:Class.Relative :P_E)
+AnnotationAssertion(rdfs:label :P_E "P[power]E")
+ObjectPropertyAssertion(:hasBase :P_E :P)
+ObjectPropertyAssertion(:hasPower :P_E :OracleForE)
+
+# Individual: :PSPACE
+
+Declaration(NamedIndividual(:PSPACE))
+ClassAssertion(:Class :PSPACE)
+AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
+
+# Individual: :L
+
+Declaration(NamedIndividual(:L))
+ClassAssertion(:Class :L)
+AnnotationAssertion(rdfs:label :L "L")
+
+# Individual: :P_poly (P/poly)
+
+Declaration(NamedIndividual(:P_poly))
+ClassAssertion(:Class :P_poly)
+AnnotationAssertion(rdfs:label :P_poly "P/poly")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+
+# Individual: :MA
+
+Declaration(NamedIndividual(:MA))
+ClassAssertion(:Class :MA)
+AnnotationAssertion(rdfs:label :MA "MA")
+
+# Individual: :NP
+
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+AnnotationAssertion(rdfs:label :NP "NP")
+
+# Individual: :ZPP
+
+Declaration(NamedIndividual(:ZPP))
+ClassAssertion(:Class :ZPP)
+AnnotationAssertion(rdfs:label :ZPP "ZPP")
+
+# Individual: :NEXP
+
+Declaration(NamedIndividual(:NEXP))
+ClassAssertion(:Class :NEXP)
+AnnotationAssertion(rdfs:label :NEXP "NEXP")
+
+# Individual: :MA_POLYLOG
+
+Declaration(NamedIndividual(:MA_POLYLOG))
+ClassAssertion(:Class :MA_POLYLOG)
+AnnotationAssertion(rdfs:label :MA_POLYLOG "MA_POLYLOG")
+
+# Individual: :NP_poly (NP/poly)
+
+Declaration(NamedIndividual(:NP_poly))
+ClassAssertion(:Class :NP_poly)
+AnnotationAssertion(rdfs:label :NP_poly "NP/poly")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :NP_poly :NP)
+
+# Individual: :P_parallel_NP_poly (P^||NP/poly)
+
+Declaration(NamedIndividual(:P_parallel_NP_poly))
+ClassAssertion(:Class.Relative :P_parallel_NP_poly)
+AnnotationAssertion(rdfs:label :P_parallel_NP_poly "P[power]||NP/poly")
+
+
+############################
+#   Facts
+############################
+
+# EXP = DTIME(2^poly)
+ObjectPropertyAssertion(:dTime :EXP :Exp)
+
+# EXP = P^E
+ObjectPropertyAssertion(:isEqualTo :EXP :P_E)
+
+# If L = P then PSPACE = EXP.
+
+
+# If EXP is in P/poly then EXP = MA [BFL91].
+
+
+# Problems complete for EXP under many-one reductions have measure 0 in EXP [May94], [JL95].
+AnnotationAssertion(
+    Annotation(:reference "[May94]")
+    Annotation(:reference "[JL95]")
+    rdfs:comment :EXP 
+    "Problems complete for EXP under many-one reductions have measure 0 in EXP."
+)
+
+# There exist oracles relative to which EXP = NP = ZPP [Hel84a], [Hel84b], [Kur85], [Hel86].
+AnnotationAssertion(
+    Annotation(:reference "[Hel84a]")
+    Annotation(:reference "[Hel84b]")
+    Annotation(:reference "[Kur85]")
+    Annotation(:reference "[Hel86]")
+    rdfs:comment :EXP 
+    "There exist oracles relative to which EXP = NP = ZPP."
+)
+
+# EXP = NEXP but still P does not equal NP [Dek76].
+AnnotationAssertion(
+    Annotation(:reference "[Dek76]")
+    rdfs:comment :EXP 
+    "There exist oracles relative to which EXP = NEXP but still P does not equal NP."
+)
+
+# EXP does not equal PSPACE [Dek76].
+AnnotationAssertion(
+    Annotation(:reference "[Dek76]")
+    rdfs:comment :EXP 
+    "There exist oracles relative to which EXP does not equal PSPACE."
+)
+
+# [BT04] result: A-S is Turing-complete for EXP.
+AnnotationAssertion(
+    Annotation(:reference "[BT04]")
+    rdfs:comment :EXP 
+    "Let A be many-one complete for EXP, and let S be any set in P of subexponential density. Then A-S is Turing-complete for EXP."
+)
+
+# p (EXP) can be simulated in MA_POLYLOG...
+AnnotationAssertion(
+    rdfs:comment :EXP 
+    "EXP can be simulated in MA_POLYLOG such that no deterministic polynomial-time adversary can generate a list of inputs for a P problem that includes one which fails to be simulated. As a result, EXP is a subset of MA if EXP has circuits of polynomial size."
+)
+
+# [SU05] show that EXP \not\subseteq NP/poly implies EXP \not\subseteq P^||NP/poly.
+
+
+# In descriptive complexity EXPTIME can be defined as SO(2^{n^{O(1)}}) which is also SO(LFP)
+AnnotationAssertion(rdfs:comment :EXP "In descriptive complexity EXPTIME can be defined as SO(2^{n^{O(1)}}) which is also SO(LFP).")
+
+)

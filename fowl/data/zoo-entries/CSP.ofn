@@ -1,0 +1,59 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    # Declaration of new properties needed to formalise the text.
+    
+    
+    
+
+    
+    
+    
+    
+
+    # Declaration of the CSP class
+    Declaration(NamedIndividual(:CSP))
+    ClassAssertion(:Class :CSP)
+    AnnotationAssertion(:reference :CSP "[FV93]")
+    AnnotationAssertion(rdfs:comment :CSP "The class of languages corresponding to fixed templates (where a template is a set of allowed constraints on values and variables) in the general Constraint Satisfaction Problem.")
+
+    # Declaration of the MMSNP class, mentioned in relation to CSP
+    Declaration(NamedIndividual(:MMSNP))
+    ClassAssertion(:Class :MMSNP)
+
+    # Problems stated to be in CSP
+    Declaration(NamedIndividual(:3SAT))
+    ClassAssertion(:Problem :3SAT)
+    ObjectPropertyAssertion(:isMemberOf :3SAT :CSP)
+    AnnotationAssertion(rdfs:comment :3SAT "The text explains how 3SAT can be expressed as a fixed-template problem in CSP.")
+
+    Declaration(NamedIndividual(:k-SAT))
+    ClassAssertion(:Problem :k-SAT)
+    ObjectPropertyAssertion(:isMemberOf :k-SAT :CSP)
+    AnnotationAssertion(rdfs:comment :k-SAT "The text states that any k-SAT problem can be seen to be in CSP by similar constructions to 3SAT.")
+
+    Declaration(NamedIndividual(:Graph-k-Coloring))
+    ClassAssertion(:Problem :Graph-k-Coloring)
+    ObjectPropertyAssertion(:isMemberOf :Graph-k-Coloring :CSP)
+    AnnotationAssertion(rdfs:comment :Graph-k-Coloring "Graph k-Coloring (for k in N).")
+
+    Declaration(NamedIndividual(:Graph-H-Coloring))
+    ClassAssertion(:Problem :Graph-H-Coloring)
+    ObjectPropertyAssertion(:isMemberOf :Graph-H-Coloring :CSP)
+    AnnotationAssertion(rdfs:comment :Graph-H-Coloring "Graph H-Coloring (for some graph H).")
+
+    Declaration(NamedIndividual(:LinearProgramming-mod-q))
+    ClassAssertion(:Problem :LinearProgramming-mod-q)
+    ObjectPropertyAssertion(:isMemberOf :LinearProgramming-mod-q :CSP)
+
+    # Relation between MMSNP and CSP
+    ObjectPropertyAssertion(
+        Annotation(:reference "[FV93]")
+        Annotation(rdfs:comment "This axiom formalises the fact that every problem in MMSNP is reducible under randomized polynomial-time reductions to a problem in CSP.")
+        
+        :classIsReducibleTo_inRandPolyTime :MMSNP :CSP
+    )
+)

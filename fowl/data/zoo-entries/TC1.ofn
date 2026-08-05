@@ -1,0 +1,27 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+    Declaration(NamedIndividual(<https://ontoplex.org/TC^1>))
+    ClassAssertion(:Class <https://ontoplex.org/TC^1>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/TC^1> "Log-depth Threshold Circuits")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/TC^1> "TC^1: Log-depth Threshold Circuits")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/TC^1> "See TC^1 for definition.\\nIn addition to the different gatesets allowed in place of AND, OR, THR, also equivalent to arithmetic/counting analogue of AC^1 modulo p_n (the nth prime) [RT92].")
+
+    Declaration(NamedIndividual(<https://ontoplex.org/AC^1>))
+    ClassAssertion(:Class <https://ontoplex.org/AC^1>)
+
+    Declaration(NamedIndividual(<https://ontoplex.org/ArithAC^1_mod_pn>))
+    ClassAssertion(:Class <https://ontoplex.org/ArithAC^1_mod_pn>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/ArithAC^1_mod_pn> "The arithmetic/counting analogue of AC[power]1 modulo p_n (the nth prime).")
+
+    ObjectPropertyAssertion(
+        Annotation(:reference "RT92")
+        :isEqualTo <https://ontoplex.org/TC^1> <https://ontoplex.org/ArithAC^1_mod_pn>
+    )
+)

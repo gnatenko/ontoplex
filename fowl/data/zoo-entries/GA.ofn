@@ -1,0 +1,25 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+Declaration(NamedIndividual(:GA))
+ClassAssertion(:Class :GA)
+AnnotationAssertion(rdfs:comment :GA "Graph Automorphism")
+AnnotationAssertion(:reference :GA "KST93")
+
+
+Declaration(NamedIndividual(:GraphAutomorphismProblem))
+ClassAssertion(:Problem :GraphAutomorphismProblem)
+AnnotationAssertion(rdfs:comment :GraphAutomorphismProblem "The Graph Automorphism problem")
+
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+
+Declaration(NamedIndividual(:GI_class))
+ClassAssertion(:Class :GI_class)
+
+ObjectPropertyAssertion(:isSubClassOf :P :GA)
+ObjectPropertyAssertion(:isSubClassOf :GA :GI_class)
+)

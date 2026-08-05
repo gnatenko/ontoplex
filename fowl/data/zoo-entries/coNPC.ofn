@@ -1,0 +1,18 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+    Declaration(NamedIndividual(:coNPC))
+    ClassAssertion(:Class :coNPC)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNPC "coNPC: coNP-Complete")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNPC "The class of decision problems such that (1) they're in coNP and (2) every problem in coNP is reducible to them (under some notion of reduction).[bslash]nIn other words, the hardest problems in coNP.")
+    AnnotationAssertion(:comment :coNPC "The class of decision problems such that (1) they're in coNP and (2) every problem in coNP is reducible to them (under some notion of reduction). In other words, the hardest problems in coNP.")
+    
+
+    ObjectPropertyAssertion(:isSubClassOf :coNPC :coNP)
+
+    Declaration(NamedIndividual(:coNP))
+    ClassAssertion(:Class :coNP)
+)

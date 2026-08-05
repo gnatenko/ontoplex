@@ -1,0 +1,63 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+
+Ontology(
+
+Declaration(NamedIndividual(:BPEE))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:Coh))
+Declaration(NamedIndividual(:IP))
+Declaration(NamedIndividual(:NEE))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:PSPACE))
+Declaration(NamedIndividual(:compIP))
+Declaration(NamedIndividual(:compNP))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :BPEE)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :Coh)
+ClassAssertion(:Class :IP)
+ClassAssertion(:Class :NEE)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :PSPACE)
+ClassAssertion(:Class :compIP)
+ClassAssertion(:Class :compNP)
+
+############################
+#   Object Property Assertions
+############################
+
+# compIP is a subclass of IP
+ObjectPropertyAssertion(:isSubClassOf :compIP :IP)
+
+# IP = PSPACE
+ObjectPropertyAssertion(:isEqualTo :IP :PSPACE)
+
+# Assuming NEE is not contained in BPEE, NP (and indeed NP ∩ Coh) is not contained in compIP [BG94].
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "This assertion holds under the assumption that NEE is not contained in BPEE.")
+    Annotation(:reference "BG94")
+    
+    :isNotSubClassOf :NP :compIP
+)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :compIP "Competitive IP Proof System")
+AnnotationAssertion(rdfs:comment :compIP "Same as compNP but for interactive (IP) proofs instead of NP proofs.")
+AnnotationAssertion(rdfs:comment :compIP "More formally, compIP is the class of decision problems L in IP = PSPACE such that, if the answer is 'yes,' then that can be proven by an interactive protocol between a BPP verifier and a prover, a BPP machine with access only to an oracle for L.")
+
+)

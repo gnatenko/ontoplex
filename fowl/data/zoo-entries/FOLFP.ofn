@@ -1,0 +1,43 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:FO_LFP))
+Declaration(NamedIndividual(:P))
+Declaration(NamedIndividual(:FO_n_O_1))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :FO_LFP)
+ClassAssertion(:Class :P)
+ClassAssertion(:Class :FO_n_O_1)
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:comment :FO_LFP "FO(LFP) is the set of boolean queries definable with first-order fixed-point formulae where the partial fixed point is limited to be monotone. This means that if the second order variable is P, then for any iteration i, P_i(x) implies P_{i+1}(x).")
+AnnotationAssertion(rdfs:comment :FO_LFP "The monotonicity is obtained by restricting the formula to have only positive occurrences of the second-order variable P. Due to monotonicity, a fixed point is always found in a number of iterations polynomial in the size of the input structure.")
+AnnotationAssertion(rdfs:comment :FO_LFP "We can also describe LFP(\\phi_{P,x}) as syntactic sugar of PFP(\\psi_{P,x}) where \\psi(P,x)=\\phi(P,x)\\vee P(x).")
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(
+    Annotation(:reference "Imm82")
+    :isEqualTo :FO_LFP :P
+)
+
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "FO(n[power]{O(1)}) is another notation for FO(LFP).")
+    :isEqualTo :FO_LFP :FO_n_O_1
+)
+
+)

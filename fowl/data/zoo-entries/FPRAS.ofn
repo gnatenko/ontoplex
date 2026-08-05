@@ -1,0 +1,48 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+############################
+#   Named Individuals
+############################
+
+Declaration(NamedIndividual(:FPRAS))
+Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:PermanentOfNonnegativeMatrix))
+
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :FPRAS)
+ClassAssertion(:Class <https://ontoplex.org/#P>)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Problem :PermanentOfNonnegativeMatrix)
+
+
+############################
+#   Annotations
+############################
+
+AnnotationAssertion(rdfs:label :FPRAS "Fully Polynomial Randomized Approximation Scheme")
+AnnotationAssertion(rdfs:comment :FPRAS "The subclass of sharpP counting problems whose answer, y, is approximable in the following sense. There exists a randomized algorithm that, with probability at least 1-[delta], approximates y to within an [epsilon] multiplicative factor in time polynomial in n (the input size), 1/[epsilon], and log(1/[delta]).")
+AnnotationAssertion(rdfs:label :PermanentOfNonnegativeMatrix "The permanent of a nonnegative matrix")
+
+
+############################
+#   Object Property Assertions
+############################
+
+ObjectPropertyAssertion(:isSubClassOf :FPRAS <https://ontoplex.org/#P>)
+
+ObjectPropertyAssertion(Annotation(:reference "JSV01") :isMemberOf :PermanentOfNonnegativeMatrix :FPRAS)
+
+)

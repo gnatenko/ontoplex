@@ -1,0 +1,84 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+Declaration(NamedIndividual(:DSPACE_f))
+Declaration(NamedIndividual(:DSPACE_f_log_f))
+Declaration(NamedIndividual(:DTIME_f))
+Declaration(NamedIndividual(:DSPACE_n))
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:NSPACE_f))
+
+Declaration(NamedIndividual(:f))
+Declaration(NamedIndividual(:f_log_f))
+Declaration(NamedIndividual(:Lin))
+
+############################
+#   Class Assertions
+############################
+
+ClassAssertion(:Class :DSPACE_f)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :DSPACE_f "DSPACE(f(n)): Deterministic f(n)-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :DSPACE_f "The class of decision problems solvable by a Turing machine in space O(f(n)).
+The Space Hierarchy Theorem: For constructible f(n) greater than log
+n, DSPACE(f(n)) is strictly contained in DSPACE(f(n) log(f(n))) [HLS65].
+For space constructible f(n), strictly contains DTIME(f(n)) [HPV77].
+DSPACE(n) does not equal NP (though we have no idea if one contains the other)!
+See also: NSPACE(f(n)).")
+AnnotationAssertion(:comment :DSPACE_f "Represents the class DSPACE(f(n)) for a generic function f.")
+ClassAssertion(:Class :DSPACE_f_log_f)
+AnnotationAssertion(:comment :DSPACE_f_log_f "Represents the class DSPACE(f(n)log(f(n))) for a generic function f.")
+ClassAssertion(:Class :DTIME_f)
+AnnotationAssertion(:comment :DTIME_f "Represents the class DTIME(f(n)) for a generic function f.")
+ClassAssertion(:Class :DSPACE_n)
+AnnotationAssertion(:comment :DSPACE_n "Represents the class DSPACE(n).")
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :NSPACE_f)
+AnnotationAssertion(:comment :NSPACE_f "Represents the class NSPACE(f(n)) for a generic function f.")
+
+
+ClassAssertion(:Bound :f)
+AnnotationAssertion(:comment :f "Represents a generic function bound f(n).")
+ClassAssertion(:Bound :f_log_f)
+AnnotationAssertion(:comment :f_log_f "Represents the function bound f(n)log(f(n)).")
+ClassAssertion(:Bound :Lin)
+AnnotationAssertion(:comment :Lin "Represents the linear function bound n.")
+
+############################
+#   Object Property Assertions
+############################
+
+# DSPACE(f(n)) is the class of problems solvable in deterministic space O(f(n)).
+ObjectPropertyAssertion(:dSpace :DSPACE_f :f)
+
+# The Space Hierarchy Theorem: For constructible f(n) greater than log n,
+# DSPACE(f(n)) is strictly contained in DSPACE(f(n) log(f(n))) [HLS65].
+ObjectPropertyAssertion(:dSpace :DSPACE_f_log_f :f_log_f)
+ObjectPropertyAssertion(Annotation(:reference "[HLS65]")
+Annotation(:comment "This holds for any space-constructible function f(n) greater than log n.")
+:isStrictSubClassOf :DSPACE_f :DSPACE_f_log_f)
+
+# For space constructible f(n), DSPACE(f(n)) strictly contains DTIME(f(n)) [HPV77].
+ObjectPropertyAssertion(:dTime :DTIME_f :f)
+ObjectPropertyAssertion(Annotation(:reference "[HPV77]")
+Annotation(:comment "This holds for any space-constructible function f(n).")
+:isStrictSubClassOf :DTIME_f :DSPACE_f)
+
+# DSPACE(n) does not equal NP (though we have no idea if one contains the other)!
+ObjectPropertyAssertion(:dSpace :DSPACE_n :Lin)
+NegativeObjectPropertyAssertion(Annotation(:comment "It is unknown whether DSPACE(n) is a subclass of NP, or vice versa.")
+:isEqualTo :DSPACE_n :NP)
+
+# See also: NSPACE(f(n)).
+# This is modeled by stating the fundamental relationship between DSPACE(f) and NSPACE(f),
+# which is that DSPACE(f) is a subclass of NSPACE(f).
+ObjectPropertyAssertion(:nSpace :NSPACE_f :f)
+ObjectPropertyAssertion(:isSubClassOf :DSPACE_f :NSPACE_f)
+
+)

@@ -1,0 +1,46 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(
+
+    
+    
+    
+
+    Declaration(NamedIndividual(<https://ontoplex.org/IC[log,poly]>))
+    Declaration(NamedIndividual(:NP))
+    Declaration(NamedIndividual(:P))
+    Declaration(NamedIndividual(<https://ontoplex.org/P/log>))
+    Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+
+    ClassAssertion(:Class <https://ontoplex.org/IC[log,poly]>)
+    ClassAssertion(:Class :NP)
+    ClassAssertion(:Class :P)
+    ClassAssertion(:Class <https://ontoplex.org/P/log>)
+    ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+
+    ############################
+    #   Facts about IC[log,poly]
+    ############################
+
+    # Definition from [OKS+94], see also [LV97]
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/IC[log,poly]> "Logarithmic Instance Complexity, Polynomial Time")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/IC[log,poly]> "The class of decision problems such that, for every n-bit string x, there exists a program A of size O(log n) that, given x as input, \"correctly decides\" the answer on x in time polynomial in n.  This means: There exists a polynomial p such that for any input y, A returns either \"yes\", \"no\", or \"I don't know\" in time p(|y|). Whenever A returns \"yes\" or \"no\", it is correct. A returns either \"yes\" or \"no\" on x.")
+    AnnotationAssertion(:reference <https://ontoplex.org/IC[log,poly]> "[OKS+94]")
+    AnnotationAssertion(:reference <https://ontoplex.org/IC[log,poly]> "[LV97]")
+
+    # Containment relations: P/log is a strict subclass of IC[log,poly], which is a strict subclass of P/poly.
+    ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/P/log> <https://ontoplex.org/IC[log,poly]>)
+    ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/IC[log,poly]> <https://ontoplex.org/P/poly>)
+
+    # Implication from [OKS+94]: If NP is contained in IC[log,poly], then P = NP.
+    # The premise is hypothetical.
+    
+
+    # Property regarding self-reducible problems
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/IC[log,poly]> "Any self-reducible problem in IC[log,poly] is also in P.")
+    
+
+)
