@@ -1,534 +1,2868 @@
-% ![X, Y]:(('Class'(X) & 'Problem'(Y)) => ( ?[Z]:('hasBase'(Z, X) & 'hasPower'(Z, Y) ) ) )
-fof(annotation_axiom0,axiom,(![X,Y]:(('class'(X)&'problem'(Y))=>?[Z]:('hasBase'(Z,X)&'hasPower'(Z,Y))))).
-% ![X, Y]:(~ ('lessless'(X, Y) & 'lessless'(Y, X) ) )
-fof(annotation_axiom1,axiom,(![X,Y]:~('lessless'(X,Y)&'lessless'(Y,X)))).
-% ![X, Y, Z]:(('isStrictSubClassOf'(X, Y) & 'isSubClassOf'(Y, Z)) => 'isStrictSubClassOf'(X, Z))
-fof(annotation_axiom2,axiom,(![X,Y,Z]:(('isStrictSubClassOf'(X,Y)&'isSubClassOf'(Y,Z))=>'isStrictSubClassOf'(X,Z)))).
-% ![X, Y]:(~ ('extends'(X, Y) & 'extends'(Y, X) ) )
-fof(annotation_axiom3,axiom,(![X,Y]:~('extends'(X,Y)&'extends'(Y,X)))).
-% ![X, Y, Z, U, V]:(('hasPower'(X, Z) & 'hasPower'(Y, Z) & 'hasBase'(X, U) & 'hasBase'(Y, V) & 'isSubClassOf'(U, V)) => 'isSubClassOf'(X, Y) )
-fof(annotation_axiom4,axiom,(![X,Y,Z,U,V]:(('hasPower'(X,Z)&'hasPower'(Y,Z)&'hasBase'(X,U)&'hasBase'(Y,V)&'isSubClassOf'(U,V))=>'isSubClassOf'(X,Y)))).
-% ![X] : (~ 'isNotSubClassOf'(X, X) )
-fof(annotation_axiom5,axiom,(![X]:~'isNotSubClassOf'(X,X))).
-% ![X]:(~ 'isStrictSubClassOf'(X, X))
-fof(annotation_axiom6,axiom,(![X]:~'isStrictSubClassOf'(X,X))).
-% ![X]:(~ 'lessless'(X, X) )
-fof(annotation_axiom7,axiom,(![X]:~'lessless'(X,X))).
-% ![X]:(~ 'extends'(X, X))
-fof(annotation_axiom8,axiom,(![X]:~'extends'(X,X))).
-% ![X, Y]:(~ ( 'isSubClassOf'(X, Y) & 'isNotSubClassOf'(X, Y) ) )
-fof(annotation_axiom9,axiom,(![X,Y]:~('isSubClassOf'(X,Y)&'isNotSubClassOf'(X,Y)))).
-% ![X, Y, Z]:(('isSubClassOf'(X, Y) & 'isStrictSubClassOf'(Y, Z)) => 'isStrictSubClassOf'(X, Z))
-fof(annotation_axiom10,axiom,(![X,Y,Z]:(('isSubClassOf'(X,Y)&'isStrictSubClassOf'(Y,Z))=>'isStrictSubClassOf'(X,Z)))).
-% background axiom: domain consists of objects and data
-fof(axiom0,axiom,(![X]:('http___www_w3_org_2002_07_owl_Thing'(X)|'http___www_w3_org_2000_01_rdf_schema_Literal'(X)))).
-% background axiom: object domain and data domain are disjoint
-fof(axiom1,axiom,(![X]:('http___www_w3_org_2002_07_owl_Thing'(X)=>~'http___www_w3_org_2000_01_rdf_schema_Literal'(X)))).
-% background axiom: there are things
-fof(axiom2,axiom,(?[X]:'http___www_w3_org_2002_07_owl_Thing'(X))).
-% background axiom: there are literals
-fof(axiom3,axiom,(?[X]:'http___www_w3_org_2000_01_rdf_schema_Literal'(X))).
-% facets can only be applied to literals
-fof(axiom4,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_minExclusive'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom5,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_fractionDigits'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom6,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_pattern'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom7,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_minLength'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom8,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_minInclusive'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom9,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_totalDigits'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom10,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_length'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom11,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_maxExclusive'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom12,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_maxLength'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom13,axiom,(![X,Y]:('http___www_w3_org_1999_02_22_rdf_syntax_ns_langRange'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% facets can only be applied to literals
-fof(axiom14,axiom,(![X,Y]:('http___www_w3_org_2001_XMLSchema_maxInclusive'(X,Y)=>('http___www_w3_org_2000_01_rdf_schema_Literal'(X)&'http___www_w3_org_2000_01_rdf_schema_Literal'(Y))))).
-% TransitiveObjectProperty(<isReducibleTo>)
-fof(axiom15,axiom,(![X0,X1,X2]:(('isReducibleTo'(X0,X1)&'isReducibleTo'(X1,X2))=>'isReducibleTo'(X0,X2)))).
-% TransitiveObjectProperty(<lessless>)
-fof(axiom16,axiom,(![X0,X1,X2]:(('lessless'(X0,X1)&'lessless'(X1,X2))=>'lessless'(X0,X2)))).
-% SubObjectPropertyOf(<isClassOfComplementsFor> <modifierRelation>)
-fof(axiom17,axiom,(![X0,X1]:('isClassOfComplementsFor'(X0,X1)=>'modifierRelation'(X0,X1)))).
-% SubObjectPropertyOf(<isStrictSubClassOf> <isSubClassOf>)
-fof(axiom18,axiom,(![X0,X1]:('isStrictSubClassOf'(X0,X1)=>'isSubClassOf'(X0,X1)))).
-% SymmetricObjectProperty(<isEqualTo>)
-fof(axiom19,axiom,(![X0,X1]:('isEqualTo'(X0,X1)=>'isEqualTo'(X1,X0)))).
-% ObjectPropertyDomain(<isNextLevel> <LevelOfHierarchy>)
-fof(axiom20,axiom,(![X0,X1]:('isNextLevel'(X0,X1)=>'levelOfHierarchy'(X0)))).
-% SubObjectPropertyOf(<bpTime> <definitionRelation>)
-fof(axiom21,axiom,(![X0,X1]:('bpTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
-% Declaration(ObjectProperty(<hasBase>))
-fof(axiom22,axiom,(![X,Y]:('hasBase'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<hasBase>))
-fof(axiom23,axiom,(![X,Y]:('hasBase'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<isClassOfComplementsFor>))
-fof(axiom24,axiom,(![X,Y]:('isClassOfComplementsFor'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isClassOfComplementsFor>))
-fof(axiom25,axiom,(![X,Y]:('isClassOfComplementsFor'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% FunctionalObjectProperty(<isFunctionVersionOf>)
-fof(axiom26,axiom,(![X0,X1,X2]:(('isFunctionVersionOf'(X0,X1)&'isFunctionVersionOf'(X0,X2))=>(X1=X2)))).
-% ObjectPropertyRange(<isHardFor> <Class>)
-fof(axiom27,axiom,(![X0,X1]:('isHardFor'(X0,X1)=>'class'(X1)))).
-% Declaration(Class(<LevelOfHierarchy>))
-fof(axiom28,axiom,(![X]:('levelOfHierarchy'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% FunctionalObjectProperty(<isParityVersionOf>)
-fof(axiom29,axiom,(![X0,X1,X2]:(('isParityVersionOf'(X0,X1)&'isParityVersionOf'(X0,X2))=>(X1=X2)))).
-% FunctionalObjectProperty(<dTime>)
-fof(axiom30,axiom,(![X0,X1,X2]:(('dTime'(X0,X1)&'dTime'(X0,X2))=>(X1=X2)))).
-% InverseFunctionalObjectProperty(<isNextLevel>)
-fof(axiom31,axiom,(![X0,X1,X2]:(('isNextLevel'(X1,X0)&'isNextLevel'(X2,X0))=>(X1=X2)))).
-% SubObjectPropertyOf(<rTime> <definitionRelation>)
-fof(axiom32,axiom,(![X0,X1]:('rTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
-% SubObjectPropertyOf(<extends> <isSubClassOf>)
-fof(axiom33,axiom,(![X0,X1]:('extends'(X0,X1)=>'isSubClassOf'(X0,X1)))).
-% Declaration(ObjectProperty(<hasPower>))
-fof(axiom34,axiom,(![X,Y]:('hasPower'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<hasPower>))
-fof(axiom35,axiom,(![X,Y]:('hasPower'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<extendsByAdvice>))
-fof(axiom36,axiom,(![X,Y]:('extendsByAdvice'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extendsByAdvice>))
-fof(axiom37,axiom,(![X,Y]:('extendsByAdvice'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% FunctionalObjectProperty(<extendsByAdvice_logarithmic>)
-fof(axiom38,axiom,(![X0,X1,X2]:(('extendsByAdvice_logarithmic'(X0,X1)&'extendsByAdvice_logarithmic'(X0,X2))=>(X1=X2)))).
-% SubObjectPropertyOf(<isLevelOf> <AbstractRelation>)
-fof(axiom39,axiom,(![X0,X1]:('isLevelOf'(X0,X1)=>'abstractRelation'(X0,X1)))).
-% Declaration(Class(<AbstractEntity>))
-fof(axiom40,axiom,(![X]:('abstractEntity'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% SubObjectPropertyOf(<extendsByAdvice_logarithmic> <extendsByAdvice_polynomial>)
-fof(axiom41,axiom,(![X0,X1]:('extendsByAdvice_logarithmic'(X0,X1)=>'extendsByAdvice_polynomial'(X0,X1)))).
-% ObjectPropertyAssertion(<isSubClassOf> <QMA> <PP>)
-fof(axiom42,axiom,('isSubClassOf'('qMA','pP'))).
-% ObjectPropertyAssertion(<isSubClassOf> <QMA> <PP>)
-fof(axiom43,axiom,('http___www_w3_org_2002_07_owl_Thing'('qMA'))).
-% ObjectPropertyAssertion(<isSubClassOf> <QMA> <PP>)
-fof(axiom44,axiom,('http___www_w3_org_2002_07_owl_Thing'('pP'))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isMemberOf> ObjectInverseOf(<isHardFor_wrtPolyTimeReductions>) ) <isReducibleTo_inPolyTime>)
-fof(axiom45,axiom,(![X0,X1]:(?[X2]:('isMemberOf'(X0,X2)&'isHardFor_wrtPolyTimeReductions'(X1,X2))=>'isReducibleTo_inPolyTime'(X0,X1)))).
-% ObjectPropertyAssertion(<hasPower> <AM^Ver> <Ver>)
-fof(axiom46,axiom,('hasPower'('aM^Ver','ver'))).
-% ObjectPropertyAssertion(<hasPower> <AM^Ver> <Ver>)
-fof(axiom47,axiom,('http___www_w3_org_2002_07_owl_Thing'('aM^Ver'))).
-% ObjectPropertyAssertion(<hasPower> <AM^Ver> <Ver>)
-fof(axiom48,axiom,('http___www_w3_org_2002_07_owl_Thing'('ver'))).
-% Declaration(ObjectProperty(<isMemberOf>))
-fof(axiom49,axiom,(![X,Y]:('isMemberOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isMemberOf>))
-fof(axiom50,axiom,(![X,Y]:('isMemberOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<isHardFor>))
-fof(axiom51,axiom,(![X,Y]:('isHardFor'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isHardFor>))
-fof(axiom52,axiom,(![X,Y]:('isHardFor'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% FunctionalObjectProperty(<nTime>)
-fof(axiom53,axiom,(![X0,X1,X2]:(('nTime'(X0,X1)&'nTime'(X0,X2))=>(X1=X2)))).
-% ObjectPropertyDomain(<isFromHierarchy> <Class>)
-fof(axiom54,axiom,(![X0,X1]:('isFromHierarchy'(X0,X1)=>'class'(X0)))).
-% SubObjectPropertyOf(<nTime> <definitionRelation>)
-fof(axiom55,axiom,(![X0,X1]:('nTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
-% ObjectPropertyRange(<isLevelOf> <Hierarchy>)
-fof(axiom56,axiom,(![X0,X1]:('isLevelOf'(X0,X1)=>'hierarchy'(X1)))).
-% Declaration(ObjectProperty(<rTime>))
-fof(axiom57,axiom,(![X,Y]:('rTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<rTime>))
-fof(axiom58,axiom,(![X,Y]:('rTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% FunctionalObjectProperty(<isOnLevel>)
-fof(axiom59,axiom,(![X0,X1,X2]:(('isOnLevel'(X0,X1)&'isOnLevel'(X0,X2))=>(X1=X2)))).
-% Declaration(ObjectProperty(<isEqualTo>))
-fof(axiom60,axiom,(![X,Y]:('isEqualTo'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isEqualTo>))
-fof(axiom61,axiom,(![X,Y]:('isEqualTo'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<extends> <modifierRelation>)
-fof(axiom62,axiom,(![X0,X1]:('extends'(X0,X1)=>'modifierRelation'(X0,X1)))).
-% FunctionalObjectProperty(<nSpace>)
-fof(axiom63,axiom,(![X0,X1,X2]:(('nSpace'(X0,X1)&'nSpace'(X0,X2))=>(X1=X2)))).
-% IrreflexiveObjectProperty(<extendsByAdvice_logarithmic>)
-fof(axiom64,axiom,(![X0]:~'extendsByAdvice_logarithmic'(X0,X0))).
-% Declaration(Class(<Problem>))
-fof(axiom65,axiom,(![X]:('problem'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% SymmetricObjectProperty(<isClassOfComplementsFor>)
-fof(axiom66,axiom,(![X0,X1]:('isClassOfComplementsFor'(X0,X1)=>'isClassOfComplementsFor'(X1,X0)))).
-% ClassAssertion(<Class> <QMA>)
-fof(axiom67,axiom,('class'('qMA'))).
-% ClassAssertion(<Class> <QMA>)
-fof(axiom68,axiom,('http___www_w3_org_2002_07_owl_Thing'('qMA'))).
-% SubObjectPropertyOf(<dSpace> <definitionRelation>)
-fof(axiom69,axiom,(![X0,X1]:('dSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
-% IrreflexiveObjectProperty(<isFunctionVersionOf>)
-fof(axiom70,axiom,(![X0]:~'isFunctionVersionOf'(X0,X0))).
-% FunctionalObjectProperty(<bpTime>)
-fof(axiom71,axiom,(![X0,X1,X2]:(('bpTime'(X0,X1)&'bpTime'(X0,X2))=>(X1=X2)))).
-% AsymmetricObjectProperty(<isFunctionVersionOf>)
-fof(axiom72,axiom,(![X0,X1]:~('isFunctionVersionOf'(X0,X1)&'isFunctionVersionOf'(X1,X0)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isMemberOf> ObjectInverseOf(<isHardFor_wrtLogSpaceReductions>) ) <isReducibleTo_inLogSpace>)
-fof(axiom73,axiom,(![X0,X1]:(?[X2]:('isMemberOf'(X0,X2)&'isHardFor_wrtLogSpaceReductions'(X1,X2))=>'isReducibleTo_inLogSpace'(X0,X1)))).
-% TransitiveObjectProperty(<isReducibleTo_inPolyTime>)
-fof(axiom74,axiom,(![X0,X1,X2]:(('isReducibleTo_inPolyTime'(X0,X1)&'isReducibleTo_inPolyTime'(X1,X2))=>'isReducibleTo_inPolyTime'(X0,X2)))).
-% AsymmetricObjectProperty(<isNextLevel>)
-fof(axiom75,axiom,(![X0,X1]:~('isNextLevel'(X0,X1)&'isNextLevel'(X1,X0)))).
-% ObjectPropertyDomain(<isOnLevel> <Class>)
-fof(axiom76,axiom,(![X0,X1]:('isOnLevel'(X0,X1)=>'class'(X0)))).
-% SubObjectPropertyOf(ObjectPropertyChain( ObjectInverseOf(<isReducibleTo_inPolyTime>) <isHardFor_wrtPolyTimeReductions> ) <isHardFor_wrtPolyTimeReductions>)
-fof(axiom77,axiom,(![X0,X1]:(?[X2]:('isReducibleTo_inPolyTime'(X2,X0)&'isHardFor_wrtPolyTimeReductions'(X2,X1))=>'isHardFor_wrtPolyTimeReductions'(X0,X1)))).
-% SubObjectPropertyOf(<isOnLevel> <AbstractRelation>)
-fof(axiom78,axiom,(![X0,X1]:('isOnLevel'(X0,X1)=>'abstractRelation'(X0,X1)))).
-% ObjectPropertyDomain(<isReducibleTo> <Problem>)
-fof(axiom79,axiom,(![X0,X1]:('isReducibleTo'(X0,X1)=>'problem'(X0)))).
-% Declaration(ObjectProperty(<extendsByBoundedProbability>))
-fof(axiom80,axiom,(![X,Y]:('extendsByBoundedProbability'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extendsByBoundedProbability>))
-fof(axiom81,axiom,(![X,Y]:('extendsByBoundedProbability'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<isNextLevel> <AbstractRelation>)
-fof(axiom82,axiom,(![X0,X1]:('isNextLevel'(X0,X1)=>'abstractRelation'(X0,X1)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isFromHierarchy> ObjectInverseOf(<isUnionOf>) ) <isSubClassOf>)
-fof(axiom83,axiom,(![X0,X1]:(?[X2]:('isFromHierarchy'(X0,X2)&'isUnionOf'(X1,X2))=>'isSubClassOf'(X0,X1)))).
-% SubObjectPropertyOf(<SpaceHierarchy> <isStrictSubClassOf>)
-fof(axiom84,axiom,(![X0,X1]:('spaceHierarchy'(X0,X1)=>'isStrictSubClassOf'(X0,X1)))).
-% Declaration(Class(<Class.Relative>))
-fof(axiom85,axiom,(![X]:('class_Relative'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extendsByRandomness>))
-fof(axiom86,axiom,(![X,Y]:('extendsByRandomness'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extendsByRandomness>))
-fof(axiom87,axiom,(![X,Y]:('extendsByRandomness'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% IrreflexiveObjectProperty(<isNextLevel>)
-fof(axiom88,axiom,(![X0]:~'isNextLevel'(X0,X0))).
-% Declaration(ObjectProperty(<isReducibleTo_inLogSpace>))
-fof(axiom89,axiom,(![X,Y]:('isReducibleTo_inLogSpace'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isReducibleTo_inLogSpace>))
-fof(axiom90,axiom,(![X,Y]:('isReducibleTo_inLogSpace'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isNotSubClassOf> ObjectInverseOf(<isSubClassOf>) ) <isNotSubClassOf>)
-fof(axiom91,axiom,(![X0,X1]:(?[X2]:('isNotSubClassOf'(X0,X2)&'isSubClassOf'(X1,X2))=>'isNotSubClassOf'(X0,X1)))).
-% Declaration(Class(<Oracle>))
-fof(axiom92,axiom,(![X]:('oracle'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% ClassAssertion(<Class.Relative> <PP^Ver>)
-fof(axiom93,axiom,('class_Relative'('pP^Ver'))).
-% ClassAssertion(<Class.Relative> <PP^Ver>)
-fof(axiom94,axiom,('http___www_w3_org_2002_07_owl_Thing'('pP^Ver'))).
-% SubObjectPropertyOf(ObjectPropertyChain( ObjectInverseOf(<isSubClassOf>) <isNotSubClassOf> ) <isNotSubClassOf>)
-fof(axiom95,axiom,(![X0,X1]:(?[X2]:('isSubClassOf'(X2,X0)&'isNotSubClassOf'(X2,X1))=>'isNotSubClassOf'(X0,X1)))).
-% ObjectPropertyRange(<isMemberOf> <Class>)
-fof(axiom96,axiom,(![X0,X1]:('isMemberOf'(X0,X1)=>'class'(X1)))).
-% AsymmetricObjectProperty(<isParityVersionOf>)
-fof(axiom97,axiom,(![X0,X1]:~('isParityVersionOf'(X0,X1)&'isParityVersionOf'(X1,X0)))).
-% InverseFunctionalObjectProperty(<isClassOfComplementsFor>)
-fof(axiom98,axiom,(![X0,X1,X2]:(('isClassOfComplementsFor'(X1,X0)&'isClassOfComplementsFor'(X2,X0))=>(X1=X2)))).
-% ObjectPropertyRange(<lessless> <Bound>)
-fof(axiom99,axiom,(![X0,X1]:('lessless'(X0,X1)=>'bound'(X1)))).
-% Declaration(ObjectProperty(<nTime>))
-fof(axiom100,axiom,(![X,Y]:('nTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<nTime>))
-fof(axiom101,axiom,(![X,Y]:('nTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% AsymmetricObjectProperty(<hasBase>)
-fof(axiom102,axiom,(![X0,X1]:~('hasBase'(X0,X1)&'hasBase'(X1,X0)))).
-% Declaration(Class(<Bound>))
-fof(axiom103,axiom,(![X]:('bound'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% SubObjectPropertyOf(<hasBase> ObjectInverseOf(<isSubClassOf>))
-fof(axiom104,axiom,(![X0,X1]:('hasBase'(X0,X1)=>'isSubClassOf'(X1,X0)))).
-% Declaration(ObjectProperty(<extendsByAdvice_polynomial>))
-fof(axiom105,axiom,(![X,Y]:('extendsByAdvice_polynomial'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extendsByAdvice_polynomial>))
-fof(axiom106,axiom,(![X,Y]:('extendsByAdvice_polynomial'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% ObjectPropertyDomain(<definitionRelation> <Class>)
-fof(axiom107,axiom,(![X0,X1]:('definitionRelation'(X0,X1)=>'class'(X0)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <bpTime> ObjectInverseOf(<dTime>) ) <extendsByBoundedProbability>)
-fof(axiom108,axiom,(![X0,X1]:(?[X2]:('bpTime'(X0,X2)&'dTime'(X1,X2))=>'extendsByBoundedProbability'(X0,X1)))).
-% Declaration(ObjectProperty(<isOnLevel>))
-fof(axiom109,axiom,(![X,Y]:('isOnLevel'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isOnLevel>))
-fof(axiom110,axiom,(![X,Y]:('isOnLevel'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<TimeHierarchy> <isStrictSubClassOf>)
-fof(axiom111,axiom,(![X0,X1]:('timeHierarchy'(X0,X1)=>'isStrictSubClassOf'(X0,X1)))).
-% IrreflexiveObjectProperty(<isParityVersionOf>)
-fof(axiom112,axiom,(![X0]:~'isParityVersionOf'(X0,X0))).
-% SubObjectPropertyOf(<isReducibleTo_inPolyTime> <isReducibleTo>)
-fof(axiom113,axiom,(![X0,X1]:('isReducibleTo_inPolyTime'(X0,X1)=>'isReducibleTo'(X0,X1)))).
-% Declaration(ObjectProperty(<isHardFor_wrtPolyTimeReductions>))
-fof(axiom114,axiom,(![X,Y]:('isHardFor_wrtPolyTimeReductions'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isHardFor_wrtPolyTimeReductions>))
-fof(axiom115,axiom,(![X,Y]:('isHardFor_wrtPolyTimeReductions'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<extendsByNondeterminism>))
-fof(axiom116,axiom,(![X,Y]:('extendsByNondeterminism'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extendsByNondeterminism>))
-fof(axiom117,axiom,(![X,Y]:('extendsByNondeterminism'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<modifierRelation>))
-fof(axiom118,axiom,(![X,Y]:('modifierRelation'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<modifierRelation>))
-fof(axiom119,axiom,(![X,Y]:('modifierRelation'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isMemberOf> ObjectInverseOf(<isHardFor>) ) <isReducibleTo>)
-fof(axiom120,axiom,(![X0,X1]:(?[X2]:('isMemberOf'(X0,X2)&'isHardFor'(X1,X2))=>'isReducibleTo'(X0,X1)))).
-% ObjectPropertyDomain(<isLevelOf> <LevelOfHierarchy>)
-fof(axiom121,axiom,(![X0,X1]:('isLevelOf'(X0,X1)=>'levelOfHierarchy'(X0)))).
-% Declaration(ObjectProperty(<isUnionOf>))
-fof(axiom122,axiom,(![X,Y]:('isUnionOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isUnionOf>))
-fof(axiom123,axiom,(![X,Y]:('isUnionOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% ObjectPropertyDomain(<isMemberOf> <Problem>)
-fof(axiom124,axiom,(![X0,X1]:('isMemberOf'(X0,X1)=>'problem'(X0)))).
-% Declaration(ObjectProperty(<isLevelOf>))
-fof(axiom125,axiom,(![X,Y]:('isLevelOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isLevelOf>))
-fof(axiom126,axiom,(![X,Y]:('isLevelOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% InverseFunctionalObjectProperty(<isFunctionVersionOf>)
-fof(axiom127,axiom,(![X0,X1,X2]:(('isFunctionVersionOf'(X1,X0)&'isFunctionVersionOf'(X2,X0))=>(X1=X2)))).
-% Declaration(ObjectProperty(<bpTime>))
-fof(axiom128,axiom,(![X,Y]:('bpTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<bpTime>))
-fof(axiom129,axiom,(![X,Y]:('bpTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<extendsByBoundedProbability> <extends>)
-fof(axiom130,axiom,(![X0,X1]:('extendsByBoundedProbability'(X0,X1)=>'extends'(X0,X1)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <dTime> <lessless> ObjectInverseOf(<dTime>) ) <TimeHierarchy>)
-fof(axiom131,axiom,(![X0,X1]:(?[X2,X3]:('dTime'(X0,X2)&'lessless'(X2,X3)&'dTime'(X1,X3))=>'timeHierarchy'(X0,X1)))).
-% Declaration(ObjectProperty(<definitionRelation>))
-fof(axiom132,axiom,(![X,Y]:('definitionRelation'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<definitionRelation>))
-fof(axiom133,axiom,(![X,Y]:('definitionRelation'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<isReducibleTo_inLogSpace> <isReducibleTo_inPolyTime>)
-fof(axiom134,axiom,(![X0,X1]:('isReducibleTo_inLogSpace'(X0,X1)=>'isReducibleTo_inPolyTime'(X0,X1)))).
-% ObjectPropertyAssertion(<isNotSubClassOf> <AM^Ver> <PP^Ver>)
-fof(axiom135,axiom,('isNotSubClassOf'('aM^Ver','pP^Ver'))).
-% ObjectPropertyAssertion(<isNotSubClassOf> <AM^Ver> <PP^Ver>)
-fof(axiom136,axiom,('http___www_w3_org_2002_07_owl_Thing'('aM^Ver'))).
-% ObjectPropertyAssertion(<isNotSubClassOf> <AM^Ver> <PP^Ver>)
-fof(axiom137,axiom,('http___www_w3_org_2002_07_owl_Thing'('pP^Ver'))).
-% ObjectPropertyRange(<isReducibleTo> <Problem>)
-fof(axiom138,axiom,(![X0,X1]:('isReducibleTo'(X0,X1)=>'problem'(X1)))).
-% Declaration(ObjectProperty(<isNotSubClassOf>))
-fof(axiom139,axiom,(![X,Y]:('isNotSubClassOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isNotSubClassOf>))
-fof(axiom140,axiom,(![X,Y]:('isNotSubClassOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<TimeHierarchy>))
-fof(axiom141,axiom,(![X,Y]:('timeHierarchy'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<TimeHierarchy>))
-fof(axiom142,axiom,(![X,Y]:('timeHierarchy'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<dTime> <definitionRelation>)
-fof(axiom143,axiom,(![X0,X1]:('dTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
-% Declaration(ObjectProperty(<nSpace>))
-fof(axiom144,axiom,(![X,Y]:('nSpace'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<nSpace>))
-fof(axiom145,axiom,(![X,Y]:('nSpace'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<extendsByRandomness> <extends>)
-fof(axiom146,axiom,(![X0,X1]:('extendsByRandomness'(X0,X1)=>'extends'(X0,X1)))).
-% ObjectPropertyAssertion(<hasPower> <PP^Ver> <Ver>)
-fof(axiom147,axiom,('hasPower'('pP^Ver','ver'))).
-% ObjectPropertyAssertion(<hasPower> <PP^Ver> <Ver>)
-fof(axiom148,axiom,('http___www_w3_org_2002_07_owl_Thing'('pP^Ver'))).
-% ObjectPropertyAssertion(<hasPower> <PP^Ver> <Ver>)
-fof(axiom149,axiom,('http___www_w3_org_2002_07_owl_Thing'('ver'))).
-% SubClassOf(<Oracle> <Problem>)
-fof(axiom150,axiom,(![X0]:('oracle'(X0)=>'problem'(X0)))).
-% ClassAssertion(<Class> <PP>)
-fof(axiom151,axiom,('class'('pP'))).
-% ClassAssertion(<Class> <PP>)
-fof(axiom152,axiom,('http___www_w3_org_2002_07_owl_Thing'('pP'))).
-% ObjectPropertyRange(<isUnionOf> <Hierarchy>)
-fof(axiom153,axiom,(![X0,X1]:('isUnionOf'(X0,X1)=>'hierarchy'(X1)))).
-% ObjectPropertyRange(<hasBase> <Class>)
-fof(axiom154,axiom,(![X0,X1]:('hasBase'(X0,X1)=>'class'(X1)))).
-% SubObjectPropertyOf(<extendsByAdvice_polynomial> <extendsByAdvice>)
-fof(axiom155,axiom,(![X0,X1]:('extendsByAdvice_polynomial'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
-% ObjectPropertyRange(<definitionRelation> <Bound>)
-fof(axiom156,axiom,(![X0,X1]:('definitionRelation'(X0,X1)=>'bound'(X1)))).
-% ObjectPropertyDomain(<modifierRelation> <Class>)
-fof(axiom157,axiom,(![X0,X1]:('modifierRelation'(X0,X1)=>'class'(X0)))).
-% SubObjectPropertyOf(<isEqualTo> ObjectInverseOf(<isSubClassOf>))
-fof(axiom158,axiom,(![X0,X1]:('isEqualTo'(X0,X1)=>'isSubClassOf'(X1,X0)))).
-% TransitiveObjectProperty(<isSubClassOf>)
-fof(axiom159,axiom,(![X0,X1,X2]:(('isSubClassOf'(X0,X1)&'isSubClassOf'(X1,X2))=>'isSubClassOf'(X0,X2)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isOnLevel> ObjectInverseOf(<isNextLevel>) ObjectInverseOf(<isOnLevel>) ) <isSubClassOf>)
-fof(axiom160,axiom,(![X0,X1]:(?[X2,X3]:('isOnLevel'(X0,X2)&'isNextLevel'(X3,X2)&'isOnLevel'(X1,X3))=>'isSubClassOf'(X0,X1)))).
-% IrreflexiveObjectProperty(<hasBase>)
-fof(axiom161,axiom,(![X0]:~'hasBase'(X0,X0))).
-% TransitiveObjectProperty(<isReducibleTo_inLogSpace>)
-fof(axiom162,axiom,(![X0,X1,X2]:(('isReducibleTo_inLogSpace'(X0,X1)&'isReducibleTo_inLogSpace'(X1,X2))=>'isReducibleTo_inLogSpace'(X0,X2)))).
-% ObjectPropertyDomain(<lessless> <Bound>)
-fof(axiom163,axiom,(![X0,X1]:('lessless'(X0,X1)=>'bound'(X0)))).
-% Declaration(ObjectProperty(<dSpace>))
-fof(axiom164,axiom,(![X,Y]:('dSpace'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<dSpace>))
-fof(axiom165,axiom,(![X,Y]:('dSpace'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% FunctionalObjectProperty(<isUnionOf>)
-fof(axiom166,axiom,(![X0,X1,X2]:(('isUnionOf'(X0,X1)&'isUnionOf'(X0,X2))=>(X1=X2)))).
-% SubObjectPropertyOf(<isFunctionVersionOf> <modifierRelation>)
-fof(axiom167,axiom,(![X0,X1]:('isFunctionVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
-% SubObjectPropertyOf(<isUnionOf> <AbstractRelation>)
-fof(axiom168,axiom,(![X0,X1]:('isUnionOf'(X0,X1)=>'abstractRelation'(X0,X1)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isNextLevel> <isLevelOf> ) <isLevelOf>)
-fof(axiom169,axiom,(![X0,X1]:(?[X2]:('isNextLevel'(X0,X2)&'isLevelOf'(X2,X1))=>'isLevelOf'(X0,X1)))).
-% SubClassOf(<Hierarchy> <AbstractEntity>)
-fof(axiom170,axiom,(![X0]:('hierarchy'(X0)=>'abstractEntity'(X0)))).
-% TransitiveObjectProperty(<isStrictSubClassOf>)
-fof(axiom171,axiom,(![X0,X1,X2]:(('isStrictSubClassOf'(X0,X1)&'isStrictSubClassOf'(X1,X2))=>'isStrictSubClassOf'(X0,X2)))).
-% ObjectPropertyRange(<isOnLevel> <LevelOfHierarchy>)
-fof(axiom172,axiom,(![X0,X1]:('isOnLevel'(X0,X1)=>'levelOfHierarchy'(X1)))).
-% InverseFunctionalObjectProperty(<isParityVersionOf>)
-fof(axiom173,axiom,(![X0,X1,X2]:(('isParityVersionOf'(X1,X0)&'isParityVersionOf'(X2,X0))=>(X1=X2)))).
-% ObjectPropertyRange(<isSubClassOf> <Class>)
-fof(axiom174,axiom,(![X0,X1]:('isSubClassOf'(X0,X1)=>'class'(X1)))).
-% FunctionalObjectProperty(<hasPower>)
-fof(axiom175,axiom,(![X0,X1,X2]:(('hasPower'(X0,X1)&'hasPower'(X0,X2))=>(X1=X2)))).
-% SubObjectPropertyOf(<extendsByNondeterminism> <extends>)
-fof(axiom176,axiom,(![X0,X1]:('extendsByNondeterminism'(X0,X1)=>'extends'(X0,X1)))).
-% ObjectPropertyDomain(<hasBase> <Class.Relative>)
-fof(axiom177,axiom,(![X0,X1]:('hasBase'(X0,X1)=>'class_Relative'(X0)))).
-% SubObjectPropertyOf(<isHardFor_wrtLogSpaceReductions> <isHardFor_wrtPolyTimeReductions>)
-fof(axiom178,axiom,(![X0,X1]:('isHardFor_wrtLogSpaceReductions'(X0,X1)=>'isHardFor_wrtPolyTimeReductions'(X0,X1)))).
-% Declaration(ObjectProperty(<isFunctionVersionOf>))
-fof(axiom179,axiom,(![X,Y]:('isFunctionVersionOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isFunctionVersionOf>))
-fof(axiom180,axiom,(![X,Y]:('isFunctionVersionOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<extends>))
-fof(axiom181,axiom,(![X,Y]:('extends'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extends>))
-fof(axiom182,axiom,(![X,Y]:('extends'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% FunctionalObjectProperty(<isNextLevel>)
-fof(axiom183,axiom,(![X0,X1,X2]:(('isNextLevel'(X0,X1)&'isNextLevel'(X0,X2))=>(X1=X2)))).
-% Declaration(ObjectProperty(<extendsByAdvice_logarithmic>))
-fof(axiom184,axiom,(![X,Y]:('extendsByAdvice_logarithmic'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<extendsByAdvice_logarithmic>))
-fof(axiom185,axiom,(![X,Y]:('extendsByAdvice_logarithmic'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% FunctionalObjectProperty(<hasBase>)
-fof(axiom186,axiom,(![X0,X1,X2]:(('hasBase'(X0,X1)&'hasBase'(X0,X2))=>(X1=X2)))).
-% SubObjectPropertyOf(<isEqualTo> <isSubClassOf>)
-fof(axiom187,axiom,(![X0,X1]:('isEqualTo'(X0,X1)=>'isSubClassOf'(X0,X1)))).
-% ObjectPropertyDomain(<isNotSubClassOf> <Class>)
-fof(axiom188,axiom,(![X0,X1]:('isNotSubClassOf'(X0,X1)=>'class'(X0)))).
-% SubObjectPropertyOf(<extendsByAdvice> <extends>)
-fof(axiom189,axiom,(![X0,X1]:('extendsByAdvice'(X0,X1)=>'extends'(X0,X1)))).
-% Declaration(ObjectProperty(<isHardFor_wrtLogSpaceReductions>))
-fof(axiom190,axiom,(![X,Y]:('isHardFor_wrtLogSpaceReductions'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isHardFor_wrtLogSpaceReductions>))
-fof(axiom191,axiom,(![X,Y]:('isHardFor_wrtLogSpaceReductions'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(Class(<Class>))
-fof(axiom192,axiom,(![X]:('class'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isReducibleTo>))
-fof(axiom193,axiom,(![X,Y]:('isReducibleTo'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isReducibleTo>))
-fof(axiom194,axiom,(![X,Y]:('isReducibleTo'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<isNextLevel>))
-fof(axiom195,axiom,(![X,Y]:('isNextLevel'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isNextLevel>))
-fof(axiom196,axiom,(![X,Y]:('isNextLevel'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<lessless>))
-fof(axiom197,axiom,(![X,Y]:('lessless'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<lessless>))
-fof(axiom198,axiom,(![X,Y]:('lessless'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% ObjectPropertyRange(<isNextLevel> <LevelOfHierarchy>)
-fof(axiom199,axiom,(![X0,X1]:('isNextLevel'(X0,X1)=>'levelOfHierarchy'(X1)))).
-% ObjectPropertyDomain(<isSubClassOf> <Class>)
-fof(axiom200,axiom,(![X0,X1]:('isSubClassOf'(X0,X1)=>'class'(X0)))).
-% FunctionalObjectProperty(<isClassOfComplementsFor>)
-fof(axiom201,axiom,(![X0,X1,X2]:(('isClassOfComplementsFor'(X0,X1)&'isClassOfComplementsFor'(X0,X2))=>(X1=X2)))).
-% ObjectPropertyRange(<modifierRelation> <Class>)
-fof(axiom202,axiom,(![X0,X1]:('modifierRelation'(X0,X1)=>'class'(X1)))).
-% SubClassOf(<Class.Relative> <Class>)
-fof(axiom203,axiom,(![X0]:('class_Relative'(X0)=>'class'(X0)))).
-% FunctionalObjectProperty(<dSpace>)
-fof(axiom204,axiom,(![X0,X1,X2]:(('dSpace'(X0,X1)&'dSpace'(X0,X2))=>(X1=X2)))).
-% SubObjectPropertyOf(<nSpace> <definitionRelation>)
-fof(axiom205,axiom,(![X0,X1]:('nSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
-% Declaration(Class(<Hierarchy>))
-fof(axiom206,axiom,(![X]:('hierarchy'(X)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <dSpace> <lessless> ObjectInverseOf(<dSpace>) ) <SpaceHierarchy>)
-fof(axiom207,axiom,(![X0,X1]:(?[X2,X3]:('dSpace'(X0,X2)&'lessless'(X2,X3)&'dSpace'(X1,X3))=>'spaceHierarchy'(X0,X1)))).
-% ObjectPropertyRange(<isFromHierarchy> <Hierarchy>)
-fof(axiom208,axiom,(![X0,X1]:('isFromHierarchy'(X0,X1)=>'hierarchy'(X1)))).
-% SubObjectPropertyOf(ObjectPropertyChain( ObjectInverseOf(<isReducibleTo>) <isHardFor> ) <isHardFor>)
-fof(axiom209,axiom,(![X0,X1]:(?[X2]:('isReducibleTo'(X2,X0)&'isHardFor'(X2,X1))=>'isHardFor'(X0,X1)))).
-% FunctionalObjectProperty(<rTime>)
-fof(axiom210,axiom,(![X0,X1,X2]:(('rTime'(X0,X1)&'rTime'(X0,X2))=>(X1=X2)))).
-% Declaration(ObjectProperty(<isSubClassOf>))
-fof(axiom211,axiom,(![X,Y]:('isSubClassOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isSubClassOf>))
-fof(axiom212,axiom,(![X,Y]:('isSubClassOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(ObjectPropertyChain( ObjectInverseOf(<isReducibleTo_inLogSpace>) <isHardFor_wrtLogSpaceReductions> ) <isHardFor_wrtLogSpaceReductions>)
-fof(axiom213,axiom,(![X0,X1]:(?[X2]:('isReducibleTo_inLogSpace'(X2,X0)&'isHardFor_wrtLogSpaceReductions'(X2,X1))=>'isHardFor_wrtLogSpaceReductions'(X0,X1)))).
-% ObjectPropertyDomain(<hasPower> <Class.Relative>)
-fof(axiom214,axiom,(![X0,X1]:('hasPower'(X0,X1)=>'class_Relative'(X0)))).
-% ObjectPropertyDomain(<isHardFor> <Problem>)
-fof(axiom215,axiom,(![X0,X1]:('isHardFor'(X0,X1)=>'problem'(X0)))).
-% ClassAssertion(<Class> <AM>)
-fof(axiom216,axiom,('class'('aM'))).
-% ClassAssertion(<Class> <AM>)
-fof(axiom217,axiom,('http___www_w3_org_2002_07_owl_Thing'('aM'))).
-% ObjectPropertyAssertion(<hasBase> <PP^Ver> <PP>)
-fof(axiom218,axiom,('hasBase'('pP^Ver','pP'))).
-% ObjectPropertyAssertion(<hasBase> <PP^Ver> <PP>)
-fof(axiom219,axiom,('http___www_w3_org_2002_07_owl_Thing'('pP^Ver'))).
-% ObjectPropertyAssertion(<hasBase> <PP^Ver> <PP>)
-fof(axiom220,axiom,('http___www_w3_org_2002_07_owl_Thing'('pP'))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isOnLevel> <isLevelOf> ) <isFromHierarchy>)
-fof(axiom221,axiom,(![X0,X1]:(?[X2]:('isOnLevel'(X0,X2)&'isLevelOf'(X2,X1))=>'isFromHierarchy'(X0,X1)))).
-% Declaration(ObjectProperty(<isStrictSubClassOf>))
-fof(axiom222,axiom,(![X,Y]:('isStrictSubClassOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isStrictSubClassOf>))
-fof(axiom223,axiom,(![X,Y]:('isStrictSubClassOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<isFromHierarchy>))
-fof(axiom224,axiom,(![X,Y]:('isFromHierarchy'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isFromHierarchy>))
-fof(axiom225,axiom,(![X,Y]:('isFromHierarchy'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% ObjectPropertyDomain(<isUnionOf> <Class>)
-fof(axiom226,axiom,(![X0,X1]:('isUnionOf'(X0,X1)=>'class'(X0)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <nTime> ObjectInverseOf(<dTime>) ) <extendsByNondeterminism>)
-fof(axiom227,axiom,(![X0,X1]:(?[X2]:('nTime'(X0,X2)&'dTime'(X1,X2))=>'extendsByNondeterminism'(X0,X1)))).
-% ClassAssertion(<Oracle> <Ver>)
-fof(axiom228,axiom,('oracle'('ver'))).
-% ClassAssertion(<Oracle> <Ver>)
-fof(axiom229,axiom,('http___www_w3_org_2002_07_owl_Thing'('ver'))).
-% Declaration(ObjectProperty(<SpaceHierarchy>))
-fof(axiom230,axiom,(![X,Y]:('spaceHierarchy'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<SpaceHierarchy>))
-fof(axiom231,axiom,(![X,Y]:('spaceHierarchy'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% Declaration(ObjectProperty(<dTime>))
-fof(axiom232,axiom,(![X,Y]:('dTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<dTime>))
-fof(axiom233,axiom,(![X,Y]:('dTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(<isParityVersionOf> <modifierRelation>)
-fof(axiom234,axiom,(![X0,X1]:('isParityVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
-% TransitiveObjectProperty(<isEqualTo>)
-fof(axiom235,axiom,(![X0,X1,X2]:(('isEqualTo'(X0,X1)&'isEqualTo'(X1,X2))=>'isEqualTo'(X0,X2)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <isMemberOf> <isSubClassOf> ) <isMemberOf>)
-fof(axiom236,axiom,(![X0,X1]:(?[X2]:('isMemberOf'(X0,X2)&'isSubClassOf'(X2,X1))=>'isMemberOf'(X0,X1)))).
-% Declaration(ObjectProperty(<AbstractRelation>))
-fof(axiom237,axiom,(![X,Y]:('abstractRelation'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<AbstractRelation>))
-fof(axiom238,axiom,(![X,Y]:('abstractRelation'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <rTime> ObjectInverseOf(<dTime>) ) <extendsByRandomness>)
-fof(axiom239,axiom,(![X0,X1]:(?[X2]:('rTime'(X0,X2)&'dTime'(X1,X2))=>'extendsByRandomness'(X0,X1)))).
-% ObjectPropertyRange(<isNotSubClassOf> <Class>)
-fof(axiom240,axiom,(![X0,X1]:('isNotSubClassOf'(X0,X1)=>'class'(X1)))).
-% SubClassOf(<LevelOfHierarchy> <AbstractEntity>)
-fof(axiom241,axiom,(![X0]:('levelOfHierarchy'(X0)=>'abstractEntity'(X0)))).
-% ObjectPropertyRange(<hasPower> <Oracle>)
-fof(axiom242,axiom,(![X0,X1]:('hasPower'(X0,X1)=>'oracle'(X1)))).
-% SubObjectPropertyOf(ObjectPropertyChain( <nSpace> ObjectInverseOf(<dSpace>) ) <extendsByNondeterminism>)
-fof(axiom243,axiom,(![X0,X1]:(?[X2]:('nSpace'(X0,X2)&'dSpace'(X1,X2))=>'extendsByNondeterminism'(X0,X1)))).
-% Declaration(ObjectProperty(<isReducibleTo_inPolyTime>))
-fof(axiom244,axiom,(![X,Y]:('isReducibleTo_inPolyTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isReducibleTo_inPolyTime>))
-fof(axiom245,axiom,(![X,Y]:('isReducibleTo_inPolyTime'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% ObjectPropertyAssertion(<hasBase> <AM^Ver> <AM>)
-fof(axiom246,axiom,('hasBase'('aM^Ver','aM'))).
-% ObjectPropertyAssertion(<hasBase> <AM^Ver> <AM>)
-fof(axiom247,axiom,('http___www_w3_org_2002_07_owl_Thing'('aM^Ver'))).
-% ObjectPropertyAssertion(<hasBase> <AM^Ver> <AM>)
-fof(axiom248,axiom,('http___www_w3_org_2002_07_owl_Thing'('aM'))).
-% SubObjectPropertyOf(<isHardFor_wrtPolyTimeReductions> <isHardFor>)
-fof(axiom249,axiom,(![X0,X1]:('isHardFor_wrtPolyTimeReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
-% Declaration(ObjectProperty(<isParityVersionOf>))
-fof(axiom250,axiom,(![X,Y]:('isParityVersionOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(X)))).
-% Declaration(ObjectProperty(<isParityVersionOf>))
-fof(axiom251,axiom,(![X,Y]:('isParityVersionOf'(X,Y)=>'http___www_w3_org_2002_07_owl_Thing'(Y)))).
-% ClassAssertion(<Class.Relative> <AM^Ver>)
-fof(axiom252,axiom,('class_Relative'('aM^Ver'))).
-% ClassAssertion(<Class.Relative> <AM^Ver>)
-fof(axiom253,axiom,('http___www_w3_org_2002_07_owl_Thing'('aM^Ver'))).
-% SubObjectPropertyOf(<isFromHierarchy> <AbstractRelation>)
-fof(axiom254,axiom,(![X0,X1]:('isFromHierarchy'(X0,X1)=>'abstractRelation'(X0,X1)))).
+%% TPTP file generated by tools/fowl_to_tptp.py from fowl/axioms.ofn
+% OWL-side axioms: 770 statements; annotation fragments: 436 statements
 
-fof(conj, conjecture, (?[X, Y, Z]:('hasBase'(X, 'aM') & 'hasPower'(X, Z) & 'hasBase'(Y, 'qMA') & 'hasPower'(Y, Z) & 'isNotSubClassOf'(X, Y))) ).
+% SubObjectPropertyOf(:SpaceHierarchy :isStrictSubClassOf)
+fof(axiom0,axiom,(![X0,X1]:('SpaceHierarchy'(X0,X1)=>'isStrictSubClassOf'(X0,X1)))).
+% SubObjectPropertyOf(:TimeHierarchy :isStrictSubClassOf)
+fof(axiom1,axiom,(![X0,X1]:('TimeHierarchy'(X0,X1)=>'isStrictSubClassOf'(X0,X1)))).
+% SubObjectPropertyOf(:bpTime :definitionRelation)
+fof(axiom2,axiom,(![X0,X1]:('bpTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:bpTime)
+fof(axiom3,axiom,(![X0,X1,X2]:(('bpTime'(X0,X1)&'bpTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:bpTime)
+fof(axiom4,axiom,(![X0,X1]:~('bpTime'(X0,X1)&'bpTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:bpTime)
+fof(axiom5,axiom,(![X0]:~'bpTime'(X0,X0))).
+% ObjectPropertyDomain(:bpTime :Class)
+fof(axiom6,axiom,(![X0,X1]:('bpTime'(X0,X1)=>'Class'(X0)))).
+% SubObjectPropertyOf(:dSpace :definitionRelation)
+fof(axiom7,axiom,(![X0,X1]:('dSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:dSpace)
+fof(axiom8,axiom,(![X0,X1,X2]:(('dSpace'(X0,X1)&'dSpace'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:dSpace)
+fof(axiom9,axiom,(![X0,X1]:~('dSpace'(X0,X1)&'dSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:dSpace)
+fof(axiom10,axiom,(![X0]:~'dSpace'(X0,X0))).
+% SubObjectPropertyOf(:dTime :definitionRelation)
+fof(axiom11,axiom,(![X0,X1]:('dTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:dTime)
+fof(axiom12,axiom,(![X0,X1,X2]:(('dTime'(X0,X1)&'dTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:dTime)
+fof(axiom13,axiom,(![X0,X1]:~('dTime'(X0,X1)&'dTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:dTime)
+fof(axiom14,axiom,(![X0]:~'dTime'(X0,X0))).
+% AsymmetricObjectProperty(:definitionRelation)
+fof(axiom15,axiom,(![X0,X1]:~('definitionRelation'(X0,X1)&'definitionRelation'(X1,X0)))).
+% IrreflexiveObjectProperty(:definitionRelation)
+fof(axiom16,axiom,(![X0]:~'definitionRelation'(X0,X0))).
+% ObjectPropertyDomain(:definitionRelation :Class)
+fof(axiom17,axiom,(![X0,X1]:('definitionRelation'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:definitionRelation :Bound)
+fof(axiom18,axiom,(![X0,X1]:('definitionRelation'(X0,X1)=>'Bound'(X1)))).
+% SubObjectPropertyOf(:extends :isSubClassOf)
+fof(axiom19,axiom,(![X0,X1]:('extends'(X0,X1)=>'isSubClassOf'(X0,X1)))).
+% SubObjectPropertyOf(:extends :modifierRelation)
+fof(axiom20,axiom,(![X0,X1]:('extends'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByAdvice :extends)
+fof(axiom21,axiom,(![X0,X1]:('extendsByAdvice'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByAdvice_logarithmic :extends)
+fof(axiom22,axiom,(![X0,X1]:('extendsByAdvice_logarithmic'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByAdvice_logarithmic :extendsByAdvice_polynomial)
+fof(axiom23,axiom,(![X0,X1]:('extendsByAdvice_logarithmic'(X0,X1)=>'extendsByAdvice_polynomial'(X0,X1)))).
+% FunctionalObjectProperty(:extendsByAdvice_logarithmic)
+fof(axiom24,axiom,(![X0,X1,X2]:(('extendsByAdvice_logarithmic'(X0,X1)&'extendsByAdvice_logarithmic'(X0,X2))=>(X1=X2)))).
+% IrreflexiveObjectProperty(:extendsByAdvice_logarithmic)
+fof(axiom25,axiom,(![X0]:~'extendsByAdvice_logarithmic'(X0,X0))).
+% SubObjectPropertyOf(:extendsByAdvice_polynomial :extends)
+fof(axiom26,axiom,(![X0,X1]:('extendsByAdvice_polynomial'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByAdvice_polynomial :extendsByAdvice)
+fof(axiom27,axiom,(![X0,X1]:('extendsByAdvice_polynomial'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByBoundedProbability :extends)
+fof(axiom28,axiom,(![X0,X1]:('extendsByBoundedProbability'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByNondeterminism :extends)
+fof(axiom29,axiom,(![X0,X1]:('extendsByNondeterminism'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByRandomness :extends)
+fof(axiom30,axiom,(![X0,X1]:('extendsByRandomness'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:hasBase ObjectInverseOf(:isSubClassOf))
+fof(axiom31,axiom,(![X0,X1]:('hasBase'(X0,X1)=>'isSubClassOf'(X1,X0)))).
+% FunctionalObjectProperty(:hasBase)
+fof(axiom32,axiom,(![X0,X1,X2]:(('hasBase'(X0,X1)&'hasBase'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:hasBase)
+fof(axiom33,axiom,(![X0,X1]:~('hasBase'(X0,X1)&'hasBase'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasBase)
+fof(axiom34,axiom,(![X0]:~'hasBase'(X0,X0))).
+% ObjectPropertyDomain(:hasBase :Class)
+fof(axiom35,axiom,(![X0,X1]:('hasBase'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyDomain(:hasBase :Class.Relative)
+fof(axiom36,axiom,(![X0,X1]:('hasBase'(X0,X1)=>'Class.Relative'(X0)))).
+% ObjectPropertyRange(:hasBase :Class)
+fof(axiom37,axiom,(![X0,X1]:('hasBase'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:hasPower)
+fof(axiom38,axiom,(![X0,X1,X2]:(('hasPower'(X0,X1)&'hasPower'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:hasPower)
+fof(axiom39,axiom,(![X0,X1]:~('hasPower'(X0,X1)&'hasPower'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasPower)
+fof(axiom40,axiom,(![X0]:~'hasPower'(X0,X0))).
+% ObjectPropertyDomain(:hasPower :Class)
+fof(axiom41,axiom,(![X0,X1]:('hasPower'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyDomain(:hasPower :Class.Relative)
+fof(axiom42,axiom,(![X0,X1]:('hasPower'(X0,X1)=>'Class.Relative'(X0)))).
+% SubObjectPropertyOf(:isClassOfComplementsFor :modifierRelation)
+fof(axiom43,axiom,(![X0,X1]:('isClassOfComplementsFor'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isClassOfComplementsFor)
+fof(axiom44,axiom,(![X0,X1,X2]:(('isClassOfComplementsFor'(X0,X1)&'isClassOfComplementsFor'(X0,X2))=>(X1=X2)))).
+% InverseFunctionalObjectProperty(:isClassOfComplementsFor)
+fof(axiom45,axiom,(![X0,X1,X2]:(('isClassOfComplementsFor'(X1,X0)&'isClassOfComplementsFor'(X2,X0))=>(X1=X2)))).
+% SymmetricObjectProperty(:isClassOfComplementsFor)
+fof(axiom46,axiom,(![X0,X1]:('isClassOfComplementsFor'(X0,X1)=>'isClassOfComplementsFor'(X1,X0)))).
+% SubObjectPropertyOf(:isEqualTo :isSubClassOf)
+fof(axiom47,axiom,(![X0,X1]:('isEqualTo'(X0,X1)=>'isSubClassOf'(X0,X1)))).
+% SubObjectPropertyOf(:isEqualTo ObjectInverseOf(:isSubClassOf))
+fof(axiom48,axiom,(![X0,X1]:('isEqualTo'(X0,X1)=>'isSubClassOf'(X1,X0)))).
+% SymmetricObjectProperty(:isEqualTo)
+fof(axiom49,axiom,(![X0,X1]:('isEqualTo'(X0,X1)=>'isEqualTo'(X1,X0)))).
+% TransitiveObjectProperty(:isEqualTo)
+fof(axiom50,axiom,(![X0,X1,X2]:(('isEqualTo'(X0,X1)&'isEqualTo'(X1,X2))=>'isEqualTo'(X0,X2)))).
+% SubObjectPropertyOf(:isFromHierarchy :AbstractRelation)
+fof(axiom51,axiom,(![X0,X1]:('isFromHierarchy'(X0,X1)=>'AbstractRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isFromHierarchy)
+fof(axiom52,axiom,(![X0,X1,X2]:(('isFromHierarchy'(X0,X1)&'isFromHierarchy'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isFromHierarchy)
+fof(axiom53,axiom,(![X0,X1]:~('isFromHierarchy'(X0,X1)&'isFromHierarchy'(X1,X0)))).
+% IrreflexiveObjectProperty(:isFromHierarchy)
+fof(axiom54,axiom,(![X0]:~'isFromHierarchy'(X0,X0))).
+% ObjectPropertyDomain(:isFromHierarchy :Class)
+fof(axiom55,axiom,(![X0,X1]:('isFromHierarchy'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isFromHierarchy :Hierarchy)
+fof(axiom56,axiom,(![X0,X1]:('isFromHierarchy'(X0,X1)=>'Hierarchy'(X1)))).
+% SubObjectPropertyOf(:isFunctionVersionOf :modifierRelation)
+fof(axiom57,axiom,(![X0,X1]:('isFunctionVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isFunctionVersionOf)
+fof(axiom58,axiom,(![X0,X1,X2]:(('isFunctionVersionOf'(X0,X1)&'isFunctionVersionOf'(X0,X2))=>(X1=X2)))).
+% InverseFunctionalObjectProperty(:isFunctionVersionOf)
+fof(axiom59,axiom,(![X0,X1,X2]:(('isFunctionVersionOf'(X1,X0)&'isFunctionVersionOf'(X2,X0))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isFunctionVersionOf)
+fof(axiom60,axiom,(![X0,X1]:~('isFunctionVersionOf'(X0,X1)&'isFunctionVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isFunctionVersionOf)
+fof(axiom61,axiom,(![X0]:~'isFunctionVersionOf'(X0,X0))).
+% AsymmetricObjectProperty(:isHardFor)
+fof(axiom62,axiom,(![X0,X1]:~('isHardFor'(X0,X1)&'isHardFor'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor)
+fof(axiom63,axiom,(![X0]:~'isHardFor'(X0,X0))).
+% ObjectPropertyDomain(:isHardFor :Problem)
+fof(axiom64,axiom,(![X0,X1]:('isHardFor'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isHardFor :Class)
+fof(axiom65,axiom,(![X0,X1]:('isHardFor'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtLogSpaceReductions :isHardFor_wrtPolyTimeReductions)
+fof(axiom66,axiom,(![X0,X1]:('isHardFor_wrtLogSpaceReductions'(X0,X1)=>'isHardFor_wrtPolyTimeReductions'(X0,X1)))).
+% AsymmetricObjectProperty(:isHardFor_wrtLogSpaceReductions)
+fof(axiom67,axiom,(![X0,X1]:~('isHardFor_wrtLogSpaceReductions'(X0,X1)&'isHardFor_wrtLogSpaceReductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor_wrtLogSpaceReductions)
+fof(axiom68,axiom,(![X0]:~'isHardFor_wrtLogSpaceReductions'(X0,X0))).
+% SubObjectPropertyOf(:isHardFor_wrtPolyTimeReductions :isHardFor)
+fof(axiom69,axiom,(![X0,X1]:('isHardFor_wrtPolyTimeReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% AsymmetricObjectProperty(:isHardFor_wrtPolyTimeReductions)
+fof(axiom70,axiom,(![X0,X1]:~('isHardFor_wrtPolyTimeReductions'(X0,X1)&'isHardFor_wrtPolyTimeReductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor_wrtPolyTimeReductions)
+fof(axiom71,axiom,(![X0]:~'isHardFor_wrtPolyTimeReductions'(X0,X0))).
+% SubObjectPropertyOf(:isLevelOf :AbstractRelation)
+fof(axiom72,axiom,(![X0,X1]:('isLevelOf'(X0,X1)=>'AbstractRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isLevelOf)
+fof(axiom73,axiom,(![X0,X1,X2]:(('isLevelOf'(X0,X1)&'isLevelOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isLevelOf)
+fof(axiom74,axiom,(![X0,X1]:~('isLevelOf'(X0,X1)&'isLevelOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isLevelOf)
+fof(axiom75,axiom,(![X0]:~'isLevelOf'(X0,X0))).
+% ObjectPropertyDomain(:isLevelOf :LevelOfHierarchy)
+fof(axiom76,axiom,(![X0,X1]:('isLevelOf'(X0,X1)=>'LevelOfHierarchy'(X0)))).
+% ObjectPropertyRange(:isLevelOf :Hierarchy)
+fof(axiom77,axiom,(![X0,X1]:('isLevelOf'(X0,X1)=>'Hierarchy'(X1)))).
+% AsymmetricObjectProperty(:isMemberOf)
+fof(axiom78,axiom,(![X0,X1]:~('isMemberOf'(X0,X1)&'isMemberOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isMemberOf)
+fof(axiom79,axiom,(![X0]:~'isMemberOf'(X0,X0))).
+% ObjectPropertyDomain(:isMemberOf :Problem)
+fof(axiom80,axiom,(![X0,X1]:('isMemberOf'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isMemberOf :Class)
+fof(axiom81,axiom,(![X0,X1]:('isMemberOf'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isNextLevel :AbstractRelation)
+fof(axiom82,axiom,(![X0,X1]:('isNextLevel'(X0,X1)=>'AbstractRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isNextLevel)
+fof(axiom83,axiom,(![X0,X1,X2]:(('isNextLevel'(X0,X1)&'isNextLevel'(X0,X2))=>(X1=X2)))).
+% InverseFunctionalObjectProperty(:isNextLevel)
+fof(axiom84,axiom,(![X0,X1,X2]:(('isNextLevel'(X1,X0)&'isNextLevel'(X2,X0))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isNextLevel)
+fof(axiom85,axiom,(![X0,X1]:~('isNextLevel'(X0,X1)&'isNextLevel'(X1,X0)))).
+% IrreflexiveObjectProperty(:isNextLevel)
+fof(axiom86,axiom,(![X0]:~'isNextLevel'(X0,X0))).
+% ObjectPropertyDomain(:isNextLevel :LevelOfHierarchy)
+fof(axiom87,axiom,(![X0,X1]:('isNextLevel'(X0,X1)=>'LevelOfHierarchy'(X0)))).
+% ObjectPropertyRange(:isNextLevel :LevelOfHierarchy)
+fof(axiom88,axiom,(![X0,X1]:('isNextLevel'(X0,X1)=>'LevelOfHierarchy'(X1)))).
+% IrreflexiveObjectProperty(:isNotSubClassOf)
+fof(axiom89,axiom,(![X0]:~'isNotSubClassOf'(X0,X0))).
+% ObjectPropertyDomain(:isNotSubClassOf :Class)
+fof(axiom90,axiom,(![X0,X1]:('isNotSubClassOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isNotSubClassOf :Class)
+fof(axiom91,axiom,(![X0,X1]:('isNotSubClassOf'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isOnLevel :AbstractRelation)
+fof(axiom92,axiom,(![X0,X1]:('isOnLevel'(X0,X1)=>'AbstractRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isOnLevel)
+fof(axiom93,axiom,(![X0,X1,X2]:(('isOnLevel'(X0,X1)&'isOnLevel'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isOnLevel)
+fof(axiom94,axiom,(![X0,X1]:~('isOnLevel'(X0,X1)&'isOnLevel'(X1,X0)))).
+% IrreflexiveObjectProperty(:isOnLevel)
+fof(axiom95,axiom,(![X0]:~'isOnLevel'(X0,X0))).
+% ObjectPropertyDomain(:isOnLevel :Class)
+fof(axiom96,axiom,(![X0,X1]:('isOnLevel'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isOnLevel :LevelOfHierarchy)
+fof(axiom97,axiom,(![X0,X1]:('isOnLevel'(X0,X1)=>'LevelOfHierarchy'(X1)))).
+% SubObjectPropertyOf(:isParityVersionOf :modifierRelation)
+fof(axiom98,axiom,(![X0,X1]:('isParityVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isParityVersionOf)
+fof(axiom99,axiom,(![X0,X1,X2]:(('isParityVersionOf'(X0,X1)&'isParityVersionOf'(X0,X2))=>(X1=X2)))).
+% InverseFunctionalObjectProperty(:isParityVersionOf)
+fof(axiom100,axiom,(![X0,X1,X2]:(('isParityVersionOf'(X1,X0)&'isParityVersionOf'(X2,X0))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isParityVersionOf)
+fof(axiom101,axiom,(![X0,X1]:~('isParityVersionOf'(X0,X1)&'isParityVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isParityVersionOf)
+fof(axiom102,axiom,(![X0]:~'isParityVersionOf'(X0,X0))).
+% TransitiveObjectProperty(:isReducibleTo)
+fof(axiom103,axiom,(![X0,X1,X2]:(('isReducibleTo'(X0,X1)&'isReducibleTo'(X1,X2))=>'isReducibleTo'(X0,X2)))).
+% ObjectPropertyDomain(:isReducibleTo :Problem)
+fof(axiom104,axiom,(![X0,X1]:('isReducibleTo'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isReducibleTo :Problem)
+fof(axiom105,axiom,(![X0,X1]:('isReducibleTo'(X0,X1)=>'Problem'(X1)))).
+% SubObjectPropertyOf(:isReducibleTo_inLogSpace :isReducibleTo_inPolyTime)
+fof(axiom106,axiom,(![X0,X1]:('isReducibleTo_inLogSpace'(X0,X1)=>'isReducibleTo_inPolyTime'(X0,X1)))).
+% TransitiveObjectProperty(:isReducibleTo_inLogSpace)
+fof(axiom107,axiom,(![X0,X1,X2]:(('isReducibleTo_inLogSpace'(X0,X1)&'isReducibleTo_inLogSpace'(X1,X2))=>'isReducibleTo_inLogSpace'(X0,X2)))).
+% SubObjectPropertyOf(:isReducibleTo_inPolyTime :isReducibleTo)
+fof(axiom108,axiom,(![X0,X1]:('isReducibleTo_inPolyTime'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% TransitiveObjectProperty(:isReducibleTo_inPolyTime)
+fof(axiom109,axiom,(![X0,X1,X2]:(('isReducibleTo_inPolyTime'(X0,X1)&'isReducibleTo_inPolyTime'(X1,X2))=>'isReducibleTo_inPolyTime'(X0,X2)))).
+% SubObjectPropertyOf(:isStrictSubClassOf :isSubClassOf)
+fof(axiom110,axiom,(![X0,X1]:('isStrictSubClassOf'(X0,X1)=>'isSubClassOf'(X0,X1)))).
+% TransitiveObjectProperty(:isStrictSubClassOf)
+fof(axiom111,axiom,(![X0,X1,X2]:(('isStrictSubClassOf'(X0,X1)&'isStrictSubClassOf'(X1,X2))=>'isStrictSubClassOf'(X0,X2)))).
+% TransitiveObjectProperty(:isSubClassOf)
+fof(axiom112,axiom,(![X0,X1,X2]:(('isSubClassOf'(X0,X1)&'isSubClassOf'(X1,X2))=>'isSubClassOf'(X0,X2)))).
+% ObjectPropertyDomain(:isSubClassOf :Class)
+fof(axiom113,axiom,(![X0,X1]:('isSubClassOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isSubClassOf :Class)
+fof(axiom114,axiom,(![X0,X1]:('isSubClassOf'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isUnionOf :AbstractRelation)
+fof(axiom115,axiom,(![X0,X1]:('isUnionOf'(X0,X1)=>'AbstractRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isUnionOf)
+fof(axiom116,axiom,(![X0,X1,X2]:(('isUnionOf'(X0,X1)&'isUnionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isUnionOf)
+fof(axiom117,axiom,(![X0,X1]:~('isUnionOf'(X0,X1)&'isUnionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isUnionOf)
+fof(axiom118,axiom,(![X0]:~'isUnionOf'(X0,X0))).
+% ObjectPropertyDomain(:isUnionOf :Class)
+fof(axiom119,axiom,(![X0,X1]:('isUnionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isUnionOf :Hierarchy)
+fof(axiom120,axiom,(![X0,X1]:('isUnionOf'(X0,X1)=>'Hierarchy'(X1)))).
+% TransitiveObjectProperty(:lessless)
+fof(axiom121,axiom,(![X0,X1,X2]:(('lessless'(X0,X1)&'lessless'(X1,X2))=>'lessless'(X0,X2)))).
+% ObjectPropertyDomain(:lessless :Bound)
+fof(axiom122,axiom,(![X0,X1]:('lessless'(X0,X1)=>'Bound'(X0)))).
+% ObjectPropertyRange(:lessless :Bound)
+fof(axiom123,axiom,(![X0,X1]:('lessless'(X0,X1)=>'Bound'(X1)))).
+% ObjectPropertyDomain(:modifierRelation :Class)
+fof(axiom124,axiom,(![X0,X1]:('modifierRelation'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:modifierRelation :Class)
+fof(axiom125,axiom,(![X0,X1]:('modifierRelation'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:nSpace :definitionRelation)
+fof(axiom126,axiom,(![X0,X1]:('nSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:nSpace)
+fof(axiom127,axiom,(![X0,X1,X2]:(('nSpace'(X0,X1)&'nSpace'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:nSpace)
+fof(axiom128,axiom,(![X0,X1]:~('nSpace'(X0,X1)&'nSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:nSpace)
+fof(axiom129,axiom,(![X0]:~'nSpace'(X0,X0))).
+% SubObjectPropertyOf(:nTime :definitionRelation)
+fof(axiom130,axiom,(![X0,X1]:('nTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:nTime)
+fof(axiom131,axiom,(![X0,X1,X2]:(('nTime'(X0,X1)&'nTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:nTime)
+fof(axiom132,axiom,(![X0,X1]:~('nTime'(X0,X1)&'nTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:nTime)
+fof(axiom133,axiom,(![X0]:~'nTime'(X0,X0))).
+% SubObjectPropertyOf(:rTime :definitionRelation)
+fof(axiom134,axiom,(![X0,X1]:('rTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:rTime)
+fof(axiom135,axiom,(![X0,X1,X2]:(('rTime'(X0,X1)&'rTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:rTime)
+fof(axiom136,axiom,(![X0,X1]:~('rTime'(X0,X1)&'rTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:rTime)
+fof(axiom137,axiom,(![X0]:~'rTime'(X0,X0))).
+% SubClassOf(:Class.Relative :Class)
+fof(axiom138,axiom,(![X0]:('Class.Relative'(X0)=>'Class'(X0)))).
+% SubClassOf(:Hierarchy :AbstractEntity)
+fof(axiom139,axiom,(![X0]:('Hierarchy'(X0)=>'AbstractEntity'(X0)))).
+% SubClassOf(:LevelOfHierarchy :AbstractEntity)
+fof(axiom140,axiom,(![X0]:('LevelOfHierarchy'(X0)=>'AbstractEntity'(X0)))).
+% SubClassOf(:Oracle :Problem)
+fof(axiom141,axiom,(![X0]:('Oracle'(X0)=>'Problem'(X0)))).
+% DisjointClasses(:AbstractEntity :Bound :Class :Problem)
+fof(axiom142,axiom,(![X0]:~('AbstractEntity'(X0)&'Bound'(X0)))).
+% DisjointClasses(:AbstractEntity :Bound :Class :Problem)
+fof(axiom143,axiom,(![X0]:~('AbstractEntity'(X0)&'Class'(X0)))).
+% DisjointClasses(:AbstractEntity :Bound :Class :Problem)
+fof(axiom144,axiom,(![X0]:~('AbstractEntity'(X0)&'Problem'(X0)))).
+% DisjointClasses(:AbstractEntity :Bound :Class :Problem)
+fof(axiom145,axiom,(![X0]:~('Bound'(X0)&'Class'(X0)))).
+% DisjointClasses(:AbstractEntity :Bound :Class :Problem)
+fof(axiom146,axiom,(![X0]:~('Bound'(X0)&'Problem'(X0)))).
+% DisjointClasses(:AbstractEntity :Bound :Class :Problem)
+fof(axiom147,axiom,(![X0]:~('Class'(X0)&'Problem'(X0)))).
+% SubObjectPropertyOf(ObjectPropertyChain(:bpTime ObjectInverseOf(:dTime)) :extendsByBoundedProbability)
+fof(axiom148,axiom,(![X0,X1]:(?[X2]:('bpTime'(X0,X2)&'dTime'(X1,X2))=>'extendsByBoundedProbability'(X0,X1)))).
+% SubObjectPropertyOf(ObjectPropertyChain(:dSpace :lessless ObjectInverseOf(:dSpace)) :SpaceHierarchy)
+fof(axiom149,axiom,(![X0,X1]:(?[X2,X3]:('dSpace'(X0,X2)&'lessless'(X2,X3)&'dSpace'(X1,X3))=>'SpaceHierarchy'(X0,X1)))).
+% SubObjectPropertyOf(ObjectPropertyChain(:dTime :lessless ObjectInverseOf(:dTime)) :TimeHierarchy)
+fof(axiom150,axiom,(![X0,X1]:(?[X2,X3]:('dTime'(X0,X2)&'lessless'(X2,X3)&'dTime'(X1,X3))=>'TimeHierarchy'(X0,X1)))).
+% SubObjectPropertyOf(ObjectPropertyChain(:nSpace ObjectInverseOf(:dSpace)) :extendsByNondeterminism)
+fof(axiom151,axiom,(![X0,X1]:(?[X2]:('nSpace'(X0,X2)&'dSpace'(X1,X2))=>'extendsByNondeterminism'(X0,X1)))).
+% SubObjectPropertyOf(ObjectPropertyChain(:nTime ObjectInverseOf(:dTime)) :extendsByNondeterminism)
+fof(axiom152,axiom,(![X0,X1]:(?[X2]:('nTime'(X0,X2)&'dTime'(X1,X2))=>'extendsByNondeterminism'(X0,X1)))).
+% SubObjectPropertyOf(ObjectPropertyChain(:rTime ObjectInverseOf(:dTime)) :extendsByRandomness)
+fof(axiom153,axiom,(![X0,X1]:(?[X2]:('rTime'(X0,X2)&'dTime'(X1,X2))=>'extendsByRandomness'(X0,X1)))).
+% SubObjectPropertyOf(:aSpace :definitionRelation)
+fof(axiom154,axiom,(![X0,X1]:('aSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:aSpace :Class)
+fof(axiom155,axiom,(![X0,X1]:('aSpace'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:aSpace :Bound)
+fof(axiom156,axiom,(![X0,X1]:('aSpace'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:aSpace)
+fof(axiom157,axiom,(![X0,X1,X2]:(('aSpace'(X0,X1)&'aSpace'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:aSpace)
+fof(axiom158,axiom,(![X0,X1]:~('aSpace'(X0,X1)&'aSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:aSpace)
+fof(axiom159,axiom,(![X0]:~'aSpace'(X0,X0))).
+% SubObjectPropertyOf(:aTime :definitionRelation)
+fof(axiom160,axiom,(![X0,X1]:('aTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:aTime :Class)
+fof(axiom161,axiom,(![X0,X1]:('aTime'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:aTime :Bound)
+fof(axiom162,axiom,(![X0,X1]:('aTime'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:aTime)
+fof(axiom163,axiom,(![X0,X1,X2]:(('aTime'(X0,X1)&'aTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:aTime)
+fof(axiom164,axiom,(![X0,X1]:~('aTime'(X0,X1)&'aTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:aTime)
+fof(axiom165,axiom,(![X0]:~'aTime'(X0,X0))).
+% SubObjectPropertyOf(:aucSpace :definitionRelation)
+fof(axiom166,axiom,(![X0,X1]:('aucSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:aucSpace)
+fof(axiom167,axiom,(![X0,X1,X2]:(('aucSpace'(X0,X1)&'aucSpace'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:aucSpace)
+fof(axiom168,axiom,(![X0,X1]:~('aucSpace'(X0,X1)&'aucSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:aucSpace)
+fof(axiom169,axiom,(![X0]:~'aucSpace'(X0,X0))).
+% SubObjectPropertyOf(:avgTime :definitionRelation)
+fof(axiom170,axiom,(![X0,X1]:('avgTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:avgTime)
+fof(axiom171,axiom,(![X0,X1,X2]:(('avgTime'(X0,X1)&'avgTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:avgTime)
+fof(axiom172,axiom,(![X0,X1]:~('avgTime'(X0,X1)&'avgTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:avgTime)
+fof(axiom173,axiom,(![X0]:~'avgTime'(X0,X0))).
+% SubObjectPropertyOf(:bpSpace :definitionRelation)
+fof(axiom174,axiom,(![X0,X1]:('bpSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:bpSpace :Class)
+fof(axiom175,axiom,(![X0,X1]:('bpSpace'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:bpSpace :Bound)
+fof(axiom176,axiom,(![X0,X1]:('bpSpace'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:bpSpace)
+fof(axiom177,axiom,(![X0,X1,X2]:(('bpSpace'(X0,X1)&'bpSpace'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:bpSpace)
+fof(axiom178,axiom,(![X0,X1]:~('bpSpace'(X0,X1)&'bpSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:bpSpace)
+fof(axiom179,axiom,(![X0]:~'bpSpace'(X0,X0))).
+% SubObjectPropertyOf(:bqTime :definitionRelation)
+fof(axiom180,axiom,(![X0,X1]:('bqTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:bqTime :Class)
+fof(axiom181,axiom,(![X0,X1]:('bqTime'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:bqTime :Bound)
+fof(axiom182,axiom,(![X0,X1]:('bqTime'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:bqTime)
+fof(axiom183,axiom,(![X0,X1,X2]:(('bqTime'(X0,X1)&'bqTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:bqTime)
+fof(axiom184,axiom,(![X0,X1]:~('bqTime'(X0,X1)&'bqTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:bqTime)
+fof(axiom185,axiom,(![X0]:~'bqTime'(X0,X0))).
+% SubObjectPropertyOf(:cSize :definitionRelation)
+fof(axiom186,axiom,(![X0,X1]:('cSize'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:cSize)
+fof(axiom187,axiom,(![X0,X1,X2]:(('cSize'(X0,X1)&'cSize'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:cSize)
+fof(axiom188,axiom,(![X0,X1]:~('cSize'(X0,X1)&'cSize'(X1,X0)))).
+% IrreflexiveObjectProperty(:cSize)
+fof(axiom189,axiom,(![X0]:~'cSize'(X0,X0))).
+% SubObjectPropertyOf(:cTime :definitionRelation)
+fof(axiom190,axiom,(![X0,X1]:('cTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:cTime :Class)
+fof(axiom191,axiom,(![X0,X1]:('cTime'(X0,X1)=>'Class'(X0)))).
+% FunctionalObjectProperty(:cTime)
+fof(axiom192,axiom,(![X0,X1,X2]:(('cTime'(X0,X1)&'cTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:cTime)
+fof(axiom193,axiom,(![X0,X1]:~('cTime'(X0,X1)&'cTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:cTime)
+fof(axiom194,axiom,(![X0]:~'cTime'(X0,X0))).
+% SubObjectPropertyOf(:cc_bpCost :definitionRelation)
+fof(axiom195,axiom,(![X0,X1]:('cc_bpCost'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:classIsOnLevel :Class)
+fof(axiom196,axiom,(![X0,X1]:('classIsOnLevel'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:classIsOnLevel :LevelOfHierarchy)
+fof(axiom197,axiom,(![X0,X1]:('classIsOnLevel'(X0,X1)=>'LevelOfHierarchy'(X1)))).
+% ObjectPropertyDomain(:classIsReducibleTo_inRandPolyTime :Class)
+fof(axiom198,axiom,(![X0,X1]:('classIsReducibleTo_inRandPolyTime'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:classIsReducibleTo_inRandPolyTime :Class)
+fof(axiom199,axiom,(![X0,X1]:('classIsReducibleTo_inRandPolyTime'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:dComm :definitionRelation)
+fof(axiom200,axiom,(![X0,X1]:('dComm'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:dComm :Class)
+fof(axiom201,axiom,(![X0,X1]:('dComm'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:dComm :Bound)
+fof(axiom202,axiom,(![X0,X1]:('dComm'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:dComm)
+fof(axiom203,axiom,(![X0,X1,X2]:(('dComm'(X0,X1)&'dComm'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:dComm)
+fof(axiom204,axiom,(![X0,X1]:~('dComm'(X0,X1)&'dComm'(X1,X0)))).
+% IrreflexiveObjectProperty(:dComm)
+fof(axiom205,axiom,(![X0]:~'dComm'(X0,X0))).
+% SubObjectPropertyOf(:dLocalRounds :definitionRelation)
+fof(axiom206,axiom,(![X0,X1]:('dLocalRounds'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:dLocalRounds)
+fof(axiom207,axiom,(![X0,X1,X2]:(('dLocalRounds'(X0,X1)&'dLocalRounds'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:dLocalRounds)
+fof(axiom208,axiom,(![X0,X1]:~('dLocalRounds'(X0,X1)&'dLocalRounds'(X1,X0)))).
+% IrreflexiveObjectProperty(:dLocalRounds)
+fof(axiom209,axiom,(![X0]:~'dLocalRounds'(X0,X0))).
+% SubObjectPropertyOf(:dTimeInOut :definitionRelation)
+fof(axiom210,axiom,(![X0,X1]:('dTimeInOut'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% SubObjectPropertyOf(:eqTime :definitionRelation)
+fof(axiom211,axiom,(![X0,X1]:('eqTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:eqTime :Class)
+fof(axiom212,axiom,(![X0,X1]:('eqTime'(X0,X1)=>'Class'(X0)))).
+% FunctionalObjectProperty(:eqTime)
+fof(axiom213,axiom,(![X0,X1,X2]:(('eqTime'(X0,X1)&'eqTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:eqTime)
+fof(axiom214,axiom,(![X0,X1]:~('eqTime'(X0,X1)&'eqTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:eqTime)
+fof(axiom215,axiom,(![X0]:~'eqTime'(X0,X0))).
+% SubObjectPropertyOf(:extendsByAdvice_constant :extendsByAdvice)
+fof(axiom216,axiom,(![X0,X1]:('extendsByAdvice_constant'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% AsymmetricObjectProperty(:extendsByAdvice_constant)
+fof(axiom217,axiom,(![X0,X1]:~('extendsByAdvice_constant'(X0,X1)&'extendsByAdvice_constant'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByAdvice_constant)
+fof(axiom218,axiom,(![X0]:~'extendsByAdvice_constant'(X0,X0))).
+% SubObjectPropertyOf(:extendsByAdvice_mpolynomial :extendsByAdvice)
+fof(axiom219,axiom,(![X0,X1]:('extendsByAdvice_mpolynomial'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% FunctionalObjectProperty(:extendsByAdvice_mpolynomial)
+fof(axiom220,axiom,(![X0,X1,X2]:(('extendsByAdvice_mpolynomial'(X0,X1)&'extendsByAdvice_mpolynomial'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsByAdvice_mpolynomial)
+fof(axiom221,axiom,(![X0,X1]:~('extendsByAdvice_mpolynomial'(X0,X1)&'extendsByAdvice_mpolynomial'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByAdvice_mpolynomial)
+fof(axiom222,axiom,(![X0]:~'extendsByAdvice_mpolynomial'(X0,X0))).
+% SubObjectPropertyOf(:extendsByAdvice_polylogarithmic :extendsByAdvice)
+fof(axiom223,axiom,(![X0,X1]:('extendsByAdvice_polylogarithmic'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByAdvice_quantumPolynomial :extendsByAdvice)
+fof(axiom224,axiom,(![X0,X1]:('extendsByAdvice_quantumPolynomial'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% ObjectPropertyDomain(:extendsByAdvice_quantumPolynomial :Class)
+fof(axiom225,axiom,(![X0,X1]:('extendsByAdvice_quantumPolynomial'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:extendsByAdvice_quantumPolynomial :Class)
+fof(axiom226,axiom,(![X0,X1]:('extendsByAdvice_quantumPolynomial'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:extendsByAdvice_quantumPolynomial)
+fof(axiom227,axiom,(![X0,X1,X2]:(('extendsByAdvice_quantumPolynomial'(X0,X1)&'extendsByAdvice_quantumPolynomial'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsByAdvice_quantumPolynomial)
+fof(axiom228,axiom,(![X0,X1]:~('extendsByAdvice_quantumPolynomial'(X0,X1)&'extendsByAdvice_quantumPolynomial'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByAdvice_quantumPolynomial)
+fof(axiom229,axiom,(![X0]:~'extendsByAdvice_quantumPolynomial'(X0,X0))).
+% SubObjectPropertyOf(:extendsByAdvice_quantum_polynomial :extendsByAdvice)
+fof(axiom230,axiom,(![X0,X1]:('extendsByAdvice_quantum_polynomial'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByAdvice_randomizedPolynomial :extendsByAdvice)
+fof(axiom231,axiom,(![X0,X1]:('extendsByAdvice_randomizedPolynomial'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% ObjectPropertyDomain(:extendsByAdvice_randomizedPolynomial :Class)
+fof(axiom232,axiom,(![X0,X1]:('extendsByAdvice_randomizedPolynomial'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:extendsByAdvice_randomizedPolynomial :Class)
+fof(axiom233,axiom,(![X0,X1]:('extendsByAdvice_randomizedPolynomial'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:extendsByAdvice_randomizedPolynomial)
+fof(axiom234,axiom,(![X0,X1,X2]:(('extendsByAdvice_randomizedPolynomial'(X0,X1)&'extendsByAdvice_randomizedPolynomial'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsByAdvice_randomizedPolynomial)
+fof(axiom235,axiom,(![X0,X1]:~('extendsByAdvice_randomizedPolynomial'(X0,X1)&'extendsByAdvice_randomizedPolynomial'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByAdvice_randomizedPolynomial)
+fof(axiom236,axiom,(![X0]:~'extendsByAdvice_randomizedPolynomial'(X0,X0))).
+% SubObjectPropertyOf(:extendsByAdvice_subexponential :extendsByAdvice)
+fof(axiom237,axiom,(![X0,X1]:('extendsByAdvice_subexponential'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByAlternation :modifierRelation)
+fof(axiom238,axiom,(![X0,X1]:('extendsByAlternation'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:extendsByAlternation)
+fof(axiom239,axiom,(![X0,X1,X2]:(('extendsByAlternation'(X0,X1)&'extendsByAlternation'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsByAlternation)
+fof(axiom240,axiom,(![X0,X1]:~('extendsByAlternation'(X0,X1)&'extendsByAlternation'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByAlternation)
+fof(axiom241,axiom,(![X0]:~'extendsByAlternation'(X0,X0))).
+% SubObjectPropertyOf(:extendsByCTC :extends)
+fof(axiom242,axiom,(![X0,X1]:('extendsByCTC'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByModGates :extends)
+fof(axiom243,axiom,(![X0,X1]:('extendsByModGates'(X0,X1)=>'extends'(X0,X1)))).
+% ObjectPropertyDomain(:extendsByModGates :Class)
+fof(axiom244,axiom,(![X0,X1]:('extendsByModGates'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:extendsByModGates :Class)
+fof(axiom245,axiom,(![X0,X1]:('extendsByModGates'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:extendsByModGates)
+fof(axiom246,axiom,(![X0,X1]:~('extendsByModGates'(X0,X1)&'extendsByModGates'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByModGates)
+fof(axiom247,axiom,(![X0]:~'extendsByModGates'(X0,X0))).
+% SubObjectPropertyOf(:extendsByModmGate :extends)
+fof(axiom248,axiom,(![X0,X1]:('extendsByModmGate'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByMonoidAcceptance :modifierRelation)
+fof(axiom249,axiom,(![X0,X1]:('extendsByMonoidAcceptance'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByMultiProver :extends)
+fof(axiom250,axiom,(![X0,X1]:('extendsByMultiProver'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByPolylogRounds :extends)
+fof(axiom251,axiom,(![X0,X1]:('extendsByPolylogRounds'(X0,X1)=>'extends'(X0,X1)))).
+% ObjectPropertyDomain(:extendsByPolylogRounds :Class)
+fof(axiom252,axiom,(![X0,X1]:('extendsByPolylogRounds'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:extendsByPolylogRounds :Class)
+fof(axiom253,axiom,(![X0,X1]:('extendsByPolylogRounds'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:extendsByPolylogRounds)
+fof(axiom254,axiom,(![X0,X1]:~('extendsByPolylogRounds'(X0,X1)&'extendsByPolylogRounds'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByPolylogRounds)
+fof(axiom255,axiom,(![X0]:~'extendsByPolylogRounds'(X0,X0))).
+% SubObjectPropertyOf(:extendsByPostselection :extends)
+fof(axiom256,axiom,(![X0,X1]:('extendsByPostselection'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantum :extends)
+fof(axiom257,axiom,(![X0,X1]:('extendsByQuantum'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantumAdvice_logarithmic :extendsByAdvice)
+fof(axiom258,axiom,(![X0,X1]:('extendsByQuantumAdvice_logarithmic'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% ObjectPropertyDomain(:extendsByQuantumAdvice_logarithmic :Class)
+fof(axiom259,axiom,(![X0,X1]:('extendsByQuantumAdvice_logarithmic'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:extendsByQuantumAdvice_logarithmic :Class)
+fof(axiom260,axiom,(![X0,X1]:('extendsByQuantumAdvice_logarithmic'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:extendsByQuantumAdvice_logarithmic)
+fof(axiom261,axiom,(![X0,X1]:~('extendsByQuantumAdvice_logarithmic'(X0,X1)&'extendsByQuantumAdvice_logarithmic'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByQuantumAdvice_logarithmic)
+fof(axiom262,axiom,(![X0]:~'extendsByQuantumAdvice_logarithmic'(X0,X0))).
+% SubObjectPropertyOf(:extendsByQuantumAdvice_polynomial :extends)
+fof(axiom263,axiom,(![X0,X1]:('extendsByQuantumAdvice_polynomial'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantumAdvice_polynomial :extendsByAdvice)
+fof(axiom264,axiom,(![X0,X1]:('extendsByQuantumAdvice_polynomial'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantumAdvice_polynomial :extendsByAdvice_polynomial)
+fof(axiom265,axiom,(![X0,X1]:('extendsByQuantumAdvice_polynomial'(X0,X1)=>'extendsByAdvice_polynomial'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantumComputation :extends)
+fof(axiom266,axiom,(![X0,X1]:('extendsByQuantumComputation'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantumVerification :extends)
+fof(axiom267,axiom,(![X0,X1]:('extendsByQuantumVerification'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantumVerifier :extends)
+fof(axiom268,axiom,(![X0,X1]:('extendsByQuantumVerifier'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByQuantumness :extends)
+fof(axiom269,axiom,(![X0,X1]:('extendsByQuantumness'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByRandomAdvice_logarithmic :extendsByAdvice)
+fof(axiom270,axiom,(![X0,X1]:('extendsByRandomAdvice_logarithmic'(X0,X1)=>'extendsByAdvice'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByRandomnessDependentLogarithmicAdvice :extendsByAdvice_logarithmic)
+fof(axiom271,axiom,(![X0,X1]:('extendsByRandomnessDependentLogarithmicAdvice'(X0,X1)=>'extendsByAdvice_logarithmic'(X0,X1)))).
+% SubObjectPropertyOf(:extendsBySelectivity :extends)
+fof(axiom272,axiom,(![X0,X1]:('extendsBySelectivity'(X0,X1)=>'extends'(X0,X1)))).
+% FunctionalObjectProperty(:extendsBySelectivity)
+fof(axiom273,axiom,(![X0,X1,X2]:(('extendsBySelectivity'(X0,X1)&'extendsBySelectivity'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsBySelectivity)
+fof(axiom274,axiom,(![X0,X1]:~('extendsBySelectivity'(X0,X1)&'extendsBySelectivity'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsBySelectivity)
+fof(axiom275,axiom,(![X0]:~'extendsBySelectivity'(X0,X0))).
+% SubObjectPropertyOf(:extendsByTransitiveClosure :extends)
+fof(axiom276,axiom,(![X0,X1]:('extendsByTransitiveClosure'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsByUnambiguousNondeterminism :extends)
+fof(axiom277,axiom,(![X0,X1]:('extendsByUnambiguousNondeterminism'(X0,X1)=>'extends'(X0,X1)))).
+% ObjectPropertyDomain(:extendsByUnambiguousNondeterminism :Class)
+fof(axiom278,axiom,(![X0,X1]:('extendsByUnambiguousNondeterminism'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:extendsByUnambiguousNondeterminism :Class)
+fof(axiom279,axiom,(![X0,X1]:('extendsByUnambiguousNondeterminism'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:extendsByUnambiguousNondeterminism)
+fof(axiom280,axiom,(![X0,X1,X2]:(('extendsByUnambiguousNondeterminism'(X0,X1)&'extendsByUnambiguousNondeterminism'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsByUnambiguousNondeterminism)
+fof(axiom281,axiom,(![X0,X1]:~('extendsByUnambiguousNondeterminism'(X0,X1)&'extendsByUnambiguousNondeterminism'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByUnambiguousNondeterminism)
+fof(axiom282,axiom,(![X0]:~'extendsByUnambiguousNondeterminism'(X0,X0))).
+% SubObjectPropertyOf(:extendsByUnboundedProbability :extends)
+fof(axiom283,axiom,(![X0,X1]:('extendsByUnboundedProbability'(X0,X1)=>'extends'(X0,X1)))).
+% FunctionalObjectProperty(:extendsByUnboundedProbability)
+fof(axiom284,axiom,(![X0,X1,X2]:(('extendsByUnboundedProbability'(X0,X1)&'extendsByUnboundedProbability'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsByUnboundedProbability)
+fof(axiom285,axiom,(![X0,X1]:~('extendsByUnboundedProbability'(X0,X1)&'extendsByUnboundedProbability'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByUnboundedProbability)
+fof(axiom286,axiom,(![X0]:~'extendsByUnboundedProbability'(X0,X0))).
+% SubObjectPropertyOf(:extendsByUntrustedAdvice :extends)
+fof(axiom287,axiom,(![X0,X1]:('extendsByUntrustedAdvice'(X0,X1)=>'extends'(X0,X1)))).
+% FunctionalObjectProperty(:extendsByUntrustedAdvice)
+fof(axiom288,axiom,(![X0,X1,X2]:(('extendsByUntrustedAdvice'(X0,X1)&'extendsByUntrustedAdvice'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsByUntrustedAdvice)
+fof(axiom289,axiom,(![X0,X1]:~('extendsByUntrustedAdvice'(X0,X1)&'extendsByUntrustedAdvice'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsByUntrustedAdvice)
+fof(axiom290,axiom,(![X0]:~'extendsByUntrustedAdvice'(X0,X0))).
+% SubObjectPropertyOf(:extendsByZeroError :extends)
+fof(axiom291,axiom,(![X0,X1]:('extendsByZeroError'(X0,X1)=>'extends'(X0,X1)))).
+% SubObjectPropertyOf(:extendsWithCTC :extends)
+fof(axiom292,axiom,(![X0,X1]:('extendsWithCTC'(X0,X1)=>'extends'(X0,X1)))).
+% FunctionalObjectProperty(:extendsWithCTC)
+fof(axiom293,axiom,(![X0,X1,X2]:(('extendsWithCTC'(X0,X1)&'extendsWithCTC'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:extendsWithCTC)
+fof(axiom294,axiom,(![X0,X1]:~('extendsWithCTC'(X0,X1)&'extendsWithCTC'(X1,X0)))).
+% IrreflexiveObjectProperty(:extendsWithCTC)
+fof(axiom295,axiom,(![X0]:~'extendsWithCTC'(X0,X0))).
+% SubObjectPropertyOf(:fertTime :definitionRelation)
+fof(axiom296,axiom,(![X0,X1]:('fertTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% SubObjectPropertyOf(:fptTime :definitionRelation)
+fof(axiom297,axiom,(![X0,X1]:('fptTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:hasAcceptanceMonoid :Class)
+fof(axiom298,axiom,(![X0,X1]:('hasAcceptanceMonoid'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasAcceptanceMonoid :AbstractEntity)
+fof(axiom299,axiom,(![X0,X1]:('hasAcceptanceMonoid'(X0,X1)=>'AbstractEntity'(X1)))).
+% AsymmetricObjectProperty(:hasAcceptanceMonoid)
+fof(axiom300,axiom,(![X0,X1]:~('hasAcceptanceMonoid'(X0,X1)&'hasAcceptanceMonoid'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasAcceptanceMonoid)
+fof(axiom301,axiom,(![X0]:~'hasAcceptanceMonoid'(X0,X0))).
+% SubObjectPropertyOf(:hasCatalyticSpaceBound :AbstractRelation)
+fof(axiom302,axiom,(![X0,X1]:('hasCatalyticSpaceBound'(X0,X1)=>'AbstractRelation'(X0,X1)))).
+% ObjectPropertyDomain(:hasCatalyticSpaceBound :AbstractEntity)
+fof(axiom303,axiom,(![X0,X1]:('hasCatalyticSpaceBound'(X0,X1)=>'AbstractEntity'(X0)))).
+% ObjectPropertyRange(:hasCatalyticSpaceBound :Bound)
+fof(axiom304,axiom,(![X0,X1]:('hasCatalyticSpaceBound'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:hasCatalyticSpaceBound)
+fof(axiom305,axiom,(![X0,X1,X2]:(('hasCatalyticSpaceBound'(X0,X1)&'hasCatalyticSpaceBound'(X0,X2))=>(X1=X2)))).
+% ObjectPropertyDomain(:hasCheckClass :Class)
+fof(axiom306,axiom,(![X0,X1]:('hasCheckClass'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasCheckClass :Class)
+fof(axiom307,axiom,(![X0,X1]:('hasCheckClass'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:hasCheckClass)
+fof(axiom308,axiom,(![X0,X1]:~('hasCheckClass'(X0,X1)&'hasCheckClass'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasCheckClass)
+fof(axiom309,axiom,(![X0]:~'hasCheckClass'(X0,X0))).
+% ObjectPropertyDomain(:hasCircuitLowerBound ObjectUnionOf(:Problem :Class))
+fof(axiom310,axiom,(![X0,X1]:('hasCircuitLowerBound'(X0,X1)=>('Problem'(X0)|'Class'(X0))))).
+% ObjectPropertyRange(:hasCircuitLowerBound :Bound)
+fof(axiom311,axiom,(![X0,X1]:('hasCircuitLowerBound'(X0,X1)=>'Bound'(X1)))).
+% SubObjectPropertyOf(:hasDifferentOracleMechanism :modifierRelation)
+fof(axiom312,axiom,(![X0,X1]:('hasDifferentOracleMechanism'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:hasEquivalentMeasure :Class)
+fof(axiom313,axiom,(![X0,X1]:('hasEquivalentMeasure'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasEquivalentMeasure :AbstractEntity)
+fof(axiom314,axiom,(![X0,X1]:('hasEquivalentMeasure'(X0,X1)=>'AbstractEntity'(X1)))).
+% ObjectPropertyDomain(:hasGuessBound :Class)
+fof(axiom315,axiom,(![X0,X1]:('hasGuessBound'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasGuessBound :Bound)
+fof(axiom316,axiom,(![X0,X1]:('hasGuessBound'(X0,X1)=>'Bound'(X1)))).
+% AsymmetricObjectProperty(:hasGuessBound)
+fof(axiom317,axiom,(![X0,X1]:~('hasGuessBound'(X0,X1)&'hasGuessBound'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasGuessBound)
+fof(axiom318,axiom,(![X0]:~'hasGuessBound'(X0,X0))).
+% ObjectPropertyDomain(:hasModulus :Class)
+fof(axiom319,axiom,(![X0,X1]:('hasModulus'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasModulus :AbstractEntity)
+fof(axiom320,axiom,(![X0,X1]:('hasModulus'(X0,X1)=>'AbstractEntity'(X1)))).
+% AsymmetricObjectProperty(:hasModulus)
+fof(axiom321,axiom,(![X0,X1]:~('hasModulus'(X0,X1)&'hasModulus'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasModulus)
+fof(axiom322,axiom,(![X0]:~'hasModulus'(X0,X0))).
+% SubObjectPropertyOf(:hasOBDDSize :definitionRelation)
+fof(axiom323,axiom,(![X0,X1]:('hasOBDDSize'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:hasOrder :AbstractEntity)
+fof(axiom324,axiom,(![X0,X1]:('hasOrder'(X0,X1)=>'AbstractEntity'(X0)))).
+% ObjectPropertyRange(:hasOrder :AbstractEntity)
+fof(axiom325,axiom,(![X0,X1]:('hasOrder'(X0,X1)=>'AbstractEntity'(X1)))).
+% AsymmetricObjectProperty(:hasOrder)
+fof(axiom326,axiom,(![X0,X1]:~('hasOrder'(X0,X1)&'hasOrder'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasOrder)
+fof(axiom327,axiom,(![X0]:~'hasOrder'(X0,X0))).
+% ObjectPropertyDomain(:hasOutputSizeBound :Class)
+fof(axiom328,axiom,(![X0,X1]:('hasOutputSizeBound'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasOutputSizeBound :Bound)
+fof(axiom329,axiom,(![X0,X1]:('hasOutputSizeBound'(X0,X1)=>'Bound'(X1)))).
+% ObjectPropertyDomain(:hasPowerClass :Class)
+fof(axiom330,axiom,(![X0,X1]:('hasPowerClass'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasPowerClass :Class)
+fof(axiom331,axiom,(![X0,X1]:('hasPowerClass'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:hasPowerClass)
+fof(axiom332,axiom,(![X0,X1,X2]:(('hasPowerClass'(X0,X1)&'hasPowerClass'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:hasPowerClass)
+fof(axiom333,axiom,(![X0,X1]:~('hasPowerClass'(X0,X1)&'hasPowerClass'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasPowerClass)
+fof(axiom334,axiom,(![X0]:~'hasPowerClass'(X0,X0))).
+% SubObjectPropertyOf(:hasPower_logQueries :hasPower)
+fof(axiom335,axiom,(![X0,X1]:('hasPower_logQueries'(X0,X1)=>'hasPower'(X0,X1)))).
+% ObjectPropertyDomain(:hasPower_logQueries :Class)
+fof(axiom336,axiom,(![X0,X1]:('hasPower_logQueries'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasPower_logQueries :Problem)
+fof(axiom337,axiom,(![X0,X1]:('hasPower_logQueries'(X0,X1)=>'Problem'(X1)))).
+% FunctionalObjectProperty(:hasPower_logQueries)
+fof(axiom338,axiom,(![X0,X1,X2]:(('hasPower_logQueries'(X0,X1)&'hasPower_logQueries'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:hasPower_logQueries)
+fof(axiom339,axiom,(![X0,X1]:~('hasPower_logQueries'(X0,X1)&'hasPower_logQueries'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasPower_logQueries)
+fof(axiom340,axiom,(![X0]:~'hasPower_logQueries'(X0,X0))).
+% SubObjectPropertyOf(:hasQueryBound :definitionRelation)
+fof(axiom341,axiom,(![X0,X1]:('hasQueryBound'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:hasQueryBound :Class)
+fof(axiom342,axiom,(![X0,X1]:('hasQueryBound'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyDomain(:hasQueryBound :Class.Relative)
+fof(axiom343,axiom,(![X0,X1]:('hasQueryBound'(X0,X1)=>'Class.Relative'(X0)))).
+% ObjectPropertyRange(:hasQueryBound :Bound)
+fof(axiom344,axiom,(![X0,X1]:('hasQueryBound'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:hasQueryBound)
+fof(axiom345,axiom,(![X0,X1,X2]:(('hasQueryBound'(X0,X1)&'hasQueryBound'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:hasQueryBound)
+fof(axiom346,axiom,(![X0,X1]:~('hasQueryBound'(X0,X1)&'hasQueryBound'(X1,X0)))).
+% IrreflexiveObjectProperty(:hasQueryBound)
+fof(axiom347,axiom,(![X0]:~'hasQueryBound'(X0,X0))).
+% ObjectPropertyDomain(:hasSamePMeasureAs :Class)
+fof(axiom348,axiom,(![X0,X1]:('hasSamePMeasureAs'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:hasSamePMeasureAs :Class)
+fof(axiom349,axiom,(![X0,X1]:('hasSamePMeasureAs'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:hasValiantComplexityBound :definitionRelation)
+fof(axiom350,axiom,(![X0,X1]:('hasValiantComplexityBound'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% SubObjectPropertyOf(:hasWorkSpaceBound :AbstractRelation)
+fof(axiom351,axiom,(![X0,X1]:('hasWorkSpaceBound'(X0,X1)=>'AbstractRelation'(X0,X1)))).
+% ObjectPropertyDomain(:hasWorkSpaceBound :AbstractEntity)
+fof(axiom352,axiom,(![X0,X1]:('hasWorkSpaceBound'(X0,X1)=>'AbstractEntity'(X0)))).
+% ObjectPropertyRange(:hasWorkSpaceBound :Bound)
+fof(axiom353,axiom,(![X0,X1]:('hasWorkSpaceBound'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:hasWorkSpaceBound)
+fof(axiom354,axiom,(![X0,X1,X2]:(('hasWorkSpaceBound'(X0,X1)&'hasWorkSpaceBound'(X0,X2))=>(X1=X2)))).
+% SubObjectPropertyOf(:heurBpTime :definitionRelation)
+fof(axiom355,axiom,(![X0,X1]:('heurBpTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:heurBpTime :Class)
+fof(axiom356,axiom,(![X0,X1]:('heurBpTime'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:heurBpTime :Bound)
+fof(axiom357,axiom,(![X0,X1]:('heurBpTime'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:heurBpTime)
+fof(axiom358,axiom,(![X0,X1,X2]:(('heurBpTime'(X0,X1)&'heurBpTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:heurBpTime)
+fof(axiom359,axiom,(![X0,X1]:~('heurBpTime'(X0,X1)&'heurBpTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:heurBpTime)
+fof(axiom360,axiom,(![X0]:~'heurBpTime'(X0,X0))).
+% SubObjectPropertyOf(:isAlternatingVersionOf :modifierRelation)
+fof(axiom361,axiom,(![X0,X1]:('isAlternatingVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isAlternatingVersionOf :Class)
+fof(axiom362,axiom,(![X0,X1]:('isAlternatingVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isAlternatingVersionOf :Class)
+fof(axiom363,axiom,(![X0,X1]:('isAlternatingVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isAlternatingVersionOf)
+fof(axiom364,axiom,(![X0,X1]:~('isAlternatingVersionOf'(X0,X1)&'isAlternatingVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isAlternatingVersionOf)
+fof(axiom365,axiom,(![X0]:~'isAlternatingVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isAmplifiableVersionOf :modifierRelation)
+fof(axiom366,axiom,(![X0,X1]:('isAmplifiableVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isAnalogOf :Class)
+fof(axiom367,axiom,(![X0,X1]:('isAnalogOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isAnalogOf :Class)
+fof(axiom368,axiom,(![X0,X1]:('isAnalogOf'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isAverageCaseVersionOf :modifierRelation)
+fof(axiom369,axiom,(![X0,X1]:('isAverageCaseVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isAverageCaseVersionOf)
+fof(axiom370,axiom,(![X0,X1,X2]:(('isAverageCaseVersionOf'(X0,X1)&'isAverageCaseVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isAverageCaseVersionOf)
+fof(axiom371,axiom,(![X0,X1]:~('isAverageCaseVersionOf'(X0,X1)&'isAverageCaseVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isAverageCaseVersionOf)
+fof(axiom372,axiom,(![X0]:~'isAverageCaseVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isBinaryRestrictionOf :modifierRelation)
+fof(axiom373,axiom,(![X0,X1]:('isBinaryRestrictionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isCircuitVersionOf :modifierRelation)
+fof(axiom374,axiom,(![X0,X1]:('isCircuitVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isCircuitVersionOf :Class)
+fof(axiom375,axiom,(![X0,X1]:('isCircuitVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isCircuitVersionOf :Class)
+fof(axiom376,axiom,(![X0,X1]:('isCircuitVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isCircuitVersionOf)
+fof(axiom377,axiom,(![X0,X1]:~('isCircuitVersionOf'(X0,X1)&'isCircuitVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isCircuitVersionOf)
+fof(axiom378,axiom,(![X0]:~'isCircuitVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isClosureOfUnderLReductions :modifierRelation)
+fof(axiom379,axiom,(![X0,X1]:('isClosureOfUnderLReductions'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isClosureOfUnderPTASReductions :Class)
+fof(axiom380,axiom,(![X0,X1]:('isClosureOfUnderPTASReductions'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isClosureOfUnderPTASReductions :Class)
+fof(axiom381,axiom,(![X0,X1]:('isClosureOfUnderPTASReductions'(X0,X1)=>'Class'(X1)))).
+% ObjectPropertyDomain(:isClosureOfUnderPolyTimeReductions :Class)
+fof(axiom382,axiom,(![X0,X1]:('isClosureOfUnderPolyTimeReductions'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isClosureOfUnderPolyTimeReductions :Class)
+fof(axiom383,axiom,(![X0,X1]:('isClosureOfUnderPolyTimeReductions'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isClosureOfUnderPolyTimeReductions)
+fof(axiom384,axiom,(![X0,X1]:~('isClosureOfUnderPolyTimeReductions'(X0,X1)&'isClosureOfUnderPolyTimeReductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isClosureOfUnderPolyTimeReductions)
+fof(axiom385,axiom,(![X0]:~'isClosureOfUnderPolyTimeReductions'(X0,X0))).
+% ObjectPropertyDomain(:isClosureOf_wrtPTimeOneToOneReductions :Class)
+fof(axiom386,axiom,(![X0,X1]:('isClosureOf_wrtPTimeOneToOneReductions'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isClosureOf_wrtPTimeOneToOneReductions :Class)
+fof(axiom387,axiom,(![X0,X1]:('isClosureOf_wrtPTimeOneToOneReductions'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isClosureOf_wrtPTimeOneToOneReductions)
+fof(axiom388,axiom,(![X0,X1]:~('isClosureOf_wrtPTimeOneToOneReductions'(X0,X1)&'isClosureOf_wrtPTimeOneToOneReductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isClosureOf_wrtPTimeOneToOneReductions)
+fof(axiom389,axiom,(![X0]:~'isClosureOf_wrtPTimeOneToOneReductions'(X0,X0))).
+% SubObjectPropertyOf(:isClosureOf_wrtPolyTimeReductions :modifierRelation)
+fof(axiom390,axiom,(![X0,X1]:('isClosureOf_wrtPolyTimeReductions'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isClosureUnderPolyManyOneReductionsOf :Class)
+fof(axiom391,axiom,(![X0,X1]:('isClosureUnderPolyManyOneReductionsOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isClosureUnderPolyManyOneReductionsOf :Class)
+fof(axiom392,axiom,(![X0,X1]:('isClosureUnderPolyManyOneReductionsOf'(X0,X1)=>'Class'(X1)))).
+% ObjectPropertyDomain(:isComplementOf :Problem)
+fof(axiom393,axiom,(![X0,X1]:('isComplementOf'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isComplementOf :Problem)
+fof(axiom394,axiom,(![X0,X1]:('isComplementOf'(X0,X1)=>'Problem'(X1)))).
+% SymmetricObjectProperty(:isComplementOf)
+fof(axiom395,axiom,(![X0,X1]:('isComplementOf'(X0,X1)=>'isComplementOf'(X1,X0)))).
+% SubObjectPropertyOf(:isComputationalVersionOf :modifierRelation)
+fof(axiom396,axiom,(![X0,X1]:('isComputationalVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isComputationalVersionOf)
+fof(axiom397,axiom,(![X0,X1]:~('isComputationalVersionOf'(X0,X1)&'isComputationalVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isComputationalVersionOf)
+fof(axiom398,axiom,(![X0]:~'isComputationalVersionOf'(X0,X0))).
+% ObjectPropertyDomain(:isContinuousAnalogOf :Class)
+fof(axiom399,axiom,(![X0,X1]:('isContinuousAnalogOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isContinuousAnalogOf :Class)
+fof(axiom400,axiom,(![X0,X1]:('isContinuousAnalogOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isContinuousAnalogOf)
+fof(axiom401,axiom,(![X0,X1]:~('isContinuousAnalogOf'(X0,X1)&'isContinuousAnalogOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isContinuousAnalogOf)
+fof(axiom402,axiom,(![X0]:~'isContinuousAnalogOf'(X0,X0))).
+% SubObjectPropertyOf(:isCountingVersionOf :modifierRelation)
+fof(axiom403,axiom,(![X0,X1]:('isCountingVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isCountingVersionOf :Class)
+fof(axiom404,axiom,(![X0,X1]:('isCountingVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isCountingVersionOf :Class)
+fof(axiom405,axiom,(![X0,X1]:('isCountingVersionOf'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:isCountingVersionOf)
+fof(axiom406,axiom,(![X0,X1,X2]:(('isCountingVersionOf'(X0,X1)&'isCountingVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isCountingVersionOf)
+fof(axiom407,axiom,(![X0,X1]:~('isCountingVersionOf'(X0,X1)&'isCountingVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isCountingVersionOf)
+fof(axiom408,axiom,(![X0]:~'isCountingVersionOf'(X0,X0))).
+% ObjectPropertyDomain(:isDecisionVersionOf :Problem)
+fof(axiom409,axiom,(![X0,X1]:('isDecisionVersionOf'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isDecisionVersionOf :Problem)
+fof(axiom410,axiom,(![X0,X1]:('isDecisionVersionOf'(X0,X1)=>'Problem'(X1)))).
+% AsymmetricObjectProperty(:isDecisionVersionOf)
+fof(axiom411,axiom,(![X0,X1]:~('isDecisionVersionOf'(X0,X1)&'isDecisionVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isDecisionVersionOf)
+fof(axiom412,axiom,(![X0]:~'isDecisionVersionOf'(X0,X0))).
+% ObjectPropertyDomain(:isDefinedByCatalyticSpace :Class)
+fof(axiom413,axiom,(![X0,X1]:('isDefinedByCatalyticSpace'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isDefinedByCatalyticSpace :AbstractEntity)
+fof(axiom414,axiom,(![X0,X1]:('isDefinedByCatalyticSpace'(X0,X1)=>'AbstractEntity'(X1)))).
+% AsymmetricObjectProperty(:isDefinedByCatalyticSpace)
+fof(axiom415,axiom,(![X0,X1]:~('isDefinedByCatalyticSpace'(X0,X1)&'isDefinedByCatalyticSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:isDefinedByCatalyticSpace)
+fof(axiom416,axiom,(![X0]:~'isDefinedByCatalyticSpace'(X0,X0))).
+% ObjectPropertyDomain(:isDefinedByFPReducibilityTo :Class)
+fof(axiom417,axiom,(![X0,X1]:('isDefinedByFPReducibilityTo'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isDefinedByFPReducibilityTo :Problem)
+fof(axiom418,axiom,(![X0,X1]:('isDefinedByFPReducibilityTo'(X0,X1)=>'Problem'(X1)))).
+% SubObjectPropertyOf(:isDefinedByIteratedQuantifiers :definitionRelation)
+fof(axiom419,axiom,(![X0,X1]:('isDefinedByIteratedQuantifiers'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isDeterministicVersionOf :modifierRelation)
+fof(axiom420,axiom,(![X0,X1]:('isDeterministicVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isDeterministicVersionOf :Class)
+fof(axiom421,axiom,(![X0,X1]:('isDeterministicVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isDeterministicVersionOf :Class)
+fof(axiom422,axiom,(![X0,X1]:('isDeterministicVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isDeterministicVersionOf)
+fof(axiom423,axiom,(![X0,X1]:~('isDeterministicVersionOf'(X0,X1)&'isDeterministicVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isDeterministicVersionOf)
+fof(axiom424,axiom,(![X0]:~'isDeterministicVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isDifferenceVersionOf :modifierRelation)
+fof(axiom425,axiom,(![X0,X1]:('isDifferenceVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isDifferenceVersionOf :FunctionClass)
+fof(axiom426,axiom,(![X0,X1]:('isDifferenceVersionOf'(X0,X1)=>'FunctionClass'(X0)))).
+% ObjectPropertyRange(:isDifferenceVersionOf :FunctionClass)
+fof(axiom427,axiom,(![X0,X1]:('isDifferenceVersionOf'(X0,X1)=>'FunctionClass'(X1)))).
+% SubObjectPropertyOf(:isDirectedVersionOf :modifierRelation)
+fof(axiom428,axiom,(![X0,X1]:('isDirectedVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isEquivalentTo_inLinearTime :isReducibleTo_inLinearTime)
+fof(axiom429,axiom,(![X0,X1]:('isEquivalentTo_inLinearTime'(X0,X1)=>'isReducibleTo_inLinearTime'(X0,X1)))).
+% ObjectPropertyDomain(:isEquivalentTo_inLinearTime :Problem)
+fof(axiom430,axiom,(![X0,X1]:('isEquivalentTo_inLinearTime'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isEquivalentTo_inLinearTime :Problem)
+fof(axiom431,axiom,(![X0,X1]:('isEquivalentTo_inLinearTime'(X0,X1)=>'Problem'(X1)))).
+% SymmetricObjectProperty(:isEquivalentTo_inLinearTime)
+fof(axiom432,axiom,(![X0,X1]:('isEquivalentTo_inLinearTime'(X0,X1)=>'isEquivalentTo_inLinearTime'(X1,X0)))).
+% TransitiveObjectProperty(:isEquivalentTo_inLinearTime)
+fof(axiom433,axiom,(![X0,X1,X2]:(('isEquivalentTo_inLinearTime'(X0,X1)&'isEquivalentTo_inLinearTime'(X1,X2))=>'isEquivalentTo_inLinearTime'(X0,X2)))).
+% SubObjectPropertyOf(:isExactCountingVersionOf :modifierRelation)
+fof(axiom434,axiom,(![X0,X1]:('isExactCountingVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isExactCountingVersionOf)
+fof(axiom435,axiom,(![X0,X1,X2]:(('isExactCountingVersionOf'(X0,X1)&'isExactCountingVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isExactCountingVersionOf)
+fof(axiom436,axiom,(![X0,X1]:~('isExactCountingVersionOf'(X0,X1)&'isExactCountingVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isExactCountingVersionOf)
+fof(axiom437,axiom,(![X0]:~'isExactCountingVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isExponentialTimeVersionOf :modifierRelation)
+fof(axiom438,axiom,(![X0,X1]:('isExponentialTimeVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isExponentialTimeVersionOf)
+fof(axiom439,axiom,(![X0,X1]:~('isExponentialTimeVersionOf'(X0,X1)&'isExponentialTimeVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isExponentialTimeVersionOf)
+fof(axiom440,axiom,(![X0]:~'isExponentialTimeVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isFewWitnessVersionOf :modifierRelation)
+fof(axiom441,axiom,(![X0,X1]:('isFewWitnessVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isFewWitnessVersionOf :Class)
+fof(axiom442,axiom,(![X0,X1]:('isFewWitnessVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isFewWitnessVersionOf :Class)
+fof(axiom443,axiom,(![X0,X1]:('isFewWitnessVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isFewWitnessVersionOf)
+fof(axiom444,axiom,(![X0,X1]:~('isFewWitnessVersionOf'(X0,X1)&'isFewWitnessVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isFewWitnessVersionOf)
+fof(axiom445,axiom,(![X0]:~'isFewWitnessVersionOf'(X0,X0))).
+% ObjectPropertyDomain(:isFunctionProblemOf :Problem)
+fof(axiom446,axiom,(![X0,X1]:('isFunctionProblemOf'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isFunctionProblemOf :Problem)
+fof(axiom447,axiom,(![X0,X1]:('isFunctionProblemOf'(X0,X1)=>'Problem'(X1)))).
+% AsymmetricObjectProperty(:isFunctionProblemOf)
+fof(axiom448,axiom,(![X0,X1]:~('isFunctionProblemOf'(X0,X1)&'isFunctionProblemOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isFunctionProblemOf)
+fof(axiom449,axiom,(![X0]:~'isFunctionProblemOf'(X0,X0))).
+% ObjectPropertyDomain(:isFunctionVersionProblemOf :Problem)
+fof(axiom450,axiom,(![X0,X1]:('isFunctionVersionProblemOf'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isFunctionVersionProblemOf :Problem)
+fof(axiom451,axiom,(![X0,X1]:('isFunctionVersionProblemOf'(X0,X1)=>'Problem'(X1)))).
+% FunctionalObjectProperty(:isFunctionVersionProblemOf)
+fof(axiom452,axiom,(![X0,X1,X2]:(('isFunctionVersionProblemOf'(X0,X1)&'isFunctionVersionProblemOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isFunctionVersionProblemOf)
+fof(axiom453,axiom,(![X0,X1]:~('isFunctionVersionProblemOf'(X0,X1)&'isFunctionVersionProblemOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isFunctionVersionProblemOf)
+fof(axiom454,axiom,(![X0]:~'isFunctionVersionProblemOf'(X0,X0))).
+% SubObjectPropertyOf(:isGapVersionOf :modifierRelation)
+fof(axiom455,axiom,(![X0,X1]:('isGapVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isGapVersionOf :Class)
+fof(axiom456,axiom,(![X0,X1]:('isGapVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isGapVersionOf :Class)
+fof(axiom457,axiom,(![X0,X1]:('isGapVersionOf'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:isGapVersionOf)
+fof(axiom458,axiom,(![X0,X1,X2]:(('isGapVersionOf'(X0,X1)&'isGapVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isGapVersionOf)
+fof(axiom459,axiom,(![X0,X1]:~('isGapVersionOf'(X0,X1)&'isGapVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isGapVersionOf)
+fof(axiom460,axiom,(![X0]:~'isGapVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isHardFor_wrtAC0Reductions :isHardFor)
+fof(axiom461,axiom,(![X0,X1]:('isHardFor_wrtAC0Reductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% ObjectPropertyDomain(:isHardFor_wrtAC0Reductions :Problem)
+fof(axiom462,axiom,(![X0,X1]:('isHardFor_wrtAC0Reductions'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isHardFor_wrtAC0Reductions :Class)
+fof(axiom463,axiom,(![X0,X1]:('isHardFor_wrtAC0Reductions'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isHardFor_wrtAC0Reductions)
+fof(axiom464,axiom,(![X0,X1]:~('isHardFor_wrtAC0Reductions'(X0,X1)&'isHardFor_wrtAC0Reductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor_wrtAC0Reductions)
+fof(axiom465,axiom,(![X0]:~'isHardFor_wrtAC0Reductions'(X0,X0))).
+% SubObjectPropertyOf(:isHardFor_wrtElementaryReductions :isHardFor)
+fof(axiom466,axiom,(![X0,X1]:('isHardFor_wrtElementaryReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtFOReductions :isHardFor)
+fof(axiom467,axiom,(![X0,X1]:('isHardFor_wrtFOReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtFPReductions :isHardFor)
+fof(axiom468,axiom,(![X0,X1]:('isHardFor_wrtFPReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% AsymmetricObjectProperty(:isHardFor_wrtFPReductions)
+fof(axiom469,axiom,(![X0,X1]:~('isHardFor_wrtFPReductions'(X0,X1)&'isHardFor_wrtFPReductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor_wrtFPReductions)
+fof(axiom470,axiom,(![X0]:~'isHardFor_wrtFPReductions'(X0,X0))).
+% SubObjectPropertyOf(:isHardFor_wrtFpParsimoniousReductions :isHardFor)
+fof(axiom471,axiom,(![X0,X1]:('isHardFor_wrtFpParsimoniousReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtFpTuringReductions :isHardFor)
+fof(axiom472,axiom,(![X0,X1]:('isHardFor_wrtFpTuringReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtFptReductions :isHardFor)
+fof(axiom473,axiom,(![X0,X1]:('isHardFor_wrtFptReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% AsymmetricObjectProperty(:isHardFor_wrtFptReductions)
+fof(axiom474,axiom,(![X0,X1]:~('isHardFor_wrtFptReductions'(X0,X1)&'isHardFor_wrtFptReductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor_wrtFptReductions)
+fof(axiom475,axiom,(![X0]:~'isHardFor_wrtFptReductions'(X0,X0))).
+% SubObjectPropertyOf(:isHardFor_wrtManyOneReductions :isHardFor)
+fof(axiom476,axiom,(![X0,X1]:('isHardFor_wrtManyOneReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtManyOneReductions :isHardFor_wrtTuringReductions)
+fof(axiom477,axiom,(![X0,X1]:('isHardFor_wrtManyOneReductions'(X0,X1)=>'isHardFor_wrtTuringReductions'(X0,X1)))).
+% ObjectPropertyDomain(:isHardFor_wrtManyOneReductions :Problem)
+fof(axiom478,axiom,(![X0,X1]:('isHardFor_wrtManyOneReductions'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isHardFor_wrtManyOneReductions :Class)
+fof(axiom479,axiom,(![X0,X1]:('isHardFor_wrtManyOneReductions'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtPolyTimeTruthTableReductions :isHardFor_wrtPolyTimeTuringReductions)
+fof(axiom480,axiom,(![X0,X1]:('isHardFor_wrtPolyTimeTruthTableReductions'(X0,X1)=>'isHardFor_wrtPolyTimeTuringReductions'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtPolyTimeTuringReductions :isHardFor_wrtPolyTimeReductions)
+fof(axiom481,axiom,(![X0,X1]:('isHardFor_wrtPolyTimeTuringReductions'(X0,X1)=>'isHardFor_wrtPolyTimeReductions'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtPrimRecReductions :isHardFor)
+fof(axiom482,axiom,(![X0,X1]:('isHardFor_wrtPrimRecReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% AsymmetricObjectProperty(:isHardFor_wrtPrimRecReductions)
+fof(axiom483,axiom,(![X0,X1]:~('isHardFor_wrtPrimRecReductions'(X0,X1)&'isHardFor_wrtPrimRecReductions'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor_wrtPrimRecReductions)
+fof(axiom484,axiom,(![X0]:~'isHardFor_wrtPrimRecReductions'(X0,X0))).
+% SubObjectPropertyOf(:isHardFor_wrtQpProjections :isHardFor)
+fof(axiom485,axiom,(![X0,X1]:('isHardFor_wrtQpProjections'(X0,X1)=>'isHardFor'(X0,X1)))).
+% ObjectPropertyDomain(:isHardFor_wrtQpProjections :Problem)
+fof(axiom486,axiom,(![X0,X1]:('isHardFor_wrtQpProjections'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isHardFor_wrtQpProjections :Class)
+fof(axiom487,axiom,(![X0,X1]:('isHardFor_wrtQpProjections'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isHardFor_wrtQpProjections)
+fof(axiom488,axiom,(![X0,X1]:~('isHardFor_wrtQpProjections'(X0,X1)&'isHardFor_wrtQpProjections'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHardFor_wrtQpProjections)
+fof(axiom489,axiom,(![X0]:~'isHardFor_wrtQpProjections'(X0,X0))).
+% SubObjectPropertyOf(:isHardFor_wrtStrongNDTuringReductions :isHardFor)
+fof(axiom490,axiom,(![X0,X1]:('isHardFor_wrtStrongNDTuringReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% SubObjectPropertyOf(:isHardFor_wrtTuringReductions :isHardFor)
+fof(axiom491,axiom,(![X0,X1]:('isHardFor_wrtTuringReductions'(X0,X1)=>'isHardFor'(X0,X1)))).
+% ObjectPropertyDomain(:isHardFor_wrtTuringReductions :Problem)
+fof(axiom492,axiom,(![X0,X1]:('isHardFor_wrtTuringReductions'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isHardFor_wrtTuringReductions :Class)
+fof(axiom493,axiom,(![X0,X1]:('isHardFor_wrtTuringReductions'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isHeuristicVersionOf :modifierRelation)
+fof(axiom494,axiom,(![X0,X1]:('isHeuristicVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isHeuristicVersionOf)
+fof(axiom495,axiom,(![X0,X1,X2]:(('isHeuristicVersionOf'(X0,X1)&'isHeuristicVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isHeuristicVersionOf)
+fof(axiom496,axiom,(![X0,X1]:~('isHeuristicVersionOf'(X0,X1)&'isHeuristicVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isHeuristicVersionOf)
+fof(axiom497,axiom,(![X0]:~'isHeuristicVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isInputObliviousVersionOf :modifierRelation)
+fof(axiom498,axiom,(![X0,X1]:('isInputObliviousVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isInputObliviousVersionOf)
+fof(axiom499,axiom,(![X0,X1]:~('isInputObliviousVersionOf'(X0,X1)&'isInputObliviousVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isInputObliviousVersionOf)
+fof(axiom500,axiom,(![X0]:~'isInputObliviousVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isKPlayerCommunicationVersionOf :modifierRelation)
+fof(axiom501,axiom,(![X0,X1]:('isKPlayerCommunicationVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isKnowledgeComplexityVariantOf :modifierRelation)
+fof(axiom502,axiom,(![X0,X1]:('isKnowledgeComplexityVariantOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isKnowledgeComplexityVariantOf)
+fof(axiom503,axiom,(![X0,X1,X2]:(('isKnowledgeComplexityVariantOf'(X0,X1)&'isKnowledgeComplexityVariantOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isKnowledgeComplexityVariantOf)
+fof(axiom504,axiom,(![X0,X1]:~('isKnowledgeComplexityVariantOf'(X0,X1)&'isKnowledgeComplexityVariantOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isKnowledgeComplexityVariantOf)
+fof(axiom505,axiom,(![X0]:~'isKnowledgeComplexityVariantOf'(X0,X0))).
+% SubObjectPropertyOf(:isLinearTimeVersionOf :modifierRelation)
+fof(axiom506,axiom,(![X0,X1]:('isLinearTimeVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isLinearTimeVersionOf :Class)
+fof(axiom507,axiom,(![X0,X1]:('isLinearTimeVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isLinearTimeVersionOf :Class)
+fof(axiom508,axiom,(![X0,X1]:('isLinearTimeVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isLinearTimeVersionOf)
+fof(axiom509,axiom,(![X0,X1]:~('isLinearTimeVersionOf'(X0,X1)&'isLinearTimeVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isLinearTimeVersionOf)
+fof(axiom510,axiom,(![X0]:~'isLinearTimeVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isLogQueryVersionOf :modifierRelation)
+fof(axiom511,axiom,(![X0,X1]:('isLogQueryVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isLogQueryVersionOf :Class)
+fof(axiom512,axiom,(![X0,X1]:('isLogQueryVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isLogQueryVersionOf :Class)
+fof(axiom513,axiom,(![X0,X1]:('isLogQueryVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isLogQueryVersionOf)
+fof(axiom514,axiom,(![X0,X1]:~('isLogQueryVersionOf'(X0,X1)&'isLogQueryVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isLogQueryVersionOf)
+fof(axiom515,axiom,(![X0]:~'isLogQueryVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isMiddleBitVersionOf :modifierRelation)
+fof(axiom516,axiom,(![X0,X1]:('isMiddleBitVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isMinimizationAnalogueOf :modifierRelation)
+fof(axiom517,axiom,(![X0,X1]:('isMinimizationAnalogueOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isMinimizationAnalogueOf :Class)
+fof(axiom518,axiom,(![X0,X1]:('isMinimizationAnalogueOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isMinimizationAnalogueOf :Class)
+fof(axiom519,axiom,(![X0,X1]:('isMinimizationAnalogueOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isMinimizationAnalogueOf)
+fof(axiom520,axiom,(![X0,X1]:~('isMinimizationAnalogueOf'(X0,X1)&'isMinimizationAnalogueOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isMinimizationAnalogueOf)
+fof(axiom521,axiom,(![X0]:~'isMinimizationAnalogueOf'(X0,X0))).
+% SubObjectPropertyOf(:isModZVersionOf :modifierRelation)
+fof(axiom522,axiom,(![X0,X1]:('isModZVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isMod_kVersionOf :modifierRelation)
+fof(axiom523,axiom,(![X0,X1]:('isMod_kVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isMod_kVersionOf :Class)
+fof(axiom524,axiom,(![X0,X1]:('isMod_kVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isMod_kVersionOf :Class)
+fof(axiom525,axiom,(![X0,X1]:('isMod_kVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isMod_kVersionOf)
+fof(axiom526,axiom,(![X0,X1]:~('isMod_kVersionOf'(X0,X1)&'isMod_kVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isMod_kVersionOf)
+fof(axiom527,axiom,(![X0]:~'isMod_kVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isMod_k_VersionOf :modifierRelation)
+fof(axiom528,axiom,(![X0,X1]:('isMod_k_VersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isModkVersionOf :modifierRelation)
+fof(axiom529,axiom,(![X0,X1]:('isModkVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(Annotation(rdfs:comment "A generalization of :isParityVersionOf. Relates a class like ModL to its base class L.") :isModularVersionOf :modifierRelation)
+fof(axiom530,axiom,(![X0,X1]:('isModularVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isModularVersionOf)
+fof(axiom531,axiom,(![X0,X1,X2]:(('isModularVersionOf'(X0,X1)&'isModularVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isModularVersionOf)
+fof(axiom532,axiom,(![X0,X1]:~('isModularVersionOf'(X0,X1)&'isModularVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isModularVersionOf)
+fof(axiom533,axiom,(![X0]:~'isModularVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isMonotoneVersionOf :modifierRelation)
+fof(axiom534,axiom,(![X0,X1]:('isMonotoneVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isMonotoneVersionOf)
+fof(axiom535,axiom,(![X0,X1,X2]:(('isMonotoneVersionOf'(X0,X1)&'isMonotoneVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isMonotoneVersionOf)
+fof(axiom536,axiom,(![X0,X1]:~('isMonotoneVersionOf'(X0,X1)&'isMonotoneVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isMonotoneVersionOf)
+fof(axiom537,axiom,(![X0]:~'isMonotoneVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isMultiPlayerVersionOf :modifierRelation)
+fof(axiom538,axiom,(![X0,X1]:('isMultiPlayerVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isNonInteractiveVersionOf :modifierRelation)
+fof(axiom539,axiom,(![X0,X1]:('isNonInteractiveVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isNonInteractiveVersionOf)
+fof(axiom540,axiom,(![X0,X1,X2]:(('isNonInteractiveVersionOf'(X0,X1)&'isNonInteractiveVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isNonInteractiveVersionOf)
+fof(axiom541,axiom,(![X0,X1]:~('isNonInteractiveVersionOf'(X0,X1)&'isNonInteractiveVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isNonInteractiveVersionOf)
+fof(axiom542,axiom,(![X0]:~'isNonInteractiveVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isNonSignalingVersionOf :modifierRelation)
+fof(axiom543,axiom,(![X0,X1]:('isNonSignalingVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isObliviousVersionOf :modifierRelation)
+fof(axiom544,axiom,(![X0,X1]:('isObliviousVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isOneSidedVersionOf :modifierRelation)
+fof(axiom545,axiom,(![X0,X1]:('isOneSidedVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isParameterizedVersionOf :modifierRelation)
+fof(axiom546,axiom,(![X0,X1]:('isParameterizedVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isParameterizedVersionOf :Class)
+fof(axiom547,axiom,(![X0,X1]:('isParameterizedVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isParameterizedVersionOf :Class)
+fof(axiom548,axiom,(![X0,X1]:('isParameterizedVersionOf'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:isParameterizedVersionOf)
+fof(axiom549,axiom,(![X0,X1,X2]:(('isParameterizedVersionOf'(X0,X1)&'isParameterizedVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isParameterizedVersionOf)
+fof(axiom550,axiom,(![X0,X1]:~('isParameterizedVersionOf'(X0,X1)&'isParameterizedVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isParameterizedVersionOf)
+fof(axiom551,axiom,(![X0]:~'isParameterizedVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isPerfectVersionOf :modifierRelation)
+fof(axiom552,axiom,(![X0,X1]:('isPerfectVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isPerfectVersionOf)
+fof(axiom553,axiom,(![X0,X1]:~('isPerfectVersionOf'(X0,X1)&'isPerfectVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isPerfectVersionOf)
+fof(axiom554,axiom,(![X0]:~'isPerfectVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isPolyTimeIsomorphicTo :isReducibleTo_inPolyTime)
+fof(axiom555,axiom,(![X0,X1]:('isPolyTimeIsomorphicTo'(X0,X1)=>'isReducibleTo_inPolyTime'(X0,X1)))).
+% ObjectPropertyDomain(:isPolyTimeIsomorphicTo :Problem)
+fof(axiom556,axiom,(![X0,X1]:('isPolyTimeIsomorphicTo'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isPolyTimeIsomorphicTo :Problem)
+fof(axiom557,axiom,(![X0,X1]:('isPolyTimeIsomorphicTo'(X0,X1)=>'Problem'(X1)))).
+% SymmetricObjectProperty(:isPolyTimeIsomorphicTo)
+fof(axiom558,axiom,(![X0,X1]:('isPolyTimeIsomorphicTo'(X0,X1)=>'isPolyTimeIsomorphicTo'(X1,X0)))).
+% SubObjectPropertyOf(:isPolynomiallyBoundedVersionOf :modifierRelation)
+fof(axiom559,axiom,(![X0,X1]:('isPolynomiallyBoundedVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isPolynomiallyBoundedVersionOf :Class)
+fof(axiom560,axiom,(![X0,X1]:('isPolynomiallyBoundedVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isPolynomiallyBoundedVersionOf :Class)
+fof(axiom561,axiom,(![X0,X1]:('isPolynomiallyBoundedVersionOf'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isProb1inRelativizedVersionOf :modifierRelation)
+fof(axiom562,axiom,(![X0,X1]:('isProb1inRelativizedVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isPromiseVersionOf :modifierRelation)
+fof(axiom563,axiom,(![X0,X1]:('isPromiseVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isPromiseVersionOf :Class)
+fof(axiom564,axiom,(![X0,X1]:('isPromiseVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isPromiseVersionOf :Class)
+fof(axiom565,axiom,(![X0,X1]:('isPromiseVersionOf'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:isPromiseVersionOf)
+fof(axiom566,axiom,(![X0,X1,X2]:(('isPromiseVersionOf'(X0,X1)&'isPromiseVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isPromiseVersionOf)
+fof(axiom567,axiom,(![X0,X1]:~('isPromiseVersionOf'(X0,X1)&'isPromiseVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isPromiseVersionOf)
+fof(axiom568,axiom,(![X0]:~'isPromiseVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isProvableVersionOf :modifierRelation)
+fof(axiom569,axiom,(![X0,X1]:('isProvableVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isProvableVersionOf :Class)
+fof(axiom570,axiom,(![X0,X1]:('isProvableVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isProvableVersionOf :Class)
+fof(axiom571,axiom,(![X0,X1]:('isProvableVersionOf'(X0,X1)=>'Class'(X1)))).
+% SubObjectPropertyOf(:isQuantumAnalogueOf :modifierRelation)
+fof(axiom572,axiom,(![X0,X1]:('isQuantumAnalogueOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isQuantumAnalogueOf :Class)
+fof(axiom573,axiom,(![X0,X1]:('isQuantumAnalogueOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isQuantumAnalogueOf :Class)
+fof(axiom574,axiom,(![X0,X1]:('isQuantumAnalogueOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isQuantumAnalogueOf)
+fof(axiom575,axiom,(![X0,X1]:~('isQuantumAnalogueOf'(X0,X1)&'isQuantumAnalogueOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isQuantumAnalogueOf)
+fof(axiom576,axiom,(![X0]:~'isQuantumAnalogueOf'(X0,X0))).
+% SubObjectPropertyOf(:isQuantumGeneralizationOf :modifierRelation)
+fof(axiom577,axiom,(![X0,X1]:('isQuantumGeneralizationOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isQuantumGeneralizationOf :Class)
+fof(axiom578,axiom,(![X0,X1]:('isQuantumGeneralizationOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isQuantumGeneralizationOf :Class)
+fof(axiom579,axiom,(![X0,X1]:('isQuantumGeneralizationOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isQuantumGeneralizationOf)
+fof(axiom580,axiom,(![X0,X1]:~('isQuantumGeneralizationOf'(X0,X1)&'isQuantumGeneralizationOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isQuantumGeneralizationOf)
+fof(axiom581,axiom,(![X0]:~'isQuantumGeneralizationOf'(X0,X0))).
+% SubObjectPropertyOf(:isQuantumVersionOf :modifierRelation)
+fof(axiom582,axiom,(![X0,X1]:('isQuantumVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isQuantumVersionOf :Class)
+fof(axiom583,axiom,(![X0,X1]:('isQuantumVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isQuantumVersionOf :Class)
+fof(axiom584,axiom,(![X0,X1]:('isQuantumVersionOf'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:isQuantumVersionOf)
+fof(axiom585,axiom,(![X0,X1,X2]:(('isQuantumVersionOf'(X0,X1)&'isQuantumVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isQuantumVersionOf)
+fof(axiom586,axiom,(![X0,X1]:~('isQuantumVersionOf'(X0,X1)&'isQuantumVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isQuantumVersionOf)
+fof(axiom587,axiom,(![X0]:~'isQuantumVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isQuasiPolyVersionOf :modifierRelation)
+fof(axiom588,axiom,(![X0,X1]:('isQuasiPolyVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isQuasiPolyVersionOf :Class)
+fof(axiom589,axiom,(![X0,X1]:('isQuasiPolyVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isQuasiPolyVersionOf :Class)
+fof(axiom590,axiom,(![X0,X1]:('isQuasiPolyVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isQuasiPolyVersionOf)
+fof(axiom591,axiom,(![X0,X1]:~('isQuasiPolyVersionOf'(X0,X1)&'isQuasiPolyVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isQuasiPolyVersionOf)
+fof(axiom592,axiom,(![X0]:~'isQuasiPolyVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isReducibleTo_ManyOne :isReducibleTo)
+fof(axiom593,axiom,(![X0,X1]:('isReducibleTo_ManyOne'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% SubObjectPropertyOf(:isReducibleTo_ManyOne :isReducibleTo_Turing)
+fof(axiom594,axiom,(![X0,X1]:('isReducibleTo_ManyOne'(X0,X1)=>'isReducibleTo_Turing'(X0,X1)))).
+% ObjectPropertyDomain(:isReducibleTo_ManyOne :Problem)
+fof(axiom595,axiom,(![X0,X1]:('isReducibleTo_ManyOne'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isReducibleTo_ManyOne :Problem)
+fof(axiom596,axiom,(![X0,X1]:('isReducibleTo_ManyOne'(X0,X1)=>'Problem'(X1)))).
+% SubObjectPropertyOf(:isReducibleTo_Turing :isReducibleTo)
+fof(axiom597,axiom,(![X0,X1]:('isReducibleTo_Turing'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% ObjectPropertyDomain(:isReducibleTo_Turing :Problem)
+fof(axiom598,axiom,(![X0,X1]:('isReducibleTo_Turing'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isReducibleTo_Turing :Problem)
+fof(axiom599,axiom,(![X0,X1]:('isReducibleTo_Turing'(X0,X1)=>'Problem'(X1)))).
+% SubObjectPropertyOf(:isReducibleTo_inAC0_manyone :isReducibleTo)
+fof(axiom600,axiom,(![X0,X1]:('isReducibleTo_inAC0_manyone'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% SubObjectPropertyOf(:isReducibleTo_inLinearTime :isReducibleTo_inPolyTime)
+fof(axiom601,axiom,(![X0,X1]:('isReducibleTo_inLinearTime'(X0,X1)=>'isReducibleTo_inPolyTime'(X0,X1)))).
+% ObjectPropertyDomain(:isReducibleTo_inLinearTime :Problem)
+fof(axiom602,axiom,(![X0,X1]:('isReducibleTo_inLinearTime'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isReducibleTo_inLinearTime :Problem)
+fof(axiom603,axiom,(![X0,X1]:('isReducibleTo_inLinearTime'(X0,X1)=>'Problem'(X1)))).
+% TransitiveObjectProperty(:isReducibleTo_inLinearTime)
+fof(axiom604,axiom,(![X0,X1,X2]:(('isReducibleTo_inLinearTime'(X0,X1)&'isReducibleTo_inLinearTime'(X1,X2))=>'isReducibleTo_inLinearTime'(X0,X2)))).
+% SubObjectPropertyOf(:isReducibleTo_inOneWayLogSpace :isReducibleTo_inLogSpace)
+fof(axiom605,axiom,(![X0,X1]:('isReducibleTo_inOneWayLogSpace'(X0,X1)=>'isReducibleTo_inLogSpace'(X0,X1)))).
+% ObjectPropertyDomain(:isReducibleTo_inOneWayLogSpace :Problem)
+fof(axiom606,axiom,(![X0,X1]:('isReducibleTo_inOneWayLogSpace'(X0,X1)=>'Problem'(X0)))).
+% ObjectPropertyRange(:isReducibleTo_inOneWayLogSpace :Problem)
+fof(axiom607,axiom,(![X0,X1]:('isReducibleTo_inOneWayLogSpace'(X0,X1)=>'Problem'(X1)))).
+% SubObjectPropertyOf(:isReducibleTo_inPolyTime_ManyOne :isReducibleTo_inPolyTime_Turing)
+fof(axiom608,axiom,(![X0,X1]:('isReducibleTo_inPolyTime_ManyOne'(X0,X1)=>'isReducibleTo_inPolyTime_Turing'(X0,X1)))).
+% SubObjectPropertyOf(:isReducibleTo_inPolyTime_Turing :isReducibleTo_inPolyTime)
+fof(axiom609,axiom,(![X0,X1]:('isReducibleTo_inPolyTime_Turing'(X0,X1)=>'isReducibleTo_inPolyTime'(X0,X1)))).
+% SubObjectPropertyOf(:isReducibleTo_inRandPolyTime :isReducibleTo)
+fof(axiom610,axiom,(![X0,X1]:('isReducibleTo_inRandPolyTime'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% SubObjectPropertyOf(:isReducibleTo_inSubQuadraticTime :isReducibleTo)
+fof(axiom611,axiom,(![X0,X1]:('isReducibleTo_inSubQuadraticTime'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% SubObjectPropertyOf(:isReducibleTo_underPTASReductions :isReducibleTo)
+fof(axiom612,axiom,(![X0,X1]:('isReducibleTo_underPTASReductions'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% SubObjectPropertyOf(:isReducibleTo_wrtFPReductions :isReducibleTo)
+fof(axiom613,axiom,(![X0,X1]:('isReducibleTo_wrtFPReductions'(X0,X1)=>'isReducibleTo'(X0,X1)))).
+% SubObjectPropertyOf(:isRestrictedVersionOf :modifierRelation)
+fof(axiom614,axiom,(![X0,X1]:('isRestrictedVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isRestrictedVersionOf)
+fof(axiom615,axiom,(![X0,X1]:~('isRestrictedVersionOf'(X0,X1)&'isRestrictedVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isRestrictedVersionOf)
+fof(axiom616,axiom,(![X0]:~'isRestrictedVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isSelectiveVersionOf :modifierRelation)
+fof(axiom617,axiom,(![X0,X1]:('isSelectiveVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isSelectiveVersionOf :Class)
+fof(axiom618,axiom,(![X0,X1]:('isSelectiveVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isSelectiveVersionOf :Class)
+fof(axiom619,axiom,(![X0,X1]:('isSelectiveVersionOf'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:isSelectiveVersionOf)
+fof(axiom620,axiom,(![X0,X1,X2]:(('isSelectiveVersionOf'(X0,X1)&'isSelectiveVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isSelectiveVersionOf)
+fof(axiom621,axiom,(![X0,X1]:~('isSelectiveVersionOf'(X0,X1)&'isSelectiveVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isSelectiveVersionOf)
+fof(axiom622,axiom,(![X0]:~'isSelectiveVersionOf'(X0,X0))).
+% ObjectPropertyDomain(:isSeparableByOracleFrom :Class)
+fof(axiom623,axiom,(![X0,X1]:('isSeparableByOracleFrom'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isSeparableByOracleFrom :Class)
+fof(axiom624,axiom,(![X0,X1]:('isSeparableByOracleFrom'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isSeparableByOracleFrom)
+fof(axiom625,axiom,(![X0,X1]:~('isSeparableByOracleFrom'(X0,X1)&'isSeparableByOracleFrom'(X1,X0)))).
+% IrreflexiveObjectProperty(:isSeparableByOracleFrom)
+fof(axiom626,axiom,(![X0]:~'isSeparableByOracleFrom'(X0,X0))).
+% SubObjectPropertyOf(:isSharpVersionOf :modifierRelation)
+fof(axiom627,axiom,(![X0,X1]:('isSharpVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isSharpVersionOf :Class)
+fof(axiom628,axiom,(![X0,X1]:('isSharpVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isSharpVersionOf :Class)
+fof(axiom629,axiom,(![X0,X1]:('isSharpVersionOf'(X0,X1)=>'Class'(X1)))).
+% AsymmetricObjectProperty(:isSharpVersionOf)
+fof(axiom630,axiom,(![X0,X1]:~('isSharpVersionOf'(X0,X1)&'isSharpVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isSharpVersionOf)
+fof(axiom631,axiom,(![X0]:~'isSharpVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isSlicewiseCounterpartOf :modifierRelation)
+fof(axiom632,axiom,(![X0,X1]:('isSlicewiseCounterpartOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isSlicewiseCounterpartOf)
+fof(axiom633,axiom,(![X0,X1]:~('isSlicewiseCounterpartOf'(X0,X1)&'isSlicewiseCounterpartOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isSlicewiseCounterpartOf)
+fof(axiom634,axiom,(![X0]:~'isSlicewiseCounterpartOf'(X0,X0))).
+% SubObjectPropertyOf(:isSpanVersionOf :modifierRelation)
+fof(axiom635,axiom,(![X0,X1]:('isSpanVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isSpanVersionOf)
+fof(axiom636,axiom,(![X0,X1,X2]:(('isSpanVersionOf'(X0,X1)&'isSpanVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isSpanVersionOf)
+fof(axiom637,axiom,(![X0,X1]:~('isSpanVersionOf'(X0,X1)&'isSpanVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isSpanVersionOf)
+fof(axiom638,axiom,(![X0]:~'isSpanVersionOf'(X0,X0))).
+% ObjectPropertyDomain(:isSquareOf :Bound)
+fof(axiom639,axiom,(![X0,X1]:('isSquareOf'(X0,X1)=>'Bound'(X0)))).
+% ObjectPropertyRange(:isSquareOf :Bound)
+fof(axiom640,axiom,(![X0,X1]:('isSquareOf'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:isSquareOf)
+fof(axiom641,axiom,(![X0,X1,X2]:(('isSquareOf'(X0,X1)&'isSquareOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isSquareOf)
+fof(axiom642,axiom,(![X0,X1]:~('isSquareOf'(X0,X1)&'isSquareOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isSquareOf)
+fof(axiom643,axiom,(![X0]:~'isSquareOf'(X0,X0))).
+% SubObjectPropertyOf(:isStoicVersionOf :modifierRelation)
+fof(axiom644,axiom,(![X0,X1]:('isStoicVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isStoicVersionOf)
+fof(axiom645,axiom,(![X0,X1,X2]:(('isStoicVersionOf'(X0,X1)&'isStoicVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isStoicVersionOf)
+fof(axiom646,axiom,(![X0,X1]:~('isStoicVersionOf'(X0,X1)&'isStoicVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isStoicVersionOf)
+fof(axiom647,axiom,(![X0]:~'isStoicVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isStronglyUniformVersionOf :isSubClassOf)
+fof(axiom648,axiom,(![X0,X1]:('isStronglyUniformVersionOf'(X0,X1)=>'isSubClassOf'(X0,X1)))).
+% SubObjectPropertyOf(:isStronglyUniformVersionOf :modifierRelation)
+fof(axiom649,axiom,(![X0,X1]:('isStronglyUniformVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isSuperpolynomiallyCloseTo :modifierRelation)
+fof(axiom650,axiom,(![X0,X1]:('isSuperpolynomiallyCloseTo'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isSuperpolynomiallyCloseTo)
+fof(axiom651,axiom,(![X0,X1,X2]:(('isSuperpolynomiallyCloseTo'(X0,X1)&'isSuperpolynomiallyCloseTo'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isSuperpolynomiallyCloseTo)
+fof(axiom652,axiom,(![X0,X1]:~('isSuperpolynomiallyCloseTo'(X0,X1)&'isSuperpolynomiallyCloseTo'(X1,X0)))).
+% IrreflexiveObjectProperty(:isSuperpolynomiallyCloseTo)
+fof(axiom653,axiom,(![X0]:~'isSuperpolynomiallyCloseTo'(X0,X0))).
+% SubObjectPropertyOf(:isTotalVersionOf :modifierRelation)
+fof(axiom654,axiom,(![X0,X1]:('isTotalVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isTotalVersionOf)
+fof(axiom655,axiom,(![X0,X1,X2]:(('isTotalVersionOf'(X0,X1)&'isTotalVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isTotalVersionOf)
+fof(axiom656,axiom,(![X0,X1]:~('isTotalVersionOf'(X0,X1)&'isTotalVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isTotalVersionOf)
+fof(axiom657,axiom,(![X0]:~'isTotalVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isTreeAnalogueOf :modifierRelation)
+fof(axiom658,axiom,(![X0,X1]:('isTreeAnalogueOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isTreeAnalogueOf)
+fof(axiom659,axiom,(![X0,X1]:~('isTreeAnalogueOf'(X0,X1)&'isTreeAnalogueOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isTreeAnalogueOf)
+fof(axiom660,axiom,(![X0]:~'isTreeAnalogueOf'(X0,X0))).
+% SubObjectPropertyOf(:isUnambiguousVersionOf :modifierRelation)
+fof(axiom661,axiom,(![X0,X1]:('isUnambiguousVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isUnambiguousVersionOf)
+fof(axiom662,axiom,(![X0,X1,X2]:(('isUnambiguousVersionOf'(X0,X1)&'isUnambiguousVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isUnambiguousVersionOf)
+fof(axiom663,axiom,(![X0,X1]:~('isUnambiguousVersionOf'(X0,X1)&'isUnambiguousVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isUnambiguousVersionOf)
+fof(axiom664,axiom,(![X0]:~'isUnambiguousVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isUnboundedErrorVersionOf :modifierRelation)
+fof(axiom665,axiom,(![X0,X1]:('isUnboundedErrorVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isUnboundedErrorVersionOf)
+fof(axiom666,axiom,(![X0,X1,X2]:(('isUnboundedErrorVersionOf'(X0,X1)&'isUnboundedErrorVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isUnboundedErrorVersionOf)
+fof(axiom667,axiom,(![X0,X1]:~('isUnboundedErrorVersionOf'(X0,X1)&'isUnboundedErrorVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isUnboundedErrorVersionOf)
+fof(axiom668,axiom,(![X0]:~'isUnboundedErrorVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isUniformVersionOf :modifierRelation)
+fof(axiom669,axiom,(![X0,X1]:('isUniformVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% ObjectPropertyDomain(:isUniformVersionOf :Class)
+fof(axiom670,axiom,(![X0,X1]:('isUniformVersionOf'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:isUniformVersionOf :Class)
+fof(axiom671,axiom,(![X0,X1]:('isUniformVersionOf'(X0,X1)=>'Class'(X1)))).
+% FunctionalObjectProperty(:isUniformVersionOf)
+fof(axiom672,axiom,(![X0,X1,X2]:(('isUniformVersionOf'(X0,X1)&'isUniformVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isUniformVersionOf)
+fof(axiom673,axiom,(![X0,X1]:~('isUniformVersionOf'(X0,X1)&'isUniformVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isUniformVersionOf)
+fof(axiom674,axiom,(![X0]:~'isUniformVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isUniqueVersionOf :modifierRelation)
+fof(axiom675,axiom,(![X0,X1]:('isUniqueVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isUniqueVersionOf)
+fof(axiom676,axiom,(![X0,X1,X2]:(('isUniqueVersionOf'(X0,X1)&'isUniqueVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isUniqueVersionOf)
+fof(axiom677,axiom,(![X0,X1]:~('isUniqueVersionOf'(X0,X1)&'isUniqueVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isUniqueVersionOf)
+fof(axiom678,axiom,(![X0]:~'isUniqueVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isUnrestrictedCommunicationAnalogueOf :modifierRelation)
+fof(axiom679,axiom,(![X0,X1]:('isUnrestrictedCommunicationAnalogueOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isUnrestrictedCommunicationVersionOf :modifierRelation)
+fof(axiom680,axiom,(![X0,X1]:('isUnrestrictedCommunicationVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% AsymmetricObjectProperty(:isUnrestrictedCommunicationVersionOf)
+fof(axiom681,axiom,(![X0,X1]:~('isUnrestrictedCommunicationVersionOf'(X0,X1)&'isUnrestrictedCommunicationVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isUnrestrictedCommunicationVersionOf)
+fof(axiom682,axiom,(![X0]:~'isUnrestrictedCommunicationVersionOf'(X0,X0))).
+% SubObjectPropertyOf(:isVersionWithRestrictedProofOf :modifierRelation)
+fof(axiom683,axiom,(![X0,X1]:('isVersionWithRestrictedProofOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isVersionWithoutEntanglementOf :modifierRelation)
+fof(axiom684,axiom,(![X0,X1]:('isVersionWithoutEntanglementOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% SubObjectPropertyOf(:isZeroKnowledgeVersionOf :modifierRelation)
+fof(axiom685,axiom,(![X0,X1]:('isZeroKnowledgeVersionOf'(X0,X1)=>'modifierRelation'(X0,X1)))).
+% FunctionalObjectProperty(:isZeroKnowledgeVersionOf)
+fof(axiom686,axiom,(![X0,X1,X2]:(('isZeroKnowledgeVersionOf'(X0,X1)&'isZeroKnowledgeVersionOf'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:isZeroKnowledgeVersionOf)
+fof(axiom687,axiom,(![X0,X1]:~('isZeroKnowledgeVersionOf'(X0,X1)&'isZeroKnowledgeVersionOf'(X1,X0)))).
+% IrreflexiveObjectProperty(:isZeroKnowledgeVersionOf)
+fof(axiom688,axiom,(![X0]:~'isZeroKnowledgeVersionOf'(X0,X0))).
+% ObjectPropertyDomain(:is_o_of :Bound)
+fof(axiom689,axiom,(![X0,X1]:('is_o_of'(X0,X1)=>'Bound'(X0)))).
+% ObjectPropertyRange(:is_o_of :Bound)
+fof(axiom690,axiom,(![X0,X1]:('is_o_of'(X0,X1)=>'Bound'(X1)))).
+% TransitiveObjectProperty(:is_o_of)
+fof(axiom691,axiom,(![X0,X1,X2]:(('is_o_of'(X0,X1)&'is_o_of'(X1,X2))=>'is_o_of'(X0,X2)))).
+% SubObjectPropertyOf(:maTime :definitionRelation)
+fof(axiom692,axiom,(![X0,X1]:('maTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:maTime)
+fof(axiom693,axiom,(![X0,X1,X2]:(('maTime'(X0,X1)&'maTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:maTime)
+fof(axiom694,axiom,(![X0,X1]:~('maTime'(X0,X1)&'maTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:maTime)
+fof(axiom695,axiom,(![X0]:~'maTime'(X0,X0))).
+% SubObjectPropertyOf(:nqTime :definitionRelation)
+fof(axiom696,axiom,(![X0,X1]:('nqTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% SubObjectPropertyOf(:pfchkTime :definitionRelation)
+fof(axiom697,axiom,(![X0,X1]:('pfchkTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:pfchkTime :Class)
+fof(axiom698,axiom,(![X0,X1]:('pfchkTime'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:pfchkTime :Bound)
+fof(axiom699,axiom,(![X0,X1]:('pfchkTime'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:pfchkTime)
+fof(axiom700,axiom,(![X0,X1,X2]:(('pfchkTime'(X0,X1)&'pfchkTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:pfchkTime)
+fof(axiom701,axiom,(![X0,X1]:~('pfchkTime'(X0,X1)&'pfchkTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:pfchkTime)
+fof(axiom702,axiom,(![X0]:~'pfchkTime'(X0,X0))).
+% SubObjectPropertyOf(:pqTime :definitionRelation)
+fof(axiom703,axiom,(![X0,X1]:('pqTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:pqTime :Class)
+fof(axiom704,axiom,(![X0,X1]:('pqTime'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:pqTime :Bound)
+fof(axiom705,axiom,(![X0,X1]:('pqTime'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:pqTime)
+fof(axiom706,axiom,(![X0,X1,X2]:(('pqTime'(X0,X1)&'pqTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:pqTime)
+fof(axiom707,axiom,(![X0,X1]:~('pqTime'(X0,X1)&'pqTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:pqTime)
+fof(axiom708,axiom,(![X0]:~'pqTime'(X0,X0))).
+% SubObjectPropertyOf(:qDepth :definitionRelation)
+fof(axiom709,axiom,(![X0,X1]:('qDepth'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:qDepth)
+fof(axiom710,axiom,(![X0,X1,X2]:(('qDepth'(X0,X1)&'qDepth'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:qDepth)
+fof(axiom711,axiom,(![X0,X1]:~('qDepth'(X0,X1)&'qDepth'(X1,X0)))).
+% IrreflexiveObjectProperty(:qDepth)
+fof(axiom712,axiom,(![X0]:~'qDepth'(X0,X0))).
+% SubObjectPropertyOf(:rSpace :definitionRelation)
+fof(axiom713,axiom,(![X0,X1]:('rSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:rSpace :Class)
+fof(axiom714,axiom,(![X0,X1]:('rSpace'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:rSpace :Bound)
+fof(axiom715,axiom,(![X0,X1]:('rSpace'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:rSpace)
+fof(axiom716,axiom,(![X0,X1,X2]:(('rSpace'(X0,X1)&'rSpace'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:rSpace)
+fof(axiom717,axiom,(![X0,X1]:~('rSpace'(X0,X1)&'rSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:rSpace)
+fof(axiom718,axiom,(![X0]:~'rSpace'(X0,X0))).
+% SubObjectPropertyOf(:revSpace :definitionRelation)
+fof(axiom719,axiom,(![X0,X1]:('revSpace'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:revSpace :Class)
+fof(axiom720,axiom,(![X0,X1]:('revSpace'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:revSpace :Bound)
+fof(axiom721,axiom,(![X0,X1]:('revSpace'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:revSpace)
+fof(axiom722,axiom,(![X0,X1,X2]:(('revSpace'(X0,X1)&'revSpace'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:revSpace)
+fof(axiom723,axiom,(![X0,X1]:~('revSpace'(X0,X1)&'revSpace'(X1,X0)))).
+% IrreflexiveObjectProperty(:revSpace)
+fof(axiom724,axiom,(![X0]:~'revSpace'(X0,X0))).
+% SubObjectPropertyOf(:sapTime :definitionRelation)
+fof(axiom725,axiom,(![X0,X1]:('sapTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:sapTime)
+fof(axiom726,axiom,(![X0,X1,X2]:(('sapTime'(X0,X1)&'sapTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:sapTime)
+fof(axiom727,axiom,(![X0,X1]:~('sapTime'(X0,X1)&'sapTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:sapTime)
+fof(axiom728,axiom,(![X0]:~'sapTime'(X0,X0))).
+% ObjectPropertyDomain(:simultaneousSpaceBound :Class)
+fof(axiom729,axiom,(![X0,X1]:('simultaneousSpaceBound'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:simultaneousSpaceBound :Bound)
+fof(axiom730,axiom,(![X0,X1]:('simultaneousSpaceBound'(X0,X1)=>'Bound'(X1)))).
+% ObjectPropertyDomain(:simultaneousTimeBound :Class)
+fof(axiom731,axiom,(![X0,X1]:('simultaneousTimeBound'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:simultaneousTimeBound :Bound)
+fof(axiom732,axiom,(![X0,X1]:('simultaneousTimeBound'(X0,X1)=>'Bound'(X1)))).
+% SubObjectPropertyOf(:sqbpTime :definitionRelation)
+fof(axiom733,axiom,(![X0,X1]:('sqbpTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:sqbpTime :Class)
+fof(axiom734,axiom,(![X0,X1]:('sqbpTime'(X0,X1)=>'Class'(X0)))).
+% FunctionalObjectProperty(:sqbpTime)
+fof(axiom735,axiom,(![X0,X1,X2]:(('sqbpTime'(X0,X1)&'sqbpTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:sqbpTime)
+fof(axiom736,axiom,(![X0,X1]:~('sqbpTime'(X0,X1)&'sqbpTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:sqbpTime)
+fof(axiom737,axiom,(![X0]:~'sqbpTime'(X0,X0))).
+% SubObjectPropertyOf(:zTime :definitionRelation)
+fof(axiom738,axiom,(![X0,X1]:('zTime'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% ObjectPropertyDomain(:zTime :Class)
+fof(axiom739,axiom,(![X0,X1]:('zTime'(X0,X1)=>'Class'(X0)))).
+% ObjectPropertyRange(:zTime :Bound)
+fof(axiom740,axiom,(![X0,X1]:('zTime'(X0,X1)=>'Bound'(X1)))).
+% FunctionalObjectProperty(:zTime)
+fof(axiom741,axiom,(![X0,X1,X2]:(('zTime'(X0,X1)&'zTime'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:zTime)
+fof(axiom742,axiom,(![X0,X1]:~('zTime'(X0,X1)&'zTime'(X1,X0)))).
+% IrreflexiveObjectProperty(:zTime)
+fof(axiom743,axiom,(![X0]:~'zTime'(X0,X0))).
+% SubObjectPropertyOf(:zamComm :definitionRelation)
+fof(axiom744,axiom,(![X0,X1]:('zamComm'(X0,X1)=>'definitionRelation'(X0,X1)))).
+% FunctionalObjectProperty(:zamComm)
+fof(axiom745,axiom,(![X0,X1,X2]:(('zamComm'(X0,X1)&'zamComm'(X0,X2))=>(X1=X2)))).
+% AsymmetricObjectProperty(:zamComm)
+fof(axiom746,axiom,(![X0,X1]:~('zamComm'(X0,X1)&'zamComm'(X1,X0)))).
+% IrreflexiveObjectProperty(:zamComm)
+fof(axiom747,axiom,(![X0]:~'zamComm'(X0,X0))).
+% ClassAssertion(:Class :3SUM-hard)
+fof(axiom748,axiom,('Class'('3SUM-hard'))).
+% ClassAssertion(:Class <https://ontoplex.org/AM[polylog]>)
+fof(axiom749,axiom,('Class'('AM[polylog]'))).
+% ClassAssertion(:Class <https://ontoplex.org/AW*>)
+fof(axiom750,axiom,('Class'('AW*'))).
+% ClassAssertion(:Class <https://ontoplex.org/AW[t]>)
+fof(axiom751,axiom,('Class'('AW[t]'))).
+% SubClassOf(:FunctionClass :Class)
+fof(axiom752,axiom,(![X0]:('FunctionClass'(X0)=>'Class'(X0)))).
+% SubClassOf(:NonuniformClass :Class)
+fof(axiom753,axiom,(![X0]:('NonuniformClass'(X0)=>'Class'(X0)))).
+% ClassAssertion(:Class <https://ontoplex.org/QNC^1>)
+fof(axiom754,axiom,('Class'('QNC^1'))).
+% ClassAssertion(:Class <https://ontoplex.org/S_2-EXP•P^NP>)
+fof(axiom755,axiom,('Class'('S_2-EXP•P^NP'))).
+% SubClassOf(:SelfReducibleProblem :Class)
+fof(axiom756,axiom,(![X0]:('SelfReducibleProblem'(X0)=>'Class'(X0)))).
+% ClassAssertion(:Class <https://ontoplex.org/W[t]>)
+fof(axiom757,axiom,('Class'('W[t]'))).
+% ClassAssertion(:FunctionClass :FBQP)
+fof(axiom758,axiom,('FunctionClass'('FBQP'))).
+% ClassAssertion(:Class :PLS)
+fof(axiom759,axiom,('Class'('PLS'))).
+% ClassAssertion(:Problem :SAT)
+fof(axiom760,axiom,('Problem'('SAT'))).
+% ClassAssertion(:Class <https://ontoplex.org/AM^cc>)
+fof(axiom761,axiom,('Class'('AM^cc'))).
+% ClassAssertion(:Class <https://ontoplex.org/coAM^cc>)
+fof(axiom762,axiom,('Class'('coAM^cc'))).
+% ClassAssertion(:Class <https://ontoplex.org/AM^cc_cap_coAM^cc>)
+fof(axiom763,axiom,('Class'('AM^cc_cap_coAM^cc'))).
+% ClassAssertion(:Class :CL)
+fof(axiom764,axiom,('Class'('CL'))).
+% ClassAssertion(:Bound :Log)
+fof(axiom765,axiom,('Bound'('Log'))).
+% ClassAssertion(:Bound :Poly)
+fof(axiom766,axiom,('Bound'('Poly'))).
+% SubClassOf(:FunctionClass :Class)
+fof(axiom767,axiom,(![X0]:('FunctionClass'(X0)=>'Class'(X0)))).
+% SubClassOf(:SelfReducibleProblem :Problem)
+fof(axiom768,axiom,(![X0]:('SelfReducibleProblem'(X0)=>'Problem'(X0)))).
+% SubClassOf(:NonuniformClass :Class)
+fof(axiom769,axiom,(![X0]:('NonuniformClass'(X0)=>'Class'(X0)))).
+
+% --- subject (ontology) ---
+fof(if_pp_poly_eq_p_poly_then_pp_in_p_poly, axiom, ('isEqualTo'('PP/poly', 'P/poly') => 'isSubClassOf'('PP', 'P/poly'))).
+
+% --- subject (ontology) ---
+fof(bqp_separation_implies_pp_no_poly_circuits, axiom, ('isNotSubClassOf'('BQP/qpoly', 'BQP/mpoly') => 'isNotSubClassOf'('PP', 'P/poly'))).
+
+% --- subject :extends ---
+fof(extends, axiom, ![X, Y]: (~ ('extends'(X, Y) & 'extends'(Y, X)))).
+
+% --- subject :extends ---
+fof(extends_2, axiom, ![X]: (~ 'extends'(X, X))).
+
+% --- subject :extends ---
+fof(extends_3, axiom, ![X, Y, Z]: (('extends'(X, Y) & 'extends'(X, Z)) => isEqualTo(Y, Z))).
+
+% --- subject :isNotSubClassOf ---
+fof(isNotSubClassOf, axiom, ![X, Y]: (~ ('isSubClassOf'(X, Y) & 'isNotSubClassOf'(X, Y)))).
+
+% --- subject :isNotSubClassOf ---
+fof(isNotSubClassOf_2, axiom, ![X]: (~ 'isNotSubClassOf'(X, X))).
+
+% --- subject :isStrictSubClassOf ---
+fof(isStrictSubClassOf, axiom, ![X, Y, Z]: (('isStrictSubClassOf'(X, Y) & 'isSubClassOf'(Y, Z)) => 'isStrictSubClassOf'(X, Z))).
+
+% --- subject :isStrictSubClassOf ---
+fof(isStrictSubClassOf_2, axiom, ![X, Y, Z]: (('isSubClassOf'(X, Y) & 'isStrictSubClassOf'(Y, Z)) => 'isStrictSubClassOf'(X, Z))).
+
+% --- subject :isStrictSubClassOf ---
+fof(isStrictSubClassOf_3, axiom, ![X]: (~ 'isStrictSubClassOf'(X, X))).
+
+% --- subject :isStrictSubClassOf ---
+fof(isStrictSubClassOf_4, axiom, ![X, Y]: (~ ('isStrictSubClassOf'(X, Y) & 'isStrictSubClassOf'(Y, X)))).
+
+% --- subject :lessless ---
+fof(lessless, axiom, ![X, Y]: (~ ('lessless'(X, Y) & 'lessless'(Y, X)))).
+
+% --- subject :lessless ---
+fof(lessless_2, axiom, ![X]: (~ 'lessless'(X, X))).
+
+% --- subject :modifierRelation ---
+fof(modifierRelation, axiom, ![X, Y]: (~ ('modifierRelation'(X, Y) & 'modifierRelation'(Y, X)))).
+
+% --- subject :modifierRelation ---
+fof(modifierRelation_2, axiom, ![X]: (~ 'modifierRelation'(X, X))).
+
+% --- subject :Class ---
+fof('Class', axiom, ![X, Y, Z, U, V]: (('hasPower'(X, Z) & 'hasPower'(Y, Z) & 'hasBase'(X, U) & 'hasBase'(Y, V) & 'isSubClassOf'(U, V)) => 'isSubClassOf'(X, Y))).
+
+% --- subject :Class ---
+fof('Class_2', axiom, ![X, Y]: (('Class'(X) & 'Problem'(Y)) => (?[Z]: ('hasBase'(Z, X) & 'hasPower'(Z, Y))))).
+
+% --- subject :isSubClassOf ---
+fof(isSubClassOf, axiom, ![X, V, Y]: (('isFromHierarchy'(X, V) & 'isUnionOf'(Y, V)) => 'isSubClassOf'(X, Y))).
+
+% --- subject :isMemberOf ---
+fof(isMemberOf, axiom, ![X, Y, Z]: (('isMemberOf'(X, Y) & 'isSubClassOf'(Y, Z)) => 'isMemberOf'(X, Z))).
+
+% --- subject :isReducibleTo ---
+fof(isReducibleTo, axiom, ![X, V, Y]: (('isMemberOf'(X, V) & 'isHardFor'(Y, V)) => 'isReducibleTo'(X, Y))).
+
+% --- subject :isReducibleTo_inLogSpace ---
+fof(isReducibleTo_inLogSpace, axiom, ![X, V, Y]: (('isMemberOf'(X, V) & 'isHardFor_wrtLogSpaceReductions'(Y, V)) => 'isReducibleTo_inLogSpace'(X, Y))).
+
+% --- subject :isReducibleTo_inPolyTime ---
+fof(isReducibleTo_inPolyTime, axiom, ![X, V, Y]: (('isMemberOf'(X, V) & 'isHardFor_wrtPolyTimeReductions'(Y, V)) => 'isReducibleTo_inPolyTime'(X, Y))).
+
+% --- subject :isLevelOf ---
+fof(isLevelOf, axiom, ![X, Y, Z]: (('isNextLevel'(X, Y) & 'isLevelOf'(Y, Z)) => 'isLevelOf'(X, Z))).
+
+% --- subject :isNotSubClassOf ---
+fof(isNotSubClassOf_3, axiom, ![X, V, Y]: (('isNotSubClassOf'(X, V) & 'isSubClassOf'(Y, V)) => 'isNotSubClassOf'(X, Y))).
+
+% --- subject :isFromHierarchy ---
+fof(isFromHierarchy, axiom, ![X, Y, Z]: (('isOnLevel'(X, Y) & 'isLevelOf'(Y, Z)) => 'isFromHierarchy'(X, Z))).
+
+% --- subject :isSubClassOf ---
+fof(isSubClassOf_2, axiom, ![X, V1, V2, V3]: (('isOnLevel'(X, V1) & 'isNextLevel'(V2, V1) & 'isOnLevel'(V3, V2)) => 'isSubClassOf'(X, V3))).
+
+% --- subject :isHardFor ---
+fof(isHardFor, axiom, ![V, X, Y]: (('isReducibleTo'(V, X) & 'isHardFor'(V, Y)) => 'isHardFor'(X, Y))).
+
+% --- subject :isHardFor_wrtLogSpaceReductions ---
+fof(isHardFor_wrtLogSpaceReductions, axiom, ![V, X, Y]: (('isReducibleTo_inLogSpace'(V, X) & 'isHardFor_wrtLogSpaceReductions'(V, Y)) => 'isHardFor_wrtLogSpaceReductions'(X, Y))).
+
+% --- subject :isHardFor_wrtPolyTimeReductions ---
+fof(isHardFor_wrtPolyTimeReductions, axiom, ![V, X, Y]: (('isReducibleTo_inPolyTime'(V, X) & 'isHardFor_wrtPolyTimeReductions'(V, Y)) => 'isHardFor_wrtPolyTimeReductions'(X, Y))).
+
+% --- subject :isNotSubClassOf ---
+fof(isNotSubClassOf_4, axiom, ![V, X, Y]: (('isSubClassOf'(V, X) & 'isNotSubClassOf'(V, Y)) => 'isNotSubClassOf'(X, Y))).
+
+% --- subject :is_o_of ---
+fof(is_o_of, axiom, ![X, Y]: (~ ('is_o_of'(X, Y) & 'is_o_of'(Y, X)))).
+
+% --- subject :is_o_of ---
+fof(is_o_of_2, axiom, ![X]: (~ 'is_o_of'(X, X))).
+
+% --- subject <https ---
+fof(definition_1NAuxPDA_p_closure, axiom, (![L]: (isMemberOf(L, '1NAuxPDA[power]p') <=> (?[L_cfl]: (isMemberOf(L_cfl, 'CFL') & isReducibleTo_inOneWayLogSpace(L, L_cfl)))))).
+
+% --- subject :3SUM-hard ---
+fof(definition_3SUM_hard, axiom, (![P]: (isMemberOf(P, '3SUM-hard') <=> isReducibleTo_inSubQuadraticTime('3SUM', P)))).
+
+% --- subject :_fact_FO_uniform_AC_equality ---
+fof(fo_uniform_ac_equality, axiom, (![T]: 'isEqualTo'('class_fo_uniform_ac'(T), 'class_fo'(T)))).
+
+% --- subject <https ---
+fof(nw94_pseudorandom, hypothesis, ?[F]: (is_in(F, ac0) & ![T]: (is_in(T, ac0) => is_pseudorandom_for(F, T)))).
+
+% --- subject <https ---
+fof(lmn93_pseudorandom_qp, hypothesis, ~ ?[F]: (is_in(F, ac0) & ![T]: (is_in(T, qp) => is_pseudorandom_for(F, T)))).
+
+% --- subject :MOD-q ---
+fof(ax_mod_q_not_in_ac0_m, axiom, ![P, K, Q]: ((is_prime(P) & is_integer(K) & greater(K, '0') & is_prime(Q) & ~isEqualTo(P, Q)) => ~ is_member_of(problem_mod(Q), class_ac0(int_power(P, K))))).
+
+% --- subject <https ---
+fof(ac1_in_det_conjecture, axiom, isSubClassOf(power('AC', '1'), 'DET')).
+
+% --- subject :Delta_0 ---
+fof(delta_0_is_intersection, axiom, (![P]: (member(P, 'Delta_0') <=> (member(P, 'Sigma_0') & member(P, 'Pi_0'))))).
+
+% --- subject :Pi_1 ---
+fof(pi_1_negation_of_sigma_1, axiom, (![F]: (member(F, 'Pi_1') <=> ~ member(F, 'Sigma_1')))).
+
+% --- subject :Delta_1 ---
+fof(delta_1_is_intersection, axiom, (![P]: (member(P, 'Delta_1') <=> (member(P, 'Sigma_1') & member(P, 'Pi_1'))))).
+
+% --- subject :Pi_2 ---
+fof(pi_2_negation_of_sigma_2, axiom, (![F]: (member(F, 'Pi_2') <=> ~ member(F, 'Sigma_2')))).
+
+% --- subject :Delta_2 ---
+fof(delta_2_is_intersection, axiom, (![P]: (member(P, 'Delta_2') <=> (member(P, 'Sigma_2') & member(P, 'Pi_2'))))).
+
+% --- subject :ALL ---
+fof(rpoly_preserves_inclusion, axiom, (![C1, C2, C1r, C2r]: ((isSubClassOf(C1, C2) & extendsByAdvice_randomizedPolynomial(C1r, C1) & extendsByAdvice_randomizedPolynomial(C2r, C2)) => isSubClassOf(C1r, C2r)))).
+
+% --- subject :AM_intersect_coAM ---
+fof(gst03_implication, axiom, (isNotSubClassOf('EXP', 'AM') => isEqualTo('AM_intersect_coAM', 'NP_intersect_coNP'))).
+
+% --- subject :AM ---
+fof(am_k_equality, axiom, (![K]: ((is_integer(K) & greater(K, '2')) => isEqualTo(am(K), 'AM_2')))).
+
+% --- subject :_fact_ipk_in_amkplus2 ---
+fof(ipk_in_amkplus2, axiom, (![K]: isSubClassOf(ip(K), am(sum(K, '2'))))).
+
+% --- subject :AM ---
+fof(relativized_am_in_pi2p, axiom, (![O]: (is_oracle(O) => isSubClassOf(relativize('AM', O), relativize('Pi_2_p', O))))).
+
+% --- subject :_fact_am_conp_ph_collapse ---
+fof(am_conp_ph_collapse, axiom, (isSubClassOf('coNP', 'AM') => isSubClassOf('PH', class_intersection('Sigma_2_p', 'Pi_2_p')))).
+
+% --- subject :_fact_oracle_am_not_in_pp ---
+fof(oracle_am_not_in_pp, axiom, (?[O]: (is_oracle(O) & isNotSubClassOf(relativize('AM', O), relativize('PP', O))))).
+
+% --- subject :_fact_derandomization_am_np ---
+fof(derandomization_am_np, axiom, ((?[L]: (isMemberOf(L, class_intersection('NE', 'coNE')) & requires_nondeterministic_circuit_size_2_omega_n(L))) => isEqualTo('AM', 'NP'))).
+
+% --- subject :AM_EXP ---
+fof(if_coNP_in_AMpolylog_then_EH_collapses_to_AM_EXP, axiom, (isSubClassOf(coNP, 'AM_polylog') => isEqualTo('EH', 'AM_EXP'))).
+
+% --- subject :AM_cc_cap_coAM_cc ---
+fof(def_AM_cc_cap_coAM_cc, axiom, (![X]: (isMemberOf(X, 'AM^cc_cap_coAM^cc') <=> (isMemberOf(X, 'AM^cc') & isMemberOf(X, 'coAM^cc'))))).
+
+% --- subject :_ss04_theorem ---
+fof(ss04_theorem, axiom, (isSubClassOf(coNP, am_polylog) => isEqualTo('EH', s2_exp_p_np))).
+
+% --- subject :_pv04_theorem ---
+fof(pv04_improvement, axiom, (isSubClassOf(coNP, am_polylog) => isEqualTo('EH', am_exp))).
+
+% --- subject :APP ---
+fof(app_is_closed_under_intersection, axiom, is_closed_under_intersection('APP')).
+
+% --- subject :APP ---
+fof(app_is_closed_under_union, axiom, is_closed_under_union('APP')).
+
+% --- subject :_theorem_ASPACE_log_f_eq_DTIME_poly_f ---
+fof(aspace_log_f_eq_dtime_poly_f, axiom, (![F]: ((poly_time_constructible(F) & greater_than_identity(F)) => equal(aspace(log(F)), dtime(poly(F)))))).
+
+% --- subject :_ATIME_DSPACE_Theorem_CKS81 ---
+%% TPTP formalisation of the statement: For any polynomial time constructable f(n) > n, ATIME(poly(f(n))) = DSPACE(poly(f(n))).
+%% Uninterpreted predicates used:
+%% is_poly_time_constructible(F): F is a poly-time constructible function from N to N.
+%% is_superlinear(F): F(n) > n for all n.
+%% represents_poly_of(B, F): The bound B represents the class of functions poly(F(n)).
+%% Ontology properties :aTime, :dSpace, :isEqualTo are used as binary predicates.
+fof(atime_dspace_theorem_CKS81, axiom, ![F, B, C1, C2]: ((is_poly_time_constructible(F) & is_superlinear(F) & represents_poly_of(B, F) & 'aTime'(C1, B) & 'dSpace'(C2, B)) => 'isEqualTo'(C1, C2))).
+
+% --- subject :AUC-SPACE_log ---
+fof(auc_space_log_has_complete_problem, axiom, (?[P]: (isMemberOf(P, cAUC_SPACE_log) & isHardFor_wrtLogSpaceReductions(P, cAUC_SPACE_log)))).
+
+% --- subject :AUC-SPACE_log ---
+fof(auc_space_log_has_complete_problem_2, axiom, (?[P]: (isMemberOf(P, cAUC_SPACE_log) & isHardFor_wrtLogSpaceReductions(P, cAUC_SPACE_log)))).
+
+% --- subject <https ---
+fof(aw_t_collapses, axiom, (![T]: isEqualTo(aw(T), aw_star))).
+
+% --- subject :A_0PP ---
+fof(a0pp_eq_pp_implies_ph_in_pp, axiom, ('isEqualTo'('A_0PP', 'PP') => 'isSubClassOf'('PH', 'PP'))).
+
+% --- subject <https ---
+fof(ki02_theorem, axiom, (isEqualTo(p, bpp) | isSubClassOf(bpp, ne)) => (isNotSubClassOf(nexp, p_poly) | ~ isMemberOf(permanent, algp_poly))).
+
+% --- subject :AvgP ---
+fof(avgp_eq_distnp_implies_exp_eq_nexp, axiom, (isEqualTo('AvgP', 'DistNP') => isEqualTo('EXP', 'NEXP'))).
+
+% --- subject :AxP ---
+fof(axp_machines_in_re, axiom, is_in(set_of_turing_machines_for('AxP'), 'RE')).
+
+% --- subject :_if_AxPP_eq_AxP_then_BPP_eq_P ---
+fof(implication, axiom, (isEqualTo('AxPP', 'AxP') => isEqualTo('BPP', 'P'))).
+
+% --- subject :BC_eq_P ---
+fof(bc_eq_p_amplification, axiom, admits_efficient_amplification('BC_eq_P')).
+
+% --- subject :BC_eq_P ---
+fof(bc_eq_p_closure_properties, axiom, ((is_closed_under_union('BC_eq_P') & is_closed_under_intersection('BC_eq_P') & is_closed_under_disjunction('BC_eq_P') & is_closed_under_conjunction('BC_eq_P')))).
+
+% --- subject :BH ---
+fof(bh_collapse_implies_ph_collapse, axiom, ((?[C1, C2]: (is_bh_level(C1) & is_next_bh_level_of(C2, C1) & is_equal_to(C1, C2))) => is_equal_to(ph, sigma_p_3))).
+% In this formula:
+% - TPTP constants 'ph' and 'sigma_p_3' correspond to the individuals :PH and :Sigma_p_3.
+% - TPTP relation 'is_equal_to' corresponds to the object property :isEqualTo.
+% - 'is_bh_level(C)' means that C is a class at some level of the Boolean Hierarchy.
+
+% --- subject :BPE ---
+fof(bpe_ee_iff_exp_bpp, axiom, (isEqualTo('EE', 'BPE') <=> isEqualTo('EXP', 'BPP'))).
+
+% --- subject :_if_BPP_contains_NP_then_RP_eq_NP ---
+fof(bpp_contains_np_implies_rp_eq_np, axiom, (isSubClassOf(np, bpp) => isEqualTo(rp, np))).
+
+% --- subject :_if_BPP_contains_NP_then_PH_in_BPP ---
+fof(bpp_contains_np_implies_ph_in_bpp, axiom, (isSubClassOf(np, bpp) => isSubClassOf(ph, bpp))).
+
+% --- subject :_if_E_has_hard_problems_then_BPP_eq_P ---
+fof(e_hard_implies_bpp_eq_p, axiom, (requires_2_to_Omega_n_circuits_for_e => isEqualTo(bpp, p))).
+
+% --- subject :_proof_requirement_for_BPP_eq_P ---
+fof(proof_req_bpp_eq_p, axiom, (![X]: (proves(X, 'bpp_eq_p') => (proves(X, 'nexp_not_subclass_p_poly') | proves(X, 'sharp_p_req_superpoly_arith_circuits'))))).
+
+% --- subject :_oracle_for_BPP_no_complete_languages ---
+fof(oracle_bpp_no_complete, axiom, (?[O]: (isMemberOf(O, oracle) & ~ (?[L]: (isMemberOf(L, problem) & isMemberOf(L, bpp_power(O)) & isHardFor(L, bpp_power(O))))))).
+
+% --- subject :_oracle_for_P_eq_RP_neq_BPP ---
+fof(oracle_p_eq_rp_neq_bpp, axiom, (?[O]: (isMemberOf(O, oracle) & isEqualTo(p_power(O), rp_power(O)) & isNotSubClassOf(p_power(O), bpp_power(O))))).
+
+% --- subject :_zero_one_law_for_BPP ---
+fof(zero_one_law_bpp, axiom, (p_measure_is_zero(bpp) | isEqualTo(bpp, exp))).
+
+% --- subject :BPP_KT ---
+fof(bpp_kt_inverts_owf, axiom, (![F]: (is_one_way_function(F) => can_invert_on_non_negligible_fraction('BPP_KT', F)))).
+
+% --- subject :BPP_path ---
+fof(bpp_path_closed_under_union, axiom, is_closed_under_union('BPP_path')).
+
+% --- subject :BPP_path ---
+fof(bpp_path_closed_under_intersection, axiom, is_closed_under_intersection('BPP_path')).
+
+% --- subject :BPP_path ---
+fof(collapse_if_bpp_path_self_rel, axiom, (isEqualTo('BPP_path', 'BPP_path_power_BPP_path') => isEqualTo('PH', 'BPP_path'))).
+
+% --- subject :Sigma_2_p ---
+fof(collapse_if_bpp_path_contains_sigma2p, axiom, (isSubClassOf('Sigma_2_p', 'BPP_path') => isEqualTo('PH', 'BPP_power_NP'))).
+
+% --- subject <https ---
+fof(witness_equality_p, axiom, (isMemberOf('EQUALITY', 'BPP[power]cc') & ~ isMemberOf('EQUALITY', 'P[power]cc'))).
+
+% --- subject <https ---
+fof(witness_equality, axiom, (isMemberOf('EQUALITY', 'BPP[power]cc') & ~ isMemberOf('EQUALITY', 'NP[power]cc'))).
+
+% --- subject :BPP_par_log ---
+fof(exp_in_bpp_par_log_implies_exp_eq_bpp, axiom, (isSubClassOf('EXP', 'BPP_par_log') => isEqualTo('EXP', 'BPP'))).
+
+% --- subject :BPP_par_log ---
+fof(pspace_in_bpp_par_log_implies_pspace_eq_bpp, axiom, (isSubClassOf('PSPACE', 'BPP_par_log') => isEqualTo('PSPACE', 'BPP'))).
+
+% --- subject <https ---
+fof(bpp_mlog_definition, axiom, (![L]: (member_of(L, 'BPP/mlog') <=> ?[M]: (is_bpp_machine(M) & ?[A]: (is_advice_function(A) & is_logarithmic_size(A) & ![N]: ?[GoodAdvice]: (![X]: (isEqualTo(length(X), N) => ((member_of(X, L) => greatereq(probability(accepts(M, X, GoodAdvice)), quotient('2', '3'))) & (~ member_of(X, L) => lesseq(probability(accepts(M, X, GoodAdvice)), quotient('1', '3'))))))))))).
+
+% --- subject :_bpqp_h ---
+%% Signature for a function mapping a real number A to the complexity class BPTIME(2[power]((log n)[power]A)).
+% fof(bp_qpoly_class_type, type, bp_qpoly_class: $real > $i).
+
+% --- subject :_bpqp_h ---
+%% The BPQP hierarchy is strict: for all 1 <= a < b, BPTIME(2[power]((log n)[power]a)) is a strict subclass of BPTIME(2[power]((log n)[power]b)).
+fof(bpqp_hierarchy_is_strict, axiom, ![A, B]: ((greatereq(A, '1') & greater(B, A)) => isStrictSubClassOf(bp_qpoly_class(A), bp_qpoly_class(B)))).
+
+% --- subject :BPTIME_n_log_n ---
+fof(kv88_fact, axiom, (![Eps]: (greater(Eps, '0') => isStrictSubClassOf('BPTIME_n_log_n', bptime_eps(Eps))))).
+
+% --- subject :BPTIME_n_d_div_log_n ---
+fof(bar02_log_advice_hierarchy, axiom, (![D]: (greatereq(D, '1') => isStrictSubClassOf(class_bptime_advice(D, 'log'), class_bptime_advice(sum(D, '1'), 'log'))))).
+
+% --- subject :_bar02_conditional_hierarchy_fact ---
+fof(bar02_conditional_hierarchy, axiom, ((?[P]: (isMemberOf(P, 'BPP') & isHardFor(P, 'BPP'))) => (![D]: (greatereq(D, '1') => isStrictSubClassOf(class_bptime(D), class_bptime(sum(D, '1'))))))).
+
+% --- subject :BPTIME_n_d_div_1 ---
+fof(fs04_const_advice_hierarchy, axiom, (![D]: (greatereq(D, '1') => isStrictSubClassOf(class_bptime_advice(D, 'const'), class_bptime_advice(sum(D, '1'), 'const'))))).
+
+% --- subject :BP_d_minus_1_P ---
+fof(bp_d_p_hierarchy_strict_inclusion, axiom, (![L1, L2, C1, C2]: ((isLevelOf(L1, ':_bp_d_p_hierarchy') & isLevelOf(L2, ':_bp_d_p_hierarchy') & isNextLevel(L1, L2) & isOnLevel(C1, L1) & isOnLevel(C2, L2)) => isStrictSubClassOf(C1, C2)))).
+
+% --- subject :NP_intersect_coNP ---
+fof(np_intersect_conp_def, axiom, (![X]: (member(X, 'NP_intersect_coNP') <=> (member(X, 'NP') & member(X, 'coNP'))))).
+
+% --- subject <https ---
+fof(np_cc_int_conp_cc_def, axiom, (![P]: (isMemberOf(P, np_cc_int_conp_cc) <=> (isMemberOf(P, np_cc) & isMemberOf(P, coNP_cc))))).
+
+% --- subject :Pcc ---
+fof(pcc_eq_npcc_int_conpcc_def, axiom, (![P]: (isMemberOf(P, 'Pcc') <=> (isMemberOf(P, 'NPcc') & isMemberOf(P, coNPcc))))).
+
+% --- subject :MIP_EXP_rel_BFT98 ---
+fof(mip_exp_rel_bft98_definition, axiom, (![P]: (isMemberOf(P, 'MIP_EXP_rel_BFT98') <=> (isMemberOf(P, 'P_poly_rel_BFT98') & isMemberOf(P, 'P_power_NP_rel_BFT98') & isMemberOf(P, oplus_P_rel_BFT98))))).
+
+% --- subject :OIP ---
+fof(oip_definition, axiom, (![P]: (isMemberOf(P, 'OIP') <=> (isMemberOf(P, 'IP') & isMemberOf(P, 'P_slash_poly'))))).
+
+% --- subject :BQP ---
+fof(random_oracle_collapse, theorem, ((?[A]: (is_oracle(A) & equal(relativized_class('P', A), relativized_class('BQP', A)))) => equal('BQP', 'BPP'))).
+
+% --- subject <https ---
+fof(bqp_qpoly_sep_imp, axiom, ((isNotSubClassOf(quotient('BQP', qpoly), quotient('BQP', mpoly)) | isNotSubClassOf(quotient('BQP', mpoly), quotient('BQP', qpoly))) => isNotSubClassOf('PP', quotient('P', poly)))).
+
+% --- subject :f ---
+fof(f_is_constructible, axiom, is_time_constructible('f')).
+
+% --- subject :CC ---
+fof(cc_definition, axiom, (![L]: (isMemberOf(L, 'CC') <=> isReducibleTo_inLogSpace(L, 'CCVP')))).
+
+% --- subject :CH ---
+fof(tc0_eq_nc1_implies_ch_eq_pspace, axiom, (isEqualTo('TC0', 'NC1') => isEqualTo('CH', 'PSPACE'))).
+
+% --- subject :CL ---
+fof(cl_definition, axiom, cspace('CL', 'Log', 'Poly')).
+
+% --- subject :CLOG ---
+fof(clog_not_analog_of_dtimelog, axiom, (~ isContinuousAnalogOf('CLOG', 'DTIMELog'))).
+
+% --- subject <https ---
+fof(cl_sharp_p_definition, axiom, (![F]: (is_member_of(F, cl_sharp_p) <=> (is_member_of(F, sharp_p) & (?[M]: (is_nptm_for(M, F) & (?[P]: (is_polynomial(P) & (![X, PATH]: (is_computation_path(PATH, M, X) => isEqualTo(path_length(PATH), apply(P, input_length(X))))))) & (?[A]: (is_total_order_on_paths(A, M) & is_length_respecting(A) & has_poly_time_adjacency_check(A) & (![X]: is_contiguous(accepted_paths(M, X), A)))))))))).
+
+% --- subject :MMSNP ---
+fof(mmsnp_reduces_to_csp, axiom, (![P1]: (isMemberOf(P1, 'MMSNP') => (?[P2]: (isMemberOf(P2, 'CSP') & isReducibleTo_inRandPolyTime(P1, P2)))))).
+
+% --- subject :CZK ---
+fof(czk_properties, axiom, (closed_under_union('CZK') & has_public_coin_honest_verifier_version('CZK'))).
+
+% --- subject :CZK ---
+fof(non_relativizing_implications, axiom, non_relativizing('owf_implies_np_subset_czk') & non_relativizing('owf_implies_czk_eq_ip')).
+
+% --- subject :ch ---
+fof(counting_hierarchy_definition, axiom, (![Ckp, Ckp1, Lk, Lk1]: ((isLevelOf(Lk, 'ch') & isNextLevel(Lk, Lk1) & isOnLevel(Ckp, Lk) & isOnLevel(Ckp1, Lk1)) => (?[Oracle, RelClass]: (isHardFor(Oracle, Ckp) & isMemberOf(Oracle, Ckp) & hasBase(RelClass, 'PP') & hasPower(RelClass, Oracle) & isEqualTo(Ckp1, RelClass)))))).
+
+% --- subject :Check ---
+fof(check_eq_frIP_intersect_cofrIP, axiom, (![X]: (isMemberOf(X, 'Check') <=> (isMemberOf(X, frIP) & isMemberOf(X, cofrIP))))).
+
+% --- subject :Check ---
+fof(bg94_theorem, axiom, (isNotSubClassOf('NEE', 'BPEE') => isNotSubClassOf('NP', 'Check'))).
+
+% --- subject :Coh_intersect_NP ---
+fof(coh_intersect_np_def, axiom, (![X]: (isMemberOf(X, 'Coh_intersect_NP') <=> (isMemberOf(X, 'Coh') & isMemberOf(X, 'NP'))))).
+
+% --- subject :_fact_BG94_Coh_noninclusion ---
+fof(bg94_theorem_2, axiom, (isNotSubClassOf('NEE', 'BPEE') => (isNotSubClassOf('Coh_intersect_NP', 'compNP') & isNotSubClassOf('Coh_intersect_NP', 'Check') & isNotSubClassOf('Coh_intersect_NP', 'frIP')))).
+
+% --- subject :DQP ---
+fof(dqp_rel_np, axiom, (?[A]: (oracle(A) & isNotSubClassOf(relativize('NP', A), relativize('DQP', A))))).
+
+% --- subject :TimeHierarchyTheorem ---
+fof(time_hierarchy_theorem, axiom, (![F]: ((is_time_constructible(F) & is_greater_than_n(F)) => isStrictSubClassOf(dtime_class(F), dtime_class(time_hierarchy_successor(F)))))).
+
+% --- subject :DtimeDspaceInclusion ---
+fof(dtime_dspace_inclusion, axiom, (![F]: (is_space_constructible(F) => isStrictSubClassOf(dtime_class(F), dspace_class(F))))).
+
+% --- subject :DtimeOracleNotInPPoly ---
+fof(dtime_oracle_not_in_p_poly, axiom, (![F]: ((is_time_constructible(F) & is_superpolynomial(F)) => isNotSubClassOf(dtime_class_relativized(F, pp_oracle), p_slash_poly)))).
+
+% --- subject :_BpspaceInDtispTheorem ---
+fof(bpspace_in_dtisp, axiom, (![S]: ((is_bound(S) & is_space_constructible(S) & is_omega_log(S)) => is_subclass_of(class_bpspace(S), class_dtisp(exponential(S), square(S)))))).
+
+% --- subject :DisNP ---
+fof(raz94_implication, axiom, (optimal_propositional_proof_system_exists => has_complete_pair('DisNP'))).
+
+% --- subject :_OracleGSS03 ---
+fof(gss03_relativization, axiom, (~ has_complete_pair_relative_to('DisNP', '_OracleGSS03'))).
+
+% --- subject :DisNP ---
+fof(gs88_implication, axiom, ((~ isEqualTo('P', 'UP')) => contains_inseparable_pairs('DisNP', 'P'))).
+
+% --- subject :_OracleHS92 ---
+fof(hs92_relativization, axiom, (~ contains_inseparable_pairs_relative('DisNP', 'P', '_OracleHS92'))).
+
+% --- subject :DistNP ---
+fof(distnp_definition, axiom, (![A, Mu]: (is_member_of(pair(A, Mu), 'DistNP') <=> (is_member_of(A, 'NP') & is_p_computable(Mu))))).
+
+% --- subject :DistNP ---
+fof(distnp_has_complete_problems, axiom, (?[P]: (is_member_of('P', 'DistNP') & is_hard_for('P', 'DistNP')))).
+
+% --- subject :DistNP ---
+fof(distnp_complete_implies_npsamplable_complete, axiom, (![P]: ((is_member_of(P, 'DistNP') & is_hard_for(P, 'DistNP')) => (is_member_of(P, 'NP_P_samplable') & is_hard_for(P, 'NP_P_samplable'))))).
+
+% --- subject :E ---
+fof(e_not_equal_np_relativized, axiom, ![O, E_O, NP_O]: ((is_instance_of(O, c_Oracle) & is_instance_of(E_O, c_Class_Relative) & hasBase(E_O, c_E) & p_hasPower(E_O, O) & is_instance_of(NP_O, c_Class_Relative) & hasBase(NP_O, c_NP) & p_hasPower(NP_O, O)) => (~ isEqualTo(E_O, NP_O)))).
+
+% --- subject :E ---
+fof(e_not_equal_pspace_relativized, axiom, ![O, E_O, PSPACE_O]: ((is_instance_of(O, c_Oracle) & is_instance_of(E_O, c_Class_Relative) & hasBase(E_O, c_E) & p_hasPower(E_O, O) & is_instance_of(PSPACE_O, c_Class_Relative) & hasBase(PSPACE_O, c_PSPACE) & p_hasPower(PSPACE_O, O)) => (~ isEqualTo(E_O, PSPACE_O)))).
+
+% --- subject :E ---
+fof(def_collapsing, definition, ![A]: (p_is_collapsing(A) <=> (~ p_isMemberOf(A, c_P) & ![B]: ((p_isReducibleTo_inPolyTime_Turing(A, B) & p_isReducibleTo_inPolyTime_Turing(B, A)) => (p_isReducibleTo_inPolyTime_ManyOne(A, B) & p_isReducibleTo_inPolyTime_ManyOne(B, A)))))).
+fof(no_sparse_is_collapsing, axiom, (~ isEqualTo(c_E, c_NE) => ![A]: (p_is_sparse(A) => ~ p_is_collapsing(A)))).
+
+% --- subject :EE ---
+fof(ee_bpe_iff_exp_bpp, axiom, (isEqualTo('EE', 'BPE') <=> isEqualTo('EXP', 'BPP'))).
+
+% --- subject :_eee_bpee_ee_bpe_implication ---
+fof(ikw01_conjecture, axiom, (isEqualTo('EEE', 'BPEE') => isEqualTo('EE', 'BPE'))).
+
+% --- subject :E ---
+fof(e_level, axiom, isOnLevel('E', '_eh_0')).
+
+% --- subject :NE ---
+fof(ne_level, axiom, isOnLevel('NE', '_eh_1')).
+
+% --- subject :NE_NP ---
+fof(ne_np_level, axiom, isOnLevel('NE_NP', '_eh_2')).
+
+% --- subject :NE_Sigma_2_P ---
+fof(ne_sigma2p_level, axiom, isOnLevel('NE_Sigma_2_P', '_eh_3')).
+
+% --- subject :P ---
+fof(p_level, axiom, isOnLevel('P', '_ph_0')).
+
+% --- subject :NP ---
+fof(np_level, axiom, isOnLevel('NP', '_ph_1')).
+
+% --- subject :Sigma_2_P ---
+fof(sigma2p_level, axiom, isOnLevel('Sigma_2_P', '_ph_2')).
+
+% --- subject :EH ---
+fof(eh_collapse_ss04, hypothesis, (isSubClassOf(coNP, 'AM_polylog') => isEqualTo('EH', 'S_2_EXP_bullet_P_NP'))).
+
+% --- subject :EH ---
+fof(eh_collapse_pv04, hypothesis, (isSubClassOf(coNP, 'AM_polylog') => isEqualTo('EH', 'AM_EXP'))).
+
+% --- subject :EH ---
+fof(eh_seh_oracle_separation, axiom, (?[A]: (~ isSubClassOf(relativize('SEH', A), relativize('EH', A))))).
+
+% --- subject :ELEMENTARY ---
+fof(def_ELEMENTARY, axiom, (![Prob]: (isMemberOf(Prob, 'ELEMENTARY') <=> (?[C, F]: (isMemberOf(Prob, C) & dTime(C, F) & is_elementary_bound(F)))))).
+
+% --- subject :EL_kP ---
+fof(el_kp_definition, axiom, (![A]: (isMemberOf(A, 'EL_kP') <=> ('Problem'(A) & isSubClassOf(rel('Sigma_kP', A), rel('Sigma_k_minus_1P', oracle_join(A, 'SAT'))))))).
+
+% --- subject :EP ---
+fof(ep_subclassof_modkp_for_odd_k, axiom, (![K]: ((greatereq(K, '1') & isEqualTo(remainder_e(K, '2'), '1')) => isSubClassOf('EP', modkP(K))))).
+
+% --- subject :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS ---
+fof(fpt_eq_xp_uniform_implies_eptas_eq_ptas, hypothesis, (isEqualTo('FPT', 'XP_uniform') => isEqualTo('EPTAS', 'PTAS'))).
+
+% --- subject :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP ---
+fof(eptas_eq_ptas_implies_fpt_eq_wp, hypothesis, (isEqualTo('EPTAS', 'PTAS') => isEqualTo('FPT', 'W[P]'))).
+
+% --- subject :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS ---
+fof(fpt_strict_in_w1_implies_eptas_strict_in_ptas, hypothesis, (isStrictSubClassOf('FPT', 'W[1]') => isStrictSubClassOf('EPTAS', 'PTAS'))).
+
+% --- subject :_inclusion_P_rel_NP_in_EQP_rel_NP ---
+fof(inclusion_p_rel_np_in_eqp_rel_np, axiom, (![K, Oracle2K, OracleK, RelP, RelEQP]: ((is_parallel_NP_oracle(Oracle2K, product('2', K)) & is_parallel_NP_oracle(OracleK, K) & 'Class.Relative'(RelP) & hasBase(RelP, 'P') & hasPower(RelP, Oracle2K) & 'Class.Relative'(RelEQP) & hasBase(RelEQP, 'EQP') & hasPower(RelEQP, OracleK)) => isSubClassOf(RelP, RelEQP)))).
+
+% --- subject :_oracle_separation_EQP_Delta_2_p ---
+fof(eqp_delta2p_oracle_separation, axiom, (?[O, RelEQP, RelD2P]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & hasBase(RelEQP, 'EQP') & hasPower(RelEQP, O) & 'Class.Relative'(RelD2P) & hasBase(RelD2P, 'Delta_2_p') & hasPower(RelD2P, O) & isNotSubClassOf(RelEQP, RelD2P)))).
+
+% --- subject :_oracle_separation_EQP_Mod_pP ---
+fof(eqp_modpp_oracle_separation, axiom, (?[O, RelEQP, RelModP]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & hasBase(RelEQP, 'EQP') & hasPower(RelEQP, O) & 'Class.Relative'(RelModP) & hasBase(RelModP, 'Mod_pP') & hasPower(RelModP, O) & isNotSubClassOf(RelEQP, RelModP)))).
+
+% --- subject :_oracle_separation_EQP_NP ---
+fof(eqp_np_oracle_separation, axiom, (?[O, RelEQP, RelNP]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & hasBase(RelEQP, 'EQP') & hasPower(RelEQP, O) & 'Class.Relative'(RelNP) & hasBase(RelNP, 'NP') & hasPower(RelNP, O) & isNotSubClassOf(RelEQP, RelNP)))).
+
+% --- subject :ESPACE ---
+fof(if_E_eq_ESPACE_then_P_eq_BPP, axiom, (isEqualTo('E', 'ESPACE') => isEqualTo('P', 'BPP'))).
+
+% --- subject :ESPACE ---
+fof(if_E_has_measure_in_ESPACE_then_P_eq_BPP, axiom, (has_nonzero_measure_in('E', 'ESPACE') => isEqualTo('P', 'BPP'))).
+
+% --- subject :EXP ---
+fof(l_eq_p_imp_pspace_eq_exp, axiom, (isEqualTo(':L', ':P') => isEqualTo(':PSPACE', ':EXP'))).
+
+% --- subject :EXP ---
+fof(exp_in_ppoly_imp_exp_eq_ma, axiom, ('isSubClassOf'(':EXP', ':P_poly') => isEqualTo(':EXP', ':MA'))).
+
+% --- subject :EXP ---
+fof(su05_result, axiom, (~ 'isSubClassOf'(':EXP', ':NP_poly') => ~ 'isSubClassOf'(':EXP', ':P_parallel_NP_poly'))).
+
+% --- subject :FTime_f ---
+fof(ftime_dtime_equality_implies_hierarchy, axiom, (isEqualTo('FTime_f', 'DTIME_f') => isStrictSubClassOf('DTIME_f', 'DTIME_fg'))).
+
+% --- subject :PLS_relative_to_Aar03_oracle ---
+fof(existence_of_oracle_for_PLS_not_in_FBQP, axiom, (?[Oracle, PLS_rel, FBQP_rel]: ('Oracle'(Oracle) & 'Class.Relative'(PLS_rel) & 'hasBase'(PLS_rel, 'PLS') & 'hasPower'(PLS_rel, Oracle) & 'Class.Relative'(FBQP_rel) & 'hasBase'(FBQP_rel, 'FBQP') & 'hasPower'(FBQP_rel, Oracle) & 'isNotSubClassOf'(PLS_rel, FBQP_rel)))).
+
+% --- subject :_FH_infinite_rel_oracle_conjecture ---
+fof(fh_oracle_separation, axiom, (?[A]: ('Oracle'(A) & (![C1, C2, L1, L2]: ((('Class'(C1) & 'Class'(C2) & 'LevelOfHierarchy'(L1) & 'LevelOfHierarchy'(L2) & 'isLevelOf'(L1, '_fh') & 'isLevelOf'(L2, '_fh') & 'isNextLevel'(L2, L1) & 'isOnLevel'(C1, L1) & 'isOnLevel'(C2, L2))) => (?[RelC1, RelC2]: (('Class.Relative'(RelC1) & 'Class.Relative'(RelC2) & 'hasBase'(RelC1, C1) & 'hasBase'(RelC2, C2) & 'hasPower'(RelC1, A) & 'hasPower'(RelC2, A) & 'isStrictSubClassOf'(RelC1, RelC2))))))))).
+
+% --- subject <https ---
+fof(fnl_contained_in_sharpl_if_nl_eq_ul, axiom, (relates('NL', 'isEqualTo', 'UL') => relates('FNL', 'isSubClassOf', 'sharpL'))).
+
+% --- subject :_fp_fnp_iff_p_np ---
+fof(axiom, axiom, (isEqualTo('FP', 'FNP') <=> isEqualTo('P', 'NP'))).
+
+% --- subject :_npc_self_reducibility ---
+fof(axiom_2, axiom, ![D]: (isMemberOf(D, 'NPC') => ![F]: ((isMemberOf(F, 'FNP') & isFunctionVersionProblemOf(F, D)) => isReducibleTo(F, D)))).
+
+% --- subject :_fnp_self_reducibility_under_ee_neq_nee ---
+fof(axiom_3, axiom, (isNotSubClassOf('EE', 'NEE') => (?[PNP, PFNP]: (isMemberOf(PNP, 'NP') & isFunctionVersionProblemOf(PFNP, PNP) & ~ isReducibleTo(PFNP, PNP))))).
+
+% --- subject :_fnp_self_reducibility_under_ne_neq_cone ---
+fof(axiom_4, axiom, (isNotSubClassOf('NE', coNE) => (?[PNP, PFNP]: (isMemberOf(PNP, 'NP') & isFunctionVersionProblemOf(PFNP, PNP) & ~ isReducibleTo(PFNP, PNP))))).
+
+% --- subject :FO_DTC ---
+fof(deterministic_closure_condition, axiom, (![U, V1, V2]: ((phi(U, V1) & phi(U, V2)) => isEqualTo(V1, V2)))).
+
+% --- subject :_fo_log_i_eq_ac_i ---
+fof(fo_log_i_eq_ac_i, axiom, (![I]: equivalent_classes(fo_log_power_i(I), fo_uniform_ac_power_i(I)))).
+
+% --- subject :_fo_tn_is_ac_depth_tn ---
+fof(fo_tn_is_ac_depth_tn, axiom, (![T]: (is_time_constructible(T) => equivalent_classes(fo_class(T), fo_uniform_ac_depth_class(T))))).
+
+% --- subject :FP ---
+fof(fp_fnp_p_np_equivalence, axiom, (isEqualTo('FP', 'FNP') <=> isEqualTo('P', 'NP'))).
+
+% --- subject :FP ---
+fof(fp_np_log_implies_p_np, axiom, (isEqualTo('FP_power_NP', 'FP_power_NP_logqueries') => isEqualTo('P', 'NP'))).
+
+% --- subject :FPERT ---
+fof(fpert_definition, axiom, (![L]: (isMemberOf(L, 'FPERT') <=> (?[F1, F2, P, C]: (is_function(F1) & is_function(F2) & is_polynomial(P) & is_constant(C) & (![X, K1, K2]: (is_instance(X, K1, K2, L) => (has_ptm_decider_with_time_bound(L, product(f1(K1), p(size(X)))) & ((is_yes(X, K1, K2, L) => greatereq(acceptance_prob(X, K1, K2, L), sum('0.5', min(f2(K2), quotient('1', power(size(X), C)))))) & (is_no(X, K1, K2, L) => lesseq(acceptance_prob(X, K1, K2, L), '0.5'))))))))))).
+
+% --- subject :EPTAS ---
+fof(eptas_in_fpt_unless_fpt_eq_w1, hypothesis, (isEqualTo('FPT', 'W[1]') | isSubClassOf('EPTAS', 'FPT'))).
+
+% --- subject :Few ---
+fof(few_definition, axiom, ![L]: (is_member_of(L, 'Few') <=> (?[M, P1, Q]: (is_nondeterministic_turing_machine(M) & is_polynomial(P1) & is_poly_time_predicate(Q) & ![X]: (accepts(L, X) <=> (lesseq(number_of_accepting_paths(M, X), p1(length(X))) & evaluates_to_true(Q, X, number_of_accepting_paths(M, X)))))))).
+
+% --- subject :FewEXP ---
+fof(fewexp_characterisation, axiom, (isSubClassOf('SearchFewEXP', 'FEXP') <=> isSubClassOf('FewEXP', 'EXP_poly'))).
+
+% --- subject :_fact_HJV93 ---
+fof(hjv93_no_complete_set_for_relativized_fewp, axiom, (![L]: ~ (isMemberOf(L, 'FewP_rel_HJV93') & isHardFor_wrtPolyTimeReductions(L, 'FewP_rel_HJV93')))).
+
+% --- subject :GA ---
+fof('GA', axiom, ![X]: (isMemberOf(X, 'GA') <=> isReducibleTo_inPolyTime(X, 'GraphAutomorphismProblem'))).
+
+% --- subject :GI_problem ---
+fof(gi_np_complete_implies_ph_collapse, axiom, (isHardFor_wrtPolyTimeReductions('GI_problem', 'NP') => isEqualTo('PH', 'Sigma_p_2'))).
+
+% --- subject :HkP ---
+fof(h_kp_definition, axiom, (![A]: (isMemberOf(A, 'HkP') <=> (isMemberOf(A, 'NP') & (?[C]: ('Class.Relative'(C) & hasBase(C, 'Sigma_k_p') & hasPower(C, A) & isEqualTo(C, 'Sigma_kplus1_p'))))))).
+
+% --- subject :H_0P ---
+fof(npc_cook_definition, axiom, (![P]: (isMemberOf(P, 'NPC_Cook') <=> (isMemberOf(P, 'NP') & isHardFor_wrtPolyTimeReductions(P, 'NP'))))).
+
+% --- subject :H_1P ---
+fof(npc_strong_nd_turing_definition, axiom, (![P]: (isMemberOf(P, 'NPC_strong_ND_Turing') <=> (isMemberOf(P, 'NP') & isHardFor_wrtStrongNDTuringReductions(P, 'NP'))))).
+
+% --- subject :HalfP ---
+fof(halfp_in_modkp, axiom, ![K]: (is_odd(K) => isSubClassOf('HalfP', modP(K)))).
+
+% --- subject :HalfP ---
+fof(halfp_in_dyadic_classes, axiom, ![R]: ((greater(R, '0') & less(R, '1') & is_dyadic_fraction(R)) => isSubClassOf('HalfP', exactProbP(R)))).
+
+% --- subject :HeurDTIME_delta_f ---
+fof(heur_dtime_delta_f_definition, axiom, (![L, D]: (is_member_of_dist_class(pair(L, D), 'HeurDTIME_delta_f') <=> ?[A]: (is_deterministic_algorithm(A) & (![X]: (in_support(X, D) => runs_in_time_le(A, X, apply('_f', length(X))))) & (![N]: (probability(l_x, 'P') & drawn_from_dist_len(l_x, D, N) & ~isEqualTo(algorithm_output(A, l_x), language_predicate(L, l_x)) => lesseq('P', apply('_delta', N)))))))).
+
+% --- subject :HeurPP ---
+fof(heurpp_is_distributional, axiom, (![X]: (isMemberOf(X, 'HeurPP') => distributional_problem(X)))).
+
+% --- subject <https ---
+fof(np_in_ic_log_poly_implies_p_eq_np, axiom, ('isSubClassOf'('NP', 'IC[log,poly]') => 'isEqualTo'('P', 'NP'))).
+
+% --- subject <https ---
+fof(self_reducible_in_ic_log_poly_is_in_p, axiom, (![X]: (('SelfReducibleProblem'(X) & 'isMemberOf'(X, 'IC[log,poly]')) => 'isMemberOf'(X, 'P')))).
+
+% --- subject :IPP ---
+fof(ipp_eq_pspace_relativized, axiom, (![A]: is_equal(relativize('IPP', A), relativize('PSPACE', A)))).
+
+% --- subject :LOGCFL ---
+fof(logcfl_definition, axiom, (![P]: (isMemberOf(P, 'LOGCFL') <=> isReducibleTo_inLogSpace(P, 'cflMembership')))).
+
+% --- subject :LOGLOG ---
+fof(loglog_ah_incomparable, axiom, (![N]: (greater(N, '1') => (~ isSubClassOf(sigma_loglog(N), pi_loglog(N)) & ~ isSubClassOf(pi_loglog(N), sigma_loglog(N)))))).
+
+% --- subject :LOGSNP ---
+fof(logsnp_consequence_fk97, hypothesis, (isEqualTo('P', 'LOGSNP') => (![F, G, C1, C2]: ((is_constructible(F) & is_bound_gt_n(F) & big_o(G, mult(F, log(F))) & nTime(C1, F) & dTime(C2, power(G, sqrt(G)))) => isSubClassOf(C1, C2))))).
+
+% --- subject :NP_cap_coNP ---
+fof(def_NP_cap_coNP, axiom, (![Prob]: (isMemberOf(Prob, 'NP_cap_coNP') <=> (isMemberOf(Prob, 'NP') & isMemberOf(Prob, 'coNP'))))).
+
+% --- subject :_lkp ---
+fof(lkp_inclusion, axiom, (![C1, C2, L1, L2]: ((isLevelOf(L1, '_lkp') & isOnLevel(C1, L1) & isLevelOf(L2, '_lkp') & isOnLevel(C2, L2) & isNextLevel(L2, L1)) => isSubClassOf(C1, C2)))).
+
+% --- subject :_lkp ---
+fof(lkp_in_NP, axiom, (![C, L]: ((isLevelOf(L, '_lkp') & isOnLevel(C, L)) => isSubClassOf(C, 'NP')))).
+
+% --- subject :L_1P ---
+fof(def_L_1P, axiom, (![A]: ((t_Oracle(A) & isMemberOf(A, 'L_1P')) <=> (?[RelClass]: (t_Class_Relative(RelClass) & hasBase(RelClass, 'Sigma_1[power]p') & hasPower(RelClass, A) & isEqualTo(RelClass, 'Sigma_1[power]p')))))).
+
+% --- subject :L_2P ---
+fof(def_L_2P, axiom, (![A]: ((t_Oracle(A) & isMemberOf(A, 'L_2P')) <=> (?[RelClass]: (t_Class_Relative(RelClass) & hasBase(RelClass, 'Sigma_2[power]p') & hasPower(RelClass, A) & isEqualTo(RelClass, 'Sigma_2[power]p')))))).
+
+% --- subject :LogFew ---
+fof(logfew_subclassof_modkl, axiom, ![K]: (greater(K, '1') => isSubClassOf('LogFew', modL(K)))).
+
+% --- subject :LogFewNL ---
+fof(logfewnl_in_modzkl, axiom, (![K]: (greater(K, '1') => is_subclass_of(c_LogFewNL, f_mod_z_l(K))))).
+
+% --- subject :MAPrime ---
+fof(gi_in_pslashpoly_implies_cogi_in_maprime, axiom, (isMemberOf('GI', 'Pslashpoly') => isMemberOf(coGI, 'MAPrime'))).
+
+% --- subject :_IKW01_theorem1 ---
+fof(ikw01_ma_e_theorem, axiom, (isEqualTo('MA_E', 'NEE') => (![P]: (isMemberOf(P, 'MA') <=> (isMemberOf(P, 'NEXP') & isMemberOf(P, 'coNEXP')))))).
+
+% --- subject :MA_POLYLOG ---
+fof(bfnw93_theorem, axiom, (isSubClassOf('NEXP', 'P_poly') => isEqualTo('EXP', 'MA'))).
+
+% --- subject :MM ---
+fof(mm_definition, axiom, ![P]: (isMemberOf(P, 'MM') <=> isEquivalentTo_inLinearTime(P, 'MatrixMultiplication'))).
+
+% --- subject :MMSNP ---
+fof(mmsnp_dichotomy_hypothesis, hypothesis, (![L]: (isMemberOf(L, 'MMSNP') => (isMemberOf(L, 'P') | isHardFor_wrtPolyTimeReductions(L, 'NP'))))).
+
+% --- subject :MMSNP ---
+fof(mmsnp_maximality_hypothesis, hypothesis, (~ isEqualTo('P', 'NP') => (![C]: ((isStrictSubClassOf(C, 'NP') & isStrictSubClassOf('MMSNP', C)) => (?[L]: (isMemberOf(L, C) & ~ isMemberOf(L, 'P') & ~ isHardFor_wrtPolyTimeReductions(L, 'NP'))))))).
+
+% --- subject :S5P ---
+fof(nonsolvable_group_p_is_pspace, axiom, ![C, G]: ((isMemberOf(G, nonsolvable_group) & hasAcceptanceMonoid(C, G) & extendsByMonoidAcceptance(C, 'P')) => isEqualTo(C, 'PSPACE'))).
+
+% --- subject :_closure_MaxPB_PTAS ---
+fof(def_closure_MaxPB_PTAS, axiom, (![P]: (isMemberOf(P, '_closure_MaxPB_PTAS') <=> (?[Q]: (isMemberOf(Q, 'MaxPB') & isReducibleTo_underPTASReductions(P, Q)))))).
+
+% --- subject :_fact_apx_is_ptas_closure_of_maxsnp ---
+fof(apx_is_ptas_closure_of_maxsnp, axiom, (isMemberOf('isSubClassOf', 'MaxSNP', 'APX') & is_closed_under_ptas_reduction('APX') & (![C]: ((isMemberOf('isSubClassOf', 'MaxSNP', C) & is_closed_under_ptas_reduction(C)) => isMemberOf('isSubClassOf', 'APX', C))))).
+
+% --- subject :ModL ---
+fof(modl_definition, axiom, (![X]: (member(X, 'ModL') <=> (?[F, G]: (member_function(F, 'GapL') & member_function(G, 'FL') & (?[P, A]: (is_prime(P) & is_natural(A) & apply_func_yields_string_with_length(G, X, power(P, A)))) & (?[VF, VGLen]: (apply_func_yields_integer(F, X, VF) & apply_func_yields_string_with_length(G, X, VGLen) & congruent(VF, '0', VGLen)))))))).
+
+% --- subject :LogFewNL ---
+fof(logfewnl_in_modzkl_2, axiom, (![K]: (greatereq(K, '2') => is_subclass_of(log_few_nl, mod_z_l(K))))).
+
+% --- subject :SL ---
+fof(fact, axiom, (![K]: (prime(K) => isSubClassOf(sl, mod_k_l(K))))).
+
+% --- subject <https ---
+fof(fact_2, axiom, (![K]: (prime(K) => isEqualTo(mod_k_l_power_mod_k_l(K), mod_k_l(K))))).
+
+% --- subject :LogFew ---
+fof(fact_3, axiom, (![K]: ((integer(K) & greater(K, '1')) => isSubClassOf(logfew, mod_k_l(K))))).
+
+% --- subject :NC0 ---
+fof(aik04_result, axiom, ((?[F]: (is_one_way_function_in_nc0('F') & has_locality('F', '4'))) & (?[G]: (is_pseudorandom_generator_in_nc0('G') & has_locality('G', '4'))))).
+
+% --- subject :NC0 ---
+fof(locality_2_impossible, axiom, (![G]: ((is_one_way_function_in_nc0('G') | is_pseudorandom_generator_in_nc0('G')) => ~ (has_locality('G', '2'))))).
+
+% --- subject <https ---
+fof(kv94_fact, axiom, (is_computable_in(family_kv94, 'NC[power]1') & (is_efficiently_learnable(family_kv94) => ?[Algo]: (is_efficient_algorithm(Algo) & for_factoring_blum_integers(Algo))))).
+
+% --- subject <https ---
+fof(bt88_fact, axiom, (~ isEqualTo('NC[power]1', 'ACC[power]0') => width_5_is_necessary_for_pbp)).
+
+% --- subject <https ---
+fof(asv00_fact, axiom, can_be_simulated_on('NC[power]1', quantum_computer_with_3_qubits_1_pure_2_mixed)).
+
+% --- subject :NEE ---
+fof(ma_equals_nexp_conexp_if_ma_e_equals_nee, axiom, (isEqualTo('MA_E', 'NEE') => (![X]: (isMemberOf(X, 'MA') <=> (isMemberOf(X, 'NEXP') & isMemberOf(X, coNEXP)))))).
+
+% --- subject :NEXP ---
+fof(nexp_in_p_poly_iff_nexp_eq_ma, axiom, (isSubClassOf('NEXP', 'Pslashpoly') <=> isEqualTo('NEXP', 'MA'))).
+
+% --- subject :NEXP ---
+fof(p_eq_rp_implies_nexp_not_in_sac, axiom, (isEqualTo('P', 'RP') => isNotSubClassOf('NEXP', 'SAC_poly'))).
+
+% --- subject :NEXP ---
+fof(bpp_and_problem_in_p_implies_nexp_not_in_pslashpoly, axiom, ((isEqualTo('P', 'BPP') & isMemberOf('BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX', 'P')) => isNotSubClassOf('NEXP', 'Pslashpoly'))).
+
+% --- subject :NEXP ---
+fof(nexp_in_pslashpoly_implies_nexp_in_p_power_perm, axiom, (isSubClassOf('NEXP', 'Pslashpoly') => isSubClassOf('NEXP', 'P_power_Perm'))).
+
+% --- subject :NEXP ---
+fof(nexp_neq_exp_iff_sparse_in_np_not_p, axiom, ((~ (isEqualTo('NEXP', 'EXP'))) <=> (?[S]: (isMemberOf(S, 'SPARSE') & isMemberOf(S, 'NP') & ~ (isMemberOf(S, 'P')))))).
+
+% --- subject :NIPZK ---
+fof(nipzk_oracle_separations, axiom, ((?[O1]: (oracle(O1) & not_subclass(relativize('PZK', O1), relativize('NIPZK', O1)))) & (?[O2]: (oracle(O2) & not_subclass(relativize('NIPZK', O2), relativize('coNIPZK', O2)) & not_subclass(relativize('coNIPZK', O2), relativize('NIPZK', O2)))) & (?[O3]: (oracle(O3) & not_subclass(relativize('NIPZK', O3), relativize('SBP', O3)) & not_subclass(relativize('SBP', O3), relativize('NIPZK', O3)))))).
+
+% --- subject :NISZK ---
+fof(gsv99_implication, axiom, ((~ isEqualTo('SZK', 'BPP')) => (~ isEqualTo('NISZK', 'BPP')))).
+
+% --- subject :NISZK ---
+fof(niszk_complement_equivalence, axiom, (isEqualTo('NISZK', 'SZK') <=> isEqualTo('NISZK', 'coNISZK'))).
+
+% --- subject :NISZK ---
+fof(niszk_pp_separation, axiom, (~ isEqualTo('NISZK_rel_BCHTV17', 'PP_rel_BCHTV17'))).
+
+% --- subject :NLO ---
+fof(logspace_hierarchy_equivalence, theorem, (isStrictSubClassOf(i_L, i_NL) <=> logspaceApproximationClassesFormAHierarchy)).
+
+% --- subject :_NLOG_P_oracle_separation ---
+fof(nlog_p_oracle_separation, axiom, (?[A, NLOGA, PA]: ('Oracle'(A) & 'Class.Relative'(NLOGA) & isMemberOf(NLOGA, 'hasBase', 'NLOG') & isMemberOf(NLOGA, 'hasPower', A) & 'Class.Relative'(PA) & isMemberOf(PA, 'hasBase', 'P') & isMemberOf(PA, 'hasPower', A) & isMemberOf(NLOGA, 'isNotSubClassOf', PA)))).
+
+% --- subject :NNC_poly ---
+fof(nnc_poly_def, axiom, nnc_definition('NNC_poly', 'NC', 'Poly')).
+
+% --- subject :NNC_log ---
+fof(nnc_log_def, axiom, nnc_definition('NNC_log', 'NC', 'Log')).
+
+% --- subject :NNC_polylog ---
+fof(nnc_polylog_def, axiom, nnc_definition('NNC_polylog', 'NC', 'PolyLog')).
+
+% --- subject :_fact_none_closed_poly_reduc ---
+fof(none_is_closed_under_poly_time_reductions, axiom, (![L1, L2]: ((isMemberOf(L1, 'NONE') & isReducibleTo_inPolyTime(L2, L1)) => isMemberOf(L2, 'NONE')))).
+
+% --- subject :_fact_none_eq_sparse_cosparse ---
+fof(none_equals_sparse_intersect_cosparse, axiom, (![L]: (isMemberOf(L, 'NONE') <=> (isMemberOf(L, 'SPARSE') & isMemberOf(L, 'coSPARSE'))))).
+
+% --- subject :_fact_none_eq_tally_cotally ---
+fof(none_equals_tally_intersect_cotally, axiom, (![L]: (isMemberOf(L, 'NONE') <=> (isMemberOf(L, 'TALLY') & isMemberOf(L, 'coTALLY'))))).
+
+% --- subject :NP_intersect_coNP ---
+fof(definition_np_intersect_conp, axiom, (![P]: (isMemberOf(P, 'NP_intersect_coNP') <=> (isMemberOf(P, 'NP') & isMemberOf(P, 'coNP'))))).
+
+% --- subject <https ---
+fof(definition_p_power_np_intersect_conp, axiom, (![P]: (isMemberOf(P, 'P_power_NP_intersect_coNP') <=> (isMemberOf(P, 'P_power_NP') & isMemberOf(P, 'coNP'))))).
+
+% --- subject :NP_intersect_coNP ---
+fof(hard_problem_in_intersection_implies_collapse, axiom, ((?[P]: (isMemberOf(P, 'NP_intersect_coNP') & isHardFor_wrtPolyTimeReductions(P, 'NP'))) => isEqualTo('NP', 'coNP'))).
+
+% --- subject :Low_NP ---
+fof(definition_low_np, axiom, (![L]: (isMemberOf(L, 'Low_NP') <=> (?[C]: (hasBase(C, 'NP') & hasPower(C, L) & isEqualTo(C, 'NP')))))).
+
+% --- subject :NE_intersect_coNE ---
+fof(definition_ne_intersect_cone, axiom, (![P]: (isMemberOf(P, 'NE_intersect_coNE') <=> (isMemberOf(P, 'NE') & isMemberOf(P, 'coNE'))))).
+
+% --- subject :PH ---
+fof(ax, axiom, (isSubClassOf('NP', 'NP_intersect_coNP_slash_poly') => isEqualTo('PH', 'S_2P_pow_NP_intersect_coNP'))).
+
+% --- subject :NPC ---
+fof(npc_def, axiom, (![X]: (isMemberOf(X, 'NPC') <=> (isMemberOf(X, 'NP') & isHardFor_wrtPolyTimeReductions(X, 'NP'))))).
+
+% --- subject :NP ---
+fof(natural_proofs, axiom, (exists_natural_proof('np_not_subclass_p_poly') => not_exists_secure_PRG)).
+
+% --- subject :NP ---
+fof(p_eq_np_implies_np_eq_conp, axiom, (isEqualTo('P', 'NP') => isEqualTo('NP', 'coNP'))).
+
+% --- subject :NPI ---
+fof(npi_def, axiom, ![X]: (isMemberOf(X, 'NPI') <=> (isMemberOf(X, 'NP') & ~ isMemberOf(X, 'P') & ~ isMemberOf(X, 'NPC')))).
+
+% --- subject :NPI ---
+fof(ladner_theorem, axiom, (~ isEqualTo('P', 'NP') => ?[X]: isMemberOf('X', 'NPI'))).
+
+% --- subject :PH ---
+fof(bhz_theorem, axiom, ((isSubClassOf('NP', 'coAM') | isSubClassOf('NP', 'BPP')) => isEqualTo('PH', 'Sigma_2_p'))).
+
+% --- subject :PH ---
+fof(kl_lemma, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'Sigma_2_p'))).
+
+% --- subject :PH ---
+fof(collapse_from_conp_in_nppoly, axiom, (isSubClassOf('coNP', 'NP/poly') => isEqualTo('PH', 'Sigma_3_p'))).
+
+% --- subject :NP ---
+fof(mahaney_theorem, axiom, ((?[L]: (isMemberOf('L', 'NPC') & is_sparse('L')))) => isEqualTo('P', 'NP')).
+
+% --- subject :NPC ---
+fof(npc_definition, axiom, (![X]: (isMemberOf(X, 'NPC') <=> (isMemberOf(X, 'NP') & isHardFor_wrtPolyTimeReductions(X, 'NP'))))).
+
+% --- subject :NPC ---
+fof(mahaney_theorem_2, axiom, ((?[X]: (isMemberOf(X, 'NPC') & isMemberOf(X, 'SparseProblems'))) => isEqualTo('P', 'NP'))).
+
+% --- subject :NPC ---
+fof(npc_psuperterse_unless_p_eq_np, axiom, (isEqualTo('P', 'NP') | (![X]: (isMemberOf(X, 'NPC') => isMemberOf(X, 'PSuperterseProblems'))))).
+
+% --- subject :NPI ---
+fof(npi_definition, axiom, (![X]: (isMemberOf(X, 'NPI') <=> (isMemberOf(X, 'NP') & ~ isMemberOf(X, 'P') & ~ isMemberOf(X, 'NPC'))))).
+
+% --- subject :NPI ---
+fof(ladner_theorem_2, axiom, (isStrictSubClassOf('P', 'NP') => (?[X]: isMemberOf(X, 'NPI')))).
+
+% --- subject :NP_P-samplable ---
+fof(completeness_implication, axiom, (![Prob]: ((isMemberOf(Prob, 'DistNP') & isHardFor(Prob, 'DistNP')) => (isMemberOf(Prob, 'NP_P-samplable') & isHardFor(Prob, 'NP_P-samplable'))))).
+
+% --- subject :NPSV ---
+fof(p_eq_np_iff_fp_eq_npsv, axiom, (isEqualTo('P', 'NP') <=> isEqualTo('FP', 'NPSV'))).
+
+% --- subject :_implication_CKK95 ---
+fof(ckk95_implication, axiom, ((~ isEqualTo(':P/poly', ':NP/poly')) => (~ isEqualTo(':P_C', ':NP_C')))).
+
+% --- subject :_implication_BCS97 ---
+fof(bcs97_implication, axiom, (t_nk_factorial_growth_conjecture => (~ isEqualTo(':P_C', ':NP_C')))).
+
+% --- subject :NP_C ---
+fof(known_implication, axiom, ((~ isEqualTo(p_slash_poly, np_slash_poly)) => (~ isEqualTo(p_c, np_c)))).
+
+% --- subject <https ---
+fof(np_k_cc_neq_rp_k_cc, axiom, $true).
+
+% --- subject :NP_log ---
+fof(fk05_theorem, axiom, (isSubClassOf(c_EXP, c_NP_log) <=> isEqualTo(c_EXP, c_P_parallel_NP))).
+
+% --- subject <https ---
+fof(if_coNP_in_NP_poly_then_PH_collapses, axiom, (isSubClassOf('coNP', 'NP/poly') => isEqualTo('PH', 'Sigma[power]p_3'))).
+
+% --- subject :NSPACE_f ---
+fof(savitch_theorem, axiom, ![C1, C2, F, F2]: (('nSpace'(C1, F) & 'dSpace'(C2, F2) & 'isSquareOf'(F2, F)) => 'isSubClassOf'(C1, C2))).
+
+% --- subject :NSPACE_n_k ---
+fof(nspace_hierarchy_theorem, axiom, ![C1, C2, F1, F2]: (('nSpace'(C1, F1) & 'nSpace'(C2, F2) & 'is_o_of'(F1, F2) & tptp_is_space_constructible(F2)) => 'isStrictSubClassOf'(C1, C2))).
+
+% --- subject <https ---
+fof(nt_star_inclusions_logic, axiom, (((isStrictSubClassOf('NT', 'NT_star') & isStrictSubClassOf('NT_star', 'ParityP')) | (isEqualTo('NT', 'NT_star') & isEqualTo('NT_star', 'ParityP'))) & ((isEqualTo('NT', 'NT_star') & isEqualTo('NT_star', 'ParityP')) => isEqualTo('ParityP', 'P')))).
+
+% --- subject :_NondeterministicTimeHierarchyTheorem ---
+fof(nondeterministic_time_hierarchy_theorem, axiom, (![F, G]: ((is_bound(F) & is_bound(G) & is_time_constructible(F) & is_time_constructible(G) & f_n_plus_1_is_o_of_g(F, G)) => (![ClassF, ClassG]: ((nTime(ClassF, F) & nTime(ClassG, G)) => ~ isEqualTo(ClassF, ClassG)))))).
+
+% --- subject :_Kan82_Theorem ---
+fof(kan82_theorem, axiom, (![F]: ((is_bound(F) & is_time_constructible(F) & is_superpolynomial(F)) => (![NTIMEF, NTIMEF_rel_SAT]: ((nTime(NTIMEF, F) & hasBase(NTIMEF_rel_SAT, NTIMEF) & hasPower(NTIMEF_rel_SAT, 'SAT')) => isNotSubClassOf(NTIMEF_rel_SAT, 'P_poly')))))).
+
+% --- subject :Nearly-P ---
+fof(nearly_p_definition, axiom, (![L]: (isMemberOf(L, 'Nearly-P') <=> ![K]: (?[LK]: (isMemberOf(LK, 'P') & ![N]: (greatereq(N, '1') => lesseq(countDiffs(L, LK, N), ceiling(quotient(power('2', N), power(N, K)))))))))).
+
+% --- subject :OMA ---
+fof(np_in_oma_iff_np_in_p_poly, axiom, (isSubClassOf('NP', 'OMA') <=> isSubClassOf('NP', 'P_poly'))).
+
+% --- subject :OMA ---
+fof(exp_in_p_poly_iff_exp_eq_oma, axiom, (isSubClassOf('EXP', 'P_poly') <=> isEqualTo('EXP', 'OMA'))).
+
+% --- subject :ONP ---
+fof(fsw09_equivalence_2, axiom, (isEqualTo('ONP', 'NP') <=> isSubClassOf('NP', 'P/poly'))).
+
+% --- subject :ONP ---
+fof(fsw09_equivalence_1, axiom, (isSubClassOf('NP', 'P/poly') <=> isSubClassOf('ONP_1', 'P/poly'))).
+
+% --- subject :ONP ---
+fof(gm15_implication, hypothesis, (isNotSubClassOf('NE', 'E') => ~ (isEqualTo('ONP', 'P')))).
+
+% --- subject :O_2P ---
+fof(karp_lipton_collapse_to_o2p, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'O_2P'))).
+
+% --- subject :P-Sel ---
+fof(p_sel_np_implies_p_eq_np, axiom, (isSubClassOf('NP', 'P-Sel') => isEqualTo('P', 'NP'))).
+
+% --- subject <https ---
+fof(pac0_definition, axiom, ![P]: (isMemberOf(P, ':PAC[power]0') <=> ?[F]: (is_function_in_class(F, ':DiffAC[power]0') & ![X]: (accepts(P, X) <=> greater(apply(F, X), '0'))))).
+
+% --- subject :_PCP_containment_fact ---
+fof(pcp_containment_rule, axiom, (![R, Q]: isSubClassOf(pcp_class(R, Q), ntime_class(add(mult(exp(o(R)), Q), poly))))).
+
+% --- subject :_FGL91_theorem ---
+fof(fgl91_theorem, axiom, (isSubClassOf('NP', 'PCP_o{log}_o{log}') => isEqualTo('P', 'NP'))).
+
+% --- subject :_Hel84_oracle_existence ---
+fof(hel84_oracle, axiom, (?[A]: (class_assertion('Oracle', A) & isEqualTo(fowl_relativize('NP', A), fowl_relativize('EXP', A))))).
+
+% --- subject :_For94_consequence ---
+fof(for94_implication, axiom, ((?[B]: (class_assertion('Oracle', B) & isEqualTo(fowl_relativize('PCP_log_1', B), fowl_relativize('EXP', B)))) => (~ isEqualTo('P', 'NP')))).
+
+% --- subject :_PCP_inequality ---
+fof(pcp_inequality_fact, axiom, (~ isEqualTo('PCP_log_log', 'PCP_poly_poly'))).
+
+% --- subject :_HCC92_oracle_existence ---
+fof(hcc92_oracle, axiom, (?[C]: (class_assertion('Oracle', C) & isEqualTo(fowl_relativize('PCP_log_log', C), fowl_relativize('PCP_poly_poly', C))))).
+
+% --- subject :PDQP ---
+fof(bqp_neq_pdqp_relative, axiom, (?[O, BQP_O, PDQP_O]: ('Oracle'(O) & 'Class.Relative'(BQP_O) & hasBase(BQP_O, 'BQP') & hasPower(BQP_O, O) & 'Class.Relative'(PDQP_O) & hasBase(PDQP_O, 'PDQP') & hasPower(PDQP_O, O) & (isNotSubClassOf(BQP_O, PDQP_O) | isNotSubClassOf(PDQP_O, BQP_O))))).
+
+% --- subject :PDQP ---
+fof(np_not_in_pdqp_relative, axiom, (?[O, NP_O, PDQP_O]: ('Oracle'(O) & 'Class.Relative'(NP_O) & hasBase(NP_O, 'NP') & hasPower(NP_O, O) & 'Class.Relative'(PDQP_O) & hasBase(PDQP_O, 'PDQP') & hasPower(PDQP_O, O) & isNotSubClassOf(NP_O, PDQP_O)))).
+
+% --- subject :PH ---
+fof(cai86, axiom, (?[A]: isStrictSubClassOf(relativize('PH', A), relativize('PSPACE', A)))).
+
+% --- subject :PH ---
+fof(rst15, axiom, (?[A]: (![K]: isStrictSubClassOf(relativize(sigma_p(sum(K, '1')), A), relativize(sigma_p(K), A))))).
+
+% --- subject :PH ---
+fof(boo94, axiom, ((?[A]: (?[K]: isEqualTo(relativize('PH', A), relativize('Sigma_k_p', A)))) => (?[K]: isEqualTo('PH', 'Sigma_k_p')))).
+
+% --- subject :_cpo07_implication ---
+fof(cpo07_implication, axiom, (isEqualTo('P_power_SAT_1', 'P_power_SAT_2') => isSubClassOf('PH', 'NP'))).
+
+% --- subject :PL ---
+fof(pl_self_relativization, axiom, (![A, RelPL]: ((isMemberOf(A, c_PL) & hasBase(RelPL, c_PL) & hasPower(RelPL, A)) => isEqualTo(RelPL, c_PL)))).
+
+% --- subject :_ct07_conjecture ---
+fof(ct07_conjecture, axiom, (isSubClassOf('PPAD', 'P') => isSubClassOf('PLS', 'P'))).
+
+% --- subject <https ---
+fof(axiom_5, axiom, (allows_partial_functions => isNotSubClassOf('BPP[power]cc', 'P[power]NPcc'))).
+
+% --- subject <https ---
+fof(kadin_collapse_theorem, axiom, (isEqualTo('P[power]NP[1]', 'P[power]NP[2]') => (isEqualTo('P[power]NP[1]', 'P[power]NP[log]') & isEqualTo('PH', 'Delta_3[power]p')))).
+
+% --- subject <https ---
+fof(p_np_k_containment, axiom, (![K]: (greatereq(K, '0') => isSubClassOf(p_np_k(K), p_np_log)))).
+
+% --- subject :_CS92_Theorem ---
+fof(cs92_theorem, axiom, (![K]: (greatereq(K, '1') => equal_classes(p_np_adaptive_log_k(K), p_np_nonadaptive_log_k_minus_1_rounds(K))))).
+
+% --- subject :PP ---
+fof(pp_closure_properties, axiom, ((![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(union(L1, L2), 'PP'))) & (![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(intersection(L1, L2), 'PP'))))).
+
+% --- subject :PP ---
+fof(random_oracle_separation, hypothesis, isEqualTo(prob_strict_subclass_of('PP', 'PSPACE'), '1')).
+
+% --- subject :_relative_statement1 ---
+fof(relative_ppa_not_contains_pls, axiom, (?[A]: ('Oracle'(A) & is_not_subclass_of(fowl_relativize('PLS', A), fowl_relativize('PPA', A))))).
+
+% --- subject :_relative_statement2 ---
+fof(relative_ppa_not_contains_ppp, axiom, (?[A]: ('Oracle'(A) & is_not_subclass_of(fowl_relativize('PPP', A), fowl_relativize('PPA', A))))).
+
+% --- subject :_relative_statement3 ---
+fof(relative_ppp_not_contains_ppa, axiom, (?[A]: ('Oracle'(A) & is_not_subclass_of(fowl_relativize('PPA', A), fowl_relativize('PPP', A))))).
+
+% --- subject :fact_PQUERY_rel_neq_PSPACE_rel ---
+fof(pquery_rel_inequality, axiom, (~ 'isEqualTo'('PQUERY_rel_A', 'PSPACE_rel_A'))).
+
+% --- subject :PSPACE ---
+fof(cai86_fact, axiom, p1_wrt_random_oracle('ph_strict_subclass_pspace_relativized')).
+
+% --- subject :PSPACE ---
+fof(ccg94_fact, axiom, p1_wrt_random_oracle('ip_strict_subclass_pspace_relativized')).
+
+% --- subject :PSPACE ---
+fof(tv02_existence, axiom, (?[P]: (is_member_of(P, 'PSPACE') & is_hard_for_wrt_poly_time_reductions(P, 'PSPACE') & is_downward_self_reducible(P) & is_random_self_reducible(P)))).
+
+% --- subject :PSPACE ---
+fof(tv02_maximality, axiom, (![C]: ((class_assertion('Class', C) & ?[P]: (is_member_of(P, C) & is_hard_for_wrt_poly_time_reductions(P, C) & is_downward_self_reducible(P) & is_random_self_reducible(P))) => is_subclass_of(C, 'PSPACE')))).
+
+% --- subject :PSPACE ---
+fof(dek76_fact, axiom, (?[O]: (is_oracle(O) & is_strict_subclass_of(relativize('PSPACE', O), relativize('EXP', O))))).
+
+% --- subject :PZK ---
+fof(pzk_szk_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelSZK]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelSZK) & hasBase(RelPZK, 'PZK') & p_hasPower(RelPZK, O) & hasBase(RelSZK, 'SZK') & p_hasPower(RelSZK, O) & (p_isNotSubClassOf(RelPZK, RelSZK) | p_isNotSubClassOf(RelSZK, RelPZK)))))).
+
+% --- subject :PZK ---
+fof(pzk_copzk_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelCoPZK]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelCoPZK) & hasBase(RelPZK, 'PZK') & p_hasPower(RelPZK, O) & hasBase(RelCoPZK, 'coPZK') & p_hasPower(RelCoPZK, O) & (p_isNotSubClassOf(RelPZK, RelCoPZK) | p_isNotSubClassOf(RelCoPZK, RelPZK)))))).
+
+% --- subject :PZK ---
+fof(pzk_nipzk_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelNIPZK]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelNIPZK) & hasBase(RelPZK, 'PZK') & p_hasPower(RelPZK, O) & hasBase(RelNIPZK, 'NIPZK') & p_hasPower(RelNIPZK, O) & (p_isNotSubClassOf(RelPZK, RelNIPZK) | p_isNotSubClassOf(RelNIPZK, RelPZK)))))).
+
+% --- subject :PZK ---
+fof(pzk_cosbp_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelCoSBP]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelCoSBP) & hasBase(RelPZK, 'PZK') & p_hasPower(RelPZK, O) & hasBase(RelCoSBP, 'coSBP') & p_hasPower(RelCoSBP, O) & (p_isNotSubClassOf(RelPZK, RelCoSBP) | p_isNotSubClassOf(RelCoSBP, RelPZK)))))).
+
+% --- subject :PermUP ---
+fof(permup_up_implies_e_ue, axiom, (isEqualTo('PermUP', 'UP') => isEqualTo('E', 'UE'))).
+
+% --- subject :Phi_2P ---
+fof(phi_2p_definition, axiom, (![X]: (accepts(phi_2p, X) <=> ?[P]: (polynomial_time_predicate(P, '3') & (![Y]: ?[Z]: isMemberOf(P, X, Y, Z)) & (![Z]: ?[Y]: isMemberOf(P, X, Y, Z)))))).
+
+% --- subject :_fact_kan82 ---
+fof(kan82_circuit_lower_bound, axiom, ![K]: ?[P]: (is_member_of(P, pi_2_p) & is_member_of(P, sigma_2_p) & not_solvable_by_circuit_size_n_power_k(P, K))).
+
+% --- subject <https ---
+fof(if_np_in_p_slash_log_then_p_equals_np, axiom, ('isSubClassOf'('NP', 'P/log') => 'isEqualTo'('P', 'NP'))).
+
+% --- subject <https ---
+fof(bpp_log_neq_bpp_mlog_rel, axiom, (?[O]: (~ isEqualTo(relativize('BPP/log', O), relativize('BPP/mlog', O))))).
+
+% --- subject <https ---
+fof(bpp_mlog_neq_bpp_rlog_rel, axiom, (![O]: (~ isEqualTo(relativize('BPP/mlog', O), relativize('BPP/rlog', O))))).
+
+% --- subject :NP ---
+fof(p_poly_contains_np_implies_ph_collapse, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'Sigma_2[power]p'))).
+
+% --- subject :NP ---
+fof(p_poly_contains_np_implies_ph_collapse_zpp_np, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'ZPP[power]NP'))).
+
+% --- subject :NP ---
+fof(p_poly_contains_np_implies_ph_collapse_o2p, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'O_2[power]p'))).
+
+% --- subject :PH ---
+fof(oracle_limitation_ph_collapse, axiom, (?[O]: (isSubClassOf(relativize('NP', O), relativize('P/poly', O)) & ~ isEqualTo(relativize('PH', O), relativize('Delta_2[power]p', O))))).
+
+% --- subject :PSPACE ---
+fof(pspace_in_p_poly, axiom, (isSubClassOf('PSPACE', 'P/poly') => isEqualTo('PSPACE', intersection('Sigma_2[power]p', 'Pi_2[power]p')))).
+
+% --- subject :EXP ---
+fof(exp_in_p_poly, axiom, (isSubClassOf('EXP', 'P/poly') => isEqualTo('EXP', 'Sigma_2[power]p'))).
+
+% --- subject :NP ---
+fof(np_in_p_poly_implies_ma_eq_am, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('MA', 'AM'))).
+
+% --- subject :NP ---
+fof(p_vs_np_relation, axiom, (isNotSubClassOf('NP', 'P/poly') => ~ isEqualTo('P', 'NP'))).
+
+% --- subject :PromiseBQP ---
+fof(promisebqp_implication, axiom, (is_equal_to(promisebqp, promisep) => is_equal_to(bqp_slash_mpoly, p_slash_poly))).
+
+% --- subject :PromiseRP ---
+fof(bpp_in_rp_promiserp_one_query, axiom, subclass_relation_holds_with_one_query('BPP', 'RP[power]PromiseRP')).
+
+% --- subject :PP ---
+fof(pp_closure_properties_2, axiom, ((![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(union(L1, L2), 'PP'))) & (![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(intersection(L1, L2), 'PP'))))).
+
+% --- subject :PP ---
+fof(random_oracle_separation_2, hypothesis, isEqualTo(prob_strict_subclass_of('PP', 'PSPACE'), '1')).
+
+% --- subject <https ---
+fof(qacc0_equals_qac0p_for_all_primes, axiom, (![P]: (prime(P) => isEqualTo(c_QACC0, f_qac0_p(P))))).
+
+% --- subject :QMA ---
+fof(quantum_oracle_separation_QCMA_QMA, axiom, (?[O]: (v_Oracle(O) & (~ r_isSubClassOf(f_rel(c_QCMA, O), f_rel(c_QMA, O)) | ~ r_isSubClassOf(f_rel(c_QMA, O), f_rel(c_QCMA, O)))))).
+
+% --- subject :QMA ---
+fof(conjecture_no_classical_oracle_separation, axiom, (![O]: ((v_Oracle(O) & p_isClassical(O)) => r_isEqualTo(f_rel(c_QCMA, O), f_rel(c_QMA, O))))).
+
+% --- subject :QH ---
+fof(qh_bh_structure_consequence, axiom, (is_infinite('_qh') <=> is_infinite('_bh'))).
+
+% --- subject :some_individual ---
+fof(kw00_qipk_equality, axiom, (![K]: (greater(K, '3') => isEqualTo(qip_k(K), 'QIP[3]')))).
+
+% --- subject <https ---
+fof(qma2_strong_amplification, axiom, (strong_amplification_conjecture => isSubClassOf('QMA_p_2_p_', 'PSPACE'))).
+
+% --- subject <https ---
+fof(qma2_qcph_qph_implication, axiom, (isEqualTo('QCPH', 'QPH') => isSubClassOf('QMA_p_2_p_', 'P_power_PPPP'))).
+
+% --- subject :_fact_Quantum_k-SAT_completeness ---
+fof(qksat_completeness_k_ge_4, axiom, ![K]: (greatereq(K, '4') => (isHardFor(problem('Quantum_k_SAT', K), 'QMA_1') & isMemberOf(problem('Quantum_k_SAT', K), 'QMA_1')))).
+
+% --- subject :QPH ---
+fof(qph_collapse_hypothesis, hypothesis, (isEqualTo('Q[Sigma]_2', 'Q[Pi]_2') => isEqualTo('QPH', 'Q[Sigma]_2'))).
+
+% --- subject :QPIP ---
+fof(qpip_prover_restriction, axiom, restricts_prover_power('QPIP', 'IP', 'BQP')).
+
+% --- subject <https ---
+fof(qrgk_is_quantum_version_of_rgk, axiom, (![K]: isQuantumVersionOf('qrg[k]', 'rg[k]'))).
+
+% --- subject <https ---
+fof(rgk_in_qrgk, axiom, (![K]: isSubClassOf('rg[k]', 'qrg[k]'))).
+
+% --- subject <https ---
+fof(qrgk_in_qrg, axiom, (![K]: isSubClassOf('qrg[k]', c_qrg))).
+
+% --- subject :UP_intersect_coUP ---
+fof(ax_up_int_coup, axiom, (![X]: (isMemberOf(X, 'UP_intersect_coUP') <=> (isMemberOf(X, 'UP') & isMemberOf(X, 'coUP'))))).
+
+% --- subject <https ---
+fof(ax_up_int_coup_A, axiom, (![X]: (isMemberOf(X, 'UP_intersect_coUP_power_A') <=> (isMemberOf(X, 'UP_power_A') & isMemberOf(X, 'coUP_power_A'))))).
+
+% --- subject :R ---
+fof(r_equals_re_intersect_core, axiom, (![P]: (isMemberOf(P, 'R') <=> (isMemberOf(P, 'RE') & isMemberOf(P, 'coRE'))))).
+
+% --- subject :RE ---
+fof(re_intermediate_degrees, axiom, (?[P]: (isMemberOf(P, 'RE') & ~ isMemberOf(P, 'R') & ~ isHardFor_wrtTuringReductions(P, 'RE')))).
+
+% --- subject :HaltingProblem ---
+fof(halting_not_in_r, axiom, (~ isMemberOf('HaltingProblem', 'R'))).
+
+% --- subject :_fact_rg_in_exp_relative ---
+fof(rg_in_exp_relative_to_any_oracle, axiom, (![O, RelRG, RelEXP]: ((hasBase(RelRG, rg) & hasPower(RelRG, O) & hasBase(RelEXP, exp) & hasPower(RelEXP, O)) => isSubClassOf(RelRG, RelEXP)))).
+
+% --- subject :RG_2 ---
+fof(rg_k_pspace_conjecture, axiom, ![K]: (greatereq(K, '2') => isEqualTo(rg_k(K), 'PSPACE'))).
+
+% --- subject :RP ---
+fof(rp_zpp_p_measure_equality, axiom, isEqualTo(p_measure(c_RP), p_measure(c_ZPP))).
+
+% --- subject :ZPP ---
+fof(zpp_is_intersection_of_rp_and_corp, axiom, (![X]: (isMemberOf(X, c_ZPP) <=> (isMemberOf(X, c_RP) & isMemberOf(X, c_coRP))))).
+
+% --- subject :RPP ---
+fof(rpp_definition, axiom, (![L]: (isMemberOf(L, 'RPP') <=> (is_parameterized_problem(L) & solved_by_nondeterministic_tm_simultaneously(L, 'poly(n+m)', 'O(m+log n)'))))).
+
+% --- subject :S_neq ---
+fof(s_neq_definition, axiom, (![L]: (isMemberOf(L, 'S_neq') <=> (?[P, M]: (is_probabilistic_finite_automaton(M) & is_real_number(P) & (![X]: ((is_in_language(X, L) => ~isEqualTo(acceptance_probability(M, X), P)) & (~ is_in_language(X, L) => isEqualTo(acceptance_probability(M, X), P))))))))).
+
+% --- subject :SACk ---
+fof(sac_k_closure, axiom, (![C]: (isFromHierarchy(C, '_sac') => ?[CoC]: (isClassOfComplementsFor(CoC, C) & isEqualTo(CoC, C))))).
+
+% --- subject :SBP ---
+fof(sbp_definition, axiom, (![L]: (is_member_of(L, sbp) <=> (?[F, G]: (is_function_in_class(F, sharp_p) & is_function_in_class(G, fp) & ![X]: ((is_yes_instance(X, L) => greater(apply(F, X), apply(G, X))) & (is_no_instance(X, L) => less(product('2', apply(F, X)), apply(G, X))))))))).
+
+% --- subject :SBP ---
+fof(sbp_not_in_sigma2p_relativized, axiom, (?[O]: (isMemberOf('O', oracle) & is_not_subclass_of(relativize(sbp, 'O'), relativize(sigma_2_p, 'O'))))).
+
+% --- subject :SBP ---
+fof(sbp_closed_under_union, axiom, (![L1, L2]: ((is_member_of(L1, sbp) & is_member_of(L2, sbp)) => is_member_of(union(L1, L2), sbp)))).
+
+% --- subject :SBP ---
+fof(sbp_not_closed_under_intersection_relative, axiom, (?[O]: (isMemberOf('O', oracle) & ?[L1, L2]: (is_member_of('L1', relativize(sbp, 'O')) & is_member_of('L2', relativize(sbp, 'O')) & ~ is_member_of(intersection('L1', 'L2'), relativize(sbp, 'O')))))).
+
+% --- subject :SBP ---
+fof(conditional_sbp_eq_am, axiom, (sat_in_np_subexp_paths => is_equal_to(sbp, am))).
+
+% --- subject :SC ---
+fof(sc_subclass_p_intersect_polyl, axiom, (![X]: (isMemberOf(X, 'SC') => (isMemberOf(X, 'P') & isMemberOf(X, polyL))))).
+
+% --- subject :SE ---
+fof(se_reduction_equivalence, axiom, ((isMemberOf('k-SAT', 'SE') | isMemberOf('k-colorability', 'SE') | isMemberOf('k-set-cover', 'SE') | isMemberOf('clique', 'SE') | isMemberOf('vertex-cover', 'SE')) => (isMemberOf('k-SAT', 'SE') & isMemberOf('k-colorability', 'SE') & isMemberOf('k-set-cover', 'SE') & isMemberOf('clique', 'SE') & isMemberOf('vertex-cover', 'SE')))).
+
+% --- subject :SEH ---
+fof(rel_seh_not_in_eh, axiom, (?[Oracle]: (~ isSubClassOf(relativize('SEH', Oracle), relativize('EH', Oracle))))).
+
+% --- subject :SL ---
+fof(fact_4, axiom, (![K]: (is_prime(K) => isSubClassOf('SL', mod_k_L(K))))).
+
+% --- subject :SL ---
+fof(fact_5, axiom, (![O]: ('Oracle'(O) => isEqualTo(relativized('L', O), relativized('SL', O))))).
+
+% --- subject :SLICEWISE_PSPACE ---
+fof(p_eq_pspace_implies_fpt_eq_slicewisepspace, axiom, (isEqualTo('P', 'PSPACE') => isEqualTo('FPT', 'SLICEWISE_PSPACE'))).
+
+% --- subject :SPARSE ---
+fof(mahaney_theorem_3, axiom, ((?[Problem]: (isMemberOf(Problem, 'SPARSE') & isMemberOf(Problem, 'NP') & isHardFor_wrtPolyTimeReductions(Problem, 'NP'))) => isEqualTo('P', 'NP'))).
+
+% --- subject :SPL ---
+fof(spl_lowness_property, axiom, (![A]: (problem(A) => (isMemberOf(A, 'SPL') <=> isEqualTo(rel_class('GapL', A), 'GapL'))))).
+
+% --- subject :SUBEXP ---
+fof(subexp_definition, axiom, (![P]: (isMemberOf(P, 'SUBEXP') <=> (![Eps]: (greater(Eps, '0') => isMemberOf(P, dtime_class_for_bound_2_n_eps(Eps))))))).
+
+% --- subject :SZK ---
+fof(szk_implies_owf, axiom, ((?[L]: (is_hard_on_average(L) & is_member_of(L, szk))) => (?[F]: is_one_way_function(F)))).
+
+% --- subject :BQP ---
+fof(rel_szk_not_in_bqp, axiom, (?[A]: (oracle(A) & ~ (is_subclass_of(relativize(szk, A), relativize(bqp, A)))))).
+
+% --- subject :S_2-EXP ---
+fof(vinodchandran_2004, axiom, (is_subclass_of('S_2-EXP.P-pow-NP', 'AM[polylog]') => is_subclass_of('coNP', 'NP/poly'))).
+
+% --- subject :coNP ---
+fof(arora_watanabe_1990, axiom, (is_subclass_of('coNP', 'NP/poly') => is_subclass_of('EH', 'S_2-p'))).
+
+% --- subject :S_2P ---
+fof(if_np_in_ppoly_then_ph_eq_s2p, axiom, (isSubClassOf('NP', 'P_poly') => isEqualTo('PH', 'S_2P'))).
+
+% --- subject :S_2P ---
+fof(if_np_in_ppoly_then_s2p_eq_o2p, axiom, (isSubClassOf('NP', 'P_poly') => isEqualTo('S_2P', 'O_2P'))).
+
+% --- subject :_SelfNP_eq_NP_implies_E_eq_NE ---
+fof(conditional, axiom, ('isEqualTo'('SelfNP', 'NP') => 'isEqualTo'('E', 'NE'))).
+
+% --- subject :_shortest_implicant_dnf_axiom ---
+fof(shortest_implicant_dnf_completeness_implies_collapse, axiom, ((isMemberOf('SHORTEST_IMPLICANT_DNF', 'Sigma_2P') & isHardFor_wrtPolyTimeReductions('SHORTEST_IMPLICANT_DNF', 'Sigma_2P')) => isEqualTo('Sigma_2P', 'BH_relative_NP'))).
+
+% --- subject :_circuit_lower_bound_for_S2P_cap_P2P ---
+fof(circuit_lower_bound_for_S2P_cap_P2P, theorem, (![K]: ?[P]: (isMemberOf(P, 'Sigma_2P') & isMemberOf(P, 'Pi_2P') & ~ isMemberOf(P, class_solvable_by_circuits_size_n_pow_k(K))))).
+
+% --- subject :TALLY ---
+fof(tally_intersect_npc_implies_p_eq_np, axiom, ((?[X]: (isMemberOf(X, 'TALLY') & isMemberOf(X, 'NPC'))) => isEqualTo('P', 'NP'))).
+
+% --- subject :NP_intersect_coNP ---
+fof(axiom_np_intersect_conp, axiom, ![X]: (isMemberOf(X, 'NP_intersect_coNP') <=> (isMemberOf(X, 'NP') & isMemberOf(X, 'coNP')))).
+
+% --- subject :TensorIsomorphism ---
+fof(ti_np_hard_implies_ph_collapse, theorem, (object_property('isHardFor_wrtPolyTimeReductions', 'TensorIsomorphism', 'NP') => object_property('isEqualTo', 'PH', 'Sigma-p-2'))).
+
+% --- subject :ELEMENTARY ---
+fof(no_elementary_complete_problems, axiom, (![P]: ~ (isMemberOf(P, 'ELEMENTARY') & isHardFor_wrtElementaryReductions(P, 'ELEMENTARY')))).
+
+% --- subject :PR ---
+fof(no_pr_complete_problems, axiom, (![P]: ~ (isMemberOf(P, 'PR') & isHardFor_wrtElementaryReductions(P, 'PR')))).
+
+% --- subject :UCC ---
+fof(ucc_definition, axiom, (![P]: (isMemberOf(P, 'UCC') <=> isReducibleTo_inLogSpace(P, 'UniqueConnectedComponent_Undirected')))).
+
+% --- subject :UCC_Directed ---
+fof(ucc_directed_definition, axiom, (![P]: (isMemberOf(P, 'UCC_Directed') <=> isReducibleTo_inLogSpace(P, 'UniqueConnectedComponent_Directed')))).
+
+% --- subject <https ---
+fof(if_ul_eq_nl_then_fnl_in_sharpl, axiom, (isEqualTo('UL', 'NL') => isSubClassOf('FNL', sharp_L))).
+
+% --- subject :UP_intersect_coUP ---
+fof(def_UP_intersect_coUP, axiom, (![X]: ('isMemberOf'(X, 'UP_intersect_coUP') <=> ('isMemberOf'(X, 'UP') & 'isMemberOf'(X, 'coUP'))))).
+
+% --- subject :P ---
+fof(owf_iff_p_neq_up, axiom, (exists_worst_case_owf <=> ~ 'isEqualTo'('P', 'UP'))).
+
+% --- subject :P ---
+fof(owp_iff_p_neq_up_counp, axiom, (exists_worst_case_owp <=> ~ 'isEqualTo'('P', 'UP_intersect_coUP'))).
+
+% --- subject <https ---
+fof(up_no_complete_problems_relative, axiom, (~ (?[L]: (isMemberOf(L, 'UP_power_oracle_Sip82_HH86') & isHardFor(L, 'UP_power_oracle_Sip82_HH86'))))).
+
+% --- subject :_vc ---
+fof(vc_hierarchy_inclusion, axiom, (![K]: (greatereq(K, '1') => isSubClassOf(vc(K), vc(sum(K, '1')))))).
+
+% --- subject :VC_or ---
+fof(vc_or_definition, axiom, has_definition('VC_or', 'The class of languages that have verification presentable as the OR of m instances of SAT, each of size n, where m is the witness length of an instance and n is the instance length')).
+
+% --- subject :_theorem_Bur00_consequence1 ---
+fof(vpk_eq_vnpk_implies_collapse_finite, axiom, (isEqualTo('VP_k', 'VNP_k') => (isEqualTo('NC2_poly', 'P_poly') & isEqualTo('P_poly', 'NP_poly') & isEqualTo('NP_poly', 'PH_poly')))).
+
+% --- subject :_theorem_Bur00_consequence2 ---
+fof(vpk_eq_vnpk_implies_collapse_char0_grh, axiom, (isEqualTo('VP_k', 'VNP_k') => (isEqualTo('NC3_poly', 'P_poly') & isEqualTo('P_poly', 'NP_poly') & isEqualTo('NP_poly', 'PH_poly') & isEqualTo('sharpP_poly', 'FP_poly')))).
+
+% --- subject :_theorem_Bur00_consequence3 ---
+fof(vpk_eq_vnpk_implies_ph_collapse, axiom, (isEqualTo('VP_k', 'VNP_k') => isEqualTo('PH', 'Sigma_2_p'))).
+
+% --- subject :fpt_eq_w1_implies_np_subexp ---
+fof(fpt_eq_w1_implies_np_subexp, axiom, (isEqualTo(fpt, w_1) => isSubClassOf(np, dtime_2_pow_o_n))).
+
+% --- subject :WAPP ---
+fof(wapp_definition, axiom, (![L]: (member(L, 'WAPP') <=> (?[F, P, Epsilon]: (is_in_class(F, 'sharpP') & is_polynomial(P) & greater(Epsilon, '0') & ![X]: ((is_yes_instance(L, X) => (lesseq(apply(F, X), power('2', apply(P, length(X)))) & greater(apply(F, X), product(sum('1', Epsilon), power('2', difference(apply(P, length(X)), '1')))))) & (is_no_instance(L, X) => (greatereq(apply(F, X), '0') & less(apply(F, X), product(difference('1', Epsilon), power('2', difference(apply(P, length(X)), '1')))))))))))).
+
+% --- subject :WAPPcc ---
+fof(wappcc_definition, axiom, (![L]: (is_member_of(L, 'WAPPcc') <=> ?[Eps, Alpha]: (is_positive(Eps) & is_function(Alpha) & ?[P]: (is_protocol_for(P, L) & (![X]: (is_yes_instance(X, L) => (greatereq(prob_accepts(P, X), product(difference('1', Eps), alpha(size(X)))) & lesseq(prob_accepts(P, X), alpha(size(X)))))) & (![Y]: (is_no_instance(Y, L) => (greatereq(prob_accepts(P, Y), '0') & lesseq(prob_accepts(P, Y), alpha(size(Y)))))) & isEqualTo(cost(P), sum(communication_cost(P), log(quotient('1', Alpha))))))))).
+
+% --- subject <https ---
+fof(definition_of_w_p, axiom, (![X]: (problem(X) => (is_member_of(X, w_p) <=> is_reducible_to_wrt_fp(X, weighted_circuit_sat))))).
+
+% --- subject :WPP ---
+fof(wpp_definition, axiom, ![L]: (isMemberOf(L, 'WPP') <=> (?[M, F]: (isNPmachine(M) & isInFP(F) & ![X]: ((isMemberOf(X, L) => isEqualTo(gap(M, X), apply(F, X))) & (~ isMemberOf(X, L) => isEqualTo(gap(M, X), '0'))))))).
+
+% --- subject <https ---
+fof(wt_subclass_of_wsat, axiom, (![C, L]: ((isFromHierarchy(C, '_wh') & isOnLevel(C, L) & isLevelOf(L, '_wh')) => isSubClassOf(C, 'W[SAT]')))).
+
+% --- subject :XL ---
+fof(xl_definition, axiom, (![L]: (isMemberOf(L, 'XL') <=> (is_parameterized_problem(L) & ?[F]: (is_computable_function(F) & ![K]: is_in_DSPACE(slice(L, K), 'lambda N: F(K)*log(N)')))))).
+
+% --- subject :YP ---
+fof(yp_is_onp_intersect_coonp, axiom, (![X]: (isMemberOf(X, 'YP') <=> (isMemberOf(X, 'ONP') & isMemberOf(X, 'coONP'))))).
+
+% --- subject :ZPE ---
+fof(zpe_ee_iff_zpp_exp, axiom, (isEqualTo('ZPE', 'EE') <=> isEqualTo('ZPP', 'EXP'))).
+
+% --- subject :ZPP ---
+fof(zpp_definition_intersection, axiom, (![X]: (problem(X) => (isMemberOf(X, zpp) <=> (isMemberOf(X, rp) & isMemberOf(X, corp)))))).
+
+% --- subject :ZPTIME_f ---
+fof(kw98_theorem, axiom, (![C, B]: (('zTime'(C, B) & is_superpolynomial_bound(B) & is_time_constructible_bound(B)) => (?[RC]: ('hasBase'(RC, C) & 'hasPower'(RC, 'SAT') & 'isNotSubClassOf'(RC, 'P/poly')))))).
+
+% --- subject :ZQP ---
+fof(zqp_equals_rqp_intersect_corqp, axiom, (![P]: (isMemberOf(P, 'ZQP') <=> (isMemberOf(P, 'RQP') & isMemberOf(P, 'coRQP'))))).
+
+% --- subject :betaFOLL ---
+fof(betaFOLL, axiom, ~ isMemberOf('Parity', beta_kFOLL_loglogn_c)).
+
+% --- subject :GraphIsomorphism ---
+fof('GraphIsomorphism', axiom, ~ isReducibleTo_inAC0_manyone('GraphIsomorphism', 'QuasigroupIsomorphism')).
+
+% --- subject :_betaP_h ---
+fof(beta_oracle_realization, axiom, ((?[O1]: ('Oracle'(O1) & ?[C1_rel, C2_rel]: ('Class.Relative'(C1_rel) & 'Class.Relative'(C2_rel) & fact(':hasBase', C1_rel, ':beta_1P') & fact(':hasPower', C1_rel, O1) & fact(':hasBase', C2_rel, ':beta_2P') & fact(':hasPower', C2_rel, O1) & fact(':isStrictSubClassOf', C1_rel, C2_rel))) & (?[O2]: ('Oracle'(O2) & ?[C1_rel_eq, C2_rel_eq]: ('Class.Relative'(C1_rel_eq) & 'Class.Relative'(C2_rel_eq) & fact(':hasBase', C1_rel_eq, ':beta_1P') & fact(':hasPower', C1_rel_eq, O2) & fact(':hasBase', C2_rel_eq, ':beta_2P') & fact(':hasPower', C2_rel_eq, O2) & fact(':isEqualTo', C1_rel_eq, C2_rel_eq))))))).
+
+% --- subject :np_eq_conp_implies_unsat_in_np ---
+fof(np_eq_conp_implies_unsat_in_np, axiom, (isEqualTo('NP', 'coNP') => isMemberOf('UNSAT', 'NP'))).
+
+% --- subject :p_eq_np_implies_np_eq_conp ---
+fof(p_eq_np_implies_np_eq_conp_2, axiom, (isEqualTo('P', 'NP') => isEqualTo('NP', 'coNP'))).
+
+% --- subject :np_eq_conp_implies_p_eq_np ---
+fof(np_eq_conp_implies_p_eq_np, hypothesis, (isEqualTo('NP', 'coNP') => isEqualTo('P', 'NP'))).
+
+% --- subject :conp_in_ip_polylog_implies_ph_collapse ---
+fof(conp_in_ip_polylog_implies_ph_collapse, axiom, (isSubClassOf('coNP', 'IP_polylog') => isEqualTo('PH', 'Sigma_2_p'))).
+
+% --- subject :coNPC ---
+fof(conpc_definition, axiom, (![P]: (isMemberOf(P, 'coNPC') <=> (isMemberOf(P, 'coNP') & isHardFor_wrtPolyTimeReductions(P, 'coNP'))))).
+
+% --- subject :_fact_coNP_poly_collapse ---
+fof(cch01_implication, axiom, (isSubClassOf('NP', 'coNP_poly') => isEqualTo('PH', 'S_2P_power_NP'))).
+
+% --- subject :coNP_poly_intersect_NP ---
+fof(def_coNP_poly_intersect_NP, axiom, ![P]: (isMemberOf(P, 'coNP_poly_intersect_NP') <=> (isMemberOf(P, 'coNP_poly') & isMemberOf(P, 'NP')))).
+
+% --- subject :NP ---
+fof(bg94_theorem_3, axiom, (~ isSubClassOf(cNEE, cBPEE) => ((~ isSubClassOf(cNP, cCompIP)) & (~ isSubClassOf(intersection(cNP, cCoh), cCompIP))))).
+
+% --- subject :delta-BPP ---
+fof(delta_bpp_is_bpp_for_positive_delta, axiom, ![Delta]: ((greater(Delta, '0') & lesseq(Delta, '0.5')) => isEqualTo(delta_bpp(Delta), 'BPP'))).
+
+% --- subject :delta-BPP ---
+fof(def_of_0_bpp, axiom, isEqualTo('0-BPP', delta_bpp('0'))).
+fof(def_of_1_2_bpp, axiom, isEqualTo('1/2-BPP', delta_bpp('0.5'))).
+
+% --- subject :NP ---
+fof(frIP_hypothesis, axiom, ((~ isSubClassOf(c_NEE, c_BPEE)) => (~ isSubClassOf(c_NP, c_frIP)))).
+
+% --- subject :_fact_mNL_neq_mcoNL ---
+fof(mNL_neq_mcoNL, axiom, (?[P]: (isMemberOf(P, mnl) & ~ isMemberOf(P, mconl)) | ?[P]: (isMemberOf(P, mconl) & ~ isMemberOf(P, mnl)))).
+
+% --- subject :para-NL_f_log ---
+fof(para_nl_f_log_has_complete_problems, axiom, (?[P]: (isMemberOf(P, 'para-NL_f_log') & isHardFor(P, 'para-NL_f_log')))).
+
+% --- subject <https ---
+fof(rel_oplusEXP_eq_ZPP, axiom, (?[Oracle]: ('Oracle'(Oracle) & (?[RelOplusEXP, RelZPP]: ('Class.Relative'(RelOplusEXP) & 'Class.Relative'(RelZPP) & hasPower(RelOplusEXP, Oracle) & hasBase(RelOplusEXP, '⊕EXP') & hasPower(RelZPP, Oracle) & hasBase(RelZPP, 'ZPP') & isEqualTo(RelOplusEXP, RelZPP)))))).
+
+% --- subject :ParityP ---
+fof(parityp_is_mod2mp, axiom, (![M]: (greater(M, '0') => isEqualTo('ParityP', mod_p_class(power('2', M)))))).
+
+% --- subject :_oracleSeparation1 ---
+fof(parityp_oracle_separation, axiom, (?[A]: ('Oracle'(A) & ?[PA, ParityPA, NPA, EXPA]: ('Class.Relative'(PA) & hasBase(PA, 'P') & hasPower(PA, A) & 'Class.Relative'(ParityPA) & hasBase(ParityPA, 'ParityP') & hasPower(ParityPA, A) & 'Class.Relative'(NPA) & hasBase(NPA, 'NP') & hasPower(NPA, A) & 'Class.Relative'(EXPA) & hasBase(EXPA, 'EXP') & hasPower(EXPA, A) & isEqualTo(PA, ParityPA) & isEqualTo(NPA, EXPA) & isNotSubClassOf(NPA, PA))))).
+
+% --- subject :axiom_polyL_not_P ---
+fof(polyL_has_no_logspace_complete_problems, axiom, (~ (?[Problem]: (isMemberOf(Problem, polyL) & isHardFor_wrtLogSpaceReductions(Problem, polyL))))).
+
+% --- subject <https ---
+fof(sharpAC0_definition, axiom, defined_by(sharpAC0, functions_from_arithmetic_circuits(polynomial_size, constant_depth))).
+
+% --- subject :GapL ---
+fof(gapl_definition, axiom, (![F]: (member(F, 'GapL') <=> (?[G, H]: (member(G, 'sharpL') & member(H, 'sharpL') & equal(F, difference(G, H))))))).
+
+% --- subject :fact_Sto85_approx ---
+fof(fact_Sto85_tptp, axiom, approximates_poly_factor(sharpP, 'BPP_rel_NP')).
+
+% --- subject :fact_SU05_approx ---
+fof(fact_SU05_tptp, axiom, has_fpras_in(sharpP, 'FP_rel_parNP')).
+
+% --- subject :_FG02_Theorem_1 ---
+fof(fg02_theorem, axiom, (?[P]: (isMemberOf(P, 'sharp_W_1') & isHardFor(P, 'sharp_W_1') & ?[DP]: (isDecisionVersionOf(P, DP) & isMemberOf(DP, 'FPT'))))).
+
+% --- subject :span-L ---
+fof(span_l_in_fp_iff_p_eq_np, axiom, (isSubClassOf(span_l, fp) <=> isEqualTo(p, np))).
+
+% --- subject :span-L ---
+fof(span_l_eq_sharpp_implies_nl_eq_np, axiom, (isEqualTo(span_l, sharpp) => isEqualTo(nl, np))).
+
+% --- subject :span-P ---
+fof(spanP_eq_sharpP_iff_UP_eq_NP, axiom, (isEqualTo('span-P', '#P') <=> isEqualTo('UP', 'NP'))).
+fof(qma_is_class, axiom, 'Class'('QMA')).
+fof(qma_sub_pp, axiom, isSubClassOf('QMA','PP')).
+fof(ver_is_oracle, axiom, 'Oracle'('Ver')).
+fof(amv_base, axiom, hasBase('AM^Ver','AM')).
+fof(amv_power, axiom, hasPower('AM^Ver','Ver')).
+fof(ppv_base, axiom, hasBase('PP^Ver','PP')).
+fof(ppv_power, axiom, hasPower('PP^Ver','Ver')).
+fof(amv_not_sub_ppv, axiom, isNotSubClassOf('AM^Ver','PP^Ver')).
+fof(conj, conjecture, (?[X, Y, Z]:('hasBase'(X, 'AM') & 'hasPower'(X, Z) & 'hasBase'(Y, 'QMA') & 'hasPower'(Y, Z) & 'isNotSubClassOf'(X, Y))) ).

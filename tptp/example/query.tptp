@@ -1,1 +1,1 @@
-fof(conj, conjecture, ~(?[X, Y, Z]:('hasBase'(X, 'aM') & 'hasPower'(X, Z) & 'hasBase'(Y, 'qMA') & 'hasPower'(Y, Z) & 'isNotSubClassOf'(X, Y)) )).
+fof(conj, conjecture, (?[X, Y, Z]:('hasBase'(X, 'AM') & 'hasPower'(X, Z) & 'hasBase'(Y, 'QMA') & 'hasPower'(Y, Z) & 'isNotSubClassOf'(X, Y))) ).
