@@ -3,24 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:PromiseBQP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PromiseBQP "PromiseBQP: Promise-Problem BQP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PromiseBQP "Same as PromiseBPP, but for BQP instead of BPP.\\n\\nIf PromiseBQP = PromiseP then BQP/mpoly = P/poly.")
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(:PromiseBPP))
 Declaration(NamedIndividual(:BPP))
@@ -28,7 +14,6 @@ Declaration(NamedIndividual(:PromiseP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/BQP_/_mpoly>))
 Declaration(NamedIndividual(<https://ontoplex.org/P_/_poly>))
-
 ClassAssertion(:Class :PromiseBQP)
 ClassAssertion(:Class :BQP)
 ClassAssertion(:Class :PromiseBPP)
@@ -37,48 +22,29 @@ ClassAssertion(:Class :PromiseP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class <https://ontoplex.org/BQP_/_mpoly>)
 ClassAssertion(:Class <https://ontoplex.org/P_/_poly>)
-
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Formalisation of 'Same as PromiseBPP, but for BQP instead of BPP.'")
     :isPromiseVersionOf :PromiseBQP :BQP
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Contextual fact implied by the text to establish the analogy.")
     :isPromiseVersionOf :PromiseBPP :BPP
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Contextual fact for the mentioned class PromiseP, to establish the analogy.")
     :isPromiseVersionOf :PromiseP :P
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Definition of the class BQP/mpoly.")
     :extendsByAdvice_mpolynomial <https://ontoplex.org/BQP_/_mpoly> :BQP
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Definition of the class P/poly.")
     :extendsByAdvice_polynomial <https://ontoplex.org/P_/_poly> :P
 )
-
-AnnotationAssertion(
-    <https://ontoplex.org/zoo/head>
-    :PromiseBQP
-    "PromiseBQP: Promise-Problem BQP"
-)
-AnnotationAssertion(
-    <https://ontoplex.org/zoo/body>
-    :PromiseBQP
-    "Same as PromiseBPP, but for BQP instead of BPP.\\nIf PromiseBQP = PromiseP then BQP/mpoly = P/poly."
-)
-
 AnnotationAssertion(
     rdfs:comment
     :PromiseBQP
     "This TPTP annotation formalises the statement: 'If PromiseBQP = PromiseP then BQP/mpoly = P/poly'. The identifiers used in the formula are shorthands for the following individuals: promisebqp for :PromiseBQP, promisep for :PromiseP, bqp_slash_mpoly for :BQP_slash_mpoly, and p_slash_poly for :P_slash_poly. The predicate is_equal_to corresponds to the object property :isEqualTo."
 )
-
 )

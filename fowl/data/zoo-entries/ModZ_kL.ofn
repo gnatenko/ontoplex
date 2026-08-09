@@ -2,32 +2,26 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     Declaration(NamedIndividual(:ModZkL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ModZkL "ModZ_kL: Restricted Mod_kL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModZkL "The class of decision problems solvable by a nondeterministic logspace Turing machine, such that\\n\\nIf the answer is \"yes,\" then the number of accepting paths is not congruent to 0 mod k.\\nIf the answer is \"no,\" then there are no accepting paths.\\n\\nDefined in [BDH+92], where it was also shown that ModZ_kL contains LogFewNL for all k>1.\\n\\nContained in Mod_kL and in NL.")
     Declaration(NamedIndividual(:LogFewNL))
     Declaration(NamedIndividual(:ModkL))
     Declaration(NamedIndividual(:NL))
-
     ClassAssertion(:Class :ModZkL)
     ClassAssertion(:Class :LogFewNL)
     ClassAssertion(:Class :ModkL)
     ClassAssertion(:Class :NL)
-
     AnnotationAssertion(rdfs:label :ModZkL "ModZ_kL")
     AnnotationAssertion(rdfs:label :ModZkL "Restricted Mod_kL")
     AnnotationAssertion(rdfs:comment :ModZkL "The class of decision problems solvable by a nondeterministic logspace Turing machine, such that if the answer is 'yes,' then the number of accepting paths is not congruent to 0 mod k, and if the answer is 'no,' then there are no accepting paths. The parameter k is an integer greater than 1.")
-
-    
     
     
 
     ObjectPropertyAssertion(Annotation(:reference "[BDH+92]") :isModZVersionOf :ModZkL :NL)
-
     ObjectPropertyAssertion(:isSubClassOf :ModZkL :ModkL)
     ObjectPropertyAssertion(:isSubClassOf :ModZkL :NL)
-
     ObjectPropertyAssertion(Annotation(:reference "[BDH+92]") :isSubClassOf :LogFewNL :ModZkL)
     ObjectPropertyAssertion( :isSubClassOf :LogFewNL :ModZkL)
     ObjectPropertyAssertion(Annotation(rdfs:comment "This relation holds for any integer k > 1.") :isSubClassOf :LogFewNL :ModZkL)

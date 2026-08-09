@@ -1,0 +1,47 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(
+############################
+#   Named Individuals
+############################
+Declaration(NamedIndividual(<https://ontoplex.org/W*_t>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/W*_t> "W^*[t]: W[t] With Parameter-Dependent Depth")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W*_t> "Same as W[t], except that now the circuit depth can depend on the parameter k rather than being constant.  (The number of unbounded-fanin gates along any path to the root is still at most t.)\\n\\nW^*[1] = W[1] [DFT96], and W^*[2] = W[2] [DF97], but the problem is open for larger t.")
+Declaration(NamedIndividual(:Wt))
+Declaration(NamedIndividual(:W1))
+Declaration(NamedIndividual(:W2))
+Declaration(NamedIndividual(<https://ontoplex.org/W*_1>))
+Declaration(NamedIndividual(<https://ontoplex.org/W*_2>))
+############################
+#   Class Assertions
+############################
+ClassAssertion(:Class <https://ontoplex.org/W*_t>)
+ClassAssertion(:Class :Wt)
+ClassAssertion(:Class :W1)
+ClassAssertion(:Class :W2)
+ClassAssertion(:Class <https://ontoplex.org/W*_1>)
+ClassAssertion(:Class <https://ontoplex.org/W*_2>)
+############################
+#   Annotations
+############################
+AnnotationAssertion(rdfs:label <https://ontoplex.org/W*_t> "W[power]*[t]")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/W*_t> "W[t] with parameter-dependent depth. Same as W[t], except that now the circuit depth can depend on the parameter k rather than being constant. The number of unbounded-fanin gates along any path to the root is still at most t. W[power]*[1] = W[1] [DFT96] and W[power]*[2] = W[2] [DF97], but the problem is open for larger t.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/W*_1> "The class W[power]*[1], which equals W[1] [DFT96].")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/W*_2> "The class W[power]*[2], which equals W[2] [DF97].")
+AnnotationAssertion(rdfs:label :W2 "W[2]")
+############################
+#   Object Property Assertions
+############################
+# W[power]*[1] = W[1] [DFT96].
+ObjectPropertyAssertion(
+    Annotation(:reference "[DFT96]")
+    :isEqualTo <https://ontoplex.org/W*_1> :W1
+)
+# W[power]*[2] = W[2] [DF97].
+ObjectPropertyAssertion(
+    Annotation(:reference "[DF97]")
+    :isEqualTo <https://ontoplex.org/W*_2> :W2
+)
+)

@@ -1,9 +1,7 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     # Declaration of a new property to formalise the relation from the text.
     # This relation is a specific type of modification, where a "knowledge complexity" class
     # is derived from a "zero-knowledge" class.
@@ -12,27 +10,22 @@ Ontology(
     
     
     
-    
-
 
     # Declarations of the classes mentioned in the text.
     Declaration(NamedIndividual(:PKC))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PKC "PKC: Perfect Knowledge Complexity")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PKC "Has the same relation to PZK as SKC does to SZK.\\n\\nDefined in [GP91].")
     AnnotationAssertion(rdfs:label :PKC "Perfect Knowledge Complexity")
     Declaration(NamedIndividual(:PZK))
     Declaration(NamedIndividual(:SKC))
     Declaration(NamedIndividual(:SZK))
-
-
     # Assertion: PKC is a Class.
     # The definition of the class is found in reference [GP91].
     ClassAssertion(Annotation(:reference "[GP91]") :Class :PKC)
-
     # Assertions for the other classes involved in the analogy.
     ClassAssertion(:Class :PZK)
     ClassAssertion(:Class :SKC)
     ClassAssertion(:Class :SZK)
-
-
     # Assertion: PKC has the same relation to PZK as SKC does to SZK.
     # We model this by asserting our new 'isKnowledgeComplexityVariantOf' relation
     # holds between PKC and PZK, and capture the analogy in a comment.

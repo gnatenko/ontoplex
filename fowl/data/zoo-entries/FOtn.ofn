@@ -6,51 +6,37 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 # Classes
 Declaration(NamedIndividual(:FO_log_n_i))
 Declaration(NamedIndividual(:fo-uniform-ACi))
 Declaration(NamedIndividual(:FO_polylog))
 Declaration(NamedIndividual(:NC))
 Declaration(NamedIndividual(:FO_poly))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO_poly "FO[t(n)]: Iterated First-Order logic")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_poly "Let t(n) be a function from integers to integers.\\n(\\forall x P) Q abbreviates (\\forall x (P\\Rightarrow Q)) and (\\exists x P) Q abbreviates (\\exists x (P \\wedge Q)).\\n\\nA quantifier block is a list (Q_1 x_1. \\phi_1)...(Q_k x_k. \\phi_k) where the \\phi_is are quantifier free FO-formulae and each Q_is is either \\forall or \\exists.\\nIf Q is a quantifier block then [Q]^{t(n)} is the block consisting of t(n) iterated copies of Q. \\nNote that there are k*t(n) quantifiers in the list, but only k variables; each variable is used t(n) times.\\n\\nFO[t(n)] consists of the FO-formulae with quantifier blocks that are iterated \\Theta(t(n)) times.\\n\\nIn Descriptive complexity we can see that :\\n\\n*FO[(\\log n)^i] is equal to fo-uniform AC^i, and in fact FO[t(n)] is fo-uniform AC of depth t(n)\\n*FO[(\\log n)^{O(1)}] is equal to NC\\n*FO[n^{O(1)}] is equal to P and FO(LFP)\\n*FO[2^{n^{O(1)}}] is equal to PSPACE and FO(PFP)")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:FO_LFP))
 Declaration(NamedIndividual(:FO_exppoly))
 Declaration(NamedIndividual(:PSpace))
 Declaration(NamedIndividual(:FO_PFP))
-
 # Bounds
 Declaration(NamedIndividual(:Logn_i))
 Declaration(NamedIndividual(:PolyLog))
 Declaration(NamedIndividual(:Poly))
 Declaration(NamedIndividual(:ExpPoly))
-
 # Abstract Entities for reification
 Declaration(NamedIndividual(:_fo_log_i_eq_ac_i))
 Declaration(NamedIndividual(:_fo_tn_is_ac_depth_tn))
-
-
 ############################
 #   Class Assertions
 ############################
-
 # Classes
 ClassAssertion(:Class :FO_log_n_i)
 AnnotationAssertion(rdfs:comment :FO_log_n_i "Represents the class FO[([bslash]log n)[power]i] for a generic integer i > 0.")
@@ -69,7 +55,6 @@ AnnotationAssertion(rdfs:comment :FO_exppoly "The class FO[2[power]{n[power]{O(1
 ClassAssertion(:Class :PSpace)
 ClassAssertion(:Class :FO_PFP)
 AnnotationAssertion(rdfs:comment :FO_PFP "The class FO(PFP), first-order logic with a partial fixed-point operator.")
-
 # Bounds
 ClassAssertion(:Bound :Logn_i)
 AnnotationAssertion(rdfs:comment :Logn_i "The class of functions f(n) = (log n)[power]i for a fixed integer i > 0.")
@@ -79,40 +64,27 @@ ClassAssertion(:Bound :Poly)
 AnnotationAssertion(rdfs:comment :Poly "The class of polynomial functions, n[power]{O(1)}.")
 ClassAssertion(:Bound :ExpPoly)
 AnnotationAssertion(rdfs:comment :ExpPoly "The class of functions 2[power]{n[power]{O(1)}}.")
-
 # Abstract Entities
 ClassAssertion(:AbstractEntity :_fo_log_i_eq_ac_i)
 ClassAssertion(:AbstractEntity :_fo_tn_is_ac_depth_tn)
-
-
 ############################
 #   Facts
 ############################
-
 ObjectPropertyAssertion(:isEqualTo :FO_log_n_i :fo-uniform-ACi)
 # Fact: FO[([bslash]log n)[power]i] is equal to fo-uniform AC[power]i
 AnnotationAssertion(rdfs:comment :_fo_log_i_eq_ac_i "This abstract entity represents the fact that for any integer i, FO[([bslash]log n)[power]i] is equal to fo-uniform AC[power]i.")
-
-
 # Fact: FO[t(n)] is fo-uniform AC of depth t(n)
 AnnotationAssertion(rdfs:comment :_fo_tn_is_ac_depth_tn "This abstract entity represents the fact that FO[t(n)] is fo-uniform AC of depth t(n) for any time-constructible function t(n).")
-
-
 ObjectPropertyAssertion(:isDefinedByIteratedQuantifiers :FO_log_n_i :Logn_i)
-
-
 # Fact: FO[([bslash]log n)[power]{O(1)}] is equal to NC
 ObjectPropertyAssertion(:isDefinedByIteratedQuantifiers :FO_polylog :PolyLog)
 ObjectPropertyAssertion(:isEqualTo :FO_polylog :NC)
-
 # Fact: FO[n[power]{O(1)}] is equal to P and FO(LFP)
 ObjectPropertyAssertion(:isDefinedByIteratedQuantifiers :FO_poly :Poly)
 ObjectPropertyAssertion(:isEqualTo :FO_poly :P)
 ObjectPropertyAssertion(:isEqualTo :P :FO_LFP)
-
 # Fact: FO[2[power]{n[power]{O(1)}}] is equal to PSPACE and FO(PFP)
 ObjectPropertyAssertion(:isDefinedByIteratedQuantifiers :FO_exppoly :ExpPoly)
 ObjectPropertyAssertion(:isEqualTo :FO_exppoly :PSpace)
 ObjectPropertyAssertion(:isEqualTo :PSpace :FO_PFP)
-
 )

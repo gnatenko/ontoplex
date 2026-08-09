@@ -3,50 +3,29 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:ZAMcc))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ZAMcc "ZAM^cc: Zero-Information Arthur-Merlin Communication Complexity")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZAMcc "Similar to AM^cc except that on each yes-input, the distribution of Merlin’s proof must leak no information about the input and moreover, this proof must be unique for each outcome of Arthur’s (i.e., Alice's and Bob's) randomness.\\n\\nContained in coNP^cc [GPW16a].\\n\\nUnlike with other communication complexity classes, it is not known whether every function can be computed with O(n) communication in the ZAM^cc model. In fact it is not even obvious that every function can be computed at all in this model, but this turns out to be the case; indeed, there is an O(2^n) upper bound for every function [GPW16a].\\n\\nClosely related to \"private simultaneous messages\" protocols in cryptography [AR16].")
 ClassAssertion(:Class :ZAMcc)
 AnnotationAssertion(rdfs:label :ZAMcc "ZAM[power]cc: Zero-Information Arthur-Merlin Communication Complexity")
 AnnotationAssertion(rdfs:comment :ZAMcc "Similar to AM[power]cc except that on each yes-input, the distribution of Merlin’s proof must leak no information about the input and moreover, this proof must be unique for each outcome of Arthur’s (i.e., Alice's and Bob's) randomness.")
 AnnotationAssertion(rdfs:comment :ZAMcc "Unlike with other communication complexity classes, it is not known whether every function can be computed with O(n) communication in the ZAM[power]cc model.")
 AnnotationAssertion(Annotation(:reference "AR16") rdfs:comment :ZAMcc "Closely related to \"private simultaneous messages\" protocols in cryptography.")
-
 Declaration(NamedIndividual(:AMcc))
 ClassAssertion(:Class :AMcc)
-
 Declaration(NamedIndividual(:coNPcc))
 ClassAssertion(:Class :coNPcc)
-
 Declaration(NamedIndividual(:ALL))
 ClassAssertion(:Class :ALL)
 AnnotationAssertion(rdfs:label :ALL "The class of all functions")
-
 Declaration(NamedIndividual(:ZAMcc_Exp))
 ClassAssertion(:Class :ZAMcc_Exp)
 AnnotationAssertion(rdfs:comment :ZAMcc_Exp "The class of all functions computable in the ZAM[power]cc model with O(2[power]n) communication.")
-
 Declaration(NamedIndividual(:Exp))
 ClassAssertion(:Bound :Exp)
 AnnotationAssertion(rdfs:label :Exp "O(2[power]n)")
-
 ObjectPropertyAssertion(:isZeroKnowledgeVersionOf :ZAMcc :AMcc)
-
 ObjectPropertyAssertion(Annotation(:reference "GPW16a") :isSubClassOf :ZAMcc :coNPcc)
-
 ObjectPropertyAssertion(:zamComm :ZAMcc_Exp :Exp)
-
 ObjectPropertyAssertion(Annotation(:comment "The fact that every function can be computed at all in the ZAM[power]cc model is non-trivial, but turns out to be the case with an O(2[power]n) upper bound on communication.") Annotation(:reference "GPW16a") :isSubClassOf :ALL :ZAMcc_Exp)
 )

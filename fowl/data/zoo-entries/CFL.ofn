@@ -2,30 +2,25 @@
 Prefix(:= <https://ontoplex.org/>)
 Prefix(fowl:= <https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:= <http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:CFL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :CFL "CFL: Context-Free Languages")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CFL "Does not equal QCFL [MC00].\\n\\nContained in LOGCFL.\\n\\nStrictly contains DCFL [Bra77] and indeed UCFL.")
     Declaration(NamedIndividual(:DCFL))
     Declaration(NamedIndividual(:LOGCFL))
     Declaration(NamedIndividual(:QCFL))
     Declaration(NamedIndividual(:UCFL))
-
     AnnotationAssertion(rdfs:label :CFL "Context-Free Languages")
     ClassAssertion(:Class :CFL)
     ClassAssertion(:Class :DCFL)
     ClassAssertion(:Class :LOGCFL)
     ClassAssertion(:Class :QCFL)
     ClassAssertion(:Class :UCFL)
-
     ############################
     #   Axioms
     ############################
-
     NegativeObjectPropertyAssertion(Annotation(:reference "[MC00]") :isEqualTo :CFL :QCFL)
-
     ObjectPropertyAssertion(:isSubClassOf :CFL :LOGCFL)
-
     ObjectPropertyAssertion(Annotation(:reference "[Bra77]") :isStrictSubClassOf :DCFL :CFL)
-
     ObjectPropertyAssertion(:isStrictSubClassOf :UCFL :CFL)
 )

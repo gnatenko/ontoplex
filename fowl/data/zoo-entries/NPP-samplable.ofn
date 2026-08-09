@@ -4,43 +4,28 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 # Individual: :NP_P-samplable
-
 Declaration(NamedIndividual(:NP_P-samplable))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NP_P-samplable "(NP,P-samplable): Average NP With Samplable Distributions")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NP_P-samplable "See AvgP for basic notions of average-case complexity.\\n\\n(NP,P-samplable) is the same as DistNP, except that the distribution μ only needs to be samplable in polynomial time.  μ's cumulative density function does not need to be computable in polynomial time.\\n\\nAny problem complete for DistNP is also complete for (NP,P-samplable) [IL90].")
 ClassAssertion(:Class :NP_P-samplable)
 AnnotationAssertion(rdfs:label :NP_P-samplable "(NP,P-samplable)")
 AnnotationAssertion(rdfs:comment :NP_P-samplable "Average NP With Samplable Distributions. It is the same as DistNP, except that the distribution mu only needs to be samplable in polynomial time. mu's cumulative density function does not need to be computable in polynomial time.")
 AnnotationAssertion(rdfs:seeAlso :NP_P-samplable :AvgP)
-
-
 # Individual: :DistNP
-
 Declaration(NamedIndividual(:DistNP))
 ClassAssertion(:Class :DistNP)
-
-
 # Individual: :AvgP
-
 Declaration(NamedIndividual(:AvgP))
 ClassAssertion(:Class :AvgP)
-
-
 ############################
 #   Axioms
 ############################
-
 # (NP,P-samplable) extends DistNP.
 # A consequence is that any problem complete for DistNP is complete for (NP,P-samplable).
-
 ObjectPropertyAssertion(Annotation(:reference "[IL90]") Annotation(rdfs:comment "Any problem complete for DistNP is also complete for (NP,P-samplable).") :extends :NP_P-samplable :DistNP)
-
-
-
 )

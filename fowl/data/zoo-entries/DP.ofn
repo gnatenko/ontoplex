@@ -2,32 +2,27 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     Declaration(NamedIndividual(:DP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :DP "DP: Difference Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :DP "DP = BH_2, the second level of the Boolean hierarchy.\\n\\nDefined in [PY84].")
     ClassAssertion(:Class :DP)
     AnnotationAssertion(rdfs:label :DP "DP")
     AnnotationAssertion(rdfs:comment :DP "Difference Polynomial-Time")
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :DP "===== DP: Difference Polynomial-Time =====")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :DP "DP = BH_2, the second level of the Boolean hierarchy.[bslash]nDefined in [PY84].")
+    
 
     Declaration(NamedIndividual(:BH_2))
     ClassAssertion(:Class :BH_2)
     AnnotationAssertion(rdfs:label :BH_2 "BH_2")
-
     Declaration(NamedIndividual(:_bh))
     ClassAssertion(:Hierarchy :_bh)
     AnnotationAssertion(rdfs:comment :_bh "The Boolean Hierarchy")
-
     Declaration(NamedIndividual(:_bh_2))
     ClassAssertion(:LevelOfHierarchy :_bh_2)
     AnnotationAssertion(rdfs:comment :_bh_2 "The second level of the Boolean Hierarchy")
-
     # DP = BH_2
     # Defined in [PY84].
     ObjectPropertyAssertion(Annotation(:reference "[PY84]") :isEqualTo :DP :BH_2)
-
     # BH_2 is the second level of the Boolean hierarchy.
     ObjectPropertyAssertion(:isLevelOf :_bh_2 :_bh)
     ObjectPropertyAssertion(:isOnLevel :BH_2 :_bh_2)

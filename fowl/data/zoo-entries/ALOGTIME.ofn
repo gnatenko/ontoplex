@@ -3,54 +3,34 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:ALOGTIME))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ALOGTIME "ALOGTIME: Logarithmic time alternating RAM")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ALOGTIME "ALOGTIME is the class of languages decidable in logarithmic time by a random access alternating Turing machine.\\n\\nKnown to be equal to U_E^*-uniform NC^1.")
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:UEStarUniformNC1))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :ALOGTIME)
 AnnotationAssertion(rdfs:label :ALOGTIME "ALOGTIME")
 AnnotationAssertion(rdfs:comment :ALOGTIME "Logarithmic time alternating RAM")
 AnnotationAssertion(rdfs:comment :ALOGTIME "The class of languages decidable in logarithmic time by a random access alternating Turing machine.")
-
 ClassAssertion(:Class :UEStarUniformNC1)
 AnnotationAssertion(rdfs:label :UEStarUniformNC1 "U_E[power]*-uniform NC[power]1")
-
 ClassAssertion(:Bound :Log)
 AnnotationAssertion(rdfs:label :Log "Logarithmic function bound")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Definition of ALOGTIME
 ObjectPropertyAssertion(:aTime :ALOGTIME :Log)
-
 # Known equality: ALOGTIME = U_E[power]*-uniform NC[power]1
 ObjectPropertyAssertion(:isEqualTo :ALOGTIME :UEStarUniformNC1)
-
 )

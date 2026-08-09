@@ -1,17 +1,16 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:NAuxPDAp))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NAuxPDAp "NAuxPDA^p: Nondeterministic Auxiliary Pushdown Automata")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NAuxPDAp "The class of problems solvable by nondeterministic logarithmic-space and polynomial-time Turing machines with auxiliary pushdown.\\n\\nEquals LOGCFL [Sud78].")
     ClassAssertion(:Class :NAuxPDAp)
     AnnotationAssertion(rdfs:label :NAuxPDAp "NAuxPDA[power]p")
     AnnotationAssertion(rdfs:comment :NAuxPDAp "Nondeterministic Auxiliary Pushdown Automata. The class of problems solvable by nondeterministic logarithmic-space and polynomial-time Turing machines with auxiliary pushdown.")
-
     Declaration(NamedIndividual(:LOGCFL))
     ClassAssertion(:Class :LOGCFL)
     AnnotationAssertion(rdfs:label :LOGCFL "LOGCFL")
-
     ObjectPropertyAssertion(
         Annotation(:reference "[Sud78]")
         :isEqualTo :NAuxPDAp :LOGCFL

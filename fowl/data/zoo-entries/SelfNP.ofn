@@ -2,17 +2,16 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     Declaration(NamedIndividual(:SelfNP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SelfNP "SelfNP: Self-Witnessing NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SelfNP "The class of languages L in NP such that the union, over all x in L, of the set of valid witnesses for x equals L itself.\\n\\nDefined in [HT03], where it was shown that the closure of SelfNP under polynomial-time many-one reductions is NP.\\n\\nThey also show that if SelfNP = NP, then E = NE; and that SAT is contained in SelfNP.\\n\\nSee also: PermUP.")
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:E))
     Declaration(NamedIndividual(:NE))
     Declaration(NamedIndividual(:PermUP))
     Declaration(NamedIndividual(:SAT))
     Declaration(NamedIndividual(:_SelfNP_eq_NP_implies_E_eq_NE))
-    
     
     
     
@@ -33,37 +32,29 @@ Ontology(
     ClassAssertion(:Class :PermUP)
     ClassAssertion(:Problem :SAT)
     ClassAssertion(:AbstractEntity :_SelfNP_eq_NP_implies_E_eq_NE)
-
-    
     
     
 
     ############################
     #        SelfNP
     ############################
-
     AnnotationAssertion(:comment :SelfNP "The class of languages L in NP such that the union, over all x in L, of the set of valid witnesses for x equals L itself.")
     AnnotationAssertion(:reference :SelfNP "[HT03]")
     AnnotationAssertion(:comment :SelfNP "See also: PermUP.")
-
     # SelfNP is a subclass of NP.
     ObjectPropertyAssertion(:isSubClassOf :SelfNP :NP)
-
     # The closure of SelfNP under polynomial-time many-one reductions is NP.
     ObjectPropertyAssertion(
         Annotation(:reference "[HT03]")
         :isClosureUnderPolyManyOneReductionsOf :NP :SelfNP
     )
-
     # SAT is contained in SelfNP.
     ObjectPropertyAssertion(
         Annotation(:reference "[HT03]")
         :isMemberOf :SAT :SelfNP
     )
-
     # if SelfNP = NP, then E = NE
     AnnotationAssertion(:comment :_SelfNP_eq_NP_implies_E_eq_NE "Represents the fact that if SelfNP = NP, then E = NE.")
     AnnotationAssertion(:reference :_SelfNP_eq_NP_implies_E_eq_NE "[HT03]")
-    
 
 )

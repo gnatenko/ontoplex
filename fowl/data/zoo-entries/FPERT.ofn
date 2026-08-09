@@ -5,60 +5,38 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
 Declaration(NamedIndividual(:FPERT))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPERT "FPERT: Fixed Parameter and Error Randomized Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPERT "FERT and FPERT are parameterized classes. FPERT is formally defined as the class of decision problems of the form (x, k1, k2), decidable in time f1(k1) * p(|x|) by a probabilistic Turing Machine such that\\n\\nIf the answer is yes, the probability of acceptance is at least 1/2 + min(f2(k2),1/|x|^c)\\nIf the answer is no, the probability of acceptance is at most 1/2\\n\\nHere, f1 and f2 are arbitrary functions (f2 from the reals to <0,1/2]) and p is a polynomial.\\n\\nDefined in [KW15]. Contains FERT and FPT and is contained in para-NP^PP.")
 Declaration(NamedIndividual(:FERT))
 Declaration(NamedIndividual(:FPT))
 Declaration(NamedIndividual(:para-NP-power-PP))
-
 ############################
 #   FPERT
 ############################
-
-
 ClassAssertion(:Class :FPERT)
-
 AnnotationAssertion(:comment :FPERT "Fixed Parameter and Error Randomized Time. FPERT is a parameterized complexity class.")
-
 ############################
 #   FERT
 ############################
-
 ClassAssertion(:Class :FERT)
 AnnotationAssertion(:comment :FERT "FERT is a parameterized complexity class.")
-
-
 ############################
 #   FPT
 ############################
-
 ClassAssertion(:Class :FPT)
-
 ############################
 #   para-NP[power]PP
 ############################
-
 ClassAssertion(:Class :para-NP-power-PP)
-
-
 ############################
 #   Relationships
 ############################
-
 # Contains FERT
 ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FERT :FPERT)
-
 # Contains FPT
 ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FPT :FPERT)
-
 # Is contained in para-NP^PP
 ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FPERT :para-NP-power-PP)
-
 )

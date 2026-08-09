@@ -2,39 +2,31 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(<https://ontoplex.org/P/log>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P/log> "P/log: P With Logarithmic Advice")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P/log> "Same as P/poly, except that the advice string for input size n can have length at most logarithmic in n, rather than polynomial.\\n\\nStrictly contained in IC[log,poly].\\n\\nIf NP is contained in P/log then P = NP.")
 Declaration(NamedIndividual(<https://ontoplex.org/IC[log,poly]>))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
-
 ClassAssertion(:Class <https://ontoplex.org/P/log>)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ClassAssertion(:Class <https://ontoplex.org/IC[log,poly]>)
-
 AnnotationAssertion(rdfs:label <https://ontoplex.org/P/log> "P With Logarithmic Advice")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P/log> "The class P with logarithmic advice.")
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "Derived from the sentence: Same as P/poly, except that the advice string for input size n can have length at most logarithmic in n, rather than polynomial.")
   :extendsByAdvice_logarithmic <https://ontoplex.org/P/log> :P
 )
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "Derived from the sentence: Same as P/poly, except that the advice string for input size n can have length at most logarithmic in n, rather than polynomial.")
   :isSubClassOf <https://ontoplex.org/P/log> <https://ontoplex.org/P/poly>
 )
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "From the sentence: Strictly contained in IC[log,poly].")
   :isStrictSubClassOf <https://ontoplex.org/P/log> <https://ontoplex.org/IC[log,poly]>
 )
-
-
-
 )

@@ -2,14 +2,13 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(<https://ontoplex.org/BPP^cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BPP^cc> "BPP^cc: Communication Complexity BPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BPP^cc> "The analogue of P^cc for bounded-error probabilistic communication complexity.\\n\\nDoes not equal P^cc, and is not contained in NP^cc, because of the EQUALITY problem.\\n\\nIf the classes are defined in terms of partial functions, then BPP^cc\\n\\nis not contained in P^NPcc [PPS14];\\ndoes not contain NP^cc ∩ coNP^cc [Kla03].")
 Declaration(NamedIndividual(:EQUALITY))
 Declaration(NamedIndividual(<https://ontoplex.org/NP^cc>))
 Declaration(NamedIndividual(<https://ontoplex.org/NP^cc_int_coNP^cc>))
@@ -17,12 +16,9 @@ Declaration(NamedIndividual(:NPcc-complete-problem))
 Declaration(NamedIndividual(<https://ontoplex.org/P^NPcc>))
 Declaration(NamedIndividual(<https://ontoplex.org/P^cc>))
 Declaration(NamedIndividual(<https://ontoplex.org/coNP^cc>))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class <https://ontoplex.org/BPP^cc>)
 ClassAssertion(:Problem :EQUALITY)
 ClassAssertion(:Class <https://ontoplex.org/NP^cc>)
@@ -31,61 +27,48 @@ ClassAssertion(:Oracle :NPcc-complete-problem)
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^NPcc>)
 ClassAssertion(:Class <https://ontoplex.org/P^cc>)
 ClassAssertion(:Class <https://ontoplex.org/coNP^cc>)
-
-
 ############################
 #   Class Definitions
 ############################
-
 # NP[power]cc intersect coNP[power]cc is the class of problems that are members of both.
 # The full intersection semantics are captured by a TPTP annotation (see axioms.ofn);
 # here we state the inclusion in each of the two intersected classes.
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP^cc_int_coNP^cc> <https://ontoplex.org/NP^cc>)
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP^cc_int_coNP^cc> <https://ontoplex.org/coNP^cc>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # BPP[power]cc is the bounded-error probabilistic analogue of P[power]cc.
 ObjectPropertyAssertion(:extendsByBoundedProbability <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^cc>)
-
 # coNP[power]cc is the class of complements of problems in NP[power]cc.
 ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coNP^cc> <https://ontoplex.org/NP^cc>)
-
 # P[power]NPcc is the class P[power]cc with an oracle for NP[power]cc.
 # We introduce a placeholder problem that is hard for NP[power]cc to serve as the oracle.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NPcc> <https://ontoplex.org/P^cc>)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NPcc> :NPcc-complete-problem)
 ObjectPropertyAssertion(:isHardFor :NPcc-complete-problem <https://ontoplex.org/NP^cc>)
-
 # BPP[power]cc does not equal P[power]cc, because of the EQUALITY problem.
 ObjectPropertyAssertion(
     
     Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in P[power]cc.")
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^cc>
 )
-
 # BPP[power]cc is not contained in NP[power]cc, because of the EQUALITY problem.
 ObjectPropertyAssertion(
     
     Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in NP[power]cc.")
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/NP^cc>
 )
-
 # If classes are defined via partial functions, BPP[power]cc is not in P[power]NPcc.
 ObjectPropertyAssertion(
     Annotation(:hypothesis "The classes are defined in terms of partial functions")
     Annotation(:reference "PPS14")
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^NPcc>
 )
-
 # If classes are defined via partial functions, NP[power]cc intersect coNP[power]cc is not in BPP[power]cc.
 ObjectPropertyAssertion(
     Annotation(:hypothesis "The classes are defined in terms of partial functions")
     Annotation(:reference "Kla03")
     :isNotSubClassOf <https://ontoplex.org/NP^cc_int_coNP^cc> <https://ontoplex.org/BPP^cc>
 )
-
 )

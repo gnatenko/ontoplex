@@ -4,53 +4,36 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 Declaration(NamedIndividual(:FO))
 ClassAssertion(:Class :FO)
 AnnotationAssertion(rdfs:comment :FO "The class of problems expressible in first-order logic.")
-
 Declaration(NamedIndividual(<https://ontoplex.org/FO[TC]>))
 ClassAssertion(:Class <https://ontoplex.org/FO[TC]>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/FO[TC]> "The class of problems expressible in first-order logic with a transitive closure operator.")
-
 Declaration(NamedIndividual(:PSpace))
 ClassAssertion(:Class :PSpace)
-
 Declaration(NamedIndividual(:SO))
 ClassAssertion(:Class :SO)
 AnnotationAssertion(rdfs:comment :SO "The class of problems expressible in second-order logic.")
-
 Declaration(NamedIndividual(<https://ontoplex.org/SO[TC]>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/SO[TC]> "SO[TC]: Second-Order logic with transitive closure")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/SO[TC]> "SO[TC] is to SO as FO[TC] is to FO. The TC operator can now also take second-order variable as argument.\\n\\nIn Descriptive complexity we can see that\\nSO[TC] is equal to PSPACE.")
 ClassAssertion(:Class <https://ontoplex.org/SO[TC]>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/SO[TC]> "The class of problems expressible in second-order logic with a transitive closure operator. The TC operator can take second-order variables as arguments.")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/SO[TC]> "SO[TC]: Second-Order logic with transitive closure")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/SO[TC]> "SO[TC] is to SO as FO[TC] is to FO.\\nThe TC operator can now also take second-order variable as argument.\\nIn Descriptive complexity we can see that\\nSO[TC] is equal to PSPACE.")
 AnnotationAssertion(:reference <https://ontoplex.org/SO[TC]> "Descriptive complexity")
-
 ############################
 #   Facts
 ############################
-
 # SO[TC] is to SO as FO[TC] is to FO.
 ObjectPropertyAssertion(:extendsByTransitiveClosure <https://ontoplex.org/SO[TC]> :SO)
 ObjectPropertyAssertion(:extendsByTransitiveClosure <https://ontoplex.org/FO[TC]> :FO)
-
 # In Descriptive complexity we can see that SO[TC] is equal to PSPACE.
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/SO[TC]> :PSpace)
-
 )

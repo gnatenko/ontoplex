@@ -2,55 +2,44 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     ############################
     #   Named Individuals
     ############################
-
     Declaration(NamedIndividual(:LOGCFL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :LOGCFL "LOGCFL: Logarithmically Reducible to CFL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decision problems reducible in L to the problem of deciding membership in a context-free language.\\n\\nEquivalently, LOGCFL is the class of decision problems solvable by a uniform family of AC^1 circuits, in which no AND gate has fan-in exceeding 2 (see e.g. [Joh90], p. 137).\\n\\nLOGCFL is closed under complement [BCD+89].\\n\\nContains NL [Sud78].")
     Declaration(NamedIndividual(:coLOGCFL))
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:CFL))
     Declaration(NamedIndividual(:cflMembership))
-
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(:Class :LOGCFL)
     AnnotationAssertion(rdfs:comment :LOGCFL "The class of decision problems reducible in L to the problem of deciding membership in a context-free language.")
-    
 
     ClassAssertion(:Class :coLOGCFL)
     AnnotationAssertion(rdfs:comment :coLOGCFL "The class of problems whose complement is in LOGCFL.")
-
     ClassAssertion(:Class :NL)
     ClassAssertion(:Class <https://ontoplex.org/AC^1>)
     ClassAssertion(:Class :CFL)
-
     ClassAssertion(:Problem :cflMembership)
     AnnotationAssertion(rdfs:comment :cflMembership "The decision problem of deciding membership in a context-free language. This problem is complete for the class CFL with respect to log-space reductions.")
-
-
     ############################
     #   Object Property Assertions
     ############################
-
     # LOGCFL is closed under complement [BCD+89].
     ObjectPropertyAssertion(:isClassOfComplementsFor :coLOGCFL :LOGCFL)
     ObjectPropertyAssertion(
         Annotation(:reference "[BCD+89]")
         :isEqualTo :LOGCFL :coLOGCFL
     )
-
     # Contains NL [Sud78].
     ObjectPropertyAssertion(
         Annotation(:reference "[Sud78]")
         :isSubClassOf :NL :LOGCFL
     )
-
     # Equivalently, LOGCFL is the class of decision problems solvable by a uniform family of AC[power]1 circuits,
     # in which no AND gate has fan-in exceeding 2 (see e.g. [Joh90], p. 137).
     ObjectPropertyAssertion(
@@ -58,7 +47,6 @@ Ontology(
         Annotation(rdfs:comment "The text describes a characterization of LOGCFL via AC[power]1 circuits where AND gates have bounded fan-in. This is also known as the class SAC[power]1, which is a subclass of AC[power]1. The assertion represents the closest available concept in the ontology.")
         :isSubClassOf :LOGCFL <https://ontoplex.org/AC^1>
     )
-
     # Ancillary fact: cflMembership is complete for CFL under log-space reductions.
     ObjectPropertyAssertion(:isHardFor_wrtLogSpaceReductions :cflMembership :CFL)
     ObjectPropertyAssertion(:isMemberOf :cflMembership :CFL)

@@ -4,14 +4,13 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(zoo:=<http://zoology.cs.cas.cz/ontologies/2020/4/ComputationalComplexity.owl#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:ParityP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ParityP "⊕P: Parity P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityP "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is 'yes,' then the number of accepting paths is odd.\\nIf the answer is 'no,' then the number of accepting paths is even.\\n\\nDefined in [PZ83].\\n\\nContains Graph Isomorphism; indeed, Graph Isomorphism is low for ⊕P [AK02].\\n\\nContains FewP [CH89].\\n\\nThere exists an oracle relative to which P = ⊕P but P is not equal to NP (and indeed NP = EXP) [BBF98].\\n\\nEquals Mod_2^mP for every positive integer m.")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:EXP))
@@ -19,57 +18,37 @@ Declaration(NamedIndividual(:FewP))
 Declaration(NamedIndividual(:GraphIsomorphism))
 Declaration(NamedIndividual(<https://ontoplex.org/ParityP^GI>))
 Declaration(NamedIndividual(:_oracleSeparation1))
-
-
 ############################
 #   Class Assertions
 ############################
-
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :ParityP "⊕P: Parity P")
 AnnotationAssertion(Annotation(:reference "PZ83") :comment :ParityP "Papadimitriou, C. H., and S. K. Zachos. 'Two remarks on the power of counting.' In Proceedings of the 6th GI-Conference on Theoretical Computer Science, pp. 213-220. Springer, 1983.")
-
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityP "The class of decision problems solvable by an NP machine such that if the answer is 'yes,' then the number of accepting paths is odd, and if the answer is 'no,' then the number of accepting paths is even. Equals Mod_2[power]mP for every positive integer m.")
 ClassAssertion(:Class :ParityP)
-
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :EXP)
 ClassAssertion(:Class :FewP)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :FewP "FewP")
-
 ClassAssertion(:Problem :GraphIsomorphism)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :GraphIsomorphism "Graph Isomorphism")
-
 ClassAssertion(:Class.Relative <https://ontoplex.org/ParityP^GI>)
-
 ClassAssertion(:AbstractEntity :_oracleSeparation1)
 AnnotationAssertion(Annotation(:reference "BBF98") :comment :_oracleSeparation1 "Beigel, Buhrman, and Fortnow, 1998. 'NP might not be as easy as detecting unique solutions.'")
-
 AnnotationAssertion(:comment :_oracleSeparation1 "There exists an oracle relative to which P = ⊕P but P is not equal to NP (and indeed NP = EXP).")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # ⊕P is the parity version of P
 ObjectPropertyAssertion(:isParityVersionOf :ParityP :P)
-
 # FewP is a subclass of ⊕P
 ObjectPropertyAssertion(Annotation(:reference "CH89") Annotation(:comment "Cai and Hemachandra, 1989. 'On the power of parity polynomial time.'")
     :isSubClassOf :FewP :ParityP
 )
-
 # Graph Isomorphism is in ⊕P
 ObjectPropertyAssertion(Annotation(:reference "AK02") Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'")
     :isMemberOf :GraphIsomorphism :ParityP
 )
-
 # Graph Isomorphism is low for ⊕P, i.e., ⊕P[power]GI = ⊕P
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ParityP^GI> :ParityP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ParityP^GI> :GraphIsomorphism)
 ObjectPropertyAssertion(Annotation(:reference "AK02") Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'")
     :isEqualTo <https://ontoplex.org/ParityP^GI> :ParityP
 )
-
 )

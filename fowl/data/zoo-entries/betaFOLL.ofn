@@ -2,9 +2,10 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:betaFOLL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :betaFOLL "βFOLL: Limited-Nondeterminism FOLL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaFOLL "β_kFOLL is the class of decision problems solvable by a uniform family of polynomial-sized FOLL circuits that accept O(log^k n) nondeterministic input bits, with the same acceptance mechanism as FOLL.\\n\\nβFOLL is the union of β_kFOLL over all constant k.\\n\\nWe note that β_kFOLL = NFOLL(log^k n).\\n\\nThe notion of a non-deterministic NC circuit was introduced in [Wol94]; see NNC(f(n)).\\n\\nChattopadhyay, Torán, and Wagner [CTW13] showed that β_2FOLL contains Quasigroup Isomorphism when the inputs are given by their multiplication tables. Additionally, Chattopadhyay, Torán, and Wagner [CTW13] showed that β_kFO((log log n)^c) cannot compute Parity for any constants c and k. As a consequence, this rules out many-to-one AC^0-computable reduction from Graph Isomorphism to Quasigroup Isomorphism.")
     Declaration(NamedIndividual(:beta_kFOLL))
     Declaration(NamedIndividual(:beta_2FOLL))
     Declaration(NamedIndividual(:NFOLL_logk_n))
@@ -14,7 +15,6 @@ Ontology(
     Declaration(NamedIndividual(:Parity))
     Declaration(NamedIndividual(:GraphIsomorphism))
     Declaration(NamedIndividual(:_betaFOLL_hierarchy))
-    
 
     ClassAssertion(:Class :betaFOLL)
     ClassAssertion(:Class :beta_kFOLL)
@@ -25,20 +25,15 @@ Ontology(
     ClassAssertion(:Problem :Parity)
     ClassAssertion(:Problem :GraphIsomorphism)
     ClassAssertion(:Hierarchy :_betaFOLL_hierarchy)
-
     # Definition of [beta]_kFOLL from the text.
     AnnotationAssertion(rdfs:comment :beta_kFOLL "[beta]_kFOLL is the class of decision problems solvable by a uniform family of polynomial-sized FOLL circuits that accept O(log[power]k n) nondeterministic input bits, with the same acceptance mechanism as FOLL.")
-
     # Definition of the new reduction type.
-    
     
 
     # [beta]FOLL is the union of [beta]_kFOLL over all constant k.
     ObjectPropertyAssertion(:isUnionOf :betaFOLL :_betaFOLL_hierarchy)
-
     # [beta]_2FOLL is one of the classes in the [beta]FOLL hierarchy.
     ObjectPropertyAssertion(:isFromHierarchy :beta_2FOLL :_betaFOLL_hierarchy)
-
     # We note that [beta]_kFOLL = NFOLL(log[power]k n).
     # The notion of a non-deterministic NC circuit was introduced in [Wol94]; see NNC(f(n)).
     ObjectPropertyAssertion(
@@ -47,7 +42,6 @@ Ontology(
         :isEqualTo :beta_kFOLL :NFOLL_logk_n
     )
     ObjectPropertyAssertion(:isEqualTo :beta_2FOLL :NFOLL_log_2_n)
-
     # Chattopadhyay, Torán, and Wagner [CTW13] showed that [beta]_2FOLL contains
     # Quasigroup Isomorphism when the inputs are given by their multiplication tables.
     ObjectPropertyAssertion(
@@ -55,13 +49,11 @@ Ontology(
         Annotation(:comment "The problem instance for Quasigroup Isomorphism is specified as being given by its multiplication table.")
         :isMemberOf :QuasigroupIsomorphism :beta_2FOLL
     )
-
     # Additionally, Chattopadhyay, Torán, and Wagner [CTW13] showed that
     # [beta]_kFO((log log n)[power]c) cannot compute Parity for any constants c and k.
     # This negative statement is attached as an annotation to the class assertion.
     
     ClassAssertion(:Class :beta_kFOLL_loglogn_c)
-
     # As a consequence, this rules out many-to-one AC[power]0-computable reduction
     # from Graph Isomorphism to Quasigroup Isomorphism.
     # This negative statement is attached as an annotation to a relevant problem assertion.

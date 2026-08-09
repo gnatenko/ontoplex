@@ -3,26 +3,16 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:RL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :RL "RL: Randomized Logarithmic-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RL "Has the same relation to L as RP does to P.  The randomized machine must halt with probability 1 on any input.  It must also run in polynomial time (since otherwise we would just get\\nNL).\\n\\nContains R_HL.\\n\\nContained in SC [Nis92].\\n\\n[RTV05] give strong evidence that RL = L.")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:RP))
 Declaration(NamedIndividual(:P))
@@ -32,72 +22,49 @@ Declaration(NamedIndividual(:R_HL))
 Declaration(NamedIndividual(:RLogSpaceUnbounded))
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:Poly))
-
 # Entities used as classes
-
-
-
-
 ############################
 #   Class and Bound Assertions
 ############################
-
 ClassAssertion(:Class :RL)
 AnnotationAssertion(rdfs:label :RL "RL")
 AnnotationAssertion(rdfs:comment :RL "The class RL (Randomized Logarithmic-Space). Has the same relation to L as RP does to P. The randomized machine must halt with probability 1 on any input. It must also run in polynomial time (since otherwise we would just get NL).")
-
 ClassAssertion(:Class :L)
 AnnotationAssertion(rdfs:label :L "L")
-
 ClassAssertion(:Class :RP)
 AnnotationAssertion(rdfs:label :RP "RP")
-
 ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :P "P")
-
 ClassAssertion(:Class :NL)
 AnnotationAssertion(rdfs:label :NL "NL")
-
 ClassAssertion(:Class :SC)
 AnnotationAssertion(rdfs:label :SC "SC")
-
 ClassAssertion(:Class :R_HL)
 AnnotationAssertion(rdfs:label :R_HL "RHL")
 AnnotationAssertion(rdfs:comment :R_HL "A complexity class, mentioned as being contained in RL.")
-
 ClassAssertion(:Class :RLogSpaceUnbounded)
 AnnotationAssertion(rdfs:comment :RLogSpaceUnbounded "A helper class representing randomized logarithmic-space machines without a polynomial time constraint, used to formalize the fact that this class is equal to NL.")
-
 ClassAssertion(:Bound :Log)
 ClassAssertion(:Bound :Poly)
-
-
 ############################
 #   Facts about RL
 ############################
-
 # Definition of RL
 # "Randomized Logarithmic-Space"
 ObjectPropertyAssertion(:rSpace :RL :Log)
 # "It must also run in polynomial time"
 ObjectPropertyAssertion(:rTime :RL :Poly)
-
 # "Has the same relation to L as RP does to P."
 ObjectPropertyAssertion(:extendsByRandomness :RL :L)
-
 # "Contains R_HL."
 ObjectPropertyAssertion(:isSubClassOf :R_HL :RL)
-
 # "Contained in SC [Nis92]."
 ObjectPropertyAssertion(Annotation(:reference "[Nis92]") :isSubClassOf :RL :SC)
-
 # "[RTV05] give strong evidence that RL = L."
 ObjectPropertyAssertion(Annotation(Annotation(:hypothesis "") :reference "[RTV05]") :isEqualTo :RL :L)
-
 # "(since otherwise we would just get NL)."
 # This is formalized by defining the class for randomized log-space without a time bound
 # and stating its equality to NL.
 ObjectPropertyAssertion(:rSpace :RLogSpaceUnbounded :Log)
 ObjectPropertyAssertion(:isEqualTo :RLogSpaceUnbounded :NL)
-
 )

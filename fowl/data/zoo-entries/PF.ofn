@@ -5,23 +5,17 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
 Declaration(NamedIndividual(:FP))
 Declaration(NamedIndividual(:PF))
-
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PF "PF: Alternate Name for FP")
 ############################
 #   Named Individuals
 ############################
-
 # Individual: :FP (:FP)
-
 ClassAssertion(:Class :FP)
-
 # Individual: :PF (:PF)
-
 AnnotationAssertion(:comment :PF "Alternate Name for FP")
 ClassAssertion(:Class :PF)
 ObjectPropertyAssertion(:isEqualTo :PF :FP)
-
 )

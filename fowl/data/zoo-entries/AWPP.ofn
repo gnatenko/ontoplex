@@ -2,9 +2,10 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:AWPP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AWPP "AWPP: Almost WPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision problems solvable by an NP machine such that for some polynomial-time computable (i.e. FP) function f,\\n\\nIf the answer is \"no,\" then the difference between the number of accepting and rejecting paths is non-negative and at most 2^-poly(n)f(x).\\nIf the answer is \"yes,\" then the difference is between (1-2^-poly(n))f(x) and f(x).\\n\\nDefined in [FFK94].\\n\\nContains BQP [FR98], WAPP [BGM02], LWPP, and WPP.\\n\\nContained in APP [Fen02].")
     Declaration(NamedIndividual(:APP))
     Declaration(NamedIndividual(:BQP))
     Declaration(NamedIndividual(:FP))
@@ -12,7 +13,6 @@ Ontology(
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:WAPP))
     Declaration(NamedIndividual(:WPP))
-
     ClassAssertion(:Class :AWPP)
     ClassAssertion(:Class :APP)
     ClassAssertion(:Class :BQP)
@@ -21,13 +21,10 @@ Ontology(
     ClassAssertion(:Class :P)
     ClassAssertion(:Class :WAPP)
     ClassAssertion(:Class :WPP)
-
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :AWPP "AWPP: Almost WPP")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision problems solvable by an NP machine such that for some polynomial-time computable (i.e.[bslash]nFP) function f,[bslash]nIf the answer is \"no,\" then the difference between the number of accepting and rejecting paths is non-negative and at most 2[power]-poly(n)f(x).[bslash]nIf the answer is \"yes,\" then the difference is between (1-2[power]-poly(n))f(x) and f(x).[bslash]nDefined in [FFK94].[bslash]nContains BQP [FR98], WAPP [BGM02], LWPP, and WPP.[bslash]nContained in APP [Fen02].")
+    
 
     AnnotationAssertion(:comment :AWPP "Almost WPP")
     AnnotationAssertion(:reference :AWPP "[FFK94]")
-
     ObjectPropertyAssertion(Annotation(:reference "[Fen02]") :isSubClassOf :AWPP :APP)
     ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
     ObjectPropertyAssertion(Annotation(:reference "[FR98]") :isSubClassOf :BQP :AWPP)

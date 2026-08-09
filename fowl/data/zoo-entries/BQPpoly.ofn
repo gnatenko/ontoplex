@@ -3,65 +3,49 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/log>))
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/mpoly>))
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/poly>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BQP/poly> "BQP/poly: BQP With Polynomial-Size Karp-Lipton Advice")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BQP/poly> "Is to BQP/mpoly as ∃BPP is to MA.  Namely, the BQP machine is required to give some answer with probability at least 2/3 even if the advice is bad.  Even though BQP/mpoly is a more natural class, BQP/poly follows the standard definition of advice as a class operator [KL82].\\n\\nContained in BQP/mpoly and contains BQP/log.")
 Declaration(NamedIndividual(:MA))
 Declaration(NamedIndividual(<https://ontoplex.org/∃BPP>))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :BQP)
 ClassAssertion(:Class <https://ontoplex.org/BQP/log>)
 ClassAssertion(:Class <https://ontoplex.org/BQP/mpoly>)
 ClassAssertion(:Class <https://ontoplex.org/BQP/poly>)
 ClassAssertion(:Class :MA)
 ClassAssertion(:Class <https://ontoplex.org/∃BPP>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # "BQP/poly ... contains BQP/log."
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/log> <https://ontoplex.org/BQP/poly>)
-
 # "BQP/poly ... Contained in BQP/mpoly"
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/poly> <https://ontoplex.org/BQP/mpoly>)
-
 # "BQP/poly: BQP With Polynomial-Size Karp-Lipton Advice ... follows the standard definition of advice as a class operator [KL82]."
 ObjectPropertyAssertion(
     Annotation(:reference "[KL82]")
     Annotation(rdfs:comment "Even though BQP/mpoly is a more natural class, BQP/poly follows the standard definition of advice as a class operator, also known as Karp-Lipton advice.")
     :extendsByAdvice_polynomial <https://ontoplex.org/BQP/poly> :BQP
 )
-
 # BQP/log is the logarithmic-advice version of BQP, as implied by its name and its relation to BQP/poly.
 ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/BQP/log> :BQP)
-
-
 ############################
 #   Annotation Assertions
 ############################
-
 # Title: BQP/poly: BQP With Polynomial-Size Karp-Lipton Advice
 AnnotationAssertion(rdfs:label <https://ontoplex.org/BQP/poly> "BQP/poly: BQP With Polynomial-Size Karp-Lipton Advice")
-
 # "Namely, the BQP machine is required to give some answer with probability at least 2/3 even if the advice is bad."
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP/poly> "The BQP machine is required to give some answer with probability at least 2/3 even if the advice is bad.")
-
 # "Is to BQP/mpoly as [exists]BPP is to MA."
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP/poly> "An analogy from the source text: BQP/poly is to BQP/mpoly as [exists]BPP is to MA.")
-
 )

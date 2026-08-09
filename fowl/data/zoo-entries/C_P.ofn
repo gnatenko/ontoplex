@@ -6,21 +6,17 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
 Declaration(NamedIndividual(<https://ontoplex.org/C_=P>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/C_=P> "C_=P: Exact-Counting Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/C_=P> "The class of decision problems solvable by an NP machine such that the number of accepting paths exactly equals the number of rejecting paths, if and only if the answer is 'yes.'\\n\\nEquals coNQP [FGH+98].")
 ClassAssertion(:Class <https://ontoplex.org/C_=P>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=P> "Exact-Counting Polynomial-Time")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/C_=P> "The class of decision problems solvable by an NP machine such that the number of accepting paths exactly equals the number of rejecting paths, if and only if the answer is 'yes.'")
-
 Declaration(NamedIndividual(:coNQP))
 ClassAssertion(:Class :coNQP)
-
 Declaration(NamedIndividual(:NQP))
 ClassAssertion(:Class :NQP)
-
 ObjectPropertyAssertion(Annotation(:reference "[FGH+98]") :isEqualTo <https://ontoplex.org/C_=P> :coNQP)
-
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNQP :NQP)
-
 )

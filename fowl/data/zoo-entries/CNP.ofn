@@ -5,15 +5,14 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
 Declaration(NamedIndividual(:CP))
 ClassAssertion(:Class :CP)
-
 Declaration(NamedIndividual(:CNP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :CNP "CNP: Continuous NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CNP "A nondeterministic analog of CP.  Defined in [SF98], which should be consulted for the definition (it has something to do with strange attractors, I think).\\n\\nThe authors raise the question of whether CP equals CNP.")
 ClassAssertion(:Class :CNP)
 AnnotationAssertion(rdfs:comment :CNP "Continuous NP. A nondeterministic analog of CP. Defined in [SF98], which should be consulted for the definition (it has something to do with strange attractors, I think). The authors raise the question of whether CP equals CNP.")
-
 ObjectPropertyAssertion(Annotation(:reference "SF98") :extendsByNondeterminism :CNP :CP)
 ObjectPropertyAssertion(Annotation(:hypothesis "true") Annotation(:reference "SF98") :isEqualTo :CP :CNP)
 )

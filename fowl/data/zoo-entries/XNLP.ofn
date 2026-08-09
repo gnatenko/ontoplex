@@ -2,18 +2,17 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:XNLP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :XNLP "XNLP: Fixed-Parameter Nondeterministic Logspace and Polytime for Each Parameter")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNLP "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)) and time O(f(k) n^c), by a nondeterministic Turing machine, for some function f.  The algorithm used may depend on k.\\n\\nContained in XNL, which has the same space restriction but allows runtimes of O(n^f(k)). \\n\\nWithout the nondeterminism, this would also be contained in FPT, as the runtime is fixed-parameter tractable. But, it is nondeterministic.\\n\\nReference: [https://arxiv.org/abs/2201.13119]")
     ClassAssertion(:Class :XNLP)
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :XNLP "XNLP: Fixed-Parameter Nondeterministic Logspace and Polytime for Each Parameter")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNLP "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)) and time O(f(k) n[power]c), by a nondeterministic Turing machine, for some function f.  The algorithm used may depend on k.")
+    
+    
     AnnotationAssertion(:reference :XNLP "https://arxiv.org/abs/2201.13119")
-
     Declaration(NamedIndividual(:XNL))
     ClassAssertion(:Class :XNL)
     AnnotationAssertion(:comment :XNL "A parameterized complexity class defined by a nondeterministic Turing machine with a space restriction of O(f(k) log(n)) but allowing runtimes of O(n[power]f(k)). It contains XNLP.")
-
     Declaration(NamedIndividual(:FPT))
     ClassAssertion(:Class :FPT)
     AnnotationAssertion(:comment :FPT "The class of fixed-parameter tractable problems, solvable in deterministic time O(f(k) * n[power]c).")
@@ -21,19 +20,16 @@ Ontology(
     Declaration(NamedIndividual(:XLP))
     ClassAssertion(:Class :XLP)
     AnnotationAssertion(:comment :XLP "A hypothetical class representing the deterministic version of XNLP, used to formalise the relationship with FPT. It is defined by a deterministic Turing machine with space O(f(k) log(n)) and time O(f(k) n[power]c).")
-
     ObjectPropertyAssertion(
         Annotation(:reference "https://arxiv.org/abs/2201.13119")
         Annotation(:comment "This containment is explicitly stated in the reference.")
         :isSubClassOf :XNLP :XNL
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "https://arxiv.org/abs/2201.13119")
         Annotation(:comment "This axiom formalises the phrase 'But, it is nondeterministic', implying XNLP is the nondeterministic counterpart of the hypothetical deterministic class XLP.")
         :extendsByNondeterminism :XNLP :XLP
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "https://arxiv.org/abs/2201.13119")
         Annotation(:comment "This axiom formalises the phrase 'Without the nondeterminism, this would also be contained in FPT'. The hypothetical class XLP represents this deterministic version.")

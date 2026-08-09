@@ -5,73 +5,42 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 Declaration(NamedIndividual(:FO))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO "FO: First-Order logic")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO "First order logic is the smallest logical class of logic language. It is the base of Descriptive complexity and equal to the class AC^0.\\n\\nWhen we use logic formalism, the input is a structure, usually it is either strings (of bits or over an alphabet) whose elements are position of the strings, or graphs whose elements are vertices. The measure of the input will there be the size of the structure.\\nWhatever the structure is, we can suppose that there are relation that you can test, by example E(x,y) is true iff there is an edge from x to y if the structure is a graph, and P(n) is true iff the nth letter of the string is 1. We also have constant, who are special elements of the structure, by example if we want to check reachability in a graph, we will have to choose two constant s and t.\\n\\nIn descriptive complexity we almost always suppose that there is a total order over the elements and that we can check equality between elements. This let us consider elements as number, x is the number n iff there is (n-1) elements y such that y. Thanks to this we also want the primitive \"bit\", where bit(x,y) is true if only the yth bit of x is 1. (We can replace bit by plus and time, ternary relation such that plus(x,y,z) is true iff x+y=z and times(x,y,z) is true iff x*y=z).\\n\\nSince in a computer elements are only pointers or string of bits, those assumptions make sense, and those primitive functions can be calculated in most of the small complexity classes. We can also imagine FO without those primitives, which gives us smaller complexity classes.\\n\\nThe language FO is then defined as the closure by conjunction ( \\wedge), negation (\\neg) and universal quantification (\\forall) over element of the structures. We also often use existential quantification (\\exists) and disjunction (\\vee) but those can be defined thanks to the 3 first symbols. \\n\\nThe semantics of the formulae in FO is straightforward, \\neg A is true iff A is false, A\\wedge B is true iff A is true and B is true, and (\\forall x P) is true iff whatever element we decide that x is we can choose, P is true.\\n\\nA query in FO will then be to check if a FO formulae is true over a given structure, this structure is the input of the problem. One should not confuse this kind of problem with checking if a quantified boolean formula is true, which is the definition of QBF, which is PSPACE-complete. The difference between those two problem is that in QBF the size of the problem is the size of the formula and elements are just boolean value, whereas in FO the size of the problem is the size of the structure and the formula is fixed.\\n\\nEvery formulae is equivalent to a formulae in prenex normal form where we put recursively every quantifier and then a quantifier-free formulae.")
 Declaration(NamedIndividual(:QBF))
 Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:Poly))
-
 ############################
 #   Individual Declarations
 ############################
-
 # Class: :FO (First-Order Logic)
 ClassAssertion(:Class :FO)
 AnnotationAssertion(rdfs:comment :FO "The complexity class corresponding to First-Order Logic. According to the text, it is the smallest logical class of logic language and the base of Descriptive complexity. The problems in FO are properties of finite structures (e.g., graphs, strings) that can be expressed in first-order logic. The size of the input is the size of the structure, while the formula is considered fixed.")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO "FO: First-Order logic")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO "First order logic is the smallest logical class of logic language.
-It is the base of Descriptive complexity and equal to the class AC^0.
-When we use logic formalism, the input is a structure, usually it is either strings (of bits or over an alphabet) whose elements are position of the strings, or graphs whose elements are vertices.
-The measure of the input will there be the size of the structure.
-Whatever the structure is, we can suppose that there are relation that you can test, by example E(x,y) is true iff there is an edge from x to y if the structure is a graph, and P(n) is true iff the nth letter of the string is 1.
-We also have constant, who are special elements of the structure, by example if we want to check reachability in a graph, we will have to choose two constant s and t.
-In descriptive complexity we almost always suppose that there is a total order over the elements and that we can check equality between elements.
-This let us consider elements as number, x is the number n iff there is (n-1) elements y such that y.
-Thanks to this we also want the primitive \"bit\", where bit(x,y) is true if only the yth bit of x is 1.
-(We can replace bit by plus and time, ternary relation such that plus(x,y,z) is true iff x+y=z and times(x,y,z) is true iff x*y=z).
-Since in a computer elements are only pointers or string of bits, those assumptions make sense, and those primitive functions can be calculated in most of the small complexity classes.
-We can also imagine FO without those primitives, which gives us smaller complexity classes.
-The language FO is then defined as the closure by conjunction ( \\wedge), negation (\\neg) and universal quantification (\\forall) over element of the structures.
-We also often use existential quantification (\\exists) and disjunction (\\vee) but those can be defined thanks to the 3 first symbols.
-The semantics of the formulae in FO is straightforward, \\neg A is true iff A is false, A\\wedge B is true iff A is true and B is true, and (\\forall x P) is true iff whatever element we decide that x is we can choose, P is true.
-A query in FO will then be to check if a FO formulae is true over a given structure, this structure is the input of the problem.
-One should not confuse this kind of problem with checking if a quantified boolean formula is true, which is the definition of QBF, which is PSPACE-complete.
-The difference between those two problem is that in QBF the size of the problem is the size of the formula and elements are just boolean value, whereas in FO the size of the problem is the size of the structure and the formula is fixed.
-Every formulae is equivalent to a formulae in prenex normal form where we put recursively every quantifier and then a quantifier-free formulae.")
-
 # Class: <https://ontoplex.org/AC^0>
 ClassAssertion(:Class <https://ontoplex.org/AC^0>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/AC^0> "The class of problems solvable by uniform boolean circuits of polynomial size and constant depth, with unbounded fan-in AND/OR gates. Also known as AC[power]0.")
-
 # Problem: :QBF (Quantified Boolean Formula)
 ClassAssertion(:Problem :QBF)
 AnnotationAssertion(rdfs:comment :QBF "The decision problem for quantified boolean formulae. The text contrasts this with the model checking problem for FO: for QBF, the formula is the input and its variables are booleans, whereas for FO, the (relational) structure is the input and the formula is fixed.")
-
 # Class: :PSPACE
 ClassAssertion(:Class :PSPACE)
 AnnotationAssertion(rdfs:comment :PSPACE "The class of decision problems solvable by a deterministic Turing machine using a polynomial amount of space.")
-
 # Bound: :Poly
 ClassAssertion(:Bound :Poly)
 AnnotationAssertion(rdfs:comment :Poly "The class of all polynomial functions.")
-
-
 ############################
 #   Axioms
 ############################
-
 # Definition of PSPACE as DSPACE(poly)
 ObjectPropertyAssertion(:dSpace :PSPACE :Poly)
-
 # FO is equal to the class AC[power]0.
 ObjectPropertyAssertion(
     :isEqualTo
     :FO
     <https://ontoplex.org/AC^0>
 )
-
 # QBF is PSPACE-complete.
 # This is expressed by stating that QBF is a member of PSPACE and is hard for PSPACE.
 ObjectPropertyAssertion(
@@ -84,5 +53,4 @@ ObjectPropertyAssertion(
     :QBF
     :PSPACE
 )
-
 )

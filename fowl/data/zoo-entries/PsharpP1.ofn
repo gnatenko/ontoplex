@@ -2,35 +2,29 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/#P>))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:PH))
     Declaration(NamedIndividual(<https://ontoplex.org/P^#P[1]>))
-
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^#P[1]> "P^#P[1]: P With Single Query To #P Oracle")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^#P[1]> "Contains PH [Tod89].")
     ############################
     #   Individual Axioms
     ############################
-
     # Individual: :P
     ClassAssertion(:Class :P)
-
     # Individual: :PH
     ClassAssertion(:Class :PH)
-
     # Individual: :P[power]#P[1]
     ClassAssertion(:Class.Relative <https://ontoplex.org/P^#P[1]>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/P^#P[1]> "P[power]#P[1]: P With Single Query To #P Oracle")
     AnnotationAssertion(:comment <https://ontoplex.org/P^#P[1]> "The class of problems solvable by a polynomial-time Turing machine that makes at most one query to a #P oracle.")
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^#P[1]> :P)
     ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^#P[1]> <https://ontoplex.org/#P>)
-
-
     ############################
     #   General Axioms
     ############################
-
     ObjectPropertyAssertion(
         Annotation(:reference "Tod89")
         :isSubClassOf :PH <https://ontoplex.org/P^#P[1]>

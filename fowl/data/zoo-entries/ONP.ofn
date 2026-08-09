@@ -3,14 +3,13 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 ############################
 #   Declarations
 ############################
-
 Declaration(NamedIndividual(:ONP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ONP "ONP: Oblivious NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ONP "The class of functions computable in polynomial time with a shared, untrusted witness for each input size. The input-oblivious version of NP.\\n\\nL is in ONP if there exists a polynomial time verifier V taking an input and a witness, so that:\\n\\nThere is a witness for each n of polynomial size, so that for any input of size n, if the input is in L, then the verifier accepts on that input and the witness.\\nIf the input is not in L, then for any witness, the verifier rejects on that input.\\n\\nDefined in [FSW09], where it was shown NP has size n^k circuits for some constant k if and only if ONP/1 has size n^j circuits for some constant j.\\n\\nONP is contained in P/poly and NP [FSW09].\\n\\nONP = NP iff NP is in P/poly [FSW09].\\n\\nIf NE is not E then ONP is not P [GM15].\\n\\nSee also YP for an input oblivious analogue of NP ∩ coNP.")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 Declaration(NamedIndividual(:P))
@@ -20,11 +19,9 @@ Declaration(NamedIndividual(:YP))
 Declaration(NamedIndividual(:NE))
 Declaration(NamedIndividual(:E))
 Declaration(NamedIndividual(:Poly))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :ONP)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
@@ -35,43 +32,24 @@ ClassAssertion(:Class :YP)
 ClassAssertion(:Class :NE)
 ClassAssertion(:Class :E)
 ClassAssertion(:Bound :Poly)
-
 ############################
 #   New Properties
 ############################
-
-
-
-
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:comment :ONP "The class of functions computable in polynomial time with a shared, untrusted witness for each input size.")
 AnnotationAssertion(rdfs:comment :ONP "L is in ONP if there exists a polynomial time verifier V taking an input and a witness, so that: There is a witness for each n of polynomial size, so that for any input of size n, if the input is in L, then the verifier accepts on that input and the witness. If the input is not in L, then for any witness, the verifier rejects on that input.")
 AnnotationAssertion(:reference :ONP "FSW09")
 AnnotationAssertion(rdfs:seeAlso :ONP :YP)
 AnnotationAssertion(rdfs:comment :YP "An input oblivious analogue of the intersection of NP and coNP.")
-
 ############################
 #   Object Property Assertions
 ############################
-
 ObjectPropertyAssertion(:isObliviousVersionOf :ONP :NP)
-
 ObjectPropertyAssertion(Annotation(:reference "FSW09") :isSubClassOf :ONP <https://ontoplex.org/P/poly>)
-
-
 ObjectPropertyAssertion(Annotation(:reference "FSW09") :isSubClassOf :ONP :NP)
-
-
 ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/ONP/1> :ONP)
-
-
-
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
-
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
-
 )

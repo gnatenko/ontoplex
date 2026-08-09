@@ -3,36 +3,23 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:SBQP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SBQP "SBQP: Small Bounded-Error Quantum Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SBQP "The class of decision problems for which there exists a polynomial-time quantum algorithm that accepts with probability at least 2^−p(n) if the answer is \"yes\", and with probability at most 2^−p(n)−1 if the answer is \"no\", for some polynomial p.\\n\\nDefined by Kuperberg in [Kup09], where he showed that SBQP = A_0PP.")
 ClassAssertion(:Class :SBQP)
 AnnotationAssertion(rdfs:label :SBQP "Small Bounded-Error Quantum Polynomial-Time")
 AnnotationAssertion(rdfs:comment :SBQP "The class of decision problems for which there exists a polynomial-time quantum algorithm that accepts with probability at least 2[power]−p(n) if the answer is \"yes\", and with probability at most 2[power]−p(n)−1 if the answer is \"no\", for some polynomial p.")
-
 Declaration(NamedIndividual(:A_0PP))
 ClassAssertion(:Class :A_0PP)
-
 ObjectPropertyAssertion(
     Annotation(:reference "Kup09")
     Annotation(:comment "SBQP was defined by Kuperberg in [Kup09].")
     :sqbpTime :SBQP :Poly
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "Kup09")
     Annotation(:comment "It was shown by Kuperberg in [Kup09] that SBQP = A_0PP.")
     :isEqualTo :SBQP :A_0PP
 )
-
 )

@@ -2,54 +2,31 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
 Declaration(NamedIndividual(:APSPACE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :APSPACE "ASPACE: Alternating SPACE")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :APSPACE "'''ASPACE'''(f(n)) is the class of problems for which there are alternating Turing machines (see AP) which decide the problem in space bounded by f(n). See also ATIME.\\n\\nIn particular, APSPACE = ASPACE(poly(n)) and AL = ASPACE(log(n)).\\n\\nFor any polynomial time constructable f(n) > n, ASPACE(log(f(n))) = DTIME(poly(f(n))). [CKS81].")
 Declaration(NamedIndividual(:AL))
 Declaration(NamedIndividual(:AP))
 Declaration(NamedIndividual(:ATIME))
 Declaration(NamedIndividual(:Poly))
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:_ASPACE_definition))
-
-
-
-
-
-
-
-
-
 ClassAssertion(:Class :APSPACE)
 AnnotationAssertion(rdfs:label :APSPACE "APSPACE")
-
 ClassAssertion(:Class :AL)
 AnnotationAssertion(rdfs:label :AL "AL")
-
 ClassAssertion(:Class :AP)
 AnnotationAssertion(rdfs:seeAlso :_ASPACE_definition :AP)
-
 ClassAssertion(:Class :ATIME)
 AnnotationAssertion(rdfs:seeAlso :_ASPACE_definition :ATIME)
-
 ClassAssertion(:Bound :Poly)
 AnnotationAssertion(rdfs:label :Poly "poly(n)")
-
 ClassAssertion(:Bound :Log)
 AnnotationAssertion(rdfs:label :Log "log(n)")
-
 ClassAssertion(:AbstractEntity :_ASPACE_definition)
 AnnotationAssertion(rdfs:label :_ASPACE_definition "General definition of ASPACE(f(n))")
 AnnotationAssertion(:comment :_ASPACE_definition "Captures the general definition from the text: ASPACE(f(n)) is the class of problems for which there are alternating Turing machines (see AP) which decide the problem in space bounded by f(n).")
-
-
-
-
-
-
 ObjectPropertyAssertion(:aSpace :APSPACE :Poly)
 ObjectPropertyAssertion(:aSpace :AL :Log)
-
 )

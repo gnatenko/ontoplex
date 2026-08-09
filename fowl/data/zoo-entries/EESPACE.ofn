@@ -2,34 +2,26 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     Declaration(NamedIndividual(:EESPACE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :EESPACE "EESPACE: Double-Exponential Space With Linear Exponent")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EESPACE "Equals DSPACE(2^2O(n)).\\n\\nIs not contained in BQP/qpoly [NY03].")
     ClassAssertion(:Class :EESPACE)
     AnnotationAssertion(rdfs:comment :EESPACE "Double-Exponential Space With Linear Exponent")
-
     Declaration(NamedIndividual(:TwoExpLinExp))
     ClassAssertion(:Bound :TwoExpLinExp)
     AnnotationAssertion(rdfs:comment :TwoExpLinExp "Represents the function class 2[power](2[power]O(n)).")
-
     Declaration(NamedIndividual(:BQP))
     ClassAssertion(:Class :BQP)
-
     Declaration(NamedIndividual(:BQP_qpoly))
     ClassAssertion(:Class :BQP_qpoly)
-
-    
     
     
 
     # EESPACE = DSPACE(2[power]2O(n))
     ObjectPropertyAssertion(:dSpace :EESPACE :TwoExpLinExp)
-
     # BQP/qpoly is the class BQP extended by polynomial-size quantum advice.
     ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial :BQP_qpoly :BQP)
-
     # EESPACE is not contained in BQP/qpoly [NY03].
     ObjectPropertyAssertion(Annotation(:reference "[NY03]") :isNotSubClassOf :EESPACE :BQP_qpoly)
-
 )

@@ -2,66 +2,48 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:QRG_1))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QRG_1 "QRG(1): One-turn Quantum Refereed Games")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QRG_1 "The class of problems for which there exists a BQP machine M such that:\\n\\nIf the answer is \"yes,\" then there exists a quantum state ρ such that for all quantum states σ, M(ρ,σ) accepts with probability at least 2/3.\\nIf the answer is \"no,\" then there exists a σ such that for all ρ, M(ρ,σ) rejects with probability at least 2/3.\\n\\nIn other words, it's the same as QRG(k) for k=1, the class of problems that admit quantum interactive proofs with competing provers in which there's no communication from the verifier back to the provers.  QRG(1) is the quantum version of RG(1).\\n\\nDefined in [JW09], where it was shown that QRG(1) is contained in PSPACE .\\n\\nQRG(1) trivially contains QMA (and indeed P^QRG(1)).\\n\\nQRG(1) is trivially contained in QRG(2) (and hence PSPACE).")
 ClassAssertion(:Class :QRG_1)
 AnnotationAssertion(:reference :QRG_1 "JW09")
 AnnotationAssertion(rdfs:comment :QRG_1 "The class of problems for which there exists a BQP machine M such that: If the answer is \"yes,\" then there exists a quantum state [rho] such that for all quantum states [sigma], M([rho],[sigma]) accepts with probability at least 2/3. If the answer is \"no,\" then there exists a [sigma] such that for all [rho], M([rho],[sigma]) rejects with probability at least 2/3.")
 AnnotationAssertion(rdfs:comment :QRG_1 "In other words, it's the same as QRG(k) for k=1, the class of problems that admit quantum interactive proofs with competing provers in which there's no communication from the verifier back to the provers.")
-
 Declaration(NamedIndividual(:RG_1))
 ClassAssertion(:Class :RG_1)
 ObjectPropertyAssertion(:isQuantumVersionOf :QRG_1 :RG_1)
-
 Declaration(NamedIndividual(:PSPACE))
 ClassAssertion(:Class :PSPACE)
 ObjectPropertyAssertion(Annotation(rdfs:comment "This inclusion was shown in [JW09].") Annotation(:reference "JW09") :isSubClassOf :QRG_1 :PSPACE)
-
 Declaration(NamedIndividual(:QMA))
 ClassAssertion(:Class :QMA)
 ObjectPropertyAssertion(Annotation(rdfs:comment "This inclusion is described as trivial in the source text.") :isSubClassOf :QMA :QRG_1)
-
 Declaration(NamedIndividual(:QRG_2))
 ClassAssertion(:Class :QRG_2)
 ObjectPropertyAssertion(Annotation(rdfs:comment "This inclusion is described as trivial in the source text.") :isSubClassOf :QRG_1 :QRG_2)
-
 ObjectPropertyAssertion(Annotation(rdfs:comment "This inclusion is implied by the text QRG(1) is trivially contained in QRG(2) (and hence PSPACE).") :isSubClassOf :QRG_2 :PSPACE)
-
 Declaration(NamedIndividual(:_qrg))
 ClassAssertion(:Hierarchy :_qrg)
 AnnotationAssertion(rdfs:comment :_qrg "Hierarchy of one-turn quantum refereed games, QRG(k).")
-
 Declaration(NamedIndividual(:_qrg_1))
 ClassAssertion(:LevelOfHierarchy :_qrg_1)
 ObjectPropertyAssertion(:isLevelOf :_qrg_1 :_qrg)
 ObjectPropertyAssertion(:isOnLevel :QRG_1 :_qrg_1)
-
 Declaration(NamedIndividual(:_qrg_2))
 ClassAssertion(:LevelOfHierarchy :_qrg_2)
 ObjectPropertyAssertion(:isLevelOf :_qrg_2 :_qrg)
 ObjectPropertyAssertion(:isOnLevel :QRG_2 :_qrg_2)
 ObjectPropertyAssertion(:isNextLevel :_qrg_1 :_qrg_2)
-
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
-
 Declaration(NamedIndividual(:QRG_1_oracle))
 ClassAssertion(:Oracle :QRG_1_oracle)
 AnnotationAssertion(rdfs:comment :QRG_1_oracle "An abstract problem that is complete for the class QRG(1) and can serve as an oracle.")
 ObjectPropertyAssertion(:isHardFor :QRG_1_oracle :QRG_1)
-
 Declaration(NamedIndividual(<https://ontoplex.org/P^QRG_1>))
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^QRG_1>)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^QRG_1> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^QRG_1> :QRG_1_oracle)
 ObjectPropertyAssertion(Annotation(rdfs:comment "This inclusion is described as trivial in the source text.") :isSubClassOf <https://ontoplex.org/P^QRG_1> :QRG_1)
-
 )

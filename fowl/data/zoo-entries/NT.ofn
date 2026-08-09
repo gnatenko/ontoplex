@@ -2,35 +2,29 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
     Declaration(NamedIndividual(:FP))
     Declaration(NamedIndividual(:NT))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NT "NT: Near-Testable")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NT "The class of decision problems such that whether the answer on input x agrees with the answer on input x-1 (that is, the lexicographic predecessor of x) is solvable in polynomial time.  The Turing machine has to decide agreement or disagreement without access to the answer for x-1.\\n\\nIs contained in E, NT*, and ⊕P.  Defined in [GHJ+91] to study ⊕P-complete problems.  They show  that P, NT, NT*, and ⊕P are either all equal or strictly nested.  In particular, they differ with probability 1 relative to a random oracle.")
     Declaration(NamedIndividual(<https://ontoplex.org/NT_*>))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:ParityP))
-
     ClassAssertion(:Class :FP)
     ClassAssertion(:Class :NT)
     ClassAssertion(:Class <https://ontoplex.org/NT_*>)
     ClassAssertion(:Class :P)
     ClassAssertion(:Class :ParityP)
-
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/NT_*> "Defined like NT, but with a more general ordering on inputs. A problem L is in NT* if, first, there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest. The size of the lineage of each x must also be bounded by 2[power]poly(|x|). Second, if L(x) is the Boolean answer to L on input x, then L(x)+L(pred(x)) is computable in polynomial time; or if pred(x) does not exist, L(x) is computable in polynomial time. Defined in [GHJ+91].")
-
     ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
-
     ObjectPropertyAssertion(:isParityVersionOf :ParityP :P)
-
     ObjectPropertyAssertion(
         Annotation(:reference "GHJ+91")
         :isSubClassOf :NT <https://ontoplex.org/NT_*>
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "GHJ+91")
         :isSubClassOf <https://ontoplex.org/NT_*> :ParityP
     )
-
     
 )

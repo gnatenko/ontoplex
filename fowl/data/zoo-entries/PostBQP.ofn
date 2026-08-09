@@ -4,58 +4,41 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:PostBQP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PostBQP "PostBQP: BQP With Postselection")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PostBQP "A class inspired by the proverb, \"if at first you don't succeed, try, try again.\"\\n\\nFormally, the class of decision problems solvable by a BQP machine such that\\n\\nIf the answer is 'yes' then the second qubit has at least 2/3 probability of being measured 1, conditioned on the first qubit having been measured 1.\\nIf the answer is 'no' then the second qubit has at most 1/3 probability of being measured 1, conditioned on the first qubit having been measured 1.\\nOn any input, the first qubit has a nonzero probability of being measured 1.\\n\\nDefined in [Aar05b], where it is also shown that PostBQP equals PP.\\n\\n[Aar05b] also gives the following alternate characterizations of PostBQP (and therefore of PP):\\n\\nThe quantum analogue of BPP_path.\\nThe class of problems solvable in quantum polynomial time if we allow arbitrary linear operations (not just unitary ones). Before measuring, we divide all amplitudes by a normalizing factor to make the probabilities sum to 1.\\nThe class of problems solvable in quantum polynomial time if we take the probability of measuring a basis state with amplitude α to be not |α|^2 but |α|^p, where p is an even integer greater than 2.  (Again we need to divide all amplitudes by a normalizing factor to make the probabilities sum to 1.)")
 Declaration(NamedIndividual(:PP))
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(:BPP_path))
-
 ClassAssertion(:Class :PostBQP)
 ClassAssertion(:Class :PP)
 ClassAssertion(:Class :BQP)
 ClassAssertion(:Class :BPP_path)
-
 AnnotationAssertion(rdfs:label :PostBQP "BQP With Postselection")
 AnnotationAssertion(rdfs:comment :PostBQP "A class inspired by the proverb, 'if at first you don't succeed, try, try again.'")
-
 AnnotationAssertion(
     Annotation(:reference "Aar05b")
     rdfs:comment :PostBQP "Formally, the class of decision problems solvable by a BQP machine such that: If the answer is 'yes' then the second qubit has at least 2/3 probability of being measured 1, conditioned on the first qubit having been measured 1. If the answer is 'no' then the second qubit has at most 1/3 probability of being measured 1, conditioned on the first qubit having been measured 1. On any input, the first qubit has a nonzero probability of being measured 1."
 )
-
 ObjectPropertyAssertion(
     :extendsByPostselection :PostBQP :BQP
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "Aar05b")
     :isEqualTo :PostBQP :PP
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "Aar05b")
     Annotation(rdfs:comment "This is an alternate characterization of PostBQP (and therefore of PP).")
     :isQuantumAnalogueOf :PostBQP :BPP_path
 )
-
 AnnotationAssertion(
     Annotation(:reference "Aar05b")
     rdfs:comment :PostBQP "An alternate characterization of PostBQP (and therefore of PP): The class of problems solvable in quantum polynomial time if we allow arbitrary linear operations (not just unitary ones). Before measuring, we divide all amplitudes by a normalizing factor to make the probabilities sum to 1."
 )
-
 AnnotationAssertion(
     Annotation(:reference "Aar05b")
     rdfs:comment :PostBQP "An alternate characterization of PostBQP (and therefore of PP): The class of problems solvable in quantum polynomial time if we take the probability of measuring a basis state with amplitude [alpha] to be not |[alpha]|[power]2 but |[alpha]|[power]p, where p is an even integer greater than 2. (Again we need to divide all amplitudes by a normalizing factor to make the probabilities sum to 1.)"
 )
-
 )

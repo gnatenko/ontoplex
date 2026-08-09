@@ -3,18 +3,17 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:AM))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(<https://ontoplex.org/NP/poly>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NP/poly> "NP/poly: Nonuniform NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NP/poly> "Has the same relation to NP as P/poly does to P.\\n\\nContains AM.  On the other hand, if NP/poly contains coNP then PH collapses to the third level.\\n\\nNP/poly-natural proofs cannot show that circuit families are outside P/poly, under a pseudorandomness assumption [Rud97].")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 Declaration(NamedIndividual(:PH))
 Declaration(NamedIndividual(<https://ontoplex.org/Sigma^p_3>))
 Declaration(NamedIndividual(:coNP))
-
 ClassAssertion(:Class :AM)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class <https://ontoplex.org/NP/poly>)
@@ -23,27 +22,19 @@ ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ClassAssertion(:Class :PH)
 ClassAssertion(:Class <https://ontoplex.org/Sigma^p_3>)
 ClassAssertion(:Class :coNP)
-
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NP/poly> "NP/poly")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/NP/poly> "Nonuniform NP")
-
 # "Has the same relation to NP as P/poly does to P."
 # The schema indicates that the relation between P/poly and P is :extendsByAdvice_polynomial
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP/poly> :NP)
-
 # "Contains AM."
 ObjectPropertyAssertion(:isSubClassOf :AM <https://ontoplex.org/NP/poly>)
-
 # "if NP/poly contains coNP then PH collapses to the third level."
 # This conditional statement is not directly expressible in OWL and is represented using a TPTP annotation on a tautological axiom.
-
-
-
 # "NP/poly-natural proofs cannot show that circuit families are outside P/poly, under a pseudorandomness assumption [Rud97]."
 # This is a complex meta-logical statement about provability.
 # It is represented by annotating a tautological axiom.
 # The 'hypothesis' annotation captures the conditionality of the statement.
 # The 'reference' annotation provides the source.
 ObjectPropertyAssertion(Annotation(:hypothesis "The statement holds under a pseudorandomness assumption.") Annotation(rdfs:comment "NP/poly-natural proofs cannot show that circuit families are outside P/poly.") Annotation(:reference "[Rud97]") :isSubClassOf <https://ontoplex.org/NP/poly> <https://ontoplex.org/NP/poly>)
-
 )

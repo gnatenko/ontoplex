@@ -2,27 +2,17 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
 # Object Property: :extendsByUnboundedProbability
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:PrSPACE_f))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PrSPACE_f "PrSPACE(f(n)): Unbounded-Error Probabilistic f(n)-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PrSPACE_f "Has the same relation to DSPACE(f(n)) as PP does to P.  The Turing machine has to halt with probability 1 on every input.\\n\\nContained in DSPACE(f(n)^2) [BCP83].\\n\\nEquals Pr_HSPACE(f(n)) [Jun85].")
 Declaration(NamedIndividual(:DSPACE_f))
 Declaration(NamedIndividual(:DSPACE_f_squared))
 Declaration(NamedIndividual(:Pr_HSPACE_f))
@@ -30,12 +20,9 @@ Declaration(NamedIndividual(:PP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:_f))
 Declaration(NamedIndividual(:_f_squared))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :PrSPACE_f)
 ClassAssertion(:Class :DSPACE_f)
 ClassAssertion(:Class :DSPACE_f_squared)
@@ -44,53 +31,39 @@ ClassAssertion(:Class :PP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Bound :_f)
 ClassAssertion(:Bound :_f_squared)
-
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:label :PrSPACE_f "PrSPACE(f(n))")
 AnnotationAssertion(rdfs:comment :PrSPACE_f "The class of problems decidable by a probabilistic Turing machine in space O(f(n)), also known as Unbounded-Error Probabilistic f(n)-Space. This formalization represents the class family for a generic space-constructible function f.")
 AnnotationAssertion(rdfs:comment :PrSPACE_f "Has the same relation to DSPACE(f(n)) as PP does to P.")
 AnnotationAssertion(rdfs:comment :PrSPACE_f "The Turing machine has to halt with probability 1 on every input.")
-
 AnnotationAssertion(rdfs:label :DSPACE_f "DSPACE(f(n))")
 AnnotationAssertion(rdfs:comment :DSPACE_f "The class of problems decidable by a deterministic Turing machine in space O(f(n)). This formalization represents the class family for a generic space-constructible function f.")
-
 AnnotationAssertion(rdfs:label :DSPACE_f_squared "DSPACE(f(n)[power]2)")
 AnnotationAssertion(rdfs:comment :DSPACE_f_squared "The class of problems decidable by a deterministic Turing machine in space O(f(n)[power]2). This formalization represents the class family for a generic space-constructible function f.")
-
 AnnotationAssertion(rdfs:label :Pr_HSPACE_f "Pr_HSPACE(f(n))")
 AnnotationAssertion(rdfs:comment :_f "Represents a generic space-constructible function f(n).")
 AnnotationAssertion(rdfs:comment :_f_squared "Represents the function g(n) = f(n)[power]2, where f is a generic space-constructible function.")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Definition of DSPACE(f(n))
 ObjectPropertyAssertion(:dSpace :DSPACE_f :_f)
-
 # Definition of DSPACE(f(n)[power]2)
 ObjectPropertyAssertion(:dSpace :DSPACE_f_squared :_f_squared)
-
 # "Has the same relation to DSPACE(f(n)) as PP does to P."
 # This is captured by using the same property for both pairs.
 ObjectPropertyAssertion(:extendsByUnboundedProbability :PrSPACE_f :DSPACE_f)
 ObjectPropertyAssertion(:extendsByUnboundedProbability :PP :P)
-
 # "Contained in DSPACE(f(n)[power]2) [BCP83]."
 ObjectPropertyAssertion(
     Annotation(:reference "BCP83")
     :isSubClassOf :PrSPACE_f :DSPACE_f_squared
 )
-
 # "Equals Pr_HSPACE(f(n)) [Jun85]."
 ObjectPropertyAssertion(
     Annotation(:reference "Jun85")
     :isEqualTo :PrSPACE_f :Pr_HSPACE_f
 )
-
 )

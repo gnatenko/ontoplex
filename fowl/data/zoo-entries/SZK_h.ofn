@@ -5,26 +5,21 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:SZK_h))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SZK_h "SZK_h: SZK With Limited Help")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SZK_h "The class of decision problems for which a \"yes\" answer can be verified by a statistical zero-knowledge proof protocol, and the prover and verifier both have access to a string computed by a trusted probabilistic polynomial-time third party with access to the input.\\n\\nDefined in [BG03], where it was also shown that SZK_h = SZK.\\n\\nContains NISZK_h.")
 ClassAssertion(:Class :SZK_h)
 AnnotationAssertion(rdfs:label :SZK_h "SZK With Limited Help")
 AnnotationAssertion(rdfs:comment :SZK_h "The class of decision problems for which a \"yes\" answer can be verified by a statistical zero-knowledge proof protocol, and the prover and verifier both have access to a string computed by a trusted probabilistic polynomial-time third party with access to the input.")
 AnnotationAssertion(:reference :SZK_h "BG03")
-
 Declaration(NamedIndividual(:SZK))
 ClassAssertion(:Class :SZK)
-
 Declaration(NamedIndividual(:NISZK_h))
 ClassAssertion(:Class :NISZK_h)
-
 ObjectPropertyAssertion(
     Annotation(:reference "BG03")
     :isEqualTo :SZK_h :SZK
 )
-
 ObjectPropertyAssertion(:isSubClassOf :NISZK_h :SZK_h)
-
 )

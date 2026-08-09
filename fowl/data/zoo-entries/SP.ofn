@@ -4,27 +4,20 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:SP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SP "SP: Semi-Efficient Parallel")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SP "The class of problems in P for which the best parallel algorithm (using a polynomial number of processors) is faster than the best serial algorithm by a factor of Ω(n^ε) for some ε>0.\\n\\nDefined in [KRS90].\\n\\nSP is also an alternate name for XP_uniform")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:XP_uniform))
-
 ClassAssertion(:Class :SP)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :SP "SP: Semi-Efficient Parallel")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SP "The class of problems in P for which the best parallel algorithm (using a polynomial number of processors) is faster than the best serial algorithm by a factor of [Omega](n[power][epsilon]) for some [epsilon]>0.")
-
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :XP_uniform)
-
 ObjectPropertyAssertion(
     Annotation(:reference "KRS90")
     :isSubClassOf :SP :P
 )
-
 ObjectPropertyAssertion(
     :isEqualTo :SP :XP_uniform
 )
-
 )

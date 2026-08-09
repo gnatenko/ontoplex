@@ -2,14 +2,13 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Named Individual Declarations
 ############################
-
 Declaration(NamedIndividual(:YP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :YP "YP: Your Polynomial-Time or Yaroslav-Percival")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :YP "The class of decision problems for which there exists a polynomial-time machine M such that:\\n\\nFor all input sizes n, there exists a polynomial-size advice string s_n such that M(x,s_n) outputs the correct answer for all inputs x of size n.\\nFor all inputs x and advice strings s, M(x,s) outputs either the correct answer or \"I don't know.\"\\n\\nDefined in a [http://www.scottaaronson.com/blog/?p=77 recent post] of the blog [http://www.scottaaronson.com/blog/ Shtetl-Optimized].  See there for an explanation of the class's name.\\n\\nContains ZPP by the same argument that places BPP in P/poly.\\n\\nAlso contains P with TALLY ∩ NP ∩ coNP oracle.\\n\\nIs contained in NP ∩ coNP and YPP.\\n\\nIs equal to ONP ∩ coONP.")
 Declaration(NamedIndividual(:ZPP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
@@ -21,12 +20,9 @@ Declaration(NamedIndividual(:coONP))
 Declaration(NamedIndividual(:TALLY))
 Declaration(NamedIndividual(:P_rel_TALLYintNPintCoNP))
 Declaration(NamedIndividual(:Oracle_TALLY_intersect_NP_intersect_coNP))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :YP)
 ClassAssertion(:Class :ZPP)
 ClassAssertion(:Class :P)
@@ -39,25 +35,20 @@ ClassAssertion(:Class :coONP)
 ClassAssertion(:Class :TALLY)
 ClassAssertion(:Class.Relative :P_rel_TALLYintNPintCoNP)
 ClassAssertion(:Oracle :Oracle_TALLY_intersect_NP_intersect_coNP)
-
-
 ############################
 #   Assertions about YP
 ############################
-
 # Name: YP: Your Polynomial-Time or Yaroslav-Percival
 # Definition:
 AnnotationAssertion(rdfs:label :YP "Your Polynomial-Time or Yaroslav-Percival")
 AnnotationAssertion(rdfs:comment :YP "The class of decision problems for which there exists a polynomial-time machine M such that:
 For all input sizes n, there exists a polynomial-size advice string s_n such that M(x,s_n) outputs the correct answer for all inputs x of size n.
 For all inputs x and advice strings s, M(x,s) outputs either the correct answer or \"I don't know.\"")
-
 # Source of definition and name explanation:
 AnnotationAssertion(
     Annotation(rdfs:comment "Defined in a recent post of the blog 'Shtetl-Optimized' (http://www.scottaaronson.com/blog/). See the source for an explanation of the class's name.")
     :reference :YP "http://www.scottaaronson.com/blog/?p=77"
 )
-
 # YP is contained in NP ∩ coNP.
 ObjectPropertyAssertion(
     Annotation(:reference "http://www.scottaaronson.com/blog/?p=77")
@@ -67,52 +58,38 @@ ObjectPropertyAssertion(
     Annotation(:reference "http://www.scottaaronson.com/blog/?p=77")
     :isSubClassOf :YP :coNP
 )
-
 # YP is contained in YPP.
 ObjectPropertyAssertion(
     Annotation(:reference "http://www.scottaaronson.com/blog/?p=77")
     :isSubClassOf :YP :YPP
 )
-
 # YP is equal to ONP ∩ coONP.
 # This cannot be expressed directly in OWL, as the intersection of two classes (represented as individuals) is not an individual.
 # We use a TPTP annotation to express this equivalence at the level of problem membership.
-
-
-
 ############################
 #   Containments in YP
 ############################
-
 # ZPP is contained in YP.
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "The containment holds by the same argument that places BPP in P/poly.")
     Annotation(:reference "http://www.scottaaronson.com/blog/?p=77")
     :isSubClassOf :ZPP :YP
 )
-
 # P with TALLY ∩ NP ∩ coNP oracle is contained in YP.
 ObjectPropertyAssertion(
     Annotation(:reference "http://www.scottaaronson.com/blog/?p=77")
     :isSubClassOf :P_rel_TALLYintNPintCoNP :YP
 )
-
-
 ############################
 #   Auxiliary Definitions
 ############################
-
 # Definition of the relativized class P with TALLY ∩ NP ∩ coNP oracle.
 AnnotationAssertion(rdfs:comment :P_rel_TALLYintNPintCoNP "The class of problems decidable in polynomial time with an oracle for a problem in the class TALLY ∩ NP ∩ coNP.")
 ObjectPropertyAssertion(:hasBase :P_rel_TALLYintNPintCoNP :P)
 ObjectPropertyAssertion(:hasPower :P_rel_TALLYintNPintCoNP :Oracle_TALLY_intersect_NP_intersect_coNP)
-
 # Definition of the abstract oracle for TALLY ∩ NP ∩ coNP.
 AnnotationAssertion(rdfs:comment :Oracle_TALLY_intersect_NP_intersect_coNP "An abstract oracle representing any problem complete for the class TALLY ∩ NP ∩ coNP.")
-
-
 # Complement class relationships implied by naming conventions.
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coONP :ONP)
-
 )

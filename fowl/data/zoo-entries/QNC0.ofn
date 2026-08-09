@@ -1,46 +1,31 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 Declaration(NamedIndividual(<https://ontoplex.org/QNC^0/cat>))
 ClassAssertion(:Class <https://ontoplex.org/QNC^0/cat>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC^0/cat> "QNC[power]0/🐱")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QNC^0/cat> "QNC^0/🐱: Quantum NC^0 With Polynomial-Size Quantum Advice")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC^0/cat> "Constant-depth quantum circuits without fanout gates, with an additional cat state as \"advice\": 🐱 = \\frac{|0^n\\rangle+|1^n\\rangle}{\\sqrt 2}.")
 AnnotationAssertion(:reference <https://ontoplex.org/QNC^0/cat> "WKST19")
-
 Declaration(NamedIndividual(<https://ontoplex.org/QNC^0>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QNC^0> "QNC^0: Quantum NC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC^0> "Constant-depth quantum circuits without fanout gates.\\n\\nDefined in [Spa02].\\n\\nContained in QNC_f^0.")
 ClassAssertion(:Class <https://ontoplex.org/QNC^0>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC^0> "QNC[power]0")
-
 Declaration(NamedIndividual(<https://ontoplex.org/QNC^0/qpoly>))
 ClassAssertion(:Class <https://ontoplex.org/QNC^0/qpoly>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC^0/qpoly> "QNC[power]0/qpoly")
-
 Declaration(NamedIndividual(:BQP))
 ClassAssertion(:Class :BQP)
 AnnotationAssertion(rdfs:label :BQP "BQP")
-
-
 ############################
 #   Facts
 ############################
-
 # "Constant-depth quantum circuits without fanout gates, with an additional cat state as 'advice': 🐱 = frac{|0[power]n rangle+|1[power]n rangle}{sqrt 2}."
 # "Defined in [WKST19]."
 # This is formalised as QNC[power]0/🐱 being an extension of QNC[power]0 by polynomial-size quantum advice.
@@ -49,23 +34,19 @@ ObjectPropertyAssertion(
     Annotation(:comment "The advice is specifically a cat state: 🐱 = (|0[power]n>+|1[power]n>)/sqrt(2).")
     :extendsByQuantumAdvice_polynomial <https://ontoplex.org/QNC^0/cat> <https://ontoplex.org/QNC^0>
 )
-
 # "Contains QNC[power]0."
 ObjectPropertyAssertion(
     Annotation(:reference "WKST19")
     :isSubClassOf <https://ontoplex.org/QNC^0> <https://ontoplex.org/QNC^0/cat>
 )
-
 # "Contained in QNC[power]0/qpoly..."
 ObjectPropertyAssertion(
     Annotation(:reference "WKST19")
     :isSubClassOf <https://ontoplex.org/QNC^0/cat> <https://ontoplex.org/QNC^0/qpoly>
 )
-
 # "...and BQP."
 ObjectPropertyAssertion(
     Annotation(:reference "WKST19")
     :isSubClassOf <https://ontoplex.org/QNC^0/cat> :BQP
 )
-
 )

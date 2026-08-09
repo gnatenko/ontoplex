@@ -2,44 +2,29 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:AP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AP "AP: Alternating P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AP "An alternating Turing machine is a nondeterministic machine with two kinds of states, AND states and OR states.  It accepts if and only if the tree of all computation paths, considered as an AND-OR tree, evaluates to 1.  (Here 'Accept' corresponds to 1 and 'Reject' to 0.)\\n\\nThen AP is the class of decision problems solvable in polynomial time by an alternating Turing machine.\\n\\nAP = PSPACE [CKS81].\\n\\nThe abbreviation AP is also used for Approximable in Polynomial Time, see AxP.")
 Declaration(NamedIndividual(:PSpace))
 Declaration(NamedIndividual(:Poly))
-
 ############################
 #   Individual Assertions
 ############################
-
 # AP
 ClassAssertion(:Class :AP)
 AnnotationAssertion(rdfs:label :AP "AP")
 AnnotationAssertion(rdfs:comment :AP "Alternating P. An alternating Turing machine is a nondeterministic machine with two kinds of states, AND states and OR states. It accepts if and only if the tree of all computation paths, considered as an AND-OR tree, evaluates to 1. (Here 'Accept' corresponds to 1 and 'Reject' to 0.) Then AP is the class of decision problems solvable in polynomial time by an alternating Turing machine. The abbreviation AP is also used for Approximable in Polynomial Time, see AxP.")
 ObjectPropertyAssertion(:aTime :AP :Poly)
-
 # PSPACE
 ClassAssertion(:Class :PSpace)
 AnnotationAssertion(rdfs:label :PSpace "PSPACE")
-
 # Poly
 ClassAssertion(:Bound :Poly)
 AnnotationAssertion(rdfs:label :Poly "Poly")
-
-
 ############################
 #   Class Relations
 ############################
-
 # AP = PSPACE [CKS81]
 ObjectPropertyAssertion(Annotation(:reference "[CKS81]") :isEqualTo :AP :PSpace)
-
 )

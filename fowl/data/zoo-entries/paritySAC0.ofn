@@ -6,14 +6,12 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(zoo:=<http://zoology.cs.toronto.edu/ontologies/zoo#>)
-
 Ontology(
   Declaration(NamedIndividual(<https://ontoplex.org/⊕SAC0>))
-
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/⊕SAC0> "⊕SAC^0: AC^0 With Unbounded Parity Gates")
   ClassAssertion(:Class <https://ontoplex.org/⊕SAC0>)
   ClassAssertion(:Class <https://ontoplex.org/AC^0>)
   AnnotationAssertion(rdfs:label <https://ontoplex.org/⊕SAC0> "paritySAC^0")
-
   ObjectPropertyAssertion(
     Annotation(<https://ontoplex.org/zoo/head> "⊕SAC<sup>0</sup>")
     Annotation(<https://ontoplex.org/zoo/body> "AC<sup>0</sup> With Unbounded Parity Gates")

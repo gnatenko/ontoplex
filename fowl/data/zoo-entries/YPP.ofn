@@ -5,51 +5,42 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:YPP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :YPP "YPP: Yaroslav BPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :YPP "The probabilistic analogue of YP; it is to YP what MA is to NP.  Formally, the class of decision problems for which there exists a syntactic BPP machine M such that:\\n\\nFor all input sizes n, there exists a polynomial-size advice string a_n such that for all inputs x of size n, M(x,a_n) outputs the correct answer with probability at least 2/3.\\nFor all inputs x and advice strings a, the probability that M(x,a) outputs the incorrect answer is at most 1/3.  In other words, the sum of the probabilities of the correct answer and \"I don't know\" is at least 2/3.\\n\\nTo amplify a YPP machine, one can run it multiple times, then accept if a majority of runs accept, reject if a majority reject, and otherwise output \"I don't know.\"\\n\\nContains BPP and YP, and is contained in MA and P/poly.")
 Declaration(NamedIndividual(:YP))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:MA))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 Declaration(NamedIndividual(:P))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :YPP)
 AnnotationAssertion(rdfs:label :YPP "Yaroslav BPP")
 AnnotationAssertion(rdfs:comment :YPP "The probabilistic analogue of YP; it is to YP what MA is to NP.")
 AnnotationAssertion(rdfs:comment :YPP "Formally, the class of decision problems for which there exists a syntactic BPP machine M such that: For all input sizes n, there exists a polynomial-size advice string a_n such that for all inputs x of size n, M(x,a_n) outputs the correct answer with probability at least 2/3. For all inputs x and advice strings a, the probability that M(x,a) outputs the incorrect answer is at most 1/3.")
 AnnotationAssertion(rdfs:comment :YPP "In other words, the sum of the probabilities of the correct answer and \"I don't know\" is at least 2/3.")
 AnnotationAssertion(rdfs:comment :YPP "To amplify a YPP machine, one can run it multiple times, then accept if a majority of runs accept, reject if a majority reject, and otherwise output 'I don't know.'")
-
 ClassAssertion(:Class :YP)
 ClassAssertion(:Class :BPP)
 ClassAssertion(:Class :MA)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ClassAssertion(:Class :P)
-
 ############################
 #   Object Property Assertions
 ############################
-
 # The probabilistic analogue of YP
 ObjectPropertyAssertion(:extendsByBoundedProbability :YPP :YP)
-
 # YPP contains BPP and YP
 ObjectPropertyAssertion(:isSubClassOf :BPP :YPP)
 ObjectPropertyAssertion(:isSubClassOf :YP :YPP)
-
 # YPP is contained in MA and P/poly
 ObjectPropertyAssertion(:isSubClassOf :YPP :MA)
 ObjectPropertyAssertion(:isSubClassOf :YPP <https://ontoplex.org/P/poly>)
-
 # Definition of P/poly (for completeness)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
-
 )

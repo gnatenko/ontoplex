@@ -1,19 +1,16 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:HeurP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurP "HeurP: Heuristic P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurP "The class of distributional problems solvable by a P machine. Defined in {{zcite|Imp95}}, though he calls the class HP.\\n\\nAlternately, {{zcite|BT06}} define HeurP as being the set of tuples (L,D), where L is a language and D is a distribution of problem instances, such that there exists an algorithm A satisfying two properties, for every \\delta>0:\\n* For every n\\in\\mathbb{N}, for every x in the support of D, A(x;n,\\delta) runs in time bounded by \\mathrm{poly}(n/\\delta).\\n* A(x;n,\\delta) is a heuristic algorithm for (L,D) whose error probability is bounded by \\delta.")
     ClassAssertion(:Class :HeurP)
     AnnotationAssertion(rdfs:label :HeurP "Heuristic P")
-
     Declaration(NamedIndividual(:HP))
     ClassAssertion(:Class :HP)
-
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
-
-    
     
     
 
@@ -22,7 +19,6 @@ Ontology(
         Annotation(:comment "In [Imp95], HeurP is defined under the name HP.")
         :isEqualTo :HeurP :HP
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "Imp95")
         Annotation(:reference "BT06")

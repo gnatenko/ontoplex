@@ -1,40 +1,30 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:GLO))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :GLO "GLO: Guaranteed Local Optima")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :GLO "The class of NPO problems which have the property that for all locally optimal solutions, the ratio between the values of the local and global optima is upper-bounded by a constant.\\n\\nDefined in [AP95], where it was also shown that GLO is strictly contained in APX.\\n\\n[KMS+99] showed that MaxSNP is not contained in GLO.")
 Declaration(NamedIndividual(:APX))
 Declaration(NamedIndividual(:MaxSNP))
 Declaration(NamedIndividual(:NPO))
-
 ############################
 # Class Assertions
 ############################
-
 ClassAssertion(:Class :GLO)
 AnnotationAssertion(rdfs:label :GLO "Guaranteed Local Optima")
 AnnotationAssertion(rdfs:comment :GLO "The class of NPO problems which have the property that for all locally optimal solutions, the ratio between the values of the local and global optima is upper-bounded by a constant. Defined in [AP95].")
 AnnotationAssertion(:reference :GLO "AP95")
-
-
 ClassAssertion(:Class :APX)
 ClassAssertion(:Class :MaxSNP)
 ClassAssertion(:Class :NPO)
-
-
 ############################
 # Object Property Assertions
 ############################
-
 # GLO is a subclass of NPO.
 ObjectPropertyAssertion(:isSubClassOf :GLO :NPO)
-
 # GLO is strictly contained in APX.
 ObjectPropertyAssertion(Annotation(:reference "AP95") :isStrictSubClassOf :GLO :APX)
-
 # MaxSNP is not contained in GLO.
 ObjectPropertyAssertion(Annotation(:reference "KMS+99") :isNotSubClassOf :MaxSNP :GLO)
-
 )

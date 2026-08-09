@@ -3,10 +3,11 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
     
     Declaration(NamedIndividual(:SAPTIME))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SAPTIME "SAPTIME: Stochastic Alternating Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SAPTIME "The class of problems solvable by a polynomial-time Turing machine with three kinds of quantifiers: existential, universal, and randomized.\\n\\nDefined in [Pap83], where it was also observed that SAPTIME = PSPACE.")
     AnnotationAssertion(rdfs:label :SAPTIME "Stochastic Alternating Polynomial-Time")
     AnnotationAssertion(:comment :SAPTIME "The class of problems solvable by a polynomial-time Turing machine with three kinds of quantifiers: existential, universal, and randomized.")
     AnnotationAssertion(:reference :SAPTIME "Pap83")

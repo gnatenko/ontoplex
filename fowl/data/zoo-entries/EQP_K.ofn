@@ -4,10 +4,10 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:EQP_K))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :EQP_K "EQP_K: Exact Quantum Polynomial-Time with Gate Set K")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EQP_K "The set of problems that can be answered by a uniform family of polynomial-sized quantum circuits whose gates are drawn from a set K, and that return the correct answer with probability 1, and run in polynomial time with probability 1, and the allowed gates are drawn from a set K.  K may be either finite or countable and enumerated.  If S is a ring, the union of EQP_K over all finite gate sets K whose amplitudes are in the ring R can be written EQP_S.\\n\\nDefined in [ADH97] in the special case of a finite set of 1-qubit gates controlled by a second qubit.  It was shown there that transcendental gates may be replaced by algebraic gates without decreasing the size of EQP_K.\\n\\n[FR98] show that EQP_Q is in LWPP.  The proof can be generalized to any finite, algebraic gate set K.\\n\\nThe hidden shift problem for a vector space over Z/2 is in EQP_Q by Simon's algorithm.  The discrete logarithm problem over Z/p is in EQP_Q-bar using infinitely many gates [MZ03].")
 Declaration(NamedIndividual(:EQP_S))
 Declaration(NamedIndividual(:EQP_Q))
 Declaration(NamedIndividual(:EQP_Qbar))
@@ -17,11 +17,9 @@ Declaration(NamedIndividual(:EQP_algebraic_gates))
 Declaration(NamedIndividual(:LWPP))
 Declaration(NamedIndividual(:HiddenShift_Z2))
 Declaration(NamedIndividual(:DLog_Zp))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :EQP_K)
 ClassAssertion(:Class :EQP_S)
 ClassAssertion(:Class :EQP_Q)
@@ -30,15 +28,11 @@ ClassAssertion(:Class :EQP_finite_algebraic_gates)
 ClassAssertion(:Class :EQP_transcendental_gates)
 ClassAssertion(:Class :EQP_algebraic_gates)
 ClassAssertion(:Class :LWPP)
-
 ClassAssertion(:Problem :HiddenShift_Z2)
 ClassAssertion(:Problem :DLog_Zp)
-
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(:comment :EQP_K "The set of problems that can be answered by a uniform family of polynomial-sized quantum circuits whose gates are drawn from a set K, and that return the correct answer with probability 1, and run in polynomial time with probability 1, and the allowed gates are drawn from a set K.  K may be either finite or countable and enumerated.")
 AnnotationAssertion(Annotation(:reference "[ADH97]") :comment :EQP_K "Defined in [ADH97] in the special case of a finite set of 1-qubit gates controlled by a second qubit.")
 AnnotationAssertion(:comment :EQP_S "If S is a ring, the union of EQP_K over all finite gate sets K whose amplitudes are in the ring R can be written EQP_S.")
@@ -50,25 +44,17 @@ AnnotationAssertion(:comment :DLog_Zp "The discrete logarithm problem over Z/p."
 AnnotationAssertion(:comment :EQP_transcendental_gates "A representative for EQP classes defined with gate sets containing transcendental numbers.")
 AnnotationAssertion(:comment :EQP_algebraic_gates "A representative for EQP classes defined with gate sets containing only algebraic numbers.")
 AnnotationAssertion(:comment :EQP_finite_algebraic_gates "A representative class for EQP_K where K is any finite, algebraic gate set.")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # "It was shown there [ADH97] that transcendental gates may be replaced by algebraic gates without decreasing the size of EQP_K."
 ObjectPropertyAssertion(Annotation(:reference "[ADH97]") Annotation(:comment "It was shown there that transcendental gates may be replaced by algebraic gates without decreasing the size of EQP_K.") :isSubClassOf :EQP_transcendental_gates :EQP_algebraic_gates)
-
 # "[FR98] show that EQP_Q is in LWPP."
 ObjectPropertyAssertion(Annotation(:reference "[FR98]") :isSubClassOf :EQP_Q :LWPP)
-
 # "The proof can be generalized to any finite, algebraic gate set K."
 ObjectPropertyAssertion(Annotation(:reference "[FR98]") Annotation(:comment "This is a generalization of the fact that EQP_Q is in LWPP.") :isSubClassOf :EQP_finite_algebraic_gates :LWPP)
-
 # "The hidden shift problem for a vector space over Z/2 is in EQP_Q by Simon's algorithm."
 ObjectPropertyAssertion(Annotation(:comment "by Simon's algorithm") :isMemberOf :HiddenShift_Z2 :EQP_Q)
-
 # "The discrete logarithm problem over Z/p is in EQP_Q-bar using infinitely many gates [MZ03]."
 ObjectPropertyAssertion(Annotation(:reference "[MZ03]") Annotation(:comment "This result is achieved using infinitely many gates.") :isMemberOf :DLog_Zp :EQP_Qbar)
-
 )

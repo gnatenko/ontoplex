@@ -2,22 +2,20 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-    
     
     
     
     
 
     Declaration(NamedIndividual(:AvgP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AvgP "AvgP: Average Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AvgP "A distributional problem consists of a decision problem A, and a probability distribution μ over problem instances.\\n\\nA function f, from strings to integers, is polynomial on μ-average if there exists a constant ε>0 such that the expectation of f^ε(x) is finite, when x is drawn from μ.\\n\\nThen (A,μ) is in AvgP if there is an algorithm for A whose running time is polynomial on μ-average.\\n\\nThis convoluted definition is due to Levin [Lev86], who realized that simpler definitions lead to classes that fail to satisfy basic closure properties.  Also see [Gol97] for more information.\\n\\nIf AvgP = DistNP then EXP = NEXP [BCG+92].\\n\\nStrictly contained in HeurP [NS05].\\n\\nSee also: (NP,P-samplable).")
     Declaration(NamedIndividual(:DistNP))
     Declaration(NamedIndividual(:EXP))
     Declaration(NamedIndividual(:NEXP))
     Declaration(NamedIndividual(:HeurP))
     Declaration(NamedIndividual(:PolyOnAverage))
-
     ClassAssertion(
         Annotation(rdfs:label "Average Polynomial-Time")
         Annotation(:reference "Gol97")
@@ -25,20 +23,16 @@ Ontology(
         
         :Class :AvgP
     )
-
     ClassAssertion(:Class :DistNP)
     ClassAssertion(:Class :EXP)
     ClassAssertion(:Class :NEXP)
     ClassAssertion(:Class :HeurP)
-
     ClassAssertion(:Bound :PolyOnAverage)
-
     ObjectPropertyAssertion(
         Annotation(:reference "Lev86")
         Annotation(rdfs:comment "AvgP is the class of distributional problems (A, mu) for which there is an algorithm for A whose running time is polynomial on mu-average. A function f is polynomial on mu-average if there exists a constant epsilon>0 such that the expectation of f^epsilon(x) is finite, when x is drawn from mu. This is formalised using a new time bound :PolyOnAverage and a new definitional relation :avgTime, as the notion of 'polynomial on average' is distinct from standard worst-case polynomial time.")
         :avgTime :AvgP :PolyOnAverage
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "NS05")
         :isStrictSubClassOf :AvgP :HeurP

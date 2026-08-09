@@ -6,18 +6,15 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 Declaration(NamedIndividual(:ModP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ModP "ModP: Mod_kP With Arbitrary k")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModP "The class of decision problems solvable by a Mod_kP machine where k can vary depending on the input.  The only requirement is that 0^k be computable in polynomial time.\\n\\nDefined in [KT96], where it was also shown that ModP is contained in AmpMP.")
 Declaration(NamedIndividual(:AmpMP))
-
 ############################
 #   Individual Axioms
 ############################
-
 # Individual: :ModP (:ModP)
-
 ClassAssertion(
     Annotation(:reference "KT96")
     :Class
@@ -25,20 +22,13 @@ ClassAssertion(
 )
 AnnotationAssertion(rdfs:label :ModP "Mod_kP With Arbitrary k")
 AnnotationAssertion(rdfs:comment :ModP "The class of decision problems solvable by a Mod_kP machine where k can vary depending on the input. The only requirement is that 0[power]k be computable in polynomial time. Defined in [KT96], where it was also shown that ModP is contained in AmpMP.")
-
-
 # Individual: :AmpMP (:AmpMP)
-
 ClassAssertion(:Class :AmpMP)
-
-
 ############################
 #   General Axioms
 ############################
-
 ObjectPropertyAssertion(
     Annotation(:reference "KT96")
     :isSubClassOf :ModP :AmpMP
 )
-
 )

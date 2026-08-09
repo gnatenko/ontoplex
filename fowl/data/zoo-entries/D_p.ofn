@@ -1,0 +1,53 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Ontology(
+############################
+#   Named Individuals
+############################
+Declaration(NamedIndividual(<https://ontoplex.org/D^p>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/D^p> "D^p: Difference for polynomial-time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/D^p> "The languages that are the intersection of a language in NP and a language in co-NP.\\n\\nContains NP and co-NP, is contained in &#916;_2P.\\n\\nComplete problems: Exact-Clique, SAT-UNSAT, etc.\\n\\nDefined in [YP84].")
+Declaration(NamedIndividual(:NP))
+Declaration(NamedIndividual(:coNP))
+Declaration(NamedIndividual(:Delta_2P))
+Declaration(NamedIndividual(:ExactClique))
+Declaration(NamedIndividual(:SATUNSAT))
+Declaration(NamedIndividual(:DP))
+############################
+#   Class Assertions
+############################
+ClassAssertion(:Class <https://ontoplex.org/D^p>)
+ClassAssertion(:Class :DP)
+ClassAssertion(:Class :NP)
+ClassAssertion(:Class :coNP)
+ClassAssertion(:Class :Delta_2P)
+ClassAssertion(:Problem :ExactClique)
+ClassAssertion(:Problem :SATUNSAT)
+############################
+#   Annotations
+############################
+AnnotationAssertion(rdfs:label <https://ontoplex.org/D^p> "D[power]p")
+AnnotationAssertion(:reference <https://ontoplex.org/D^p> "YP84")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/D^p> "Difference for polynomial-time. The languages that are the intersection of a language in NP and a language in co-NP. Defined in [YP84]. This is the same class as DP (Difference Polynomial-Time); it is kept under this separate IRI to match the zoo entry name.")
+AnnotationAssertion(rdfs:comment :ExactClique "The problem of deciding whether the maximum clique of a graph has exactly a given size k.")
+AnnotationAssertion(rdfs:comment :SATUNSAT "The problem of deciding, given a pair of Boolean formulas, whether the first is satisfiable and the second is not.")
+############################
+#   Object Property Assertions
+############################
+# Contains NP and co-NP.
+ObjectPropertyAssertion(Annotation(rdfs:comment "D[power]p contains NP and co-NP.") :isSubClassOf :NP <https://ontoplex.org/D^p>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "D[power]p contains NP and co-NP.") :isSubClassOf :coNP <https://ontoplex.org/D^p>)
+# Is contained in Delta_2P.
+ObjectPropertyAssertion(Annotation(rdfs:comment "D[power]p is contained in Delta_2P.") :isSubClassOf <https://ontoplex.org/D^p> :Delta_2P)
+# Same class as DP (Difference Polynomial-Time).
+ObjectPropertyAssertion(Annotation(rdfs:comment "D[power]p is the same class as DP (Difference Polynomial-Time).") :isEqualTo <https://ontoplex.org/D^p> :DP)
+# Complete problems: Exact-Clique, SAT-UNSAT, etc.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Exact-Clique is D[power]p-complete.") :isMemberOf :ExactClique <https://ontoplex.org/D^p>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Exact-Clique is D[power]p-complete.") :isHardFor_wrtPolyTimeReductions :ExactClique <https://ontoplex.org/D^p>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "SAT-UNSAT is D[power]p-complete.") :isMemberOf :SATUNSAT <https://ontoplex.org/D^p>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "SAT-UNSAT is D[power]p-complete.") :isHardFor_wrtPolyTimeReductions :SATUNSAT <https://ontoplex.org/D^p>)
+)

@@ -2,27 +2,21 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     # Declarations of individuals
     Declaration(NamedIndividual(:BC_eq_P))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BC_eq_P "BC_=P: Bounded-Error C_=P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is 'yes' then exactly 1/2 of the computation paths accept.\\nIf the answer is 'no' then either at most 1/4 or at least 3/4 of the computation paths accept.\\n\\n(Here all computation paths have the same length.)\\n\\nDefined in [Wat15], where it was shown that BC_=P admits efficient amplification and is closed under union, intersection, disjunction, and conjunction, and that coRP ⊆ BC_=P ⊆ BPP.")
     Declaration(NamedIndividual(:C_eq_P))
     Declaration(NamedIndividual(:BPP))
     Declaration(NamedIndividual(:coRP))
-
     # Assertions of class membership
     ClassAssertion(Annotation(:reference "Wat15") :Class :BC_eq_P)
     ClassAssertion(:Class :C_eq_P)
     ClassAssertion(:Class :BPP)
     ClassAssertion(:Class :coRP)
-
     # Annotations on the individual :BC_eq_P
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :BC_eq_P "BC_=P: Bounded-Error C_=P")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decision problems solvable by an NP machine such that
-If the answer is 'yes' then exactly 1/2 of the computation paths accept.
-If the answer is 'no' then either at most 1/4 or at least 3/4 of the computation paths accept.
-(Here all computation paths have the same length.)
-Defined in [Wat15], where it was shown that BC_=P admits efficient amplification and is closed under union, intersection, disjunction, and conjunction, and that coRP [sube] BC_=P [sube] BPP.")
+    
 
     # The relationship to C_=P is implied by the name "Bounded-Error C_=P",
     # analogous to how BPP is a bounded-error version of P.
@@ -32,18 +26,15 @@ Defined in [Wat15], where it was shown that BC_=P admits efficient amplification
         Annotation(rdfs:comment "This formalizes the relationship implied by the name 'Bounded-Error C_=P', which is analogous to the relationship between BPP and P. The class C_=P is for problems solvable by an NP machine where 'yes' instances have exactly half of the paths accepting.")
         :extendsByBoundedProbability :BC_eq_P :C_eq_P
     )
-
     # Relationships from [Wat15]
     ObjectPropertyAssertion(
         Annotation(:reference "Wat15")
         :isSubClassOf :coRP :BC_eq_P
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "Wat15")
         :isSubClassOf :BC_eq_P :BPP
     )
-
     # Properties from [Wat15] not directly expressible in OWL are added as TPTP annotations.
     # They are attached to ClassAssertion axioms.
     ClassAssertion(
@@ -52,7 +43,6 @@ Defined in [Wat15], where it was shown that BC_=P admits efficient amplification
         
         :Class :BC_eq_P
     )
-
     ClassAssertion(
         Annotation(:reference "Wat15")
         Annotation(rdfs:comment "BC_=P is closed under union, intersection, disjunction, and conjunction.")

@@ -6,26 +6,21 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
 Declaration(NamedIndividual(:EXPSPACE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :EXPSPACE "EXPSPACE: Exponential Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EXPSPACE "Equals the union of DSPACE(2^p(n)) over all polynomials p.\\n\\nSee also: ESPACE.\\n\\nGiven a first-order statement about real numbers, involving only addition and comparison (no multiplication), we can decide in EXPSPACE whether it's true or not [Ber80].")
 ClassAssertion(:Class :EXPSPACE)
 AnnotationAssertion(rdfs:label :EXPSPACE "Exponential Space")
 AnnotationAssertion(rdfs:comment :EXPSPACE "Equals the union of DSPACE(2[power]p(n)) over all polynomials p.")
-
 Declaration(NamedIndividual(:ESPACE))
 ClassAssertion(:Class :ESPACE)
-
 Declaration(NamedIndividual(:TwoPowerPoly))
 ClassAssertion(:Bound :TwoPowerPoly)
 AnnotationAssertion(rdfs:comment :TwoPowerPoly "The class of functions of the form 2[power]p(n) where p is a polynomial.")
-
 Declaration(NamedIndividual(:RealArithmeticWithAddition))
 ClassAssertion(:Problem :RealArithmeticWithAddition)
 AnnotationAssertion(rdfs:comment :RealArithmeticWithAddition "Deciding the truth of a first-order statement about real numbers, involving only addition and comparison (no multiplication).")
-
 ObjectPropertyAssertion(:dSpace :EXPSPACE :TwoPowerPoly)
-
 ObjectPropertyAssertion(Annotation(:reference "Ber80") :isMemberOf :RealArithmeticWithAddition :EXPSPACE)
-
 )

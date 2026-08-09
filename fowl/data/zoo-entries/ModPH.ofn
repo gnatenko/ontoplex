@@ -3,26 +3,14 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 ############################
 #   Declarations
 ############################
-
-
-
-
-
-
-
-
-
-
-
-
 # Classes
 Declaration(NamedIndividual(:ModPH))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ModPH "ModPH: Modular Counting Hierarchy")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModPH "The closure of P under the ∃, ∀, and Mod_''k'' operators. Equivalently, the smallest class ''C'' such that NP^''C'', coNP^''C'', and Mod_''k''P^''C'' are included in ''C'' for each ''k''. Introduced in [GKR+95].\\n\\nContains PH and Mod_''k''P for each ''k''. Contained in, and low for, AmpMP and MP.\\n\\nFor a fixed ''m'', the restriction of the class that only allows Mod_''k'' for ''k'' = ''m'' is denoted ModPH_''m'' [Buss17]. Toda’s theorem [Tod89] implies that for prime ''m'', ModPH_''m'' = BP·Mod_''m''P.")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:coNP))
@@ -33,7 +21,6 @@ Declaration(NamedIndividual(:MP))
 Declaration(NamedIndividual(:ModPHm))
 Declaration(NamedIndividual(:ModmP))
 Declaration(NamedIndividual(:BPP))
-
 # Relativized Classes
 Declaration(NamedIndividual(:NPRelModPH))
 Declaration(NamedIndividual(:coNPRelModPH))
@@ -41,16 +28,12 @@ Declaration(NamedIndividual(:ModkPRelModPH))
 Declaration(NamedIndividual(:AmpMPRelModPH))
 Declaration(NamedIndividual(:MPRelModPH))
 Declaration(NamedIndividual(:BP_dot_ModmP))
-
 # Oracles (as Problems)
 Declaration(NamedIndividual(:_ModPH_complete))
 Declaration(NamedIndividual(:_ModmP_complete))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :ModPH)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NP)
@@ -62,88 +45,65 @@ ClassAssertion(:Class :MP)
 ClassAssertion(:Class :ModPHm)
 ClassAssertion(:Class :ModmP)
 ClassAssertion(:Class :BPP)
-
 ClassAssertion(:Class.Relative :NPRelModPH)
 ClassAssertion(:Class.Relative :coNPRelModPH)
 ClassAssertion(:Class.Relative :ModkPRelModPH)
 ClassAssertion(:Class.Relative :AmpMPRelModPH)
 ClassAssertion(:Class.Relative :MPRelModPH)
 ClassAssertion(:Class.Relative :BP_dot_ModmP)
-
 ClassAssertion(:Oracle :_ModPH_complete)
 ClassAssertion(:Oracle :_ModmP_complete)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Definition of ModPH: The Modular Counting Hierarchy.
 # It is defined as the smallest class C such that NP[power]C, coNP[power]C, and Mod_kP[power]C are included in C for each k. [GKR+95]
 AnnotationAssertion(:reference :ModPH "GKR+95")
 AnnotationAssertion(rdfs:comment :ModPH "The modular counting hierarchy. Defined as the closure of P under the ∃, ∀, and Mod_k operators. Equivalently, it's the smallest class C such that NP[power]C, coNP[power]C, and Mod_kP[power]C are all subclasses of C for all k. The 'smallest' property is a second-order concept not fully expressible in OWL.")
-
 # We formalize that ModPH satisfies the closure property.
 # First, a generic complete problem for ModPH is needed to serve as an oracle.
 AnnotationAssertion(rdfs:comment :_ModPH_complete "A generic complete problem for the class ModPH, used as an oracle in relativizations.")
-
 # Define the relativized classes NP[power]ModPH, coNP[power]ModPH, and Mod_kP[power]ModPH.
 ObjectPropertyAssertion(:hasBase :NPRelModPH :NP)
 ObjectPropertyAssertion(:hasPower :NPRelModPH :_ModPH_complete)
-
 ObjectPropertyAssertion(:hasBase :coNPRelModPH :coNP)
 ObjectPropertyAssertion(:hasPower :coNPRelModPH :_ModPH_complete)
-
 AnnotationAssertion(rdfs:comment :ModkP "Represents the family of classes Mod_kP for any k > 1.")
 ObjectPropertyAssertion(:hasBase :ModkPRelModPH :ModkP)
 ObjectPropertyAssertion(:hasPower :ModkPRelModPH :_ModPH_complete)
-
 # Assert that these relativized classes are subclasses of ModPH.
 ObjectPropertyAssertion(:isSubClassOf :NPRelModPH :ModPH)
 ObjectPropertyAssertion(:isSubClassOf :coNPRelModPH :ModPH)
 ObjectPropertyAssertion(:isSubClassOf :ModkPRelModPH :ModPH)
-
-
 # ModPH contains PH.
 ObjectPropertyAssertion(:isSubClassOf :PH :ModPH)
-
 # ModPH contains Mod_kP for each k.
 ObjectPropertyAssertion(Annotation(rdfs:comment "This assertion represents that Mod_kP is a subclass of ModPH for any integer k > 1.") :isSubClassOf :ModkP :ModPH)
-
-
 # ModPH is contained in AmpMP and MP.
 ObjectPropertyAssertion(:isSubClassOf :ModPH :AmpMP)
 ObjectPropertyAssertion(:isSubClassOf :ModPH :MP)
-
 # ModPH is low for AmpMP (i.e., AmpMP[power]ModPH = AmpMP).
 ObjectPropertyAssertion(:hasBase :AmpMPRelModPH :AmpMP)
 ObjectPropertyAssertion(:hasPower :AmpMPRelModPH :_ModPH_complete)
 ObjectPropertyAssertion(:isEqualTo :AmpMPRelModPH :AmpMP)
-
 # ModPH is low for MP (i.e., MP[power]ModPH = MP).
 ObjectPropertyAssertion(:hasBase :MPRelModPH :MP)
 ObjectPropertyAssertion(:hasPower :MPRelModPH :_ModPH_complete)
 ObjectPropertyAssertion(:isEqualTo :MPRelModPH :MP)
-
-
 # ModPH_m is a restriction of ModPH for a fixed modulus m. [Buss17]
 AnnotationAssertion(:reference :ModPHm "Buss17")
 AnnotationAssertion(rdfs:comment :ModPHm "Represents the class ModPH_m for a fixed integer m. It is the restriction of ModPH that only allows the Mod_k operator for k=m.")
-
 # Toda’s theorem [Tod89] implies that for prime m, ModPH_m = BP·Mod_mP.
 # First, define the components of BP·Mod_mP, which is BPP[power]ModmP.
 AnnotationAssertion(rdfs:comment :ModmP "Represents the class Mod_mP for a fixed integer m.")
 AnnotationAssertion(rdfs:comment :_ModmP_complete "A generic complete problem for the class Mod_mP, used as an oracle.")
 AnnotationAssertion(rdfs:comment :BP_dot_ModmP "The class BP·Mod_mP, defined as BPP with an oracle for a Mod_mP-complete problem.")
-
 ObjectPropertyAssertion(:hasBase :BP_dot_ModmP :BPP)
 ObjectPropertyAssertion(:hasPower :BP_dot_ModmP :_ModmP_complete)
-
 # Now, state the equality.
 ObjectPropertyAssertion(
     Annotation(:reference "Tod89")
     Annotation(rdfs:comment "This equality, ModPH_m = BP·Mod_mP, holds for prime m, as an implication of Toda's theorem.")
     :isEqualTo :ModPHm :BP_dot_ModmP
 )
-
 )

@@ -6,31 +6,18 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:NPSV_t))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NPSV_t "NPSV_t: NPSV Total")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSV_t "The class of all NPSV functions that are total (that is, defined on every input).\\n\\nContained in NPMV_t.")
 Declaration(NamedIndividual(:NPMV_t))
 Declaration(NamedIndividual(:NPSV))
-
 ClassAssertion(:Class :NPSV_t)
 AnnotationAssertion(rdfs:label :NPSV_t "NPSV Total")
 AnnotationAssertion(rdfs:comment :NPSV_t "The class of all NPSV functions that are total (that is, defined on every input).")
-
 ClassAssertion(:Class :NPMV_t)
-
 ClassAssertion(:Class :NPSV)
 AnnotationAssertion(rdfs:comment :NPSV "The class of (possibly partial) single-valued functions computable by nondeterministic polynomial-time Turing machines.")
-
-
 ObjectPropertyAssertion(:isTotalVersionOf :NPSV_t :NPSV)
-
 ObjectPropertyAssertion(:isSubClassOf :NPSV_t :NPMV_t)
-
 )

@@ -5,18 +5,15 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
 Declaration(NamedIndividual(:PLF))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PLF "PLF: Polynomial Leaf")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PLF "Defined in [Pap90].\\n\\nI believe it's the same as PPA.")
 ClassAssertion(:Class :PLF)
 AnnotationAssertion(rdfs:comment :PLF "Polynomial Leaf")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :PLF "PLF: Polynomial Leaf")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PLF "Defined in [Pap90].\\nI believe it's the same as PPA.")
 AnnotationAssertion(:reference :PLF "Pap90")
-
 Declaration(NamedIndividual(:PPA))
 ClassAssertion(:Class :PPA)
-
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
     Annotation(:comment "I believe it's the same as PPA.")

@@ -3,44 +3,33 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 # Declaration of Class Individuals
 Declaration(NamedIndividual(<https://ontoplex.org/P^NPcc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^NPcc> "P^NPcc: Communication Complexity P^NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^NPcc> "Not contained in PP^cc [BVW07].\\n\\nDoes not contain BPP^cc if partial functions are allowed [PPS14].\\n\\nContained in UPostBPP^cc.")
 Declaration(NamedIndividual(<https://ontoplex.org/PP^cc>))
 Declaration(NamedIndividual(<https://ontoplex.org/BPP^cc>))
 Declaration(NamedIndividual(<https://ontoplex.org/UPostBPP^cc>))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class <https://ontoplex.org/P^NPcc>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^NPcc> "The communication complexity version of the class P[power]NP.")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^NPcc> "P^NPcc: Communication Complexity P^NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^NPcc> "Not contained in PP^cc [BVW07].\\nDoes not contain BPP^cc if partial functions are allowed [PPS14].\\nContained in UPostBPP^cc.")
-
 ClassAssertion(:Class <https://ontoplex.org/PP^cc>)
 ClassAssertion(:Class <https://ontoplex.org/BPP^cc>)
 ClassAssertion(:Class <https://ontoplex.org/UPostBPP^cc>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # P[power]NPcc is not contained in PP[power]cc [BVW07].
 ObjectPropertyAssertion(
     Annotation(:reference "BVW07")
     :isNotSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/PP^cc>
 )
-
 # P[power]NPcc does not contain BPP[power]cc if partial functions are allowed [PPS14].
 ObjectPropertyAssertion(
     Annotation(:reference "PPS14")
@@ -48,10 +37,8 @@ ObjectPropertyAssertion(
     
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^NPcc>
 )
-
 # P[power]NPcc is contained in UPostBPP[power]cc.
 ObjectPropertyAssertion(
     :isSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/UPostBPP^cc>
 )
-
 )

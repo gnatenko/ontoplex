@@ -2,23 +2,20 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:QMIP_le))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QMIP_le "QMIP_le: Quantum Multi-Prover Interactive Proofs With Limited Prior Entanglement")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMIP_le "Same as QMIP, except that now the provers share only a polynomial number of EPR pairs, instead of an unlimited number.\\n\\nDefined in [KM02], where it was also shown that QMIP_le is contained in NEXP = QMIP_ne.")
     Declaration(NamedIndividual(:QMIP))
     Declaration(NamedIndividual(:NEXP))
     Declaration(NamedIndividual(:QMIP_ne))
-
     ClassAssertion(:Class :QMIP_le)
     ClassAssertion(:Class :QMIP)
     ClassAssertion(:Class :NEXP)
     ClassAssertion(:Class :QMIP_ne)
-
     AnnotationAssertion(rdfs:label :QMIP_le "Quantum Multi-Prover Interactive Proofs With Limited Prior Entanglement")
     AnnotationAssertion(:reference :QMIP_le "[KM02]")
     AnnotationAssertion(:comment :QMIP_le "Same as QMIP, except that now the provers share only a polynomial number of EPR pairs, instead of an unlimited number.")
-
     ObjectPropertyAssertion(Annotation(:reference "[KM02]") :isSubClassOf :QMIP_le :NEXP)
-
     ObjectPropertyAssertion(Annotation(:reference "[KM02]") :isEqualTo :NEXP :QMIP_ne)
 )

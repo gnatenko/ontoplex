@@ -4,28 +4,16 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(<https://ontoplex.org/P^QMA_log>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^QMA_log> "P^QMA[log]: P With Log QMA Queries")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^QMA_log> "The class of decision problems solvable by a P machine, that can make O(log n) queries to a QMA oracle (where n is the length of the input). \\n\\nDefined in [Amb14].\\n\\nEquals P^||QMA [GPY19].\\n\\nEstimating local observables [Amb14], [GY16] and local correlation functions [GY16] against ground states of local Hamiltonians is P^QMA[log]-complete.\\n\\nEstimating local observables remains P^QMA[log]-complete even on 2D physical systems and on the 1D line [GPY19].\\n\\nP^QMA[log] is contained in PP [GY16].")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/P^QMA_log> "P^QMA[log]")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:QMA))
@@ -38,12 +26,9 @@ Declaration(NamedIndividual(:EstimatingLocalCorrelationFunctions))
 Declaration(NamedIndividual(:EstimatingLocalObservablesOn2D))
 Declaration(NamedIndividual(:EstimatingLocalObservablesOn1D))
 Declaration(NamedIndividual(:PP))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^QMA_log>)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :QMA)
@@ -59,12 +44,9 @@ AnnotationAssertion(rdfs:comment :EstimatingLocalObservablesOn2D "The problem of
 ClassAssertion(:Problem :EstimatingLocalObservablesOn1D)
 AnnotationAssertion(rdfs:comment :EstimatingLocalObservablesOn1D "The problem of estimating local observables on the 1D line.")
 ClassAssertion(:Bound :Log)
-
-
 ############################
 #   Facts
 ############################
-
 # Definition of P[power]QMA[log]
 # The class of decision problems solvable by a P machine, that can make O(log n) queries to a QMA oracle.
 # Defined in [Amb14].
@@ -73,18 +55,14 @@ AnnotationAssertion(:reference <https://ontoplex.org/P^QMA_log> "Amb14")
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^QMA_log> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^QMA_log> :QMA_Complete)
 ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P^QMA_log> :Log)
-
 # QMA_Complete is a QMA-complete problem that serves as the oracle.
 ObjectPropertyAssertion(:isHardFor :QMA_Complete :QMA)
 ObjectPropertyAssertion(:isMemberOf :QMA_Complete :QMA)
-
-
 # Equals P[power]||QMA [GPY19].
 ObjectPropertyAssertion(
     Annotation(:reference "GPY19")
     :isEqualTo <https://ontoplex.org/P^QMA_log> :P_parallel_QMA
 )
-
 # Estimating local observables [Amb14], [GY16] ... is P[power]QMA[log]-complete.
 ObjectPropertyAssertion(
     Annotation(:reference "Amb14")
@@ -96,7 +74,6 @@ ObjectPropertyAssertion(
     Annotation(:reference "GY16")
     :isHardFor :EstimatingLocalObservables <https://ontoplex.org/P^QMA_log>
 )
-
 # ...and local correlation functions [GY16] ... is P[power]QMA[log]-complete.
 ObjectPropertyAssertion(
     Annotation(:reference "GY16")
@@ -106,7 +83,6 @@ ObjectPropertyAssertion(
     Annotation(:reference "GY16")
     :isHardFor :EstimatingLocalCorrelationFunctions <https://ontoplex.org/P^QMA_log>
 )
-
 # Estimating local observables remains P[power]QMA[log]-complete even on 2D physical systems and on the 1D line [GPY19].
 ObjectPropertyAssertion(
     Annotation(:reference "GPY19")
@@ -124,11 +100,9 @@ ObjectPropertyAssertion(
     Annotation(:reference "GPY19")
     :isHardFor :EstimatingLocalObservablesOn1D <https://ontoplex.org/P^QMA_log>
 )
-
 # P[power]QMA[log] is contained in PP [GY16].
 ObjectPropertyAssertion(
     Annotation(:reference "GY16")
     :isSubClassOf <https://ontoplex.org/P^QMA_log> :PP
 )
-
 )

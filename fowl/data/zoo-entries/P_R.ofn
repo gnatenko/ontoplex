@@ -1,12 +1,13 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:P_R))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_R "P_R: Polynomial-Time Over The Reals")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_R "An analog of P for Turing machines over a real number field.\\n\\nDefined in [BCS+97].\\n\\nSee also P_C, NP_C, NP_R, VP_k.")
     ClassAssertion(:Class :P_R)
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_R "P_R: Polynomial-Time Over The Reals")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_R "An analog of P for Turing machines over a real number field.\\nDefined in [BCS+97].\\nSee also P_C, NP_C, NP_R, VP_k.")
+    
+    
     AnnotationAssertion(:reference :P_R "[BCS+97]")
     AnnotationAssertion(rdfs:label :P_R "Polynomial-Time Over The Reals")
     AnnotationAssertion(rdfs:comment :P_R "An analog of P for Turing machines over a real number field.")
@@ -15,19 +16,14 @@ Ontology(
     AnnotationAssertion(rdfs:seeAlso :P_R :NP_C)
     AnnotationAssertion(rdfs:seeAlso :P_R :NP_R)
     AnnotationAssertion(rdfs:seeAlso :P_R :VP_k)
-
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
-
     Declaration(NamedIndividual(:P_C))
     ClassAssertion(:Class :P_C)
-
     Declaration(NamedIndividual(:NP_C))
     ClassAssertion(:Class :NP_C)
-
     Declaration(NamedIndividual(:NP_R))
     ClassAssertion(:Class :NP_R)
-
     Declaration(NamedIndividual(:VP_k))
     ClassAssertion(:Class :VP_k)
 )

@@ -6,50 +6,41 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(ontoplex:=<https://ontoplex.org/>)
-
 Ontology(
-
 Declaration(NamedIndividual(:BPEE))
 Declaration(NamedIndividual(:NEE))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:NPC))
 Declaration(NamedIndividual(:compNP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :compNP "compNP: Competitive NP Proof System")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :compNP "The class of decision problems L in NP such that, if the answer is \"yes,\" then a proof can be constructed in polynomial time given access only to an oracle for L.\\n\\nContains NPC.\\n\\n[BG94] show that compNP is contained in frIP, and that assuming NEE is not contained in BPEE, compNP does not equal NP.")
 Declaration(NamedIndividual(:frIP))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :BPEE)
 ClassAssertion(:Class :NEE)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :NPC)
 ClassAssertion(:Class :compNP)
 ClassAssertion(:Class :frIP)
-
 ############################
 #   Annotation Assertions
 ############################
-
 AnnotationAssertion(rdfs:comment :compNP "The class of decision problems L in NP such that, if the answer is \"yes,\" then a proof can be constructed in polynomial time given access only to an oracle for L.")
 AnnotationAssertion(rdfs:label :compNP "Competitive NP Proof System")
-
 ############################
 #   Object Property Assertions
 ############################
-
 # The definition states that compNP is a class of problems in NP.
 ObjectPropertyAssertion(:isSubClassOf :compNP :NP)
-
 # compNP contains NPC.
 ObjectPropertyAssertion(:isSubClassOf :NPC :compNP)
-
 # [BG94] show that compNP is contained in frIP.
 ObjectPropertyAssertion(
     Annotation(ontoplex:reference "BG94")
     :isSubClassOf :compNP :frIP
 )
-
 # [BG94] show that assuming NEE is not contained in BPEE, compNP does not equal NP.
 # Since we already know compNP is a subclass of NP, this means NP is not a subclass of compNP.
 ObjectPropertyAssertion(
@@ -57,5 +48,4 @@ ObjectPropertyAssertion(
     Annotation(ontoplex:hypothesis "NEE is not contained in BPEE")
     :isNotSubClassOf :NP :compNP
 )
-
 )

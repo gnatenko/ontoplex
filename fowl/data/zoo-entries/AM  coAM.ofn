@@ -6,39 +6,32 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
     Declaration(NamedIndividual(:AM_intersect_coAM))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AM_intersect_coAM "AM ∩ coAM")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_intersect_coAM "The class of decision problems for which both \"yes\" and \"no\" answers can be verified by an AM protocol.\\n\\nIf EXP requires exponential time even for AM protocols, then AM ∩ coAM = NP ∩ coNP [GST03].\\n\\nThere exists an oracle relative to which AM ∩ coAM is not contained in PP [Ver95].")
     ClassAssertion(:Class :AM_intersect_coAM)
     AnnotationAssertion(rdfs:comment :AM_intersect_coAM "The class of decision problems for which both \"yes\" and \"no\" answers can be verified by an AM protocol.")
     AnnotationAssertion(rdfs:comment :AM_intersect_coAM "The intersection of the complexity classes AM and coAM.")
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :AM_intersect_coAM "AM ∩ coAM: Intersection of AM and coAM")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_intersect_coAM "The class of decision problems for which both \"yes\" and \"no\" answers can be verified by an AM protocol.\\nIf EXP requires exponential time even for AM protocols, then AM ∩ coAM = NP ∩ coNP [GST03].\\nThere exists an oracle relative to which AM ∩ coAM is not contained in PP [Ver95].")
+    
 
     Declaration(NamedIndividual(:NP_intersect_coNP))
     ClassAssertion(:Class :NP_intersect_coNP)
     AnnotationAssertion(rdfs:comment :NP_intersect_coNP "The intersection of the complexity classes NP and coNP.")
-
     Declaration(NamedIndividual(:AM))
     ClassAssertion(:Class :AM)
-
     Declaration(NamedIndividual(:coAM))
     ClassAssertion(:Class :coAM)
     ObjectPropertyAssertion(:isClassOfComplementsFor :coAM :AM)
-
     Declaration(NamedIndividual(:NP))
     ClassAssertion(:Class :NP)
-
     Declaration(NamedIndividual(:coNP))
     ClassAssertion(:Class :coNP)
     ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
-
     Declaration(NamedIndividual(:EXP))
     ClassAssertion(:Class :EXP)
-
     Declaration(NamedIndividual(:PP))
     ClassAssertion(:Class :PP)
-
     # Fact: If EXP requires exponential time even for AM protocols, then AM ∩ coAM = NP ∩ coNP [GST03].
     # This conditional is represented by annotating the consequent as hypothetical and providing the full formula in TPTP.
     # The condition "EXP requires exponential time even for AM protocols" is interpreted as EXP not being a subset of AM.
@@ -49,25 +42,21 @@ Ontology(
         
         :isEqualTo :AM_intersect_coAM :NP_intersect_coNP
     )
-
     # Fact: There exists an oracle relative to which AM ∩ coAM is not contained in PP [Ver95].
     # We introduce a Skolem constant :_oracle_Ver95 for the existential oracle, and individuals for the relativized classes.
     Declaration(NamedIndividual(:_oracle_Ver95))
     ClassAssertion(:Oracle :_oracle_Ver95)
     AnnotationAssertion(rdfs:comment :_oracle_Ver95 "An oracle, posited to exist by [Ver95], relative to which AM ∩ coAM is not contained in PP.")
-
     Declaration(NamedIndividual(:AM_intersect_coAM_rel_Ver95))
     ClassAssertion(:Class.Relative :AM_intersect_coAM_rel_Ver95)
     ObjectPropertyAssertion(:hasBase :AM_intersect_coAM_rel_Ver95 :AM_intersect_coAM)
     ObjectPropertyAssertion(:hasPower :AM_intersect_coAM_rel_Ver95 :_oracle_Ver95)
     AnnotationAssertion(rdfs:comment :AM_intersect_coAM_rel_Ver95 "The class (AM ∩ coAM) relativized to the oracle posited to exist by [Ver95].")
-
     Declaration(NamedIndividual(:PP_rel_Ver95))
     ClassAssertion(:Class.Relative :PP_rel_Ver95)
     ObjectPropertyAssertion(:hasBase :PP_rel_Ver95 :PP)
     ObjectPropertyAssertion(:hasPower :PP_rel_Ver95 :_oracle_Ver95)
     AnnotationAssertion(rdfs:comment :PP_rel_Ver95 "The class PP relativized to the oracle posited to exist by [Ver95].")
-
     ObjectPropertyAssertion(
         Annotation(:reference "[Ver95]")
         :isNotSubClassOf :AM_intersect_coAM_rel_Ver95 :PP_rel_Ver95

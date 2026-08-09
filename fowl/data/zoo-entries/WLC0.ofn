@@ -6,46 +6,31 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(zoo:=<https://ontoplex.org/zoo/>)
-
 Ontology(
-
 Annotation(zoo:post_text "Contained in LC[power]0, and therefore strictly contained in AC[power]0.")
 Annotation(zoo:pre_text "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a ''linear'' number of wires, constant depth and unbounded fanin.")
 Annotation(zoo:head "WLC0: Unbounded Fanin Linear Size (wires) Constant-Depth Circuits")
-
 ############################
 #   Declarations
 ############################
-
-
-
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class <https://ontoplex.org/WLC^0>)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/WLC^0> "WLC0: Unbounded Fanin Linear Size (wires) Constant-Depth Circuits")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/WLC^0> "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a ''linear'' number of wires, constant depth and unbounded fanin. Contained in LC^0, and therefore strictly contained in AC^0.")
 ClassAssertion(:Class <https://ontoplex.org/LC^0>)
 ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/WLC^0> <https://ontoplex.org/LC^0>)
 ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/WLC^0> <https://ontoplex.org/AC^0>)
-
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:label <https://ontoplex.org/WLC^0> "WLC0")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/WLC^0> "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a ''linear'' number of wires, constant depth and unbounded fanin.")
-
 AnnotationAssertion(rdfs:label <https://ontoplex.org/LC^0> "LC[power]0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
-
 )

@@ -3,39 +3,29 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
     ############################
     #   Object Properties
     ############################
-
     
     
-    
-
 
     ############################
     #   Individuals
     ############################
-
     Declaration(NamedIndividual(:AlmostP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AlmostP "Almost-P: Languages Almost Surely in P^A")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AlmostP "The class of problems that are in P^A with probability 1, where A is an oracle chosen uniformly at random.\\n\\nEquals BPP [BG81].")
     ClassAssertion(:Class :AlmostP)
     AnnotationAssertion(rdfs:label :AlmostP "Almost-P")
     AnnotationAssertion(rdfs:comment :AlmostP "The class of problems that are in P[power]A with probability 1, where A is an oracle chosen uniformly at random.")
     ObjectPropertyAssertion(:isProb1inRelativizedVersionOf :AlmostP :P)
-
     Declaration(NamedIndividual(:BPP))
     ClassAssertion(:Class :BPP)
-
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
-
-
     ############################
     #   Axioms
     ############################
-
     ObjectPropertyAssertion(Annotation(:reference "BG81") :isEqualTo :AlmostP :BPP)
-
 )

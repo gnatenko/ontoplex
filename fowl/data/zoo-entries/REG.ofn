@@ -2,21 +2,20 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:REG))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :REG "REG: Regular Languages")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :REG "The class of decision problems solvable by deterministic finite automata (DFAs).\\n\\nEquals the class solvable by nondeterministic finite automata (NDFAs).\\n\\nEquals DSPACE(O(1)) [She59], which equals DSPACE(o(log log n)) [HLS65].\\n\\nIncludes, i.e., \"Is the parity of the input odd?,\" but not \"Are the majority of bits in the input 1's?\"  This is sometimes expressed as \"finite automata can't count.\"\\n\\nContained in NC^1.\\n\\nSee e.g. [Koz97], [Gur89] for basic results on regular languages.")
     ClassAssertion(:Class :REG)
     AnnotationAssertion(rdfs:label :REG "REG")
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :REG "REG: Regular Languages")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :REG "The class of decision problems solvable by deterministic finite automata (DFAs).\\nEquals the class solvable by nondeterministic finite automata (NDFAs).\\nEquals DSPACE(O(1)) [She59], which equals DSPACE(o(log log n)) [HLS65].\\nIncludes, i.e., \"Is the parity of the input odd?,\" but not \"Are the majority of bits in the input 1's?\"\\nThis is sometimes expressed as \"finite automata can't count.\"\\nContained in NC[power]1.\\nSee e.g.\\n[Koz97], [Gur89] for basic results on regular languages.")
+    
+    
     AnnotationAssertion(:reference :REG "[Koz97]")
     AnnotationAssertion(:reference :REG "[Gur89]")
     AnnotationAssertion(rdfs:comment :REG "This is sometimes expressed as 'finite automata can't count.'")
-
     Declaration(NamedIndividual(:Const))
     ClassAssertion(:Bound :Const)
     AnnotationAssertion(rdfs:label :Const "O(1)")
-
     Declaration(NamedIndividual(:o_log_log_n))
     ClassAssertion(:Bound :o_log_log_n)
     AnnotationAssertion(rdfs:label :o_log_log_n "o(log log n)")
@@ -25,43 +24,33 @@ Ontology(
     ClassAssertion(:Class :NFA_LANGUAGES)
     AnnotationAssertion(rdfs:label :NFA_LANGUAGES "NFA Languages")
     AnnotationAssertion(rdfs:comment :NFA_LANGUAGES "The class of languages accepted by Nondeterministic Finite Automata, equivalent to NSPACE(O(1)).")
-
     Declaration(NamedIndividual(:DSPACE_o_log_log_n))
     ClassAssertion(:Class :DSPACE_o_log_log_n)
     AnnotationAssertion(rdfs:label :DSPACE_o_log_log_n "DSPACE(o(log log n))")
-
     Declaration(NamedIndividual(:PARITY))
     ClassAssertion(:Problem :PARITY)
     AnnotationAssertion(rdfs:label :PARITY "PARITY")
     AnnotationAssertion(rdfs:comment :PARITY "The decision problem: 'Is the parity of the number of 1s in the input string odd?'")
-
     Declaration(NamedIndividual(:MAJORITY))
     ClassAssertion(:Problem :MAJORITY)
     AnnotationAssertion(rdfs:label :MAJORITY "MAJORITY")
     AnnotationAssertion(rdfs:comment :MAJORITY "The decision problem: 'Are the majority of bits in the input string 1s?'")
-
     ClassAssertion(:Class <https://ontoplex.org/NC^1>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
-
     ObjectPropertyAssertion(
         Annotation(:reference "[She59]")
         :dSpace :REG :Const
     )
     
     ObjectPropertyAssertion(:dSpace :DSPACE_o_log_log_n :o_log_log_n)
-
     ObjectPropertyAssertion(
         Annotation(:reference "[HLS65]")
         :isEqualTo :REG :DSPACE_o_log_log_n
     )
-
     ObjectPropertyAssertion(:nSpace :NFA_LANGUAGES :Const)
     
     ObjectPropertyAssertion(:isEqualTo :REG :NFA_LANGUAGES)
-
     ObjectPropertyAssertion(:isMemberOf :PARITY :REG)
-
     NegativeObjectPropertyAssertion(:isMemberOf :MAJORITY :REG)
-
     ObjectPropertyAssertion(:isSubClassOf :REG <https://ontoplex.org/NC^1>)
 )

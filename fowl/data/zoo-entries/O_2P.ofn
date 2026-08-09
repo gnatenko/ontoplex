@@ -3,14 +3,13 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:O_2P))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :O_2P "O_2P: Second Level of the Oblivious Symmetric Hierarchy")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :O_2P "The class of decision problems for which there is a polynomial-time predicate P such that, for each length n, there exists y* and z* of length poly(n) such that for all x of length n\\n\\nIf the answer is 'yes,' for all z, P(x,y*,z) is true.\\nIf the answer is 'no,' then for all y, P(x,y,z*) is false.\\n\\nNote that this differs from S_2P in that the witnesses in each case must only depend on the length of the input, and not on the input itself. In particular, since the conditions imply that the answer is 'yes' iff P(x,y*,z*), the class O_2P is included in P/poly.\\n\\nLess formally, O_2P is the class of one-round games in which a prover and a disprover submit simultaneous moves to a deterministic, polynomial-time referee, and furthermore, there is a single winning move the prover can make that works for all x of length n that are yes-instances, and there is a single winning move the disprover can make that works for all x of length n that are no-instances.\\n\\nDefined in [CR06], where it was shown (among other properties) that O_2P is self-low, and that the Karp–Lipton collapse goes all the way down to O_2P: if NP is contained in P/poly then PH = O_2P.\\n\\nContains ONP and coONP [GM15].\\n\\nContrast with S_2P.")
 Declaration(NamedIndividual(:S_2P))
 Declaration(NamedIndividual(:_osh))
 Declaration(NamedIndividual(:_osh_2))
@@ -21,12 +20,9 @@ Declaration(NamedIndividual(:O_2P-complete))
 Declaration(NamedIndividual(<https://ontoplex.org/O_2P^O_2P>))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:PH))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :O_2P)
 ClassAssertion(:Class :S_2P)
 ClassAssertion(:Hierarchy :_osh)
@@ -38,41 +34,30 @@ ClassAssertion(:Oracle :O_2P-complete)
 ClassAssertion(:Class.Relative <https://ontoplex.org/O_2P^O_2P>)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :PH)
-
-
 ############################
 #   Annotations for O_2P
 ############################
-
 AnnotationAssertion(rdfs:label :O_2P "O_2P")
 AnnotationAssertion(:reference :O_2P "[CR06]")
 AnnotationAssertion(rdfs:comment :O_2P "O_2P is the class of decision problems for which there is a polynomial-time predicate P such that, for each length n, there exists y* and z* of length poly(n) such that for all x of length n: If the answer is 'yes,' for all z, P(x,y*,z) is true. If the answer is 'no,' then for all y, P(x,y,z*) is false.")
 AnnotationAssertion(rdfs:comment :O_2P "O_2P differs from S_2P in that the witnesses in each case must only depend on the length of the input, and not on the input itself.")
 AnnotationAssertion(rdfs:comment :O_2P "Less formally, O_2P is the class of one-round games in which a prover and a disprover submit simultaneous moves to a deterministic, polynomial-time referee, and furthermore, there is a single winning move the prover can make that works for all x of length n that are yes-instances, and there is a single winning move the disprover can make that works for all x of length n that are no-instances.")
 AnnotationAssertion(rdfs:comment :_osh "The Oblivious Symmetric Hierarchy")
-
-
 ############################
 #   Hierarchy Information
 ############################
-
 # O_2P is the second level of the Oblivious Symmetric Hierarchy.
 ObjectPropertyAssertion(:isFromHierarchy :O_2P :_osh)
 ObjectPropertyAssertion(:isOnLevel :O_2P :_osh_2)
 ObjectPropertyAssertion(:isLevelOf :_osh_2 :_osh)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # O_2P is included in P/poly.
 ObjectPropertyAssertion(:isSubClassOf :O_2P <https://ontoplex.org/P/poly>)
-
 # O_2P contains ONP and coONP [GM15].
 ObjectPropertyAssertion(Annotation(:reference "[GM15]") :isSubClassOf :ONP :O_2P)
 ObjectPropertyAssertion(Annotation(:reference "[GM15]") :isSubClassOf :coONP :O_2P)
-
 # O_2P is self-low [CR06].
 # This means O_2P[power]{O_2P} = O_2P.
 # We model the relativized class :O_2P[power]O_2P with base :O_2P and an oracle from O_2P.
@@ -83,14 +68,9 @@ ObjectPropertyAssertion(:isHardFor :O_2P-complete :O_2P)
 AnnotationAssertion(rdfs:comment :O_2P-complete "A generic O_2P-complete problem to serve as an oracle.")
 # The self-low property.
 ObjectPropertyAssertion(Annotation(:reference "[CR06]") :isEqualTo <https://ontoplex.org/O_2P^O_2P> :O_2P)
-
-
 ############################
 #   TPTP Axioms
 ############################
-
 # The Karp-Lipton collapse goes all the way down to O_2P:
 # if NP is contained in P/poly then PH = O_2P [CR06].
-
-
 )

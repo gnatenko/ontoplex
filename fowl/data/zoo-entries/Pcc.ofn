@@ -2,38 +2,26 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:Pcc))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :Pcc "P^cc: Communication Complexity P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Pcc "In a two-party communication complexity problem, Alice and Bob have n-bit strings x and y respectively, and they wish to evaluate some Boolean function f(x,y) using as few bits of communication as possible.  P^cc is the class of (infinite families of) f's, such that the amount of communication needed is only O(polylog(n)), even if Alice and Bob are restricted to a deterministic protocol.\\n\\nNote that all functions of the form above are solvable given O(n) bits of communication, since no bounds are placed on the computational abilities of Alice and Bob. Thus, when discussing this class, \"polynomially\" is sometimes used in place of \"polylogarithmically.\"\\n\\nIs strictly contained in NP^cc and in BPP^cc because of the EQUALITY problem.\\n\\nIf the classes are defined in terms of total functions, then P^cc = NP^cc ∩ coNP^cc = UP^cc.\\n\\nDefined in [BFS86].")
 ClassAssertion(:Class :Pcc)
 AnnotationAssertion(rdfs:comment :Pcc "The class of (infinite families of) Boolean functions f(x,y) such that the amount of communication needed is only O(polylog(n)), even if Alice and Bob are restricted to a deterministic protocol.")
 AnnotationAssertion(:reference :Pcc "[BFS86]")
-
-
 Declaration(NamedIndividual(:NPcc))
 ClassAssertion(:Class :NPcc)
-
-
 Declaration(NamedIndividual(:BPPcc))
 ClassAssertion(:Class :BPPcc)
-
-
 Declaration(NamedIndividual(:coNPcc))
 ClassAssertion(:Class :coNPcc)
-
-
 Declaration(NamedIndividual(:UPcc))
 ClassAssertion(:Class :UPcc)
-
 Declaration(NamedIndividual(:EQUALITY))
 ClassAssertion(:Problem :EQUALITY)
-
 ObjectPropertyAssertion(Annotation(rdfs:comment "Strict containment because of the EQUALITY problem") :isStrictSubClassOf :Pcc :NPcc)
 ObjectPropertyAssertion(Annotation(rdfs:comment "Strict containment because of the EQUALITY problem") :isStrictSubClassOf :Pcc :BPPcc)
-
 ObjectPropertyAssertion(Annotation(:hypothesis "If the classes are defined in terms of total functions") :isEqualTo :Pcc :UPcc)
-
 # Under the same hypothesis, Pcc is the intersection of NPcc and coNPcc.
 # The full intersection semantics are captured by a TPTP annotation (see axioms.ofn).
 ObjectPropertyAssertion(Annotation(:hypothesis "If the classes are defined in terms of total functions") :isSubClassOf :Pcc :NPcc)

@@ -2,9 +2,7 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-    
     
     
     
@@ -19,38 +17,32 @@ Ontology(
     ############################
     #   Individuals
     ############################
-
     Declaration(NamedIndividual(:QPLIN))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QPLIN "QPLIN: Linear Quasipolynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPLIN "Equals DTIME(n^O(log n)).\\n\\nHas the same relationship to QP that E does to EXP.")
     Declaration(NamedIndividual(:QP))
     Declaration(NamedIndividual(:E))
     Declaration(NamedIndividual(:EXP))
     Declaration(NamedIndividual(<https://ontoplex.org/n^O[log_n]>))
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(:Class :QPLIN)
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :QPLIN "QPLIN: Linear Quasipolynomial-Time")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPLIN "Equals DTIME(n^O(log n)).\\nHas the same relationship to QP that E does to EXP.")
+    
+    
     AnnotationAssertion(rdfs:comment :QPLIN "Linear Quasipolynomial-Time")
-
     ClassAssertion(:Class :QP)
     ClassAssertion(:Class :E)
     ClassAssertion(:Class :EXP)
-
     
     ClassAssertion(:Bound <https://ontoplex.org/n^O[log_n]>)
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/n^O[log_n]> "The class of functions f(n) = n[power]O(log n).")
-
     ############################
     #   Property Assertions
     ############################
-
     # Equals DTIME(n[power]O(log n)).
     
     ObjectPropertyAssertion(:dTime :QPLIN <https://ontoplex.org/n^O[log_n]>)
-
     # Has the same relationship to QP that E does to EXP.
     ObjectPropertyAssertion(:isLinearTimeVersionOf :QPLIN :QP)
     ObjectPropertyAssertion(:isLinearTimeVersionOf :E :EXP)

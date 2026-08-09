@@ -2,10 +2,11 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     
     Declaration(NamedIndividual(:QCFL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QCFL "QCFL: Quantum CFL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCFL "The class of decision problems recognized by quantum context-free languages, which are defined in [MC00].  The authors also showed that QCFL does not equal CFL.")
     Declaration(NamedIndividual(:CFL))
     
     ############################
@@ -37,5 +38,4 @@ Ontology(
         Annotation(:reference "[MC00]")
         :QCFL :CFL
     )
-
 )

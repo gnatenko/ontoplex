@@ -3,33 +3,25 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:FPTAS))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPTAS "FPTAS: Fully Polynomial-Time Approximation Scheme")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPTAS "The subclass of NPO problems that admit an approximation scheme in the following sense.  For any ε>0, there is an algorithm that is guaranteed to find a solution whose cost is within a 1+ε factor of the optimum cost.  Furthermore, the running time of the algorithm is polynomial in n (the size of the problem) and in 1/ε.\\n\\nContained in PTAS.\\n\\nDefined in [ACG+99].\\n\\nContained in FPT [CC97].")
 Declaration(NamedIndividual(:PTAS))
 Declaration(NamedIndividual(:FPT))
 Declaration(NamedIndividual(:NPO))
-
 ClassAssertion(:Class :FPTAS)
 AnnotationAssertion(rdfs:label :FPTAS "FPTAS")
 AnnotationAssertion(rdfs:label :FPTAS "Fully Polynomial-Time Approximation Scheme")
 AnnotationAssertion(rdfs:comment :FPTAS "The subclass of NPO problems that admit an approximation scheme in the following sense. For any [epsilon]>0, there is an algorithm that is guaranteed to find a solution whose cost is within a 1+[epsilon] factor of the optimum cost. Furthermore, the running time of the algorithm is polynomial in n (the size of the problem) and in 1/[epsilon].")
 AnnotationAssertion(:reference :FPTAS "ACG+99")
-
 ClassAssertion(:Class :PTAS)
 AnnotationAssertion(rdfs:label :PTAS "PTAS")
-
 ClassAssertion(:Class :FPT)
 AnnotationAssertion(rdfs:label :FPT "FPT")
-
 ClassAssertion(:Class :NPO)
 AnnotationAssertion(rdfs:label :NPO "NPO")
-
-
 ObjectPropertyAssertion(:isSubClassOf :FPTAS :NPO)
 ObjectPropertyAssertion(:isSubClassOf :FPTAS :PTAS)
-
 ObjectPropertyAssertion(Annotation(:reference "CC97") :isSubClassOf :FPTAS :FPT)
-
 )

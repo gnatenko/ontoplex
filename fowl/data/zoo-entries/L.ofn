@@ -2,17 +2,17 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
   Declaration(NamedIndividual(:FO_dtc))
   Declaration(NamedIndividual(:L))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :L "L: Logarithmic Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :L "The class of decision problems solvable by a Turing machine restricted to use an amount of memory logarithmic in the size of the input, n.  (The input itself is not counted as part of the memory.)\\n\\nL is contained in n|nc1|NC^1 [Bor77], and is contained in generalizations including s|sl, symbols|parityl|⊕L, and Mod_kL.\\n\\nReingold [Rei04] showed that, remarkably, L = {{zcls|s|sl}}.  In other words, undirected graph connectivity is solvable in deterministic logarithmic space.\\n\\nImmerman [Imm83] showed that L is the class FO(dtc) of first-order expressible queries with a deterministic transitive closure.\\n\\nL queries are exactly the one that can be written in a syntactic restriction of  While languages.")
   Declaration(NamedIndividual(:Log))
   Declaration(NamedIndividual(:Mod_kL))
   Declaration(NamedIndividual(:ParityL))
   Declaration(NamedIndividual(:RestrictedWhileLanguages))
   Declaration(NamedIndividual(:SL))
   Declaration(NamedIndividual(:UndirectedGraphConnectivity))
-
   ClassAssertion(:Class :FO_dtc)
   ClassAssertion(:Class :L)
   ClassAssertion(:Bound :Log)
@@ -22,38 +22,30 @@ Ontology(
   ClassAssertion(:Class :RestrictedWhileLanguages)
   ClassAssertion(:Class :SL)
   ClassAssertion(:Problem :UndirectedGraphConnectivity)
-
   AnnotationAssertion(rdfs:label :L "L")
   AnnotationAssertion(rdfs:comment :L "Logarithmic Space")
   AnnotationAssertion(rdfs:comment :L "The class of decision problems solvable by a Turing machine restricted to use an amount of memory logarithmic in the size of the input, n. (The input itself is not counted as part of the memory.)")
-
   ObjectPropertyAssertion(:dSpace :L :Log)
-
   ObjectPropertyAssertion(:isSubClassOf :L <https://ontoplex.org/NC^1>)
   ObjectPropertyAssertion(
     Annotation(:reference  "[Bor77]")
     :isSubClassOf :L <https://ontoplex.org/NC^1>
   )
-
   ObjectPropertyAssertion(:isSubClassOf :L :SL)
   ObjectPropertyAssertion(:isSubClassOf :L :ParityL)
   ObjectPropertyAssertion(:isSubClassOf :L :Mod_kL)
-
   ObjectPropertyAssertion(:isEqualTo :L :SL)
   ObjectPropertyAssertion(Annotation(:reference  "[Rei04]") :isEqualTo :L :SL)
   
   ObjectPropertyAssertion(Annotation(rdfs:comment  "Reingold showed that, remarkably, L = SL.") :isEqualTo :L :SL)
-  
 
   ObjectPropertyAssertion(:isMemberOf :UndirectedGraphConnectivity :L)
   ObjectPropertyAssertion(Annotation(rdfs:comment  "Undirected graph connectivity is solvable in deterministic logarithmic space.") :isMemberOf :UndirectedGraphConnectivity :L)
-  
 
   ObjectPropertyAssertion(:isEqualTo :L :FO_dtc)
   ObjectPropertyAssertion(Annotation(:reference  "[Imm83]") :isEqualTo  :L :FO_dtc)
   
   ObjectPropertyAssertion(Annotation(rdfs:comment  "Immerman showed that L is the class FO(dtc) of first-order expressible queries with a deterministic transitive closure.") :isEqualTo :L :FO_dtc)
-  
 
   ObjectPropertyAssertion(:isEqualTo :L :RestrictedWhileLanguages)
   ObjectPropertyAssertion(Annotation(rdfs:comment  "L queries are exactly the one that can be written in a syntactic restriction of While languages.") :isEqualTo :L :RestrictedWhileLanguages)

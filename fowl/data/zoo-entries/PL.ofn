@@ -3,9 +3,7 @@ Prefix(:= <https://ontoplex.org/>)
 Prefix(rdfs:= <http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:= <https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(xsd:= <http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-    
     
     
     
@@ -13,32 +11,28 @@ Ontology(
     
 
     Declaration(NamedIndividual(:PL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PL "PL: Probabilistic L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL "Has the same relation to L that PP has to P.\\n\\nContains BPL and contained in DET [Coo85].\\n\\nPL^PL = PL (see [HO02]).")
     Declaration(NamedIndividual(:L))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:PP))
     Declaration(NamedIndividual(:BPL))
     Declaration(NamedIndividual(:DET))
-
     ClassAssertion(:Class :PL)
     AnnotationAssertion(rdfs:label :PL "Probabilistic L")
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :PL "PL: Probabilistic L")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL "Has the same relation to L that PP has to P.
-Contains BPL and contained in DET [Coo85].
-PL^PL = PL (see [HO02]).")
+    
 
     ClassAssertion(:Class :L)
     ClassAssertion(:Class :P)
     ClassAssertion(:Class :PP)
     ClassAssertion(:Class :BPL)
     ClassAssertion(:Class :DET)
-
     # "Has the same relation to L that PP has to P."
     # This is interpreted as PL being an unbounded-error probabilistic version of L.
     # The new property :extendsByUnboundedProbability is created to capture this analogy.
     ObjectPropertyAssertion(
         :extendsByUnboundedProbability :PL :L
     )
-
     # "Contains BPL and contained in DET [Coo85]."
     ObjectPropertyAssertion(
         Annotation(:reference "Coo85")
@@ -48,7 +42,6 @@ PL^PL = PL (see [HO02]).")
         Annotation(:reference "Coo85")
         :isSubClassOf :PL :DET
     )
-
     # "PL[power]PL = PL (see [HO02])."
     # This is a statement about the class PL being closed under PL oracles.
     # This is a universally quantified statement, not directly expressible in OWL DL.

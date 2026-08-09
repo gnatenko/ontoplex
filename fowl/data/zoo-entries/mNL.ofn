@@ -2,9 +2,7 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:NL))
 Declaration(NamedIndividual(:_fact_mNL_neq_mcoNL))
@@ -12,13 +10,13 @@ Declaration(NamedIndividual(:coNL))
 Declaration(NamedIndividual(:mNC_1))
 Declaration(NamedIndividual(:mL))
 Declaration(NamedIndividual(:mNL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :mNL "mNL: Monotone NL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :mNL "See mP for the definition of a monotone nondeterministic Turing machine, due to [GS90].\\n\\nmNL is the class of decision problems solvable by a monotone nondeterministic log-space Turing machine.\\n\\nmNL does not equal mcoNL [GS90], in contrast to the case for NL and coNL.\\n\\nAlso, mNL strictly contains mNC^1 [KW88].\\n\\nSee also: mL.")
 Declaration(NamedIndividual(:mP))
 Declaration(NamedIndividual(:mcoNL))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Bound :Log)
 ClassAssertion(:Class :NL)
 ClassAssertion(:Class :coNL)
@@ -28,35 +26,24 @@ ClassAssertion(:Class :mNL)
 ClassAssertion(:Class :mP)
 ClassAssertion(:Class :mcoNL)
 ClassAssertion(:AbstractEntity :_fact_mNL_neq_mcoNL)
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:comment :_fact_mNL_neq_mcoNL "Represents the fact that mNL is not equal to mcoNL, which is not directly expressible in OWL. The fact is from [GS90].")
 AnnotationAssertion(:reference :_fact_mNL_neq_mcoNL "GS90")
-
-
 AnnotationAssertion(rdfs:comment :mNC_1 "Represents the class mNC[power]1.")
 AnnotationAssertion(rdfs:comment :mL "Represents the class mL, the monotone deterministic log-space class. Mentioned in 'See also: mL'.")
 AnnotationAssertion(Annotation(:reference "GS90") rdfs:comment :mNL "The class of decision problems solvable by a monotone nondeterministic log-space Turing machine. See mP for the definition of a monotone nondeterministic Turing machine, due to [GS90].")
 AnnotationAssertion(rdfs:comment :NL "The class NL, included for context as the text contrasts mNL != mcoNL with NL = coNL (the Immerman-Szelepcsényi theorem).")
-
 ############################
 #   Object Property Assertions
 ############################
-
 ObjectPropertyAssertion(:isEqualTo :NL :coNL)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNL :NL)
-
 ObjectPropertyAssertion(Annotation(:reference "KW88") :isStrictSubClassOf :mNC_1 :mNL)
-
 # Implied by the name 'monotone NL' and the cross-reference 'See also: mL'.
 ObjectPropertyAssertion(:extendsByNondeterminism :mNL :mL)
-
 # Definition of mNL as nondeterministic log-space (with the monotone constraint captured in the comment).
 ObjectPropertyAssertion(:nSpace :mNL :Log)
-
 ObjectPropertyAssertion(:isClassOfComplementsFor :mcoNL :mNL)
-
 )

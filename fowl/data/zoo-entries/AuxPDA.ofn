@@ -4,16 +4,14 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
     Declaration(NamedIndividual(:AuxPDA))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AuxPDA "AuxPDA: Auxiliary Pushdown Automata")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AuxPDA "Equivalent to NAuxPDA^p without the running-time restriction.\\n\\nEquals P [Coo71b].")
     Declaration(NamedIndividual(:P))
-
     ClassAssertion(:Class :AuxPDA)
     AnnotationAssertion(rdfs:label :AuxPDA "Auxiliary Pushdown Automata")
     AnnotationAssertion(rdfs:comment :AuxPDA "Equivalent to NAuxPDA[power]p without the running-time restriction.")
-
     ClassAssertion(:Class :P)
-
     ObjectPropertyAssertion(Annotation(:reference "[Coo71b]") :isEqualTo :AuxPDA :P)
 )

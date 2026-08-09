@@ -3,28 +3,22 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
     #################################################################
     # Declaration of new properties needed for this formalization
     #################################################################
-    
     
     
 
     #################################################################
     # Axioms for new properties
     #################################################################
-
-    
     
     
     
     
     
 
-    
     
     
     
@@ -34,17 +28,16 @@ Ontology(
     #################################################################
     # Declarations of individuals
     #################################################################
-
     Declaration(NamedIndividual(:VQP_k))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :VQP_k "VQP_k: Valiant QP Over Field k")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :VQP_k "Has the same relation to VP_k as QP does to P.\\n\\nOriginated in [Val79b].\\n\\nThe determinant of an n-by-n matrix of indeterminates is VQP_k-complete under a type of reduction called qp-projections (see [Bur00] for example).  It is an open problem whether the determinant is VP_k-complete.")
     Declaration(NamedIndividual(:VP_k))
     Declaration(NamedIndividual(:QP))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:Det))
-
     #################################################################
     # Class assertions for individuals
     #################################################################
-
     ClassAssertion(:Class :VQP_k)
     ClassAssertion(:Class :VP_k)
     ClassAssertion(:Class :QP)
@@ -57,11 +50,9 @@ Ontology(
     
     AnnotationAssertion(rdfs:label :VQP_k "Valiant QP Over Field k")
     AnnotationAssertion(rdfs:label :Det "determinant of an n-by-n matrix of indeterminates")
-
     #################################################################
     # Formalization of the text
     #################################################################
-
     # Fact: "Has the same relation to VP_k as QP does to P."
     # This is formalized by introducing :isQuasiPolyVersionOf and applying it to both pairs.
     ObjectPropertyAssertion(:isQuasiPolyVersionOf :QP :P)
@@ -71,13 +62,11 @@ Ontology(
     
     # Fact: "Originated in [Val79b]."
     AnnotationAssertion(:reference :VQP_k "Val79b")
-
     # Fact: "The determinant of an n-by-n matrix of indeterminates is VQP_k-complete 
     # under a type of reduction called qp-projections (see [Bur00] for example)."
     # Completeness is membership + hardness.
     ObjectPropertyAssertion(Annotation(:reference "Bur00") :isMemberOf :Det :VQP_k)
     ObjectPropertyAssertion(Annotation(:reference "Bur00") :isHardFor_wrtQpProjections :Det :VQP_k)
-
     # Fact: "It is an open problem whether the determinant is VP_k-complete."
     # Membership of determinant in VP_k is a known result. The hardness part is the open question.
     ObjectPropertyAssertion(:isMemberOf :Det :VP_k)

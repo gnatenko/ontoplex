@@ -3,42 +3,36 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
     Declaration(NamedIndividual(:UP_cc))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :UP_cc "UP^cc: Communication Complexity UP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :UP_cc "Similar to NP^cc except that the protocol is restricted to have exactly one accepting computation on each yes-input.\\n\\nThe complexity measure corresponding to UP^cc is equivalent to the log of the number of rectangles needed to partition the set of 1-entries of the communication matrix.\\n\\nIntroduced in [Yan91], where it was shown that for total functions:\\n\\n P^cc=UP^cc.\\n The \"Clique vs. Independent Set problem\" CIS_G on a graph G (Alice gets a clique, Bob gets an independent set: do they intersect?) is \"complete\" for UP^cc in the sense that every f, say with UP^cc(f)=c, reduces to CIS_G for some G on 2^c many nodes.\\n\\nThe quadratic overhead in simulating UP^cc with P^cc, or equivalently the O(log^2(n)) protocol for CIS_G, is known to be essentially optimal [GPW15].")
     ClassAssertion(:Class :UP_cc)
     AnnotationAssertion(:reference :UP_cc "Yan91")
     AnnotationAssertion(rdfs:label :UP_cc "UP[power]cc")
     AnnotationAssertion(rdfs:comment :UP_cc "Communication Complexity UP. Similar to NP[power]cc except that the protocol is restricted to have exactly one accepting computation on each yes-input. The complexity measure corresponding to UP[power]cc is equivalent to the log of the number of rectangles needed to partition the set of 1-entries of the communication matrix.")
-
     Declaration(NamedIndividual(:NP_cc))
     ClassAssertion(:Class :NP_cc)
     AnnotationAssertion(rdfs:label :NP_cc "NP[power]cc")
-
     ObjectPropertyAssertion(:isSubClassOf :UP_cc :NP_cc)
-
     Declaration(NamedIndividual(:P_cc))
     ClassAssertion(:Class :P_cc)
     AnnotationAssertion(rdfs:label :P_cc "P[power]cc")
-
     ObjectPropertyAssertion(
         Annotation(:comment "This equality holds for total functions. The quadratic overhead in simulating UP[power]cc with P[power]cc is known to be essentially optimal.")
         Annotation(:reference "Yan91")
         Annotation(:reference "GPW15")
         :isEqualTo :P_cc :UP_cc
     )
-
     Declaration(NamedIndividual(:CIS_G))
     ClassAssertion(:Problem :CIS_G)
     AnnotationAssertion(rdfs:label :CIS_G "CIS_G")
     AnnotationAssertion(rdfs:comment :CIS_G "The Clique vs. Independent Set problem on a graph G (Alice gets a clique, Bob gets an independent set: do they intersect?).")
-
     ObjectPropertyAssertion(
         Annotation(:comment "CIS_G is complete for UP[power]cc in the sense that every problem f, say with UP[power]cc(f)=c, reduces to CIS_G for some G on 2[power]c many nodes. The O(log[power]2(n)) protocol for CIS_G that follows from this is known to be essentially optimal.")
         Annotation(:reference "Yan91")
         Annotation(:reference "GPW15")
         :isHardFor :CIS_G :UP_cc
     )
-
     ObjectPropertyAssertion(:isMemberOf :CIS_G :UP_cc)
 )

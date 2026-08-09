@@ -3,61 +3,45 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:CH))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :CH "CH: Counting Hierarchy")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CH "The union of the C_kP's over all constant k.\\n\\nContained in PSPACE. \\n\\nStrictly contains DLOGTIME-uniform TC^0 [CMTV98].\\n\\nIt is an open problem whether there exists an oracle relative to which CH is infinite, or even unequal to PSPACE.  This is closely related to the problem of whether TC^0 = NC^1, since a padding argument shows that TC^0 = NC^1 implies CH = {{zcls|p|pspace}}.")
 Declaration(NamedIndividual(:_ch))
 Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:DLOGTIME-uniform_TC0))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :CH)
 ClassAssertion(:Hierarchy :_ch)
 ClassAssertion(:Class :PSPACE)
 ClassAssertion(:Class :DLOGTIME-uniform_TC0)
 ClassAssertion(:Class <https://ontoplex.org/TC^0>)
 ClassAssertion(:Class <https://ontoplex.org/NC^1>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # The union of the C_kP's over all constant k.
 # This hierarchy of classes is represented by the abstract individual :_ch.
 ObjectPropertyAssertion(:isUnionOf :CH :_ch)
-
 # Contained in PSPACE.
 ObjectPropertyAssertion(:isSubClassOf :CH :PSPACE)
-
 # Strictly contains DLOGTIME-uniform TC^0 [CMTV98].
 ObjectPropertyAssertion(
     Annotation(:reference "CMTV98")
     :isStrictSubClassOf :DLOGTIME-uniform_TC0 :CH
 )
-
-
 ############################
 #   Annotations
 ############################
-
 # It is an open problem whether there exists an oracle relative to which CH is infinite...
 # The TPTP role 'question' indicates that this is an open problem.
 # The invented predicate is_infinite_rel(H, O) means that the hierarchy H is infinite (has infinitely many distinct levels) relative to oracle O.
-
-
 # ...or even unequal to PSPACE.
 # The TPTP role 'question' indicates that this is an open problem.
 # The invented predicate isEqualTo_rel(C1, C2, O) means that class C1 is equal to class C2 relative to oracle O.
-
-
 # This is closely related to the problem of whether TC^0 = NC^1, since a padding argument shows that TC^0 = NC^1 implies CH = PSPACE.
 # The TPTP role 'axiom' indicates this implication is a known fact.
 # The invented predicate isEqualTo(C1, C2) corresponds to the object property :isEqualTo.
-
-
 )

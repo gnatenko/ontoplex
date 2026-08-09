@@ -2,30 +2,20 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
 Declaration(NamedIndividual(:PIO))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PIO "PIO: Polynomial Input Output")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PIO "The class of function problems, f:{0,1}^n->{0,1}^m, such that f(x) is computable in time polynomial in n and m.  Allows us to discuss whether a function is \"efficiently computable\" or not, even if the output is too long to write down in polynomial time.\\n\\nDefined in [Yan81].\\n\\nStrictly contains PINC.")
 ClassAssertion(:Class :PIO)
 AnnotationAssertion(rdfs:label :PIO "Polynomial Input Output")
 AnnotationAssertion(rdfs:comment :PIO "The class of function problems, f:{0,1}[power]n->{0,1}[power]m, such that f(x) is computable in time polynomial in n and m. Allows us to discuss whether a function is 'efficiently computable' or not, even if the output is too long to write down in polynomial time.")
-
 Declaration(NamedIndividual(:PINC))
 ClassAssertion(:Class :PINC)
-
 Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
-
-
 ObjectPropertyAssertion(
     Annotation(:reference "Yan81")
     :dTimeInOut :PIO :Poly
 )
-
 ObjectPropertyAssertion(:isStrictSubClassOf :PINC :PIO)
-
 )

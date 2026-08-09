@@ -4,105 +4,73 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
-
 Ontology(
-
 #################################################################
 #    Individuals
 #################################################################
-
 # Individuals required for context
-
 Declaration(NamedIndividual(:NP))
 ClassAssertion(:Class :NP)
-
 Declaration(NamedIndividual(:coNP))
 ClassAssertion(:Class :coNP)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
-
 Declaration(NamedIndividual(:_ph))
 ClassAssertion(:Hierarchy :_ph)
 AnnotationAssertion(rdfs:comment :_ph "The polynomial hierarchy.")
-
 Declaration(NamedIndividual(:_ph_level_1))
 ClassAssertion(:LevelOfHierarchy :_ph_level_1)
 ObjectPropertyAssertion(:isLevelOf :_ph_level_1 :_ph)
-
 Declaration(NamedIndividual(:_ph_level_2))
 ClassAssertion(:LevelOfHierarchy :_ph_level_2)
 ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
 ObjectPropertyAssertion(:isNextLevel :_ph_level_2 :_ph_level_1)
-
 Declaration(NamedIndividual(<https://ontoplex.org/Sigma_1^p>))
 ClassAssertion(:Class <https://ontoplex.org/Sigma_1^p>)
 ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_1^p> :_ph)
 ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_1^p> :_ph_level_1)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Sigma_1^p> :NP)
-
 Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2^p>))
 ClassAssertion(:Class <https://ontoplex.org/Sigma_2^p>)
 ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_2^p> :_ph)
 ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_2^p> :_ph_level_2)
-
 Declaration(NamedIndividual(:_hkp))
 ClassAssertion(:Hierarchy :_hkp)
 AnnotationAssertion(rdfs:comment :_hkp "Represents the High Hierarchy in NP (H_kP), mentioned in the 'See also' section of the source text for L_kP.")
-
 Declaration(NamedIndividual(:NP_cap_coNP))
 ClassAssertion(:Class :NP_cap_coNP)
 AnnotationAssertion(rdfs:comment :NP_cap_coNP "The class of problems that are members of both NP and coNP.")
-
-
-
 # Hierarchy L_kP (Low Hierarchy In NP)
 Declaration(NamedIndividual(:_lkp))
-ClassAssertion(:Hierarchy :_lkp)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :_lkp "L_kP: Low Hierarchy In NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :_lkp "The class of problems A such that [Sigma]_kP^A = [Sigma]_kP; that is, adding A as an oracle does not increase the power of the k^th level of the polynomial hierarchy.\\nL_1P = NP ∩ coNP.\\nFor all k, L_k is contained in L_k+1 and in NP.\\nDefined in [Sch83].\\nSee also H_kP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :_lkp "The class of problems A such that Σ_kP^A = Σ_kP; that is, adding A as an oracle does not increase the power of the k^th level of the polynomial hierarchy.\\n\\nL_1P = NP ∩ coNP.\\n\\nFor all k, L_k is contained in L_k+1 and in NP.\\n\\nDefined in [Sch83].\\n\\nSee also H_kP.")
+ClassAssertion(:Hierarchy :_lkp)
 AnnotationAssertion(rdfs:comment :_lkp "Represents the Low Hierarchy in NP (L_kP). A class L_kP is the set of oracles A such that adding A as an oracle does not increase the power of the k[power]th level of the polynomial hierarchy (i.e., Sigma_k[power]P[power]A = Sigma_k[power]P).")
 AnnotationAssertion(:reference :_lkp "Sch83")
 AnnotationAssertion(rdfs:seeAlso :_lkp :_hkp)
-
-
-
-
 # Level 1 of the L_kP hierarchy
 Declaration(NamedIndividual(:_lkp_level_1))
 ClassAssertion(:LevelOfHierarchy :_lkp_level_1)
 ObjectPropertyAssertion(:isLevelOf :_lkp_level_1 :_lkp)
-
 Declaration(NamedIndividual(:L_1P))
 ClassAssertion(:Class :L_1P)
 ObjectPropertyAssertion(:isFromHierarchy :L_1P :_lkp)
 ObjectPropertyAssertion(:isOnLevel :L_1P :_lkp_level_1)
 AnnotationAssertion(rdfs:comment :L_1P "The first level of the low hierarchy. It is the class of problems A such that Sigma_1[power]P[power]A = Sigma_1[power]P.")
 AnnotationAssertion(:reference :L_1P "Sch83")
-
-
-
 # Level 2 of the L_kP hierarchy
 Declaration(NamedIndividual(:_lkp_level_2))
 ClassAssertion(:LevelOfHierarchy :_lkp_level_2)
 ObjectPropertyAssertion(:isLevelOf :_lkp_level_2 :_lkp)
-
 Declaration(NamedIndividual(:L_2P))
 ClassAssertion(:Class :L_2P)
 ObjectPropertyAssertion(:isFromHierarchy :L_2P :_lkp)
 ObjectPropertyAssertion(:isOnLevel :L_2P :_lkp_level_2)
 AnnotationAssertion(rdfs:comment :L_2P "The second level of the low hierarchy. It is the class of problems A such that Sigma_2[power]P[power]A = Sigma_2[power]P.")
 AnnotationAssertion(:reference :L_2P "Sch83")
-
-
-
 # Hierarchy structure and properties
 ObjectPropertyAssertion(:isNextLevel :_lkp_level_2 :_lkp_level_1)
-
 ObjectPropertyAssertion(Annotation(:reference "Sch83") :isEqualTo :L_1P :NP_cap_coNP)
-
 ObjectPropertyAssertion(Annotation(:reference "Sch83") :isSubClassOf :L_1P :L_2P)
-
 ObjectPropertyAssertion(Annotation(:reference "Sch83") :isSubClassOf :L_1P :NP)
-
 ObjectPropertyAssertion(Annotation(:reference "Sch83") :isSubClassOf :L_2P :NP)
-
 )

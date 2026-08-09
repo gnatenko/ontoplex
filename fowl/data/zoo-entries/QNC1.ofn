@@ -3,20 +3,16 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
-
 Ontology(
     
     
     
     Declaration(NamedIndividual(:Log))
     Declaration(NamedIndividual(:PolyLog))
-    
 
     ############################
     #   Property Declarations
     ############################
-
-    
     
     
     
@@ -24,37 +20,28 @@ Ontology(
     ############################
     #   Class and Individual Assertions
     ############################
-
     ClassAssertion(:Class <https://ontoplex.org/QNC^1>)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QNC^1> "QNC^1: Quantum NC^1")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC^1> "Same as QNC, but logarithmic depth instead of polylogarithmic depth.\\n\\nAt one point, this wiki incorrectly said that it was QNC but with exact answers instead of bounded error; this was probably someone's confusion with classes like QCMA_1 vs QCMA and QMA_1 vs QMA. In theory this could be QNC_1, but such a class does not seem to appear in the literature (yet)!\\n\\nIn contrast to NC^1, it is not clear how to simulate QNC^1 on a quantum computer in which one qubit is initialized to a pure state, and the remaining qubits are in the maximally mixed state [ASV00].\\n\\nSee also [MN02].")
     ClassAssertion(:Class :QNC)
     ClassAssertion(:Class <https://ontoplex.org/NC^1>)
     ClassAssertion(:Bound :Log)
     ClassAssertion(:Bound :PolyLog)
-
     ############################
     #   Object Property Assertions
     ############################
-
     # Definition of QNC[power]1: Quantum NC with logarithmic depth.
     ObjectPropertyAssertion(:qDepth <https://ontoplex.org/QNC^1> :Log)
-
     # Implied definition of QNC from the text: Quantum NC with polylogarithmic depth.
     ObjectPropertyAssertion(:qDepth :QNC :PolyLog)
-
     ############################
     #   Annotations
     ############################
-
-    
     
 
     AnnotationAssertion(rdfs:comment :QNC "The definition of QNC with polylogarithmic depth is inferred from the text's description of QNC[power]1 as having logarithmic depth 'instead of' polylogarithmic.")
 
-    
 
-    
-
-    
 
     
 )

@@ -2,22 +2,16 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:MP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :MP "MP: Middle-Bit P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MP "The class of decision problems such that for some #P function f, the answer on input x is 'yes' if and only if the middle bit of f(x) is 1.\\n\\nDefined in [GKR+95].\\n\\nContains AmpMP and ModPH.\\n\\nMP with ModP oracle equals MP with #P oracle [KT96].")
 Declaration(NamedIndividual(:AmpMP))
 Declaration(NamedIndividual(:ModPH))
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
@@ -25,20 +19,13 @@ Declaration(NamedIndividual(:ModP_oracle))
 Declaration(NamedIndividual(<https://ontoplex.org/#P_oracle>))
 Declaration(NamedIndividual(<https://ontoplex.org/_MP^ModP_oracle>))
 Declaration(NamedIndividual(<https://ontoplex.org/_MP^#P_oracle>))
-
 ############################
 #   Annotations
 ############################
-
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :MP "MP: Middle-Bit P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MP "The class of decision problems such that for some sharpP function f, the answer on input x is 'yes' if and only if the middle bit of f(x) is 1.")
 AnnotationAssertion(:reference :MP "GKR+95")
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :MP)
 ClassAssertion(:Class :AmpMP)
 ClassAssertion(:Class :ModPH)
@@ -47,25 +34,18 @@ ClassAssertion(:Oracle :ModP_oracle)
 ClassAssertion(:Oracle <https://ontoplex.org/#P_oracle>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/_MP^ModP_oracle>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/_MP^#P_oracle>)
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Definition of MP
 ObjectPropertyAssertion(:isMiddleBitVersionOf :MP <https://ontoplex.org/#P>)
-
 # MP contains AmpMP and ModPH.
 ObjectPropertyAssertion(:isSubClassOf :AmpMP :MP)
 ObjectPropertyAssertion(:isSubClassOf :ModPH :MP)
-
 # MP with ModP oracle equals MP with #P oracle [KT96].
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_MP^ModP_oracle> :MP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_MP^ModP_oracle> :ModP_oracle)
-
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_MP^#P_oracle> :MP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_MP^#P_oracle> <https://ontoplex.org/#P_oracle>)
-
 ObjectPropertyAssertion(Annotation(:reference "KT96") :isEqualTo <https://ontoplex.org/_MP^ModP_oracle> <https://ontoplex.org/_MP^#P_oracle>)
-
 )

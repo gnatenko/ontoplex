@@ -2,32 +2,20 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
-
-
-
-
 Declaration(NamedIndividual(:P-OBDD))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :P-OBDD "P-OBDD: Polynomial-Size Ordered Binary Decision Diagram")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :P-OBDD "An ordered binary decision diagram (OBDD) is a branching program (see k-PBP), with the additional constraint that if x_i is queried before x_j on any path, then i<j.\\n\\nThen P-OBDD is the class of decision problems solvable by polynomial-size OBDD's.\\n\\nContained in PBP, as well as BPP-OBDD.")
 ClassAssertion(:Class :P-OBDD)
 AnnotationAssertion(rdfs:label :P-OBDD "P-OBDD")
 AnnotationAssertion(rdfs:comment :P-OBDD "The class of decision problems solvable by polynomial-size ordered binary decision diagrams (OBDDs). An OBDD is a branching program with the additional constraint that if x_i is queried before x_j on any path, then i<j.")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :P-OBDD "P-OBDD: Polynomial-Size Ordered Binary Decision Diagram")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :P-OBDD "An ordered binary decision diagram (OBDD) is a branching program (see k-PBP), with the additional constraint that if x_i is queried before x_j on any path, then i<j.\\nThen P-OBDD is the class of decision problems solvable by polynomial-size OBDD's.\\nContained in PBP, as well as BPP-OBDD.")
-
 Declaration(NamedIndividual(:PBP))
 ClassAssertion(:Class :PBP)
-
 Declaration(NamedIndividual(:BPP-OBDD))
 ClassAssertion(:Class :BPP-OBDD)
-
 Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
-
-
 ObjectPropertyAssertion(:hasOBDDSize :P-OBDD :Poly)
 ObjectPropertyAssertion(:isSubClassOf :P-OBDD :PBP)
 ObjectPropertyAssertion(:isSubClassOf :P-OBDD :BPP-OBDD)
-
 )

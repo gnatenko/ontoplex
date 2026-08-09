@@ -2,16 +2,16 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:ZPL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ZPL "ZP•L: Zero-Error Probabilistic L with Two Way Access to Randomness")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPL "Has the same relationship to BP•L as ZPP has to BPP. More specifically, the set of languages with a log space, polynomial time Turing machine using a read only randomness tape such that on input x:\\n\\n1. With high probability over the random bits used in the randomness tape will the machine correctly output whether x is in the language.\\n\\n2. The machine will either wither correctly output whether x is in the language, or output 'unknown'.\\n\\nContains BPL [Nis93].\\n\\nContained in RNC since L is contained in NC and zero sided error is weaker than one sided error.\\n\\nContained in BP•L.")
     Declaration(NamedIndividual(:BPL))
     Declaration(NamedIndividual(:ZPP))
     Declaration(NamedIndividual(:BPP))
     Declaration(NamedIndividual(:RNC))
     Declaration(NamedIndividual(:L))
     Declaration(NamedIndividual(:NC))
-
     ClassAssertion(:Class :ZPL)
     ClassAssertion(:Class :BPL)
     ClassAssertion(:Class :ZPP)
@@ -19,26 +19,21 @@ Ontology(
     ClassAssertion(:Class :RNC)
     ClassAssertion(:Class :L)
     ClassAssertion(:Class :NC)
-
     AnnotationAssertion(rdfs:label :ZPL "ZP•L")
     AnnotationAssertion(rdfs:comment :ZPL "Zero-Error Probabilistic L with Two Way Access to Randomness")
     AnnotationAssertion(:comment :ZPL "Has the same relationship to BP•L as ZPP has to BPP.")
     AnnotationAssertion(:comment :ZPL "The definition of ZP•L is the set of languages with a log space, polynomial time Turing machine using a read only randomness tape such that on input x: 1. With high probability over the random bits used in the randomness tape will the machine correctly output whether x is in the language. 2. The machine will either correctly output whether x is in the language, or output 'unknown'.")
-
     AnnotationAssertion(rdfs:label :BPL "BP•L")
-
     # Contains BPL [Nis93].
     ObjectPropertyAssertion(
         Annotation(:reference "[Nis93]")
         :isSubClassOf :BPL :ZPL
     )
-
     # Contained in RNC since L is contained in NC and zero sided error is weaker than one sided error.
     ObjectPropertyAssertion(
         Annotation(:comment "The provided justification is that L is contained in NC and zero sided error is weaker than one sided error.")
         :isSubClassOf :ZPL :RNC
     )
-
     # Contained in BP•L.
     ObjectPropertyAssertion(
         :isSubClassOf :ZPL :BPL

@@ -7,83 +7,58 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(zoo:=<https://ontoplex.org/zoo/>)
-
 Ontology(
-
 ############################
 #   Annotation Properties
 ############################
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 # Class: XNL
-
 Declaration(NamedIndividual(:XNL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :XNL "XNL: Fixed-Parameter Nondeterministic Logspace for Each Parameter")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNL "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)), by a nondeterministic Turing machine, for some function f.  The algorithm used may depend on k.\\n\\nAnalogous to XP, as NL is to P. Nondeterministic version of XL.\\n\\nA natural XNL complete problem is p-MNFA-ACCEPTANCE: Given a finite two-way nondeterministic automation A with k heads, and given a string x, does A accept x?")
 ClassAssertion(:Class :XNL)
 AnnotationAssertion(rdfs:label :XNL "XNL")
 AnnotationAssertion(rdfs:comment :XNL "Analogous to XP, as NL is to P.")
-AnnotationAssertion(zoo:head :XNL "XNL: Fixed-Parameter Nondeterministic Logspace for Each Parameter")
-AnnotationAssertion(zoo:body :XNL "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)), by a nondeterministic Turing machine, for some function f.  The algorithm used may depend on k.[bslash]nAnalogous to XP, as NL is to P. Nondeterministic version of XL.[bslash]nA natural XNL complete problem is p-MNFA-ACCEPTANCE: Given a finite two-way nondeterministic automation A with k heads, and given a string x, does A accept x?")
-
 # Class: XL (the deterministic counterpart)
-
 Declaration(NamedIndividual(:XL))
 ClassAssertion(:Class :XL)
 AnnotationAssertion(rdfs:label :XL "XL")
 AnnotationAssertion(rdfs:comment :XL "The deterministic version of XNL, Fixed-Parameter Deterministic Logspace.")
-
 # Problem: p-MNFA-ACCEPTANCE
-
 Declaration(NamedIndividual(:p-MNFA-ACCEPTANCE))
 ClassAssertion(:Problem :p-MNFA-ACCEPTANCE)
 AnnotationAssertion(rdfs:label :p-MNFA-ACCEPTANCE "p-MNFA-ACCEPTANCE")
 AnnotationAssertion(rdfs:comment :p-MNFA-ACCEPTANCE "Given a finite two-way nondeterministic automation A with k heads, and given a string x, does A accept x?")
-
 # Bound: f(k)log(n)
-
 Declaration(NamedIndividual(:FkLog))
 ClassAssertion(:Bound :FkLog)
 AnnotationAssertion(rdfs:label :FkLog "f(k)log(n)")
 AnnotationAssertion(rdfs:comment :FkLog "The class of functions f(k) * log(n), for some computable function f, used to define parameterized logspace classes.")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Definition of XNL and its relation to XL
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "XNL is the nondeterministic version of XL.")
   :extendsByNondeterminism :XNL :XL
 )
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "Defines XNL as the class of problems solvable in f(k)log(n) space on a nondeterministic Turing machine.")
   :nSpace :XNL :FkLog
 )
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "Defines XL as the deterministic counterpart of XNL.")
   :dSpace :XL :FkLog
 )
-
 # p-MNFA-ACCEPTANCE is XNL-complete
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "A natural XNL complete problem is p-MNFA-ACCEPTANCE.")
   :isHardFor :p-MNFA-ACCEPTANCE :XNL
 )
-
 ObjectPropertyAssertion(
   Annotation(rdfs:comment "A problem that is complete for a class is also a member of that class.")
   :isMemberOf :p-MNFA-ACCEPTANCE :XNL
 )
-
 )

@@ -2,88 +2,56 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
 # Object Property: :isAlternatingVersionOf (:isAlternatingVersionOf)
 # This property is introduced to capture the 'A' in class names like AW[P] or APT,
 # based on the name "Alternating W[P]" given in the text.
-
-
-
-
-
-
-
-
 # Object Property: :isCircuitVersionOf (:isCircuitVersionOf)
 # This property is introduced to capture the relationship between classes
 # defined via circuits versus those defined via formulas (e.g., W[P] vs W[SAT]),
 # based on the text "Same as AW[SAT] but with 'circuit' instead of 'formula'".
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 # Individual: :AW[P] (:AW[P])
 Declaration(NamedIndividual(<https://ontoplex.org/AW[P]>))
-AnnotationAssertion(rdfs:label <https://ontoplex.org/AW[P]> "Alternating W[P]")
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AW[P]> "AW[P]: Alternating W[P]")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW[P]> "Same as AW[SAT] but with 'circuit' instead of 'formula.'\\nHas the same relation to AW[SAT] as W[P] has to W[SAT].\\nDefined in [DF99].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW[P]> "Same as AW[SAT] but with 'circuit' instead of 'formula.'\\n\\nHas the same relation to AW[SAT] as W[P] has to W[SAT].\\n\\nDefined in [DF99].")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AW[P]> "Alternating W[P]")
 AnnotationAssertion(:reference <https://ontoplex.org/AW[P]> "DF99")
 ClassAssertion(:Class <https://ontoplex.org/AW[P]>)
-
 # Individual: :AW[SAT] (:AW[SAT])
 Declaration(NamedIndividual(<https://ontoplex.org/AW[SAT]>))
 ClassAssertion(:Class <https://ontoplex.org/AW[SAT]>)
-
 # Individual: :W[P] (:W[P])
 Declaration(NamedIndividual(<https://ontoplex.org/W[P]>))
 ClassAssertion(:Class <https://ontoplex.org/W[P]>)
-
 # Individual: :W[SAT] (:W[SAT])
 Declaration(NamedIndividual(<https://ontoplex.org/W[SAT]>))
 ClassAssertion(:Class <https://ontoplex.org/W[SAT]>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # The text states that AW[P] is defined in [DF99] and that it relates to AW[SAT]
 # in the same way W[P] relates to W[SAT]. This is interpreted as the following
 # set of relationships, forming a commutative square.
-
 # From "Same as AW[SAT] but with 'circuit' instead of 'formula.'".
 ObjectPropertyAssertion(
     Annotation(:reference "DF99")
     :isCircuitVersionOf <https://ontoplex.org/AW[P]> <https://ontoplex.org/AW[SAT]>
 )
-
 # Implied by the name "Alternating W[P]" from the text.
 ObjectPropertyAssertion(
     Annotation(:reference "DF99")
     :isAlternatingVersionOf <https://ontoplex.org/AW[P]> <https://ontoplex.org/W[P]>
 )
-
 # The following assertions represent the background knowledge assumed by the text
 # to establish the analogy.
 # From "as W[P] has to W[SAT]".
 ObjectPropertyAssertion(:isCircuitVersionOf <https://ontoplex.org/W[P]> <https://ontoplex.org/W[SAT]>)
-
 # Implied background knowledge on AW[SAT].
 ObjectPropertyAssertion(:isAlternatingVersionOf <https://ontoplex.org/AW[SAT]> <https://ontoplex.org/W[SAT]>)
-
 )

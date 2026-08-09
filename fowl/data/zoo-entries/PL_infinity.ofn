@@ -5,17 +5,15 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:PL_infinity))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PL_infinity "PL_∞: Polynomially-Bounded L_∞^-1 Spectral Norm")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL_infinity "The class of Boolean functions f:{-1,1}^n->{-1,1} such that the maximum of |α|^-1, over all Fourier coefficients α of f, is upper-bounded by a polynomial in n.\\n\\nDefined in [BS90], where it was also shown that PL_∞ contains PT_1 (and this inclusion is strict).")
     Declaration(NamedIndividual(:PT_1))
-
     ############################
     #   Individual Axioms
     ############################
-
     # Individual: :PL_infinity (:PL_infinity)
-
     ClassAssertion(
         Annotation(:reference "[BS90]")
         :Class
@@ -23,16 +21,12 @@ Ontology(
     )
     AnnotationAssertion(rdfs:label :PL_infinity "PL_infinity")
     AnnotationAssertion(rdfs:comment :PL_infinity "Polynomially-Bounded L_[infinity][power]-1 Spectral Norm. The class of Boolean functions f:{-1,1}[power]n->{-1,1} such that the maximum of |[alpha]|[power]-1, over all Fourier coefficients [alpha] of f, is upper-bounded by a polynomial in n.")
-
     # Individual: :PT_1 (:PT_1)
-
     ClassAssertion(:Class :PT_1)
     AnnotationAssertion(rdfs:label :PT_1 "PT_1")
-
     ############################
     #   Property Assertions
     ############################
-
     ObjectPropertyAssertion(
         Annotation(:reference "[BS90]")
         :isStrictSubClassOf :PT_1 :PL_infinity

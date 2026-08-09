@@ -6,40 +6,27 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
 Declaration(NamedIndividual(<https://ontoplex.org/USBP^cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/USBP^cc> "USBP^cc: Unrestricted Communication Analogue of SBP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/USBP^cc> "Syntactically, this has the same relationship to SBP^cc as UPP^cc does to PP^cc; i.e., we only allow private (no public) randomness, and do not charge for α in the cost of a protocol. However, it has been shown that USBP^cc=SBP^cc [GLM+15].")
 ClassAssertion(:Class <https://ontoplex.org/USBP^cc>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/USBP^cc> "Unrestricted Communication Analogue of SBP")
-
 Declaration(NamedIndividual(<https://ontoplex.org/SBP^cc>))
 ClassAssertion(:Class <https://ontoplex.org/SBP^cc>)
-
 Declaration(NamedIndividual(<https://ontoplex.org/UPP^cc>))
 ClassAssertion(:Class <https://ontoplex.org/UPP^cc>)
-
 Declaration(NamedIndividual(<https://ontoplex.org/PP^cc>))
 ClassAssertion(:Class <https://ontoplex.org/PP^cc>)
-
-
 ObjectPropertyAssertion(
     Annotation(:comment "Syntactically, USBP[power]cc has the same relationship to SBP[power]cc as UPP[power]cc does to PP[power]cc; i.e., we only allow private (no public) randomness, and do not charge for [alpha] in the cost of a protocol.")
     :isUnrestrictedCommunicationAnalogueOf <https://ontoplex.org/USBP^cc> <https://ontoplex.org/SBP^cc>
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "GLM+15")
     :isEqualTo <https://ontoplex.org/USBP^cc> <https://ontoplex.org/SBP^cc>
 )
-
 ObjectPropertyAssertion(
     :isUnrestrictedCommunicationAnalogueOf <https://ontoplex.org/UPP^cc> <https://ontoplex.org/PP^cc>
 )
-
 )

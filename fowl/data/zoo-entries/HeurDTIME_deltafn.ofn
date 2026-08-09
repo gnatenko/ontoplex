@@ -3,19 +3,16 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(zoo:=<http://zoology.cs.cas.cz/ontologies/2010/5/ComplexityZoo.owl#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:HeurDTIME_delta_f))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurDTIME_delta_f "HeurDTIME_\\delta(f(n)): Heuristic {{zcls|d|dtime}}")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurDTIME_delta_f "For functions f(n) and \\delta(n), we say that tuple (L,D)\\in\\mathsf{HeurDTIME}_{\\delta}(f(n)), where L is a language and D is a distribution of problem instances, if there exists a heuristic deterministic algorithm A such that for all x in the support of D, A runs in time bounded by f(n) and with failure probability bounded by \\delta(n) {{zcite|BT06}}.")
 Declaration(NamedIndividual(:_f))
 Declaration(NamedIndividual(:_delta))
-
 ClassAssertion(:Bound :_f)
 AnnotationAssertion(rdfs:comment :_f "Represents the time bound function f(n) for the class HeurDTIME_delta(f(n)).")
-
 ClassAssertion(:Bound :_delta)
 AnnotationAssertion(rdfs:comment :_delta "Represents the failure probability function delta(n) for the class HeurDTIME_delta(f(n)).")
-
 ClassAssertion(
     Annotation(:reference "BT06")
     Annotation(<https://ontoplex.org/zoo/head> "HeurDTIME_\\delta(f(n))")
@@ -24,5 +21,4 @@ ClassAssertion(
     
     :Class :HeurDTIME_delta_f
 )
-
 )

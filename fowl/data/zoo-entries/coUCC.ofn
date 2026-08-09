@@ -4,37 +4,30 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
 Declaration(NamedIndividual(:coUCC))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :coUCC "coUCC: Complement of UCC")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :coUCC "[Tor00] showed the following problem complete for coUCC under L reductions:\\n\\nGiven a colored graph G with at most two vertices having any given color, does G have any nontrivial automorphisms?")
 Declaration(NamedIndividual(:NontrivialAutomorphism_ColoredGraph))
 Declaration(NamedIndividual(:UCC))
-
 ############################
 #   Classes
 ############################
-
 ClassAssertion(:Class :coUCC)
 ClassAssertion(:Problem :NontrivialAutomorphism_ColoredGraph)
 ClassAssertion(:Class :UCC)
-
 ############################
 #   Object Properties
 ############################
-
 ObjectPropertyAssertion(:isClassOfComplementsFor :coUCC :UCC)
-
 ObjectPropertyAssertion(Annotation(:reference "Tor00") :isHardFor_wrtLogSpaceReductions :NontrivialAutomorphism_ColoredGraph :coUCC)
 ObjectPropertyAssertion(Annotation(:reference "Tor00") :isMemberOf :NontrivialAutomorphism_ColoredGraph :coUCC)
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:label :coUCC "coUCC")
 AnnotationAssertion(rdfs:comment :coUCC "Complement of UCC")
 AnnotationAssertion(rdfs:label :NontrivialAutomorphism_ColoredGraph "NontrivialAutomorphism_ColoredGraph")
 AnnotationAssertion(rdfs:comment :NontrivialAutomorphism_ColoredGraph "Given a colored graph G with at most two vertices having any given color, does G have any nontrivial automorphisms?")
 AnnotationAssertion(rdfs:label :UCC "UCC")
-
 )

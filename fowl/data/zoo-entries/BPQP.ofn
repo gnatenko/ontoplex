@@ -2,23 +2,20 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:BPQP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPQP "BPQP: Bounded-Error Probabilistic QP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPQP "Equals BPTIME(2^O((log n)^k)); that is, the class of problems solvable in quasipolynomial-time on a bounded-error machine.\\n\\nDefined in [CNS99], where the following was also shown:\\n\\nIf either (1) #P does not have a subexponential-time bounded-error algorithm, or (2) EXP does not have subexponential-size circuits, then the BPQP hierarchy is strict -- that is, for all a < b at least 1, BPTIME(2^(log n)^a) is strictly contained in BPTIME(2^(log n)^b).")
 ClassAssertion(:Class :BPQP)
 AnnotationAssertion(rdfs:comment :BPQP "Bounded-Error Probabilistic Quasipolynomial-Time. Equals BPTIME(2[power]O((log n)[power]k)); that is, the class of problems solvable in quasipolynomial-time on a bounded-error machine.")
-
 Declaration(NamedIndividual(:QuasiPoly))
 ClassAssertion(:Bound :QuasiPoly)
 AnnotationAssertion(rdfs:comment :QuasiPoly "The class of functions 2[power]O((log n)[power]k) for some constant k.")
-
 # Definition of BPQP from [CNS99]
 ObjectPropertyAssertion(
     Annotation(:reference "[CNS99]")
     :bpTime :BPQP :QuasiPoly
 )
-
 Declaration(NamedIndividual(:_bpqp_h))
 # The fact that the BPQP hierarchy is strict is a conditional result from [CNS99].
 # The conclusion (strictness) is stated here, annotated as hypothetical,
@@ -31,48 +28,34 @@ ClassAssertion(
     
     :Hierarchy :_bpqp_h
 )
-
 # BPQP is the union of the classes in the BPQP hierarchy.
 ObjectPropertyAssertion(:isUnionOf :BPQP :_bpqp_h)
-
-
 ############################
 #   Auxiliary Entities for Hypothesis
 ############################
-
 # Class #P
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
 ClassAssertion(:Class <https://ontoplex.org/#P>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/#P> "The class of function problems of counting the number of accepting paths of a nondeterministic Turing machine.")
-
 # Class EXP
 Declaration(NamedIndividual(:EXP))
 ClassAssertion(:Class :EXP)
-
 # Class P
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
-
 # Class P/subexp
 Declaration(NamedIndividual(:P_subexp_advice))
 ClassAssertion(:Class :P_subexp_advice)
 AnnotationAssertion(rdfs:comment :P_subexp_advice "The class P/subexp, i.e., problems solvable in polynomial time with subexponential-size advice strings.")
-
 # Custom property to model subexponential advice, analogous to existing :extendsByAdvice_* properties.
-
-
 ObjectPropertyAssertion(:extendsByAdvice_subexponential :P_subexp_advice :P)
-
 # Class BPSUBEXP = BPTIME(2[power](n[power]epsilon))
 Declaration(NamedIndividual(:BPSUBEXP))
 ClassAssertion(:Class :BPSUBEXP)
 AnnotationAssertion(rdfs:comment :BPSUBEXP "The class of problems solvable by a bounded-error probabilistic Turing machine in sub-exponential time, i.e., BPTIME(2[power](n[power]epsilon)) for some epsilon < 1.")
-
 # Bound class for sub-exponential time
 Declaration(NamedIndividual(:SubExp))
 ClassAssertion(:Bound :SubExp)
 AnnotationAssertion(rdfs:comment :SubExp "The class of functions 2[power](n[power]epsilon) for some epsilon < 1.")
-
 ObjectPropertyAssertion(:bpTime :BPSUBEXP :SubExp)
-
 )

@@ -2,25 +2,18 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Property Declarations
 ############################
-
 # A new property to distinguish quantum advice from classical advice.
-
-
-
-
-
 ############################
 #   Individual Declarations
 ############################
-
 # Class Declarations
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/qpoly>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BQP/qpoly> "BQP/qpoly: BQP With Polynomial-Size Quantum Advice")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BQP/qpoly> "The class of problems solvable by a BQP machine that receives a quantum state ψ_n as advice, which depends only on the input length n.\\n\\nAs with BQP/mpoly, the acceptance probability does not need to be bounded away from 1/2 if the machine is given bad advice. (Thus, we are discussing the class that [NY03] call BQP/*Qpoly.) Indeed, such a condition would make ''quantum'' advice unusable, by a continuity argument.\\n\\nDoes not contain EESPACE [NY03].\\n\\n[AD14] showed that BQP/qpoly = YQP/poly.\\n\\nThere exists an oracle relative to which BQP/qpoly does not contain NP [Aar04b].\\n\\nA ''classical'' oracle separation between BQP/qpoly and BQP/mpoly is presently unknown, but there is a ''quantum'' oracle separation [AK06].  An unrelativized separation is too much to hope for, since it would imply that PP is not contained in P/poly.\\n\\nContains BQP/mpoly.")
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/mpoly>))
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(<https://ontoplex.org/BQP*Qpoly>))
@@ -30,7 +23,6 @@ Declaration(NamedIndividual(:YQP))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:PP))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
-
 # Relativized Class Declarations
 Declaration(NamedIndividual(<https://ontoplex.org/_BQP/qpoly_rel_Aar04b>))
 ClassAssertion(:Class.Relative <https://ontoplex.org/_BQP/qpoly_rel_Aar04b>)
@@ -40,7 +32,6 @@ Declaration(NamedIndividual(<https://ontoplex.org/_BQP/qpoly_rel_AK06>))
 ClassAssertion(:Class.Relative <https://ontoplex.org/_BQP/qpoly_rel_AK06>)
 Declaration(NamedIndividual(<https://ontoplex.org/_BQP/mpoly_rel_AK06>))
 ClassAssertion(:Class.Relative <https://ontoplex.org/_BQP/mpoly_rel_AK06>)
-
 # Oracle Declarations
 Declaration(NamedIndividual(:A_Aar04b))
 ClassAssertion(:Oracle :A_Aar04b)
@@ -49,45 +40,35 @@ Declaration(NamedIndividual(:Q_AK06))
 ClassAssertion(:Oracle :Q_AK06)
 AnnotationAssertion(rdfs:comment :Q_AK06 "An existential quantum oracle that separates BQP/qpoly from BQP/mpoly [AK06].")
 AnnotationAssertion(rdfs:comment :Q_AK06 "An existential quantum oracle that separates BQP/qpoly from BQP/mpoly [AK06]. A ''classical'' oracle separation is presently unknown.")
-
-
 ############################
 #   Axioms
 ############################
-
 # Annotations on the main class :BQP/qpoly
 AnnotationAssertion(rdfs:label <https://ontoplex.org/BQP/qpoly> "BQP With Polynomial-Size Quantum Advice")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP/qpoly> "The class of problems solvable by a BQP machine that receives a quantum state [psi]_n as advice, which depends only on the input length n.")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/BQP*Qpoly> "BQP/*Qpoly")
-
 # Definition of BQP/qpoly as BQP extended by quantum polynomial advice
 ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial <https://ontoplex.org/BQP/qpoly> :BQP)
-
 # Definition of YQP/poly as YQP extended by polynomial advice (inferred from context)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/YQP/poly> :YQP)
-
 # Definition of BQP/mpoly as BQP extended by polynomial advice (inferred from context)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/BQP/mpoly> :BQP)
-
 # BQP/qpoly is also known as BQP/*Qpoly [NY03]
 ObjectPropertyAssertion(
     Annotation(:reference "[NY03]")
     Annotation(:comment "The text states: As with BQP/mpoly, the acceptance probability does not need to be bounded away from 1/2 if the machine is given bad advice. (Thus, we are discussing the class that NY03 call BQP/*Qpoly.) Indeed, such a condition would make ''quantum'' advice unusable, by a continuity argument.")
     :isEqualTo <https://ontoplex.org/BQP/qpoly> <https://ontoplex.org/BQP*Qpoly>
 )
-
 # BQP/qpoly does not contain EESPACE [NY03]
 ObjectPropertyAssertion(
     Annotation(:reference "[NY03]")
     :isNotSubClassOf :EESPACE <https://ontoplex.org/BQP/qpoly>
 )
-
 # BQP/qpoly = YQP/poly [AD14]
 ObjectPropertyAssertion(
     Annotation(:reference "[AD14]")
     :isEqualTo <https://ontoplex.org/BQP/qpoly> <https://ontoplex.org/YQP/poly>
 )
-
 # There exists an oracle relative to which BQP/qpoly does not contain NP [Aar04b].
 # This is modeled by asserting the existence of such an oracle :A_Aar04b and the corresponding relativized classes.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_BQP/qpoly_rel_Aar04b> <https://ontoplex.org/BQP/qpoly>)
@@ -98,7 +79,6 @@ ObjectPropertyAssertion(
     Annotation(:reference "[Aar04b]")
     :isNotSubClassOf :_NP_rel_Aar04b <https://ontoplex.org/_BQP/qpoly_rel_Aar04b>
 )
-
 # There is a quantum oracle separation between BQP/qpoly and BQP/mpoly [AK06].
 # This is modeled by asserting the existence of oracle :Q_AK06, where BQP/mpoly[power]Q is a strict subclass of BQP/qpoly[power]Q.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_BQP/qpoly_rel_AK06> <https://ontoplex.org/BQP/qpoly>)
@@ -109,17 +89,13 @@ ObjectPropertyAssertion(
     Annotation(:reference "[AK06]")
     :isStrictSubClassOf <https://ontoplex.org/_BQP/mpoly_rel_AK06> <https://ontoplex.org/_BQP/qpoly_rel_AK06>
 )
-
 # An unrelativized separation is too much to hope for, since it would imply that PP is not contained in P/poly.
 # This is a logical implication, which is hard to express in OWL and is thus encoded in a TPTP annotation.
-
 AnnotationAssertion(
     :comment
     <https://ontoplex.org/BQP/qpoly>
     "This class is associated with the implication that an unrelativized separation from BQP/mpoly would imply PP is not contained in P/poly."
 )
-
 # BQP/qpoly contains BQP/mpoly.
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/mpoly> <https://ontoplex.org/BQP/qpoly>)
-
 )

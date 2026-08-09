@@ -1,0 +1,30 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(
+############################
+#   Named Individuals
+############################
+Declaration(NamedIndividual(<https://ontoplex.org/P^NP>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^NP> "P^NP: P With Oracle Access To NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^NP> "See Δ_2P.")
+Declaration(NamedIndividual(:Delta_2P))
+############################
+#   Class Assertions
+############################
+ClassAssertion(:Class <https://ontoplex.org/P^NP>)
+ClassAssertion(:Class :Delta_2P)
+############################
+#   Annotations
+############################
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P^NP> "P^NP")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^NP> "P with oracle access to NP. This is the same class as Δ_2P (P with an NP oracle).")
+############################
+#   Object Property Assertions
+############################
+# P^NP = Δ_2P (the text is a redirect: "See Δ_2P.").
+ObjectPropertyAssertion(
+    :isEqualTo <https://ontoplex.org/P^NP> :Delta_2P
+)
+)

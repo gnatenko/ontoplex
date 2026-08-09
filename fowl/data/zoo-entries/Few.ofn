@@ -3,45 +3,34 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
 Declaration(NamedIndividual(:Few))
-ClassAssertion(:Class :Few)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Few "Few: FewP With Flexible Acceptance Mechanism")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Few "The class of decision problems solvable by an NP machine such that\\n\\nThe number of accepting paths a is bounded by a polynomial in the size of the input x.\\nFor some polynomial-time predicate Q, Q(x,a) is true if and only if the answer is 'yes.'\\n\\nAlso called FewPaths.\\n\\nDefined in [CH89].\\n\\nContains FewP, and is contained in P^FewP [Kob89] and in SPP [FFK94].\\n\\nSee also the survey [Tor90].")
+ClassAssertion(:Class :Few)
 AnnotationAssertion(rdfs:label :Few "FewPaths")
 AnnotationAssertion(rdfs:label :Few "Few")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Few "The class of decision problems solvable by an NP machine such that the number of accepting paths a is bounded by a polynomial in the size of the input x. For some polynomial-time predicate Q, Q(x,a) is true if and only if the answer is 'yes.'")
 AnnotationAssertion(:reference :Few "[CH89]")
 AnnotationAssertion(:reference :Few "[Tor90]")
-
-
 Declaration(NamedIndividual(:FewP))
 ClassAssertion(:Class :FewP)
-
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
-
 Declaration(NamedIndividual(:SPP))
 ClassAssertion(:Class :SPP)
-
 Declaration(NamedIndividual(:P_rel_FewP))
 ClassAssertion(:Class.Relative :P_rel_FewP)
 AnnotationAssertion(rdfs:label :P_rel_FewP "P[power]FewP")
-
 Declaration(NamedIndividual(:_FewP_oracle))
 ClassAssertion(:Oracle :_FewP_oracle)
 AnnotationAssertion(rdfs:comment :_FewP_oracle "An oracle for a complete problem for the class FewP.")
-
 # P[power]FewP is P with an oracle for FewP
 ObjectPropertyAssertion(:hasBase :P_rel_FewP :P)
 ObjectPropertyAssertion(:hasPower :P_rel_FewP :_FewP_oracle)
-
 # Contains FewP
 ObjectPropertyAssertion(:isSubClassOf :FewP :Few)
-
 # is contained in P[power]FewP
 ObjectPropertyAssertion(Annotation(:reference "[Kob89]") :isSubClassOf :Few :P_rel_FewP)
-
 # is contained in SPP
 ObjectPropertyAssertion(Annotation(:reference "[FFK94]") :isSubClassOf :Few :SPP)
 )

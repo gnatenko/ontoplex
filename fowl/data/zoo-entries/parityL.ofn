@@ -2,55 +2,44 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:ParityL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ParityL "⊕L: Parity L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityL "Has the same relation to L as ⊕P does to P.\\n\\nContains SL [KW93].\\n\\nSolving a linear system over Z_2 is complete for ⊕L [Dam90].\\n\\nThe problem of simulating stabilizer circuits is complete for ⊕L  [AG04].\\n\\n⊕L^⊕L = ⊕L [BDH+92], [HRV00].")
     Declaration(NamedIndividual(:L))
     Declaration(NamedIndividual(:SL))
     Declaration(NamedIndividual(:SolvingLinearSystemOverZ2))
     Declaration(NamedIndividual(:SimulatingStabilizerCircuits))
     Declaration(NamedIndividual(:ParityL_oracle))
     Declaration(NamedIndividual(<https://ontoplex.org/ParityL^ParityL_oracle>))
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(:Class :ParityL)
     AnnotationAssertion(rdfs:comment :ParityL "The class ⊕L (Parity L).")
-
     ClassAssertion(:Class :L)
     AnnotationAssertion(rdfs:comment :L "The class L (Logarithmic Space).")
-
     ClassAssertion(:Class :SL)
     AnnotationAssertion(rdfs:comment :SL "The class SL (Symmetric Logarithmic Space).")
-
     ClassAssertion(:Problem :SolvingLinearSystemOverZ2)
     AnnotationAssertion(rdfs:comment :SolvingLinearSystemOverZ2 "Solving a linear system over Z_2.")
-
     ClassAssertion(:Problem :SimulatingStabilizerCircuits)
     AnnotationAssertion(rdfs:comment :SimulatingStabilizerCircuits "The problem of simulating stabilizer circuits.")
-
     ClassAssertion(:Oracle :ParityL_oracle)
     AnnotationAssertion(rdfs:comment :ParityL_oracle "A generic oracle problem for the class ⊕L.")
-
     ClassAssertion(:Class.Relative <https://ontoplex.org/ParityL^ParityL_oracle>)
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/ParityL^ParityL_oracle> "The class ⊕L relativized to an oracle for ⊕L, i.e., ⊕L[power]⊕L.")
-
     ############################
     #   Property Assertions
     ############################
-
     # "Has the same relation to L as ⊕P does to P."
     # This means ⊕L is the parity version of L.
     ObjectPropertyAssertion(:isParityVersionOf :ParityL :L)
-
     # "Contains SL [KW93]."
     ObjectPropertyAssertion(
         Annotation(:reference "[KW93]")
         :isSubClassOf :SL :ParityL
     )
-
     # "Solving a linear system over Z_2 is complete for ⊕L [Dam90]."
     # Completeness means membership in the class...
     ObjectPropertyAssertion(
@@ -62,7 +51,6 @@ Ontology(
         Annotation(:reference "[Dam90]")
         :isHardFor_wrtLogSpaceReductions :SolvingLinearSystemOverZ2 :ParityL
     )
-
     # "The problem of simulating stabilizer circuits is complete for ⊕L [AG04]."
     # Completeness means membership...
     ObjectPropertyAssertion(
@@ -74,12 +62,10 @@ Ontology(
         Annotation(:reference "[AG04]")
         :isHardFor_wrtLogSpaceReductions :SimulatingStabilizerCircuits :ParityL
     )
-
     # "⊕L[power]⊕L = ⊕L [BDH+92], [HRV00]."
     # First, we define the relativized class ⊕L[power]⊕L by specifying its base and power (oracle).
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ParityL^ParityL_oracle> :ParityL)
     ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ParityL^ParityL_oracle> :ParityL_oracle)
-
     # Then, we assert that this relativized class is equal to ⊕L.
     ObjectPropertyAssertion(
         Annotation(:reference "[BDH+92]")

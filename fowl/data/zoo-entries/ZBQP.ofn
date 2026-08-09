@@ -2,10 +2,10 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     Declaration(NamedIndividual(:ZBQP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ZBQP "ZBQP: Strict Quantum ZPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZBQP "Defined as RBQP ∩ coRBQP.  Equivalently, the class of problems in NP ∩ coNP such that both positive and negative witnesses are in FBQP.\\n\\nFor example, the language of square-free numbers is in ZBQP, because factoring is in FBQP and a factorization can be certified in ZPP (indeed in P, by [AKS02]).\\n\\nUnlike EQP or ZQP, ZBQP would generalize ZPP in practice if quantum computers existed, in the sense that it provides proven answers.\\n\\nContains ZPP and is contained in RBQP and ZQP.  Also, ZBQP^ZBQP = ZBQP.  Defined here to clarify EQP and ZQP.")
     Declaration(NamedIndividual(:RBQP))
     Declaration(NamedIndividual(:coRBQP))
     Declaration(NamedIndividual(:ZPP))
@@ -21,11 +21,9 @@ Ontology(
     Declaration(NamedIndividual(:FactorizationVerification))
     Declaration(NamedIndividual(<https://ontoplex.org/ZBQP^ZBQP>))
     Declaration(NamedIndividual(:_ZBQPComplete))
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(:Class :ZBQP)
     ClassAssertion(:Class :RBQP)
     ClassAssertion(:Class :coRBQP)
@@ -42,37 +40,30 @@ Ontology(
     ClassAssertion(:Problem :FactorizationVerification)
     ClassAssertion(:Class.Relative <https://ontoplex.org/ZBQP^ZBQP>)
     ClassAssertion(:Oracle :_ZBQPComplete) # An oracle is a problem used for relativization
-
     ############################
     #   Object Property Assertions
     ############################
-
     # "ZBQP: Strict Quantum ZPP"
     AnnotationAssertion(rdfs:label :ZBQP "Strict Quantum ZPP")
     AnnotationAssertion(rdfs:comment :ZBQP "Defined to clarify EQP and ZQP.")
     AnnotationAssertion(rdfs:comment :ZBQP "Unlike EQP or ZQP, ZBQP would generalize ZPP in practice if quantum computers existed, in the sense that it provides proven answers.")
-
     # "Defined as RBQP ∩ coRBQP."
     AnnotationAssertion(rdfs:comment :ZBQP "Defined as RBQP ∩ coRBQP.")
     ObjectPropertyAssertion(:isSubClassOf :ZBQP :coRBQP)
     ObjectPropertyAssertion(:isClassOfComplementsFor :coRBQP :RBQP)
-
     # "Equivalently, the class of problems in NP ∩ coNP such that both positive and negative witnesses are in FBQP."
     ObjectPropertyAssertion(:isSubClassOf :ZBQP :NP)
     ObjectPropertyAssertion(:isSubClassOf :ZBQP :coNP)
     AnnotationAssertion(rdfs:comment :ZBQP "Equivalently, ZBQP is the class of problems in NP ∩ coNP such that both positive and negative witnesses are in FBQP.")
     ObjectPropertyAssertion(:isFunctionVersionOf :FBQP :BQP)
-
     # "For example, the language of square-free numbers is in ZBQP, because factoring is in FBQP and a factorization can be certified in ZPP (indeed in P, by [AKS02])."
     ObjectPropertyAssertion(:isMemberOf :SquareFreeNumbers :ZBQP)
     ObjectPropertyAssertion(:isMemberOf :Factoring :FBQP)
     ObjectPropertyAssertion(Annotation(:reference "[AKS02]") :isMemberOf :FactorizationVerification :P)
-
     # "Contains ZPP and is contained in RBQP and ZQP."
     ObjectPropertyAssertion(:isSubClassOf :ZPP :ZBQP)
     ObjectPropertyAssertion(:isSubClassOf :ZBQP :RBQP)
     ObjectPropertyAssertion(:isSubClassOf :ZBQP :ZQP)
-
     # "Also, ZBQP[power]ZBQP = ZBQP."
     # Define the relativized class ZBQP[power]ZBQP
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ZBQP^ZBQP> :ZBQP)
@@ -82,5 +73,4 @@ Ontology(
     ObjectPropertyAssertion(:isMemberOf :_ZBQPComplete :ZBQP)
     # Assert the equality
     ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/ZBQP^ZBQP> :ZBQP)
-
 )

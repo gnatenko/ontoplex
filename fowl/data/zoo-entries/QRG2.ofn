@@ -3,65 +3,37 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(<https://ontoplex.org/QRG[2]>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QRG[2]> "QRG(2): Two-turn (one-round) Quantum Refereed Games")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QRG[2]> "Same as QRG, except that now the verifier can exchange only two messages with each prover.  Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other.  QRG(2) is the quantum version of RG(2).  See also QRG(k).\\n\\nQRG(2) trivially contains RG(2) (and hence PSPACE).\\n\\nQRG(2) is trivially contained in SQG (and hence PSPACE).  Hence QRG(2) = RG(2) = PSPACE and finding optimal strategies for two-turn zero-sum quantum games is no harder than finding optimal strategies for two-turn zero-sum classical games.")
 ClassAssertion(:Class <https://ontoplex.org/QRG[2]>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QRG[2]> "Two-turn (one-round) Quantum Refereed Games")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/QRG[2]> "Same as QRG, except that now the verifier can exchange only two messages with each prover. Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other.")
 AnnotationAssertion(rdfs:seeAlso <https://ontoplex.org/QRG[2]> <https://ontoplex.org/QRG[k]>)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QRG[2]> "QRG(2): Two-turn (one-round) Quantum Refereed Games")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QRG[2]> "Same as QRG, except that now the verifier can exchange only two messages with each prover.
-Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other.
-QRG(2) is the quantum version of RG(2).
-See also QRG(k).
-QRG(2) trivially contains RG(2) (and hence PSPACE).
-QRG(2) is trivially contained in SQG (and hence PSPACE).
-Hence QRG(2) = RG(2) = PSPACE and finding optimal strategies for two-turn zero-sum quantum games is no harder than finding optimal strategies for two-turn zero-sum classical games.")
-
 Declaration(NamedIndividual(:QRG))
 ClassAssertion(:Class :QRG)
-
 Declaration(NamedIndividual(<https://ontoplex.org/QRG[k]>))
 ClassAssertion(:Class <https://ontoplex.org/QRG[k]>)
-
 Declaration(NamedIndividual(<https://ontoplex.org/RG[2]>))
 ClassAssertion(:Class <https://ontoplex.org/RG[2]>)
-
 Declaration(NamedIndividual(:SQG))
 ClassAssertion(:Class :SQG)
-
 Declaration(NamedIndividual(:PSPACE))
 ClassAssertion(:Class :PSPACE)
-
-
 ObjectPropertyAssertion(:isQuantumVersionOf <https://ontoplex.org/QRG[2]> <https://ontoplex.org/RG[2]>)
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "The text states this inclusion is trivial and implies that QRG[2] contains PSPACE.")
     :isSubClassOf <https://ontoplex.org/RG[2]> <https://ontoplex.org/QRG[2]>
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "The text states this inclusion is trivial and implies that QRG[2] is contained in PSPACE.")
     :isSubClassOf <https://ontoplex.org/QRG[2]> :SQG
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "A consequence of this equality is that finding optimal strategies for two-turn zero-sum quantum games is no harder than finding optimal strategies for two-turn zero-sum classical games.")
     :isEqualTo <https://ontoplex.org/QRG[2]> :PSPACE
 )
-
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/RG[2]> :PSPACE)
-
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/QRG[2]> <https://ontoplex.org/RG[2]>)
-
 )

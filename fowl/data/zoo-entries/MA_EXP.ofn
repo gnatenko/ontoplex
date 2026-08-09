@@ -3,98 +3,72 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 # Class MA_EXP
 Declaration(NamedIndividual(:MA_EXP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA_EXP "MA_EXP: Exponential-Time MA")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_EXP "Same as MA, except now Arthur is EXP instead of polynomial-time, and the message from Merlin can be exponentially long.\\n\\nThere is a problem in MA_EXP that does not have polynomial-size circuits [BFT98].  On the other hand, there is an oracle relative to which every problem in MA_EXP does have polynomial-size circuits.\\n\\n[MVW99] considered the best circuit lower bound obtainable for a problem in MA_EXP, using current techniques.  They found that this bound is half-exponential: i.e. a function f such that f(f(n))=2^n.  Such functions exist, but are not expressible using standard asymptotic notation.")
 ClassAssertion(:Class :MA_EXP)
 AnnotationAssertion(rdfs:label :MA_EXP "MA_EXP")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA_EXP "Exponential-Time MA")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_EXP "Same as MA, except now Arthur is EXP instead of polynomial-time, and the message from Merlin can be exponentially long.")
-
 # Class NEXP (implied as the base for MA_EXP)
 Declaration(NamedIndividual(:NEXP))
 ClassAssertion(:Class :NEXP)
 AnnotationAssertion(rdfs:label :NEXP "NEXP")
-
 # Class P/poly
 Declaration(NamedIndividual(:P_poly))
 ClassAssertion(:Class :P_poly)
 AnnotationAssertion(rdfs:label :P_poly "P/poly")
-
 # Class P (base for P/poly)
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :P "P")
-
 # Bound 'Exp' (for NEXP definition)
 Declaration(NamedIndividual(:Exp))
 ClassAssertion(:Bound :Exp)
 AnnotationAssertion(rdfs:label :Exp "exp")
 AnnotationAssertion(rdfs:comment :Exp "The class of functions 2[power]poly(n).")
-
 # Bound 'HalfExponential'
 Declaration(NamedIndividual(:HalfExponential))
 ClassAssertion(:Bound :HalfExponential)
 AnnotationAssertion(rdfs:label :HalfExponential "Half-exponential")
 AnnotationAssertion(rdfs:comment :HalfExponential "A class of functions f such that f(f(n))=2[power]n. Such functions exist, but are not expressible using standard asymptotic notation.")
-
 # An existential problem in MA_EXP with a high circuit lower bound
 Declaration(NamedIndividual(:_problem_in_MAEXP_with_halfexp_lb))
 ClassAssertion(:Problem :_problem_in_MAEXP_with_halfexp_lb)
 AnnotationAssertion(rdfs:comment :_problem_in_MAEXP_with_halfexp_lb "An existential problem in MA_EXP that has a half-exponential circuit lower bound, provable using current techniques.")
-
 # An existential oracle
 Declaration(NamedIndividual(:_oracle_for_MAEXP_collapse))
 ClassAssertion(:Oracle :_oracle_for_MAEXP_collapse)
 AnnotationAssertion(rdfs:comment :_oracle_for_MAEXP_collapse "An oracle relative to which MA_EXP has polynomial-size circuits.")
-
 # Relativized classes
 Declaration(NamedIndividual(:MA_EXP_rel_A))
 ClassAssertion(:Class.Relative :MA_EXP_rel_A)
 AnnotationAssertion(rdfs:comment :MA_EXP_rel_A "The class MA_EXP relativized to the oracle _oracle_for_MAEXP_collapse.")
-
 Declaration(NamedIndividual(:P_poly_rel_A))
 ClassAssertion(:Class.Relative :P_poly_rel_A)
 AnnotationAssertion(rdfs:comment :P_poly_rel_A "The class P/poly relativized to the oracle _oracle_for_MAEXP_collapse.")
-
-
 ############################
 #   Facts and Relations
 ############################
-
 # Definition of MA_EXP in relation to NEXP
 # "Same as MA, except now Arthur is EXP..." implies MA_EXP is a probabilistic version of NEXP
 ObjectPropertyAssertion(:extendsByBoundedProbability :MA_EXP :NEXP)
-
 # Definition of NEXP
 ObjectPropertyAssertion(:nTime :NEXP :Exp)
-
 # Definition of P/poly in relation to P
 ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
-
 # "There is a problem in MA_EXP that does not have polynomial-size circuits [BFT98]."
 # This is equivalent to saying MA_EXP is not a subclass of P/poly.
 ObjectPropertyAssertion(
     Annotation(:reference "BFT98")
     :isNotSubClassOf :MA_EXP :P_poly
 )
-
 # "On the other hand, there is an oracle relative to which every problem in MA_EXP does have polynomial-size circuits."
 # This means exists A, MA_EXP[power]A is a subclass of (P/poly)[power]A.
 # We model this by asserting properties about the skolem individual :_oracle_for_MAEXP_collapse.
@@ -103,7 +77,6 @@ ObjectPropertyAssertion(:hasPower :MA_EXP_rel_A :_oracle_for_MAEXP_collapse)
 ObjectPropertyAssertion(:hasBase :P_poly_rel_A :P_poly)
 ObjectPropertyAssertion(:hasPower :P_poly_rel_A :_oracle_for_MAEXP_collapse)
 ObjectPropertyAssertion(:isSubClassOf :MA_EXP_rel_A :P_poly_rel_A)
-
 # "[MVW99] considered the best circuit lower bound obtainable for a problem in MA_EXP, using current techniques. They found that this bound is half-exponential"
 ObjectPropertyAssertion(
     Annotation(:reference "MVW99")
@@ -113,5 +86,4 @@ ObjectPropertyAssertion(
     Annotation(:reference "MVW99")
     :hasCircuitLowerBound :_problem_in_MAEXP_with_halfexp_lb :HalfExponential
 )
-
 )

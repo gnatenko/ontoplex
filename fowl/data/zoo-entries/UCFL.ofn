@@ -3,30 +3,22 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:UCFL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :UCFL "UCFL: Unambiguous CFL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :UCFL "The class of context-free languages which can be represented by grammars where each word in the language has exactly one leftmost derivation.\\n\\nStrictly contains Deterministic CFL.  Strictly contained in CFL.")
 ClassAssertion(:Class :UCFL)
 AnnotationAssertion(rdfs:label :UCFL "Unambiguous CFL")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :UCFL "UCFL: Unambiguous CFL")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :UCFL "The class of context-free languages which can be represented by grammars where each word in the language has exactly one leftmost derivation.\\nStrictly contains Deterministic CFL.\\nStrictly contained in CFL.")
 AnnotationAssertion(rdfs:comment :UCFL "The class of context-free languages which can be represented by grammars where each word in the language has exactly one leftmost derivation.")
-
 Declaration(NamedIndividual(:DCFL))
 ClassAssertion(:Class :DCFL)
 AnnotationAssertion(rdfs:label :DCFL "Deterministic CFL")
-
 Declaration(NamedIndividual(:CFL))
 ClassAssertion(:Class :CFL)
 AnnotationAssertion(rdfs:label :CFL "CFL")
-
-
 # UCFL strictly contains Deterministic CFL.
 # This is equivalent to: DCFL is a strict subclass of UCFL.
 ObjectPropertyAssertion(:isStrictSubClassOf :DCFL :UCFL)
-
 # UCFL is strictly contained in CFL.
 ObjectPropertyAssertion(:isStrictSubClassOf :UCFL :CFL)
-
 )

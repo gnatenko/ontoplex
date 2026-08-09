@@ -5,27 +5,21 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(ontoplex:=<https://ontoplex.org/>)
 Prefix(zoo:=<https://ontoplex.org/zoo/>)
-
 Ontology(
-
 Declaration(NamedIndividual(:coMA))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :coMA "coMA: Complement of MA")
 Declaration(NamedIndividual(:MA))
-
 ############################
 #   Classes
 ############################
-
 ClassAssertion(:Class :coMA)
 ClassAssertion(:Class :MA)
-
 ############################
 #   Object Properties
 ############################
-
 ObjectPropertyAssertion(
     Annotation(zoo:head "coMA")
     Annotation(zoo:body "Complement of MA")
     :isClassOfComplementsFor :coMA :MA
 )
-
 )

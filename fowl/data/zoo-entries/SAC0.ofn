@@ -2,17 +2,16 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
 Declaration(NamedIndividual(:SAC0))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SAC0 "SAC^0: Semi-Unbounded-Fanin AC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SAC0 "See SAC for definition.\\n\\nNot closed under complement [BCD+89].")
 ClassAssertion(:Class :SAC0)
 AnnotationAssertion(rdfs:label :SAC0 "SAC^0")
 AnnotationAssertion(rdfs:comment :SAC0 "Semi-Unbounded-Fanin AC^0")
 AnnotationAssertion(rdfs:comment :SAC0 "See SAC for definition.")
-
 Declaration(NamedIndividual(:coSAC0))
 ClassAssertion(:Class :coSAC0)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coSAC0 :SAC0)
-
 ObjectPropertyAssertion(Annotation(:reference "[BCD+89]") :isNotSubClassOf :coSAC0 :SAC0)
 )

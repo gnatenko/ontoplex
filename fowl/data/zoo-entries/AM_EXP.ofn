@@ -6,74 +6,44 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
 # Object Property: :extendsByAdvice_polylogarithmic
 # A new property to represent extension by polylogarithmic advice, as seen in AM[polylog].
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 # Class: :AM_EXP
-
 AnnotationAssertion(rdfs:label :AM_EXP "Exponential-Time AM")
 AnnotationAssertion(rdfs:comment :AM_EXP "Same as AM, except that Arthur is exponential-time and can exchange exponentially long messages with Merlin.")
 ClassAssertion(:Class :AM_EXP)
-
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AM_EXP "AM_EXP: Exponential-Time AM")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_EXP "Same as AM, except that Arthur is exponential-time and can exchange exponentially long messages with Merlin.\\n\\nContains MA_EXP, and is contained in EH and indeed S_2-EXP•P^NP.\\n\\nIf coNP is contained in AM[polylog] then EH collapses to AM_EXP [PV04].")
 # Class: :AM
-
-
 # Class: :AM[polylog]
-
-
 # Class: :EH
-
-
 # Class: :MA_EXP
-
-
 # Class: :S_2-EXP•P[power]NP
-
-
 # Class: :coNP
-
-
-
 ############################
 #   Property Assertions
 ############################
-
 # MA_EXP is contained in AM_EXP
 ObjectPropertyAssertion(:isSubClassOf :MA_EXP :AM_EXP)
-
 # AM_EXP is contained in EH
 ObjectPropertyAssertion(:isSubClassOf :AM_EXP :EH)
-
 # AM_EXP is contained in S_2-EXP•P[power]NP
 ObjectPropertyAssertion(:isSubClassOf :AM_EXP <https://ontoplex.org/S_2-EXP•P^NP>)
-
 # Definition of AM[polylog] as an extension of AM
 ObjectPropertyAssertion(:extendsByAdvice_polylogarithmic <https://ontoplex.org/AM[polylog]> :AM)
-
-
 ############################
 #   Complex Axioms
 ############################
-
 # If coNP is contained in AM[polylog] then EH collapses to AM_EXP [PV04].
 # This is a conditional statement (implication), which is not directly expressible in OWL.
 # It is represented using a TPTP annotation on one of the involved classes, :AM_EXP.
 # The annotation itself is annotated with :hypothesis and :reference.
 # In the TPTP formula, :AM[polylog] is written as AM_polylog to be a valid TPTP name.
-
-
 )

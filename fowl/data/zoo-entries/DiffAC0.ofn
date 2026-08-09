@@ -2,35 +2,20 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(<https://ontoplex.org/DiffAC^0>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/DiffAC^0> "DiffAC^0: Difference #AC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/DiffAC^0> "The class of functions from {0,1}^n to integers expressible as the difference of two #AC^0 functions.\\n\\nEquals GapAC^0 under logspace uniformity [ABL98].")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/DiffAC^0> "The class of functions from {0,1}^n to integers expressible as the difference of two sharpAC^0 functions.")
 Declaration(NamedIndividual(<https://ontoplex.org/#AC^0>))
 Declaration(NamedIndividual(<https://ontoplex.org/GapAC^0>))
-
 ClassAssertion(:FunctionClass <https://ontoplex.org/DiffAC^0>)
 ClassAssertion(:FunctionClass <https://ontoplex.org/#AC^0>)
 ClassAssertion(:FunctionClass <https://ontoplex.org/GapAC^0>)
-
 ObjectPropertyAssertion(:isDifferenceVersionOf <https://ontoplex.org/DiffAC^0> <https://ontoplex.org/#AC^0>)
-
 ObjectPropertyAssertion(
     Annotation(:reference "ABL98")
     Annotation(rdfs:comment "This equality holds under logspace uniformity.")
     :isEqualTo <https://ontoplex.org/DiffAC^0> <https://ontoplex.org/GapAC^0>
 )
-
 )

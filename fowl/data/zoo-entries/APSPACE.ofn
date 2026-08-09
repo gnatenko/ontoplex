@@ -2,37 +2,23 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:APSPACE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :APSPACE "APSPACE: Alternating PSPACE")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :APSPACE "APSPACE is the class of decision problems solvable with polynomial space by an alternating Turing machine. See also ASPACE.\\n\\nAPSPACE = EXP [CKS81].")
 Declaration(NamedIndividual(:ASPACE))
 Declaration(NamedIndividual(:EXP))
 Declaration(NamedIndividual(:Poly))
-
 ClassAssertion(:Class :APSPACE)
 AnnotationAssertion(rdfs:label :APSPACE "Alternating PSPACE")
 AnnotationAssertion(rdfs:comment :APSPACE "The class of decision problems solvable with polynomial space by an alternating Turing machine.")
 AnnotationAssertion(rdfs:seeAlso :APSPACE :ASPACE)
-
 ClassAssertion(:Class :ASPACE)
 ClassAssertion(:Class :EXP)
 ClassAssertion(:Bound :Poly)
-
 ObjectPropertyAssertion(:aSpace :APSPACE :Poly)
-
 ObjectPropertyAssertion(
     Annotation(:reference "CKS81")
     :isEqualTo :APSPACE :EXP
 )
-
 )

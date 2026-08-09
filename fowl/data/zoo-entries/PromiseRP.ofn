@@ -3,74 +3,51 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
 # Object Property: :isPromiseVersionOf
 # A new property to denote that a class is the promise-problem version of another class.
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 Declaration(NamedIndividual(:PromiseRP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PromiseRP "PromiseRP: Promise-Problem RP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PromiseRP "The class of promise problems solvable by an RP machine. I.e., the machine must accept with probability at least 1/2 for \"yes\" inputs, and with probability 0 for \"no\" inputs, but could have acceptance probability between 0 and 1/2 for inputs that do not satisfy the promise.\\n\\nDefined in [BF99], where it was also shown that BPP is in RP^PromiseRP[1] (i.e. with a single oracle query to PromiseRP).\\n\\nContained in PromiseBPP.")
 Declaration(NamedIndividual(:PromiseBPP))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:RP))
 Declaration(NamedIndividual(:_PromiseRP_oracle))
 Declaration(NamedIndividual(<https://ontoplex.org/RP^PromiseRP>))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :PromiseRP)
 ClassAssertion(:Class :PromiseBPP)
 ClassAssertion(:Class :BPP)
 ClassAssertion(:Class :RP)
 ClassAssertion(:Oracle :_PromiseRP_oracle)
 ClassAssertion(:Class.Relative <https://ontoplex.org/RP^PromiseRP>)
-
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:comment :PromiseRP "The class of promise problems solvable by an RP machine. I.e., the machine must accept with probability at least 1/2 for \"yes\" inputs, and with probability 0 for \"no\" inputs, but could have acceptance probability between 0 and 1/2 for inputs that do not satisfy the promise.")
 AnnotationAssertion(rdfs:label :PromiseRP "Promise-Problem RP")
 AnnotationAssertion(:reference :PromiseRP "BF99")
 AnnotationAssertion(rdfs:comment :_PromiseRP_oracle "A stand-in for a complete problem for the class PromiseRP, used as an oracle.")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # PromiseRP is the promise version of RP.
 ObjectPropertyAssertion(:isPromiseVersionOf :PromiseRP :RP)
-
 # PromiseBPP is the promise version of BPP (inferred from name).
 ObjectPropertyAssertion(:isPromiseVersionOf :PromiseBPP :BPP)
-
 # Definition of the relativized class RP[power]PromiseRP
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/RP^PromiseRP> :RP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/RP^PromiseRP> :_PromiseRP_oracle)
-
 # BPP is in RP[power]PromiseRP[1]
 ObjectPropertyAssertion(Annotation(:reference "BF99") Annotation(rdfs:comment "The inclusion holds for a single oracle query.") :isSubClassOf :BPP <https://ontoplex.org/RP^PromiseRP>)
-
-
 # PromiseRP is contained in PromiseBPP.
 ObjectPropertyAssertion(:isSubClassOf :PromiseRP :PromiseBPP)
-
 )

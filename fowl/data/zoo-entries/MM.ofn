@@ -2,68 +2,36 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 Declaration(NamedIndividual(:MM))
-ClassAssertion(:Class :MM)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MM "MM: Problems reducible to matrix multiplication")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MM "The set of all problems reducible to matrix multiplication.[bslash]nThat is, the set of problems P that can be reduced to the multiplication of two square matrices can be reduced to P in linear time.[bslash]nCurrently, the best known algorithm for multiplying two n[bslash][bslash]times n matrices is the [http://en.wikipedia.org/wiki/Coppersmith%E2%80%93Winograd_algorithm Coppersmith–Winograd_algorithm], which has a time complexity of O(n[power]{2.376}) {{zcite|CW90}}.[bslash]nNote that for the general problem, a lower bound of [bslash][bslash]Omega(n[power]2) is trivial from the number of elements being considered.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MM "The set of all problems reducible to matrix multiplication. That is, the set of problems P that can be reduced to the multiplication of two square matrices can be reduced to P in linear time.\\n\\nCurrently, the best known algorithm for multiplying two n\\times n matrices is the [http://en.wikipedia.org/wiki/Coppersmith%E2%80%93Winograd_algorithm Coppersmith–Winograd_algorithm], which has a time complexity of O(n^{2.376}) {{zcite|CW90}}. Note that for the general problem, a lower bound of \\Omega(n^2) is trivial from the number of elements being considered.")
+ClassAssertion(:Class :MM)
 AnnotationAssertion(rdfs:comment :MM "The set of problems equivalent to matrix multiplication under linear-time reductions.")
-
-
-
 Declaration(NamedIndividual(:MatrixMultiplication))
 ClassAssertion(:Problem :MatrixMultiplication)
 AnnotationAssertion(
     Annotation(:reference "[CW90]")
     rdfs:comment :MatrixMultiplication "The best known algorithm for multiplying two n x n matrices is the Coppersmith-Winograd algorithm, which has a time complexity of O(n[power]2.376)."
 )
-
 # A problem is in MM if it is equivalent to MatrixMultiplication.
 # Since equivalence is reflexive, MatrixMultiplication is in MM.
 ObjectPropertyAssertion(:isMemberOf :MatrixMultiplication :MM)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :MatrixMultiplication :MM)
-
-
 # Formalization of the lower bound
 Declaration(NamedIndividual(:SubQuadratic))
 ClassAssertion(:Bound :SubQuadratic)
 AnnotationAssertion(rdfs:comment :SubQuadratic "The class of functions o(n[power]2).")
-
 Declaration(NamedIndividual(:DTIMESubQuadratic))
 ClassAssertion(:Class :DTIMESubQuadratic)
 ObjectPropertyAssertion(:dTime :DTIMESubQuadratic :SubQuadratic)
 AnnotationAssertion(rdfs:comment :DTIMESubQuadratic "The class of problems solvable in deterministic time o(n[power]2).")
-
 # Statement that MatrixMultiplication is not in DTIME(o(n[power]2)), which corresponds to the Omega(n[power]2) lower bound.
 NegativeObjectPropertyAssertion(Annotation(rdfs:comment "A lower bound of Omega(n[power]2) is trivial from the number of elements being considered.") :isMemberOf :MatrixMultiplication :DTIMESubQuadratic)
-
 )

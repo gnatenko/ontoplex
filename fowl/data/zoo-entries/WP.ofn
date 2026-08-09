@@ -5,35 +5,20 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(<https://ontoplex.org/W[P]>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/W[P]> "W[P]: Weighted Circuit Satisfiability")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W[P]> "The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to the following problem, for some constant h:\\n\\n'''Weighted Circuit-SAT:''' Given a Boolean circuit C (with no restriction on depth), does C have a satisfying assignment of Hamming weight k?\\n\\nSee W[1] for the definition of fixed-parameter reducibility.\\n\\nDefined in [DF99].\\n\\nContains W[SAT].")
 ClassAssertion(Annotation(:reference "[DF99]") :Class <https://ontoplex.org/W[P]>)
-
 AnnotationAssertion(rdfs:label <https://ontoplex.org/W[P]> "Weighted Circuit Satisfiability")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/W[P]> "The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to Weighted Circuit-SAT.")
-
 Declaration(NamedIndividual(:WEIGHTED-CIRCUIT-SAT))
 ClassAssertion(:Problem :WEIGHTED-CIRCUIT-SAT)
 AnnotationAssertion(rdfs:label :WEIGHTED-CIRCUIT-SAT "Weighted Circuit-SAT")
 AnnotationAssertion(rdfs:comment :WEIGHTED-CIRCUIT-SAT "Given a Boolean circuit C (with no restriction on depth), does C have a satisfying assignment of Hamming weight k?")
-
 Declaration(NamedIndividual(<https://ontoplex.org/W[SAT]>))
 ClassAssertion(:Class <https://ontoplex.org/W[SAT]>)
-
 ObjectPropertyAssertion(Annotation(:reference "[DF99]") :isHardFor_wrtFPReductions :WEIGHTED-CIRCUIT-SAT <https://ontoplex.org/W[P]>)
-
 ObjectPropertyAssertion(Annotation(:reference "[DF99]") :isMemberOf :WEIGHTED-CIRCUIT-SAT <https://ontoplex.org/W[P]>)
-
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/W[SAT]> <https://ontoplex.org/W[P]>)
-
 )

@@ -3,12 +3,12 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
-
 Ontology(
     
     
     Declaration(NamedIndividual(:NMCL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NMCL "NMCL: Nondeterministic Moore-Crutchfield Languages")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NMCL "Alternative name for QRL. Named such in Abuzer Yakaryilmaz, A. C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081.\\n\\nNot to be confused with the similar NQL.")
     Declaration(NamedIndividual(:QRL))
     Declaration(NamedIndividual(:NQL))
     ClassAssertion(:Class :NMCL)

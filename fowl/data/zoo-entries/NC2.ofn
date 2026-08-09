@@ -3,94 +3,55 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:DET))
 Declaration(NamedIndividual(:NC))
 Declaration(NamedIndividual(:NL))
 Declaration(NamedIndividual(:_nc))
 Declaration(NamedIndividual(:_nc_level2))
-
 ############################
 #   Named Individuals
 ############################
-
 # Individual: <https://ontoplex.org/AC^1> (<https://ontoplex.org/AC^1>)
 ClassAssertion(:Class <https://ontoplex.org/AC^1>)
-
 # Individual: :DET (:DET)
 ClassAssertion(:Class :DET)
-
 # Individual: :NC (:NC)
 ClassAssertion(:Class :NC)
-
 # Individual: <https://ontoplex.org/NC^2> (<https://ontoplex.org/NC^2>)
 ClassAssertion(:Class <https://ontoplex.org/NC^2>)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NC^2> "NC^2: Level 2 of NC")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NC^2> "See NC for definition.\\nContains AC^1 and DET, both of which contain NL.\\nIt seems we currently (as of this writing, 15 Jun 2022) do not know any problem in NC^2 that's not known to be in AC^1∪ DET (see [https://cstheory.stackexchange.com/q/39831/129 this question]).")
-
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NC^2> "See NC for definition.\\n\\nContains AC^1 and DET, both of which contain NL. It seems we currently (as of this writing, 15 Jun 2022) do not know any problem in NC^2 that's not known to be in AC^1∪ DET (see [https://cstheory.stackexchange.com/q/39831/129 this question]).")
 # Individual: :NL (:NL)
 ClassAssertion(:Class :NL)
-
 # Individual: :_nc (:_nc)
 ClassAssertion(:Hierarchy :_nc)
-
 # Individual: :_nc_level2 (:_nc_level2)
 ClassAssertion(:LevelOfHierarchy :_nc_level2)
-
-
 ############################
 #   Facts
 ############################
-
 # "NC[power]2: Level 2 of NC"
 # NC[power]2 is a class from the NC hierarchy, on the second level.
 # NC is the union of all classes in the NC hierarchy.
-
 ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/NC^2> :_nc)
 ObjectPropertyAssertion(:isLevelOf :_nc_level2 :_nc)
 ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/NC^2> :_nc_level2)
 ObjectPropertyAssertion(:isUnionOf :NC :_nc)
-
-
 # "Contains AC[power]1 and DET..."
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AC^1> <https://ontoplex.org/NC^2>)
 ObjectPropertyAssertion(:isSubClassOf :DET <https://ontoplex.org/NC^2>)
-
 # "...both of which contain NL."
 ObjectPropertyAssertion(:isSubClassOf :NL <https://ontoplex.org/AC^1>)
 ObjectPropertyAssertion(:isSubClassOf :NL :DET)
-
-
 # "It seems we currently (as of this writing, 15 Jun 2022) do not know any problem in NC[power]2 that's not known to be in AC[power]1∪ DET"
 # This is an open problem, which can be stated as the hypothesis that NC[power]2 is a subclass of the union of AC[power]1 and DET.
 # Since a union of classes is not directly expressible with the schema's relations, this is captured as a
 # tautological reflexive assertion carrying the hypothesis, mirroring the SPARSE (Mahaney) and APP (closure) patterns.
-
 ObjectPropertyAssertion(
     Annotation(:comment "This axiom represents the open problem of whether NC[power]2 is a subset of the union of AC[power]1 and DET.")
     Annotation(:hypothesis "true")
     Annotation(:reference "https://cstheory.stackexchange.com/q/39831/129")
     :isSubClassOf <https://ontoplex.org/NC^2> <https://ontoplex.org/NC^2>
 )
-
 )

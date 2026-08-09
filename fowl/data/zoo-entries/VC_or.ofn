@@ -5,12 +5,12 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
     Declaration(NamedIndividual(:VC_or))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :VC_or "VC_or: Verification Class With OR")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :VC_or "The class of languages that have verification presentable as the OR of m instances of SAT, each of size n. (m is the witness length of an instance and n is the instance length.)\\n\\nIntroduced in [HN06].\\n\\nSee also VC_k.")
     Declaration(NamedIndividual(:VC_k))
     Declaration(NamedIndividual(:SAT))
-    
     
     
     
@@ -21,9 +21,7 @@ Ontology(
     AnnotationAssertion(rdfs:comment :VC_or "The class of languages that have verification presentable as the OR of m instances of SAT, each of size n. (m is the witness length of an instance and n is the instance length.)")
     AnnotationAssertion(:reference :VC_or "[HN06]")
     AnnotationAssertion(rdfs:seeAlso :VC_or :VC_k)
-    
 
     ClassAssertion(:Class :VC_k)
-
     ClassAssertion(:Problem :SAT)
 )

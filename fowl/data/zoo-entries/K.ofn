@@ -1,47 +1,36 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     ############################
     #   Declarations
     ############################
-
     Declaration(NamedIndividual(:K))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :K "K: Feasibly recursive functions")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :K "A class of number-theoretic functions, defined as the closure of basic integer arithmetic operations (+, -, \\cdot, \\lfloor x/y\\rfloor, as well as constants 0, 1, and projections) under composition and polynomially long sums and products. Defined by [Con73], who mistakenly claimed it coincides with FP.\\n\\nEquals U_D-uniform FTC^0 by [Hes01].")
     Declaration(NamedIndividual(:FP))
     Declaration(NamedIndividual(:U_D-uniform_FTC0))
-
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(:Class :K)
     ClassAssertion(:Class :FP)
     ClassAssertion(:Class :U_D-uniform_FTC0)
-
-
     ############################
     #   Annotations on K
     ############################
-
     AnnotationAssertion(:comment :K "A class of number-theoretic functions, defined as the closure of basic integer arithmetic operations (+, -, [bslash]cdot, [bslash]lfloor x/y[bslash]rfloor, as well as constants 0, 1, and projections) under composition and polynomially long sums and products.")
     AnnotationAssertion(rdfs:label :K "Feasibly recursive functions")
     AnnotationAssertion(:reference :K "Con73")
-
-
     ############################
     #   Axioms
     ############################
-
     # In [Con73], it was mistakenly claimed that K coincides with FP.
     # Therefore, K and FP are different.
     DifferentIndividuals(
         Annotation(:comment "This axiom reflects the fact that K is not equal to FP, correcting the mistaken claim from [Con73] that they coincide.")
         :K :FP
     )
-
     # K equals U_D-uniform FTC[power]0.
     ObjectPropertyAssertion(
         Annotation(:reference "Hes01")

@@ -6,61 +6,42 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
-
-
-
-
-
 Declaration(NamedIndividual(:MaxNP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :MaxNP "MaxNP: Maximization NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxNP "Has the same relation to NP as MaxSNP does to SNP.\\n\\nContains MaxPB.\\n\\nThe closure of MaxNP under PTAS reduction is APX [KMS+99], [CT94].")
 ClassAssertion(:Class :MaxNP)
 AnnotationAssertion(rdfs:label :MaxNP "MaxNP")
 AnnotationAssertion(rdfs:comment :MaxNP "Maximization NP")
-
 Declaration(NamedIndividual(:NP))
 ClassAssertion(:Class :NP)
 AnnotationAssertion(rdfs:label :NP "NP")
-
 Declaration(NamedIndividual(:MaxSNP))
 ClassAssertion(:Class :MaxSNP)
 AnnotationAssertion(rdfs:label :MaxSNP "MaxSNP")
-
 Declaration(NamedIndividual(:SNP))
 ClassAssertion(:Class :SNP)
 AnnotationAssertion(rdfs:label :SNP "SNP")
-
 Declaration(NamedIndividual(:MaxPB))
 ClassAssertion(:Class :MaxPB)
 AnnotationAssertion(rdfs:label :MaxPB "MaxPB")
-
 Declaration(NamedIndividual(:APX))
 ClassAssertion(:Class :APX)
 AnnotationAssertion(rdfs:label :APX "APX")
-
 # "Has the same relation to NP as MaxSNP does to SNP."
 # This is interpreted as MaxNP being the class of maximization problems
 # corresponding to the decision problems in NP, analogous to MaxSNP and SNP.
 # The :isFunctionVersionOf property captures this type of relationship.
 ObjectPropertyAssertion(:isFunctionVersionOf :MaxNP :NP)
 ObjectPropertyAssertion(:isFunctionVersionOf :MaxSNP :SNP)
-
 # "Contains MaxPB."
 ObjectPropertyAssertion(:isSubClassOf :MaxPB :MaxNP)
-
 # "The closure of MaxNP under PTAS reduction is APX [KMS+99], [CT94]."
 # A new object property is introduced to capture the concept of a class
 # being the closure of another class under a specific type of reduction.
-
-
-
-
-
 ObjectPropertyAssertion(
     Annotation(:reference "KMS+99")
     Annotation(:reference "CT94")
     :isClosureOfUnderPTASReductions :APX :MaxNP
 )
-
 )

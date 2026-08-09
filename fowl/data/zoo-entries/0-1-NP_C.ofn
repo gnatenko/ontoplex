@@ -3,38 +3,25 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
-
-
-
-
-
 Declaration(NamedIndividual(:0-1-NP_C))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :0-1-NP_C "0-1-NP_C: Binary Restriction of NP Over The Complex Numbers")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :0-1-NP_C "The intersection of NP_C with {0,1}^* (i.e. the set of binary strings).\\n\\nContains NP.\\n\\nIs contained in PSPACE, and in AM assuming the Extended Riemann Hypothesis [Koi96].")
 Declaration(NamedIndividual(:AM))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:NP_C))
 Declaration(NamedIndividual(:PSPACE))
-
 ClassAssertion(:Class :0-1-NP_C)
 ClassAssertion(:Class :AM)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :NP_C)
 ClassAssertion(:Class :PSPACE)
-
 AnnotationAssertion(rdfs:comment :0-1-NP_C "Binary Restriction of NP Over The Complex Numbers. The intersection of NP_C with {0,1}[power]* (i.e. the set of binary strings).")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :0-1-NP_C "Binary Restriction of NP Over The Complex Numbers")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :0-1-NP_C "The intersection of NP_C with {0,1}[power]* (i.e. the set of binary strings). Contains NP. Is contained in PSPACE, and in AM assuming the Extended Riemann Hypothesis [Koi96].")
-
 ObjectPropertyAssertion(:isBinaryRestrictionOf :0-1-NP_C :NP_C)
-
 # "Contains NP."
 ObjectPropertyAssertion(:isSubClassOf :NP :0-1-NP_C)
-
 # "Is contained in PSPACE"
 ObjectPropertyAssertion(:isSubClassOf :0-1-NP_C :PSPACE)
-
 # "and in AM assuming the Extended Riemann Hypothesis [Koi96]."
 ObjectPropertyAssertion(
     Annotation(:reference "[Koi96]")
@@ -42,5 +29,4 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "This inclusion holds assuming the Extended Riemann Hypothesis.")
     :isSubClassOf :0-1-NP_C :AM
 )
-
 )

@@ -2,44 +2,35 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:FBPP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FBPP "FBPP: Function BPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FBPP "Has the same relation to BPP as FNP does to NP. Equivalently, it is the randomised analogue of FP.")
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:FNP))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:FP))
 Declaration(NamedIndividual(:P))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :FBPP)
 ClassAssertion(:Class :BPP)
 ClassAssertion(:Class :FNP)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :FP)
 ClassAssertion(:Class :P)
-
 ############################
 #   Object Property Assertions
 ############################
-
 AnnotationAssertion(rdfs:comment :FBPP "Function BPP. The text provides two equivalent characterizations: 1. It has the same relation to BPP as FNP does to NP. 2. It is the randomised analogue of FP.")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :FBPP "FBPP: Function BPP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FBPP "Has the same relation to BPP as FNP does to NP.\\nEquivalently, it is the randomised analogue of FP.")
-
 # "Has the same relation to BPP as FNP does to NP."
 # The relation between FNP and NP is :isFunctionVersionOf.
 ObjectPropertyAssertion(:isFunctionVersionOf :FBPP :BPP)
-
 # "Equivalently, it is the randomised analogue of FP."
 # The relation of being a "randomised analogue" is captured by :extendsByBoundedProbability,
 # mirroring the relationship between BPP and P.
 ObjectPropertyAssertion(:extendsByBoundedProbability :FBPP :FP)
-
 # Background facts mentioned or implied in the text for context.
 # "as FNP does to NP"
 ObjectPropertyAssertion(:isFunctionVersionOf :FNP :NP)
@@ -47,5 +38,4 @@ ObjectPropertyAssertion(:isFunctionVersionOf :FNP :NP)
 ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
 # The "randomised analogue" concept is based on the BPP-P relationship.
 ObjectPropertyAssertion(:extendsByBoundedProbability :BPP :P)
-
 )

@@ -2,13 +2,14 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
 Declaration(NamedIndividual(:LOGCFL))
 ClassAssertion(:Class :LOGCFL)
 Declaration(NamedIndividual(:LOGCFL_poly))
 ClassAssertion(:Class :LOGCFL_poly)
 ClassAssertion(:Class <https://ontoplex.org/SAC^1>)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/SAC^1> "SAC^1: Semi-Unbounded-Fanin AC^1")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/SAC^1> "See SAC for definition.\\n\\nEquals LOGCFL/poly [Ven91].\\n\\nContained in ⊕SAC^1 [GW96].")
 Declaration(NamedIndividual(:paritySAC1))
 ClassAssertion(:Class :paritySAC1)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/SAC^1> "See SAC for definition.")

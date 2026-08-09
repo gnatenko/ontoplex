@@ -6,33 +6,15 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:SparseProblems))
 AnnotationAssertion(:comment :SparseProblems "The class of problems such that the number of 'yes' instances of size n is upper-bounded by a polynomial in n.")
-
 Declaration(NamedIndividual(:PSuperterseProblems))
 AnnotationAssertion(:comment :PSuperterseProblems "A problem is p-superterse if, given k Boolean formulas F_1,...,F_k, one cannot rule out even one of the 2[power]k possibilities for their satisfiability in polynomial time, unless P = NP. This concept is from [BKS95].")
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:NPC))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NPC "NPC: NP-Complete")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPC "The class of decision problems such that (1) they're in NP and (2) every problem in NP is reducible to them (under some notion of reduction).  In other words, the hardest problems in NP.\\n\\nTwo notions of reduction from problem A to problem B are usually considered:\\n\\nKarp or many-one reductions.  Here a polynomial-time algorithm is given as input an instance of problem A, and must produce as output an instance of problem B.\\nTuring reductions, in this context also called Cook reductions.  Here the algorithm for problem B can make arbitrarily many calls to an oracle for problem A.\\n\\nSome examples of NP-complete problems are discussed under the entry for NP.\\n\\nThe classic reference on NPC is [GJ79].\\n\\nUnless P = NP, NPC does not contain any sparse problems: that is, problems such that the number of 'yes' instances of size n is upper-bounded by a polynomial in n [Mah82].\\n\\nA famous conjecture [BH77] asserts that all NP-complete problems are polynomial-time isomorphic -- i.e. between any two problems, there is a one-to-one and onto Karp reduction. If that's true, the NP-complete problems could be interpreted as mere \"relabelings\" of one another.\\n\\nNP-complete problems are p-superterse unless P = NP [BKS95].  This means that, given k Boolean formulas F_1,...,F_k, if you can rule out even one of the 2^k possibilities in polynomial time (e.g., \"if F_1,...,F_k-1 are all unsatisfiable then F_k is satisfiable\"), then P = NP.")
 ClassAssertion(:Class :NPC)
-
 AnnotationAssertion(:comment :NPC "The class of decision problems such that (1) they're in NP and (2) every problem in NP is reducible to them (under some notion of reduction). In other words, the hardest problems in NP. Two notions of reduction from problem A to problem B are usually considered: Karp or many-one reductions (where a polynomial-time algorithm is given as input an instance of problem A, and must produce as output an instance of problem B) and Turing reductions, in this context also called Cook reductions (where the algorithm for problem B can make arbitrarily many calls to an oracle for problem A). Some examples of NP-complete problems are discussed under the entry for NP.")
 AnnotationAssertion(Annotation(:reference "GJ79") :comment :NPC "The classic reference on NPC is [GJ79].")
-
-
-
-
-
-
-
-
 )

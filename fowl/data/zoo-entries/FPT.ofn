@@ -2,24 +2,17 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:EPTAS))
 ClassAssertion(:Class :EPTAS)
-
 Declaration(NamedIndividual(:FPR))
 ClassAssertion(:Class :FPR)
-
 Declaration(NamedIndividual(:FPT))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPT "FPT: Fixed-Parameter Tractable")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPT "The class of decision problems of the form (x,k), k a parameter, that are solvable in time f(k)p(|x|), where f is arbitrary and p is a polynomial.\\n\\nThe basic class of the theory of fixed-parameter tractability, as described by Downey and Fellows [DF99].\\n\\nTo separate FPT and W[2], one could show there is no proof system for CNF formulae that admits proofs of size f(k)n^O(1), where f is a computable function and n is the size of the formula.\\n\\nContained in FPT_nu, W[1], and FPR.\\n\\nContains FPTAS [CC97], as well as FPT_su.\\n\\nContains EPTAS unless FPT = W[1] [Baz95].")
 ClassAssertion(
     Annotation(<https://ontoplex.org/zoo/head> "FPT: Fixed-Parameter Tractable")
     Annotation(<https://ontoplex.org/zoo/body> "The class of decision problems of the form (x,k), k a parameter, that are solvable in time f(k)p(|x|), where f is arbitrary and p is a polynomial.")
@@ -27,33 +20,23 @@ ClassAssertion(
     Annotation(:reference "[DF99]")
     :Class :FPT
 )
-
 Declaration(NamedIndividual(:FPTAS))
 ClassAssertion(:Class :FPTAS)
-
 Declaration(NamedIndividual(:FPT_nu))
 ClassAssertion(:Class :FPT_nu)
-
 Declaration(NamedIndividual(:FPT_su))
 ClassAssertion(:Class :FPT_su)
-
 Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
-
 Declaration(NamedIndividual(<https://ontoplex.org/W[1]>))
 ClassAssertion(:Class <https://ontoplex.org/W[1]>)
-
 Declaration(NamedIndividual(<https://ontoplex.org/W[2]>))
 ClassAssertion(:Class <https://ontoplex.org/W[2]>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # The definition of FPT
 ObjectPropertyAssertion(:fptTime :FPT :Poly)
-
 # To separate FPT and W[2], one could show...
 # This implies that FPT != W[2] is a major conjecture.
 # Since we know FPT is a subclass of W[1] which is a subclass of W[2],
@@ -63,19 +46,16 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "To separate FPT and W[2], one could show there is no proof system for CNF formulae that admits proofs of size f(k)n^O(1), where f is a computable function and n is the size of the formula.")
     :isNotSubClassOf <https://ontoplex.org/W[2]> :FPT
 )
-
 # Contained in FPT_nu, W[1], and FPR.
 ObjectPropertyAssertion(:isSubClassOf :FPT :FPT_nu)
 ObjectPropertyAssertion(:isSubClassOf :FPT <https://ontoplex.org/W[1]>)
 ObjectPropertyAssertion(:isSubClassOf :FPT :FPR)
-
 # Contains FPTAS [CC97], as well as FPT_su.
 ObjectPropertyAssertion(
     Annotation(:reference "[CC97]")
     :isSubClassOf :FPTAS :FPT
 )
 ObjectPropertyAssertion(:isSubClassOf :FPT_su :FPT)
-
 # Contains EPTAS unless FPT = W[1] [Baz95].
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
@@ -84,5 +64,4 @@ ObjectPropertyAssertion(
     
     :isSubClassOf :EPTAS :FPT
 )
-
 )

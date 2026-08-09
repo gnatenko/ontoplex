@@ -3,25 +3,17 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 # Classes
 Declaration(NamedIndividual(:BPP_path))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPP_path "BPP_path: Threshold BPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPP_path "Same as BPP, except that now the computation paths need not all have the same length.\\n\\nDefined in [HHT97], where the following was also shown:\\n\\nBPP_path contains MA and P^NP[log], and is contained in PP and BPP^NP.\\nBPP_path is closed under complementation, intersection, and union.\\nIf BPP_path = BPP_path^BPP_path, then PH collapses to BPP_path.\\nIf BPP_path contains Σ_2P, then PH collapses to BPP^NP.\\n\\nThere exists an oracle relative to which BPP_path is not contained in Σ_2P [BGM02].\\n\\nAn alternate characterization of BPP_path uses the idea of post-selection. That is, BPP_path is the class of languages L for which there exists a pair of polynomial-time Turing machines A and B such that the following conditions hold for all x:\\n* If x\\in L, \\Pr_{r\\in\\{0,1\\}^{\\mathrm{poly}(\\left\\vert x\\right\\vert)}}\\left[A(x,r)\\mid B(x,r)\\right]\\ge \\frac23.\\n* If x\\notin L, \\Pr_{r\\in\\{0,1\\}^{\\mathrm{poly}(\\left\\vert x\\right\\vert)}}\\left[A(x,r)\\mid B(x,r)\\right].\\n* \\Pr_{r\\in\\{0,1\\}^{\\mathrm{poly}(n)}}\\left[B(x,r)\\right]>0.\\nWe say that B is the post-selector. Intuitively, this characterization allows a BPP machine to require that its random bits have some special but easily verifiable property. This characterization makes the inclusion NP ⊆ BPP_path nearly trivial.\\n\\n''See Also'': PostBQP (quantum analogue).")
 Declaration(NamedIndividual(:MA))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
@@ -31,23 +23,19 @@ Declaration(NamedIndividual(:PH))
 Declaration(NamedIndividual(:Sigma_2_p))
 Declaration(NamedIndividual(:PostBQP))
 Declaration(NamedIndividual(:coBPP_path))
-
 # Relativized Classes
 Declaration(NamedIndividual(<https://ontoplex.org/P^NP_log>))
 Declaration(NamedIndividual(<https://ontoplex.org/BPP^NP>))
 Declaration(NamedIndividual(<https://ontoplex.org/BPP_path^BPP_path>))
 Declaration(NamedIndividual(<https://ontoplex.org/BPP_path^oracle_BGM02>))
 Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2_p^oracle_BGM02>))
-
 # Problems and Oracles
 Declaration(NamedIndividual(:SAT))
 Declaration(NamedIndividual(:BPP_path_complete))
 Declaration(NamedIndividual(:_oracle_BGM02))
-
 ############################
 #   Class Assertions
 ############################
-
 # Classes
 ClassAssertion(:Class :BPP_path)
 ClassAssertion(:Class :MA)
@@ -59,14 +47,12 @@ ClassAssertion(:Class :PH)
 ClassAssertion(:Class :Sigma_2_p)
 ClassAssertion(:Class :PostBQP)
 ClassAssertion(:Class :coBPP_path)
-
 # Relativized Classes
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP_log>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/BPP^NP>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/BPP_path^BPP_path>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/BPP_path^oracle_BGM02>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/Sigma_2_p^oracle_BGM02>)
-
 # Problems and Oracles
 ClassAssertion(:Oracle :SAT)
 AnnotationAssertion(rdfs:comment :SAT "The Boolean satisfiability problem, a canonical NP-complete problem.")
@@ -74,45 +60,33 @@ ClassAssertion(:Oracle :BPP_path_complete)
 AnnotationAssertion(rdfs:comment :BPP_path_complete "A problem that is complete for BPP_path under an appropriate reduction.")
 ClassAssertion(:Oracle :_oracle_BGM02)
 AnnotationAssertion(rdfs:comment :_oracle_BGM02 "An oracle constructed in [BGM02] to separate BPP_path from Sigma_2_p.")
-
 ############################
 #   BPP_path Definition and Properties
 ############################
-
 AnnotationAssertion(Annotation(:reference "[HHT97]") rdfs:comment :BPP_path "BPP_path, or Threshold BPP, is the same as BPP, except that now the computation paths need not all have the same length.")
-
 AnnotationAssertion(rdfs:comment :BPP_path "An alternate characterization of BPP_path uses the idea of post-selection. That is, BPP_path is the class of languages L for which there exists a pair of polynomial-time Turing machines A and B such that the following conditions hold for all x:
 * If x \\in L, \\Pr_{r\\in\\{0,1\\}^{\\mathrm{poly}(\\left\\vert x\\right\\vert)}}\\left[A(x,r)=1 \\mid B(x,r)=1\\right]\\ge \\frac23.
 * If x \\notin L, \\Pr_{r\\in\\{0,1\\}^{\\mathrm{poly}(\\left\\vert x\\right\\vert)}}\\left[A(x,r)=1 \\mid B(x,r)=1\\right] \\le \\frac13. (Note: The bound was missing in the source text and has been completed based on standard definitions).
 * \\Pr_{r\\in\\{0,1\\}^{\\mathrm{poly}(n)}}\\left[B(x,r)=1\\right]>0.
 We say that B is the post-selector. Intuitively, this characterization allows a BPP machine to require that its random bits have some special but easily verifiable property.")
-
 ############################
 #   Subclass Relationships
 ############################
-
 ObjectPropertyAssertion(Annotation(:reference "[HHT97]") :isSubClassOf :MA :BPP_path)
-
 ObjectPropertyAssertion(Annotation(:reference "[HHT97]") :isSubClassOf <https://ontoplex.org/P^NP_log> :BPP_path)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP_log> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP_log> :SAT)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^NP_log> "The class of problems solvable in polynomial time with a logarithmic number of queries to an NP oracle.")
-
 ObjectPropertyAssertion(Annotation(:reference "[HHT97]") :isSubClassOf :BPP_path :PP)
-
 ObjectPropertyAssertion(Annotation(:reference "[HHT97]") :isSubClassOf :BPP_path <https://ontoplex.org/BPP^NP>)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP^NP> :BPP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BPP^NP> :SAT)
-
 ObjectPropertyAssertion(Annotation(rdfs:comment "This inclusion is a nearly trivial consequence of the post-selection characterization of BPP_path.") :isSubClassOf :NP :BPP_path)
-
 ############################
 #   Closure Properties [HHT97]
 ############################
-
 ObjectPropertyAssertion(Annotation(:reference "[HHT97]") :isClassOfComplementsFor :coBPP_path :BPP_path)
 ObjectPropertyAssertion(Annotation(:reference "[HHT97]") :isEqualTo :BPP_path :coBPP_path)
-
 # BPP_path is closed under intersection and union. This is not directly expressible using the given schema properties.
 ObjectPropertyAssertion(
     Annotation(:reference "[HHT97]") 
@@ -122,43 +96,34 @@ ObjectPropertyAssertion(
     Annotation(:reference "[HHT97]") 
      
     :isSubClassOf :BPP_path :BPP_path)
-
 ############################
 #   Collapse Consequences [HHT97]
 ############################
-
 # If BPP_path = BPP_path[power]BPP_path, then PH collapses to BPP_path.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP_path^BPP_path> :BPP_path)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BPP_path^BPP_path> :BPP_path_complete)
-
 ObjectPropertyAssertion(
     Annotation(:reference "[HHT97]") 
      
     :isSubClassOf :BPP_path :BPP_path)
-
 # If BPP_path contains Sigma_2_p, then PH collapses to BPP[power]NP.
 ObjectPropertyAssertion(
     Annotation(:reference "[HHT97]") 
      
     :isSubClassOf :Sigma_2_p :Sigma_2_p)
-
 ############################
 #   Oracle Separation [BGM02]
 ############################
-
 # There exists an oracle relative to which BPP_path is not contained in Sigma_2_p.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP_path^oracle_BGM02> :BPP_path)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BPP_path^oracle_BGM02> :_oracle_BGM02)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Sigma_2_p^oracle_BGM02> :Sigma_2_p)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/Sigma_2_p^oracle_BGM02> :_oracle_BGM02)
 ObjectPropertyAssertion(Annotation(:reference "[BGM02]") :isNotSubClassOf <https://ontoplex.org/BPP_path^oracle_BGM02> <https://ontoplex.org/Sigma_2_p^oracle_BGM02>)
-
 ############################
 #   Analogues and See Also
 ############################
-
 # PostBQP is the quantum analogue of BPP_path.
 ObjectPropertyAssertion(:isQuantumAnalogueOf :PostBQP :BPP_path)
 AnnotationAssertion(rdfs:comment :PostBQP "The quantum analogue of BPP_path.")
-
 )

@@ -2,34 +2,22 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
 Declaration(NamedIndividual(<https://ontoplex.org/P^NP[log]>))AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^NP[log]> "The class of decision problems solvable by a P machine, that can make O(log n) queries to an NP oracle (where n is the length of the input).")
-
-
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^NP[log]> "P^NP[log]: P With Log NP Queries")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^NP[log]> "Also known as Θ_2^P.\\n\\nThe class of decision problems solvable by a P machine, that can make O(log n) queries to an NP oracle (where n is the length of the input).\\n\\nEquals P^||NP, the class of decision problems solvable by a P machine that can make polynomially many nonadaptive queries to an NP oracle (i.e. queries that do not depend on the outcomes of previous queries) ([BH91] and [Hem89] independently).\\n\\nP^NP[log] is contained in PP [BHW89].\\n\\nDetermining the winner in an election system proposed in 1876 by Charles Dodgson (a.k.a. Lewis Carroll) has been shown to be complete for P^NP[log] [HHR97].\\n\\nContains P^NP[k] for all constants k.")
 Declaration(NamedIndividual(<https://ontoplex.org/Theta_2^p>))
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/Theta_2^p> "An alternative name for P[power]NP[log]. Also known as Θ₂ᵖ.")
-
 Declaration(NamedIndividual(<https://ontoplex.org/P^||NP>))
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^||NP> "The class of decision problems solvable by a P machine that can make polynomially many nonadaptive queries to an NP oracle (i.e. queries that do not depend on the outcomes of previous queries). Equal to P[power]NP[log].")
-
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:PP))
 Declaration(NamedIndividual(:SAT))
-
 Declaration(NamedIndividual(:DodgsonWinner))
 AnnotationAssertion(rdfs:comment :DodgsonWinner "The problem of determining the winner in an election system proposed in 1876 by Charles Dodgson (a.k.a. Lewis Carroll).")
-
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:Poly))
-
 ClassAssertion(:Class <https://ontoplex.org/P^NP[log]>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[log]>)
 ClassAssertion(:Class <https://ontoplex.org/Theta_2^p>)
@@ -43,31 +31,24 @@ ClassAssertion(:Oracle :SAT)
 ClassAssertion(:Problem :DodgsonWinner)
 ClassAssertion(:Bound :Log)
 ClassAssertion(:Bound :Poly)
-
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[log]> :P)
 ObjectPropertyAssertion(Annotation(rdfs:comment "SAT is used as the canonical NP-complete oracle for an 'NP oracle'.") :hasPower <https://ontoplex.org/P^NP[log]> :SAT)
 ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P^NP[log]> :Log)
-
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^||NP> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^||NP> :SAT)
 ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P^||NP> :Poly)
-
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
-
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/P^NP[log]> <https://ontoplex.org/Theta_2^p>)
-
 ObjectPropertyAssertion(
     Annotation(:reference "[BH91]")
     Annotation(:reference "[Hem89]")
     :isEqualTo <https://ontoplex.org/P^NP[log]> <https://ontoplex.org/P^||NP>
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "[BHW89]")
     :isSubClassOf <https://ontoplex.org/P^NP[log]> :PP
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "[HHR97]")
     :isMemberOf :DodgsonWinner <https://ontoplex.org/P^NP[log]>

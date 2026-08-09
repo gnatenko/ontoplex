@@ -2,14 +2,13 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:UAP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :UAP "UAP: Unambiguous Alternating Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :UAP "Same as AP, except we are promised that each existential quantifier has at most one 'yes' path, and each universal quantifier has at most one 'no' path.\\n\\nContains UP.\\n\\nDefined in [NR98], where it was also shown that, even though AP = PSPACE, it is unlikely that the same is true for UAP, since UAP is contained in SPP.\\n\\n[CGR+04] have also shown that UAP^UAP = UAP, and that UAP contains Graph Isomorphism problem.")
 Declaration(NamedIndividual(:AP))
 Declaration(NamedIndividual(:UP))
 Declaration(NamedIndividual(:SPP))
@@ -17,91 +16,65 @@ Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:GraphIsomorphism))
 Declaration(NamedIndividual(:UAP_oracle_UAP))
 Declaration(NamedIndividual(:UAP-complete))
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :UAP)
 AnnotationAssertion(rdfs:comment :UAP "Unambiguous Alternating Polynomial-Time. Same as AP, except we are promised that each existential quantifier has at most one 'yes' path, and each universal quantifier has at most one 'no' path.")
 # "it is unlikely that the same is true for UAP [as for AP=PSPACE], since UAP is contained in SPP" [NR98]
 # This implies that UAP = PSPACE is considered unlikely.
-
-
 ClassAssertion(:Class :AP)
 AnnotationAssertion(rdfs:comment :AP "Alternating Polynomial-Time")
-
 ClassAssertion(:Class :UP)
 AnnotationAssertion(rdfs:comment :UP "Unambiguous Non-deterministic Polynomial-Time")
-
 ClassAssertion(:Class :SPP)
 AnnotationAssertion(rdfs:comment :SPP "Stoic Polynomial-Time")
-
 ClassAssertion(:Class :PSPACE)
 AnnotationAssertion(rdfs:comment :PSPACE "Polynomial Space")
-
 ClassAssertion(:Problem :GraphIsomorphism)
 AnnotationAssertion(rdfs:comment :GraphIsomorphism "The Graph Isomorphism problem.")
-
 ClassAssertion(:Class.Relative :UAP_oracle_UAP)
 AnnotationAssertion(rdfs:comment :UAP_oracle_UAP "The complexity class UAP with an oracle for a UAP-complete problem.")
-
 ClassAssertion(:Oracle :UAP-complete)
 AnnotationAssertion(rdfs:comment :UAP-complete "A canonical problem that is complete for the class UAP, used as an oracle.")
-
-
 ############################
 #   Property Assertions
 ############################
-
 # "Same as AP..."
 # "Defined in [NR98]"
 ObjectPropertyAssertion(
     Annotation(:reference "NR98")
     :isUnambiguousVersionOf :UAP :AP
 )
-
 # "Contains UP."
 ObjectPropertyAssertion(
     Annotation(:reference "NR98")
     :isSubClassOf :UP :UAP
 )
-
 # "...even though AP = PSPACE..." from [NR98]
 ObjectPropertyAssertion(
     Annotation(:reference "NR98")
     :isEqualTo :AP :PSPACE
 )
-
 # "...UAP is contained in SPP." from [NR98]
 ObjectPropertyAssertion(
     Annotation(:reference "NR98")
     :isSubClassOf :UAP :SPP
 )
-
 # Definition of UAP[power]UAP
 ObjectPropertyAssertion(:hasBase :UAP_oracle_UAP :UAP)
 ObjectPropertyAssertion(:hasPower :UAP_oracle_UAP :UAP-complete)
-
 # "[CGR+04] have also shown that UAP[power]UAP = UAP"
 ObjectPropertyAssertion(
     Annotation(:reference "CGR+04")
     :isEqualTo :UAP_oracle_UAP :UAP
 )
-
 # "...and that UAP contains Graph Isomorphism problem." from [CGR+04]
 ObjectPropertyAssertion(
     Annotation(:reference "CGR+04")
     :isMemberOf :GraphIsomorphism :UAP
 )
-
 )

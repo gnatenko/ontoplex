@@ -3,65 +3,41 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 # Class: YQP
 Declaration(NamedIndividual(:YQP))
-ClassAssertion(:Class :YQP)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :YQP "YQP: Yaroslav BQP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :YQP "Is to YPP as BQP is to BPP, and QMA is to MA.\\nThe machine is now a quantum computer and the advice is a quantum state |[psi]_n>.\\nContains BQP and YPP, and is contained in QMA and BQP/qpoly.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :YQP "Is to YPP as BQP is to BPP, and QMA is to MA.  The machine is now a quantum computer and the advice is a quantum state |ψ_n>.\\n\\nContains BQP and YPP, and is contained in QMA and BQP/qpoly.")
+ClassAssertion(:Class :YQP)
 AnnotationAssertion(rdfs:label :YQP "Yaroslav BQP")
 AnnotationAssertion(rdfs:comment :YQP "A quantum computer that takes a quantum state |[psi]_n> as advice.")
-
 # Class: YPP
 Declaration(NamedIndividual(:YPP))
 ClassAssertion(:Class :YPP)
-
 # Class: BQP
 Declaration(NamedIndividual(:BQP))
 ClassAssertion(:Class :BQP)
-
 # Class: BPP
 Declaration(NamedIndividual(:BPP))
 ClassAssertion(:Class :BPP)
-
 # Class: QMA
 Declaration(NamedIndividual(:QMA))
 ClassAssertion(:Class :QMA)
-
 # Class: MA
 Declaration(NamedIndividual(:MA))
 ClassAssertion(:Class :MA)
-
 # Class: BQP/qpoly
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/qpoly>))
 ClassAssertion(:Class <https://ontoplex.org/BQP/qpoly>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # YQP is to YPP as BQP is to BPP, and QMA is to MA.
 # This is interpreted as a "quantum analogue" relationship.
 ObjectPropertyAssertion(
@@ -70,16 +46,12 @@ ObjectPropertyAssertion(
 )
 ObjectPropertyAssertion(:isQuantumAnalogueOf :BQP :BPP)
 ObjectPropertyAssertion(:isQuantumAnalogueOf :QMA :MA)
-
 # Contains BQP and YPP
 ObjectPropertyAssertion(:isSubClassOf :BQP :YQP)
 ObjectPropertyAssertion(:isSubClassOf :YPP :YQP)
-
 # and is contained in QMA and BQP/qpoly.
 ObjectPropertyAssertion(:isSubClassOf :YQP :QMA)
 ObjectPropertyAssertion(:isSubClassOf :YQP <https://ontoplex.org/BQP/qpoly>)
-
 # Auxiliary definition for BQP/qpoly, which is BQP with quantum polynomial advice.
 ObjectPropertyAssertion(:extendsByAdvice_quantum_polynomial <https://ontoplex.org/BQP/qpoly> :BQP)
-
 )

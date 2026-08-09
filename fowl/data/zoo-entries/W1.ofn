@@ -2,97 +2,64 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
-
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 # Classes
 Declaration(NamedIndividual(:W-1))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :W-1 "W[1]: Weighted Analogue of NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :W-1 "The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to the following:\\n\\n'''Weighted 3SAT:''' Given a 3SAT formula, does it have a satisfying assignment of Hamming weight k?\\n\\nA fixed-parameter reduction is a Turing reduction that takes time at most f(k)p(|x|), where f is an arbitrary function and p is a polynomial.  Also, if the input is (x,k), then all Weighted 3SAT instances the algorithm queries about must have the form  where k' is at most k.\\n\\nContains FPT.\\n\\nDefined in [DF99], where the following is also shown:\\n\\nIf FPT = W[1] then NP is contained in DTIME(2^o(n)).\\n\\nW[1] can be generalized to W[t].")
 ClassAssertion(:Class :W-1)
 AnnotationAssertion(rdfs:comment :W-1 "Weighted Analogue of NP. The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to Weighted 3SAT.")
 AnnotationAssertion(:reference :W-1 "DF99")
-
 Declaration(NamedIndividual(:W-t))
 ClassAssertion(:Class :W-t)
 AnnotationAssertion(rdfs:comment :W-t "The t-th level of the W hierarchy, a generalization of W[1].")
-
-
 Declaration(NamedIndividual(:FPT))
 ClassAssertion(:Class :FPT)
-
 Declaration(NamedIndividual(:NP))
 ClassAssertion(:Class :NP)
-
 Declaration(NamedIndividual(:DTIME_2_pow_o_n))
 ClassAssertion(:Class :DTIME_2_pow_o_n)
 AnnotationAssertion(rdfs:comment :DTIME_2_pow_o_n "The class of problems solvable in deterministic sub-exponential time, DTIME(2[power]o(n)).")
-
 # Problems
 Declaration(NamedIndividual(:Weighted-3SAT))
 ClassAssertion(:Problem :Weighted-3SAT)
 AnnotationAssertion(rdfs:comment :Weighted-3SAT "The problem: given a 3SAT formula, does it have a satisfying assignment of Hamming weight k?")
-
 # Bounds
 Declaration(NamedIndividual(:2_pow_o_n))
 ClassAssertion(:Bound :2_pow_o_n)
 AnnotationAssertion(rdfs:comment :2_pow_o_n "The class of functions f(n) that are in 2[power]o(n).")
-
-
 # Hierarchy-related abstract entities
 Declaration(NamedIndividual(:_w_h))
 ClassAssertion(:Hierarchy :_w_h)
 AnnotationAssertion(rdfs:comment :_w_h "The W hierarchy.")
-
 Declaration(NamedIndividual(:_w_1))
 ClassAssertion(:LevelOfHierarchy :_w_1)
-
 Declaration(NamedIndividual(:_w_t))
 ClassAssertion(:LevelOfHierarchy :_w_t)
-
-
 ############################
 #   Axioms
 ############################
-
 # W-Hierarchy Structure
 ObjectPropertyAssertion(:isLevelOf :_w_1 :_w_h)
 ObjectPropertyAssertion(:isOnLevel :W-1 :_w_1)
 ObjectPropertyAssertion(:isLevelOf :_w_t :_w_h)
 ObjectPropertyAssertion(:isOnLevel :W-t :_w_t)
-
-
 # Class and Problem Relations
-
 # W[1] is the class of problems fixed-parameter reducible to Weighted 3SAT.
 # We model this by stating that Weighted 3SAT is complete for W[1] under these reductions.
 ObjectPropertyAssertion(Annotation(:reference "DF99") :isHardFor_wrtFPReductions :Weighted-3SAT :W-1)
 ObjectPropertyAssertion(Annotation(:reference "DF99") :isMemberOf :Weighted-3SAT :W-1)
-
 # FPT is contained in W[1].
 ObjectPropertyAssertion(Annotation(:reference "DF99") :isSubClassOf :FPT :W-1)
-
 # Definition of DTIME(2[power]o(n))
 ObjectPropertyAssertion(:dTime :DTIME_2_pow_o_n :2_pow_o_n)
-
-
 # Hypothetical statement: If FPT = W[1] then NP is contained in DTIME(2[power]o(n)).
 # This is a proven theorem about a hypothetical equality, shown in [DF99].
-
 Declaration(NamedIndividual(:fpt_eq_w1_implies_np_subexp))
-
-
 )

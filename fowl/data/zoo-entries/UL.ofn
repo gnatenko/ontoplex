@@ -6,86 +6,48 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:UL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :UL "UL: Unambiguous L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :UL "Has the same relation to L as UP does to P.\\n\\nThe problem of reachability in directed planar graphs lies in UL [SES05].\\n\\nIf UL = NL, then FNL is contained in #L [AJ93].")
 ClassAssertion(:Class :UL)
 AnnotationAssertion(rdfs:comment :UL "The class Unambiguous L.")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :UL "UL: Unambiguous L")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :UL "Has the same relation to L as UP does to P.
-The problem of reachability in directed planar graphs lies in UL [SES05].
-If UL = NL, then FNL is contained in sharpL [AJ93].")
-
 Declaration(NamedIndividual(:L))
 ClassAssertion(:Class :L)
-
 Declaration(NamedIndividual(:UP))
 ClassAssertion(:Class :UP)
-
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
-
 Declaration(NamedIndividual(:NL))
 ClassAssertion(:Class :NL)
-
 Declaration(NamedIndividual(:FNL))
 ClassAssertion(:Class :FNL)
 AnnotationAssertion(rdfs:comment :FNL "The class of functions computable by a nondeterministic log-space transducer.")
-
 Declaration(NamedIndividual(<https://ontoplex.org/#_L>))
 ClassAssertion(:Class <https://ontoplex.org/#_L>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/#_L> "The class of functions that count the number of accepting paths of a nondeterministic log-space Turing machine. The '#' character is replaced by 'sharp_' to form a valid IRI.")
-
 Declaration(NamedIndividual(:PlanarReachability))
 ClassAssertion(:Problem :PlanarReachability)
 AnnotationAssertion(rdfs:comment :PlanarReachability "The problem of reachability in directed planar graphs.")
-
-
 ############################
 #   Axioms
 ############################
-
 # "Has the same relation to L as UP does to P."
 # This is formalized by asserting the newly defined :extendsByUnambiguousNondeterminism property for both pairs.
 ObjectPropertyAssertion(:extendsByUnambiguousNondeterminism :UL :L)
 ObjectPropertyAssertion(:extendsByUnambiguousNondeterminism :UP :P)
-
 # "The problem of reachability in directed planar graphs lies in UL [SES05]."
 ObjectPropertyAssertion(Annotation(:reference "SES05") :isMemberOf :PlanarReachability :UL)
-
 # Definitions of FNL and #L needed for the next fact.
 ObjectPropertyAssertion(:isFunctionVersionOf :FNL :NL)
 ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#_L> :NL)
-
 # "If UL = NL, then FNL is contained in #L [AJ93]."
 # This conditional statement is a proven theorem, but its premise is a major open problem (a hypothesis).
 # We represent the implication, which is not directly expressible in OWL, using a TPTP annotation on the ontology itself.
-
-
 )

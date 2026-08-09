@@ -3,74 +3,52 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
 # Object Property: :isMod_kVersionOf
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 # Individual: :Mod_kL
 Declaration(NamedIndividual(:Mod_kL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :Mod_kL "Mod_kL: Mod-k L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Mod_kL "Has the same relation to L as Mod_kP does to P.\\n\\nFor any prime k, Mod_kL contains SL [KW93].\\n\\nFor any prime k, Mod_kL^ModkL = Mod_kL [HRV00].\\n\\nFor any k>1, contains LogFew [BDH+92].")
 ClassAssertion(:Class :Mod_kL)
 AnnotationAssertion(rdfs:label :Mod_kL "Mod-k L")
 AnnotationAssertion(rdfs:comment :Mod_kL "The class Mod_kL. The 'k' is a parameter, typically an integer > 1. Many properties depend on the value of k, which is specified in annotations on the relevant axioms.")
-
 # Individual: :L
 Declaration(NamedIndividual(:L))
 ClassAssertion(:Class :L)
-
 # Individual: :Mod_kP
 Declaration(NamedIndividual(:Mod_kP))
 ClassAssertion(:Class :Mod_kP)
-
 # Individual: :P
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
-
 # Individual: :SL
 Declaration(NamedIndividual(:SL))
 ClassAssertion(:Class :SL)
-
 # Individual: :LogFew
 Declaration(NamedIndividual(:LogFew))
 ClassAssertion(:Class :LogFew)
-
 # Individual: :Mod_kL_power_Mod_kL
 Declaration(NamedIndividual(<https://ontoplex.org/Mod_kL^Mod_kL>))
 ClassAssertion(:Class.Relative <https://ontoplex.org/Mod_kL^Mod_kL>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/Mod_kL^Mod_kL> "Represents the class Mod_kL relativized to itself, i.e., with an oracle for a Mod_kL-complete problem.")
-
 # Individual: :Mod_kL_complete
 Declaration(NamedIndividual(:Mod_kL_complete))
 ClassAssertion(:Oracle :Mod_kL_complete)
 AnnotationAssertion(rdfs:comment :Mod_kL_complete "A generic placeholder for a Mod_kL-complete problem, used as an oracle. The specific problem depends on the parameter k.")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # "Has the same relation to L as Mod_kP does to P."
 # This is interpreted as there exists a modification relation, which we define as :isMod_kVersionOf,
 # that holds between Mod_kL and L, and also between Mod_kP and P.
 ObjectPropertyAssertion(:isMod_kVersionOf :Mod_kL :L)
 ObjectPropertyAssertion(:isMod_kVersionOf :Mod_kP :P)
-
 # "For any prime k, Mod_kL contains SL [KW93]."
 ObjectPropertyAssertion(
     Annotation(:reference "KW93")
@@ -78,7 +56,6 @@ ObjectPropertyAssertion(
     
     :isSubClassOf :SL :Mod_kL
 )
-
 # "For any prime k, Mod_kL[power]ModkL = Mod_kL [HRV00]."
 # First, define the relativized class
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL)
@@ -90,7 +67,6 @@ ObjectPropertyAssertion(
     
     :isEqualTo <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL
 )
-
 # "For any k>1, contains LogFew [BDH+92]."
 ObjectPropertyAssertion(
     Annotation(:reference "BDH+92")
@@ -98,5 +74,4 @@ ObjectPropertyAssertion(
     
     :isSubClassOf :LogFew :Mod_kL
 )
-
 )

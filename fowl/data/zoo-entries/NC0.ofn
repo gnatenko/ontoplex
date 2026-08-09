@@ -2,55 +2,36 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 Declaration(NamedIndividual(:NC0))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NC0 "NC^0: Level 0 of NC")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NC0 "By definition, a decision problem in NC^0 can depend on only a constant number of bits of the input.  Thus, NC^0 usually refers to functions computable by constant-depth, bounded-fanin circuits.\\n\\nThere is a family of permutations computable by a uniform family of NC^0 circuits that is P-hard to invert [Has88].\\n\\nRecently [AIK04] solved a longstanding open problem by showing that there exist pseudorandom generators and one-way functions in NC^0, based on (for example) the hardness of factoring.  Specifically, in these generators every bit of the output depends on only 4 input bits.  Whether the dependence can be reduced to 3 bits under the same cryptographic assumptions is open, but [AIK04] have some partial results in this direction.  It is known that the dependence cannot be reduced to 2 bits.")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:_nc))
 Declaration(NamedIndividual(:_level0))
 Declaration(NamedIndividual(:INVERT_NC0_PERMS))
-
 # Class and type assertions
 ClassAssertion(:Class :NC0)
 ClassAssertion(:Class :P)
 ClassAssertion(:Hierarchy :_nc)
 ClassAssertion(:LevelOfHierarchy :_level0)
 ClassAssertion(:Problem :INVERT_NC0_PERMS)
-
 # Definition and context for NC[power]0
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :NC0 "NC^0: Level 0 of NC")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NC0 "By definition, a decision problem in NC^0 can depend on only a constant number of bits of the input.
-Thus, NC^0 usually refers to functions computable by constant-depth, bounded-fanin circuits.
-There is a family of permutations computable by a uniform family of NC^0 circuits that is P-hard to invert [Has88].
-Recently [AIK04] solved a longstanding open problem by showing that there exist pseudorandom generators and one-way functions in NC^0, based on (for example) the hardness of factoring.
-Specifically, in these generators every bit of the output depends on only 4 input bits.
-Whether the dependence can be reduced to 3 bits under the same cryptographic assumptions is open, but [AIK04] have some partial results in this direction.
-It is known that the dependence cannot be reduced to 2 bits.")
 AnnotationAssertion(rdfs:comment :NC0 "By definition, a decision problem in NC[power]0 can depend on only a constant number of bits of the input. Thus, NC[power]0 usually refers to functions computable by constant-depth, bounded-fanin circuits.")
 ObjectPropertyAssertion(:isLevelOf :_level0 :_nc)
 ObjectPropertyAssertion(:isOnLevel :NC0 :_level0)
-
 # Fact about a P-hard problem related to NC[power]0
 ObjectPropertyAssertion(
     Annotation(:reference "[Has88]")
     :isHardFor :INVERT_NC0_PERMS :P
 )
 AnnotationAssertion(rdfs:comment :INVERT_NC0_PERMS "Represents the problem of inverting a family of permutations that are computable by a uniform family of NC[power]0 circuits.")
-
 # The following facts about PRGs and OWFs in NC[power]0 are not expressible directly in OWL
 # due to existential quantification and reference to concepts outside the ontology (e.g., 'pseudorandom generator').
 # We use TPTP annotations on the class :NC0 to formalize them.
 # The TPTP formulas use invented predicates like 'is_one_way_function_in_nc0' (a function that is one-way and computable in NC[power]0)
 # and 'has_locality(F, K)' (each output bit of function F depends on at most K input bits).
-
 # Fact: Existence of PRGs and OWFs in NC[power]0 with locality 4.
-
-
 # Open Problem: Can locality be reduced to 3?
-
-
 # Fact: Locality cannot be reduced to 2.
-
-
 )

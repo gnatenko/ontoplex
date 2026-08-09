@@ -5,26 +5,20 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:QCMA))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QCMA "QCMA: Quantum Classical MA")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCMA "The class of decision problems for which a \"yes\" answer can be verified by a quantum computer with access to a classical proof. Also known as the subclass of of QMA with classical witnesses. Defined in [AN02].\\n\\nCalled '''MQA''' by Watrous [Wat09]. \\n\\nContains MA, and is contained in QMA.\\n\\nGiven a black-box group G and a subgroup H, the problem of testing non-membership in H has polynomial QCMA query complexity [AK06].\\n\\nSee [AK06] for a \"quantum oracle separation\" between QCMA and QMA.  No classical oracle separation between QCMA and QMA is currently known.\\n\\nThe problem GROUND STATE CONNECTIVITY, which intuitively asks whether a local Hamiltonian's ground space has an \"energy barrier\", is QCMA-complete [GS15]. Roughly: Given a local Hamiltonian H and ground states v and w, is there a polynomial-length sequence of local unitary operations mapping v to w, such that each intermediate state encountered remains in the ground space of H?")
 Declaration(NamedIndividual(:QMA))
 Declaration(NamedIndividual(:MA))
 Declaration(NamedIndividual(:GROUND_STATE_CONNECTIVITY))
 Declaration(NamedIndividual(:NonMembershipInH))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :QCMA)
 AnnotationAssertion(rdfs:label :QCMA "Quantum Classical MA")
 AnnotationAssertion(:comment :QCMA "The class of decision problems for which a 'yes' answer can be verified by a quantum computer with access to a classical proof.")
@@ -34,29 +28,20 @@ AnnotationAssertion(
     Annotation(:reference "Wat09")
     :alternativeName :QCMA "MQA"
 )
-
 ClassAssertion(:Class :QMA)
-
 ClassAssertion(:Class :MA)
-
 ClassAssertion(:Problem :GROUND_STATE_CONNECTIVITY)
 AnnotationAssertion(:comment :GROUND_STATE_CONNECTIVITY "The problem which intuitively asks whether a local Hamiltonian's ground space has an 'energy barrier'.")
 AnnotationAssertion(:comment :GROUND_STATE_CONNECTIVITY "Roughly: Given a local Hamiltonian H and ground states v and w, is there a polynomial-length sequence of local unitary operations mapping v to w, such that each intermediate state encountered remains in the ground space of H?")
-
 ClassAssertion(:Problem :NonMembershipInH)
 AnnotationAssertion(:comment :NonMembershipInH "Given a black-box group G and a subgroup H, the problem of testing non-membership in H.")
-
-
 ############################
 #   Property Assertions
 ############################
-
 # QCMA contains MA
 ObjectPropertyAssertion(:isSubClassOf :MA :QCMA)
-
 # QCMA is contained in QMA
 ObjectPropertyAssertion(:isSubClassOf :QCMA :QMA)
-
 # GROUND STATE CONNECTIVITY is QCMA-complete [GS15]
 ObjectPropertyAssertion(
     Annotation(:reference "GS15")
@@ -66,18 +51,15 @@ ObjectPropertyAssertion(
     Annotation(:reference "GS15")
     :isHardFor :GROUND_STATE_CONNECTIVITY :QCMA
 )
-
 # ...testing non-membership in H has polynomial QCMA query complexity [AK06]
 ObjectPropertyAssertion(
     Annotation(:reference "AK06")
     Annotation(:comment "The text states the problem has 'polynomial QCMA query complexity', which is formalized as membership in the class QCMA.")
     :isMemberOf :NonMembershipInH :QCMA
 )
-
 ############################
 #   Other Axioms
 ############################
-
 # Oracle separations between QCMA and QMA
 DifferentIndividuals(
     Annotation(:reference "AK06")
@@ -88,5 +70,4 @@ DifferentIndividuals(
     
     :QCMA :QMA
 )
-
 )

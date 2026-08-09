@@ -1,0 +1,53 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Ontology(
+############################
+#   Named Individuals
+############################
+Declaration(NamedIndividual(:BP.L))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BP.L "BP•L: Bounded-Error Probabilistic L with Two Way Access to Randomness")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BP.L "Languages decided with two sided bounded error by a log space machine with a read only tape containing random bits. In contrast with BPL, the random bits can be read multiple times without storing them in working space.\\n\\nFor example, BP•L contains RNC^1 since NC^1 is contained in L. However, this reduction does not hold for BPL.\\n\\nIt is unknown if BP•L is contained in P [Nis93].\\n\\nContained in BPP.\\n\\nContains BPL and ZP•L.")
+Declaration(NamedIndividual(:RNC1))
+Declaration(NamedIndividual(:NC1))
+Declaration(NamedIndividual(:L))
+Declaration(NamedIndividual(:BPL))
+Declaration(NamedIndividual(:ZP.L))
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(:P))
+############################
+#   Class Assertions
+############################
+ClassAssertion(:Class :BP.L)
+ClassAssertion(:Class :RNC1)
+ClassAssertion(:Class :NC1)
+ClassAssertion(:Class :L)
+ClassAssertion(:Class :BPL)
+ClassAssertion(:Class :ZP.L)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class :P)
+############################
+#   Annotations
+############################
+AnnotationAssertion(rdfs:label :BP.L "BP•L")
+AnnotationAssertion(rdfs:comment :BP.L "Bounded-Error Probabilistic L with Two Way Access to Randomness. Languages decided with two sided bounded error by a log space machine with a read only tape containing random bits. In contrast with BPL, the random bits can be read multiple times without storing them in working space.")
+AnnotationAssertion(rdfs:comment :BP.L "It is unknown if BP•L is contained in P [Nis93].")
+############################
+#   Object Property Assertions
+############################
+# BP•L contains RNC^1, since NC^1 is contained in L.
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "BP•L contains RNC^1 since NC^1 is contained in L. However, this reduction does not hold for BPL.")
+    :isSubClassOf :RNC1 :BP.L
+)
+# Contained in BPP.
+ObjectPropertyAssertion(:isSubClassOf :BP.L :BPP)
+# Contains BPL.
+ObjectPropertyAssertion(:isSubClassOf :BPL :BP.L)
+# Contains ZP•L.
+ObjectPropertyAssertion(:isSubClassOf :ZP.L :BP.L)
+)

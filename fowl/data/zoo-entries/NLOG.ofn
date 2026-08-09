@@ -4,29 +4,25 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Ontology(
-
     ############################
     #   Object Properties
     ############################
     
     
     
-    
-
 
     ############################
     #   Individuals
     ############################
-
     Declaration(NamedIndividual(:NLOG))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NLOG "NLOG: NL With Nondeterministic Oracle Tape")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLOG "Same as NL -- but if there's an oracle, then NLOG can make queries nondeterministically on a polynomial-size, one-way oracle tape.  (NL, by contrast, can use nondeterministic transitions only on the worktape; oracle queries have to be deterministic.)\\n\\nSee [LL76] or [HCK+88] for more information.\\n\\nAlthough NLOG is contained in P, there exists an oracle relative to which that is not the case.  This illustrates that care is needed when defining oracle access mechanisms.")
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:_NLOG_P_oracle_separation))
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(
         Annotation(rdfs:label "NL With Nondeterministic Oracle Tape")
         Annotation(rdfs:comment "The definition of NLOG: Same as NL, but with a different oracle access mechanism (nondeterministic queries on a polynomial-size, one-way oracle tape, whereas NL's oracle queries must be deterministic). See referenced papers for details.")
@@ -35,15 +31,12 @@ Ontology(
         :Class
         :NLOG
     )
-
     ClassAssertion(:Class :NL)
     ClassAssertion(:Class :P)
     ClassAssertion(:AbstractEntity :_NLOG_P_oracle_separation)
-
     ############################
     #   Property Assertions
     ############################
-
     # NLOG is a variant of NL with a different oracle mechanism.
     ObjectPropertyAssertion(:hasDifferentOracleMechanism :NLOG :NL)
     
@@ -54,18 +47,15 @@ Ontology(
         :NLOG
         :P
     )
-
     ############################
     #   Annotations for Abstract Entities
     ############################
-
     # This entity represents the fact that an oracle separation exists between NLOG and P.
     AnnotationAssertion(
         rdfs:comment 
         :_NLOG_P_oracle_separation 
         "This entity represents the fact that an oracle exists relative to which NLOG is not a subclass of P. The text uses this to illustrate that 'care is needed when defining oracle access mechanisms'."
     )
-
     # TPTP formalization of the oracle separation fact.
     
 )

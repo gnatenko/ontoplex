@@ -2,63 +2,41 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
-
-
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 Declaration(NamedIndividual(:span-P))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :span-P "span-P: Span Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :span-P "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NP machine.\\n\\nDefined in [KST+89], where it is also shown that span-P contains #P and OptP; and that span-P = #P if and only if UP = NP.")
 ClassAssertion(:Class :span-P)
 AnnotationAssertion(rdfs:comment :span-P "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NP machine.")
 AnnotationAssertion(rdfs:label :span-P "Span Polynomial-Time")
 AnnotationAssertion(:reference :span-P "[KST+89]")
-
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
 ClassAssertion(:Class <https://ontoplex.org/#P>)
-
 Declaration(NamedIndividual(:OptP))
 ClassAssertion(:Class :OptP)
-
 Declaration(NamedIndividual(:UP))
 ClassAssertion(:Class :UP)
-
 Declaration(NamedIndividual(:NP))
 ClassAssertion(:Class :NP)
-
-
 ############################
 #   Axioms
 ############################
-
 ObjectPropertyAssertion(
     Annotation(:reference "[KST+89]")
     :isSpanVersionOf :span-P :NP
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "[KST+89]")
     :isSubClassOf <https://ontoplex.org/#P> :span-P
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "[KST+89]")
     :isSubClassOf :OptP :span-P
 )
-
-
-
 )

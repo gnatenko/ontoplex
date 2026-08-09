@@ -2,12 +2,12 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
     Declaration(NamedIndividual(:WAPP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :WAPP "WAPP: Weak Almost-Wide PP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :WAPP "The class of decision problems for which there exists a #P function f, a polynomial p, and an ε > 0, such that for all inputs x,\\n\\nIf the answer is \"yes\" then 2^p(|x|) ≥ f(x) > (1+ε) 2^p(|x|)-1.\\nIf the answer is \"no\" then 0 ≤ f(x) < (1-ε) 2^p(|x|)-1.\\n\\nDefined in [BGM02], where it is also shown that WAPP is contained in AWPP and SBP.")
     Declaration(NamedIndividual(:AWPP))
     Declaration(NamedIndividual(:SBP))
-
     AnnotationAssertion(rdfs:label :WAPP "WAPP")
     AnnotationAssertion(rdfs:comment :WAPP "Weak Almost-Wide PP")
     ClassAssertion(
@@ -19,18 +19,14 @@ If the answer is \"no\" then 0 <= f(x) < (1-[epsilon]) 2[power]p(|x|)-1.")
         :Class
         :WAPP
     )
-
     AnnotationAssertion(rdfs:label :AWPP "AWPP")
     ClassAssertion(:Class :AWPP)
-
     AnnotationAssertion(rdfs:label :SBP "SBP")
     ClassAssertion(:Class :SBP)
-
     ObjectPropertyAssertion(
         Annotation(:reference "BGM02")
         :isSubClassOf :WAPP :AWPP
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "BGM02")
         :isSubClassOf :WAPP :SBP

@@ -2519,4 +2519,8 @@ AnnotationAssertion(
     :span-P
     "fof(spanP_eq_sharpP_iff_UP_eq_NP, axiom, (isEqualTo('span-P', '#P') <=> isEqualTo('UP', 'NP')))."
 )
+AnnotationAssertion(Annotation(:reference "IW97") Annotation(rdfs:comment "Equals NP under a derandomization assumption: if E requires exponentially-sized circuits, then PromiseBPP = PromiseP, implying that MA = NP.") fowl:tptp_annotation :MA "fof(iw97_derandomization_ma_eq_np, axiom, ((?[L]: (isMemberOf(L, 'E') & requires_circuit_size_2_omega_n(L))) => isEqualTo('MA', 'NP'))).")
+AnnotationAssertion(Annotation(:reference "San07") Annotation(rdfs:comment "Shown in [San07] that MA/1 (that is, MA with 1 bit of advice) does not have circuits of size n[power]k for any k>0.") fowl:tptp_annotation <https://ontoplex.org/MA/1> "fof(san07_ma_one_bit_no_circuits_size_nk, axiom, (![K:$int]: ?[P:$i]: (isMemberOf(P, 'MA/1') & not_solvable_by_circuit_size_n_power_k(P, K)))).")
+AnnotationAssertion(Annotation(:reference "San07") Annotation(rdfs:comment "Shown in [San07] that MA does not have arithmetic circuits of size n[power]k.") fowl:tptp_annotation :MA "fof(san07_ma_no_arithmetic_circuits_size_nk, axiom, (![K:$int]: ?[P:$i]: (isMemberOf(P, 'MA') & not_solvable_by_arithmetic_circuit_size_n_power_k(P, K)))).")
+AnnotationAssertion(Annotation(:reference "Raz85b") Annotation(rdfs:comment "Deciding whether a bipartite graph has a perfect matching requires monotone circuits of superpolynomial size [Raz85b]. The perfect matching problem is both monotone and in P but is not in mP, so mP is strictly contained in MONO intersect P.") fowl:tptp_annotation :PERFECT_MATCHING "fof(raz85b_perfect_matching_not_in_mp, axiom, (~ isMemberOf('PERFECT_MATCHING', 'mP'))).")
 )

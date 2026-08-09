@@ -5,16 +5,15 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/SO[LFP]>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/SO[LFP]> "SO[LFP]: Second-Order logic with least fixed point")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/SO[LFP]> "SO[LFP] is to SO what FO[LFP] is to FO. The LFP operator can now also take second-order variable as argument.\\n\\nIn Descriptive complexity we can see that \\nSO[LFP] is equal to EXPTIME.")
     ClassAssertion(:Class <https://ontoplex.org/SO[LFP]>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/SO[LFP]> "Second-Order logic with least fixed point")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/SO[LFP]> "SO[LFP] is to SO what FO[LFP] is to FO. The LFP operator can now also take second-order variable as argument.")
-
     Declaration(NamedIndividual(:EXPTIME))
     ClassAssertion(:Class :EXPTIME)
-
     ObjectPropertyAssertion(
         Annotation(rdfs:comment "This is a result from descriptive complexity.")
         :isEqualTo <https://ontoplex.org/SO[LFP]> :EXPTIME

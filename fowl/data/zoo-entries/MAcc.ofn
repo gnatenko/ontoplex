@@ -6,22 +6,16 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
-
 Ontology(
-
 Declaration(NamedIndividual(<https://ontoplex.org/MA^cc>))
-Declaration(NamedIndividual(<https://ontoplex.org/coNP^cc>))
-
-ClassAssertion(:Class <https://ontoplex.org/MA^cc>)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/MA^cc> "MA^cc: Communication Complexity MA")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/MA^cc> "Here, Alice and Bob collectively constitute \"Arthur\", and the cost of an MA^cc communication protocol is defined as the bit length of Merlin's message plus the communication cost of the ensuing randomized protocol between Alice and Bob. (Not charging for the length of Merlin's message would enable every function to be computed with constant cost in this model.)\\n\\nDoes not contain coNP^cc (first shown by [Kla03]).\\n\\nIt is open to prove that there exists an explicit two-party function whose MA^cc-type communication complexity is ω(n^1/2).")
+Declaration(NamedIndividual(<https://ontoplex.org/coNP^cc>))
+ClassAssertion(:Class <https://ontoplex.org/MA^cc>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/MA^cc> "Here, Alice and Bob collectively constitute \"Arthur\", and the cost of an MA[power]cc communication protocol is defined as the bit length of Merlin's message plus the communication cost of the ensuing randomized protocol between Alice and Bob. (Not charging for the length of Merlin's message would enable every function to be computed with constant cost in this model.)")
-
-
 ClassAssertion(:Class <https://ontoplex.org/coNP^cc>)
-
 ObjectPropertyAssertion(
     Annotation(:reference "Kla03")
     :isNotSubClassOf <https://ontoplex.org/coNP^cc> <https://ontoplex.org/MA^cc>
 )
-
 )

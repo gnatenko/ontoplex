@@ -2,33 +2,23 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(:coAM))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :coAM "coAM: Complement of AM")
 Declaration(NamedIndividual(:AM))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :coAM)
 ClassAssertion(:Class :AM)
-
 ############################
 #   Object Property Assertions
 ############################
-
 ObjectPropertyAssertion(:isClassOfComplementsFor :coAM :AM)
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:label :coAM "coAM")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :coAM "===== coAM: Complement of AM =====")
 AnnotationAssertion(rdfs:comment :coAM "The class containing the complements of languages in AM.")
 AnnotationAssertion(rdfs:label :AM "AM")
-
 )

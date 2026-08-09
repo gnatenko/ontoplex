@@ -2,44 +2,36 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:SE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SE "SE: Subexponentially-Solvable Search Problems")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SE "The class of FNP search problems solvable in O(2^εn) time for every ε>0.\\n\\nDefined in [IPZ01], who also gave reductions showing that if any of k-SAT, k-colorability, k-set cover, clique, or vertex cover is in SE, then all of them are.")
     ClassAssertion(:Class :SE)
     AnnotationAssertion(rdfs:label :SE "Subexponentially-Solvable Search Problems")
     AnnotationAssertion(rdfs:comment :SE "The class of FNP search problems solvable in O(2[power][epsilon]n) time for every [epsilon]>0. Defined in [IPZ01].")
-
     # SE is a subclass of FNP. FNP is declared for context.
     Declaration(NamedIndividual(:FNP))
     ClassAssertion(:Class :FNP)
     AnnotationAssertion(rdfs:comment :FNP "The class of function (or search) problems for which the corresponding decision problem is in NP.")
     ObjectPropertyAssertion(Annotation(:reference "[IPZ01]") :isSubClassOf :SE :FNP)
-
     # Definition of SE by a sub-exponential time bound on a non-deterministic machine.
     Declaration(NamedIndividual(:SubExp))
     ClassAssertion(:Bound :SubExp)
     AnnotationAssertion(rdfs:comment :SubExp "The class of functions f(n) such that f(n) is in O(2[power]([epsilon]n)) for every [epsilon]>0 (sub-exponential time).")
-
     ObjectPropertyAssertion(Annotation(:reference "[IPZ01]") :nTime :SE :SubExp)
-
     # Declaration of the problems mentioned in the text.
     # Note: These are search problems, but are formalized as :Problem individuals
     # because the ontology's :isMemberOf property has :Problem as its domain.
     Declaration(NamedIndividual(:k-SAT))
     ClassAssertion(:Problem :k-SAT)
-
     Declaration(NamedIndividual(:k-colorability))
     ClassAssertion(:Problem :k-colorability)
-
     Declaration(NamedIndividual(:k-set-cover))
     ClassAssertion(:Problem :k-set-cover)
-
     Declaration(NamedIndividual(:clique))
     ClassAssertion(:Problem :clique)
-
     Declaration(NamedIndividual(:vertex-cover))
     ClassAssertion(:Problem :vertex-cover)
-
     # The text states that [IPZ01] gave reductions showing that if any of the above problems
     # is in SE, then all of them are. This conditional fact is not expressible in OWL's
     # direct semantics and is captured using a TPTP annotation.

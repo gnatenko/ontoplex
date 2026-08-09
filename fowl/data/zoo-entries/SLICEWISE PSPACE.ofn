@@ -2,18 +2,16 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
-
     Declaration(NamedIndividual(:PSPACE))
     ClassAssertion(:Class :PSPACE)
-
     Declaration(NamedIndividual(:FPT))
     ClassAssertion(:Class :FPT)
-
     Declaration(NamedIndividual(:SLICEWISE_PSPACE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :SLICEWISE_PSPACE "SLICEWISE PSPACE: Parametrized PSPACE")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SLICEWISE_PSPACE "The parameterized version of PSPACE.\\n\\nSame as FPT, except that now on input (x,k) (k a parameter), the space used must be f(k)p(|x|), where p is a polynomial.\\n\\nIf P = PSPACE, then FPT = SLICEWISE PSPACE.\\n\\nDefined in [DF99].")
     ClassAssertion(
         Annotation(:reference "DF99")
         Annotation(rdfs:label "SLICEWISE PSPACE")
@@ -21,7 +19,6 @@ Ontology(
         
         :Class :SLICEWISE_PSPACE
     )
-
     
     
     
@@ -29,14 +26,11 @@ Ontology(
     
     
     
-    
-
 
     ObjectPropertyAssertion(
         Annotation(:reference "DF99")
         :isParameterizedVersionOf :SLICEWISE_PSPACE :PSPACE
     )
-
     ObjectPropertyAssertion(
         Annotation(rdfs:comment "This relation is inferred from the text's analogy: 'Same as FPT...'. FPT is the parameterized version of P.")
         :isParameterizedVersionOf :FPT :P

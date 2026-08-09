@@ -5,16 +5,15 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-    
     
     
     
     
 
     Declaration(NamedIndividual(:AmpP-BQP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AmpP-BQP "AmpP-BQP: BQP Restricted To AmpP States")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AmpP-BQP "Similar to TreeBQP except that the quantum computer's state at each time step is restricted to being exponentially close to a state in AmpP (that is, a state for which the amplitudes are computable by a classical polynomial-size circuit).\\n\\nDefined in [Aar03b], where it was also observed that AmpP-BQP is contained in the third level of PH, just as TreeBQP is.")
     Declaration(NamedIndividual(:TreeBQP))
     Declaration(NamedIndividual(:BQP))
     Declaration(NamedIndividual(:AmpP))
@@ -22,7 +21,6 @@ Ontology(
     Declaration(NamedIndividual(:PH))
     Declaration(NamedIndividual(:_ph))
     Declaration(NamedIndividual(:_ph_3))
-
     ClassAssertion(:Class :AmpP-BQP)
     ClassAssertion(:Class :TreeBQP)
     ClassAssertion(:Class :BQP)
@@ -31,20 +29,15 @@ Ontology(
     ClassAssertion(:Class :PH)
     ClassAssertion(:Hierarchy :_ph)
     ClassAssertion(:LevelOfHierarchy :_ph_3)
-
     AnnotationAssertion(rdfs:comment :AmpP-BQP "AmpP-BQP (BQP Restricted To AmpP States) is similar to TreeBQP except that the quantum computer's state at each time step is restricted to being exponentially close to a state in AmpP (that is, a state for which the amplitudes are computable by a classical polynomial-size circuit). Defined in [Aar03b].")
     AnnotationAssertion(:reference :AmpP-BQP "Aar03b")
     AnnotationAssertion(rdfs:comment :AmpP "A class of quantum states for which the amplitudes are computable by a classical polynomial-size circuit.")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/Sigma_3^P> "The third level of the polynomial hierarchy.")
-
     ObjectPropertyAssertion(Annotation(:reference "Aar03b") Annotation(rdfs:comment "AmpP-BQP is defined as a restricted version of BQP. The nature of the restriction is that the quantum computer's state must remain close to a state in AmpP.") :isRestrictedVersionOf :AmpP-BQP :BQP)
-
     ObjectPropertyAssertion(:isUnionOf :PH :_ph)
     ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_3^P> :_ph)
     ObjectPropertyAssertion(:isLevelOf :_ph_3 :_ph)
     ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_3^P> :_ph_3)
-
     ObjectPropertyAssertion(Annotation(:reference "Aar03b") :isSubClassOf :AmpP-BQP <https://ontoplex.org/Sigma_3^P>)
-
     ObjectPropertyAssertion(Annotation(:reference "Aar03b") Annotation(rdfs:comment "This fact is mentioned in the same source that defines AmpP-BQP.") :isSubClassOf :TreeBQP <https://ontoplex.org/Sigma_3^P>)
 )

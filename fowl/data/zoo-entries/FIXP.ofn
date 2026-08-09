@@ -3,50 +3,43 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
-
 Ontology(
     ############################
     # Individuals
     ############################
-
     Declaration(NamedIndividual(:FIXP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FIXP "FIXP: Fixed Point")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FIXP "The class of fixed point problems. In the framework of fixed point problems, an instance I is associated with a (continuous) function F_I, and a solution of I is a fixed point of F_I. \\n\\nProperties of FIXP problems:\\n\\n the function F_I is represented by an algebraic circuit over {+, -, *, /, max, min} with rational constants\\n there is a polynomial time algorithm that computes the circuit from I.\\n\\nEvery FIXP problem has Partial Computation, Decision, (Strong) Approximation, and Existence counterparts; these can all be solved in PSPACE.\\n\\nThe Nash equilibrium problem for 3 or more players is FIXP-complete.\\n\\nLinear-FIXP = PPAD.\\n\\nDefined in [EY07].")
     Declaration(NamedIndividual(:PSPACE))
     Declaration(NamedIndividual(:NASH_3_PLAYERS))
     Declaration(NamedIndividual(:Linear-FIXP))
     Declaration(NamedIndividual(:PPAD))
-
     ############################
     # Class Assertions
     ############################
-
     ClassAssertion(:Class :FIXP)
     ClassAssertion(:Class :PSPACE)
     ClassAssertion(:Problem :NASH_3_PLAYERS)
     ClassAssertion(:Class :Linear-FIXP)
     ClassAssertion(:Class :PPAD)
-
     ############################
     # Annotations
     ############################
-
     AnnotationAssertion(rdfs:label :FIXP "FIXP")
     AnnotationAssertion(rdfs:comment :FIXP "The class of fixed point problems. In the framework of fixed point problems, an instance I is associated with a (continuous) function F_I, and a solution of I is a fixed point of F_I. Properties of FIXP problems: the function F_I is represented by an algebraic circuit over {+, -, *, /, max, min} with rational constants, and there is a polynomial time algorithm that computes the circuit from I. Every FIXP problem has Partial Computation, Decision, (Strong) Approximation, and Existence counterparts; these can all be solved in PSPACE.")
     AnnotationAssertion(:reference :FIXP "[EY07]")
     AnnotationAssertion(rdfs:label :NASH_3_PLAYERS "Nash equilibrium for 3+ players")
     AnnotationAssertion(rdfs:comment :NASH_3_PLAYERS "The Nash equilibrium problem for 3 or more players.")
     AnnotationAssertion(rdfs:label :Linear-FIXP "Linear-FIXP")
-
     ############################
     # Facts
     ############################
-
     # Every FIXP problem ... can be solved in PSPACE.
     # This implies FIXP is a subclass of PSPACE.
     ObjectPropertyAssertion(
         Annotation(:reference "[EY07]")
         :isSubClassOf :FIXP :PSPACE
     )
-
     # The Nash equilibrium problem for 3 or more players is FIXP-complete.
     # This means it is in FIXP and is FIXP-hard.
     ObjectPropertyAssertion(
@@ -57,7 +50,6 @@ Ontology(
         Annotation(:reference "[EY07]")
         :isHardFor :NASH_3_PLAYERS :FIXP
     )
-
     # Linear-FIXP = PPAD.
     ObjectPropertyAssertion(
         Annotation(:reference "[EY07]")

@@ -2,15 +2,15 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:QPIP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QPIP "QPIP: Quantum Prover Interactive Proof")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPIP "Like IP, but the prover is a BQP machine, not unbounded. The prover and verifier can only exchange classical information in their interaction. Shown to be equal to BQP in [Mah18].\\n\\nSimilarly, QPIP_k is like QPIP, but the verifier is a BPP machine with access to a k qubit quantum computer, and the verifier and prover can exchange classical and quantum information. \\n\\nDefined in [ABOE08], where they showed that BQP=QPIP_c for some constant c.")
     Declaration(NamedIndividual(:IP))
     Declaration(NamedIndividual(:BQP))
     Declaration(NamedIndividual(:BPP))
     Declaration(NamedIndividual(:QPIP_k))
     Declaration(NamedIndividual(:QPIP_c))
-
     ClassAssertion(
         Annotation(rdfs:comment "QPIP stands for Quantum Prover Interactive Proof. It is like the class IP, but the prover is a BQP machine (not unbounded), and the prover and verifier can only exchange classical information.")
         :Class :QPIP
@@ -18,24 +18,20 @@ Ontology(
     ClassAssertion(:Class :IP)
     ClassAssertion(:Class :BQP)
     ClassAssertion(:Class :BPP)
-
     ClassAssertion(
         Annotation(:reference "ABOE08")
         Annotation(rdfs:comment "QPIP_k is like QPIP, but the verifier is a BPP machine with access to a k-qubit quantum computer, and the verifier and prover can exchange classical and quantum information. QPIP_k was defined in [ABOE08].")
         :Class :QPIP_k
     )
-
     ClassAssertion(
         Annotation(rdfs:comment "QPIP_c is an instance of the QPIP_k family of classes for some constant c.")
         :Class :QPIP_c
     )
-
     ObjectPropertyAssertion(
         Annotation(rdfs:comment "Since QPIP's prover (a BQP machine) is less powerful than IP's all-powerful prover, any problem in QPIP is also in IP.")
         
         :isSubClassOf :QPIP :IP
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "Mah18")
         :isEqualTo :QPIP :BQP

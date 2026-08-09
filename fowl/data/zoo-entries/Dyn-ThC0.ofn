@@ -2,23 +2,19 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/Dyn-ThC^0>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/Dyn-ThC^0> "Dyn-ThC^0: Dynamic Threshold Circuits")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/Dyn-ThC^0> "Same as Dyn-FO, except that now updates are computed via constant-depth predicates that have \"COUNT\" available, in addition to AND, OR, and NOT -- so it's a uniform version of TC^0 rather than of AC^0.\\n\\nSee [HI02] for more information.")
     Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
     Declaration(NamedIndividual(:Dyn-FO))
     Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
-
     ClassAssertion(:Class <https://ontoplex.org/Dyn-ThC^0>)
     ClassAssertion(:Class <https://ontoplex.org/TC^0>)
     ClassAssertion(:Class :Dyn-FO)
     ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-
     AnnotationAssertion(Annotation(:reference "[HI02]") rdfs:comment <https://ontoplex.org/Dyn-ThC^0> "A dynamic complexity class, same as Dyn-FO, except that updates are computed by constant-depth predicates that have 'COUNT' available, in addition to AND, OR, and NOT. This corresponds to a uniform version of TC[power]0.")
-
     ObjectPropertyAssertion(Annotation(:reference "[HI02]") :extendsByAdvice <https://ontoplex.org/TC^0> <https://ontoplex.org/Dyn-ThC^0>)
-
     ObjectPropertyAssertion(Annotation(:reference "[HI02]") :extendsByAdvice <https://ontoplex.org/AC^0> :Dyn-FO)
-
     ObjectPropertyAssertion(Annotation(:reference "[HI02]") :isStrictSubClassOf :Dyn-FO <https://ontoplex.org/Dyn-ThC^0>)
 )

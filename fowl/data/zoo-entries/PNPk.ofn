@@ -3,13 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 # Individuals for classes
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
@@ -19,75 +16,56 @@ Declaration(NamedIndividual(<https://ontoplex.org/P^NP[1]>))
 Declaration(NamedIndividual(<https://ontoplex.org/P^NP[2]>))
 Declaration(NamedIndividual(<https://ontoplex.org/P^NP[log]>))
 Declaration(NamedIndividual(<https://ontoplex.org/P^NP[k]>))
-
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^NP[k]> "P^NP[k]: P With k NP Queries(for constant k)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^NP[k]> "Equals P with 2^k-1 parallel queries to NP (i.e. queries that do not depend on the outcomes of previous queries) ([BH91] and [Hem89] independently).\\n\\nIf P^NP[1] = P^NP[2], then P^NP[1] = P^NP[log] and indeed PH collapses to Δ_3P (attributed in [Har87b] to J. Kadin).")
 # Individuals for problems/oracles
 Declaration(NamedIndividual(:SAT))
-
 # Individuals for bounds
 Declaration(NamedIndividual(:Poly))
-
 # Abstract individuals for hierarchies
 Declaration(NamedIndividual(:_ph))
 Declaration(NamedIndividual(:_level_3))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :PH)
 ClassAssertion(:Class <https://ontoplex.org/Delta_3^p>)
-
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[1]>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[2]>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[log]>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[k]>)
-
 ClassAssertion(:Oracle :SAT)
 ClassAssertion(:Bound :Poly)
-
 ClassAssertion(:Hierarchy :_ph)
 ClassAssertion(:LevelOfHierarchy :_level_3)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Background knowledge about P, NP, and SAT
 ObjectPropertyAssertion(:dTime :P :Poly)
 ObjectPropertyAssertion(:nTime :NP :Poly)
 ObjectPropertyAssertion(:isSubClassOf :P :NP)
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
-
-
 # P[power]NP[k] classes are P with access to an NP-oracle (SAT)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[k]> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[k]> :SAT)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[1]> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[1]> :SAT)
-
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[2]> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[2]> :SAT)
-
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[log]> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[log]> :SAT)
-
-
 # Polynomial Hierarchy definitions
 ObjectPropertyAssertion(:isUnionOf :PH :_ph)
 ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Delta_3^p> :_ph)
 ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Delta_3^p> :_level_3)
 ObjectPropertyAssertion(:isLevelOf :_level_3 :_ph)
-
-
 ############################
 #   Axiom Annotations
 ############################
-
 # Equals P with 2[power]k-1 parallel queries to NP ([BH91] and [Hem89])
 ObjectPropertyAssertion(
     Annotation(:reference "BH91")
@@ -95,9 +73,6 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "P[power]NP[k] equals P with 2[power]k-1 parallel queries to NP (i.e. queries that do not depend on the outcomes of previous queries).")
     :hasBase <https://ontoplex.org/P^NP[k]> :P
 )
-
 # If P[power]NP[1] = P[power]NP[2], then P[power]NP[1] = P[power]NP[log] and PH collapses to [Delta]_3P
 # (attributed in [Har87b] to J. Kadin).
-
-
 )

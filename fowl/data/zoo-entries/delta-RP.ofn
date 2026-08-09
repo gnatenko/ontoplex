@@ -2,11 +2,11 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:delta-RP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :delta-RP "δ-RP: δ-Semi-Random RP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :delta-RP "Same as δ-BPP, but for RP instead of BPP.\\n\\nFor any δ>0, δ-RP = RP [VV85].")
     Declaration(NamedIndividual(:RP))
-
     ############################
     #   Individual: :delta-RP
     ############################
@@ -15,17 +15,13 @@ Ontology(
     AnnotationAssertion(rdfs:label :delta-RP "[delta]-RP")
     AnnotationAssertion(rdfs:label :delta-RP "[delta]-Semi-Random RP")
     AnnotationAssertion(rdfs:comment :delta-RP "Same as [delta]-BPP, but for RP instead of BPP.")
-
     ############################
     #   Individual: :RP
     ############################
-
     ClassAssertion(:Class :RP)
-
     ############################
     #   Axioms
     ############################
-
     ObjectPropertyAssertion(
         Annotation(:reference "VV85")
         Annotation(:comment "For any [delta]>0.")

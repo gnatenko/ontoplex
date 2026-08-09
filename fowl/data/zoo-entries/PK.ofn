@@ -6,25 +6,22 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
     Declaration(NamedIndividual(:P_K))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_K "P^K: P With Kolmogorov-Complexity Oracle")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_K "P equipped with an oracle that, given a string x, returns the length of the shortest program that outputs x.\\n\\nA similar class was defined in [ABK+02], where it was also shown that P^K contains PSPACE.  It is not known whether P^K contains all of R, or even any recursive problem not in PSPACE.\\n\\nSee also: BPP^KT.")
     Declaration(NamedIndividual(:K))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:PSPACE))
     Declaration(NamedIndividual(:R))
     Declaration(NamedIndividual(:_P_K_contains_R_setminus_PSPACE))
-
-    
-    
-    
-    
-
     
     
     
 
     
+    
+
     
     
     
@@ -34,45 +31,35 @@ Ontology(
     ############################
     #   Individuals
     ############################
-
     # Individual: :P_K (P[power]K)
-
     AnnotationAssertion(rdfs:label :P_K "P[power]K")
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_K "P[power]K: P With Kolmogorov-Complexity Oracle")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_K "P equipped with an oracle that, given a string x, returns the length of the shortest program that outputs x.")
+    
+    
     AnnotationAssertion(:comment :P_K "A similar class was defined in [ABK+02].")
     AnnotationAssertion(:comment :P_K "See also: BPP[power]KT.")
-
     ClassAssertion(:Class :P_K)
     ClassAssertion(:Class.Relative :P_K)
     ObjectPropertyAssertion(:hasBase :P_K :P)
     ObjectPropertyAssertion(:hasPower :P_K :K)
-
     # Individual: :K (Kolmogorov-Complexity Oracle)
-
     AnnotationAssertion(rdfs:label :K "K")
     AnnotationAssertion(:comment :K "An oracle that, given a string x, returns the length of the shortest program that outputs x (Kolmogorov complexity).")
-
     # Supporting Individuals
     ClassAssertion(:Class :P)
     ClassAssertion(:Class :PSPACE)
     ClassAssertion(:Class :R)
-
     # Reification for a fact not expressible in OWL
     ClassAssertion(:AbstractEntity :_P_K_contains_R_setminus_PSPACE)
     AnnotationAssertion(:comment :_P_K_contains_R_setminus_PSPACE "Reification of the statement: It is not known whether P[power]K contains any recursive problem not in PSPACE.")
-    
 
     ############################
     #   Axioms
     ############################
-
     # It was shown in [ABK+02] that P[power]K contains PSPACE.
     ObjectPropertyAssertion(
         Annotation(:reference "[ABK+02]")
         :isSubClassOf :PSPACE :P_K
     )
-
     # It is not known whether P[power]K contains all of R.
     ObjectPropertyAssertion(
         Annotation(:hypothesis "It is not known whether P[power]K contains all of R.")

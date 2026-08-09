@@ -3,14 +3,13 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:FNP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FNP "FNP: Function NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FNP "The class of function problems of the following form:\\n Given an input x and a polynomial-time predicate F(x,y), if there exists a y satisfying F(x,y) then output any such y, otherwise output 'no.' \\nFNP generalizes NP, which is defined in terms of decision problems only.\\n\\nActually the word \"function\" is misleading, since there could be many valid outputs y.  That's unavoidable, since given a predicate F there's no \"syntactic\" criterion ensuring that y is unique.\\n\\nFP = FNP if and only if P = NP.\\n\\nContains TFNP.\\n\\nA basic question about FNP problems is whether they're self-reducible; that is, whether they reduce to the corresponding NP decision problems.  Although this is true for all NPC problems, [BG94] shows that if EE does not equal NEE, then there is a problem in NP such that no corresponding FNP problem can be reduced to it.  [BG94] cites Impagliazzo and Sudan as giving the same conclusion under the assumption that NE does not equal coNE.")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:FP))
 Declaration(NamedIndividual(:P))
@@ -20,31 +19,19 @@ Declaration(NamedIndividual(:NEE))
 Declaration(NamedIndividual(:NE))
 Declaration(NamedIndividual(:coNE))
 Declaration(NamedIndividual(:NPC))
-
 Declaration(NamedIndividual(:_fp_fnp_iff_p_np))
 Declaration(NamedIndividual(:_npc_self_reducibility))
 Declaration(NamedIndividual(:_fnp_self_reducibility_under_ee_neq_nee))
 Declaration(NamedIndividual(:_fnp_self_reducibility_under_ne_neq_cone))
-
 ############################
 #   New Object Properties
 ############################
-
 # A new property is introduced to relate a function problem to its corresponding decision problem.
 # This is necessary because the ontology's :isFunctionVersionOf only relates classes,
 # but the text describes a relationship between individual problems.
-
-
-
-
-
-
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :FNP)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :FP)
@@ -55,37 +42,23 @@ ClassAssertion(:Class :NEE)
 ClassAssertion(:Class :NE)
 ClassAssertion(:Class :coNE)
 ClassAssertion(:Class :NPC)
-
 ClassAssertion(:AbstractEntity :_fp_fnp_iff_p_np)
 ClassAssertion(:AbstractEntity :_npc_self_reducibility)
 ClassAssertion(:AbstractEntity :_fnp_self_reducibility_under_ee_neq_nee)
 ClassAssertion(:AbstractEntity :_fnp_self_reducibility_under_ne_neq_cone)
-
 ############################
 #   Object Property Assertions
 ############################
-
 ObjectPropertyAssertion(:isFunctionVersionOf :FNP :NP)
 ObjectPropertyAssertion(:isSubClassOf :TFNP :FNP)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNE :NE)
 ObjectPropertyAssertion(:isSubClassOf :NPC :NP)
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:comment :FNP "The class of function problems where for a given input x and a polynomial-time predicate F(x,y), the goal is to find a y satisfying F(x,y) if one exists. The name 'function' is a misnomer, as multiple valid outputs y may exist for a given x.")
-
 # FP = FNP if and only if P = NP.
-
-
 # Self-reducibility holds for all NPC problems.
-
-
 # [BG94] shows that if EE does not equal NEE, then there is a problem in NP such that no corresponding FNP problem can be reduced to it.
-
-
 # [BG94] cites Impagliazzo and Sudan as giving the same conclusion under the assumption that NE does not equal coNE.
-
-
 )

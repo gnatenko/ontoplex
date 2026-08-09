@@ -3,85 +3,46 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(ontoplex:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
 # Object Property: :isSharpVersionOf
-
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 # Individual: :sharpL
-
 Declaration(NamedIndividual(<https://ontoplex.org/#L>))
-
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/#L> "#L: Sharp-L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/#L> "Has the same relation to L as #P does to P.\\n\\n#L is contained in the function class version of DET [AJ93]. In fact, the determinant is GapL-complete (see refs at GapL), where GapL consists of functions that are the difference of two #L functions.")
 # Individual: :L
-
 Declaration(NamedIndividual(:L))
-
 # Individual: :NL
-
 Declaration(NamedIndividual(:NL))
-
 # Individual: :sharpP
-
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
-
 # Individual: :P
-
 Declaration(NamedIndividual(:P))
-
 # Individual: :GapL
-
 Declaration(NamedIndividual(:GapL))
-
 # Individual: :FDET
-
 Declaration(NamedIndividual(:FDET))
-
 # Individual: :DET (Class)
-
 Declaration(NamedIndividual(:DET))
-
 # Individual: :Determinant (Problem)
-
 Declaration(NamedIndividual(:Determinant))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class <https://ontoplex.org/#L>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#L> "#L")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#L> "Sharp-L")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/#L> "Has the same relation to NL as sharpP does to NP.
-sharpL is contained in the function class version of DET [AJ93].
-In fact, the determinant is GapL-complete (see refs at GapL), where GapL consists of functions that are the difference of two sharpL functions.")
-
 ClassAssertion(:Class :L)
 AnnotationAssertion(rdfs:label :L "L")
-
 ClassAssertion(:Class <https://ontoplex.org/#P>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#P> "#P")
-
 ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :P "P")
-
 ClassAssertion(
     
     Annotation(rdfs:comment "GapL consists of functions that are the difference of two #L functions.")
@@ -89,27 +50,20 @@ ClassAssertion(
     :GapL
 )
 AnnotationAssertion(rdfs:label :GapL "GapL")
-
 ClassAssertion(:Class :FDET)
 AnnotationAssertion(rdfs:label :FDET "FDET")
 AnnotationAssertion(rdfs:comment :FDET "The class of functions reducible to the determinant problem. It is the function version of the class DET.")
-
 ClassAssertion(:Class :DET)
 AnnotationAssertion(rdfs:label :DET "DET")
 AnnotationAssertion(rdfs:comment :DET "The class of problems reducible to computing the determinant.")
-
 ClassAssertion(:Problem :Determinant)
 AnnotationAssertion(rdfs:label :Determinant "DETERMINANT")
 AnnotationAssertion(rdfs:comment :Determinant "The problem of computing the determinant of an integer matrix.")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Has the same relation to NL as #P does to NP.
 ObjectPropertyAssertion(:isSharpVersionOf <https://ontoplex.org/#L> :NL)
-
 # #L is contained in the function class version of DET [AJ93].
 ObjectPropertyAssertion(
     Annotation(:reference "AJ93")
@@ -117,10 +71,8 @@ ObjectPropertyAssertion(
     <https://ontoplex.org/#L>
     :FDET
 )
-
 # FDET is the function version of DET.
 ObjectPropertyAssertion(:isFunctionVersionOf :FDET :DET)
-
 # The determinant is GapL-complete (see refs at GapL)
 ObjectPropertyAssertion(
     Annotation(:comment "The determinant problem is a member of GapL.")
@@ -134,5 +86,4 @@ ObjectPropertyAssertion(
     :Determinant
     :GapL
 )
-
 )

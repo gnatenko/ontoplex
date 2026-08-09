@@ -2,25 +2,22 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:Q))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :Q "Q: Quasi-Realtime Languages")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Q "The class of problems solvable by a nondeterministic multitape Turing machine in linear time. Defined in [BG69], where it was shown that Q equals the class of problems solvable by a nondeterministic multitape Turing machine in exactly n steps (as opposed to O(n) steps).\\n\\nContains GCSL.")
     ClassAssertion(:Class :Q)
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :Q "Q: Quasi-Realtime Languages")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :Q "The class of problems solvable by a nondeterministic multitape Turing machine in linear time.[bslash]nDefined in [BG69], where it was shown that Q equals the class of problems solvable by a nondeterministic multitape Turing machine in exactly n steps (as opposed to O(n) steps).[bslash]nContains GCSL.")
+    
 
     Declaration(NamedIndividual(:GCSL))
     ClassAssertion(:Class :GCSL)
     AnnotationAssertion(:comment :GCSL "An individual representing the complexity class GCSL.")
-
     Declaration(NamedIndividual(:Lin))
     ClassAssertion(:Bound :Lin)
     AnnotationAssertion(:comment :Lin "The class of linear functions, O(n).")
-
     Declaration(NamedIndividual(:Id))
     ClassAssertion(:Bound :Id)
     AnnotationAssertion(:comment :Id "The identity function, f(n)=n.")
-
     Declaration(NamedIndividual(:_NTIME_n))
     ClassAssertion(:Class :_NTIME_n)
     AnnotationAssertion(:comment :_NTIME_n "A helper individual for the class of problems solvable by a nondeterministic multitape Turing machine in exactly n steps.")
@@ -28,16 +25,13 @@ Ontology(
         Annotation(:reference "[BG69]")
         :nTime :_NTIME_n :Id
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "[BG69]")
         :nTime :Q :Lin
     )
-
     ObjectPropertyAssertion(
         Annotation(:reference "[BG69]")
         :isEqualTo :Q :_NTIME_n
     )
-
     ObjectPropertyAssertion(:isSubClassOf :GCSL :Q)
 )

@@ -4,21 +4,19 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
 Declaration(NamedIndividual(:ZK))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ZK "ZK: Zero-Knowledge (see CZK)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZK "Often used as a shorthand for (computational zero-knowledge) CZK, but may also be used as a general paradigm encomposing various classes ranging from perfect and statistical zero-knowledge (SZK) to computational ones (CZK), and also various forms of non-interactive zero-knowledge proof systems.\\n\\nZero-knowledge proofs were introduced in [GMR89], and further studied in [GMW91], which demonstrated the wide applicability of the concept.")
 Declaration(NamedIndividual(:CZK))
 Declaration(NamedIndividual(:SZK))
-
 ############################
 #   Individual: ZK
 ############################
-
 ClassAssertion(:Class :ZK)
 AnnotationAssertion(rdfs:label :ZK "ZK")
 AnnotationAssertion(rdfs:label :ZK "Zero-Knowledge")
 AnnotationAssertion(rdfs:comment :ZK "Often used as a shorthand for (computational zero-knowledge) CZK, but may also be used as a general paradigm encompassing various classes ranging from perfect and statistical zero-knowledge (SZK) to computational ones (CZK), and also various forms of non-interactive zero-knowledge proof systems.")
-
 AnnotationAssertion(
     Annotation(rdfs:comment "The paper that introduced zero-knowledge proofs.")
     :reference :ZK "GMR89"
@@ -27,28 +25,20 @@ AnnotationAssertion(
     Annotation(rdfs:comment "This paper further studied zero-knowledge and demonstrated its wide applicability.")
     :reference :ZK "GMW91"
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "ZK is often used as a shorthand for CZK.")
     :isEqualTo :ZK :CZK
 )
-
-
 ############################
 #   Individual: CZK
 ############################
-
 ClassAssertion(:Class :CZK)
 AnnotationAssertion(rdfs:label :CZK "CZK")
 AnnotationAssertion(rdfs:comment :CZK "Computational Zero-Knowledge")
-
-
 ############################
 #   Individual: SZK
 ############################
-
 ClassAssertion(:Class :SZK)
 AnnotationAssertion(rdfs:label :SZK "SZK")
 AnnotationAssertion(rdfs:comment :SZK "Statistical Zero-Knowledge")
-
 )

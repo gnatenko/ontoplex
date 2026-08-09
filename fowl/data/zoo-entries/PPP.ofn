@@ -4,23 +4,14 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 # Classes
 Declaration(NamedIndividual(<https://ontoplex.org/P^PP>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^PP> "P^PP: P With PP Oracle")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^PP> "A level of the counting hierarchy CH.\\n\\nIt is not known whether there exists an oracle relative to which P^PP does not equal PSPACE.\\n\\nContains PP^PH [Tod89].\\n\\nEquals P^#P (exercise for the visitor).\\n\\nSince the permanent of a matrix is #P-complete [Val79], Toda's theorem implies that any problem in the polynomial hierarchy can be solved by computing a sequence of permanents.")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:PP))
 Declaration(NamedIndividual(<https://ontoplex.org/PP^PH>))
@@ -30,21 +21,16 @@ Declaration(NamedIndividual(<https://ontoplex.org/P^#P>))
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
 Declaration(NamedIndividual(<https://ontoplex.org/P^PERMANENT>))
 Declaration(NamedIndividual(:CH))
-
 # Problems and Oracles
 Declaration(NamedIndividual(:MAJSAT))
 Declaration(NamedIndividual(:PH_oracle))
 Declaration(NamedIndividual(<https://ontoplex.org/#SAT>))
 Declaration(NamedIndividual(:PERMANENT))
-
 # Hierarchies
 Declaration(NamedIndividual(:_ch))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^PP>)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :PP)
@@ -55,40 +41,31 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/P^#P>)
 ClassAssertion(:Class <https://ontoplex.org/#P>)
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^PERMANENT>)
 ClassAssertion(:Class :CH)
-
 ClassAssertion(:Oracle :MAJSAT)
 ClassAssertion(:Oracle :PH_oracle)
 ClassAssertion(:Oracle <https://ontoplex.org/#SAT>)
 ClassAssertion(:Oracle :PERMANENT)
-
 ClassAssertion(:Hierarchy :_ch)
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^PP> "The class of decision problems solvable in polynomial time with an oracle for a problem in PP.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^PP> "It is not known whether there exists an oracle relative to which P[power]PP does not equal PSPACE.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/#P> "The class of counting functions. Though not a class of decision problems, it is represented as a :Class for convenience in expressing relations like #P-completeness.")
 AnnotationAssertion(rdfs:comment :PERMANENT "The function problem of computing the permanent of an integer matrix. Represented as a :Problem so it can serve as an oracle.")
 AnnotationAssertion(rdfs:comment :_ch "The Counting Hierarchy.")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Definition of P[power]PP
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PP> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PP> :MAJSAT)
 # MAJSAT is a canonical PP-complete problem, serving as the oracle for PP.
 ObjectPropertyAssertion(:isMemberOf :MAJSAT :PP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :MAJSAT :PP)
-
 # P[power]PP is a level of the counting hierarchy CH.
 ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/P^PP> :_ch)
 ObjectPropertyAssertion(:isUnionOf :CH :_ch)
-
 # P[power]PP contains PP[power]PH [Tod89].
 ObjectPropertyAssertion(
     Annotation(:reference "Tod89")
@@ -100,7 +77,6 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^PH> :PH_oracle)
 # PH_oracle is a generic PH-complete problem.
 ObjectPropertyAssertion(:isMemberOf :PH_oracle :PH)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :PH_oracle :PH)
-
 # P[power]PP equals P[power]#P (exercise for the visitor).
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "exercise for the visitor")
@@ -112,9 +88,7 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^#P> <https://ontoplex.
 # #SAT is a canonical #P-complete problem.
 ObjectPropertyAssertion(:isMemberOf <https://ontoplex.org/#SAT> <https://ontoplex.org/#P>)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions <https://ontoplex.org/#SAT> <https://ontoplex.org/#P>)
-
 # Definition of #P in relation to NP (see GapP.ofn and sharpP.ofn).
-
 # The permanent of a matrix is #P-complete [Val79].
 ObjectPropertyAssertion(
     Annotation(:reference "Val79")
@@ -124,17 +98,13 @@ ObjectPropertyAssertion(
     Annotation(:reference "Val79")
     :isHardFor_wrtPolyTimeReductions :PERMANENT <https://ontoplex.org/#P>
 )
-
 # Implication of Toda's theorem: any problem in PH can be solved by computing a sequence of permanents.
 # This means PH is a subclass of P with a PERMANENT oracle (P[power]PERMANENT).
 ObjectPropertyAssertion(:isSubClassOf :PH <https://ontoplex.org/P^PERMANENT>)
 ObjectPropertyAssertion(Annotation(rdfs:comment "This follows from Toda's theorem (PH is a subclass of P[power]#P) and the #P-completeness of PERMANENT.") :isSubClassOf :PH <https://ontoplex.org/P^PERMANENT>)
-
 # Definition of P[power]PERMANENT
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PERMANENT> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PERMANENT> :PERMANENT)
-
 # Equality of P[power]#P and P[power]PERMANENT, a consequence of PERMANENT's #P-completeness.
 ObjectPropertyAssertion(Annotation(rdfs:comment "This equality follows from the fact that PERMANENT is #P-complete.") :isEqualTo <https://ontoplex.org/P^#P> <https://ontoplex.org/P^PERMANENT>)
-
 )

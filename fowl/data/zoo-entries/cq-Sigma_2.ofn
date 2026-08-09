@@ -1,45 +1,30 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:cq-Sigma_2P))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :cq-Sigma_2P "cq-Σ_2: Classical-Quantum-Σ_2P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :cq-Sigma_2P "A bounded-error quantum generalization of Σ_2P in which the first proof is classical, the second proof quantum, and the verifier is a quantum circuit.\\n\\nDefined in [GK14].\\n\\nThe following problems are complete for cq-Σ_2 (the first two are, in addition, strongly hard to approximate for cq-Σ_2) [GK14]:\\nQUANTUM SUCCINCT SET COVER, QUANTUM IRREDUNDANT, cq-Σ_2LH (a quantum generalization of the canonical Σ_2P-complete problem Σ_iSAT). The first of these roughly asks: Given a frustrated local Hamiltonian, what is the maximum number of local interaction terms which can be discarded before the resulting Hamiltonian is no longer frustrated?")
 ClassAssertion(:Class :cq-Sigma_2P)
 AnnotationAssertion(rdfs:label :cq-Sigma_2P "cq-Σ₂P")
 AnnotationAssertion(:comment :cq-Sigma_2P "Classical-Quantum-[Sigma]_2P. A bounded-error quantum generalization of [Sigma]_2P in which the first proof is classical, the second proof quantum, and the verifier is a quantum circuit.")
 AnnotationAssertion(:reference :cq-Sigma_2P "[GK14]")
-
 Declaration(NamedIndividual(:Sigma_2P))
 ClassAssertion(:Class :Sigma_2P)
-
 ObjectPropertyAssertion(Annotation(:reference "[GK14]") :isQuantumGeneralizationOf :cq-Sigma_2P :Sigma_2P)
-
 Declaration(NamedIndividual(:QUANTUM-SUCCINCT-SET-COVER))
 ClassAssertion(:Problem :QUANTUM-SUCCINCT-SET-COVER)
 AnnotationAssertion(:comment :QUANTUM-SUCCINCT-SET-COVER "Given a frustrated local Hamiltonian, what is the maximum number of local interaction terms which can be discarded before the resulting Hamiltonian is no longer frustrated?")
-
 Declaration(NamedIndividual(:QUANTUM-IRREDUNDANT))
 ClassAssertion(:Problem :QUANTUM-IRREDUNDANT)
-
 Declaration(NamedIndividual(:cq-Sigma_2LH))
 ClassAssertion(:Problem :cq-Sigma_2LH)
 AnnotationAssertion(:comment :cq-Sigma_2LH "A quantum generalization of the canonical [Sigma]_2P-complete problem [Sigma]_iSAT.")
-
 Declaration(NamedIndividual(:Sigma_2SAT))
 ClassAssertion(:Problem :Sigma_2SAT)
 AnnotationAssertion(:comment :Sigma_2SAT "The canonical [Sigma]_2P-complete problem, of which cq-Sigma_2LH is a quantum generalization.")
-
 ObjectPropertyAssertion(:isHardFor :Sigma_2SAT :Sigma_2P)
 ObjectPropertyAssertion(:isMemberOf :Sigma_2SAT :Sigma_2P)
-
 ObjectPropertyAssertion(
     Annotation(:reference "[GK14]")
     Annotation(:comment "The problem is, in addition, strongly hard to approximate for cq-Σ₂P.")
@@ -49,7 +34,6 @@ ObjectPropertyAssertion(
     Annotation(:reference "[GK14]")
     :isMemberOf :QUANTUM-SUCCINCT-SET-COVER :cq-Sigma_2P
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "[GK14]")
     Annotation(:comment "The problem is, in addition, strongly hard to approximate for cq-Σ₂P.")
@@ -59,7 +43,6 @@ ObjectPropertyAssertion(
     Annotation(:reference "[GK14]")
     :isMemberOf :QUANTUM-IRREDUNDANT :cq-Sigma_2P
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "[GK14]")
     :isHardFor :cq-Sigma_2LH :cq-Sigma_2P

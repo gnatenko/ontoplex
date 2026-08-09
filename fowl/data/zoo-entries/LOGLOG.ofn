@@ -6,32 +6,27 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 Declaration(NamedIndividual(:LOGLOG))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :LOGLOG "LOGLOG: loglog Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGLOG "There are several possible definitions of this class; the most common is the class of languages which can be computed in space O(log log n) by a deterministic Turing machine with two-way access to the input. A typical nonregular language in this class has a form such as 00..00a00..01b00..10b00..11a..., with the successive numbers having logarithmic length. It is the smallest of a collection of sublogarithmically bounded space classes, since any smaller space class contains only the regular languages. These and related classes are studied extensively in BGR93), and the Pi_n and Sigma_n levels are incomparable unless n = 1; however, the nondeterministic version of the class is closed under complement ({{zcite|Geff91}}).\\n\\nSublogarithmically-bounded Turing reductions are equivalent to \"regular\" (constant-bounded) reductions, however ({{zcite|Agr01}}).\\n\\nNote that while there are no decision problems that can be tested in one-way loglog space, there are promise problems which can be so tested, such as Balanced Monotone Boolean Sentence Value {{zcite|Buss91}}. Also, the alternation hierarchy over 1-way loglog space still does not collapse.\\n\\nObviously contained in {{zcls|L|L}}.")
 Declaration(NamedIndividual(:NLOGLOG))
 Declaration(NamedIndividual(:coNLOGLOG))
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:loglog))
 Declaration(NamedIndividual(:Log))
-
 ############################
 # Class and Bound Assertions
 ############################
-
 ClassAssertion(:Class :LOGLOG)
 ClassAssertion(:Class :NLOGLOG)
 ClassAssertion(:Class :coNLOGLOG)
 ClassAssertion(:Class :L)
-
 ClassAssertion(:Bound :loglog)
 ClassAssertion(:Bound :Log)
-
 ############################
 # Annotations on Individuals
 ############################
-
 AnnotationAssertion(rdfs:label :LOGLOG "LOGLOG")
 AnnotationAssertion(rdfs:comment :LOGLOG "The class of languages which can be computed in space O(log log n) by a deterministic Turing machine with two-way access to the input.")
 AnnotationAssertion(rdfs:comment :LOGLOG "A typical nonregular language in this class has a form such as 00..00a00..01b00..10b00..11a..., with the successive numbers having logarithmic length.")
@@ -44,30 +39,20 @@ AnnotationAssertion(
     Annotation(:reference "[Buss91]")
     rdfs:comment :LOGLOG "While there are no decision problems that can be tested in one-way loglog space, there are promise problems which can be so tested, such as Balanced Monotone Boolean Sentence Value. Also, the alternation hierarchy over 1-way loglog space still does not collapse."
 )
-
-
 AnnotationAssertion(rdfs:label :NLOGLOG "NLOGLOG")
 AnnotationAssertion(rdfs:comment :NLOGLOG "The nondeterministic version of LOGLOG.")
-
 AnnotationAssertion(rdfs:label :L "L")
-
 AnnotationAssertion(rdfs:comment :loglog "The class of functions f(n) that are O(log log n).")
 AnnotationAssertion(rdfs:comment :Log "The class of functions f(n) that are O(log n).")
-
-
 ############################
 # Axioms
 ############################
-
 # Definition of LOGLOG
 ObjectPropertyAssertion(:dSpace :LOGLOG :loglog)
-
 # Definition of NLOGLOG
 ObjectPropertyAssertion(:nSpace :NLOGLOG :loglog)
-
 # Definition of L
 ObjectPropertyAssertion(:dSpace :L :Log)
-
 # NLOGLOG is closed under complement
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNLOGLOG :NLOGLOG)
 ObjectPropertyAssertion(
@@ -75,11 +60,9 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "The nondeterministic version of the class is closed under complement.")
     :isEqualTo :NLOGLOG :coNLOGLOG
 )
-
 # LOGLOG is contained in L
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "LOGLOG is obviously contained in L. The inclusion is strict by the Space Hierarchy Theorem, since log log n = o(log n).")
     :isStrictSubClassOf :LOGLOG :L
 )
-
 )

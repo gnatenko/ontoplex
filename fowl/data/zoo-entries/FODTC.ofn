@@ -3,39 +3,20 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
-
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:FO_DTC))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO_DTC "FO(DTC): First-order with deterministic transitive closure")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_DTC "FO(DTC) is defined as FO(tc) where the transitive closure operator is deterministic, which means that when we apply DTC(\\phi_{u,v}), we know that for all u, there exist at most one v such that phi(u,v).\\n\\nWe can suppose that DTC(\\phi_{u,v}) is syntactic sugar for TC(\\psi_{u,v}) where \\psi(u,v)=\\phi(u,v)\\wedge \\forall x, (x=v \\vee \\neg \\psi(u,x)).\\n\\nIt was shown in [Imm98] on page 144 that this class is equal to L.")
 Declaration(NamedIndividual(:FO_TC))
 Declaration(NamedIndividual(:L))
-
 ClassAssertion(:Class :FO_DTC)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO_DTC "FO(DTC): First-order with deterministic transitive closure")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_DTC "FO(DTC) is defined as FO(tc) where the transitive closure operator is deterministic, which means that when we apply DTC([bslash]phi_{u,v}), we know that for all u, there exist at most one v such that phi(u,v).[bslash]nWe can suppose that DTC([bslash]phi_{u,v}) is syntactic sugar for TC([bslash]psi_{u,v}) where [bslash]psi(u,v)=[bslash]phi(u,v)[bslash]wedge [bslash]forall x, (x=v [bslash]vee [bslash]neg [bslash]psi(u,x)).[bslash]nIt was shown in [Imm98] on page 144 that this class is equal to L.")
 AnnotationAssertion(rdfs:comment :FO_DTC "A complexity class defined as first-order logic with a deterministic transitive closure operator. The determinism means that for the relation φ(u,v) on which closure is taken, for every u there is at most one v such that φ(u,v) holds.")
-
-
-
 ClassAssertion(:Class :FO_TC)
 AnnotationAssertion(rdfs:comment :FO_TC "First-order logic with a transitive closure operator.")
-
 ClassAssertion(:Class :L)
-
 ObjectPropertyAssertion(:isDeterministicVersionOf :FO_DTC :FO_TC)
-
 ObjectPropertyAssertion(
     Annotation(:reference "Imm98, page 144")
     :isEqualTo :FO_DTC :L
 )
-
 )

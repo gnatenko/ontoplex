@@ -6,11 +6,11 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 Declaration(NamedIndividual(:_fh))
 Declaration(NamedIndividual(:FH))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FH "FH: Fourier Hierarchy")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FH "FH_k is the class of problems solvable by a uniform family of polynomial-size quantum circuits, with k levels of Hadamard gates and all other gates preserving the computational basis.  (Conditional phase flip gates are fine, for example.)  Thus\\n\\nFH_0 = P\\nFH_1 = BPP\\nFH_2 contains factoring because of Kitaev's phase estimation algorithm\\n\\nIt is an open problem to show that the Fourier hierarchy is infinite relative to an oracle (that is, FH_k is strictly contained in FH_k+1).\\n\\nDefined in [Shi03].")
 Declaration(NamedIndividual(:_fh_0))
 Declaration(NamedIndividual(:_fh_1))
 Declaration(NamedIndividual(:_fh_2))
@@ -21,59 +21,43 @@ Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:Factoring))
 Declaration(NamedIndividual(:_FH_infinite_rel_oracle_conjecture))
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Hierarchy :_fh)
 ClassAssertion(:Class :FH)
 AnnotationAssertion(:reference :_fh "Shi03")
 AnnotationAssertion(:comment :_fh "The Fourier Hierarchy (FH). FH_k is the class of problems solvable by a uniform family of polynomial-size quantum circuits, with k levels of Hadamard gates and all other gates preserving the computational basis (e.g. conditional phase flip gates).")
-
 ClassAssertion(:LevelOfHierarchy :_fh_0)
 ClassAssertion(:LevelOfHierarchy :_fh_1)
 ClassAssertion(:LevelOfHierarchy :_fh_2)
-
 ClassAssertion(:Class :FH_0)
 ClassAssertion(:Class :FH_1)
 ClassAssertion(:Class :FH_2)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :BPP)
-
 ClassAssertion(:Problem :Factoring)
-
 ClassAssertion(:AbstractEntity :_FH_infinite_rel_oracle_conjecture)
-
-
 ############################
 #   Property Assertions
 ############################
-
 # Hierarchy Structure
 ObjectPropertyAssertion(:isUnionOf :FH :_fh)
 ObjectPropertyAssertion(:isLevelOf :_fh_0 :_fh)
 ObjectPropertyAssertion(:isLevelOf :_fh_1 :_fh)
 ObjectPropertyAssertion(:isLevelOf :_fh_2 :_fh)
-
 ObjectPropertyAssertion(:isNextLevel :_fh_1 :_fh_0)
 ObjectPropertyAssertion(:isNextLevel :_fh_2 :_fh_1)
-
 ObjectPropertyAssertion(:isOnLevel :FH_0 :_fh_0)
 ObjectPropertyAssertion(:isOnLevel :FH_1 :_fh_1)
 ObjectPropertyAssertion(:isOnLevel :FH_2 :_fh_2)
-
 # Class Equalities
 ObjectPropertyAssertion(:isEqualTo :FH_0 :P)
 ObjectPropertyAssertion(:isEqualTo :FH_1 :BPP)
-
 # Problem Membership
 AnnotationAssertion(:comment :Factoring "Factoring is in FH_2 because of Kitaev's phase estimation algorithm.")
 ObjectPropertyAssertion(:isMemberOf :Factoring :FH_2)
-
 # Open problem: FH is infinite relative to an oracle
 AnnotationAssertion(:hypothesis :_FH_infinite_rel_oracle_conjecture "true")
 AnnotationAssertion(:comment :_FH_infinite_rel_oracle_conjecture "It is an open problem to show that the Fourier hierarchy is infinite relative to an oracle. This means, find an oracle A such that for all k, FH_k[power]A is a strict subclass of FH_{k+1}[power]A.")
-
-
 )

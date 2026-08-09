@@ -3,17 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:GapL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :GapL "GapL: Gap Logarithmic-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :GapL "Has the same relation to L as GapP does to P. (And therefore, has the same relation to #L as GapP does to #P.)\\n\\nThe determinant is GapL-complete [Vin91] [Dam91] [Tod91] ({{zcite|MV97}} also gave a new, self-contained proof). See also the corresponding decision class DET")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:GapP))
 Declaration(NamedIndividual(:P))
@@ -23,10 +16,8 @@ Declaration(NamedIndividual(:NL))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:Determinant))
 Declaration(NamedIndividual(:DET))
-
 ClassAssertion(:Class :GapL)
 AnnotationAssertion(:comment :GapL "GapL: Gap Logarithmic-Space. Has the same relation to NL as GapP does to NP.")
-
 ClassAssertion(:Class :L)
 ClassAssertion(:Class :GapP)
 ClassAssertion(:Class :P)
@@ -34,17 +25,14 @@ ClassAssertion(:Class <https://ontoplex.org/#L>)
 ClassAssertion(:Class <https://ontoplex.org/#P>)
 ClassAssertion(:Class :DET)
 AnnotationAssertion(:comment :DET "The decision class corresponding to GapL.")
-
 ClassAssertion(:Problem :Determinant)
 AnnotationAssertion(:comment :Determinant "The problem of computing the determinant of a matrix.")
-
 ObjectPropertyAssertion(
     :isGapVersionOf :GapL :NL
 )
 ObjectPropertyAssertion(
     :isGapVersionOf :GapP :NP
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "Vin91")
     Annotation(:reference "Dam91")
@@ -60,9 +48,7 @@ ObjectPropertyAssertion(
     Annotation(:comment "The [MV97] reference provides a new, self-contained proof.")
     :isHardFor_wrtLogSpaceReductions :Determinant :GapL
 )
-
 ObjectPropertyAssertion(
     :isFunctionVersionOf :GapL :DET
 )
-
 )

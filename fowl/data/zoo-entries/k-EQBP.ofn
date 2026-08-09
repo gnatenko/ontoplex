@@ -1,13 +1,10 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     ############################
     #   New Object Properties
     ############################
-
     # This property is introduced to capture the concept of a class being a "quantum generalization" of a classical one,
     # a concept present in the text but not covered by existing properties.
     
@@ -15,62 +12,46 @@ Ontology(
     
     
     
-    
-
 
     ############################
     #   Individuals
     ############################
-
     # Declaration for the specific class 2-EQBP
     Declaration(NamedIndividual(:2-EQBP))
     ClassAssertion(:Class :2-EQBP)
     AnnotationAssertion(:reference :2-EQBP "AMP02")
     AnnotationAssertion(:comment :2-EQBP "The class of decision problems decidable by width-2 polynomial-time exact quantum branching programs. The model uses a quantum state in a 2D Hilbert space, where each step applies a unitary matrix dependent on a single input bit (an oblivious model). The measurement must have zero probability of error.")
-
     # Declaration for the class NC[power]1
     ClassAssertion(:Class <https://ontoplex.org/NC^1>)
-
     # Declaration for the classical counterpart class 2-PBP, mentioned for context
     Declaration(NamedIndividual(:2-PBP))
     ClassAssertion(:Class :2-PBP)
     AnnotationAssertion(:comment :2-PBP "The class of problems decidable by width-2 polynomial-time classical branching programs, which is the classical analogue of 2-EQBP.")
-
     # Declaration for the bounded-error version, 2-BQBP
     Declaration(NamedIndividual(:2-BQBP))
     ClassAssertion(:Class :2-BQBP)
     AnnotationAssertion(:comment :2-BQBP "The class of problems decidable by width-2 polynomial-time bounded-error quantum branching programs, defined similarly to 2-EQBP but allowing bounded error probability.")
-
     # Declarations for class families, not asserted as :Class but used to hold comments about the general concepts.
     Declaration(NamedIndividual(:k-EQBP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :k-EQBP "k-EQBP: Width-k Polynomial-Time Exact Quantum Branching Programs")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :k-EQBP "See k-PBP for the definition of a classical branching program.\\n\\nA quantum branching program is the natural quantum generalization: we have a quantum state in a Hilbert space of dimension k.  Each step t consists of applying a unitary matrix U^(t)(x_i): that is, U^(t) depends on a single bit x_i of the input.  (So these are the quantum analogues of so-called oblivious branching programs.)  In the end we measure to decide whether to accept; there must be zero probability of error.\\n\\nDefined in [AMP02], where it was also shown that NC^1 is contained in 2-EQBP.\\n\\nk-BQBP can be defined similarly.")
     AnnotationAssertion(:comment :k-EQBP "Represents the family of k-EQBP classes, parameterized by width k.")
-
     Declaration(NamedIndividual(:k-BQBP))
     AnnotationAssertion(:comment :k-BQBP "Represents the family of k-BQBP classes, parameterized by width k.")
-
     Declaration(NamedIndividual(:k-PBP))
     AnnotationAssertion(:comment :k-PBP "Represents the family of k-PBP classes, parameterized by width k.")
-
     AnnotationAssertion(:reference :k-EQBP "AMP02")
-
-
     ############################
     #   Assertions
     ############################
-
     # It was shown in [AMP02] that NC[power]1 is contained in 2-EQBP.
     ObjectPropertyAssertion(Annotation(:reference "AMP02") :isSubClassOf <https://ontoplex.org/NC^1> :2-EQBP)
-
     # 2-EQBP is the quantum generalization of 2-PBP.
     ObjectPropertyAssertion(:isQuantumVersionOf :2-EQBP :2-PBP)
-
     # 2-BQBP is the bounded-error version of 2-EQBP.
     ObjectPropertyAssertion(:extendsByBoundedProbability :2-BQBP :2-EQBP)
-
     # k-EQBP is the quantum generalization of k-PBP.
     ObjectPropertyAssertion(:isQuantumVersionOf :k-EQBP :k-PBP)
-
     # k-BQBP is the bounded-error version of k-EQBP.
     ObjectPropertyAssertion(:extendsByBoundedProbability :k-BQBP :k-EQBP)
-
 )

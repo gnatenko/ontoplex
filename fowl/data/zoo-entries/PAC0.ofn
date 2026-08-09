@@ -3,13 +3,12 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
-
-
-
 Ontology(
   Declaration(NamedIndividual(<https://ontoplex.org/C_=AC^0>))
   Declaration(NamedIndividual(<https://ontoplex.org/DiffAC^0>))
   Declaration(NamedIndividual(<https://ontoplex.org/PAC^0>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/PAC^0> "PAC^0: Probabilistic AC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PAC^0> "The Political Action Committee for computational complexity research.\\n\\nThe class of problems for which there exists a DiffAC^0 function f such that the answer is \"yes\" on input x if and only if f(x)>0.\\n\\nEquals TC^0 and C_=AC^0 under logspace uniformity [ABL98].")
   Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
   ClassAssertion(:Class <https://ontoplex.org/C_=AC^0>)
   ClassAssertion(:Class <https://ontoplex.org/DiffAC^0>)

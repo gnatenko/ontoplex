@@ -3,82 +3,55 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   Object Properties
 ############################
-
-
-
-
-
-
-
-
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(<https://ontoplex.org/C_=L>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/C_=L> "C_=L: Exact-Counting L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/C_=L> "Has the same relation to L as C_=P does to P.\\n\\nC_=L^C=L = L^C=L [ABO99].")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(<https://ontoplex.org/C_=P>))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/_C_=L_complete_problem>))
 Declaration(NamedIndividual(<https://ontoplex.org/C_=L^C_=L>))
 Declaration(NamedIndividual(<https://ontoplex.org/L^C_=L>))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class <https://ontoplex.org/C_=L>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=L> "C_=L")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/C_=L> "Exact-Counting L")
-
 ClassAssertion(:Class :L)
 AnnotationAssertion(rdfs:label :L "L")
-
 ClassAssertion(:Class <https://ontoplex.org/C_=P>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=P> "C_[equals]P")
-
 ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :P "P")
-
 ClassAssertion(:Oracle <https://ontoplex.org/_C_=L_complete_problem>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/_C_=L_complete_problem> "An abstract problem that is complete for the class C_[equals]L and is used as an oracle.")
-
 ClassAssertion(:Class.Relative <https://ontoplex.org/C_=L^C_=L>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=L^C_=L> "C_[equals]L[power]C=L")
-
 ClassAssertion(:Class.Relative <https://ontoplex.org/L^C_=L>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/L^C_=L> "L[power]C=L")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # "Has the same relation to L as C_[equals]P does to P."
 # This is formalised by introducing :isExactCountingVersionOf and asserting it for both pairs.
 ObjectPropertyAssertion(Annotation(rdfs:comment "C_[equals]L has the same relation to L as C_[equals]P does to P.") :isExactCountingVersionOf <https://ontoplex.org/C_=L> :L)
 ObjectPropertyAssertion(:isExactCountingVersionOf <https://ontoplex.org/C_=P> :P)
-
 # An oracle for a class is one of its complete problems. Hardness is a necessary condition.
 ObjectPropertyAssertion(:isHardFor <https://ontoplex.org/_C_=L_complete_problem> <https://ontoplex.org/C_=L>)
-
 # C_[equals]L[power]C_[equals]L is the class C_[equals]L with an oracle for a C_[equals]L-complete problem.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/C_=L>)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/_C_=L_complete_problem>)
-
 # L[power]C_[equals]L is the class L with an oracle for a C_[equals]L-complete problem.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/L^C_=L> :L)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/L^C_=L> <https://ontoplex.org/_C_=L_complete_problem>)
-
 # "C_[equals]L[power]C=L = L[power]C=L [ABO99]."
 ObjectPropertyAssertion(Annotation(:reference "[ABO99]") :isEqualTo <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/L^C_=L>)
-
 )

@@ -5,57 +5,40 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 # Individual: :UL/poly (:UL/poly)
-
 Declaration(NamedIndividual(<https://ontoplex.org/UL/poly>))
-ClassAssertion(:Class <https://ontoplex.org/UL/poly>)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/UL/poly> "UL/poly: Nonuniform UL")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/UL/poly> "Has the same relation to UL as P/poly does to P. Equals NL/poly [RA00]. (A corollary is that UL/poly is closed under complement). Note that in UL/poly, the witness must be unique even for bad advice. UL/mpoly (as in BQP/mpoly) is a more natural definition, but this is a moot distinction here because [RA00] show that they both equal NL/poly.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/UL/poly> "Has the same relation to UL as P/poly does to P.\\n\\nEquals NL/poly [RA00]. (A corollary is that UL/poly is closed under complement).\\n\\nNote that in UL/poly, the witness must be unique even for bad advice. UL/mpoly (as in BQP/mpoly) is a more natural definition, but this is a moot distinction here because [RA00] show that they both equal NL/poly.")
+ClassAssertion(:Class <https://ontoplex.org/UL/poly>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/UL/poly> "In UL/poly, the witness must be unique even for bad advice.")
-
 # Individual: :UL (:UL)
-
 Declaration(NamedIndividual(:UL))
 ClassAssertion(:Class :UL)
-
 # Individual: :NL/poly (:NL/poly)
-
 Declaration(NamedIndividual(<https://ontoplex.org/NL/poly>))
 ClassAssertion(:Class <https://ontoplex.org/NL/poly>)
-
 # Individual: :co-UL/poly (:co-UL/poly)
-
 Declaration(NamedIndividual(<https://ontoplex.org/co-UL/poly>))
 ClassAssertion(:Class <https://ontoplex.org/co-UL/poly>)
-
 # Individual: :UL/mpoly (:UL/mpoly)
-
 Declaration(NamedIndividual(<https://ontoplex.org/UL/mpoly>))
 ClassAssertion(:Class <https://ontoplex.org/UL/mpoly>)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # UL/poly extends UL by polynomial advice
 # "Has the same relation to UL as P/poly does to P."
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/UL/poly> :UL)
-
 # UL/poly equals NL/poly
 # "Equals NL/poly [RA00]."
 ObjectPropertyAssertion(
     Annotation(:reference "RA00")
     :isEqualTo <https://ontoplex.org/UL/poly> <https://ontoplex.org/NL/poly>
 )
-
 # UL/poly is closed under complement
 # "(A corollary is that UL/poly is closed under complement)."
 ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/co-UL/poly> <https://ontoplex.org/UL/poly>)
@@ -63,7 +46,6 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "This is a corollary of the fact that UL/poly = NL/poly and that NL/poly is closed under complement (since NL = coNL).")
     :isEqualTo <https://ontoplex.org/UL/poly> <https://ontoplex.org/co-UL/poly>
 )
-
 # UL/mpoly also equals NL/poly
 # "UL/mpoly ... [RA00] show that they both equal NL/poly."
 ObjectPropertyAssertion(
@@ -71,8 +53,6 @@ ObjectPropertyAssertion(
     Annotation(:reference "RA00")
     :isEqualTo <https://ontoplex.org/UL/mpoly> <https://ontoplex.org/NL/poly>
 )
-
 # As a consequence of both UL/poly and UL/mpoly being equal to NL/poly, they are equal to each other.
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/UL/poly> <https://ontoplex.org/UL/mpoly>)
-
 )

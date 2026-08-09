@@ -2,41 +2,32 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     Declaration(NamedIndividual(:DistNP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :DistNP "DistNP: Distributional NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :DistNP "(also called (NP,P-computable) or RNP)\\n\\nA distributional problem consists of a decision problem A, and a probability distribution μ over problem instances.\\n\\n(A,μ) is in DistNP if A is in NP, and μ is P-computable (meaning that its cumulative density function can be evaluated in polynomial time).\\n\\nDistNP has complete problems [Lev86] (see also [Gur87]), although unlike for NP this is not immediate.\\n\\nAny DistNP-complete problem is also complete for (NP,P-samplable) [IL90].")
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:NP_P_computable))
     Declaration(NamedIndividual(:NP_P_samplable))
     Declaration(NamedIndividual(:RNP))
-
     ClassAssertion(:Class :DistNP)
     AnnotationAssertion(rdfs:label :DistNP "DistNP")
     AnnotationAssertion(rdfs:comment :DistNP "Distributional NP. A distributional problem consists of a decision problem A, and a probability distribution μ over problem instances. (A,μ) is in DistNP if A is in NP, and the distribution μ is P-computable (meaning that its cumulative density function can be evaluated in polynomial time). DistNP is also called (NP,P-computable) or RNP.")
-
     ClassAssertion(:Class :NP)
     AnnotationAssertion(rdfs:label :NP "NP")
-
     ClassAssertion(:Class :NP_P_computable)
     AnnotationAssertion(rdfs:label :NP_P_computable "(NP,P-computable)")
-
     ClassAssertion(:Class :NP_P_samplable)
     AnnotationAssertion(rdfs:label :NP_P_samplable "(NP,P-samplable)")
-
     ClassAssertion(:Class :RNP)
     AnnotationAssertion(rdfs:label :RNP "RNP")
-
     ObjectPropertyAssertion(:isEqualTo :DistNP :RNP)
     ObjectPropertyAssertion(:isEqualTo :DistNP :NP_P_computable)
-
     # Formal definition using TPTP, as it is not expressible in OWL using the given vocabulary.
     # It states that a distributional problem (represented as a pair of a problem A and a distribution Mu)
     # is in DistNP iff A is in NP and Mu is P-computable.
-    
 
     # Fact: DistNP has complete problems. This existential statement is captured in TPTP.
-    
 
     # Fact: Any DistNP-complete problem is also complete for (NP,P-samplable). This implication is captured in TPTP.
     

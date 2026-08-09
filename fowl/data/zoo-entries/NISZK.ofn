@@ -6,95 +6,70 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 # Individuals for classes
 Declaration(NamedIndividual(:NISZK))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NISZK "NISZK: Non-Interactive SZK")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NISZK "Defined in [DDP+98].\\n\\nContained in SZK.\\n\\n[GSV99] showed the following:\\n\\nIf SZK does not equal BPP then NISZK does not equal BPP.\\nNISZK equals SZK if and only if NISZK is closed under complement.\\nNISZK has natural complete promise problems:\\n  \\n    Statistical Distance from Uniform (SDU): Given a circuit, consider the distribution over outputs when the circuit is given a uniformly random n-bit string.  We're promised that the trace distance between this distribution and the uniform distribution is either at most 1/3 or at least 2/3.  The problem is to output \"yes\" in the former case and \"no\" in the latter.\\n    Entropy Approximation (EA): Now we're promised that the entropy of the circuit's output distribution is either at least k+1 or at most k-1.  The problem is to output \"yes\" in the former case and \"no\" in the latter.\\n  \\n\\nNIPZK can be defined similarly.\\n\\nThere is an oracle separating NISZK from PP [BCHTV17].")
 Declaration(NamedIndividual(:SZK))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:PP))
 Declaration(NamedIndividual(:coNISZK))
 Declaration(NamedIndividual(:NIPZK))
-
 # Individuals for problems
 Declaration(NamedIndividual(:SDU))
 Declaration(NamedIndividual(:EA))
-
 # Individuals for oracle and relativized classes
 Declaration(NamedIndividual(:_oracle_BCHTV17))
 Declaration(NamedIndividual(:NISZK_rel_BCHTV17))
 Declaration(NamedIndividual(:PP_rel_BCHTV17))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :NISZK)
 ClassAssertion(:Class :SZK)
 ClassAssertion(:Class :BPP)
 ClassAssertion(:Class :PP)
 ClassAssertion(:Class :coNISZK)
 ClassAssertion(:Class :NIPZK)
-
 ClassAssertion(:Problem :SDU)
 ClassAssertion(:Problem :EA)
-
 ClassAssertion(:Oracle :_oracle_BCHTV17)
 ClassAssertion(:Class.Relative :NISZK_rel_BCHTV17)
 ClassAssertion(:Class.Relative :PP_rel_BCHTV17)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 AnnotationAssertion(rdfs:comment :NISZK "Non-Interactive SZK")
 # "Defined in [DDP+98]."
 AnnotationAssertion(:reference :NISZK "DDP+98")
-
 # "Contained in SZK."
 ObjectPropertyAssertion(:isSubClassOf :NISZK :SZK)
-
 # "[GSV99] showed the following: If SZK does not equal BPP then NISZK does not equal BPP."
 # "NISZK equals SZK if and only if NISZK is closed under complement."
-
-
-
 # Definition of coNISZK as the complement of NISZK
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNISZK :NISZK)
-
 # "NISZK has natural complete promise problems"
 # "Statistical Distance from Uniform (SDU)"
 ObjectPropertyAssertion(:isMemberOf :SDU :NISZK)
 ObjectPropertyAssertion(:isHardFor :SDU :NISZK)
 AnnotationAssertion(rdfs:comment :SDU "Statistical Distance from Uniform (SDU): Given a circuit, consider the distribution over outputs when the circuit is given a uniformly random n-bit string. We're promised that the trace distance between this distribution and the uniform distribution is either at most 1/3 or at least 2/3. The problem is to output \"yes\" in the former case and \"no\" in the latter.")
-
 # "Entropy Approximation (EA)"
 ObjectPropertyAssertion(:isMemberOf :EA :NISZK)
 ObjectPropertyAssertion(:isHardFor :EA :NISZK)
 AnnotationAssertion(rdfs:comment :EA "Entropy Approximation (EA): Now we're promised that the entropy of the circuit's output distribution is either at least k+1 or at most k-1. The problem is to output \"yes\" in the former case and \"no\" in the latter.")
-
 # "NIPZK can be defined similarly."
 AnnotationAssertion(rdfs:comment :NIPZK "Can be defined similarly to NISZK.")
-
 # "There is an oracle separating NISZK from PP [BCHTV17]."
 # This is represented by creating an oracle and two relativized classes,
 # and then stating that they are not equal via a TPTP annotation.
-
 # Setting up the relativized classes
 ObjectPropertyAssertion(:hasBase :NISZK_rel_BCHTV17 :NISZK)
 ObjectPropertyAssertion(:hasPower :NISZK_rel_BCHTV17 :_oracle_BCHTV17)
-
 ObjectPropertyAssertion(:hasBase :PP_rel_BCHTV17 :PP)
 ObjectPropertyAssertion(:hasPower :PP_rel_BCHTV17 :_oracle_BCHTV17)
-
 # The separation fact itself
-
-
 )

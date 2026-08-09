@@ -2,31 +2,26 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
-
 Ontology(
     Declaration(NamedIndividual(:PrHSPACE_f))
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :PrHSPACE_f "Pr_HSPACE(f(n)): Unbounded-Error Halting Probabilistic f(n)-Space")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :PrHSPACE_f "Has the same relation to DSPACE(f(n)) as PP does to P.  The Turing machine has to halt on every input and every setting of the random tape.\\nEquals PrSPACE(f(n)) [Jun85].")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PrHSPACE_f "Pr_HSPACE(f(n)): Unbounded-Error Halting Probabilistic f(n)-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PrHSPACE_f "Has the same relation to DSPACE(f(n)) as PP does to P.  The Turing machine has to halt on every input and every setting of the random tape.\\n\\nEquals PrSPACE(f(n)) [Jun85].")
+    
+    
     AnnotationAssertion(rdfs:label :PrHSPACE_f "PrHSPACE(f)")
     ClassAssertion(:Class :PrHSPACE_f)
-
     Declaration(NamedIndividual(:DSPACE_f))
     AnnotationAssertion(rdfs:label :DSPACE_f "DSPACE(f)")
     ClassAssertion(:Class :DSPACE_f)
-
     Declaration(NamedIndividual(:PrSPACE_f))
     AnnotationAssertion(rdfs:label :PrSPACE_f "PrSPACE(f)")
     ClassAssertion(:Class :PrSPACE_f)
-
-    
     
     
 
     # Formalization of "Has the same relation to DSPACE(f(n)) as PP does to P."
     # The relation is identified as extending by unbounded-error probability.
     ObjectPropertyAssertion(Annotation(rdfs:comment "This captures the analogy that PrHSPACE(f(n)) is to DSPACE(f(n)) as PP is to P.") :extendsByUnboundedProbability :PrHSPACE_f :DSPACE_f)
-
     # Formalization of "Equals PrSPACE(f(n)) [Jun85]."
     ObjectPropertyAssertion(Annotation(:reference "[Jun85]") :isEqualTo :PrHSPACE_f :PrSPACE_f)
 )

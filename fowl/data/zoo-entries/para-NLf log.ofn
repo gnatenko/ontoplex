@@ -6,55 +6,40 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
 ############################
 #   Annotation Properties
 ############################
-
-
-
 ############################
 #   Individuals
 ############################
-
 # Individual: :para-NL_f_log (:para-NL_f_log)
-
 Declaration(NamedIndividual(:para-NL_f_log))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :para-NL_f_log "para-NL[f log]: Parameterized Nondeterministic Logspace")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :para-NL_f_log "Like para-NL, but where the number of nondeterministic branches is bounded by O(f(k) log(n)).\\n\\nA natural complete is problem parameterized distance: is there a path on directed graph G from vertex s to v, of length at most k? (Elberfeld et al, 2012)\\n\\npara-NL[f log] is contained within XL, slicewise logspace.")
 ClassAssertion(:Class :para-NL_f_log)
 AnnotationAssertion(rdfs:label :para-NL_f_log "para-NL[f log]")
 AnnotationAssertion(:reference :para-NL_f_log "Elberfeld et al, 2012")
 AnnotationAssertion(rdfs:comment :para-NL_f_log "Parameterized Nondeterministic Logspace. Like para-NL, but where the number of nondeterministic branches is bounded by O(f(k) log(n)).")
-
 # Individual: :ParameterizedPath (:ParameterizedPath)
-
 Declaration(NamedIndividual(:ParameterizedPath))
 ClassAssertion(:Problem :ParameterizedPath)
 AnnotationAssertion(rdfs:label :ParameterizedPath "parameterized distance")
 AnnotationAssertion(rdfs:comment :ParameterizedPath "The problem of deciding if there is a path on a directed graph G from a vertex s to a vertex v, of length at most k.")
-
 # Individual: :XL (:XL)
-
 Declaration(NamedIndividual(:XL))
 ClassAssertion(:Class :XL)
 AnnotationAssertion(rdfs:comment :XL "slicewise logspace")
-
 # Individual: :para-NL (:para-NL)
 # Declared for context based on the definition of para-NL[f log]
 Declaration(NamedIndividual(:para-NL))
 ClassAssertion(:Class :para-NL)
-
-
 ############################
 #   Axioms
 ############################
-
 # A natural complete is problem parameterized distance
 ObjectPropertyAssertion(Annotation(:reference "Elberfeld et al, 2012") :isHardFor :ParameterizedPath :para-NL_f_log)
 ObjectPropertyAssertion(Annotation(:reference "Elberfeld et al, 2012") :isMemberOf :ParameterizedPath :para-NL_f_log)
-
 # para-NL[f log] is contained within XL
 ObjectPropertyAssertion(:isSubClassOf :para-NL_f_log :XL)
-
 )

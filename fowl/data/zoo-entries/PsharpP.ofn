@@ -4,15 +4,7 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:PP))
 Declaration(NamedIndividual(<https://ontoplex.org/P^PP_log>))
 Declaration(NamedIndividual(<https://ontoplex.org/P^NP_log>))
@@ -23,6 +15,8 @@ Declaration(NamedIndividual(:Delta_2_p))
 Declaration(NamedIndividual(:PH))
 Declaration(NamedIndividual(<https://ontoplex.org/P^PP>))
 Declaration(NamedIndividual(<https://ontoplex.org/P^#P>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^#P> "P^#P: P With #P Oracle")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^#P> "I decided this class is so important that it deserves an entry of its own, apart from #P.\\n\\nContains PH [Tod89], and is contained in PSPACE.\\n\\nEquals P^PP (exercise for the visitor).")
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(<https://ontoplex.org/PP^BQP>))
@@ -33,69 +27,32 @@ Declaration(NamedIndividual(:P_poly))
 Declaration(NamedIndividual(:BQP_qpoly))
 Declaration(NamedIndividual(:SIZE_linear))
 Declaration(NamedIndividual(:CH))
-
 Declaration(NamedIndividual(:MAJSAT))
 Declaration(NamedIndividual(:ApproximateQuantumCounting))
 Declaration(NamedIndividual(:PromiseMaj))
-
 Declaration(NamedIndividual(:_ph))
 Declaration(NamedIndividual(:_ch))
 Declaration(NamedIndividual(:_ch_level_1))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ############################
 #   Object Property Axioms
 ############################
-
-
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(Annotation(:reference "Gil77") Annotation(rdfs:comment "The class of decision problems solvable by an NP machine such that: If the answer is yes then at least 1/2 of computation paths accept. If the answer is no then less than 1/2 of computation paths accept.") :Class :PP)
-
-
 ClassAssertion(:Class :PP)
-
 ClassAssertion(Annotation(rdfs:comment "A stand-in for the class P[power]PP[log], i.e., polynomial-time with a logarithmic number of queries to a PP oracle.") :Class <https://ontoplex.org/P^PP_log>)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/P^PP_log> :PP)
-
 ClassAssertion(Annotation(rdfs:comment "A stand-in for the class P[power]NP[log], i.e., polynomial-time with a logarithmic number of queries to an NP oracle.") :Class <https://ontoplex.org/P^NP_log>)
-
 ObjectPropertyAssertion(Annotation(:reference "BHW89") :isSubClassOf <https://ontoplex.org/P^NP_log> :PP)
-
 ClassAssertion(:Class :QMA)
 ObjectPropertyAssertion(Annotation(:reference "MW05") :isSubClassOf :QMA :PP)
-
 ClassAssertion(:Class :Delta_2_p)
-
 ClassAssertion(:Class :PP)
-
 # PH is in P[power]PP
 ClassAssertion(:Class :PH)
 ClassAssertion(:Hierarchy :_ph)
 ObjectPropertyAssertion(:isUnionOf :PH :_ph)
-
 ClassAssertion(:Problem :MAJSAT)
 ClassAssertion(Annotation(rdfs:comment "MAJSAT is a canonical PP-complete problem.") :Problem :MAJSAT)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :MAJSAT :PP)
@@ -105,12 +62,10 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/P^PP>)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PP> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PP> :MAJSAT)
 ObjectPropertyAssertion(Annotation(:reference "Tod89") :isSubClassOf :PH <https://ontoplex.org/P^PP>)
-
 ClassAssertion(Annotation(rdfs:comment "P With sharpP Oracle") :Class <https://ontoplex.org/P^#P>)
 ObjectPropertyAssertion(Annotation(:reference "Tod89") :isSubClassOf :PH <https://ontoplex.org/P^#P>)
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^#P> :PSPACE)
 ObjectPropertyAssertion(Annotation(rdfs:comment "exercise for the visitor") :isEqualTo <https://ontoplex.org/P^#P> <https://ontoplex.org/P^PP>)
-
 # BPP and BQP are low for PP
 ClassAssertion(:Class :BQP)
 ClassAssertion(:Problem :ApproximateQuantumCounting)
@@ -121,7 +76,6 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/PP^BQP>)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP^BQP> :PP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^BQP> :ApproximateQuantumCounting)
 ObjectPropertyAssertion(Annotation(:reference "FR98") :isEqualTo <https://ontoplex.org/PP^BQP> :PP)
-
 ClassAssertion(:Class :BPP)
 ClassAssertion(:Problem :PromiseMaj)
 ClassAssertion(Annotation(rdfs:comment "A stand-in for a BPP-complete problem under a suitable reduction. BPP is not known to have complete problems under standard poly-time reductions.") :Problem :PromiseMaj)
@@ -131,32 +85,22 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/PP^BPP>)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP^BPP> :PP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^BPP> :PromiseMaj)
 ObjectPropertyAssertion(Annotation(:reference "KST+89b") :isEqualTo <https://ontoplex.org/PP^BPP> :PP)
-
-
 # PP = PostBQP
 ClassAssertion(:Class :PostBQP)
 ObjectPropertyAssertion(Annotation(:reference "Aar05b") :isEqualTo :PP :PostBQP)
-
 # Relativization results for PP
 ClassAssertion(:Class :PSPACE)
-
 ClassAssertion(:Class :PP)
-
 # Circuit lower bounds for PP
 ClassAssertion(:Class :P_poly)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
 ObjectPropertyAssertion(Annotation(Annotation(:reference "Vin04b") rdfs:comment "The referenced result is stronger: For any fixed k, there exists a language in PP that does not have circuits of size n[power]k.") :isNotSubClassOf :PP :P_poly)
-
 ClassAssertion(:Class :BQP_qpoly)
 ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial :BQP_qpoly :BQP)
 ObjectPropertyAssertion(Annotation(:reference "Aar06") :isNotSubClassOf :PP :BQP_qpoly)
-
 ClassAssertion(:Class :SIZE_linear)
 ClassAssertion(Annotation(rdfs:comment "The class of problems solvable by circuits of linear size.") :Class :SIZE_linear)
-
 ObjectPropertyAssertion(Annotation(:reference "Aar06") Annotation(:hypothesis "true") :isNotSubClassOf :PP :BQP_qpoly)
-
-
 # PP and the Counting Hierarchy
 ClassAssertion(:Class :CH)
 ClassAssertion(:Hierarchy :_ch)
@@ -164,5 +108,4 @@ ObjectPropertyAssertion(:isUnionOf :CH :_ch)
 ClassAssertion(:LevelOfHierarchy :_ch_level_1)
 ObjectPropertyAssertion(:isLevelOf :_ch_level_1 :_ch)
 ObjectPropertyAssertion(Annotation(rdfs:comment "PP is the first level of the Counting Hierarchy (CH).") :isOnLevel :PP :_ch_level_1)
-
 )

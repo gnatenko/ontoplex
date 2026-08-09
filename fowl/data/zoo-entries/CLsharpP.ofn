@@ -2,32 +2,25 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/CL#P>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/CL#P> "CL#P: Cluster Sharp-P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CL#P> "The class of #P function problems such that some underlying NP machine M witnessing membership in #P has\\n\"clustered\" accepting paths. That is:\\n\\nThere exists a polynomial p such that each computation path of M on each input x is exactly p(|x|) bits long.\\nThere is a length-respecting total order A having polynomial-time computable adjacency checks on the computation paths of M.\\nThe accepting paths of M on any input x are contiguous with respect to A.\\n\\nDefined in [HHK+05].")
     Declaration(NamedIndividual(<https://ontoplex.org/#P>))
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(
         :Class <https://ontoplex.org/CL#P>
     )
-
     AnnotationAssertion(
         rdfs:label <https://ontoplex.org/CL#P> "Cluster Sharp-P"
     )
 
-    
-
     ClassAssertion(:Class <https://ontoplex.org/#P>)
-
-
     ############################
     #   Object Property Assertions
     ############################
-
     ObjectPropertyAssertion(
         Annotation(:reference "[HHK+05]")
         :isSubClassOf <https://ontoplex.org/CL#P> <https://ontoplex.org/#P>

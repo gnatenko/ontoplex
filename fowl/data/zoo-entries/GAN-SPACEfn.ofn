@@ -1,9 +1,7 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 Declaration(NamedIndividual(<https://ontoplex.org/GAN-SPACE(log)>))
 Declaration(NamedIndividual(:NL))
 Declaration(NamedIndividual(:BPL))
@@ -12,46 +10,37 @@ Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/AUC-SPACE(log)>))
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:Poly))
-
 ClassAssertion(:Class <https://ontoplex.org/GAN-SPACE(log)>)
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/GAN-SPACE(log)> "GAN-SPACE(f(n)): Games Against Nature f(n)-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/GAN-SPACE(log)> "The class of problems decidable by an O(f(n))-space Turing machine with two kinds of quantifiers: existential and randomized.\\n\\nContains NSPACE(f(n)) and BPSPACE(f(n)), and is contained in AUC-SPACE(f(n)).\\n\\nBy linear programming, GAN-SPACE(log n) is contained in P.")
 ClassAssertion(:Class :NL)
 ClassAssertion(:Class :BPL)
 ClassAssertion(:Class :L)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class <https://ontoplex.org/AUC-SPACE(log)>)
-
 ClassAssertion(:Bound :Log)
 ClassAssertion(:Bound :Poly)
-
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/GAN-SPACE(log)> "GAN-SPACE(f(n)): Games Against Nature f(n)-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/GAN-SPACE(log)> "The class of problems decidable by an O(f(n))-space Turing machine with two kinds of quantifiers: existential and randomized.\\nContains NSPACE(f(n)) and BPSPACE(f(n)), and is contained in AUC-SPACE(f(n)).\\nBy linear programming, GAN-SPACE(log n) is contained in P.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/GAN-SPACE(log)> "The class of problems decidable by an O(log n)-space Turing machine with two kinds of quantifiers: existential and randomized. This is the log-space instance of the GAN-SPACE(f(n)) family of classes.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/AUC-SPACE(log)> "The log-space instance of the AUC-SPACE(f(n)) family of classes.")
 AnnotationAssertion(rdfs:comment :BPL "BPSPACE(log n), the class of problems solvable by a bounded-error probabilistic Turing machine in logarithmic space.")
-
 ObjectPropertyAssertion(:dTime :P :Poly)
 ObjectPropertyAssertion(:dSpace :L :Log)
 ObjectPropertyAssertion(:nSpace :NL :Log)
 ObjectPropertyAssertion(:extendsByBoundedProbability :BPL :L)
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "This is an instantiation for f(n) = log n of the general inclusion NSPACE(f(n)) is contained in GAN-SPACE(f(n)).")
     :isSubClassOf :NL <https://ontoplex.org/GAN-SPACE(log)>
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "This is an instantiation for f(n) = log n of the general inclusion BPSPACE(f(n)) is contained in GAN-SPACE(f(n)).")
     :isSubClassOf :BPL <https://ontoplex.org/GAN-SPACE(log)>
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "This is an instantiation for f(n) = log n of the general inclusion GAN-SPACE(f(n)) is contained in AUC-SPACE(f(n)).")
     :isSubClassOf <https://ontoplex.org/GAN-SPACE(log)> <https://ontoplex.org/AUC-SPACE(log)>
 )
-
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "This containment is established using linear programming techniques.")
     :isSubClassOf <https://ontoplex.org/GAN-SPACE(log)> :P
 )
-
 )

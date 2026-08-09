@@ -3,38 +3,21 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
 Declaration(NamedIndividual(:MA_E))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA_E "MA_E: Exponential-Time MA With Linear Exponent")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_E "Same as MA, except now Arthur is E instead of polynomial-time.\\n\\nIf MA_E = NEE then MA = NEXP ∩ coNEXP [IKW01].")
 Declaration(NamedIndividual(:MA))
 Declaration(NamedIndividual(:NEE))
 Declaration(NamedIndividual(:NEXP))
 Declaration(NamedIndividual(:coNEXP))
-
-
-
-
-
-
-
-
 ClassAssertion(:Class :MA_E)
 ClassAssertion(:Class :MA)
 ClassAssertion(:Class :NEE)
 ClassAssertion(:Class :NEXP)
 ClassAssertion(:Class :coNEXP)
-
-
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA_E "MA_E: Exponential-Time MA With Linear Exponent")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_E "Same as MA, except now Arthur is E instead of polynomial-time.\\nIf MA_E = NEE then MA = NEXP ∩ coNEXP [IKW01].")
-
 ObjectPropertyAssertion(:isExponentialTimeVersionOf :MA_E :MA)
 AnnotationAssertion(rdfs:comment :MA_E "Same as MA, except now Arthur is E instead of polynomial-time.")
-
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNEXP :NEXP)
-
 AnnotationAssertion(:reference :MA_E "[IKW01]")
-
-
-
 )

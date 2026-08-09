@@ -2,110 +2,65 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   Declarations
 ############################
-
 # Classes
-
-
-
-
-
-
 # Object Properties
-
-
-
-
-
-
 # Annotation Properties
-
-
-
-
-
-
-
-
 # Individuals
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:P_sup_NP))
 Declaration(NamedIndividual(:P_sup_NP_log))
 Declaration(NamedIndividual(:P_sup_NP_log2))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_sup_NP_log2 "P^NP[log^2]: P With Log^2 NP Queries")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_sup_NP_log2 "Same as P^NP[log], except that now log^2 queries can be made.\\n\\nThe model-checking problem for a certain temporal logic is P^NP[log^2]-complete [Sch03].\\n\\nFor all k ≥ 1, P with log^k adaptive queries to NP coincides with P with log^k−1 rounds of (polynomially many) nonadaptive queries [CS92].")
 Declaration(NamedIndividual(:SAT))
 Declaration(NamedIndividual(:MC_TemporalLogic_Sch03))
-
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class.Relative :P_sup_NP)
 ClassAssertion(:Class :P_sup_NP_log)
 ClassAssertion(:Class :P_sup_NP_log2)
-
 ClassAssertion(:Oracle :SAT)
 ClassAssertion(:Problem :MC_TemporalLogic_Sch03)
-
-
-
-
 ############################
 #   Annotations
 ############################
-
 AnnotationAssertion(rdfs:label :P "P")
 AnnotationAssertion(rdfs:label :NP "NP")
 AnnotationAssertion(rdfs:label :P_sup_NP "P[power]NP")
 AnnotationAssertion(rdfs:label :P_sup_NP_log "P[power]NP[log]")
 AnnotationAssertion(rdfs:label :P_sup_NP_log2 "P[power]NP[log[power]2]")
 AnnotationAssertion(:comment :P_sup_NP_log2 "Represents the class of decision problems solvable by a polynomial-time Turing machine with at most O(log[power]2 n) queries to an NP oracle.")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_sup_NP_log2 "P^NP[log^2]: P With Log^2 NP Queries")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_sup_NP_log2 "Same as P^NP[log], except that now log^2 queries can be made.\\nThe model-checking problem for a certain temporal logic is P^NP[log^2]-complete [Sch03].\\nFor all k ≥ 1, P with log^k adaptive queries to NP coincides with P with log^k−1 rounds of (polynomially many) nonadaptive queries [CS92].")
-
 AnnotationAssertion(rdfs:label :SAT "SAT")
 AnnotationAssertion(:comment :SAT "The Boolean satisfiability problem.")
-
 AnnotationAssertion(rdfs:label :MC_TemporalLogic_Sch03 "Model-checking problem for a certain temporal logic [Sch03]")
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Background knowledge: P[power]NP is P with an NP oracle. We use SAT as the canonical NP-complete problem.
 ObjectPropertyAssertion(:hasBase :P_sup_NP :P)
 ObjectPropertyAssertion(:hasPower :P_sup_NP :SAT)
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
-
 # From the text: "Same as P[power]NP[log], except that now log[power]2 queries can be made."
 # This implies that P[power]NP[log] is a subclass of P[power]NP[log[power]2].
 # Both are subclasses of P[power]NP, which allows polynomially many queries.
 ObjectPropertyAssertion(:isSubClassOf :P_sup_NP_log :P_sup_NP_log2)
 ObjectPropertyAssertion(:isSubClassOf :P_sup_NP_log2 :P_sup_NP)
-
 # From the text: "The model-checking problem for a certain temporal logic is P[power]NP[log[power]2]-complete [Sch03]."
 # Completeness means the problem is in the class and is hard for the class.
 # We assume standard polynomial-time reductions.
 ObjectPropertyAssertion(Annotation(:reference "Sch03") :isMemberOf :MC_TemporalLogic_Sch03 :P_sup_NP_log2)
 ObjectPropertyAssertion(Annotation(:reference "Sch03") :isHardFor_wrtPolyTimeReductions :MC_TemporalLogic_Sch03 :P_sup_NP_log2)
-
 # From the text: "For all k ≥ 1, P with log[power]k adaptive queries to NP coincides with
 # P with log[power]k−1 rounds of (polynomially many) nonadaptive queries [CS92]."
 # This general theorem is hard to state directly in OWL. We reify it as an abstract entity
 # and describe it with annotations.
-
-
-
-
 )

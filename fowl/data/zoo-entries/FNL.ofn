@@ -2,20 +2,19 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
     Declaration(NamedIndividual(:FNL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FNL "FNL: Function NL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FNL "Has the same relation to NL as FNP does to NP.\\n\\nDefined by [AJ93], who also showed that if NL = UL, then FNL is contained in #L.")
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:UL))
     Declaration(NamedIndividual(<https://ontoplex.org/#L>))
     Declaration(NamedIndividual(:FNP))
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(<https://ontoplex.org/_fnl_contained_in_#l_if_nl_eq_ul>))
-
     ############################
     #   Class Assertions
     ############################
-
     ClassAssertion(:Class :FNL)
     ClassAssertion(:Class :NL)
     ClassAssertion(:Class :UL)
@@ -23,35 +22,28 @@ Ontology(
     ClassAssertion(:Class :FNP)
     ClassAssertion(:Class :NP)
     ClassAssertion(:AbstractEntity <https://ontoplex.org/_fnl_contained_in_#l_if_nl_eq_ul>)
-
     ############################
     #   Annotations
     ############################
-
     AnnotationAssertion(rdfs:label :FNL "Function NL")
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :FNL "FNL: Function NL")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :FNL "Has the same relation to NL as FNP does to NP.\\nDefined by [AJ93], who also showed that if NL = UL, then FNL is contained in sharpL.")
+    
+    
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/_fnl_contained_in_#l_if_nl_eq_ul> "This entity reifies the theorem from [AJ93] stating that if NL = UL, then FNL is a subclass of #L.")
-
     AnnotationAssertion(
         :reference
         <https://ontoplex.org/_fnl_contained_in_#l_if_nl_eq_ul>
         "[AJ93]"
     )
-    
-
 
     ############################
     #   Object Property Assertions
     ############################
-
     # "Has the same relation to NL as FNP does to NP."
     # "Defined by [AJ93]"
     ObjectPropertyAssertion(
         Annotation(:reference "[AJ93]")
         :isFunctionVersionOf :FNL :NL
     )
-
     # Implied background knowledge from the analogy "as FNP does to NP".
     ObjectPropertyAssertion(:isFunctionVersionOf :FNP :NP)
 )

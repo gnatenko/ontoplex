@@ -2,18 +2,15 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
-
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/PP^cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/PP^cc> "PP^cc: Communication Complexity PP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PP^cc> "Defined in [BFS86], '''PP^cc''' is one of two ways to define a communication complexity analogue of PP. In PP^cc, we note that in an algorithm that uses an amount of random bits bounded by c, the bias between the accept and reject probabilities can be no smaller than 2^c. Thus, in PP^cc, the communication complexity is defined as the sum of the traditional communication complexity (the number of exchanged bits) and the log of the reciprocal of the worst-case (smallest) bias.\\n\\nThe difference between this class and UPP^cc is discussed further in [BVW07], where it is shown that PP^cc ⊂ UPP^cc.\\n\\nThe complexity measure corresponding to PP^cc is equivalent to the \"discrepancy bound\" [Kla07].\\n\\n''See also:'' UPP^cc.")
     Declaration(NamedIndividual(<https://ontoplex.org/UPP^cc>))
-
     ############################
     #   Individual Axioms
     ############################
-
     # Individual: :PP[power]cc (:PP[power]cc)
-
     ClassAssertion(
         Annotation(:reference "BFS86")
         Annotation(rdfs:comment "One of two ways to define a communication complexity analogue of PP. In PP[power]cc, we note that in an algorithm that uses an amount of random bits bounded by c, the bias between the accept and reject probabilities can be no smaller than 2^c. Thus, in PP[power]cc, the communication complexity is defined as the sum of the traditional communication complexity (the number of exchanged bits) and the log of the reciprocal of the worst-case (smallest) bias.")
@@ -21,23 +18,17 @@ Ontology(
         :Class
         <https://ontoplex.org/PP^cc>
     )
-
     AnnotationAssertion(
         Annotation(:reference "Kla07")
         rdfs:comment
         <https://ontoplex.org/PP^cc>
         "The complexity measure corresponding to PP[power]cc is equivalent to the discrepancy bound."
     )
-
     # Individual: :UPP[power]cc (:UPP[power]cc)
-
     ClassAssertion(:Class <https://ontoplex.org/UPP^cc>)
-
-
     ############################
     #   Property Assertions
     ############################
-
     ObjectPropertyAssertion(
         Annotation(:reference "BVW07")
         :isSubClassOf

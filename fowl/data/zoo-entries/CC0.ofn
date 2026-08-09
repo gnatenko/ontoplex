@@ -2,43 +2,35 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     ############################
     #   Named Individuals
     ############################
-
     # Individual: CC[power]0
     Declaration(NamedIndividual(:CC0))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :CC0 "CC^0: Constant-Depth MOD_''m'' Circuits")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC0 "The set of problems solvable by by constant-depth circuits having only MOD_''m'' gates for constant m.\\n\\nIt was shown in [CW22] that any symmetric function can be computed by depth-3 CC^0 circuits with size 2^O(na) for any constant a. Such a circuit uses a modulus m with size at most (1/a)^2/a.\\n\\nThis is in contrast with AC0 which requires size 2^O(n1/(d-1)) for depth d circuits computing arbitrary symmetric functions [Has87]. Even AC0[m] for prime power m requires size 2^O(n1/(2d)) for depth d [Raz87] [Smo87].")
     ClassAssertion(:Class :CC0)
     AnnotationAssertion(rdfs:label :CC0 "CC[power]0")
     AnnotationAssertion(rdfs:comment :CC0 "The set of problems solvable by constant-depth circuits having only MOD_m gates for constant m.")
-
     # Individual: AC[power]0
     ClassAssertion(:Class <https://ontoplex.org/AC^0>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
     AnnotationAssertion(Annotation(:reference "Has87") rdfs:comment <https://ontoplex.org/AC^0> "In contrast to CC[power]0, AC[power]0 requires size 2[power]Omega(n[power](1/(d-1))) for depth-d circuits to compute arbitrary symmetric functions.")
-
     # Individual: AC[power]0[m]
     Declaration(NamedIndividual(:AC0m))
     ClassAssertion(:Class :AC0m)
     AnnotationAssertion(rdfs:label :AC0m "AC[power]0[m]")
     AnnotationAssertion(Annotation(:reference "Raz87") Annotation(:reference "Smo87") rdfs:comment :AC0m "For prime power m, AC[power]0[m] requires size 2[power]Omega(n[power](1/(2d))) for depth d to compute arbitrary symmetric functions.")
-
     # Individual: SymmetricFunction
     Declaration(NamedIndividual(:SymmetricFunction))
     ClassAssertion(:Problem :SymmetricFunction)
     AnnotationAssertion(rdfs:label :SymmetricFunction "Symmetric Function")
     AnnotationAssertion(rdfs:comment :SymmetricFunction "Represents the problem of computing an arbitrary symmetric Boolean function.")
-
-
     ############################
     #   Axioms
     ############################
-
     # Axiom: Any symmetric function can be computed by depth-3 CC[power]0 circuits.
     # This is modelled as the problem :SymmetricFunction being a member of the class :CC0, with details in the annotation.
     ObjectPropertyAssertion(Annotation(:reference "CW22") Annotation(rdfs:comment "It was shown that any symmetric function can be computed by depth-3 CC[power]0 circuits with size 2[power]O(n*a) for any constant a. Such a circuit uses a modulus m with size at most (1/a)[power](2/a).") :isMemberOf :SymmetricFunction :CC0)
-
 )

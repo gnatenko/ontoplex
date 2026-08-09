@@ -2,16 +2,10 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
-
-
-
-
-
-
 Declaration(NamedIndividual(<https://ontoplex.org/UPostBPP^cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/UPostBPP^cc> "UPostBPP^cc: Unrestricted Communication Analogue of PostBPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/UPostBPP^cc> "Syntactically, this has the same relationship to PostBPP^cc as UPP^cc does to PP^cc; i.e., we only allow private (no public) randomness, and do not charge for α in the cost of a protocol.\\n\\nContains P^NPcc and hence does not equal PostBPP^cc since it has been shown that P^NPcc is not contained in PP^cc much less in PostBPP^cc [BVW07].\\n\\nContained in UPP^cc.")
 Declaration(NamedIndividual(<https://ontoplex.org/PostBPP^cc>))
 Declaration(NamedIndividual(<https://ontoplex.org/UPP^cc>))
 Declaration(NamedIndividual(<https://ontoplex.org/PP^cc>))
@@ -19,7 +13,6 @@ Declaration(NamedIndividual(<https://ontoplex.org/P^NPcc>))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NPcc))
 Declaration(NamedIndividual(:NPcc_oracle))
-
 ClassAssertion(:Class <https://ontoplex.org/UPostBPP^cc>)
 ClassAssertion(:Class <https://ontoplex.org/PostBPP^cc>)
 ClassAssertion(:Class <https://ontoplex.org/UPP^cc>)
@@ -28,43 +21,31 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/P^NPcc>)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NPcc)
 ClassAssertion(:Oracle :NPcc_oracle)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/UPostBPP^cc> "UPostBPP^cc: Unrestricted Communication Analogue of PostBPP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/UPostBPP^cc> "Syntactically, this has the same relationship to PostBPP^cc as UPP^cc does to PP^cc; i.e., we only allow private (no public) randomness, and do not charge for [alpha] in the cost of a protocol.\\nContains P^NPcc and hence does not equal PostBPP^cc since it has been shown that P^NPcc is not contained in PP^cc much less in PostBPP^cc [BVW07].\\nContained in UPP^cc.")
 AnnotationAssertion(:comment :NPcc_oracle "An oracle for any problem complete for the class NPcc.")
-
 ObjectPropertyAssertion(
     Annotation(:comment "The definition of UPostBPP[power]cc is derived from PostBPP[power]cc by modifying rules about randomness and communication cost. This relationship is stated to be analogous to the one between UPP[power]cc and PP[power]cc.")
     :isUnrestrictedCommunicationVersionOf <https://ontoplex.org/UPostBPP^cc> <https://ontoplex.org/PostBPP^cc>
 )
-
 ObjectPropertyAssertion(
     Annotation(:comment "This relationship is stated as being analogous to the one between UPostBPP[power]cc and PostBPP[power]cc.")
     :isUnrestrictedCommunicationVersionOf <https://ontoplex.org/UPP^cc> <https://ontoplex.org/PP^cc>
 )
-
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NPcc> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NPcc> :NPcc_oracle)
-
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/UPostBPP^cc>)
-
 ObjectPropertyAssertion(
     Annotation(:comment "This follows from the facts that UPostBPP[power]cc contains P[power]NPcc, whereas PostBPP[power]cc does not.")
     :isNotSubClassOf <https://ontoplex.org/UPostBPP^cc> <https://ontoplex.org/PostBPP^cc>
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "BVW07")
     Annotation(:comment "The text also states that P[power]NPcc is not contained in PP[power]cc, which implies this since PostBPP[power]cc is a subclass of PP[power]cc.")
     :isNotSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/PostBPP^cc>
 )
-
 ObjectPropertyAssertion(
     Annotation(:reference "BVW07")
     :isNotSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/PP^cc>
 )
-
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/UPostBPP^cc> <https://ontoplex.org/UPP^cc>)
-
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/PostBPP^cc> <https://ontoplex.org/PP^cc>)
-
 )

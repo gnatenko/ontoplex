@@ -2,9 +2,10 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
 Declaration(NamedIndividual(:Wt))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :Wt "W[t]: Nondeterministic Fixed-Parameter Hierarchy")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Wt "A generalization of W[1].\\n\\nThe class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to the following problem, for some constant h:\\n\\n'''Weighted Weft-t Depth-h Circuit-SAT:''' Given a Boolean circuit C, with a mixture of fanin-2 and unbounded-fanin gates.  The number unbounded-fanin gates along any path to the root is at most t, and the total depth (fanin-2 and unbounded-fanin) is at most h.  Does C have a satisfying assignment of Hamming weight k?\\n\\nSee W[1] for the definition of fixed-parameter reducibility.\\n\\nDefined in [DF99].\\n\\nContained in W[SAT] and in W^*[t].")
 ClassAssertion(:Class :Wt)
 AnnotationAssertion(rdfs:label :Wt "W[t]")
 AnnotationAssertion(:comment :Wt "Nondeterministic Fixed-Parameter Hierarchy. A generalization of W[1].
@@ -13,19 +14,15 @@ Weighted Weft-t Depth-h Circuit-SAT: Given a Boolean circuit C, with a mixture o
 The number unbounded-fanin gates along any path to the root is at most t, and the total depth (fanin-2 and unbounded-fanin) is at most h.  Does C have a satisfying assignment of Hamming weight k?
 See W[1] for the definition of fixed-parameter reducibility.")
 AnnotationAssertion(:reference :Wt "[DF99]")
-
 Declaration(NamedIndividual(:W1))
 ClassAssertion(:Class :W1)
 AnnotationAssertion(rdfs:label :W1 "W[1]")
-
 Declaration(NamedIndividual(:WSAT))
 ClassAssertion(:Class :WSAT)
 AnnotationAssertion(rdfs:label :WSAT "W[SAT]")
-
 Declaration(NamedIndividual(<https://ontoplex.org/W*_t>))
 ClassAssertion(:Class <https://ontoplex.org/W*_t>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/W*_t> "W^*[t]")
-
 ObjectPropertyAssertion(:isSubClassOf :Wt :WSAT)
 ObjectPropertyAssertion(:isSubClassOf :Wt <https://ontoplex.org/W*_t>)
 )

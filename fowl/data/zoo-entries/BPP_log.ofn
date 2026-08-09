@@ -1,0 +1,40 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Ontology(
+############################
+#   Named Individuals
+############################
+Declaration(NamedIndividual(<https://ontoplex.org/BPP/log>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BPP/log> "BPP/log: BPP With Logarithmic Karp-Lipton Advice")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BPP/log> "The class of problems solvable by a semantic BPP machine with O(log n) advice bits that depend only on the input length n.  If the advice is good, the output must be correct with probability at least 2/3.  If it is bad, the machine must provide some answer with probability at least 2/3.  See the discussion for BQP/poly.\\n\\nContained in BPP/mlog.")
+Declaration(NamedIndividual(:BPP))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP/mlog>))
+############################
+#   Class Assertions
+############################
+ClassAssertion(
+  :Class <https://ontoplex.org/BPP/log>
+)
+ClassAssertion(:Class :BPP)
+ClassAssertion(:Class <https://ontoplex.org/BPP/mlog>)
+############################
+#   Annotations
+############################
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP/log> "BPP/log")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/BPP/log> "BPP With Logarithmic Karp-Lipton Advice. The class of problems solvable by a semantic BPP machine with O(log n) advice bits that depend only on the input length n. If the advice is good, the output must be correct with probability at least 2/3. If it is bad, the machine must provide some answer with probability at least 2/3. See the discussion for BQP/poly.")
+############################
+#   Relations for BPP/log
+############################
+# BPP/log is a logarithmic advice version of BPP.
+ObjectPropertyAssertion(
+  Annotation(rdfs:comment "The advice for BPP/log is Karp-Lipton advice: O(log n) advice bits that depend only on the input length n, on which the machine's output must be correct with probability at least 2/3 when the advice is good.")
+  :extendsByAdvice_logarithmic <https://ontoplex.org/BPP/log> :BPP
+)
+# BPP/log is contained in BPP/mlog.
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BPP/log> <https://ontoplex.org/BPP/mlog>)
+)

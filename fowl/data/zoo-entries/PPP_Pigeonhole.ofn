@@ -1,0 +1,88 @@
+# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
+Prefix(:=<https://ontoplex.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Ontology(
+############################
+#   Named Individuals
+############################
+Declaration(NamedIndividual(:PPP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PPP "PPP: Polynomial Pigeonhole Principle")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PPP "Defined in [Pap94b]; see also [BCE+95].\\n\\nThe subclass of TFNP function problems that are guaranteed to have a solution because of the Pigeonhole Principle.\\n\\nMore precisely, we're given a Boolean circuit, that maps n-bit strings to n-bit strings.  The problem is to return either an input that maps to 0^n, or two inputs that map to the same output.\\n\\nContained in TFNP.\\n\\nContains PPADS.\\n\\n[BCE+95] give oracles relative to which PPP is not contained in PPA and PPAD, and PPA is not contained in PPP.\\n\\n[Mor01] gives an oracle relative to which PPP is not contained in PLS.\\n\\n[GHJ+22] proves there exists an oracle relative to which PLS is not contained in PPP.")
+Declaration(NamedIndividual(:TFNP))
+Declaration(NamedIndividual(:PPADS))
+Declaration(NamedIndividual(:PPA))
+Declaration(NamedIndividual(:PPAD))
+Declaration(NamedIndividual(:PLS))
+# Oracles and relativized classes for the separation results.
+Declaration(NamedIndividual(:_oracle_bce95))
+Declaration(NamedIndividual(:_PPP_rel_bce95))
+Declaration(NamedIndividual(:_PPA_rel_bce95))
+Declaration(NamedIndividual(:_PPAD_rel_bce95))
+Declaration(NamedIndividual(:_oracle_mor01))
+Declaration(NamedIndividual(:_PPP_rel_mor01))
+Declaration(NamedIndividual(:_PLS_rel_mor01))
+Declaration(NamedIndividual(:_oracle_ghj22))
+Declaration(NamedIndividual(:_PLS_rel_ghj22))
+Declaration(NamedIndividual(:_PPP_rel_ghj22))
+############################
+#   Class Assertions
+############################
+ClassAssertion(:Class :PPP)
+ClassAssertion(:Class :TFNP)
+ClassAssertion(:Class :PPADS)
+ClassAssertion(:Class :PPA)
+ClassAssertion(:Class :PPAD)
+ClassAssertion(:Class :PLS)
+ClassAssertion(:Oracle :_oracle_bce95)
+ClassAssertion(:Oracle :_oracle_mor01)
+ClassAssertion(:Oracle :_oracle_ghj22)
+ClassAssertion(:Class.Relative :_PPP_rel_bce95)
+ClassAssertion(:Class.Relative :_PPA_rel_bce95)
+ClassAssertion(:Class.Relative :_PPAD_rel_bce95)
+ClassAssertion(:Class.Relative :_PPP_rel_mor01)
+ClassAssertion(:Class.Relative :_PLS_rel_mor01)
+ClassAssertion(:Class.Relative :_PLS_rel_ghj22)
+ClassAssertion(:Class.Relative :_PPP_rel_ghj22)
+############################
+#   Annotations
+############################
+AnnotationAssertion(rdfs:label :PPP "PPP")
+AnnotationAssertion(:reference :PPP "Pap94b")
+AnnotationAssertion(rdfs:comment :PPP "Polynomial Pigeonhole Principle. The subclass of TFNP function problems that are guaranteed to have a solution because of the Pigeonhole Principle. More precisely, we are given a Boolean circuit that maps n-bit strings to n-bit strings. The problem is to return either an input that maps to 0[power]n, or two inputs that map to the same output. Defined in [Pap94b]; see also [BCE+95].")
+############################
+#   Object Property Assertions
+############################
+# Contained in TFNP.
+ObjectPropertyAssertion(:isSubClassOf :PPP :TFNP)
+# Contains PPADS.
+ObjectPropertyAssertion(:isSubClassOf :PPADS :PPP)
+############################
+#   Complex Axioms
+############################
+# [BCE+95] give oracles relative to which PPP is not contained in PPA and PPAD,
+# and PPA is not contained in PPP.
+ObjectPropertyAssertion(:hasBase :_PPP_rel_bce95 :PPP)
+ObjectPropertyAssertion(:hasPower :_PPP_rel_bce95 :_oracle_bce95)
+ObjectPropertyAssertion(:hasBase :_PPA_rel_bce95 :PPA)
+ObjectPropertyAssertion(:hasPower :_PPA_rel_bce95 :_oracle_bce95)
+ObjectPropertyAssertion(:hasBase :_PPAD_rel_bce95 :PPAD)
+ObjectPropertyAssertion(:hasPower :_PPAD_rel_bce95 :_oracle_bce95)
+ObjectPropertyAssertion(Annotation(:reference "[BCE+95]") :isNotSubClassOf :_PPP_rel_bce95 :_PPA_rel_bce95)
+ObjectPropertyAssertion(Annotation(:reference "[BCE+95]") :isNotSubClassOf :_PPP_rel_bce95 :_PPAD_rel_bce95)
+ObjectPropertyAssertion(Annotation(:reference "[BCE+95]") :isNotSubClassOf :_PPA_rel_bce95 :_PPP_rel_bce95)
+# [Mor01] gives an oracle relative to which PPP is not contained in PLS.
+ObjectPropertyAssertion(:hasBase :_PPP_rel_mor01 :PPP)
+ObjectPropertyAssertion(:hasPower :_PPP_rel_mor01 :_oracle_mor01)
+ObjectPropertyAssertion(:hasBase :_PLS_rel_mor01 :PLS)
+ObjectPropertyAssertion(:hasPower :_PLS_rel_mor01 :_oracle_mor01)
+ObjectPropertyAssertion(Annotation(:reference "[Mor01]") :isNotSubClassOf :_PPP_rel_mor01 :_PLS_rel_mor01)
+# [GHJ+22] proves there exists an oracle relative to which PLS is not contained in PPP.
+ObjectPropertyAssertion(:hasBase :_PLS_rel_ghj22 :PLS)
+ObjectPropertyAssertion(:hasPower :_PLS_rel_ghj22 :_oracle_ghj22)
+ObjectPropertyAssertion(:hasBase :_PPP_rel_ghj22 :PPP)
+ObjectPropertyAssertion(:hasPower :_PPP_rel_ghj22 :_oracle_ghj22)
+ObjectPropertyAssertion(Annotation(:reference "[GHJ+22]") :isNotSubClassOf :_PLS_rel_ghj22 :_PPP_rel_ghj22)
+)

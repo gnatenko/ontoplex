@@ -2,32 +2,13 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
 ############################
 #   New Object Properties
 ############################
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ############################
 #   Individuals
 ############################
-
 # Declaration of the class GC(log[power]2 n, coNP)
 Declaration(NamedIndividual(:GC_LogSquared_coNP))
 ClassAssertion(:Class :GC_LogSquared_coNP)
@@ -35,41 +16,34 @@ AnnotationAssertion(rdfs:comment :GC_LogSquared_coNP "The class GC(log[power]2 n
 AnnotationAssertion(:reference :GC_LogSquared_coNP "CC93")
 ObjectPropertyAssertion(:hasGuessBound :GC_LogSquared_coNP :LogSquared)
 ObjectPropertyAssertion(:hasCheckClass :GC_LogSquared_coNP :coNP)
-
 # Declaration of the class GC(p(n), P)
 Declaration(NamedIndividual(:GC_Poly_P))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :GC_Poly_P "GC(s(n),C): Guess and Check")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :GC_Poly_P "The class of decision problems for which a \"yes\" answer can be verified by\\n\\nguessing s(n) bits, then\\nverifying the answer in complexity class C.\\n\\nFor example, GC(p(n),P) = NP where p is a polynomial.\\n\\nDefined in {{zcite|CC93}}.\\n\\nUmans {{zcite|Uma98}} has shown that given a DNF expression Φ, the Shortest Implicant problem is GC(log^2n, coNP)-complete.")
 ClassAssertion(:Class :GC_Poly_P)
 AnnotationAssertion(rdfs:comment :GC_Poly_P "The class GC(p(n), P), where p is a polynomial. This is an example from the definition of the GC family of classes in [CC93].")
 AnnotationAssertion(:reference :GC_Poly_P "CC93")
 ObjectPropertyAssertion(:hasGuessBound :GC_Poly_P :Poly)
 ObjectPropertyAssertion(:hasCheckClass :GC_Poly_P :P)
-
 # Declaration of the bound log[power]2 n
 Declaration(NamedIndividual(:LogSquared))
 ClassAssertion(:Bound :LogSquared)
 AnnotationAssertion(rdfs:comment :LogSquared "The class of functions f(n) such that f(n) is in O(log[power]2 n).")
-
 # Declaration of the Shortest Implicant problem
 Declaration(NamedIndividual(:ShortestImplicant))
 ClassAssertion(:Problem :ShortestImplicant)
 AnnotationAssertion(rdfs:comment :ShortestImplicant "The Shortest Implicant problem asks, for a given DNF expression [Phi] and an integer k, whether [Phi] has a prime implicant of size at most k.")
-
-
 ############################
 #   Axioms
 ############################
-
 # GC(p(n),P) = NP
 ObjectPropertyAssertion(Annotation(:reference "CC93") :isEqualTo :GC_Poly_P :NP)
-
 # Shortest Implicant is a member of GC(log[power]2n, coNP)
 ObjectPropertyAssertion(Annotation(:reference "Uma98") :isMemberOf :ShortestImplicant :GC_LogSquared_coNP)
-
 # Shortest Implicant is hard for GC(log[power]2n, coNP)
 ObjectPropertyAssertion(
     Annotation(:reference "Uma98")
     Annotation(rdfs:comment "The text states the problem is 'complete', implying hardness. The reduction type is not specified, so polynomial-time is assumed as is common for this type of result.")
     :isHardFor_wrtPolyTimeReductions :ShortestImplicant :GC_LogSquared_coNP
 )
-
 )

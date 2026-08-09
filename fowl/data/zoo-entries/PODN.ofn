@@ -1,22 +1,18 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     Declaration(NamedIndividual(:PODN))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PODN "PODN: Polynomial Odd Degree Node")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PODN "The subclass of TFNP function problems that are guaranteed to have a solution because of the lemma that \"every finite graph has an even number of odd-degree nodes.\"\\n\\nEquals PPA [Pap90].")
     Declaration(NamedIndividual(:PPA))
     Declaration(NamedIndividual(:TFNP))
-
     ClassAssertion(:Class :PODN)
     ClassAssertion(:Class :PPA)
     ClassAssertion(:Class :TFNP)
-
     AnnotationAssertion(rdfs:label :PODN "Polynomial Odd Degree Node")
     AnnotationAssertion(rdfs:comment :PODN "The subclass of TFNP function problems that are guaranteed to have a solution because of the lemma that 'every finite graph has an even number of odd-degree nodes.'")
-
     ObjectPropertyAssertion(:isSubClassOf :PODN :TFNP)
-
     ObjectPropertyAssertion(
         Annotation(:reference "Pap90")
         :isEqualTo :PODN :PPA

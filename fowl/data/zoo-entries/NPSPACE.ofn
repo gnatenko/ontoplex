@@ -6,59 +6,46 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 Declaration(NamedIndividual(:NPSPACE))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :NPSPACE "NPSPACE: Nondeterministic PSPACE")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSPACE "Equals PSPACE [Sav70].\\n\\nOn the other hand, this result does not relativize if we allow strings of unbounded length to be written to the oracle tape.  In particular, there exists an oracle relative to which NPSPACE is not contained in EXP [GTW+91].")
 AnnotationAssertion(rdfs:label :NPSPACE "Nondeterministic PSPACE")
 Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:EXP))
 Declaration(NamedIndividual(:Poly))
 Declaration(NamedIndividual(:_A))
 Declaration(NamedIndividual(:NPSPACE_A))
-
-
 ############################
 #   Class Assertions
 ############################
-
 ClassAssertion(:Class :NPSPACE)
 ClassAssertion(:Class :PSPACE)
 ClassAssertion(:Class :EXP)
 ClassAssertion(:Bound :Poly)
 ClassAssertion(:Oracle :_A)
 ClassAssertion(:Class.Relative :NPSPACE_A)
-
-
 ############################
 #   Object Property Assertions
 ############################
-
 # Definition of NPSPACE as Nondeterministic PSPACE
 ObjectPropertyAssertion(:nSpace :NPSPACE :Poly)
-
 # Definition of PSPACE
 ObjectPropertyAssertion(:dSpace :PSPACE :Poly)
-
 # Definition of the relativised class NPSPACE[power]A
 ObjectPropertyAssertion(:hasBase :NPSPACE_A :NPSPACE)
 ObjectPropertyAssertion(:hasPower :NPSPACE_A :_A)
-
-
 ############################
 #   General Axioms
 ############################
-
 # NPSPACE = PSPACE
 ObjectPropertyAssertion(
     Annotation(:reference "Sav70")
     :isEqualTo :NPSPACE :PSPACE
 )
-
 # There exists an oracle relative to which NPSPACE is not contained in EXP.
 # We model this by introducing a named individual :_A for this oracle.
 ObjectPropertyAssertion(
@@ -66,5 +53,4 @@ ObjectPropertyAssertion(
     Annotation(:comment "This result holds in a model where strings of unbounded length can be written to the oracle tape.")
     :isNotSubClassOf :NPSPACE_A :EXP
 )
-
 )

@@ -2,24 +2,16 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
-
 Declaration(NamedIndividual(<https://ontoplex.org/QIP[2]>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QIP[2]> "QIP[2]: 2-Message Quantum IP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QIP[2]> "See QIP for definition.\\n\\nContains QSZK [Wat02].")
 ClassAssertion(:Class <https://ontoplex.org/QIP[2]>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/QIP[2]> "2-Message Quantum IP")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QIP[2]> "QIP[2]: 2-Message Quantum IP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QIP[2]> "See QIP for definition.
-Contains QSZK [Wat02].")
-
 Declaration(NamedIndividual(:QSZK))
 ClassAssertion(:Class :QSZK)
-
 Declaration(NamedIndividual(:QIP))
 ClassAssertion(:Class :QIP)
-
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QIP[2]> :QIP)
-
 ObjectPropertyAssertion(Annotation(:reference "Wat02") :isSubClassOf :QSZK <https://ontoplex.org/QIP[2]>)
-
 )

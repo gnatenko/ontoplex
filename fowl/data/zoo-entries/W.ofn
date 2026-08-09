@@ -6,19 +6,16 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/W*>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/W*> "W[*]: Union of W[t]'s")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W*> "The union of W[t] over all t.")
     Declaration(NamedIndividual(:_wh))
-
     ClassAssertion(:Class <https://ontoplex.org/W*>)
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/W*> "W[*]: Union of W[t]'s")
+    
     AnnotationAssertion(rdfs:label <https://ontoplex.org/W*> "W[*]")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/W*> "The union of W[t] over all t.")
-
     ClassAssertion(:Hierarchy :_wh)
     AnnotationAssertion(rdfs:comment :_wh "An abstract object representing the W-hierarchy, which consists of the classes W[t] for t >= 1.")
-
     ObjectPropertyAssertion(:isUnionOf <https://ontoplex.org/W*> :_wh)
-
 )

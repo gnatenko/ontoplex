@@ -3,14 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-
 Ontology(
-
     ############################
     #   Object Properties
     ############################
-
-    
     
     
     
@@ -20,33 +16,26 @@ Ontology(
     ############################
     #   Individuals
     ############################
-
     Declaration(NamedIndividual(:PromiseBPP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PromiseBPP "PromiseBPP: Promise-Problem BPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PromiseBPP "Same as PromiseRP, but for BPP instead of RP.\\n\\nDefined in [BF99].")
     ClassAssertion(:Class :PromiseBPP)
     AnnotationAssertion(rdfs:label :PromiseBPP "Promise-Problem BPP")
-
     Declaration(NamedIndividual(:PromiseRP))
     ClassAssertion(:Class :PromiseRP)
-
     Declaration(NamedIndividual(:BPP))
     ClassAssertion(:Class :BPP)
-
     Declaration(NamedIndividual(:RP))
     ClassAssertion(:Class :RP)
-
-
     ############################
     #   Assertions
     ############################
-
     ObjectPropertyAssertion(
         Annotation(:reference "[BF99]")
         Annotation(rdfs:comment "Defined as the promise-problem equivalent of BPP, in the same way that PromiseRP is the promise-problem equivalent of RP.")
         :isPromiseVersionOf :PromiseBPP :BPP
     )
-
     # The text defines PromiseBPP by analogy to PromiseRP.
     # We make this explicit by asserting the relationship for PromiseRP as well.
     ObjectPropertyAssertion(:isPromiseVersionOf :PromiseRP :RP)
-
 )

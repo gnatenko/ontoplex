@@ -3,52 +3,41 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
-
 Ontology(
-
 ############################
 #   Named Individuals
 ############################
-
 # Individual: :QL (:QL)
 Declaration(NamedIndividual(:QL))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :QL "QL: Quasi-Linear")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QL "The class of problems that can be decided in quasi-linear time by a multitape deterministic Turing machine.  Quasi-linear time here means n(log n)^k + k, for some k.\\n\\nDefined in [Sch78].\\n\\nSee also: Q, NQL.")
 ClassAssertion(:Class :QL)
 AnnotationAssertion(rdfs:label :QL "QL")
 AnnotationAssertion(rdfs:label :QL "Quasi-Linear")
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :QL "===== QL: Quasi-Linear =====")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QL "The class of problems that can be decided in quasi-linear time by a multitape deterministic Turing machine.[bslash]nQuasi-linear time here means n(log n)^k + k, for some k.[bslash]nDefined in [Sch78].[bslash]nSee also: Q, NQL.")
 AnnotationAssertion(rdfs:comment :QL "The class of problems that can be decided in quasi-linear time by a multitape deterministic Turing machine.")
 AnnotationAssertion(:reference :QL "[Sch78]")
-
 # Individual: :QuasiLinear (:QuasiLinear)
 Declaration(NamedIndividual(:QuasiLinear))
 ClassAssertion(:Bound :QuasiLinear)
 AnnotationAssertion(rdfs:comment :QuasiLinear "The class of functions f(n) such that f(n) is n * (log n)[power]k + k for some constant k.")
-
 # Individual: :Q (:Q)
 Declaration(NamedIndividual(:Q))
 ClassAssertion(:Class :Q)
 AnnotationAssertion(rdfs:comment :Q "Another name for the complexity class QL.")
-
-# Individual: :NQL (:NQL)
-Declaration(NamedIndividual(:NQL))
-ClassAssertion(:Class :NQL)
-AnnotationAssertion(rdfs:comment :NQL "The nondeterministic counterpart of QL.")
-
+# Individual: :NQL_nearly_linear (NQL, nondeterministic counterpart of QL)
+Declaration(NamedIndividual(<https://ontoplex.org/NQL_nearly_linear>))
+ClassAssertion(:Class <https://ontoplex.org/NQL_nearly_linear>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/NQL_nearly_linear> "The nondeterministic counterpart of QL.")
 ############################
 #   Object Property Assertions
 ############################
-
 # :QL is defined as DTIME(QuasiLinear)
 ObjectPropertyAssertion(
     Annotation(:reference "Sch78")
     :dTime :QL :QuasiLinear
 )
-
 # QL is the same as Q
 ObjectPropertyAssertion(:isEqualTo :QL :Q)
-
 # NQL is the nondeterministic version of QL
-ObjectPropertyAssertion(:extendsByNondeterminism :NQL :QL)
-
+ObjectPropertyAssertion(:extendsByNondeterminism <https://ontoplex.org/NQL_nearly_linear> :QL)
 )

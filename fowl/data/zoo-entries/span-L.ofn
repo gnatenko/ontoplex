@@ -2,58 +2,44 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-
 Ontology(
-
     ############################
     #   Object Properties
     ############################
-
     
     
-    
-
 
     ############################
     #   Classes
     ############################
-
     # TPTP annotations for facts not expressible in OWL are attached to the declaration of the main subject, :span-L.
     Declaration(NamedIndividual(:span-L))AnnotationAssertion(:reference :span-L "[AJ93]")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :span-L "span-L: Span Logarithmic-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :span-L "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NL machine.\\n\\nDefined in [AJ93], where it is also shown that span-L is a hard class in the sense that span-L is contained in FP if and only if P = NP.\\n\\nSpan-L is contained in #P, and if span-L = #P, then NL = NP [AJ93].\\n\\nSpan-L is contained in FPRAS [ACJ+21].")
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:FP))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(<https://ontoplex.org/#P>))
     Declaration(NamedIndividual(:FPRAS))
-
-
     ############################
     #   Complex Axioms
     ############################
-
     # This annotation is for the fact: span-L is a hard class in the sense that span-L is contained in FP if and only if P = NP.
-    
 
     # And for the fact: if span-L = #P, then NL = NP.
-    
 
     ClassAssertion(Annotation(:reference "[AJ93]") :Class :span-L)
     AnnotationAssertion(rdfs:comment :span-L "Span Logarithmic-Space")
     AnnotationAssertion(Annotation(:reference "[AJ93]") rdfs:comment :span-L "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NL machine.")
-
-
     ############################
     #   Assertions
     ############################
-
     # "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NL machine."
     # "Defined in [AJ93]"
     ObjectPropertyAssertion(Annotation(:reference "[AJ93]") :isSpanVersionOf :span-L :NL)
-
     # "Span-L is contained in #P"
     ObjectPropertyAssertion(Annotation(:reference "[AJ93]") :isSubClassOf :span-L <https://ontoplex.org/#P>)
-
     # "Span-L is contained in FPRAS [ACJ+21]."
     ObjectPropertyAssertion(Annotation(:reference "[ACJ+21]") :isSubClassOf :span-L :FPRAS)
 )
