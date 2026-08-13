@@ -12,7 +12,7 @@ Ontology(
     Declaration(NamedIndividual(:P_C))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_C "P_C: Polynomial-Time Over The Complex Numbers")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_C "An analog of P for Turing machines over a complex number field.\\n\\nDefined in [BCS+97].\\n\\nSee also P_R, NP_C, NP_R, VP_k.")
-    ClassAssertion(Annotation(:reference "BCS+97") :Class :P_C)
+    ClassAssertion(Annotation(:reference/zoo "[BCS+97]") Annotation(:reference/doi "10.1007/978-1-4612-0701-6") :Class :P_C)
     
     
     AnnotationAssertion(rdfs:comment :P_C "An analog of P for Turing machines over a complex number field. Stands for Polynomial-Time Over The Complex Numbers.")

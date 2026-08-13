@@ -46,22 +46,26 @@ AnnotationAssertion(rdfs:comment :UAP-complete "A canonical problem that is comp
 # "Same as AP..."
 # "Defined in [NR98]"
 ObjectPropertyAssertion(
-    Annotation(:reference "NR98")
+    Annotation(:reference/zoo "[NR98]")
+    Annotation(:reference/doi "10.1016/S0304-3975(97)00005-4")
     :isUnambiguousVersionOf :UAP :AP
 )
 # "Contains UP."
 ObjectPropertyAssertion(
-    Annotation(:reference "NR98")
+    Annotation(:reference/zoo "[NR98]")
+    Annotation(:reference/doi "10.1016/S0304-3975(97)00005-4")
     :isSubClassOf :UP :UAP
 )
 # "...even though AP = PSPACE..." from [NR98]
 ObjectPropertyAssertion(
-    Annotation(:reference "NR98")
+    Annotation(:reference/zoo "[NR98]")
+    Annotation(:reference/doi "10.1016/S0304-3975(97)00005-4")
     :isEqualTo :AP :PSPACE
 )
 # "...UAP is contained in SPP." from [NR98]
 ObjectPropertyAssertion(
-    Annotation(:reference "NR98")
+    Annotation(:reference/zoo "[NR98]")
+    Annotation(:reference/doi "10.1016/S0304-3975(97)00005-4")
     :isSubClassOf :UAP :SPP
 )
 # Definition of UAP[power]UAP
@@ -69,12 +73,14 @@ ObjectPropertyAssertion(:hasBase :UAP_oracle_UAP :UAP)
 ObjectPropertyAssertion(:hasPower :UAP_oracle_UAP :UAP-complete)
 # "[CGR+04] have also shown that UAP[power]UAP = UAP"
 ObjectPropertyAssertion(
-    Annotation(:reference "CGR+04")
+    Annotation(:reference/zoo "[CGR+04]")
+    Annotation(:reference/doi "10.1007/978-3-540-28629-5_51")
     :isEqualTo :UAP_oracle_UAP :UAP
 )
 # "...and that UAP contains Graph Isomorphism problem." from [CGR+04]
 ObjectPropertyAssertion(
-    Annotation(:reference "CGR+04")
+    Annotation(:reference/zoo "[CGR+04]")
+    Annotation(:reference/doi "10.1007/978-3-540-28629-5_51")
     :isMemberOf :GraphIsomorphism :UAP
 )
 )

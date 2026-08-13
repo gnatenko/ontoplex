@@ -19,7 +19,8 @@ AnnotationAssertion(rdfs:seeAlso :RPP :FPT)
 #   Class Assertions
 ############################
 ClassAssertion(
-    Annotation(:reference "Mon80")
+    Annotation(:reference/zoo "[Mon80]")
+    Annotation(:reference/doi "10.1007/BFb0022521")
     
     :Class
     :RPP

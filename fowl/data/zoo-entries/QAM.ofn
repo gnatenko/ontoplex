@@ -29,7 +29,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision 
     AnnotationAssertion(rdfs:label :QAM "Quantum AM")
     AnnotationAssertion(rdfs:comment :QAM "The class of decision problems for which a 'yes' answer can be verified by a public-coin quantum AM protocol, as follows. Arthur generates a uniformly random (classical) string and sends it to Merlin. Merlin responds with a polynomial-size quantum certificate, on which Arthur can perform any BQP operation. The completeness and soundness requirements are the same as for AM.")
     AnnotationAssertion(
-        Annotation(:reference "MW05")
+        Annotation(:reference/zoo "[MW05]")
+        Annotation(:reference/arxiv "cs/0506068")
+        Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         rdfs:comment :QAM "Defined by Marriott and Watrous [MW05]."
     )
     AnnotationAssertion(rdfs:label :QIP_2 "QIP[2]")
@@ -40,19 +42,27 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision 
     # Object Property Assertions
     ############################
     ObjectPropertyAssertion(
-        Annotation(:reference "MW05")
+        Annotation(:reference/zoo "[MW05]")
+        Annotation(:reference/arxiv "cs/0506068")
+        Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         :isSubClassOf :QMA :QAM
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "MW05")
+        Annotation(:reference/zoo "[MW05]")
+        Annotation(:reference/arxiv "cs/0506068")
+        Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         :isSubClassOf :QAM :QIP_2
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "MW05")
+        Annotation(:reference/zoo "[MW05]")
+        Annotation(:reference/arxiv "cs/0506068")
+        Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         :isSubClassOf :QAM :BP_PP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "MW05")
+        Annotation(:reference/zoo "[MW05]")
+        Annotation(:reference/arxiv "cs/0506068")
+        Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         :isSubClassOf :QAM :PSPACE
     )
 )

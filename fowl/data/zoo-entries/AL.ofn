@@ -20,6 +20,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :AL "AL: Alternating L")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :AL "Same as AP, but for logarithmic-space instead of polynomial-time.\\n\\nAL = P [CKS81].")
     ClassAssertion(:Class :AL)
     AnnotationAssertion(:comment :AL "The complexity class AL (Alternating L). It is defined analogously to AP (Alternating P), but using logarithmic space instead of polynomial time.")
+    AnnotationAssertion(rdfs:comment :AL "AL is the logarithmic-space analog of AP (alternating polynomial time).")
     Declaration(NamedIndividual(:AP))
     ClassAssertion(:Class :AP)
     Declaration(NamedIndividual(:P))
@@ -40,7 +41,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AL "Same as AP, but for log
     # Context: Standard definition of P = DTIME(poly)
     ObjectPropertyAssertion(:dTime :P :Poly)
     # Main theorem: AL = P
-    ObjectPropertyAssertion(Annotation(:reference "CKS81")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS81]")
+    Annotation(:reference/doi "10.1093/9780198899594.003.0016")
         Annotation(:comment "This equality was proven in: Chandra, A. K.; Kozen, D.; Stockmeyer, L. J. (1981). 'Alternation'. Journal of the ACM. 28 (1): 114–133.")
         :isEqualTo :AL :P
     )

@@ -47,23 +47,28 @@ AnnotationAssertion(
 )
 # Fact: Alternative definition from [Gil77] and equivalence.
 AnnotationAssertion(
-    Annotation(:reference "Gil77")
+    Annotation(:reference/zoo "[Gil77]")
+    Annotation(:reference/doi "10.1137/0206049")
     rdfs:comment :ZPP "Defined as the class of problems solvable by randomized algorithms that always return the correct answer, and whose expected running time (on any input) is polynomial."
 )
 AnnotationAssertion(
-    Annotation(:reference "Gil77")
+    Annotation(:reference/zoo "[Gil77]")
+    Annotation(:reference/doi "10.1137/0206049")
     rdfs:comment :ZPP "The definition as RP ∩ coRP is equivalent to the definition in terms of zero-error randomized algorithms with expected polynomial time (Proposition 5.5(iii) in [Gil77])."
 )
 # Fact: PRIMES is in ZPP.
 ObjectPropertyAssertion(
-    Annotation(:reference "SS77")
-    Annotation(:reference "AH87")
+    Annotation(:reference/zoo "[SS77]")
+    Annotation(:reference/doi "10.1137/0206006")
+    Annotation(:reference/zoo "[AH87]")
+    Annotation(:reference/doi "10.1145/28395.28445")
     :isMemberOf :PRIMES :ZPP
 )
 # Fact: ZPP = P is a major open problem.
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "KI02")
+    Annotation(:reference/zoo "[KI02]")
+    Annotation(:reference/doi "10.1007/s00037-004-0182-6")
     Annotation(rdfs:comment "In contrast to BPP and RP, it is not known whether showing ZPP = P requires proving superpolynomial circuit lower bounds.")
     :isEqualTo :ZPP :P
 )
@@ -85,16 +90,21 @@ ObjectPropertyAssertion(:hasBase :EXP_pow_A_for_ZPP :EXP)
 ObjectPropertyAssertion(:hasPower :EXP_pow_A_for_ZPP :_oracle_for_ZPP_eq_EXP)
 # Assert the equality of the relativized classes.
 ObjectPropertyAssertion(
-    Annotation(:reference "Hel84a")
-    Annotation(:reference "Hel84b")
-    Annotation(:reference "Kur85")
-    Annotation(:reference "Hel86")
+    Annotation(:reference/zoo "[Hel84a]")
+    Annotation(:reference/doi "10.1007/bf01744434")
+    Annotation(:reference/zoo "[Hel84b]")
+    Annotation(:reference/doi "10.1137/0213045")
+    Annotation(:reference/zoo "[Kur85]")
+    Annotation(:reference/doi "10.1016/s0019-9958(86)80012-2")
+    Annotation(:reference/zoo "[Hel86]")
+    Annotation(:reference/doi "10.1016/s0019-9958(86)80012-2")
     :isEqualTo :ZPP_pow_A_for_EXP :EXP_pow_A_for_ZPP
 )
 # Fact: Has the same p-measure as b|bpp = IM03.
 # This requires a new property, as p-measure is not in the base ontology.
 ObjectPropertyAssertion(
-    Annotation(:reference "IM03")
+    Annotation(:reference/zoo "[IM03]")
+    Annotation(:reference/doi "10.1016/j.ic.2009.02.002")
     :hasSamePMeasureAs :ZPP :BPP
 )
 )

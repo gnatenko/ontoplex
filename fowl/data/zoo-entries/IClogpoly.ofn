@@ -24,8 +24,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/IC[log
     # Definition from [OKS+94], see also [LV97]
     
     
-    AnnotationAssertion(:reference <https://ontoplex.org/IC[log,poly]> "[OKS+94]")
-    AnnotationAssertion(:reference <https://ontoplex.org/IC[log,poly]> "[LV97]")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/IC[log,poly]> "[OKS+94]")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/IC[log,poly]> "10.1145/174644.174648")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/IC[log,poly]> "[LV97]")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/IC[log,poly]> "10.1007/978-0-387-49820-1")
     # Containment relations: P/log is a strict subclass of IC[log,poly], which is a strict subclass of P/poly.
     ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/P/log> <https://ontoplex.org/IC[log,poly]>)
     ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/IC[log,poly]> <https://ontoplex.org/P/poly>)

@@ -48,7 +48,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SEH "The union of NE, NP^NE
     ObjectPropertyAssertion(:hasPower :P_p_NE :some_NE_complete)
     # SEH collapses to P[power]NE [Hem89]
     ObjectPropertyAssertion(
-        Annotation(:reference "Hem89")
+        Annotation(:reference/zoo "[Hem89]")
+        Annotation(:reference/doi "10.1109/psct.1987.10319270")
         :isEqualTo :SEH :P_p_NE
     )
     # EH and SEH are incomparable for all anyone knows.
@@ -67,7 +68,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SEH "The union of NE, NP^NE
     # This existential statement is not expressible in OWL and is captured with a TPTP annotation.
     # We attach it to a largely self-evident axiom that SEH and EH are different individuals.
     DifferentIndividuals(
-        Annotation(:reference "Hem89")
+        Annotation(:reference/zoo "[Hem89]")
+        Annotation(:reference/doi "10.1109/psct.1987.10319270")
         :SEH :EH
     )
     

@@ -15,7 +15,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL_infinity "The class of B
     ############################
     # Individual: :PL_infinity (:PL_infinity)
     ClassAssertion(
-        Annotation(:reference "[BS90]")
+        Annotation(:reference/zoo "[BS90]")
+        Annotation(:reference/doi "10.1137/0221003")
         :Class
         :PL_infinity
     )
@@ -28,7 +29,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL_infinity "The class of B
     #   Property Assertions
     ############################
     ObjectPropertyAssertion(
-        Annotation(:reference "[BS90]")
+        Annotation(:reference/zoo "[BS90]")
+        Annotation(:reference/doi "10.1137/0221003")
         :isStrictSubClassOf :PT_1 :PL_infinity
     )
 )

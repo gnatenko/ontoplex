@@ -13,6 +13,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decisi
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:CFL))
     Declaration(NamedIndividual(:cflMembership))
+    Declaration(NamedIndividual(<https://ontoplex.org/SAC^1>))
     ############################
     #   Class Assertions
     ############################
@@ -23,6 +24,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decisi
     AnnotationAssertion(rdfs:comment :coLOGCFL "The class of problems whose complement is in LOGCFL.")
     ClassAssertion(:Class :NL)
     ClassAssertion(:Class <https://ontoplex.org/AC^1>)
+    ClassAssertion(:Class <https://ontoplex.org/SAC^1>)
     ClassAssertion(:Class :CFL)
     ClassAssertion(:Problem :cflMembership)
     AnnotationAssertion(rdfs:comment :cflMembership "The decision problem of deciding membership in a context-free language. This problem is complete for the class CFL with respect to log-space reductions.")
@@ -32,18 +34,28 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decisi
     # LOGCFL is closed under complement [BCD+89].
     ObjectPropertyAssertion(:isClassOfComplementsFor :coLOGCFL :LOGCFL)
     ObjectPropertyAssertion(
-        Annotation(:reference "[BCD+89]")
+        Annotation(:reference/zoo "[BCD+89]")
+        Annotation(:reference/doi "10.1137/0218038")
         :isEqualTo :LOGCFL :coLOGCFL
     )
     # Contains NL [Sud78].
     ObjectPropertyAssertion(
-        Annotation(:reference "[Sud78]")
+        Annotation(:reference/zoo "[Sud78]")
+        Annotation(:reference/doi "10.1145/322077.322083")
         :isSubClassOf :NL :LOGCFL
     )
     # Equivalently, LOGCFL is the class of decision problems solvable by a uniform family of AC[power]1 circuits,
     # in which no AND gate has fan-in exceeding 2 (see e.g. [Joh90], p. 137).
+    # The "Equivalently" claim is an equality with the class SAC[power]1 (uniform AC^1 with AND fan-in at most 2).
     ObjectPropertyAssertion(
         Annotation(:reference "[Joh90], p. 137")
+        Annotation(:reference/doi "10.1016/b978-0-444-88071-0.50007-2")
+        Annotation(rdfs:comment "The text gives an equivalence ('Equivalently, LOGCFL is the class of problems solvable by uniform AC^1 circuits with AND gate fan-in at most 2'), i.e. LOGCFL = SAC^1. This equality is asserted below; the earlier containment captures the AC^1 relationship as the closest available concept.")
+        :isEqualTo :LOGCFL <https://ontoplex.org/SAC^1>
+    )
+    ObjectPropertyAssertion(
+        Annotation(:reference "[Joh90], p. 137")
+        Annotation(:reference/doi "10.1016/b978-0-444-88071-0.50007-2")
         Annotation(rdfs:comment "The text describes a characterization of LOGCFL via AC[power]1 circuits where AND gates have bounded fan-in. This is also known as the class SAC[power]1, which is a subclass of AC[power]1. The assertion represents the closest available concept in the ontology.")
         :isSubClassOf :LOGCFL <https://ontoplex.org/AC^1>
     )

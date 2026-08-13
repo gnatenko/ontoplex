@@ -15,28 +15,39 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CP "Same as CLOG, except th
 Declaration(NamedIndividual(:CNP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:MaxFlow))
+Declaration(NamedIndividual(:Poly))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :CP)
-AnnotationAssertion(:reference :CP "BSF02")
-AnnotationAssertion(:reference :CP "SF98")
+AnnotationAssertion(:reference/zoo :CP "[BSF02]")
+AnnotationAssertion(:reference/doi :CP "10.1006/jcom.2001.0581")
+AnnotationAssertion(:reference/zoo :CP "[SF98]")
+AnnotationAssertion(:reference/doi :CP "10.1016/s0167-2789(98)00057-8")
 ClassAssertion(:Class :CNP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Problem :MaxFlow)
+ClassAssertion(:Bound :Poly)
+AnnotationAssertion(rdfs:label :Poly "poly(n)")
 ############################
 #   Object Property Assertions
 ############################
+# Definition of CP: continuous time polynomial in the input size (same as CLOG, but polynomial rather than logarithmic convergence time).
+ObjectPropertyAssertion(:cTime :CP :Poly)
 # "Finding a maximum flow, which is P-complete..."
 # P-completeness means membership in P and P-hardness.
 # The reference [BSF02] is at the end of the sentence, so we attribute these facts to it.
-ObjectPropertyAssertion(Annotation(:reference "BSF02") :isMemberOf :MaxFlow :P)
-ObjectPropertyAssertion(Annotation(:reference "BSF02") :isHardFor_wrtLogSpaceReductions :MaxFlow :P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BSF02]") Annotation(:reference/doi "10.1006/jcom.2001.0581") :isMemberOf :MaxFlow :P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BSF02]") Annotation(:reference/doi "10.1006/jcom.2001.0581") :isHardFor_wrtLogSpaceReductions :MaxFlow :P)
 # "... can be done in CP [BSF02]."
-ObjectPropertyAssertion(Annotation(:reference "BSF02") :isMemberOf :MaxFlow :CP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BSF02]") Annotation(:reference/doi "10.1006/jcom.2001.0581") :isMemberOf :MaxFlow :CP)
 # "Based on this the authors argue that "P is contained in CP," but this seems hard to formalize..."
 ObjectPropertyAssertion(
-    Annotation(:reference "BSF02")
+    Annotation(:hypothesis "true")
+    Annotation(:reference/zoo "[BSF02]")
+    Annotation(:reference/doi "10.1006/jcom.2001.0581")
+    Annotation(:reference/zoo "[SF98]")
+    Annotation(:reference/doi "10.1016/s0167-2789(98)00057-8")
     Annotation(:comment "The text notes that this relationship is hard to formalize, since CP is not a complexity class in the usual sense of being a set of languages decided by a Turing machine.")
     :isSubClassOf :P :CP
 )
@@ -44,8 +55,10 @@ ObjectPropertyAssertion(
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
     Annotation(:comment "This is an open conjecture attributed to the authors of [BSF02] and [SF98].")
-    Annotation(:reference "BSF02")
-    Annotation(:reference "SF98")
+    Annotation(:reference/zoo "[BSF02]")
+    Annotation(:reference/doi "10.1006/jcom.2001.0581")
+    Annotation(:reference/zoo "[SF98]")
+    Annotation(:reference/doi "10.1016/s0167-2789(98)00057-8")
     :isSubClassOf :CP :P
 )
 # "Contained in CNP."

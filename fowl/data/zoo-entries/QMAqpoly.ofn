@@ -23,7 +23,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QMA/qp
     ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial <https://ontoplex.org/QMA/qpoly> :QMA)
     ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/PSPACE/poly> :PSPACE)
     ObjectPropertyAssertion(
-        Annotation(:reference "Aar06b")
+        Annotation(:reference/zoo "[Aar06b]")
+        Annotation(:reference/arxiv "quant-ph/0510230")
+        Annotation(:reference/doi "10.1109/ccc.2006.36")
         :isSubClassOf <https://ontoplex.org/QMA/qpoly> <https://ontoplex.org/PSPACE/poly>
     )
 )

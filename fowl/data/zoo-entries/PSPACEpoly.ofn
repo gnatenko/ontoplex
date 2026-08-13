@@ -53,6 +53,6 @@ AnnotationAssertion(rdfs:label :QMA "QMA")
 ############################
 
 # PSPACE/poly contains QMA/qpoly [Aar06b].
-ObjectPropertyAssertion(Annotation(:reference "[Aar06b]") :isSubClassOf :QMA_qpoly :PSPACE_poly)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar06b]") Annotation(:reference/arxiv "quant-ph/0510230") Annotation(:reference/doi "10.1109/ccc.2006.36") :isSubClassOf :QMA_qpoly :PSPACE_poly)
 
 )

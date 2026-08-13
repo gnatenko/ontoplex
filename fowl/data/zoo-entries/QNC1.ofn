@@ -27,6 +27,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC^1>
     ClassAssertion(:Class <https://ontoplex.org/NC^1>)
     ClassAssertion(:Bound :Log)
     ClassAssertion(:Bound :PolyLog)
+    # References for the simulation question [ASV00] and the pointer [MN02].
+    AnnotationAssertion(Annotation(:reference/zoo "[ASV00]") Annotation(:reference/arxiv "quant-ph/0003136") rdfs:comment <https://ontoplex.org/QNC^1> "In contrast to NC[power]1, it is not clear how to simulate QNC[power]1 on a quantum computer in which one qubit is initialized to a pure state, and the remaining qubits are in the maximally mixed state [ASV00].")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/QNC^1> "[ASV00]")
+    AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QNC^1> "quant-ph/0003136")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/QNC^1> "[MN02]")
+    AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QNC^1> "quant-ph/9808027")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/QNC^1> "10.1137/S0097539799355053")
     ############################
     #   Object Property Assertions
     ############################

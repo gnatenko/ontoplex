@@ -61,16 +61,16 @@ ClassAssertion(:Class :SPARSE)
 AnnotationAssertion(rdfs:comment :SPARSE "The class of problems that have a sparse set of 'yes' instances.")
 # Relativized Classes
 ClassAssertion(:Class.Relative <https://ontoplex.org/P^Perm>)
-ClassAssertion(Annotation(:reference "Dek76") :Class.Relative <https://ontoplex.org/EXP^DekkersOracle>)
-ClassAssertion(Annotation(:reference "Dek76") :Class.Relative <https://ontoplex.org/NEXP^DekkersOracle>)
-ClassAssertion(Annotation(:reference "Dek76") :Class.Relative <https://ontoplex.org/P^DekkersOracle>)
-ClassAssertion(Annotation(:reference "Dek76") :Class.Relative <https://ontoplex.org/NP^DekkersOracle>)
+ClassAssertion(Annotation(:reference/zoo "[Dek76]") Annotation(:reference/doi "10.1007/3-540-07854-1_183") :Class.Relative <https://ontoplex.org/EXP^DekkersOracle>)
+ClassAssertion(Annotation(:reference/zoo "[Dek76]") Annotation(:reference/doi "10.1007/3-540-07854-1_183") :Class.Relative <https://ontoplex.org/NEXP^DekkersOracle>)
+ClassAssertion(Annotation(:reference/zoo "[Dek76]") Annotation(:reference/doi "10.1007/3-540-07854-1_183") :Class.Relative <https://ontoplex.org/P^DekkersOracle>)
+ClassAssertion(Annotation(:reference/zoo "[Dek76]") Annotation(:reference/doi "10.1007/3-540-07854-1_183") :Class.Relative <https://ontoplex.org/NP^DekkersOracle>)
 # Problems and Oracles
 ClassAssertion(:Problem :BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX)
 AnnotationAssertion(rdfs:comment :BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX "The problem of checking whether a Boolean circuit computes a function that is close to a low-degree polynomial over a finite field.")
 ClassAssertion(:Oracle :Perm)
 AnnotationAssertion(rdfs:comment :Perm "The problem of computing the permanent of a matrix.")
-ClassAssertion(Annotation(:reference "Dek76") :Oracle :DekkersOracle)
+ClassAssertion(Annotation(:reference/zoo "[Dek76]") Annotation(:reference/doi "10.1007/3-540-07854-1_183") :Oracle :DekkersOracle)
 ClassAssertion(:Problem :ThRA)
 AnnotationAssertion(rdfs:comment :ThRA "The decision problem for the theory of reals with addition.")
 # Bounds
@@ -90,78 +90,93 @@ ClassAssertion(:AbstractEntity :_NEXP_fact_5)
 ObjectPropertyAssertion(:nTime :NEXP :Exp)
 # NEXP = MIP [BFL91] (but not relative to all oracles).
 ObjectPropertyAssertion(
-    Annotation(:reference "BFL91")
+    Annotation(:reference/zoo "[BFL91]")
+    Annotation(:reference/doi "10.1007/bf01200056")
     Annotation(rdfs:comment "This equality is known not to hold relative to all oracles.")
     :isEqualTo :NEXP :MIP
 )
 # NEXP is in MIP* [IV12].
 ObjectPropertyAssertion(
-    Annotation(:reference "IV12")
+    Annotation(:reference/zoo "[IV12]")
+    Annotation(:reference/arxiv "1207.0550")
+    Annotation(:reference/doi "10.1109/FOCS.2012.11")
     :isSubClassOf :NEXP <https://ontoplex.org/MIP*>
 )
 # NEXP is in P/poly if and only if NEXP = MA [IKW01].
-AnnotationAssertion(Annotation(:reference "IKW01") rdfs:comment :_NEXP_fact_1 "NEXP in P/poly iff NEXP = MA")
+AnnotationAssertion(Annotation(:reference/zoo "[IKW01]") Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7") rdfs:comment :_NEXP_fact_1 "NEXP in P/poly iff NEXP = MA")
 # [KI02] show the following:
 # If P = RP, then NEXP is not computable by polynomial-size arithmetic circuits.
-AnnotationAssertion(Annotation(:reference "KI02") rdfs:comment :_NEXP_fact_2 "P = RP => NEXP not in SAC_poly")
+AnnotationAssertion(Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") rdfs:comment :_NEXP_fact_2 "P = RP => NEXP not in SAC_poly")
 # If P = BPP and if checking whether a Boolean circuit computes a function that is close to a low-degree polynomial over a finite field is in P, then NEXP is not in P/poly.
-AnnotationAssertion(Annotation(:reference "KI02") rdfs:comment :_NEXP_fact_3 "P = BPP and problem in P => NEXP not in P/poly")
+AnnotationAssertion(Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") rdfs:comment :_NEXP_fact_3 "P = BPP and problem in P => NEXP not in P/poly")
 # If NEXP is in P/poly, then NEXP is in P[power]Perm.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^Perm> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^Perm> :Perm)
-AnnotationAssertion(Annotation(:reference "KI02") rdfs:comment :_NEXP_fact_4 "NEXP in P/poly => NEXP in P[power]Perm")
+AnnotationAssertion(Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") rdfs:comment :_NEXP_fact_4 "NEXP in P/poly => NEXP in P[power]Perm")
 # Does not equal NP [SFM78].
 ObjectPropertyAssertion(
-    Annotation(:reference "SFM78")
+    Annotation(:reference/zoo "[SFM78]")
+    Annotation(:reference/doi "10.1145/322047.322061")
     :isStrictSubClassOf :NP :NEXP
 )
 # Does not equal EXP if and only if there is a sparse set in NP that is not in P.
 AnnotationAssertion(rdfs:comment :_NEXP_fact_5 "NEXP != EXP iff a sparse set is in NP [bslash][bslash] P")
 # There exists an oracle relative to which EXP = NEXP but still P does not equal NP [Dek76].
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasBase <https://ontoplex.org/EXP^DekkersOracle> :EXP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasPower <https://ontoplex.org/EXP^DekkersOracle> :DekkersOracle
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasBase <https://ontoplex.org/NEXP^DekkersOracle> :NEXP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasPower <https://ontoplex.org/NEXP^DekkersOracle> :DekkersOracle
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasBase <https://ontoplex.org/P^DekkersOracle> :P
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasPower <https://ontoplex.org/P^DekkersOracle> :DekkersOracle
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasBase <https://ontoplex.org/NP^DekkersOracle> :NP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :hasPower <https://ontoplex.org/NP^DekkersOracle> :DekkersOracle
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     :isEqualTo <https://ontoplex.org/EXP^DekkersOracle> <https://ontoplex.org/NEXP^DekkersOracle>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     Annotation(rdfs:comment "P != NP is formalized as NP is not a subclass of P, which is how such oracle separations are constructed.")
     :isNotSubClassOf <https://ontoplex.org/NP^DekkersOracle> <https://ontoplex.org/P^DekkersOracle>
 )
 # The theory of reals with addition (see EXPSPACE) is hard for NEXP [FR74].
 ObjectPropertyAssertion(
-    Annotation(:reference "FR74")
+    Annotation(:reference/zoo "[FR74]")
+    Annotation(:reference/doi "10.1007/978-3-7091-9459-1_5")
     Annotation(rdfs:comment "see EXPSPACE")
     :isHardFor :ThRA :NEXP
 )

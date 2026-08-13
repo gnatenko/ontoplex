@@ -15,8 +15,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLO "The class of optimizat
     # --- Assertions for NLO (NL Optimization Problems) ---
     ClassAssertion(:Class :NLO)
     AnnotationAssertion(rdfs:comment :NLO "The class of optimization problems which can be solved in nondeterministic logspace. Defined in [TAN07] as the logspace equivalent of NPO, where it is shown that the various logspace approximation classes form a hierarchy iff L ≠ NL. As with the definition of NPO in [ACG+99], NLO is defined as a class of 'structured' problems, comprising both a 'solution relation' (indicating which solutions are acceptable for a given input) and a 'measure function' (computing the value of each solution). The equivalent 'unstructured' class is OptL. See [TAN07] for discussion.")
-    AnnotationAssertion(:reference :NLO "TAN07")
-    AnnotationAssertion(:reference :NLO "ACG+99")
+    AnnotationAssertion(:reference/zoo :NLO "[TAN07]")
+    AnnotationAssertion(:reference/eccc :NLO "https://eccc.weizmann.ac.il/report/2003/077/")
+    AnnotationAssertion(:reference/doi :NLO "10.1007/s00224-007-2011-1")
+    AnnotationAssertion(:reference/zoo :NLO "[ACG+99]")
+    AnnotationAssertion(:reference/dblp :NLO "books/lib/Ausiello99")
+    AnnotationAssertion(:reference/doi :NLO "10.1007/978-3-642-58412-1")
     # --- Assertions for related classes ---
     ClassAssertion(:Class :NL)
     ClassAssertion(:Class :L)
@@ -26,7 +30,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLO "The class of optimizat
     # --- Axioms ---
     # NLO is defined as the logspace equivalent of NPO. Since NPO is the function/optimization version of NP, NLO is the function version of NL.
     ObjectPropertyAssertion(
-        Annotation(:reference "TAN07")
+        Annotation(:reference/zoo "[TAN07]")
+        Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2003/077/")
+        Annotation(:reference/doi "10.1007/s00224-007-2011-1")
+        Annotation(rdfs:comment "Inferred/derived assertion, not stated verbatim in the text: the text defines NLO as the logspace equivalent of NPO; since NPO is the optimization version of NP, NLO is modeled as the function version of NL. (The 'logspace equivalent of NPO' reading is kept at comment level rather than as :isAnalogOf.)")
         :isFunctionVersionOf :NLO :NL
     )
     # The equivalent "unstructured" class is OptL.

@@ -22,7 +22,9 @@ ObjectPropertyAssertion(
 )
 # Formalization of "Equals BQP [MW05]."
 ObjectPropertyAssertion(
-    Annotation(:reference "[MW05]")
+    Annotation(:reference/zoo "[MW05]")
+    Annotation(:reference/arxiv "cs/0506068")
+    Annotation(:reference/doi "10.1007/s00037-005-0194-x")
     :isEqualTo :QMA_log :BQP
 )
 )

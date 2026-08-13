@@ -36,7 +36,9 @@ ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/UL/pol
 # UL/poly equals NL/poly
 # "Equals NL/poly [RA00]."
 ObjectPropertyAssertion(
-    Annotation(:reference "RA00")
+    Annotation(:reference/zoo "[RA00]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1997/TR97-014/")
+    Annotation(:reference/doi "10.1137/S0097539798339041")
     :isEqualTo <https://ontoplex.org/UL/poly> <https://ontoplex.org/NL/poly>
 )
 # UL/poly is closed under complement
@@ -50,7 +52,9 @@ ObjectPropertyAssertion(
 # "UL/mpoly ... [RA00] show that they both equal NL/poly."
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "UL/mpoly is considered a more natural definition than UL/poly.")
-    Annotation(:reference "RA00")
+    Annotation(:reference/zoo "[RA00]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1997/TR97-014/")
+    Annotation(:reference/doi "10.1137/S0097539798339041")
     :isEqualTo <https://ontoplex.org/UL/mpoly> <https://ontoplex.org/NL/poly>
 )
 # As a consequence of both UL/poly and UL/mpoly being equal to NL/poly, they are equal to each other.

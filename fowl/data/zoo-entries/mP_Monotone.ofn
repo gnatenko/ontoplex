@@ -29,7 +29,8 @@ ClassAssertion(:Problem :PERFECT_MATCHING)
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:label :mP "mP")
-AnnotationAssertion(:reference :mP "GS90")
+AnnotationAssertion(:reference/zoo :mP "[GS90]")
+AnnotationAssertion(:reference/doi :mP "10.1017/cbo9780511526633.006")
 AnnotationAssertion(rdfs:comment :mP "Monotone P. A monotone nondeterministic Turing machine is one such that, whenever it can make a transition with a 0 on its input tape, it can also make that same transition with a 1 on its input tape. (This restriction does not apply to the work tape.) A monotone alternating Turing machine is subject to the restriction that it can only reference an input bit x by, 'there exists a z at most x,' or 'for all z at least x.'")
 AnnotationAssertion(rdfs:comment :MONO "The class of monotone problems. A problem is monotone if the answer does not change when input bits are flipped from 0 to 1.")
 AnnotationAssertion(rdfs:comment :PERFECT_MATCHING "The problem of deciding whether a bipartite graph has a perfect matching. It is both a monotone problem and in P, yet requires monotone circuits of superpolynomial size [Raz85b].")
@@ -40,12 +41,16 @@ AnnotationAssertion(rdfs:comment :PERFECT_MATCHING "The problem of deciding whet
 # alternating log-space Turing machine. This applies the result of [CKS81] that P = AL.
 ObjectPropertyAssertion(
     Annotation(:comment "Equals mP by definition, applying the result of [CKS81] that P = AL.")
-    Annotation(:reference "GS90")
+    Annotation(:reference/zoo "[GS90]")
+    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
+    Annotation(:reference/zoo "[CKS81]")
+    Annotation(:reference/doi "10.1093/9780198899594.003.0016")
     :isEqualTo :mP :mAL
 )
 # Strictly contained in mNP [Raz85].
 ObjectPropertyAssertion(
-    Annotation(:reference "[Raz85]")
+    Annotation(:reference/zoo "[Raz85]")
+    Annotation(:reference/doi "10.1090/trans2/147/08")
     :isStrictSubClassOf :mP :mNP
 )
 # mP is contained in MONO intersect P: it is a class of monotone problems

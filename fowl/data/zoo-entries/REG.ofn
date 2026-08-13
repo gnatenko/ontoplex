@@ -10,8 +10,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :REG "The class of decision 
     AnnotationAssertion(rdfs:label :REG "REG")
     
     
-    AnnotationAssertion(:reference :REG "[Koz97]")
-    AnnotationAssertion(:reference :REG "[Gur89]")
+    AnnotationAssertion(:reference/zoo :REG "[Koz97]")
+    AnnotationAssertion(:reference/doi :REG "10.1007/978-1-4612-1844-9")
+    AnnotationAssertion(:reference/zoo :REG "[Gur89]")
+    AnnotationAssertion(:reference/doi :REG "10.2307/2274932")
     AnnotationAssertion(rdfs:comment :REG "This is sometimes expressed as 'finite automata can't count.'")
     Declaration(NamedIndividual(:Const))
     ClassAssertion(:Bound :Const)
@@ -38,13 +40,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :REG "The class of decision 
     ClassAssertion(:Class <https://ontoplex.org/NC^1>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
     ObjectPropertyAssertion(
-        Annotation(:reference "[She59]")
+        Annotation(:reference/zoo "[She59]")
+        Annotation(:reference/doi "10.1147/rd.32.0198")
         :dSpace :REG :Const
     )
     
     ObjectPropertyAssertion(:dSpace :DSPACE_o_log_log_n :o_log_log_n)
     ObjectPropertyAssertion(
-        Annotation(:reference "[HLS65]")
+        Annotation(:reference/zoo "[HLS65]")
+        Annotation(:reference/doi "10.1109/focs.1965.11")
         :isEqualTo :REG :DSPACE_o_log_log_n
     )
     ObjectPropertyAssertion(:nSpace :NFA_LANGUAGES :Const)

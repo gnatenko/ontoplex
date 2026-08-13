@@ -13,15 +13,18 @@ ClassAssertion(:Class :CFL)
 Declaration(NamedIndividual(:LOGCFL))
 ClassAssertion(:Class :LOGCFL)
 ObjectPropertyAssertion(
-    Annotation(:reference "[Bra77]")
+    Annotation(:reference/zoo "[Bra77]")
+    Annotation(:reference/doi "10.1007/3-540-08138-0_11")
     :isStrictSubClassOf :CFL <https://ontoplex.org/1NAuxPDA^p>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[Bra77]")
+    Annotation(:reference/zoo "[Bra77]")
+    Annotation(:reference/doi "10.1007/3-540-08138-0_11")
     :isStrictSubClassOf <https://ontoplex.org/1NAuxPDA^p> :LOGCFL
 )
 AnnotationAssertion(
-    Annotation(:reference "[Bra77]")
+    Annotation(:reference/zoo "[Bra77]")
+    Annotation(:reference/doi "10.1007/3-540-08138-0_11")
     rdfs:comment <https://ontoplex.org/1NAuxPDA^p> "1NAuxPDA[power]p corresponds to the closure of CFL under one-way log-space reductions."
 )
 )

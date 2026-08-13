@@ -33,12 +33,14 @@ ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/log> <https://on
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/poly> <https://ontoplex.org/BQP/mpoly>)
 # "BQP/poly: BQP With Polynomial-Size Karp-Lipton Advice ... follows the standard definition of advice as a class operator [KL82]."
 ObjectPropertyAssertion(
-    Annotation(:reference "[KL82]")
+    Annotation(:reference/zoo "[KL82]")
+    Annotation(:reference/doi "10.4324/9780415249126-y009-1")
     Annotation(rdfs:comment "Even though BQP/mpoly is a more natural class, BQP/poly follows the standard definition of advice as a class operator, also known as Karp-Lipton advice.")
     :extendsByAdvice_polynomial <https://ontoplex.org/BQP/poly> :BQP
 )
-# BQP/log is the logarithmic-advice version of BQP, as implied by its name and its relation to BQP/poly.
-ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/BQP/log> :BQP)
+# BQP/log is the logarithmic-advice version of BQP.
+# Inferred/cross-file fact (not traceable to this entry's text, which only says 'contains BQP/log'): matches the BQP/log entry, implied by its name and its relation to BQP/poly.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Inferred/cross-file: BQP/log is BQP extended by logarithmic advice, per the BQP/log entry.") :extendsByAdvice_logarithmic <https://ontoplex.org/BQP/log> :BQP)
 ############################
 #   Annotation Assertions
 ############################

@@ -22,12 +22,16 @@ AnnotationAssertion(:comment :QMIP_ne "Quantum Multi-Prover Interactive Proofs W
 ############################
 # QMIP_ne is defined in [KM02] as being the same as QMIP, but without prior entanglement.
 ObjectPropertyAssertion(
-    Annotation(:reference "KM02")
+    Annotation(:reference/zoo "[KM02]")
+    Annotation(:reference/arxiv "cs.CC/0102013")
+    Annotation(:reference/doi "10.1007/3-540-36136-7_11")
     :isVersionWithoutEntanglementOf :QMIP_ne :QMIP
 )
 # It was shown in [KM02] that QMIP_ne = NEXP.
 ObjectPropertyAssertion(
-    Annotation(:reference "KM02")
+    Annotation(:reference/zoo "[KM02]")
+    Annotation(:reference/arxiv "cs.CC/0102013")
+    Annotation(:reference/doi "10.1007/3-540-36136-7_11")
     :isEqualTo :QMIP_ne :NEXP
 )
 # Thus, QMIP_ne contains QMIP_le.

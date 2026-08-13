@@ -11,21 +11,25 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FQMA "The class of problems
     Declaration(NamedIndividual(:state_preparation_for_3_local_Hamiltonians))
     AnnotationAssertion(:comment :FQMA "The class of problems for which the task is to output a quantum certificate for a QMA problem, when such a certificate exists. Thus, the desired output is a quantum state.")
     AnnotationAssertion(rdfs:label :FQMA "Function QMA")
-    AnnotationAssertion(:reference :FQMA "[JWB03]")
+    AnnotationAssertion(:reference/zoo :FQMA "[JWB03]")
+    AnnotationAssertion(:reference/arxiv :FQMA "quant-ph/0303186")
     ClassAssertion(:Class :FQMA)
     ClassAssertion(:Class :QMA)
     ClassAssertion(:Problem :state_preparation_for_3_local_Hamiltonians)
     ObjectPropertyAssertion(
-        Annotation(:reference "[JWB03]")
+        Annotation(:reference/zoo "[JWB03]")
+        Annotation(:reference/arxiv "quant-ph/0303186")
         Annotation(:comment "The authors observe that, in contrast to the case of FNP versus NP, there is no obvious reduction of FQMA problems to QMA problems.")
         :isFunctionVersionOf :FQMA :QMA
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[JWB03]")
+        Annotation(:reference/zoo "[JWB03]")
+        Annotation(:reference/arxiv "quant-ph/0303186")
         :isMemberOf :state_preparation_for_3_local_Hamiltonians :FQMA
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[JWB03]")
+        Annotation(:reference/zoo "[JWB03]")
+        Annotation(:reference/arxiv "quant-ph/0303186")
         :isHardFor :state_preparation_for_3_local_Hamiltonians :FQMA
     )
 )

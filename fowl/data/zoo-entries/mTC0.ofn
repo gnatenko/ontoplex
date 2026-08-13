@@ -11,11 +11,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/mTC^0>
     AnnotationAssertion(rdfs:label <https://ontoplex.org/mTC^0> "Monotone TC^0")
     
     
-    AnnotationAssertion(:reference <https://ontoplex.org/mTC^0> "[GS90]")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/mTC^0> "[GS90]")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/mTC^0> "10.1017/cbo9780511526633.006")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/mTC^0> "The class of decision problems solvable by a family of monotone TC[power]0 circuits (i.e. constant-depth, polynomial-size, AND, OR, and threshold gates, but no NOT gates). A uniformity condition could also be imposed.")
     Declaration(NamedIndividual(<https://ontoplex.org/mNC^1>))
     ClassAssertion(:Class <https://ontoplex.org/mNC^1>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/mNC^1> "mNC[power]1")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/mNC^1> "The class Monotone NC[power]1.")
-    ObjectPropertyAssertion(Annotation(:reference "[Yao89]") :isStrictSubClassOf <https://ontoplex.org/mTC^0> <https://ontoplex.org/mNC^1>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Yao89]") Annotation(:reference/doi "10.1145/73007.73025") :isStrictSubClassOf <https://ontoplex.org/mTC^0> <https://ontoplex.org/mNC^1>)
 )

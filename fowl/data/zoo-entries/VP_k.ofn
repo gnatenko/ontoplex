@@ -38,8 +38,8 @@ AnnotationAssertion(rdfs:label :VP_k "VP_k")
 AnnotationAssertion(rdfs:comment :VP_k "The class of efficiently-solvable problems in Valiant's algebraic complexity theory. More formally, the input consists of constants c_1,...,c_m and indeterminates X_1,...,X_n over a base field k (for instance, the complex numbers or Z_2). The desired output is a collection of polynomials over the X_i's. The complexity is the minimum number of pairwise additions, subtractions, and multiplications needed by a straight-line program to produce these polynomials.")
 AnnotationAssertion(rdfs:comment :VP_k "VP_k is the class of problems whose complexity is polynomial in n. (Hence, VP_k is a nonuniform class, in contrast to P_C and P_R.)")
 # Source references
-AnnotationAssertion(Annotation(:reference "Val79b") rdfs:comment :VP_k "Originated in [Val79b].")
-AnnotationAssertion(Annotation(:reference "Bur00") rdfs:comment :VP_k "See [Bur00] for more information.")
+AnnotationAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") rdfs:comment :VP_k "Originated in [Val79b].")
+AnnotationAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") rdfs:comment :VP_k "See [Bur00] for more information.")
 # VP_k is the class of problems whose complexity is polynomial in n.
 ObjectPropertyAssertion(:hasValiantComplexityBound :VP_k :Poly)
 # Hence, VP_k is a nonuniform class

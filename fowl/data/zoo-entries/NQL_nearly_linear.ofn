@@ -25,7 +25,8 @@ ClassAssertion(:Bound :QuasiLinear)
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NQL_nearly_linear> "NQL")
-AnnotationAssertion(:reference <https://ontoplex.org/NQL_nearly_linear> "Sch78")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/NQL_nearly_linear> "[Sch78]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/NQL_nearly_linear> "10.1145/322047.322060")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/NQL_nearly_linear> "Nondet Quasi-Linear. The class of problems that can be decided in quasi-linear time by a multitape nondeterministic Turing machine. Quasi-linear here means n(log n)[power]k + k, for some k. Defined in [Sch78]. Unrelated to the other NQL (Nondeterministic Quantum Languages); this class is kept under a separate IRI to avoid the name collision.")
 AnnotationAssertion(rdfs:comment :QuasiLinear "The class of quasi-linear functions of the form n(log n)[power]k + k, for some k.")
 AnnotationAssertion(rdfs:comment :SAT "The problem of deciding whether a given Boolean formula has any satisfying truth assignment.")
@@ -34,23 +35,27 @@ AnnotationAssertion(rdfs:comment :SAT "The problem of deciding whether a given B
 ############################
 # Definition: decided in quasi-linear time by a multitape nondeterministic Turing machine.
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch78")
+    Annotation(:reference/zoo "[Sch78]")
+    Annotation(:reference/doi "10.1145/322047.322060")
     :nTime <https://ontoplex.org/NQL_nearly_linear> :QuasiLinear
 )
 # Equals NNLT [GS89] (this equality is also asserted in NNLT.ofn).
 ObjectPropertyAssertion(
-    Annotation(:reference "GS89")
+    Annotation(:reference/zoo "[GS89]")
+    Annotation(:reference/doi "10.1017/cbo9780511546549.006")
     :isEqualTo <https://ontoplex.org/NQL_nearly_linear> :NNLT
 )
 # SAT is NQL-complete under quasi-linear-time reductions (which can be computed in
 # deterministic quasi-linear time) [Sch78]. The reduction type is recorded in the comment.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Sch78]")
+    Annotation(:reference/zoo "[Sch78]")
+    Annotation(:reference/doi "10.1145/322047.322060")
     Annotation(rdfs:comment "SAT is NQL-complete under quasi-linear-time reductions (which can be computed in deterministic quasi-linear time).")
     :isMemberOf :SAT <https://ontoplex.org/NQL_nearly_linear>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[Sch78]")
+    Annotation(:reference/zoo "[Sch78]")
+    Annotation(:reference/doi "10.1145/322047.322060")
     Annotation(rdfs:comment "SAT is hard for NQL under quasi-linear-time reductions (which can be computed in deterministic quasi-linear time).")
     :isHardFor :SAT <https://ontoplex.org/NQL_nearly_linear>
 )

@@ -15,12 +15,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurP "The class of distrib
     
 
     ObjectPropertyAssertion(
-        Annotation(:reference "Imp95")
+        Annotation(:reference/zoo "[Imp95]")
+        Annotation(:reference/doi "10.1109/SCT.1995.514853")
         Annotation(:comment "In [Imp95], HeurP is defined under the name HP.")
         :isEqualTo :HeurP :HP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Imp95")
+        Annotation(:reference/zoo "[Imp95]")
+        Annotation(:reference/doi "10.1109/SCT.1995.514853")
         Annotation(:reference "BT06")
         Annotation(:comment "HeurP is the class of distributional problems solvable by a P machine. Alternately, [BT06] define HeurP as the set of pairs (L,D) (language, distribution) for which an algorithm A exists that for any error rate delta>0, runs in time polynomial in the input size and 1/delta, and correctly decides L with probability at least 1-delta.")
         :isHeuristicVersionOf :HeurP :P

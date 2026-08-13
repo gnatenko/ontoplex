@@ -22,7 +22,8 @@ ObjectPropertyAssertion(:isLevelOf :_level0 :_nc)
 ObjectPropertyAssertion(:isOnLevel :NC0 :_level0)
 # Fact about a P-hard problem related to NC[power]0
 ObjectPropertyAssertion(
-    Annotation(:reference "[Has88]")
+    Annotation(:reference/zoo "[Has88]")
+    Annotation(:reference/doi "10.1016/0020-0190(87)90053-6")
     :isHardFor :INVERT_NC0_PERMS :P
 )
 AnnotationAssertion(rdfs:comment :INVERT_NC0_PERMS "Represents the problem of inverting a family of permutations that are computable by a uniform family of NC[power]0 circuits.")

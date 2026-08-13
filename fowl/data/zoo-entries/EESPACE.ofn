@@ -23,5 +23,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :EESPACE "Equals DSPACE(2^2O
     # BQP/qpoly is the class BQP extended by polynomial-size quantum advice.
     ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial :BQP_qpoly :BQP)
     # EESPACE is not contained in BQP/qpoly [NY03].
-    ObjectPropertyAssertion(Annotation(:reference "[NY03]") :isNotSubClassOf :EESPACE :BQP_qpoly)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/") Annotation(:reference/arxiv "quant-ph/0305100") Annotation(:reference/doi "10.1016/j.ipl.2004.02.005") :isNotSubClassOf :EESPACE :BQP_qpoly)
 )

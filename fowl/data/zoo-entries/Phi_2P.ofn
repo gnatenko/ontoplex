@@ -38,17 +38,20 @@ ObjectPropertyAssertion(:isLevelOf :_sh_2 :_sh)
 ObjectPropertyAssertion(:isOnLevel :Phi_2P :_sh_2)
 # [Phi]_2P is contained in [Sigma]_2P.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Can96]")
+    Annotation(:reference/zoo "[Can96]")
+    Annotation(:reference/doi "10.1016/0020-0190(96)00016-6")
     :isSubClassOf :Phi_2P :Sigma_2P
 )
 # [Phi]_2P is contained in [Pi]_2P.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Can96]")
+    Annotation(:reference/zoo "[Can96]")
+    Annotation(:reference/doi "10.1016/0020-0190(96)00016-6")
     :isSubClassOf :Phi_2P :Pi_2P
 )
 # [Phi]_2P is equal to S_2P.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Can96]")
+    Annotation(:reference/zoo "[Can96]")
+    Annotation(:reference/doi "10.1016/0020-0190(96)00016-6")
     :isEqualTo :Phi_2P :S_2P
 )
 )

@@ -33,7 +33,8 @@ ObjectPropertyAssertion(:isClosureOf_wrtPolyTimeReductions :LOGSNP :LOGSNP_0)
 ############################
 #   Axioms and Annotations
 ############################
-AnnotationAssertion(:reference :LOGSNP "PY96")
+AnnotationAssertion(:reference/zoo :LOGSNP "[PY96]")
+AnnotationAssertion(:reference/doi :LOGSNP "10.1006/jcss.1996.0058")
 AnnotationAssertion(rdfs:comment :LOGSNP "The class of decision problems expressible in logical form as the set of I for which there exists a subset S={s_1,...,s_log n} of {1,...,n} of size log n, such that for all x there exists j in S such that the predicate [phi](I,s_j,x,j) holds. Here x is a logarithmic-length string, or equivalently a polynomially bounded number, and [phi] is computable in P. Motivation for this class can be found by examining LOGNP and SNP.")
 AnnotationAssertion(rdfs:seeAlso :LOGSNP :SNP)
 AnnotationAssertion(rdfs:comment :LOGSNP_0 "The subclass of LOGSNP in which the predicate [phi] from the definition of LOGSNP is a first-order predicate without quantifiers and x is a bounded lists of indices of input bits.")

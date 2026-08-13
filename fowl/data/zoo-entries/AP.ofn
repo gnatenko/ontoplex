@@ -26,5 +26,5 @@ AnnotationAssertion(rdfs:label :Poly "Poly")
 #   Class Relations
 ############################
 # AP = PSPACE [CKS81]
-ObjectPropertyAssertion(Annotation(:reference "[CKS81]") :isEqualTo :AP :PSpace)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS81]") Annotation(:reference/doi "10.1093/9780198899594.003.0016") :isEqualTo :AP :PSpace)
 )

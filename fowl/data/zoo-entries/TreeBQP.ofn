@@ -21,7 +21,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :TreeBQP "The class of langu
     #   Annotations
     ############################
     AnnotationAssertion(rdfs:label :TreeBQP "TreeBQP")
-    AnnotationAssertion(:reference :TreeBQP "Aar03b")
+    AnnotationAssertion(:reference/zoo :TreeBQP "[Aar03b]")
+    AnnotationAssertion(:reference/eccc :TreeBQP "http://eccc.uni-trier.de/eccc-reports/2003/TR03-079/")
+    AnnotationAssertion(:reference/arxiv :TreeBQP "quant-ph/0311039")
+    AnnotationAssertion(:reference/doi :TreeBQP "10.1145/1007352.1007378")
     AnnotationAssertion(rdfs:comment :TreeBQP "The class of languages accepted by a BQP machine subject to the constraint that at every time step t, the machine's state is exponentially close to a tree state -- that is, a state expressible by a polynomial-size tree of additions and tensor products (together with complex constants and |0> and |1> leaf nodes).
 More formally, a uniform classical polynomial-time algorithm generates a sequence of gates g^(1), ... ,g^(p(n)).
 Each g^(t) can be either be selected from some finite universal basis of unitary gates (the choice turns out not to matter), or can be a 1-qubit measurement.
@@ -35,11 +38,11 @@ The measurement must return 1 with probability at least 2/3 if the input is in t
     #   Object Property Assertions
     ############################
     # Contains BPP
-    ObjectPropertyAssertion(Annotation(:reference "Aar03b") :isSubClassOf :BPP :TreeBQP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar03b]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-079/") Annotation(:reference/arxiv "quant-ph/0311039") Annotation(:reference/doi "10.1145/1007352.1007378") :isSubClassOf :BPP :TreeBQP)
     # and is contained in BQP.
-    ObjectPropertyAssertion(Annotation(:reference "Aar03b") :isSubClassOf :TreeBQP :BQP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar03b]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-079/") Annotation(:reference/arxiv "quant-ph/0311039") Annotation(:reference/doi "10.1145/1007352.1007378") :isSubClassOf :TreeBQP :BQP)
     # it was also shown that TreeBQP is contained in the third level of PH
-    ObjectPropertyAssertion(Annotation(:reference "Aar03b") :isSubClassOf :TreeBQP :PH_3)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar03b]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-079/") Annotation(:reference/arxiv "quant-ph/0311039") Annotation(:reference/doi "10.1145/1007352.1007378") :isSubClassOf :TreeBQP :PH_3)
     # which might provide weak evidence that TreeBQP does not equal BQP.
     ObjectPropertyAssertion(Annotation(:hypothesis "This might provide weak evidence that TreeBQP does not equal BQP.") :isStrictSubClassOf :TreeBQP :BQP)
 )

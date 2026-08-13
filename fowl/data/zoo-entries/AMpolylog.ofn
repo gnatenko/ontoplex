@@ -45,6 +45,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_polylog "Same as AM, exc
     AnnotationAssertion(rdfs:label :AM_polylog "AM[polylog]")
     
     AnnotationAssertion(rdfs:comment :AM_polylog "Same as AM, except that we allow polylog(n) rounds of interaction between Arthur and Merlin instead of a constant number. Not much is known about AM[polylog] -- for example, whether it sits in PH.")
+    AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :AM_polylog "Open question: whether AM[polylog] is contained in PH.")
     AnnotationAssertion(rdfs:label :S2_EXP_P_NP "S_2-EXP•P[power]NP")
     
 
@@ -56,9 +57,18 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_polylog "Same as AM, exc
     #   Reified Statements
     ############################
     # [SS04] show that if AM[polylog] contains coNP, then EH collapses to S_2-EXP•P[power]NP.
-    
+    Declaration(NamedIndividual(:_fact_ss04_eh_collapse))
+    ClassAssertion(:AbstractEntity :_fact_ss04_eh_collapse)
+    AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_ss04_eh_collapse "If AM[polylog] contains coNP, then EH collapses to S_2-EXP•P^NP.")
+    AnnotationAssertion(:reference/zoo :_fact_ss04_eh_collapse "[SS04]")
+    AnnotationAssertion(:reference/eccc :_fact_ss04_eh_collapse "http://eccc.uni-trier.de/eccc-reports/2004/TR04-007/")
+    AnnotationAssertion(:reference/doi :_fact_ss04_eh_collapse "10.1109/ccc.2004.1313805")
 
     # [PV04] improved the collapse to AM_EXP.
-    
+    Declaration(NamedIndividual(:_fact_pv04_am_exp_collapse))
+    ClassAssertion(:AbstractEntity :_fact_pv04_am_exp_collapse)
+    AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_pv04_am_exp_collapse "If AM[polylog] contains coNP, then EH collapses to AM_EXP (improving the collapse to S_2-EXP•P^NP).")
+    AnnotationAssertion(:reference/zoo :_fact_pv04_am_exp_collapse "[PV04]")
+    AnnotationAssertion(:reference/eccc :_fact_pv04_am_exp_collapse "https://eccc.weizmann.ac.il/report/2004/053/")
 
 )

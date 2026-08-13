@@ -13,12 +13,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SE "The class of FNP search
     Declaration(NamedIndividual(:FNP))
     ClassAssertion(:Class :FNP)
     AnnotationAssertion(rdfs:comment :FNP "The class of function (or search) problems for which the corresponding decision problem is in NP.")
-    ObjectPropertyAssertion(Annotation(:reference "[IPZ01]") :isSubClassOf :SE :FNP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[IPZ01]") Annotation(:reference/doi "10.1006/jcss.2001.1774") :isSubClassOf :SE :FNP)
     # Definition of SE by a sub-exponential time bound on a non-deterministic machine.
     Declaration(NamedIndividual(:SubExp))
     ClassAssertion(:Bound :SubExp)
     AnnotationAssertion(rdfs:comment :SubExp "The class of functions f(n) such that f(n) is in O(2[power]([epsilon]n)) for every [epsilon]>0 (sub-exponential time).")
-    ObjectPropertyAssertion(Annotation(:reference "[IPZ01]") :nTime :SE :SubExp)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[IPZ01]") Annotation(:reference/doi "10.1006/jcss.2001.1774") :nTime :SE :SubExp)
     # Declaration of the problems mentioned in the text.
     # Note: These are search problems, but are formalized as :Problem individuals
     # because the ontology's :isMemberOf property has :Problem as its domain.

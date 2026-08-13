@@ -18,5 +18,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/FNL/po
     ClassAssertion(:Class <https://ontoplex.org/SharpL/poly>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/SharpL/poly> "#L/poly")
     ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/FNL/poly> :FNL)
-    ObjectPropertyAssertion(Annotation(:reference "RA00") :isSubClassOf <https://ontoplex.org/FNL/poly> <https://ontoplex.org/SharpL/poly>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[RA00]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1997/TR97-014/") Annotation(:reference/doi "10.1137/S0097539798339041") :isSubClassOf <https://ontoplex.org/FNL/poly> <https://ontoplex.org/SharpL/poly>)
 )

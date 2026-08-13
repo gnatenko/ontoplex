@@ -26,7 +26,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^#P[1
     #   General Axioms
     ############################
     ObjectPropertyAssertion(
-        Annotation(:reference "Tod89")
+        Annotation(:reference/zoo "[Tod89]")
+        Annotation(:reference/doi "10.1109/SFCS.1989.63527")
         :isSubClassOf :PH <https://ontoplex.org/P^#P[1]>
     )
 )

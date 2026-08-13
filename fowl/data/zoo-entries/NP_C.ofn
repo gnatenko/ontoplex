@@ -43,15 +43,18 @@ ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP/pol
 ############################
 AnnotationAssertion(rdfs:label :NP_C "NP Over The Complex Numbers")
 AnnotationAssertion(:comment :NP_C "An analog of NP for Turing machines over a complex number field. It is unknown whether P_C = NP_C, nor are implications known among this question, P_R versus NP_R, and P versus NP. See also VNP_k.")
-AnnotationAssertion(:reference :NP_C "BCS+97")
+AnnotationAssertion(:reference/zoo :NP_C "[BCS+97]")
+AnnotationAssertion(:reference/doi :NP_C "10.1007/978-1-4612-0701-6")
 # The following axiom reifies the implication from [CKK+95].
 # The implication is: if P/poly != NP/poly then P_C != NP_C.
 AnnotationAssertion(:comment :_implication_CKK95 "Represents the implication proven in [CKK+95]: if P/poly does not equal NP/poly then P_C does not equal NP_C.")
-AnnotationAssertion(:reference :_implication_CKK95 "CKK+95")
+AnnotationAssertion(:reference/zoo :_implication_CKK95 "[CKK+95]")
+AnnotationAssertion(:reference/doi :_implication_CKK95 "10.1145/225058.225155")
 # The following axiom reifies the implication from [BCS+97].
 # The implication is: if a certain number-theoretic conjecture holds, then P_C != NP_C.
 AnnotationAssertion(:comment :_implication_BCS97 "Represents the implication from [BCS+97]: If for every sequence {n_k} of positive integers, the function t(n_k * k!) grows faster than polylogarithmically in k, then P_C is not equal to NP_C. Here, t(n) denotes the minimum number of additions, subtractions, and multiplications needed to construct the integer n, starting from 1.")
-AnnotationAssertion(:reference :_implication_BCS97 "BCS+97")
-# The premise of the CKK+95 implication is itself a major hypothesis.
-ObjectPropertyAssertion(Annotation(:hypothesis "It is widely conjectured that P/poly is a strict subset of NP/poly.") :isNotSubClassOf <https://ontoplex.org/NP/poly> <https://ontoplex.org/P/poly>)
+AnnotationAssertion(:reference/zoo :_implication_BCS97 "[BCS+97]")
+AnnotationAssertion(:reference/doi :_implication_BCS97 "10.1007/978-1-4612-0701-6")
+# The premise of the CKK+95 implication (P/poly != NP/poly); it is open whether it holds.
+ObjectPropertyAssertion(Annotation(:hypothesis "Premise of the CKK+95 implication; it is open whether P/poly differs from NP/poly.") :isNotSubClassOf <https://ontoplex.org/NP/poly> <https://ontoplex.org/P/poly>)
 )

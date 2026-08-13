@@ -18,31 +18,30 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :APP "Roughly, the class of 
     ClassAssertion(:Class :APP)
     AnnotationAssertion(rdfs:label :APP "Amplified PP")
     AnnotationAssertion(rdfs:comment :APP "Roughly, the class of decision problems for which the following holds. For all polynomials p(n), there exist GapP functions f and g such that for all inputs x with n=|x|, If the answer is 'yes' then 1 > f(x)/g(1[power]n) > 1-2[power]-p(n). If the answer is 'no' then 0 < f(x)/g(1[power]n) < 2[power]-p(n).")
-    AnnotationAssertion(:reference :APP "Li93")
+    AnnotationAssertion(:reference/zoo :APP "[Li93]")
+    AnnotationAssertion(:reference/doi :APP "10.1305/ndjfl/1093634488")
     AnnotationAssertion(rdfs:comment :APP "The abbreviation APP is also used for Approximable in Probabilistic Polynomial Time, see AxPP.")
     # APP is contained in PP. [Li93]
-    ObjectPropertyAssertion(Annotation(:reference "Li93") :isSubClassOf :APP :PP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") Annotation(:reference/doi "10.1305/ndjfl/1093634488") :isSubClassOf :APP :PP)
     # APP is low for PP. [Li93]
     # This is formalised as PP[power]APP = PP.
-    ObjectPropertyAssertion(Annotation(:reference "Li93") :isEqualTo <https://ontoplex.org/PP^APP> :PP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") Annotation(:reference/doi "10.1305/ndjfl/1093634488") :isEqualTo <https://ontoplex.org/PP^APP> :PP)
     # APP is closed under complement. [Li93]
-    ObjectPropertyAssertion(Annotation(:reference "Li93") :isClassOfComplementsFor :APP :APP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") Annotation(:reference/doi "10.1305/ndjfl/1093634488") :isClassOfComplementsFor :APP :APP)
     # APP is closed under intersection. [Li93]
-    ObjectPropertyAssertion(
-        Annotation(:reference "Li93")
-        Annotation(rdfs:comment "This axiom expresses that APP is closed under intersection. As there is no direct way to state this in OWL, it is encoded as a TPTP annotation on a tautological axiom.")
-        
-        :isSubClassOf :APP :APP
-    )
+    Declaration(NamedIndividual(:_fact_app_closed_under_intersection))
+    ClassAssertion(:AbstractEntity :_fact_app_closed_under_intersection)
+    AnnotationAssertion(rdfs:comment :_fact_app_closed_under_intersection "APP is closed under intersection.")
+    AnnotationAssertion(:reference/zoo :_fact_app_closed_under_intersection "[Li93]")
+    AnnotationAssertion(:reference/doi :_fact_app_closed_under_intersection "10.1305/ndjfl/1093634488")
     # APP is closed under union. [Li93]
-    ObjectPropertyAssertion(
-        Annotation(:reference "Li93")
-        Annotation(rdfs:comment "This axiom expresses that APP is closed under union. As there is no direct way to state this in OWL, it is encoded as a TPTP annotation on a tautological axiom.")
-        
-        :isSubClassOf :APP :APP
-    )
+    Declaration(NamedIndividual(:_fact_app_closed_under_union))
+    ClassAssertion(:AbstractEntity :_fact_app_closed_under_union)
+    AnnotationAssertion(rdfs:comment :_fact_app_closed_under_union "APP is closed under union.")
+    AnnotationAssertion(:reference/zoo :_fact_app_closed_under_union "[Li93]")
+    AnnotationAssertion(:reference/doi :_fact_app_closed_under_union "10.1305/ndjfl/1093634488")
     # APP contains AWPP. [Fen02]
-    ObjectPropertyAssertion(Annotation(:reference "Fen02") :isSubClassOf :AWPP :APP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Fen02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-036/") Annotation(:reference/doi "10.1007/s00224-002-1089-8") :isSubClassOf :AWPP :APP)
     ############################
     #   Other Individuals
     ############################

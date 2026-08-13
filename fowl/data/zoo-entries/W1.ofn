@@ -15,7 +15,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :W-1 "W[1]: Weighted Analogu
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :W-1 "The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to the following:\\n\\n'''Weighted 3SAT:''' Given a 3SAT formula, does it have a satisfying assignment of Hamming weight k?\\n\\nA fixed-parameter reduction is a Turing reduction that takes time at most f(k)p(|x|), where f is an arbitrary function and p is a polynomial.  Also, if the input is (x,k), then all Weighted 3SAT instances the algorithm queries about must have the form  where k' is at most k.\\n\\nContains FPT.\\n\\nDefined in [DF99], where the following is also shown:\\n\\nIf FPT = W[1] then NP is contained in DTIME(2^o(n)).\\n\\nW[1] can be generalized to W[t].")
 ClassAssertion(:Class :W-1)
 AnnotationAssertion(rdfs:comment :W-1 "Weighted Analogue of NP. The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to Weighted 3SAT.")
-AnnotationAssertion(:reference :W-1 "DF99")
+AnnotationAssertion(:reference/zoo :W-1 "[DF99]")
+AnnotationAssertion(:reference/doi :W-1 "10.1007/978-1-4612-0515-9")
 Declaration(NamedIndividual(:W-t))
 ClassAssertion(:Class :W-t)
 AnnotationAssertion(rdfs:comment :W-t "The t-th level of the W hierarchy, a generalization of W[1].")
@@ -53,10 +54,10 @@ ObjectPropertyAssertion(:isOnLevel :W-t :_w_t)
 # Class and Problem Relations
 # W[1] is the class of problems fixed-parameter reducible to Weighted 3SAT.
 # We model this by stating that Weighted 3SAT is complete for W[1] under these reductions.
-ObjectPropertyAssertion(Annotation(:reference "DF99") :isHardFor_wrtFPReductions :Weighted-3SAT :W-1)
-ObjectPropertyAssertion(Annotation(:reference "DF99") :isMemberOf :Weighted-3SAT :W-1)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isHardFor_wrtFPReductions :Weighted-3SAT :W-1)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isMemberOf :Weighted-3SAT :W-1)
 # FPT is contained in W[1].
-ObjectPropertyAssertion(Annotation(:reference "DF99") :isSubClassOf :FPT :W-1)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isSubClassOf :FPT :W-1)
 # Definition of DTIME(2[power]o(n))
 ObjectPropertyAssertion(:dTime :DTIME_2_pow_o_n :2_pow_o_n)
 # Hypothetical statement: If FPT = W[1] then NP is contained in DTIME(2[power]o(n)).

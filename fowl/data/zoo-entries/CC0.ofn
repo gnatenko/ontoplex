@@ -16,12 +16,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC0 "The set of problems so
     # Individual: AC[power]0
     ClassAssertion(:Class <https://ontoplex.org/AC^0>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
-    AnnotationAssertion(Annotation(:reference "Has87") rdfs:comment <https://ontoplex.org/AC^0> "In contrast to CC[power]0, AC[power]0 requires size 2[power]Omega(n[power](1/(d-1))) for depth-d circuits to compute arbitrary symmetric functions.")
+    AnnotationAssertion(Annotation(:reference/zoo "[Has87]") rdfs:comment <https://ontoplex.org/AC^0> "In contrast to CC[power]0, AC[power]0 requires size 2[power]Omega(n[power](1/(d-1))) for depth-d circuits to compute arbitrary symmetric functions. (The source text writes '2^O(n^(1/(d-1)))'; Omega is used here as the mathematically standard reading of the result.)")
     # Individual: AC[power]0[m]
     Declaration(NamedIndividual(:AC0m))
     ClassAssertion(:Class :AC0m)
     AnnotationAssertion(rdfs:label :AC0m "AC[power]0[m]")
-    AnnotationAssertion(Annotation(:reference "Raz87") Annotation(:reference "Smo87") rdfs:comment :AC0m "For prime power m, AC[power]0[m] requires size 2[power]Omega(n[power](1/(2d))) for depth d to compute arbitrary symmetric functions.")
+    AnnotationAssertion(Annotation(:reference/zoo "[Raz87]") Annotation(:reference/zoo "[Smo87]") Annotation(:reference/doi "10.1145/28395.28404") rdfs:comment :AC0m "For prime power m, AC[power]0[m] requires size 2[power]Omega(n[power](1/(2d))) for depth d to compute arbitrary symmetric functions. (The source text writes '2^O(n^(1/(2d)))'; Omega is used here as the mathematically standard reading of the result.)")
     # Individual: SymmetricFunction
     Declaration(NamedIndividual(:SymmetricFunction))
     ClassAssertion(:Problem :SymmetricFunction)
@@ -32,5 +32,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC0 "The set of problems so
     ############################
     # Axiom: Any symmetric function can be computed by depth-3 CC[power]0 circuits.
     # This is modelled as the problem :SymmetricFunction being a member of the class :CC0, with details in the annotation.
-    ObjectPropertyAssertion(Annotation(:reference "CW22") Annotation(rdfs:comment "It was shown that any symmetric function can be computed by depth-3 CC[power]0 circuits with size 2[power]O(n*a) for any constant a. Such a circuit uses a modulus m with size at most (1/a)[power](2/a).") :isMemberOf :SymmetricFunction :CC0)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[CW22]") Annotation(:reference/arxiv "2107.04706") Annotation(rdfs:comment "It was shown that any symmetric function can be computed by depth-3 CC[power]0 circuits with size 2[power]O(n*a) for any constant a. Such a circuit uses a modulus m with size at most (1/a)[power](2/a).") :isMemberOf :SymmetricFunction :CC0)
 )

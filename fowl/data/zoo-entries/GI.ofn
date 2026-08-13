@@ -74,7 +74,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :GI "Can be defined as the c
     # Facts about GI (the problem)
     ############################
     # See [KST93] for much more information about GI.
-    ClassAssertion(Annotation(:reference "[KST93]")
+    ClassAssertion(Annotation(:reference/zoo "[KST93]")
+    Annotation(:reference/doi "10.24894/sprengglossarium_k04353")
         :Problem :GI)
     # The Graph Isomorphism problem itself ... is contained in NP
     ObjectPropertyAssertion(:isMemberOf :GI :NP)
@@ -92,34 +93,45 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :GI "Can be defined as the c
     ############################
     # While many of these are GI for a restricted class of graphs, some surprising GI-complete problems are:
     # isomorphism of finite automata is GI-complete.
-    ObjectPropertyAssertion(Annotation(:reference "[ZKT85]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
+    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
         :isReducibleTo_inPolyTime :FiniteAutomataIsomorphism :GI)
-    ObjectPropertyAssertion(Annotation(:reference "[ZKT85]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
+    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
         :isReducibleTo_inPolyTime :GI :FiniteAutomataIsomorphism)
     # isomorphism of commutative class 3 nilpotent semigroups is GI-complete.
-    ObjectPropertyAssertion(Annotation(:reference "[ZKT85]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
+    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
         :isReducibleTo_inPolyTime :CommutativeClass3NilpotentSemigroupIsomorphism :GI)
-    ObjectPropertyAssertion(Annotation(:reference "[ZKT85]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
+    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
         :isReducibleTo_inPolyTime :GI :CommutativeClass3NilpotentSemigroupIsomorphism)
     
     # isomorphism of algebras over a field whose radical squares to zero and whose radical quotient is abelian is GI-complete.
-    ObjectPropertyAssertion(Annotation(:reference "[Gri83]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri83]")
+    Annotation(:reference/doi "10.1007/BF01084390")
         :isReducibleTo_inPolyTime :SpecificAlgebraIsomorphism :GI)
-    ObjectPropertyAssertion(Annotation(:reference "[Gri83]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri83]")
+    Annotation(:reference/doi "10.1007/BF01084390")
         :isReducibleTo_inPolyTime :GI :SpecificAlgebraIsomorphism)
     # isomorphism of context-free grammars is GI-complete.
-    ObjectPropertyAssertion(Annotation(:reference "[ZKT85]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
+    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
         :isReducibleTo_inPolyTime :ContextFreeGrammarIsomorphism :GI)
-    ObjectPropertyAssertion(Annotation(:reference "[ZKT85]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
+    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
         :isReducibleTo_inPolyTime :GI :ContextFreeGrammarIsomorphism)
     # Conjugacy of semisimple Lie algebras given by matrices is also GI-hard.
-    ObjectPropertyAssertion(Annotation(:reference "[Gro12]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Gro12]")
+    Annotation(:reference/eccc "http://eccc.weizmann.ac.il/report/2011/168/")
+    Annotation(:reference/doi "10.1109/CCC.2012.34")
         :isReducibleTo_inPolyTime :GI :SemisimpleLieAlgebraConjugacy)
     # and is even GI-complete assuming one can compute relevant eigenvalues.
-    ObjectPropertyAssertion(Annotation(:hypothesis "true")
-        :isReducibleTo_inPolyTime :SemisimpleLieAlgebraConjugacy :GI)
-    ObjectPropertyAssertion(Annotation(:comment "The problem is GI-complete under the assumption that one can compute relevant eigenvalues.")
-        :isReducibleTo_inPolyTime :SemisimpleLieAlgebraConjugacy :GI)
-    ObjectPropertyAssertion(Annotation(:reference "[Gro12]")
+    ObjectPropertyAssertion(
+        Annotation(:hypothesis "true")
+        Annotation(rdfs:comment "GI-completeness holds under the assumption that one can compute relevant eigenvalues.")
+        Annotation(:reference/zoo "[Gro12]")
+        Annotation(:reference/eccc "http://eccc.weizmann.ac.il/report/2011/168/")
+        Annotation(:reference/doi "10.1109/CCC.2012.34")
         :isReducibleTo_inPolyTime :SemisimpleLieAlgebraConjugacy :GI)
 )

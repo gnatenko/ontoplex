@@ -58,7 +58,8 @@ ClassAssertion(:Oracle :_ModmP_complete)
 ############################
 # Definition of ModPH: The Modular Counting Hierarchy.
 # It is defined as the smallest class C such that NP[power]C, coNP[power]C, and Mod_kP[power]C are included in C for each k. [GKR+95]
-AnnotationAssertion(:reference :ModPH "GKR+95")
+AnnotationAssertion(:reference/zoo :ModPH "[GKR+95]")
+AnnotationAssertion(:reference/doi :ModPH "10.1006/jcss.1995.1036")
 AnnotationAssertion(rdfs:comment :ModPH "The modular counting hierarchy. Defined as the closure of P under the ∃, ∀, and Mod_k operators. Equivalently, it's the smallest class C such that NP[power]C, coNP[power]C, and Mod_kP[power]C are all subclasses of C for all k. The 'smallest' property is a second-order concept not fully expressible in OWL.")
 # We formalize that ModPH satisfies the closure property.
 # First, a generic complete problem for ModPH is needed to serve as an oracle.
@@ -91,7 +92,8 @@ ObjectPropertyAssertion(:hasBase :MPRelModPH :MP)
 ObjectPropertyAssertion(:hasPower :MPRelModPH :_ModPH_complete)
 ObjectPropertyAssertion(:isEqualTo :MPRelModPH :MP)
 # ModPH_m is a restriction of ModPH for a fixed modulus m. [Buss17]
-AnnotationAssertion(:reference :ModPHm "Buss17")
+AnnotationAssertion(:reference/zoo :ModPHm "[Buss17]")
+AnnotationAssertion(:reference/doi :ModPHm "10.1007/s00153-017-0560-9")
 AnnotationAssertion(rdfs:comment :ModPHm "Represents the class ModPH_m for a fixed integer m. It is the restriction of ModPH that only allows the Mod_k operator for k=m.")
 # Toda’s theorem [Tod89] implies that for prime m, ModPH_m = BP·Mod_mP.
 # First, define the components of BP·Mod_mP, which is BPP[power]ModmP.
@@ -102,7 +104,8 @@ ObjectPropertyAssertion(:hasBase :BP_dot_ModmP :BPP)
 ObjectPropertyAssertion(:hasPower :BP_dot_ModmP :_ModmP_complete)
 # Now, state the equality.
 ObjectPropertyAssertion(
-    Annotation(:reference "Tod89")
+    Annotation(:reference/zoo "[Tod89]")
+    Annotation(:reference/doi "10.1109/SFCS.1989.63527")
     Annotation(rdfs:comment "This equality, ModPH_m = BP·Mod_mP, holds for prime m, as an implication of Toda's theorem.")
     :isEqualTo :ModPHm :BP_dot_ModmP
 )

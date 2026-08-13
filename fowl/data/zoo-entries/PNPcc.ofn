@@ -27,12 +27,14 @@ ClassAssertion(:Class <https://ontoplex.org/UPostBPP^cc>)
 ############################
 # P[power]NPcc is not contained in PP[power]cc [BVW07].
 ObjectPropertyAssertion(
-    Annotation(:reference "BVW07")
+    Annotation(:reference/zoo "[BVW07]")
+    Annotation(:reference/doi "10.1109/ccc.2007.18")
     :isNotSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/PP^cc>
 )
 # P[power]NPcc does not contain BPP[power]cc if partial functions are allowed [PPS14].
 ObjectPropertyAssertion(
-    Annotation(:reference "PPS14")
+    Annotation(:reference/zoo "[PPS14]")
+    Annotation(:reference/doi "10.1109/CCC.2014.37")
     Annotation(:comment "This relation holds under the condition that partial functions are allowed.")
     
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^NPcc>

@@ -8,7 +8,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_R "An analog of P for Tur
     ClassAssertion(:Class :P_R)
     
     
-    AnnotationAssertion(:reference :P_R "[BCS+97]")
+    AnnotationAssertion(:reference/zoo :P_R "[BCS+97]")
+    AnnotationAssertion(:reference/doi :P_R "10.1007/978-1-4612-0701-6")
     AnnotationAssertion(rdfs:label :P_R "Polynomial-Time Over The Reals")
     AnnotationAssertion(rdfs:comment :P_R "An analog of P for Turing machines over a real number field.")
     AnnotationAssertion(rdfs:comment :P_R "See also: P_C, NP_C, NP_R, VP_k.")
@@ -16,6 +17,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_R "An analog of P for Tur
     AnnotationAssertion(rdfs:seeAlso :P_R :NP_C)
     AnnotationAssertion(rdfs:seeAlso :P_R :NP_R)
     AnnotationAssertion(rdfs:seeAlso :P_R :VP_k)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[BCS+97]") Annotation(:reference/doi "10.1007/978-1-4612-0701-6") :isAnalogOf :P_R :P)
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
     Declaration(NamedIndividual(:P_C))

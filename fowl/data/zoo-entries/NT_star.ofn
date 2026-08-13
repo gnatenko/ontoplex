@@ -8,7 +8,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(<https://ontoplex.org/NT_*>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NT_*> "NT*: Near-Testable With Forest Ordering")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NT_*> "Defined like NT, but with a more general ordering on inputs.  A problem L is in NT* if, first, there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest.  The size of the lineage of each x must also be bounded by 2^poly(|x|).  Second, if L(x) is the Boolean answer to L on input x, then L(x)+L(pred(x)) is computable in polynomial time; or if pred(x) does not exist, L(x) is computable in polynomial time.\n\nDefined in [GHJ+91].\n\nContains NT and is contained in ⊕P.  The inclusions are either both strict or both equalities (whence ⊕P = P as well).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NT_*> "Defined like NT, but with a more general ordering on inputs.  A problem L is in NT* if, first, there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest.  The size of the lineage of each x must also be bounded by 2^poly(|x|).  Second, if L(x) is the Boolean answer to L on input x, then L(x)+L(pred(x)) is computable in polynomial time; or if pred(x) does not exist, L(x) is computable in polynomial time.\\n\\nDefined in [GHJ+91].\\n\\nContains NT and is contained in ⊕P.  The inclusions are either both strict or both equalities (whence ⊕P = P as well).")
 Declaration(NamedIndividual(:NT))
 Declaration(NamedIndividual(:ParityP))
 ############################
@@ -22,18 +22,21 @@ ClassAssertion(:Class :ParityP)
 ############################
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NT_*> "NT*")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/NT_*> "Near-testable with a more general (forest) ordering on inputs, in the style of NT. A problem L is in NT* if there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest, the size of the lineage of each x is bounded by 2[power]poly(|x|), and L(x)+L(pred(x)) is computable in polynomial time (or L(x) is, when pred(x) does not exist). Defined in [GHJ+91]. Contains NT and is contained in ⊕P; the inclusions are either both strict or both equalities (whence ⊕P = P as well).")
-AnnotationAssertion(:reference <https://ontoplex.org/NT_*> "[GHJ+91]")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/NT_*> "[GHJ+91]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/NT_*> "10.1137/0220033")
 ############################
 #   Object Property Assertions
 ############################
 # Contains NT [GHJ+91] (also asserted in NT.ofn).
 ObjectPropertyAssertion(
-    Annotation(:reference "[GHJ+91]")
+    Annotation(:reference/zoo "[GHJ+91]")
+    Annotation(:reference/doi "10.1137/0220033")
     :isSubClassOf :NT <https://ontoplex.org/NT_*>
 )
 # Contained in ⊕P [GHJ+91] (also asserted in NT.ofn).
 ObjectPropertyAssertion(
-    Annotation(:reference "[GHJ+91]")
+    Annotation(:reference/zoo "[GHJ+91]")
+    Annotation(:reference/doi "10.1137/0220033")
     :isSubClassOf <https://ontoplex.org/NT_*> :ParityP
 )
 )

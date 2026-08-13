@@ -26,24 +26,28 @@ ClassAssertion(:Class :BQP)
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC^0/cat> "QNC[power]0/🐱")
-AnnotationAssertion(:reference <https://ontoplex.org/QNC^0/cat> "WKST19")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/QNC^0/cat> "[WKST19]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/QNC^0/cat> "10.1145/3313276.3316404")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/QNC^0/cat> "Quantum NC[power]0 with a cat state as advice. Constant-depth quantum circuits without fanout gates, with an additional cat state as 'advice': cat = (|0[power]n> + |1[power]n>) / sqrt(2). Defined in [WKST19].")
 ############################
 #   Object Property Assertions
 ############################
 # Contains QNC[power]0.
 ObjectPropertyAssertion(
-  Annotation(:reference "WKST19")
+  Annotation(:reference/zoo "[WKST19]")
+  Annotation(:reference/doi "10.1145/3313276.3316404")
   :isSubClassOf <https://ontoplex.org/QNC^0> <https://ontoplex.org/QNC^0/cat>
 )
 # Contained in QNC[power]0/qpoly (this containment is also asserted in QNC0qpoly.ofn).
 ObjectPropertyAssertion(
-  Annotation(:reference "WKST19")
+  Annotation(:reference/zoo "[WKST19]")
+  Annotation(:reference/doi "10.1145/3313276.3316404")
   :isSubClassOf <https://ontoplex.org/QNC^0/cat> <https://ontoplex.org/QNC^0/qpoly>
 )
 # Contained in BQP.
 ObjectPropertyAssertion(
-  Annotation(:reference "WKST19")
+  Annotation(:reference/zoo "[WKST19]")
+  Annotation(:reference/doi "10.1145/3313276.3316404")
   :isSubClassOf <https://ontoplex.org/QNC^0/cat> :BQP
 )
 )

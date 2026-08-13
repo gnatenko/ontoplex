@@ -27,24 +27,35 @@ ClassAssertion(:Class :DET)
 AnnotationAssertion(:comment :DET "The decision class corresponding to GapL.")
 ClassAssertion(:Problem :Determinant)
 AnnotationAssertion(:comment :Determinant "The problem of computing the determinant of a matrix.")
+# The text says GapL "has the same relation to L as GapP does to P", and therefore to #L as GapP to #P.
+# The entry encodes the relations relative to NL/NP (the counting-class reading: #L and #P are the counting versions of NL and NP, so GapL relates to NL like GapP to NP). This substitutes the classes literally named in the text.
 ObjectPropertyAssertion(
+    Annotation(rdfs:comment "GapL has the same relation to NL as GapP does to NP; the text phrases this relative to L and P, and the relation to #L/#P is captured by the shared tptp definition fof(gapl_definition, ...) in fowl/axioms.ofn (GapL = difference of two sharpL functions).")
     :isGapVersionOf :GapL :NL
 )
 ObjectPropertyAssertion(
     :isGapVersionOf :GapP :NP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Vin91")
-    Annotation(:reference "Dam91")
-    Annotation(:reference "Tod91")
-    Annotation(:reference "MV97")
+    Annotation(:reference/zoo "[Vin91]")
+    Annotation(:reference/doi "10.1109/SCT.1991.160269")
+    Annotation(:reference/zoo "[Dam91]")
+    Annotation(:reference/doi "10.7146/mag.v4i4.66228")
+    Annotation(:reference/zoo "[Tod91]")
+    Annotation(:reference/doi "10.1017/9781107477063.002")
+    Annotation(:reference/zoo "[MV97]")
+    Annotation(:reference/doi "10.4086/cjtcs.1997.005")
     :isMemberOf :Determinant :GapL
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Vin91")
-    Annotation(:reference "Dam91")
-    Annotation(:reference "Tod91")
-    Annotation(:reference "MV97")
+    Annotation(:reference/zoo "[Vin91]")
+    Annotation(:reference/doi "10.1109/SCT.1991.160269")
+    Annotation(:reference/zoo "[Dam91]")
+    Annotation(:reference/doi "10.7146/mag.v4i4.66228")
+    Annotation(:reference/zoo "[Tod91]")
+    Annotation(:reference/doi "10.1017/9781107477063.002")
+    Annotation(:reference/zoo "[MV97]")
+    Annotation(:reference/doi "10.4086/cjtcs.1997.005")
     Annotation(:comment "The [MV97] reference provides a new, self-contained proof.")
     :isHardFor_wrtLogSpaceReductions :Determinant :GapL
 )

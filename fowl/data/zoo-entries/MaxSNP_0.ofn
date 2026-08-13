@@ -22,8 +22,9 @@ AnnotationAssertion(
     rdfs:comment :MaxSNP_0 "The class of function problems expressible as \"find a relation such that the set of k-tuples for which a given SNP predicate holds has maximum cardinality.\""
 )
 AnnotationAssertion(
-    :reference :MaxSNP_0 "[PY88]"
+    :reference/zoo :MaxSNP_0 "[PY88]"
 )
+AnnotationAssertion(:reference/doi :MaxSNP_0 "10.1016/0022-0000(91)90023-X")
 # Individual: :MaxSNP (:MaxSNP)
 ClassAssertion(:Class :MaxSNP)
 AnnotationAssertion(rdfs:label :MaxSNP "MaxSNP")
@@ -41,7 +42,8 @@ AnnotationAssertion(
 ############################
 # Max-Cut is a member of MaxSNP_0
 ObjectPropertyAssertion(
-    Annotation(:reference "[Pap94]")
+    Annotation(:reference/zoo "[Pap94]")
+    Annotation(:reference/doi "10.1093/gmo/9781561592630.article.j661000")
     Annotation(rdfs:comment "The example of Max-Cut is from [Pap94].")
     :isMemberOf :Max-Cut :MaxSNP_0
 )

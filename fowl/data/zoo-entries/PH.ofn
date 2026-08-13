@@ -98,7 +98,7 @@ ClassAssertion(:AbstractEntity :_cpo07_implication)
 #   Facts
 ############################
 # PH Definition
-ObjectPropertyAssertion(Annotation(:reference "Sto76") :isUnionOf :PH :_ph)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sto76]") Annotation(:reference/doi "10.1007/springerreference_5974") :isUnionOf :PH :_ph)
 # Hierarchy Structure
 ObjectPropertyAssertion(:isLevelOf :_ph_level_0 :_ph)
 ObjectPropertyAssertion(:isLevelOf :_ph_level_k :_ph)
@@ -134,12 +134,12 @@ ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Pi_k^p> <https://ontopl
 # Pi_k[power]p is the complement of Sigma_k[power]p
 ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/Pi_k^p> <https://ontoplex.org/Sigma_k^p>)
 # PH Containments
-ObjectPropertyAssertion(Annotation(:reference "Tod89") :isSubClassOf :PH <https://ontoplex.org/P^PP>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Tod89]") Annotation(:reference/doi "10.1109/SFCS.1989.63527") :isSubClassOf :PH <https://ontoplex.org/P^PP>)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PP> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PP> :MAJSAT)
 ObjectPropertyAssertion(:isHardFor :MAJSAT :PP)
 ObjectPropertyAssertion(:isMemberOf :MAJSAT :PP)
-ObjectPropertyAssertion(Annotation(:reference "Lau83") :isSubClassOf :BPP :PH)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Lau83]") Annotation(:reference/doi "10.1016/0020-0190(83)90044-3") :isSubClassOf :BPP :PH)
 # Relativized Results
 # Oracle Separations
 ObjectPropertyAssertion(:isSeparableByOracleFrom <https://ontoplex.org/Sigma_k_plus_1^p> <https://ontoplex.org/Sigma_k^p>)
@@ -149,14 +149,16 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^SAT_1> :SAT)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^SAT_2> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^SAT_2> :SAT)
 # Alternative Characterizations of PH
-ObjectPropertyAssertion(Annotation(:reference "Imm89") :isEqualTo :PH :CRAM_EXP_CONSTTIME)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Imm89]") Annotation(:reference/doi "10.1137/0218043") :isEqualTo :PH :CRAM_EXP_CONSTTIME)
 ObjectPropertyAssertion(Annotation(rdfs:comment "Since NP is the class of query expressible in second-order existantial logic, PH can also be defined as the query expressible in second-order logic.") :isEqualTo :PH :SO)
 # Related Characterizations
 ObjectPropertyAssertion(:isEqualTo :NP :SO_E)
 # Meta-information and References
 AnnotationAssertion(
-    Annotation(:reference "Sch02a")
-    Annotation(:reference "Sch02b")
+    Annotation(:reference/zoo "[Sch02a]")
+    Annotation(:reference/doi "10.1007/1-84628-477-5_10")
+    Annotation(:reference/zoo "[Sch02b]")
+    Annotation(:reference/doi "10.1007/1-84628-477-5_10")
     rdfs:comment :_ph "A compendium of problems complete for different classes of the Polynomial Hierarchy."
 )
 )

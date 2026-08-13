@@ -9,7 +9,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :PCP "PCP(r(n),q(n)): Probab
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :PCP "The class of decision problems such that a \"yes\" answer can be verified by a probabilistically checkable proof, as follows.\\n\\nThe verifier is a polynomial-time Turing machine with access to O(r(n)) uniformly random bits.  It has random access to a proof (which might be exponentially long), but can query only O(q(n)) bits of the proof.\\n\\nThen we require the following:\\n\\nIf the answer is \"yes,\" there exists a proof such that the verifier accepts with certainty.\\nIf the answer is \"no,\" then for all proofs the verifier rejects with probability at least 1/2 (over the choice of the O(r(n)) random bits).\\n\\nDefined in [AS98].\\n\\nBy definition NP = PCP(0,poly(n)).\\n\\nMIP = PCP(poly(n),poly(n)).\\n\\nPCP(r(n),q(n)) is contained in NTIME(2^O(r(n))q(n) + poly(n)).\\n\\nNP = PCP(log n, log n) [AS98].\\n\\nIn fact, NP = PCP(log n, 1) [ALM+98]!\\n\\nOn the other hand, if NP is contained in PCP(o(log n), o(log n)), then P = NP [FGL+91].\\n\\nAlso, even though there exists an oracle relative to which NP = EXP [Hel84], if we could show there exists an oracle relative to which PCP(log n, 1) = EXP, then we'd have proved P not equal to NP [For94].\\n\\nAnother weird oracle fact: since NP does not equal NEXP [SFM78], PCP(log n, log n) does not equal PCP(poly(n), poly(n)).  However, there exist oracles relative to which the latter inequality is false [HCC+92].")
 ClassAssertion(:Class :PCP)
 AnnotationAssertion(rdfs:comment :PCP "The class of decision problems such that a \"yes\" answer can be verified by a probabilistically checkable proof, as follows. The verifier is a polynomial-time Turing machine with access to O(r(n)) uniformly random bits. It has random access to a proof (which might be exponentially long), but can query only O(q(n)) bits of the proof. Then we require the following: If the answer is \"yes,\" there exists a proof such that the verifier accepts with certainty. If the answer is \"no,\" then for all proofs the verifier rejects with probability at least 1/2 (over the choice of the O(r(n)) random bits).")
-AnnotationAssertion(:reference :PCP "AS98")
+AnnotationAssertion(:reference/zoo :PCP "[AS98]")
+AnnotationAssertion(:reference/doi :PCP "10.1145/273865.273901")
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
 Declaration(NamedIndividual(:NP))
@@ -46,21 +47,26 @@ Declaration(NamedIndividual(:_HCC92_oracle_existence))
 ClassAssertion(:AbstractEntity :_HCC92_oracle_existence)
 # Class Equalities
 ObjectPropertyAssertion(
-    Annotation(:reference "AS98")
+    Annotation(:reference/zoo "[AS98]")
+    Annotation(:reference/doi "10.1145/273865.273901")
     :isEqualTo :NP :PCP_0_poly
 )
 ObjectPropertyAssertion(:isEqualTo :MIP :PCP_poly_poly)
 ObjectPropertyAssertion(
-    Annotation(:reference "AS98")
+    Annotation(:reference/zoo "[AS98]")
+    Annotation(:reference/doi "10.1145/273865.273901")
     :isEqualTo :NP :PCP_log_log
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "ALM+98")
+    Annotation(:reference/zoo "[ALM+98]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-008/")
+    Annotation(:reference/doi "10.1145/278298.278306")
     :isEqualTo :NP :PCP_log_1
 )
 # Class Containment
 ObjectPropertyAssertion(
-    Annotation(:reference "SFM78")
+    Annotation(:reference/zoo "[SFM78]")
+    Annotation(:reference/doi "10.1145/322047.322061")
     Annotation(rdfs:comment "By the Nondeterministic Time Hierarchy Theorem, NP is a strict subset of NEXP.")
     :isStrictSubClassOf :NP :NEXP
 )
@@ -69,6 +75,7 @@ AnnotationAssertion(rdfs:comment :_PCP_containment_fact "Represents the fact tha
 AnnotationAssertion(:reference :_Hel84_oracle_existence "Hel84")
 AnnotationAssertion(rdfs:comment :_Hel84_oracle_existence "Represents the fact that there exists an oracle A such that NP[power]A = EXP[power]A. The fowl_relativize(C,O) function term represents the class C relativized to oracle O.")
 AnnotationAssertion(rdfs:comment :_PCP_inequality "Represents the fact that PCP(log n, log n) is not equal to PCP(poly(n), poly(n)). This is a consequence of NP != NEXP [SFM78], combined with the facts NP=PCP(log,log) [AS98] and NEXP=MIP=PCP(poly,poly).")
-AnnotationAssertion(:reference :_HCC92_oracle_existence "HCC+92")
+AnnotationAssertion(:reference/zoo :_HCC92_oracle_existence "[HCC+92]")
+AnnotationAssertion(:reference/doi :_HCC92_oracle_existence "10.1142/9789812794499_0040")
 AnnotationAssertion(rdfs:comment :_HCC92_oracle_existence "Represents the fact that there exists an oracle C relative to which PCP(log n, log n)[power]C = PCP(poly(n), poly(n))[power]C, collapsing the two classes. The fowl_relativize(C,O) function term represents the class C relativized to oracle O.")
 )

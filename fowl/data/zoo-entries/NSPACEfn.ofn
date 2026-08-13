@@ -50,13 +50,13 @@ ObjectPropertyAssertion(:dSpace :DSPACE_f_squared :f_squared)
 ObjectPropertyAssertion(:revSpace :RevSPACE_f_squared :f_squared)
 ObjectPropertyAssertion(:isSquareOf :f_squared :f)
 # NSPACE(f(n)) is contained in DSPACE(f(n)[power]2) [Sav70]
-ObjectPropertyAssertion(Annotation(:reference "[Sav70]") :isSubClassOf :NSPACE_f :DSPACE_f_squared)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sav70]") Annotation(:reference/doi "10.1016/s0022-0000(70)80006-x") :isSubClassOf :NSPACE_f :DSPACE_f_squared)
 # NSPACE(f(n)) is contained in RevSPACE(f(n)[power]2) [CP95]
-ObjectPropertyAssertion(Annotation(:reference "[CP95]") :isSubClassOf :NSPACE_f :RevSPACE_f_squared)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CP95]") Annotation(:reference/doi "10.1016/0304-3975(95)80017-4") :isSubClassOf :NSPACE_f :RevSPACE_f_squared)
 AnnotationAssertion(:comment :RevSPACE_f_squared "The class of problems decidable by a reversible Turing machine in space f(n)[power]2.")
 # NSPACE(n[power]k) is strictly contained in NSPACE(n[power]k+epsilon) for epsilon>0 [Iba72]
 ObjectPropertyAssertion(:nSpace :NSPACE_n_k :n_k)
 ObjectPropertyAssertion(:nSpace :NSPACE_n_k_plus_eps :n_k_plus_eps)
 ObjectPropertyAssertion(:is_o_of :n_k :n_k_plus_eps)
-ObjectPropertyAssertion(Annotation(:reference "[Iba72]") Annotation(:comment "This is an instance of the Nondeterministic Space Hierarchy Theorem. The full theorem is stronger, but more technical to state.") :isStrictSubClassOf :NSPACE_n_k :NSPACE_n_k_plus_eps)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Iba72]") Annotation(:reference/doi "10.1145/321724.321727") Annotation(:comment "This is an instance of the Nondeterministic Space Hierarchy Theorem. The full theorem is stronger, but more technical to state.") :isStrictSubClassOf :NSPACE_n_k :NSPACE_n_k_plus_eps)
 )

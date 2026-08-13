@@ -23,11 +23,14 @@ Ontology(
     ############################
     #   Named Individuals
     ############################
+    Declaration(NamedIndividual(<https://ontoplex.org/CSIZE(f(n))>))
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/CSIZE(f(n))> "CSIZE(f(n)): Circuit Size f(n)")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CSIZE(f(n))> "The class of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)).\\n\\nSo for example, CSIZE(poly(n)) (the union of CSIZE(n^k) over all k) equals P/poly.\\n\\nDefined in [SM02] among other places.")
     Declaration(NamedIndividual(<https://ontoplex.org/CSIZE(poly)>))
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/CSIZE(poly)> "The union of CSIZE(n^k) over all k.")
     ClassAssertion(:Class <https://ontoplex.org/CSIZE(poly)>)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/CSIZE(poly)> "CSIZE(f(n)): Circuit Size f(n)")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CSIZE(poly)> "The class of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)).\\n\\nSo for example, CSIZE(poly(n)) (the union of CSIZE(n^k) over all k) equals P/poly.\\n\\nDefined in [SM02] among other places.")
+    ClassAssertion(:Class <https://ontoplex.org/CSIZE(f(n))>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/CSIZE(f(n))> "The CSIZE(f(n)) family: decision problems solvable by a nonuniform family of Boolean circuits of size O(f(n)). CSIZE(poly) is its polynomial-size instantiation.")
     Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
     ClassAssertion(:Class <https://ontoplex.org/P/poly>)
     Declaration(NamedIndividual(:Poly))
@@ -39,12 +42,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CSIZE(
     # This is derived from the general definition of CSIZE(f(n)) and the specific example given.
     # The reference [SM02] is stated at the end of the paragraph containing this definition.
     ObjectPropertyAssertion(
-        Annotation(:reference "SM02")
+        Annotation(:reference/zoo "[SM02]")
+        Annotation(:reference/doi "10.1145/602220.602223")
         :cSize <https://ontoplex.org/CSIZE(poly)> :Poly
     )
     # This axiom formalises the statement "CSIZE(poly(n)) ... equals P/poly".
     ObjectPropertyAssertion(
-        Annotation(:reference "SM02")
+        Annotation(:reference/zoo "[SM02]")
+        Annotation(:reference/doi "10.1145/602220.602223")
         :isEqualTo <https://ontoplex.org/CSIZE(poly)> <https://ontoplex.org/P/poly>
     )
 )

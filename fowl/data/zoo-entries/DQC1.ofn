@@ -28,17 +28,18 @@ AnnotationAssertion(rdfs:label :ApproximateJonesPolynomialAtFifthRoot "Approxima
 # if DQC1 = BQP, something other than gate-by-gate simulation will be needed to show this.
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "[ASV00]")
+    Annotation(:reference/zoo "[ASV00]")
+    Annotation(:reference/arxiv "quant-ph/0003136")
     Annotation(rdfs:comment "It was shown that if DQC1 = BQP, something other than gate-by-gate simulation will be needed to show this.")
     :isEqualTo :DQC1 :BQP
 )
 # Approximating the Jones polynomial ... is complete for DQC1.
 ObjectPropertyAssertion(
-    Annotation(:reference "[SJ08]")
+    Annotation(:reference/zoo "[SJ08]")
     :isMemberOf :ApproximateJonesPolynomialAtFifthRoot :DQC1
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[SJ08]")
+    Annotation(:reference/zoo "[SJ08]")
     :isHardFor :ApproximateJonesPolynomialAtFifthRoot :DQC1
 )
 )

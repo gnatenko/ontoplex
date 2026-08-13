@@ -23,6 +23,6 @@ AnnotationAssertion(rdfs:comment :BipartitePerfectMatching "The problem of decid
 
 ObjectPropertyAssertion(:isClassOfComplementsFor :coRNC :RNC)
 
-ObjectPropertyAssertion(Annotation(:reference "Kar86") :isMemberOf :BipartitePerfectMatching :coRNC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kar86]") Annotation(:reference/doi "10.1007/bf02579264") :isMemberOf :BipartitePerfectMatching :coRNC)
 
 )

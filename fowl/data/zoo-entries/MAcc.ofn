@@ -14,8 +14,13 @@ Declaration(NamedIndividual(<https://ontoplex.org/coNP^cc>))
 ClassAssertion(:Class <https://ontoplex.org/MA^cc>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/MA^cc> "Here, Alice and Bob collectively constitute \"Arthur\", and the cost of an MA[power]cc communication protocol is defined as the bit length of Merlin's message plus the communication cost of the ensuing randomized protocol between Alice and Bob. (Not charging for the length of Merlin's message would enable every function to be computed with constant cost in this model.)")
 ClassAssertion(:Class <https://ontoplex.org/coNP^cc>)
+# It is open to prove that there exists an explicit two-party function whose MA^cc-type communication complexity is omega(n^1/2).
+Declaration(NamedIndividual(:_open_explicit_function_ma_cc_omega_sqrt_n))
+ClassAssertion(:AbstractEntity :_open_explicit_function_ma_cc_omega_sqrt_n)
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_open_explicit_function_ma_cc_omega_sqrt_n "Open problem: it is open to prove that there exists an explicit two-party function whose MA^cc-type communication complexity is omega(n^1/2).")
 ObjectPropertyAssertion(
-    Annotation(:reference "Kla03")
+    Annotation(:reference/zoo "[Kla03]")
+    Annotation(:reference/doi "10.1109/ccc.2003.1214415")
     :isNotSubClassOf <https://ontoplex.org/coNP^cc> <https://ontoplex.org/MA^cc>
 )
 )

@@ -24,8 +24,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaP "β_kP is the class o
     
     
     AnnotationAssertion(rdfs:comment :betaP "[beta]P is the class of decision problems solvable by a polynomial-time Turing machine that makes O(log[power]k n) nondeterministic transitions for some constant k, with the same acceptance mechanism as NP. Equivalently, the machine receives a purported proof of size O(log[power]k n) that the answer is 'yes.' Then [beta]P is the union of [beta]_kP over all constant k.")
-    AnnotationAssertion(Annotation(rdfs:comment "Original definition of [beta]P") :reference :betaP "KF84")
-    AnnotationAssertion(Annotation(rdfs:comment "Survey article") :reference :betaP "GLM96")
+    AnnotationAssertion(Annotation(rdfs:comment "Original definition of [beta]P") :reference/zoo :betaP "[KF84]")
+    AnnotationAssertion(:reference/doi :betaP "10.1145/2402.322399")
+    AnnotationAssertion(Annotation(rdfs:comment "Survey article") :reference/zoo :betaP "[GLM96]")
+    AnnotationAssertion(:reference/doi :betaP "10.1145/235767.235769")
     ClassAssertion(:Class :beta_1P)
     AnnotationAssertion(rdfs:label :beta_1P "[beta]_1P")
     AnnotationAssertion(rdfs:comment :beta_1P "[beta]_1P is the class of decision problems solvable by a polynomial-time Turing machine that makes O(log n) nondeterministic transitions.")

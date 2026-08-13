@@ -22,15 +22,18 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :EP "The class of decision p
     ClassAssertion(:Class :UP)
     ClassAssertion(:Class :NP)
     ObjectPropertyAssertion(
-        Annotation(:reference "BHR00")
+        Annotation(:reference/zoo "[BHR00]")
+        Annotation(:reference/doi "10.1112/s146115700000022x")
         :isSubClassOf :EP <https://ontoplex.org/C_=P>
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "BHR00")
+        Annotation(:reference/zoo "[BHR00]")
+        Annotation(:reference/doi "10.1112/s146115700000022x")
         :isSubClassOf :UP :EP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "BHR00")
+        Annotation(:reference/zoo "[BHR00]")
+        Annotation(:reference/doi "10.1112/s146115700000022x")
         Annotation(rdfs:comment "This is implied by the definition of EP as being 'solvable by an NP machine'.")
         :isSubClassOf :EP :NP
     )

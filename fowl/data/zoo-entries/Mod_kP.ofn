@@ -60,13 +60,17 @@ AnnotationAssertion(rdfs:label :Mod_pP_rel_B_GV02 "Mod_pP[power]B_GV02")
 ############################
 # Definition of Mod_kP
 ObjectPropertyAssertion(
-    Annotation(:reference "[CH89]")
-    Annotation(:reference "[Her90]")
+    Annotation(:reference/zoo "[CH89]")
+    Annotation(:reference/doi "10.1007/bf02090768")
+    Annotation(:reference/zoo "[Her90]")
+    Annotation(:reference/doi "10.1016/0304-3975(90)90081-r")
     :isMod_k_VersionOf :Mod_kP :P
 )
 AnnotationAssertion(
-    Annotation(:reference "[Her90]")
-    Annotation(:reference "[BG92]")
+    Annotation(:reference/zoo "[Her90]")
+    Annotation(:reference/doi "10.1016/0304-3975(90)90081-r")
+    Annotation(:reference/zoo "[BG92]")
+    Annotation(:reference/doi "10.1016/0304-3975(92)90084-s")
     rdfs:comment :Mod_kP "Mod_kP is the set of unions of languages in Mod_pP for each prime p that divides k."
 )
 # Mod_2P is more commonly known as ⊕P "parity-P."
@@ -74,15 +78,19 @@ ObjectPropertyAssertion(:isEqualTo :Mod_2P <https://ontoplex.org/+P>)
 ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/+P> :P)
 # For every k, Mod_kP contains graph isomorphism [AK02].
 ObjectPropertyAssertion(
-    Annotation(:reference "[AK02]")
+    Annotation(:reference/zoo "[AK02]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-037/")
+    Annotation(:reference/doi "10.1109/sfcs.2002.1181999")
     Annotation(rdfs:comment "This holds for any k > 1.")
     :isMemberOf :GraphIsomorphism :Mod_kP
 )
 # If p is prime, then Mod_pP = Mod_p[power]mP for all positive integers m.
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "This holds for any prime p and any positive integer m.")
-    Annotation(:reference "[Her90]")
-    Annotation(:reference "[BG92]")
+    Annotation(:reference/zoo "[Her90]")
+    Annotation(:reference/doi "10.1016/0304-3975(90)90081-r")
+    Annotation(:reference/zoo "[BG92]")
+    Annotation(:reference/doi "10.1016/0304-3975(92)90084-s")
     :isEqualTo :Mod_pP <https://ontoplex.org/Mod_p^m_P>
 )
 # For p prime, Mod_pP is closed under union, intersection, and complement, and low for itself.
@@ -102,12 +110,14 @@ AnnotationAssertion(
 ObjectPropertyAssertion(:hasBase :Mod_kP_rel_A_BBR94 :Mod_kP)
 ObjectPropertyAssertion(:hasPower :Mod_kP_rel_A_BBR94 :A_BBR94)
 NegativeObjectPropertyAssertion(
-    Annotation(:reference "[BBR94]")
+    Annotation(:reference/zoo "[BBR94]")
+    Annotation(:reference/doi "10.1007/bf01263424")
     Annotation(rdfs:comment "This holds for k that is not a prime power. A_BBR94 is the witnessing oracle. This expresses that the class is not closed under complement.")
     :isClassOfComplementsFor :Mod_kP_rel_A_BBR94 :Mod_kP_rel_A_BBR94
 )
 AnnotationAssertion(
-    Annotation(:reference "[BBR94]")
+    Annotation(:reference/zoo "[BBR94]")
+    Annotation(:reference/doi "10.1007/bf01263424")
     Annotation(rdfs:comment "This holds for k that is not a prime power. A_BBR94 is the witnessing oracle.")
     rdfs:comment :Mod_kP_rel_A_BBR94 "The class is not closed under intersection."
 )
@@ -115,7 +125,8 @@ AnnotationAssertion(
 ObjectPropertyAssertion(:hasBase :Mod_pP_rel_B_GV02 :Mod_pP)
 ObjectPropertyAssertion(:hasPower :Mod_pP_rel_B_GV02 :B_GV02)
 ObjectPropertyAssertion(
-    Annotation(:reference "[GV02]")
+    Annotation(:reference/zoo "[GV02]")
+    Annotation(:reference/arxiv "quant-ph/0211179")
     Annotation(rdfs:comment "This holds for prime p. B_GV02 is the witnessing oracle.")
     :isNotSubClassOf :EQP :Mod_pP_rel_B_GV02
 )

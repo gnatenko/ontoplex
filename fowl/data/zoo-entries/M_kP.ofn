@@ -80,19 +80,22 @@ ObjectPropertyAssertion(:isClassOfComplementsFor :coModkP :ModkP)
 ObjectPropertyAssertion(:hasModulus :coModkP :_k) # The modulus is a defining characteristic for the complement class as well.
 # Fact: If G is any nonsolvable group (e.g., S_5), then (G)P = PSPACE.
 ObjectPropertyAssertion(
-    Annotation(:reference "Her97")
+    Annotation(:reference/zoo "[Her97]")
+    Annotation(:reference/doi "10.1109/ccc.1997.612317")
     # The general rule "If G is a nonsolvable group, then (G)P = PSPACE" is expressed in TPTP.
     
     :isEqualTo :S5P :PSPACE
 )
 # Fact: (Z_k)P = coMod_kP
 ObjectPropertyAssertion(
-    Annotation(:reference "Her97")
+    Annotation(:reference/zoo "[Her97]")
+    Annotation(:reference/doi "10.1109/ccc.1997.612317")
     :isEqualTo :ZkP :coModkP
 )
 # Fact: If |G|=k, then (G)P contains coMod_kP.
 ObjectPropertyAssertion(
-    Annotation(:reference "Her97")
+    Annotation(:reference/zoo "[Her97]")
+    Annotation(:reference/doi "10.1109/ccc.1997.612317")
     Annotation(rdfs:comment "This assertion formalizes that for a generic group G of order k, the class (G)P contains coMod_kP. The genericity is established by linking both class definitions to the same abstract parameter _k.")
     :isSubClassOf :coModkP :GkP
 )

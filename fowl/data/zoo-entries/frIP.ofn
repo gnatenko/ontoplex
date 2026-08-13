@@ -27,28 +27,35 @@ ClassAssertion(:Class :BPEE)
 ClassAssertion(:Class :Coh)
 # Contains compIP [BG94]
 ObjectPropertyAssertion(
-    Annotation(:reference "[BG94]")
+    Annotation(:reference/zoo "[BG94]")
+    Annotation(:reference/dblp "journals/siamcomp/BellareG94")
+    Annotation(:reference/doi "10.1137/S0097539792228289")
     :isSubClassOf :compIP :frIP
 )
 # Contains Check [BK89]
 ObjectPropertyAssertion(
-    Annotation(:reference "[BK89]")
+    Annotation(:reference/zoo "[BK89]")
+    Annotation(:reference/doi "10.1145/73007.73015")
     :isSubClassOf :Check :frIP
 )
 # Contained in MIP [FRS88]
 ObjectPropertyAssertion(
-    Annotation(:reference "[FRS88]")
+    Annotation(:reference/zoo "[FRS88]")
+    Annotation(:reference/doi "10.1016/0304-3975(94)90251-8")
     :isSubClassOf :frIP :MIP
 )
 # MIP = NEXP [FRS88]
 ObjectPropertyAssertion(
-    Annotation(:reference "[FRS88]")
+    Annotation(:reference/zoo "[FRS88]")
+    Annotation(:reference/doi "10.1016/0304-3975(94)90251-8")
     :isEqualTo :MIP :NEXP
 )
 # Assuming NEE is not contained in BPEE, NP (and indeed NP ∩ Coh) is not contained in frIP [BG94].
 ObjectPropertyAssertion(
     Annotation(:hypothesis "NEE is not contained in BPEE")
-    Annotation(:reference "[BG94]")
+    Annotation(:reference/zoo "[BG94]")
+    Annotation(:reference/dblp "journals/siamcomp/BellareG94")
+    Annotation(:reference/doi "10.1137/S0097539792228289")
     Annotation(:comment "The source states more specifically that NP intersect Coh is not contained in frIP, which is a stronger statement.")
     :isNotSubClassOf :NP :frIP
 )

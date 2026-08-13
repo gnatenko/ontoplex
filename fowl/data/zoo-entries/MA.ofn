@@ -25,7 +25,8 @@ ClassAssertion(:Class :P)
 ############################
 AnnotationAssertion(rdfs:label :MAPrime "MA': Sparse MA")
 AnnotationAssertion(rdfs:comment :MAPrime "The subclass of MA such that for each input size n, there is a sparse set S_n that Merlin's proof string always belongs to (no matter what the input is). Also known as Sparse MA.")
-AnnotationAssertion(:reference :MAPrime "KST93")
+AnnotationAssertion(:reference/zoo :MAPrime "[KST93]")
+AnnotationAssertion(:reference/doi :MAPrime "10.24894/sprengglossarium_k04353")
 AnnotationAssertion(rdfs:label :MA "MA")
 AnnotationAssertion(rdfs:label :GI "Graph Isomorphism")
 AnnotationAssertion(rdfs:label :coGI "Complement of Graph Isomorphism")
@@ -45,8 +46,9 @@ ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly
 # so it is represented as a TPTP annotation on a comment.
 AnnotationAssertion(
     Annotation(
-        :reference "KST93"
+        :reference/zoo "[KST93]"
     )
+    Annotation(:reference/doi "10.24894/sprengglossarium_k04353")
     
     rdfs:comment :MAPrime "If graph isomorphism is in P/poly, then the complement of graph isomorphism is in MA'."
 )

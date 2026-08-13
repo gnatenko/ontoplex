@@ -65,7 +65,8 @@ ObjectPropertyAssertion(
 )
 # NP[power]cc is not contained in BPP[power]cc.
 ObjectPropertyAssertion(
-    Annotation(:reference "BFS86")
+    Annotation(:reference/zoo "[BFS86]")
+    Annotation(:reference/doi "10.1109/sfcs.1986.15")
     Annotation(:comment "The non-inclusion is witnessed by problems such as SET-INTERSECTION.")
     :isNotSubClassOf :NP_cc :BPP_cc
 )

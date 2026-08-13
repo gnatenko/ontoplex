@@ -49,8 +49,10 @@ ObjectPropertyAssertion(
     Annotation(:comment "This statement represents the fact that for any prime p and natural number alpha, the class Mod_{p[power]alpha}L is a subclass of ModL.")
     :isSubClassOf :Mod_p_alpha_L :ModL
 )
+# The mangled text fragment "Moreover, f|fl^GapL" is read as the containment FL ⊆ GapL (functions f in GapL, g in FL); annotated as an interpretation of the garbled sentence.
 ObjectPropertyAssertion(
     Annotation(:reference "AV04")
+    Annotation(rdfs:comment "Interpretation of the garbled text fragment 'Moreover, f|fl^GapL': the containment FL ⊆ GapL is the plausible intended statement, consistent with the surrounding definition (f in GapL, g in FL).")
     :isSubClassOf :FL :GapL
 )
 )

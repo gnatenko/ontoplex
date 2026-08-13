@@ -22,7 +22,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG_2 "Same as RG, except th
     AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
     ObjectPropertyAssertion(
         Annotation(<https://ontoplex.org/zoo/body> "RG(2) is contained in PSPACE, and they are equal, unrelativized [FK97b].")
-        Annotation(:reference "FK97b")
+        Annotation(:reference/zoo "[FK97b]")
+        Annotation(:reference/doi "10.1145/258533.258644")
         Annotation(rdfs:comment "The equality is asserted for the unrelativized classes. The containment of RG(2) in PSPACE is entailed by this equality, as :isEqualTo is a subproperty of :isSubClassOf.")
         :isEqualTo :RG_2 :PSPACE
     )

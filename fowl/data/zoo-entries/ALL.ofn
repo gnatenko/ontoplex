@@ -72,12 +72,12 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/EXPSPACE/poly> "EXPSPACE 
 #   Object Property Assertions
 ############################
 # Equality Facts
-ObjectPropertyAssertion(Annotation(:reference "Aar04b") :isEqualTo <https://ontoplex.org/PP/rpoly> :ALL)
-ObjectPropertyAssertion(Annotation(:reference "Aar04b") :isEqualTo <https://ontoplex.org/PostBQP/qpoly> :ALL)
-ObjectPropertyAssertion(Annotation(:reference "Raz05") :isEqualTo <https://ontoplex.org/QIP/qpoly> :ALL)
-ObjectPropertyAssertion(Annotation(:reference "Raz05") :isEqualTo <https://ontoplex.org/IP_2_/rpoly> :ALL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar04b]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-026/") Annotation(:reference/arxiv "quant-ph/0402095") Annotation(:reference/doi "10.1109/ccc.2004.1313854") :isEqualTo <https://ontoplex.org/PP/rpoly> :ALL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar04b]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-026/") Annotation(:reference/arxiv "quant-ph/0402095") Annotation(:reference/doi "10.1109/ccc.2004.1313854") :isEqualTo <https://ontoplex.org/PostBQP/qpoly> :ALL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Raz05]") Annotation(:reference/eccc "http://www.eccc.uni-trier.de/eccc-reports/2005/TR05-038/index.html") Annotation(:reference/arxiv "quant-ph/0504075") Annotation(:reference/doi "10.1007/s00453-007-9033-6") :isEqualTo <https://ontoplex.org/QIP/qpoly> :ALL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Raz05]") Annotation(:reference/eccc "http://www.eccc.uni-trier.de/eccc-reports/2005/TR05-038/index.html") Annotation(:reference/arxiv "quant-ph/0504075") Annotation(:reference/doi "10.1007/s00453-007-9033-6") :isEqualTo <https://ontoplex.org/IP_2_/rpoly> :ALL)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/MA_EXP/rpoly> :ALL)
-ObjectPropertyAssertion(Annotation(:reference "Aar18") :isEqualTo <https://ontoplex.org/PDQP/qpoly> :ALL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar18]") Annotation(:reference/doi "10.26421/qic18.11-12-1") :isEqualTo <https://ontoplex.org/PDQP/qpoly> :ALL)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/PSPACE/rpoly> <https://ontoplex.org/PSPACE/poly>)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/EXPSPACE/rpoly> <https://ontoplex.org/EXPSPACE/poly>)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/paren_MA_EXP_paren_/rpoly> <https://ontoplex.org/MA_EXP/poly>)

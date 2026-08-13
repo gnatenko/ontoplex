@@ -28,13 +28,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PermUP "The class of langua
     # The class of languages L in UP such that the mapping from an input x to the unique witness for x is a permutation of L.
 
     # This also implies that PermUP is a subclass of UP.
-    ObjectPropertyAssertion(Annotation(:reference "[HT03]") :isSubClassOf :PermUP :UP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[HT03]") Annotation(:reference/doi "10.1007/978-0-387-35608-2_21") :isSubClassOf :PermUP :UP)
     # Contains P.
     ObjectPropertyAssertion(:isSubClassOf :P :PermUP)
     # ... it was also shown that the closure of PermUP under polynomial-time one-to-one reductions is UP.
-    ObjectPropertyAssertion(Annotation(:reference "[HT03]") :isClosureOf_wrtPTimeOneToOneReductions :UP :PermUP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[HT03]") Annotation(:reference/doi "10.1007/978-0-387-35608-2_21") :isClosureOf_wrtPTimeOneToOneReductions :UP :PermUP)
     # On the other hand, they show that if PermUP = UP then E = UE.
-    AnnotationAssertion(Annotation(:reference "[HT03]") :comment :PermUP "It was shown that if PermUP = UP then E = UE.")
+    AnnotationAssertion(Annotation(:reference/zoo "[HT03]") Annotation(:reference/doi "10.1007/978-0-387-35608-2_21") :comment :PermUP "It was shown that if PermUP = UP then E = UE.")
     
 
     # See also: SelfNP.

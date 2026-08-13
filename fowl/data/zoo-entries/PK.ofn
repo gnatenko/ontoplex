@@ -57,7 +57,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_K "P equipped with an ora
     ############################
     # It was shown in [ABK+02] that P[power]K contains PSPACE.
     ObjectPropertyAssertion(
-        Annotation(:reference "[ABK+02]")
+        Annotation(:reference/zoo "[ABK+02]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-028/")
+        Annotation(:reference/doi "10.1109/sfcs.2002.1181992")
         :isSubClassOf :PSPACE :P_K
     )
     # It is not known whether P[power]K contains all of R.

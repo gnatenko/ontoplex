@@ -34,9 +34,9 @@ ClassAssertion(:Class :para-NP-power-PP)
 #   Relationships
 ############################
 # Contains FERT
-ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FERT :FPERT)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :FERT :FPERT)
 # Contains FPT
-ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FPT :FPERT)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :FPT :FPERT)
 # Is contained in para-NP^PP
-ObjectPropertyAssertion(Annotation(:reference "KW15") :isSubClassOf :FPERT :para-NP-power-PP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :FPERT :para-NP-power-PP)
 )

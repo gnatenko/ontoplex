@@ -53,17 +53,18 @@ ClassAssertion(:Class :PSPACE)
 # The class of decision problems solvable by a Turing machine in polynomial space.
 ObjectPropertyAssertion(:dSpace :PSPACE :Poly)
 # PSPACE = NPSPACE [Sav70]
-ObjectPropertyAssertion(Annotation(:reference "Sav70") :isEqualTo :PSPACE :NPSPACE)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sav70]") Annotation(:reference/doi "10.1016/s0022-0000(70)80006-x") :isEqualTo :PSPACE :NPSPACE)
 # PSPACE = AP [CKS81]
-ObjectPropertyAssertion(Annotation(:reference "CKS81") :isEqualTo :PSPACE :AP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS81]") Annotation(:reference/doi "10.1093/9780198899594.003.0016") :isEqualTo :PSPACE :AP)
 # PSPACE = CZK assuming the existence of one-way functions [BGG+90]
 ObjectPropertyAssertion(
     Annotation(:hypothesis "Assuming the existence of one-way functions")
-    Annotation(:reference "BGG+90")
+    Annotation(:reference/zoo "[BGG+90]")
+    Annotation(:reference/doi "10.1007/0-387-34799-2_4")
     :isEqualTo :PSPACE :CZK
 )
 # PSPACE = IP [Sha90]
-ObjectPropertyAssertion(Annotation(:reference "Sha90") :isEqualTo :PSPACE :IP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sha90]") Annotation(:reference/doi "10.4324/9780080492421-10") :isEqualTo :PSPACE :IP)
 # Contains P[power]#P
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^#P> :PSPACE)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^#P> :P)

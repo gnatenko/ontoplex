@@ -39,7 +39,9 @@ ObjectPropertyAssertion(
     :isNotSubClassOf <https://ontoplex.org/NP_k^cc> <https://ontoplex.org/BPP_k^cc>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "DP08")
+    Annotation(:reference/zoo "[DP08]")
+    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-014/index.html")
+    Annotation(:reference/doi "10.48550/arXiv.0802.3860")
     Annotation(rdfs:comment "A result of NP_k[power]cc not being contained in BPP_k[power]cc. This holds under the same conditions: for k <= (1-delta)*log(n) players, for any constant delta > 0.")
     :isNotSubClassOf <https://ontoplex.org/NP_k^cc> <https://ontoplex.org/RP_k^cc>
 )

@@ -21,7 +21,8 @@ Declaration(NamedIndividual(<https://ontoplex.org/AW[P]>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AW[P]> "AW[P]: Alternating W[P]")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW[P]> "Same as AW[SAT] but with 'circuit' instead of 'formula.'\\n\\nHas the same relation to AW[SAT] as W[P] has to W[SAT].\\n\\nDefined in [DF99].")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/AW[P]> "Alternating W[P]")
-AnnotationAssertion(:reference <https://ontoplex.org/AW[P]> "DF99")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/AW[P]> "[DF99]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/AW[P]> "10.1007/978-1-4612-0515-9")
 ClassAssertion(:Class <https://ontoplex.org/AW[P]>)
 # Individual: :AW[SAT] (:AW[SAT])
 Declaration(NamedIndividual(<https://ontoplex.org/AW[SAT]>))
@@ -40,12 +41,14 @@ ClassAssertion(:Class <https://ontoplex.org/W[SAT]>)
 # set of relationships, forming a commutative square.
 # From "Same as AW[SAT] but with 'circuit' instead of 'formula.'".
 ObjectPropertyAssertion(
-    Annotation(:reference "DF99")
+    Annotation(:reference/zoo "[DF99]")
+    Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
     :isCircuitVersionOf <https://ontoplex.org/AW[P]> <https://ontoplex.org/AW[SAT]>
 )
 # Implied by the name "Alternating W[P]" from the text.
 ObjectPropertyAssertion(
-    Annotation(:reference "DF99")
+    Annotation(:reference/zoo "[DF99]")
+    Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
     :isAlternatingVersionOf <https://ontoplex.org/AW[P]> <https://ontoplex.org/W[P]>
 )
 # The following assertions represent the background knowledge assumed by the text

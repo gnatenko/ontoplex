@@ -51,7 +51,8 @@ ObjectPropertyAssertion(:isMod_kVersionOf :Mod_kL :L)
 ObjectPropertyAssertion(:isMod_kVersionOf :Mod_kP :P)
 # "For any prime k, Mod_kL contains SL [KW93]."
 ObjectPropertyAssertion(
-    Annotation(:reference "KW93")
+    Annotation(:reference/zoo "[KW93]")
+    Annotation(:reference/doi "10.1109/sct.1993.336536")
     Annotation(rdfs:comment "This statement holds for any prime k.")
     
     :isSubClassOf :SL :Mod_kL
@@ -62,14 +63,16 @@ ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL_complete)
 # Then, state the equality
 ObjectPropertyAssertion(
-    Annotation(:reference "HRV00")
+    Annotation(:reference/zoo "[HRV00]")
+    Annotation(:reference/doi "10.1016/s0020-0190(00)00091-0")
     Annotation(rdfs:comment "This statement holds for any prime k. mod_k_l_power_mod_k_l(K) in the TPTP formula represents the class Mod_kL(K) with an oracle for a Mod_kL(K)-complete problem.")
     
     :isEqualTo <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL
 )
 # "For any k>1, contains LogFew [BDH+92]."
 ObjectPropertyAssertion(
-    Annotation(:reference "BDH+92")
+    Annotation(:reference/zoo "[BDH+92]")
+    Annotation(:reference/doi "10.1007/bf01374526")
     Annotation(rdfs:comment "This statement holds for any integer k > 1.")
     
     :isSubClassOf :LogFew :Mod_kL

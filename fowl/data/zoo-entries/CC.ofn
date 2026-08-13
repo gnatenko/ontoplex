@@ -43,48 +43,58 @@ AnnotationAssertion(rdfs:comment :StableRoommate "The Stable Roommate Problem.")
 ############################
 # Object Property Assertions for :CCVP
 ObjectPropertyAssertion(
-    Annotation(:reference "MS89")
+    Annotation(:reference/zoo "[MS89]")
+    Annotation(:reference/doi "10.1016/0022-0000(92)90024-D")
     :isHardFor_wrtLogSpaceReductions :CCVP :CC
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "MS89")
+    Annotation(:reference/zoo "[MS89]")
+    Annotation(:reference/doi "10.1016/0022-0000(92)90024-D")
     :isMemberOf :CCVP :CC
 )
 # Object Property Assertions for :LexFirstMaximalMatching
 ObjectPropertyAssertion(
-    Annotation(:reference "Sub94")
+    Annotation(:reference/zoo "[Sub94]")
+    Annotation(:reference/doi "10.1137/s0097539789169483")
     :isHardFor_wrtLogSpaceReductions :LexFirstMaximalMatching :CC
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Sub94")
+    Annotation(:reference/zoo "[Sub94]")
+    Annotation(:reference/doi "10.1137/s0097539789169483")
     :isMemberOf :LexFirstMaximalMatching :CC
 )
 # Object Property Assertions for :NL
 ObjectPropertyAssertion(
-    Annotation(:reference "MS89")
+    Annotation(:reference/zoo "[MS89]")
+    Annotation(:reference/doi "10.1016/0022-0000(92)90024-D")
     :isSubClassOf :NL :CC
 )
 # Object Property Assertions for :CC
 ObjectPropertyAssertion(
-    Annotation(:reference "MS89")
+    Annotation(:reference/zoo "[MS89]")
+    Annotation(:reference/doi "10.1016/0022-0000(92)90024-D")
     :isSubClassOf :CC :P
 )
 # Object Property Assertions for :StableMarriage
 ObjectPropertyAssertion(
-    Annotation(:reference "Sub94")
+    Annotation(:reference/zoo "[Sub94]")
+    Annotation(:reference/doi "10.1137/s0097539789169483")
     :isHardFor_wrtLogSpaceReductions :StableMarriage :CC
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Sub94")
+    Annotation(:reference/zoo "[Sub94]")
+    Annotation(:reference/doi "10.1137/s0097539789169483")
     :isMemberOf :StableMarriage :CC
 )
 # Object Property Assertions for :StableRoommate
 ObjectPropertyAssertion(
-    Annotation(:reference "Sub94")
+    Annotation(:reference/zoo "[Sub94]")
+    Annotation(:reference/doi "10.1137/s0097539789169483")
     :isHardFor_wrtLogSpaceReductions :StableRoommate :CC
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Sub94")
+    Annotation(:reference/zoo "[Sub94]")
+    Annotation(:reference/doi "10.1137/s0097539789169483")
     :isMemberOf :StableRoommate :CC
 )
 )

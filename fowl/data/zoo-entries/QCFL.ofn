@@ -17,7 +17,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCFL "The class of decision
     # "The class of decision problems recognized by quantum context-free languages, which are defined in [MC00]."
     # The definition of the class is from [MC00], so we annotate its type assertion.
     ClassAssertion(
-        Annotation(:reference "[MC00]")
+        Annotation(:reference/zoo "[MC00]")
+        Annotation(:reference/arxiv "quant-ph/9707031")
+        Annotation(:reference/doi "10.1016/S0304-3975(98)00191-1")
         :Class 
         :QCFL
     )
@@ -35,7 +37,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCFL "The class of decision
     # "The authors also showed that QCFL does not equal CFL." [MC00]
     # In OWL, inequality of individuals is expressed with DifferentIndividuals.
     DifferentIndividuals(
-        Annotation(:reference "[MC00]")
+        Annotation(:reference/zoo "[MC00]")
+        Annotation(:reference/arxiv "quant-ph/9707031")
+        Annotation(:reference/doi "10.1016/S0304-3975(98)00191-1")
         :QCFL :CFL
     )
 )

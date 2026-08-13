@@ -31,15 +31,16 @@ ClassAssertion(:Class :SQG)
 ############################
 # "Same as BQP with access to ... CTC qubits." is modelled as an extension.
 # "[Defined in Aar05c]"
-ObjectPropertyAssertion(Annotation(:reference "Aar05c") :extendsWithCTC :BQP_CTC :BQP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar05c]") Annotation(:reference/arxiv "quant-ph/0502072") Annotation(:reference/doi "10.1145/1052796.1052804") :extendsWithCTC :BQP_CTC :BQP)
 # "See also P_CTC" implies a similar structure for P_CTC and P.
-ObjectPropertyAssertion(:extendsWithCTC :P_CTC :P)
+# Inferred relation (not stated in this entry's text): P_CTC is defined analogously in its own Zoo entry.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Inferred from the cross-reference 'See also P_CTC'; the actual definition of P_CTC is given in the P_CTC entry.") :extendsWithCTC :P_CTC :P)
 # "...it was shown that PSPACE is contained in BQP_CTC..." [Aar05c]
-ObjectPropertyAssertion(Annotation(:reference "Aar05c") :isSubClassOf :PSPACE :BQP_CTC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar05c]") Annotation(:reference/arxiv "quant-ph/0502072") Annotation(:reference/doi "10.1145/1052796.1052804") :isSubClassOf :PSPACE :BQP_CTC)
 # "...which in turn is contained in SQG..." [Aar05c]
-ObjectPropertyAssertion(Annotation(:reference "Aar05c") :isSubClassOf :BQP_CTC :SQG)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar05c]") Annotation(:reference/arxiv "quant-ph/0502072") Annotation(:reference/doi "10.1145/1052796.1052804") :isSubClassOf :BQP_CTC :SQG)
 # "...SQG = PSPACE." [Aar05c]
-ObjectPropertyAssertion(Annotation(:reference "Aar05c") :isEqualTo :SQG :PSPACE)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar05c]") Annotation(:reference/arxiv "quant-ph/0502072") Annotation(:reference/doi "10.1145/1052796.1052804") :isEqualTo :SQG :PSPACE)
 # "Therefore, BQP_CTC = PSPACE; this was also shown in [AW09]."
-ObjectPropertyAssertion(Annotation(:reference "Aar05c") Annotation(:reference "AW09") :isEqualTo :BQP_CTC :PSPACE)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar05c]") Annotation(:reference/arxiv "quant-ph/0502072") Annotation(:reference/doi "10.1145/1052796.1052804") Annotation(:reference/zoo "[AW09]") Annotation(:reference/arxiv "0808.2669") Annotation(:reference/doi "10.1098/rspa.2008.0350") :isEqualTo :BQP_CTC :PSPACE)
 )

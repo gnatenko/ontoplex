@@ -15,7 +15,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :span-P "The class of functi
 ClassAssertion(:Class :span-P)
 AnnotationAssertion(rdfs:comment :span-P "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NP machine.")
 AnnotationAssertion(rdfs:label :span-P "Span Polynomial-Time")
-AnnotationAssertion(:reference :span-P "[KST+89]")
+AnnotationAssertion(:reference/zoo :span-P "[KST+89]")
+AnnotationAssertion(:reference/doi :span-P "10.1007/bfb0026095")
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
 ClassAssertion(:Class <https://ontoplex.org/#P>)
 Declaration(NamedIndividual(:OptP))
@@ -28,15 +29,18 @@ ClassAssertion(:Class :NP)
 #   Axioms
 ############################
 ObjectPropertyAssertion(
-    Annotation(:reference "[KST+89]")
+    Annotation(:reference/zoo "[KST+89]")
+    Annotation(:reference/doi "10.1007/bfb0026095")
     :isSpanVersionOf :span-P :NP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[KST+89]")
+    Annotation(:reference/zoo "[KST+89]")
+    Annotation(:reference/doi "10.1007/bfb0026095")
     :isSubClassOf <https://ontoplex.org/#P> :span-P
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[KST+89]")
+    Annotation(:reference/zoo "[KST+89]")
+    Annotation(:reference/doi "10.1007/bfb0026095")
     :isSubClassOf :OptP :span-P
 )
 )

@@ -34,8 +34,11 @@ ClassAssertion(:Class :coRQP)
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:comment :ZQP "The class of questions that can be answered by a QTM that answers yes, no, or \"maybe\". If the correct answer is yes, then P[no] = 0, and vice-versa; and the probability of maybe is at most 1/2. Since some of the probabilities have to vanish, ZQP has the same technical caveats as EQP.")
-AnnotationAssertion(:reference :ZQP "BW03")
-AnnotationAssertion(:reference :ZQP "Nis02")
+AnnotationAssertion(:reference/zoo :ZQP "[BW03]")
+AnnotationAssertion(:reference/arxiv :ZQP "quant-ph/0211029")
+AnnotationAssertion(:reference/doi :ZQP "10.1016/s0020-0190(03)00254-0")
+AnnotationAssertion(:reference/zoo :ZQP "[Nis02]")
+AnnotationAssertion(:reference/doi :ZQP "10.1007/BF03037370")
 ############################
 #   Object Property Assertions
 ############################
@@ -54,7 +57,9 @@ ObjectPropertyAssertion(:isSubClassOf :ZQP :coRQP)
 ObjectPropertyAssertion(:hasBase :ZQP_pow_ZQP :ZQP)
 ObjectPropertyAssertion(:hasPower :ZQP_pow_ZQP :ZQP_oracle)
 ObjectPropertyAssertion(
-    Annotation(:reference "BW03")
+    Annotation(:reference/zoo "[BW03]")
+    Annotation(:reference/arxiv "quant-ph/0211029")
+    Annotation(:reference/doi "10.1016/s0020-0190(03)00254-0")
     Annotation(rdfs:comment "c.f. with ZBQP.")
     :isStrictSubClassOf :ZQP :ZQP_pow_ZQP
 )

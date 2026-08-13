@@ -19,7 +19,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :XP_uniform "Same as XP exce
 
     Declaration(NamedIndividual(:XP))
     ClassAssertion(:Class :XP)
-    ObjectPropertyAssertion(Annotation(:reference "[DF99]")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]")
+    Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
                             Annotation(:comment "The class XP_uniform is defined as the uniform version of XP.")
                             :isUniformVersionOf :XP_uniform :XP)
     ObjectPropertyAssertion(Annotation(:comment "It follows from the definition that XP_uniform is a subclass of XP.")

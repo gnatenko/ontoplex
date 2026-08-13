@@ -14,7 +14,8 @@ ClassAssertion(:Class :PINC)
 Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
 ObjectPropertyAssertion(
-    Annotation(:reference "Yan81")
+    Annotation(:reference/zoo "[Yan81]")
+    Annotation(:reference/doi "10.1145/800076.802489")
     :dTimeInOut :PIO :Poly
 )
 ObjectPropertyAssertion(:isStrictSubClassOf :PINC :PIO)

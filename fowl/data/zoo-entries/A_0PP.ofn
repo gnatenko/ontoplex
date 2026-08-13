@@ -36,36 +36,44 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :A_0PP "Same as SBP, except 
     # Axioms
     ############################
     AnnotationAssertion(
-        Annotation(:reference "Vya03")
+        Annotation(:reference/zoo "[Vya03]")
+        Annotation(:reference/doi "10.1137/24m1710243")
         :comment
         :A_0PP
         "A_0PP is defined as a variant of SBP, where the function f is a nonnegative-valued GapP function rather than a sharpP function."
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Vya03")
+        Annotation(:reference/zoo "[Vya03]")
+        Annotation(:reference/doi "10.1137/24m1710243")
         :isSubClassOf :QMA :A_0PP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Vya03")
+        Annotation(:reference/zoo "[Vya03]")
+        Annotation(:reference/doi "10.1137/24m1710243")
         :isSubClassOf :AWPP :A_0PP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Vya03")
+        Annotation(:reference/zoo "[Vya03]")
+        Annotation(:reference/doi "10.1137/24m1710243")
         :isSubClassOf <https://ontoplex.org/coC_=P> :A_0PP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Vya03")
+        Annotation(:reference/zoo "[Vya03]")
+        Annotation(:reference/doi "10.1137/24m1710243")
         :isSubClassOf :A_0PP :PP
     )
     AnnotationAssertion(
-        Annotation(:reference "Vya03")
+        Annotation(:hypothesis "true")
+        Annotation(:reference/zoo "[Vya03]")
+        Annotation(:reference/doi "10.1137/24m1710243")
         
         :comment
         :A_0PP
         "It was shown in [Vya03] that if A_0PP = PP, then PH is contained in PP."
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Kup09")
+        Annotation(:reference/zoo "[Kup09]")
+        Annotation(:reference/arxiv "0908.0512")
         :isEqualTo :A_0PP :SBQP
     )
     ObjectPropertyAssertion(

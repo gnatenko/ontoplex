@@ -37,13 +37,14 @@ ObjectPropertyAssertion(:isSubClassOf :AM_EXP :EH)
 # AM_EXP is contained in S_2-EXP•P[power]NP
 ObjectPropertyAssertion(:isSubClassOf :AM_EXP <https://ontoplex.org/S_2-EXP•P^NP>)
 # Definition of AM[polylog] as an extension of AM
-ObjectPropertyAssertion(:extendsByAdvice_polylogarithmic <https://ontoplex.org/AM[polylog]> :AM)
+ObjectPropertyAssertion(:extendsByPolylogRounds <https://ontoplex.org/AM[polylog]> :AM)
 ############################
 #   Complex Axioms
 ############################
 # If coNP is contained in AM[polylog] then EH collapses to AM_EXP [PV04].
-# This is a conditional statement (implication), which is not directly expressible in OWL.
-# It is represented using a TPTP annotation on one of the involved classes, :AM_EXP.
-# The annotation itself is annotated with :hypothesis and :reference.
-# In the TPTP formula, :AM[polylog] is written as AM_polylog to be a valid TPTP name.
+Declaration(NamedIndividual(:_fact_am_polylog_conp_eh_collapse))
+ClassAssertion(:AbstractEntity :_fact_am_polylog_conp_eh_collapse)
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_am_polylog_conp_eh_collapse "If coNP is contained in AM[polylog] then EH collapses to AM_EXP.")
+AnnotationAssertion(:reference/zoo :_fact_am_polylog_conp_eh_collapse "[PV04]")
+AnnotationAssertion(:reference/eccc :_fact_am_polylog_conp_eh_collapse "https://eccc.weizmann.ac.il/report/2004/053/")
 )

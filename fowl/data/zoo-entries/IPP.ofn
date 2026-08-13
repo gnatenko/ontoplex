@@ -44,19 +44,24 @@ AnnotationAssertion(rdfs:label :PSPACE_rel_RandomOracle "PSPACE[power]RandomOrac
 ############################
 # "Same as IP, except that..."
 # IPP is the unbounded-error version of IP. This relationship is part of its definition.
-ObjectPropertyAssertion(Annotation(:reference "[CCG+94]")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CCG+94]")
+Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4")
     :isUnboundedErrorVersionOf :IPP :IP
 )
 # "See also: PPSPACE."
-# PPSPACE is another name for IPP.
-ObjectPropertyAssertion(:isEqualTo :IPP :PPSPACE)
+# The sibling PPSPACE entry says "Same as IPP", so this equality is a cross-entry encoding rather than a fact of this text alone.
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "Cross-entry encoding: the PPSPACE entry says 'Same as IPP', grounding IPP = PPSPACE; this entry's text only cross-references PPSPACE.")
+    :isEqualTo :IPP :PPSPACE
+)
 # "it was also shown that IPP = PSPACE relative to all oracles."
 # This is a statement about all relativizations, which is not directly expressible
 # in OWL. We state the base classes are equal and add a TPTP annotation to formalize
 # the "relative to all oracles" part. The comment explains the interpretation
 # regarding the Random Oracle Hypothesis.
 ObjectPropertyAssertion(
-    Annotation(:reference "[CCG+94]")
+    Annotation(:reference/zoo "[CCG+94]")
+    Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4")
     
     Annotation(rdfs:comment "The equality IPP = PSPACE holds relative to all oracles. The authors of [CCG+94] interpreted this, in contrast with the fact that IP is strictly contained in PSPACE relative to a random oracle, as evidence against the Random Oracle Hypothesis.")
     :isEqualTo :IPP :PSPACE

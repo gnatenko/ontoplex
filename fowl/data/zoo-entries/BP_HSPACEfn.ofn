@@ -41,5 +41,5 @@ ObjectPropertyAssertion(:dSpace <https://ontoplex.org/DSPACE(f^(3/2))> <https://
 # R_HSPACE(f(n)) is contained in BP_HSPACE(f(n))
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/R_HSPACE(f)> <https://ontoplex.org/BP_HSPACE(f)>)
 # BP_HSPACE(f(n)) is contained in DSPACE{f{n}[power]3/2} [SZ95]
-ObjectPropertyAssertion(Annotation(:reference "SZ95") :isSubClassOf <https://ontoplex.org/BP_HSPACE(f)> <https://ontoplex.org/DSPACE(f^(3/2))>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[SZ95]") Annotation(:reference/doi "10.1109/mcs.2006.1636294") :isSubClassOf <https://ontoplex.org/BP_HSPACE(f)> <https://ontoplex.org/DSPACE(f^(3/2))>)
 )

@@ -13,7 +13,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QMA[2]
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QMA[2]> "Same as QMA, except that now the verifier is given two polynomial-size quantum certificates, which are guaranteed to be unentangled.\\n\\nDefined in [KMY01]. \\n\\nIn ABD+08|abd08. It was shown shown there  that a conjecture they call the ''Strong Amplification Conjecture'' implies that QMA(2) is contained in {{zcls|p|pspace}}. The authors also show that there exists no ''perfectly disentangler'' that can be used to simulate QMA(2) in QMA, though other approaches to showing QMA = QMA(2) may still exist.\\n\\nIt was shown in BCY11|bcy11 that QMA(2) = QMA if the verifier is restricted to one-way LOCC protocols.\\n\\nThe best known unconditional upper bound is n|nexp, then QΣ_2=QΠ_2 (see  QPH) (alternating quantifiers provide no additional power in the quantum setting) [GSSSY18]. If QCPH=QPH (quantum proofs provide no additional power in the presence of alternating quantifiers), then QMA(2) is in P^PPPP [GSSSY18].\\n\\nApproximating the minimal energy of a sparse Hamiltonian with respect to a separable state (which is known as the Separable Sparse Hamiltonian problem) is QMA(2)-complete CS12|cs12.")
 ClassAssertion(:Class <https://ontoplex.org/QMA[2]>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/QMA[2]> "Quantum MA With Multiple Certificates. Same as QMA, except that the verifier is given two polynomial-size quantum certificates, which are guaranteed to be unentangled.")
-AnnotationAssertion(:reference <https://ontoplex.org/QMA[2]> "KMY01")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/QMA[2]> "[KMY01]")
+AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QMA[2]> "quant-ph/0110006")
 Declaration(NamedIndividual(:QMA))
 ClassAssertion(:Class :QMA)
 Declaration(NamedIndividual(:PSPACE))
@@ -54,18 +55,22 @@ ObjectPropertyAssertion(
 # QMA[2] = QMA if the verifier is restricted to one-way LOCC protocols
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "bcy11")
+    Annotation(:reference/zoo "[bcy11]")
+    Annotation(:reference/arxiv "1011.2751")
+    Annotation(:reference/doi "10.1145/1993636.1993683")
     Annotation(rdfs:comment "This equality holds if the verifier is restricted to one-way LOCC protocols.")
     :isEqualTo :QMA <https://ontoplex.org/QMA[2]>
 )
 # The best known unconditional upper bound for QMA[2] is NEXP
 ObjectPropertyAssertion(
-    Annotation(:reference "GSSSY18")
+    Annotation(:reference/zoo "[GSSSY18]")
+    Annotation(:reference/doi "10.1007/s00037-022-00231-8")
     :isSubClassOf <https://ontoplex.org/QMA[2]> :NEXP
 )
 # Q[Sigma]_2 = Q[Pi]_2
 ObjectPropertyAssertion(
-    Annotation(:reference "GSSSY18")
+    Annotation(:reference/zoo "[GSSSY18]")
+    Annotation(:reference/doi "10.1007/s00037-022-00231-8")
     Annotation(rdfs:comment "This is because alternating quantifiers provide no additional power in the quantum setting. These classes are levels of the QPH hierarchy.")
     :isEqualTo :QSigma_2 :QPi_2
 )
@@ -79,11 +84,12 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PPPP> :PPPP)
 # If QCPH = QPH, then QMA[2] is a subclass of P[power]PPPP
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "GSSSY18")
+    Annotation(:reference/zoo "[GSSSY18]")
+    Annotation(:reference/doi "10.1007/s00037-022-00231-8")
     Annotation(rdfs:comment "This inclusion holds if QCPH = QPH (i.e., quantum proofs provide no additional power in the presence of alternating quantifiers).")
     :isSubClassOf <https://ontoplex.org/QMA[2]> <https://ontoplex.org/P^PPPP>
 )
 # The Separable Sparse Hamiltonian problem is QMA[2]-complete
-ObjectPropertyAssertion(Annotation(:reference "cs12") :isMemberOf :SeparableSparseHamiltonian <https://ontoplex.org/QMA[2]>)
-ObjectPropertyAssertion(Annotation(:reference "cs12") :isHardFor :SeparableSparseHamiltonian <https://ontoplex.org/QMA[2]>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[cs12]") Annotation(:reference/arxiv "1111.5247") Annotation(:reference/doi "10.1109/ccc.2012.42") :isMemberOf :SeparableSparseHamiltonian <https://ontoplex.org/QMA[2]>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[cs12]") Annotation(:reference/arxiv "1111.5247") Annotation(:reference/doi "10.1109/ccc.2012.42") :isHardFor :SeparableSparseHamiltonian <https://ontoplex.org/QMA[2]>)
 )

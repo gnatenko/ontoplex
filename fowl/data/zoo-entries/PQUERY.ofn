@@ -17,9 +17,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PQUERY "The class of decisi
     ClassAssertion(:Bound :Poly)
     AnnotationAssertion(rdfs:label :Poly "Poly")
     # PQUERY = PSPACE
-    ObjectPropertyAssertion(Annotation(:reference "[Kur83]") :isEqualTo :PQUERY :PSPACE)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80023-0") :isEqualTo :PQUERY :PSPACE)
     # Since PQUERY = PSPACE, it has the same resource-bounded definition as PSPACE
-    ObjectPropertyAssertion(Annotation(:reference "[Kur83]") :dSpace :PQUERY :Poly)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80023-0") :dSpace :PQUERY :Poly)
     ObjectPropertyAssertion(Annotation(rdfs:comment "This follows from PQUERY = PSPACE and the standard definition of PSPACE.") :dSpace :PQUERY :Poly)
     # Formalization of "PQUERY[power]A does not equal PSPACE[power]A for some oracles A"
     # We introduce a witness individual for "some oracle A"
@@ -42,7 +42,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PQUERY "The class of decisi
     AnnotationAssertion(rdfs:comment :PSPACE_rel_A "The class PSPACE relativized by the witness oracle :oracle_A_for_PQUERY.")
     # The fact of the inequality itself. We reify it to attach annotations.
     Declaration(NamedIndividual(:fact_PQUERY_rel_neq_PSPACE_rel))
-    AnnotationAssertion(:reference :fact_PQUERY_rel_neq_PSPACE_rel "[Kur83]")
+    AnnotationAssertion(:reference/zoo :fact_PQUERY_rel_neq_PSPACE_rel "[Kur83]")
+    AnnotationAssertion(:reference/doi :fact_PQUERY_rel_neq_PSPACE_rel "10.1016/s0019-9958(83)80023-0")
     AnnotationAssertion(:comment :fact_PQUERY_rel_neq_PSPACE_rel "This inequality was put forward as a serious argument against believing relativization results.")
     # Since OWL cannot directly express negation of equality between individuals,
     # we use a TPTP annotation to formalize PQUERY[power]A != PSPACE[power]A for the witness oracle.

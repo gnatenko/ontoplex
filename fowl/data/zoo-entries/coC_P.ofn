@@ -17,5 +17,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/coC=P>
     ClassAssertion(:Class :NQP)
     AnnotationAssertion(:comment <https://ontoplex.org/coC=P> "Complement of C_=P")
     ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coC=P> <https://ontoplex.org/C=P>)
-    ObjectPropertyAssertion(Annotation(:reference "[FGH+98]") :isEqualTo <https://ontoplex.org/coC=P> :NQP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[FGH+98]") Annotation(:reference/arxiv "quant-ph/9812056") :isEqualTo <https://ontoplex.org/coC=P> :NQP)
 )

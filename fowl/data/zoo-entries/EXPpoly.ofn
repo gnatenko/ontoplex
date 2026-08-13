@@ -26,7 +26,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/EXP/po
     AnnotationAssertion(rdfs:label <https://ontoplex.org/BQP/qpoly> "BQP/qpoly")
     # "Contains BQP/qpoly [Aar04b]."
     ObjectPropertyAssertion(
-        Annotation(:reference "Aar04b")
+        Annotation(:reference/zoo "[Aar04b]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-026/")
+        Annotation(:reference/arxiv "quant-ph/0402095")
+        Annotation(:reference/doi "10.1109/ccc.2004.1313854")
         :isSubClassOf <https://ontoplex.org/BQP/qpoly> <https://ontoplex.org/EXP/poly>
     )
     ############################

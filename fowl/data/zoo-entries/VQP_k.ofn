@@ -61,12 +61,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VQP_k "Has the same relatio
     ObjectPropertyAssertion(:isSubClassOf :VP_k :VQP_k)
     
     # Fact: "Originated in [Val79b]."
-    AnnotationAssertion(:reference :VQP_k "Val79b")
+    AnnotationAssertion(:reference/zoo :VQP_k "[Val79b]")
+    AnnotationAssertion(:reference/doi :VQP_k "10.1145/800135.804419")
     # Fact: "The determinant of an n-by-n matrix of indeterminates is VQP_k-complete 
     # under a type of reduction called qp-projections (see [Bur00] for example)."
     # Completeness is membership + hardness.
-    ObjectPropertyAssertion(Annotation(:reference "Bur00") :isMemberOf :Det :VQP_k)
-    ObjectPropertyAssertion(Annotation(:reference "Bur00") :isHardFor_wrtQpProjections :Det :VQP_k)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") :isMemberOf :Det :VQP_k)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") :isHardFor_wrtQpProjections :Det :VQP_k)
     # Fact: "It is an open problem whether the determinant is VP_k-complete."
     # Membership of determinant in VP_k is a known result. The hardness part is the open question.
     ObjectPropertyAssertion(:isMemberOf :Det :VP_k)

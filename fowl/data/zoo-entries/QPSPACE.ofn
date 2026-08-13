@@ -29,7 +29,9 @@ AnnotationAssertion(rdfs:comment :QuasiPoly "The class of functions f(n) of the 
 ObjectPropertyAssertion(:dSpace :QPSPACE :QuasiPoly)
 # According to [BG94], Beigel and Feigenbaum and (independently) Krawczyk showed that QPSPACE is not contained in Check.
 ObjectPropertyAssertion(
-    Annotation(:reference "BG94")
+    Annotation(:reference/zoo "[BG94]")
+    Annotation(:reference/dblp "journals/siamcomp/BellareG94")
+    Annotation(:reference/doi "10.1137/S0097539792228289")
     Annotation(rdfs:comment "Result by Beigel and Feigenbaum and (independently) Krawczyk.")
     :isNotSubClassOf :QPSPACE :Check
 )

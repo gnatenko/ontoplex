@@ -32,11 +32,11 @@ AnnotationAssertion(rdfs:comment :LOGLOG "The class of languages which can be co
 AnnotationAssertion(rdfs:comment :LOGLOG "A typical nonregular language in this class has a form such as 00..00a00..01b00..10b00..11a..., with the successive numbers having logarithmic length.")
 AnnotationAssertion(rdfs:comment :LOGLOG "It is the smallest of a collection of sublogarithmically bounded space classes, since any smaller space class contains only the regular languages.")
 AnnotationAssertion(
-    Annotation(:reference "[Agr01]")
+    Annotation(:reference/zoo "[Agr01]")
     rdfs:comment :LOGLOG "Sublogarithmically-bounded Turing reductions are equivalent to 'regular' (constant-bounded) reductions."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Buss91]")
+    Annotation(:reference/zoo "[Buss91]")
     rdfs:comment :LOGLOG "While there are no decision problems that can be tested in one-way loglog space, there are promise problems which can be so tested, such as Balanced Monotone Boolean Sentence Value. Also, the alternation hierarchy over 1-way loglog space still does not collapse."
 )
 AnnotationAssertion(rdfs:label :NLOGLOG "NLOGLOG")
@@ -56,13 +56,14 @@ ObjectPropertyAssertion(:dSpace :L :Log)
 # NLOGLOG is closed under complement
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNLOGLOG :NLOGLOG)
 ObjectPropertyAssertion(
-    Annotation(:reference "[Geff91]")
+    Annotation(:reference/zoo "[Geff91]")
+    Annotation(:reference/doi "10.1137/0220031")
     Annotation(rdfs:comment "The nondeterministic version of the class is closed under complement.")
     :isEqualTo :NLOGLOG :coNLOGLOG
 )
 # LOGLOG is contained in L
 ObjectPropertyAssertion(
-    Annotation(rdfs:comment "LOGLOG is obviously contained in L. The inclusion is strict by the Space Hierarchy Theorem, since log log n = o(log n).")
+    Annotation(rdfs:comment "LOGLOG is obviously contained in L (as stated in the text). The strictness asserted here is a modeler inference not stated in the text: the inclusion is strict by the Space Hierarchy Theorem, since log log n = o(log n).")
     :isStrictSubClassOf :LOGLOG :L
 )
 )

@@ -55,18 +55,26 @@ ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/YQP/po
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/BQP/mpoly> :BQP)
 # BQP/qpoly is also known as BQP/*Qpoly [NY03]
 ObjectPropertyAssertion(
-    Annotation(:reference "[NY03]")
+    Annotation(:reference/zoo "[NY03]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/")
+    Annotation(:reference/arxiv "quant-ph/0305100")
+    Annotation(:reference/doi "10.1016/j.ipl.2004.02.005")
     Annotation(:comment "The text states: As with BQP/mpoly, the acceptance probability does not need to be bounded away from 1/2 if the machine is given bad advice. (Thus, we are discussing the class that NY03 call BQP/*Qpoly.) Indeed, such a condition would make ''quantum'' advice unusable, by a continuity argument.")
     :isEqualTo <https://ontoplex.org/BQP/qpoly> <https://ontoplex.org/BQP*Qpoly>
 )
 # BQP/qpoly does not contain EESPACE [NY03]
 ObjectPropertyAssertion(
-    Annotation(:reference "[NY03]")
+    Annotation(:reference/zoo "[NY03]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/")
+    Annotation(:reference/arxiv "quant-ph/0305100")
+    Annotation(:reference/doi "10.1016/j.ipl.2004.02.005")
     :isNotSubClassOf :EESPACE <https://ontoplex.org/BQP/qpoly>
 )
 # BQP/qpoly = YQP/poly [AD14]
 ObjectPropertyAssertion(
-    Annotation(:reference "[AD14]")
+    Annotation(:reference/zoo "[AD14]")
+    Annotation(:reference/arxiv "1004.0377")
+    Annotation(:reference/doi "10.1137/110856939")
     :isEqualTo <https://ontoplex.org/BQP/qpoly> <https://ontoplex.org/YQP/poly>
 )
 # There exists an oracle relative to which BQP/qpoly does not contain NP [Aar04b].
@@ -76,7 +84,10 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_BQP/qpoly_rel_Aar04b> :
 ObjectPropertyAssertion(:hasBase :_NP_rel_Aar04b :NP)
 ObjectPropertyAssertion(:hasPower :_NP_rel_Aar04b :A_Aar04b)
 ObjectPropertyAssertion(
-    Annotation(:reference "[Aar04b]")
+    Annotation(:reference/zoo "[Aar04b]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-026/")
+    Annotation(:reference/arxiv "quant-ph/0402095")
+    Annotation(:reference/doi "10.1109/ccc.2004.1313854")
     :isNotSubClassOf :_NP_rel_Aar04b <https://ontoplex.org/_BQP/qpoly_rel_Aar04b>
 )
 # There is a quantum oracle separation between BQP/qpoly and BQP/mpoly [AK06].
@@ -86,7 +97,8 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_BQP/qpoly_rel_AK06> :Q_
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_BQP/mpoly_rel_AK06> <https://ontoplex.org/BQP/mpoly>)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_BQP/mpoly_rel_AK06> :Q_AK06)
 ObjectPropertyAssertion(
-    Annotation(:reference "[AK06]")
+    Annotation(:reference/zoo "[AK06]")
+    Annotation(:reference/arxiv "quant-ph/0604056")
     :isStrictSubClassOf <https://ontoplex.org/_BQP/mpoly_rel_AK06> <https://ontoplex.org/_BQP/qpoly_rel_AK06>
 )
 # An unrelativized separation is too much to hope for, since it would imply that PP is not contained in P/poly.

@@ -12,7 +12,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAC0m "Same as QAC^0, excep
 ClassAssertion(:Class :QAC0m)
 AnnotationAssertion(rdfs:label :QAC0m "QAC[power]0[m]")
 AnnotationAssertion(rdfs:comment :QAC0m "Quantum AC[power]0[m]. Same as QAC[power]0, except that now Mod-m gates are also allowed. A Mod-m gate computes whether the sum of a given set of bits is congruent to 0 modulo m, and exclusive-OR's the answer into another bit.")
-AnnotationAssertion(:reference :QAC0m "Moo99")
+AnnotationAssertion(:reference/zoo :QAC0m "[Moo99]")
+AnnotationAssertion(:reference/eccc :QAC0m "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/")
 ObjectPropertyAssertion(
     :extendsByModmGate :QAC0m <https://ontoplex.org/QAC^0>
 )

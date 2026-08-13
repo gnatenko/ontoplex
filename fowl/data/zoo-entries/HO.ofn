@@ -32,10 +32,12 @@ AnnotationAssertion(:comment :HO_i_plus_1 "Represents the class HO[power]{i+1} f
 # Sigma_j[power]i and Pi_j[power]i are levels of a hierarchy within HO[power]{i+1}.
 ClassAssertion(:Class <https://ontoplex.org/Sigma_j^i>)
 AnnotationAssertion(:comment <https://ontoplex.org/Sigma_j^i> "Represents the class Sigma[power]i_j, defined as the set of formulae in HO[power]{i+1} beginning with an existential quantifier, followed by at most j-1 quantifier alternations.")
-AnnotationAssertion(:reference <https://ontoplex.org/Sigma_j^i> "[HT06]")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/Sigma_j^i> "[HT06]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/Sigma_j^i> "10.1016/j.tcs.2006.01.009")
 ClassAssertion(:Class <https://ontoplex.org/Pi_j^i>)
 AnnotationAssertion(:comment <https://ontoplex.org/Pi_j^i> "Represents the class Pi[power]i_j, defined as the set of formulae in HO[power]{i+1} beginning with a universal quantifier, followed by at most j-1 quantifier alternations.")
-AnnotationAssertion(:reference <https://ontoplex.org/Pi_j^i> "[HT06]")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/Pi_j^i> "[HT06]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/Pi_j^i> "10.1016/j.tcs.2006.01.009")
 # The hierarchy itself is represented by an abstract entity.
 ClassAssertion(:Hierarchy :_ho_hierarchy_i)
 AnnotationAssertion(:comment :_ho_hierarchy_i "An abstract object representing the high-order hierarchy for a fixed order i, containing classes Sigma[power]i_j and Pi[power]i_j for varying j.")
@@ -74,11 +76,13 @@ ObjectPropertyAssertion(:hasPower :DTIME_TowerExp_i_rel_SigmaP_j_minus_1 :QSAT_j
 ObjectPropertyAssertion(:dTime :DTIME_TowerExp_i :TowerExp_i_minus_1_Poly)
 # Asserting that QSAT_{j-1} is a complete problem for Sigma[power]p_{j-1}.
 # Completeness = hard + member. Reductions are typically polynomial-time.
-ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :QSAT_j_minus_1 <https://ontoplex.org/Sigma^p_j_minus_1>)
-ObjectPropertyAssertion(:isMemberOf :QSAT_j_minus_1 <https://ontoplex.org/Sigma^p_j_minus_1>)
+# These completeness facts are standard textbook knowledge, not stated in this entry's text.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not stated in the text: QSAT_{j-1} is hard for Sigma^p_{j-1}.") :isHardFor_wrtPolyTimeReductions :QSAT_j_minus_1 <https://ontoplex.org/Sigma^p_j_minus_1>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not stated in the text: QSAT_{j-1} is in Sigma^p_{j-1}.") :isMemberOf :QSAT_j_minus_1 <https://ontoplex.org/Sigma^p_j_minus_1>)
 # The main result from the text: the equality between Sigma[power]i_j and the relativized class.
 ObjectPropertyAssertion(
-    Annotation(:reference "[HT06]")
+    Annotation(:reference/zoo "[HT06]")
+    Annotation(:reference/doi "10.1016/j.tcs.2006.01.009")
     Annotation(:comment "This axiom formalizes the equality Sigma[power]i_j = exp_2[power]{i-1}(n[power]O(1))[power](Sigma[power]P_{j-1}). It is a definitional schema for any integers i>=1, j>=1. The individuals with names containing 'i' and 'j' represent the corresponding entities for any such choice of parameters.")
     :isEqualTo <https://ontoplex.org/Sigma_j^i> :DTIME_TowerExp_i_rel_SigmaP_j_minus_1
 )

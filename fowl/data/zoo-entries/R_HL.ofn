@@ -33,7 +33,8 @@ ObjectPropertyAssertion(
 )
 # "Contains undirected reachability (is there a path from vertex u to vertex v in an undirected graph?)"
 ObjectPropertyAssertion(
-    Annotation(:reference "AKL+79")
+    Annotation(:reference/zoo "[AKL+79]")
+    Annotation(:reference/doi "10.1109/sfcs.1979.34")
     :isMemberOf :UndirectedReachability :R_HL
 )
 # "Contained in RL."

@@ -13,9 +13,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLT "Class of functions com
     ClassAssertion(:Class :NLT)
     Declaration(NamedIndividual(:QL))
     ClassAssertion(:Class :QL)
+    # "See also QL." — cross-reference only; the two classes are not stated to be equal in the text, so the earlier equality is replaced by rdfs:seeAlso.
+    AnnotationAssertion(rdfs:seeAlso :NLT :QL)
     Declaration(NamedIndividual(:nLogPowConst))
     AnnotationAssertion(rdfs:label :nLogPowConst "n(log n)^O(1)")
     ClassAssertion(:Bound :nLogPowConst)
-    ObjectPropertyAssertion(Annotation(:reference "GS89") :dTime :NLT :nLogPowConst)
-    ObjectPropertyAssertion(:isEqualTo :NLT :QL)
+     ObjectPropertyAssertion(Annotation(:reference/zoo "[GS89]") Annotation(:reference/doi "10.1017/cbo9780511546549.006") :dTime :NLT :nLogPowConst)
 )

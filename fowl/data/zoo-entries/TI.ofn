@@ -69,8 +69,8 @@ AnnotationAssertion(rdfs:comment :_2_p "The second level of a hierarchy (like th
 #   Object Property Assertions
 ############################
 # Definition of the class TI as P[power]TensorIsomorphism
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :hasBase :TI :P)
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :hasPower :TI :TensorIsomorphism)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :hasBase :TI :P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :hasPower :TI :TensorIsomorphism)
 # Over any field F, TI contains GI.
 ObjectPropertyAssertion(:isMemberOf :GI :TI)
 ObjectPropertyAssertion(:isMemberOf :GI :NP)
@@ -92,21 +92,21 @@ ObjectPropertyAssertion(:isOnLevel :Sigma-p-2 :_2_p)
 # Many natural problems are TI-complete [GQ19].
 # TI-completeness means the problem is in TI and is TI-hard.
 # Isomorphism of d-tensors (d>=3) is TI-complete.
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isMemberOf :DTensorIsomorphism :TI)
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isHardFor_wrtPolyTimeReductions :DTensorIsomorphism :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isMemberOf :DTensorIsomorphism :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isHardFor_wrtPolyTimeReductions :DTensorIsomorphism :TI)
 # Isomorphism of algebras is TI-complete.
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isMemberOf :AlgebraIsomorphism :TI)
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isHardFor_wrtPolyTimeReductions :AlgebraIsomorphism :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isMemberOf :AlgebraIsomorphism :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isHardFor_wrtPolyTimeReductions :AlgebraIsomorphism :TI)
 # Conjugacy of spaces of matrices is TI-complete.
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isMemberOf :MatrixSpaceConjugacy :TI)
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isHardFor_wrtPolyTimeReductions :MatrixSpaceConjugacy :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isMemberOf :MatrixSpaceConjugacy :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isHardFor_wrtPolyTimeReductions :MatrixSpaceConjugacy :TI)
 # (Pseudo-)isometry of alternating matrix spaces is TI-complete.
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isMemberOf :AlternatingMatrixSpaceIsometry :TI)
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isHardFor_wrtPolyTimeReductions :AlternatingMatrixSpaceIsometry :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isMemberOf :AlternatingMatrixSpaceIsometry :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isHardFor_wrtPolyTimeReductions :AlternatingMatrixSpaceIsometry :TI)
 # Isomorphism of matrix p-groups of class 2 and exponent p is TI-complete.
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isMemberOf :MatrixPGroupIsomorphism :TI)
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isHardFor_wrtPolyTimeReductions :MatrixPGroupIsomorphism :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isMemberOf :MatrixPGroupIsomorphism :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isHardFor_wrtPolyTimeReductions :MatrixPGroupIsomorphism :TI)
 # Equivalence of cubic forms is TI-complete.
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isMemberOf :CubicFormEquivalence :TI)
-ObjectPropertyAssertion(Annotation(:reference "GQ19") :isHardFor_wrtPolyTimeReductions :CubicFormEquivalence :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isMemberOf :CubicFormEquivalence :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isHardFor_wrtPolyTimeReductions :CubicFormEquivalence :TI)
 )

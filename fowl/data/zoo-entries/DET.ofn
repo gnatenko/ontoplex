@@ -39,7 +39,8 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^2> "NC2")
 AnnotationAssertion(rdfs:label :NL "NL")
 AnnotationAssertion(rdfs:label :PL "PL")
 AnnotationAssertion(
-    Annotation(:reference "Coo85")
+    Annotation(:reference/zoo "[Coo85]")
+    Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3")
     Annotation(rdfs:comment "Cook used NC[power]1 reductions in his definition.")
     rdfs:comment :DET "The class of decision problems reducible in L to the problem of computing the determinant of an n-by-n matrix of n-bit integers."
 )
@@ -49,16 +50,16 @@ AnnotationAssertion(rdfs:comment :IntegerMatrixDeterminant "Represents the decis
 ############################
 # Formalization of the definition of DET: the problem of computing the determinant is complete for DET under L-reductions.
 # This is based on the definition in [Coo85].
-ObjectPropertyAssertion(Annotation(:reference "Coo85") :isHardFor_wrtLogSpaceReductions :IntegerMatrixDeterminant :DET)
-ObjectPropertyAssertion(Annotation(:reference "Coo85") :isMemberOf :IntegerMatrixDeterminant :DET)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo85]") Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3") :isHardFor_wrtLogSpaceReductions :IntegerMatrixDeterminant :DET)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo85]") Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3") :isMemberOf :IntegerMatrixDeterminant :DET)
 # Contained in NC[power]2 [BCP83].
-ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :DET <https://ontoplex.org/NC^2>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :DET <https://ontoplex.org/NC^2>)
 # Contains NL [BCP83].
-ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :NL :DET)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :NL :DET)
 # Contains PL [BCP83].
-ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :PL :DET)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :PL :DET)
 # Graph isomorphism is hard for DET under L-reductions [Tor00].
-ObjectPropertyAssertion(Annotation(:reference "Tor00") :isHardFor_wrtLogSpaceReductions :GraphIsomorphism :DET)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Tor00]") Annotation(:reference/doi "10.1109/SFCS.2000.892080") :isHardFor_wrtLogSpaceReductions :GraphIsomorphism :DET)
 # The corresponding function class turns out to be equal to GapL.
 # First, we state that FDET is the function version of DET.
 ObjectPropertyAssertion(:isFunctionVersionOf :FDET :DET)

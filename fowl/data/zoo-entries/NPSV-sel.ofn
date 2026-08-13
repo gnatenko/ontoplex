@@ -23,7 +23,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSV-sel "Has the same rela
     ClassAssertion(:Class :NPSV-sel)
     
     AnnotationAssertion(rdfs:comment :NPSV-sel "NPSV Selective. Has the same relation to NPSV as P-Sel does to P.")
-    AnnotationAssertion(:reference :NPSV-sel "[HHN+95]")
+    AnnotationAssertion(:reference/zoo :NPSV-sel "[HHN+95]")
+    AnnotationAssertion(:reference/doi :NPSV-sel "10.1142/s0129054195000214")
     # Individual: :NPSV
     Declaration(NamedIndividual(:NPSV))
     ClassAssertion(:Class :NPSV)
@@ -38,10 +39,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSV-sel "Has the same rela
     #   Axioms
     ############################
     # The text states: "Has the same relation to NPSV as P-Sel does to P."
-    # This implies a specific relation, which we model as :extendsBySelectivity,
-    # that holds for both pairs.
+    # Modeled with :isSelectiveVersionOf for consistency with the sibling entries NPMV-sel.ofn and NPMV_t-sel.ofn.
     # The definition of NPSV-sel is the primary fact from the text.
-    ObjectPropertyAssertion(Annotation(:reference "[HHN+95]") :extendsBySelectivity :NPSV-sel :NPSV)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[HHN+95]") Annotation(:reference/doi "10.1142/s0129054195000214") :isSelectiveVersionOf :NPSV-sel :NPSV)
     # The relationship for P-Sel and P is provided as context for the definition of NPSV-sel.
-    ObjectPropertyAssertion(:extendsBySelectivity :P-Sel :P)
+    ObjectPropertyAssertion(:isSelectiveVersionOf :P-Sel :P)
 )

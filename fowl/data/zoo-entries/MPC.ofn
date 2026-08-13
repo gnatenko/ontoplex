@@ -10,11 +10,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MPC "The class of decision 
 ClassAssertion(:Class :MPC)
 AnnotationAssertion(rdfs:label :MPC "Monotone Planar Circuits")
 AnnotationAssertion(
-    Annotation(:reference "[DC89]")
+    Annotation(:reference/zoo "[DC89]")
+    Annotation(:reference/doi "10.1016/0890-5401(89)90009-6")
     rdfs:comment :MPC "The class of decision problems solvable by a family of monotone stratified planar circuits (a uniformity condition may also be imposed). Such a circuit can contain only AND and OR gates of bounded fanin. It must be embeddable in the plane with no wires crossing. Furthermore, the input bits can only be accessed at the bottom level, where they are listed in order (x_1,...,x_n)."
 )
 AnnotationAssertion(
-    Annotation(:reference "[BLM+99]")
+    Annotation(:reference/zoo "[BLM+99]")
+    Annotation(:reference/doi "10.1109/ccc.1999.766259")
     rdfs:comment :MPC "It can be assumed without loss of generality that the circuit has width n and depth n[power]3."
 )
 )

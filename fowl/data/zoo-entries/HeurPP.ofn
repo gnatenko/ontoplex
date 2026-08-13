@@ -17,11 +17,13 @@ Ontology(
     Declaration(NamedIndividual(:HeurPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurPP "HeurPP: Heuristic PP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurPP "The class of distributional problems solvable by a PP machine. Defined in [Ill95], though he calls the class HPP.")
+    Declaration(NamedIndividual(:HPP))
     Declaration(NamedIndividual(:PP))
     ############################
     #   Class Assertions
     ############################
     ClassAssertion(:Class :PP)
+    ClassAssertion(:Class :HPP)
     ClassAssertion(
         Annotation(:reference "Ill95")
         :Class 
@@ -34,6 +36,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurPP "The class of distri
     ObjectPropertyAssertion(
         Annotation(:reference "Ill95")
         :isHeuristicVersionOf :HeurPP :PP
+    )
+    # [Ill95] defines this class under the name HPP.
+    ObjectPropertyAssertion(
+        Annotation(:reference "Ill95")
+        :isEqualTo :HeurPP :HPP
     )
     ############################
     #   Annotations

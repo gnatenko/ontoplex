@@ -40,16 +40,18 @@ ClassAssertion(:Bound :Poly)
 ############################
 AnnotationAssertion(rdfs:comment :ONP "The class of functions computable in polynomial time with a shared, untrusted witness for each input size.")
 AnnotationAssertion(rdfs:comment :ONP "L is in ONP if there exists a polynomial time verifier V taking an input and a witness, so that: There is a witness for each n of polynomial size, so that for any input of size n, if the input is in L, then the verifier accepts on that input and the witness. If the input is not in L, then for any witness, the verifier rejects on that input.")
-AnnotationAssertion(:reference :ONP "FSW09")
+AnnotationAssertion(:reference/zoo :ONP "[FSW09]")
+AnnotationAssertion(:reference/doi :ONP "10.1109/CCC.2009.21")
 AnnotationAssertion(rdfs:seeAlso :ONP :YP)
 AnnotationAssertion(rdfs:comment :YP "An input oblivious analogue of the intersection of NP and coNP.")
 ############################
 #   Object Property Assertions
 ############################
 ObjectPropertyAssertion(:isObliviousVersionOf :ONP :NP)
-ObjectPropertyAssertion(Annotation(:reference "FSW09") :isSubClassOf :ONP <https://ontoplex.org/P/poly>)
-ObjectPropertyAssertion(Annotation(:reference "FSW09") :isSubClassOf :ONP :NP)
-ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/ONP/1> :ONP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") :isSubClassOf :ONP <https://ontoplex.org/P/poly>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") :isSubClassOf :ONP :NP)
+# ONP/1 = ONP with 1 bit of constant advice, per the Zoo /1 convention (cf. OMA.ofn's :extendsByAdvice_constant encoding).
+ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/ONP/1> :ONP)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
 )

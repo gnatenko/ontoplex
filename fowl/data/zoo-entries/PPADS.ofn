@@ -15,8 +15,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PPADS "Defined in [Pap94b];
     ClassAssertion(:Class :PPP)
     ClassAssertion(:Class :PPAD)
     AnnotationAssertion(rdfs:comment :PPADS "Polynomial Parity Argument (Directed, Sink)")
-    AnnotationAssertion(:reference :PPADS "[Pap94b]")
-    AnnotationAssertion(:reference :PPADS "[BCE+95]")
+    AnnotationAssertion(:reference/zoo :PPADS "[Pap94b]")
+    AnnotationAssertion(:reference/doi :PPADS "10.1016/S0022-0000(05)80063-7")
+    AnnotationAssertion(:reference/zoo :PPADS "[BCE+95]")
+    AnnotationAssertion(:reference/doi :PPADS "10.1145/225058.225147")
     
 
     # "Same as PPA, except now the graph is directed, and we're asked to find a sink."

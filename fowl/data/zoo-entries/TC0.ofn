@@ -63,26 +63,35 @@ ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/ACC^0> <https://onto
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/TC^0> <https://ontoplex.org/NC^1>)
 # TC[power]0 circuits of depth 3 are strictly more powerful than TC[power]0 circuits of depth 2 [HMP+93].
 ObjectPropertyAssertion(
-    Annotation(:reference "HMP+93")
+    Annotation(:reference/zoo "[HMP+93]")
+    Annotation(:reference/doi "10.1016/0022-0000(93)90001-d")
     :isStrictSubClassOf :TC0_2 :TC0_3
 )
 # TC[power]0 circuits of depth 3 and quasipolynomial size can simulate all of ACC[power]0 [Yao90].
 ObjectPropertyAssertion(
-    Annotation(:reference "Yao90")
+    Annotation(:reference/zoo "[Yao90]")
+    Annotation(:reference/doi "10.1109/FSCS.1990.89583")
     :isSubClassOf <https://ontoplex.org/ACC^0> :TC0_3_qpoly
 )
 # There is a function in AC[power]0 ... whose computation with TC[power]0 circuits of depth 2 requires an exponential number of gates [She08].
 # This implies AC[power]0 is not a subclass of (poly-size) TC[power]0_2.
 ObjectPropertyAssertion(
-    Annotation(:reference "She08")
+    Annotation(:reference/zoo "[She08]")
+    Annotation(:reference/doi "10.1137/08071421x")
     :isNotSubClassOf <https://ontoplex.org/AC^0> :TC0_2
 )
 # [NR97] give a candidate pseudorandom function family computable in TC[power]0...
 ObjectPropertyAssertion(
-    Annotation(:reference "NR97")
-    Annotation(:reference "NRR01")
-    Annotation(:reference "Kha93")
-    Annotation(:reference "RR97")
+    Annotation(:reference/zoo "[NR97]")
+    Annotation(:reference/doi "10.1145/972639.972643")
+    Annotation(:reference/zoo "[NRR01]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2001/TR01-064/")
+    Annotation(:reference/doi "10.1137/S0097539701389257")
+    Annotation(:reference/zoo "[Kha93]")
+    Annotation(:reference/doi "10.1145/167088.167197")
+    Annotation(:reference/zoo "[RR97]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-010/")
+    Annotation(:reference/doi "10.1145/195058.195134")
     Annotation(:hypothesis "true")
     Annotation(Annotation(:hypothesis "true") :comment "The construction is secure assuming a subexponential lower bound on the hardness of factoring.")
     Annotation(:comment "The existence of this PRF family in TC[power]0 implies that, assuming a subexponential lower bound on the hardness of factoring, there is no 'natural proof' [RR97] separating TC[power]0 from P/poly. (It is important for this that a function family, and not just a candidate pseudorandom generator, is computable in TC[power]0.) Another implication is that functions in TC[power]0 are likely to be difficult to learn. An improved construction is given in [NRR01].")
@@ -90,19 +99,26 @@ ObjectPropertyAssertion(
 )
 # The permanent of a 0-1 matrix cannot be computed in uniform TC[power]0 [All99].
 NegativeObjectPropertyAssertion(
-    Annotation(:reference "All99")
+    Annotation(:reference/zoo "[All99]")
+    Annotation(:reference/doi "10.7551/mitpress/1836.003.0014")
     :isMemberOf :Permanent :uniform_TC0
 )
 # integer division was shown to be in U_D-uniform TC[power]0 [Hes01] (building on [BCH86] and [CDL01]).
 ObjectPropertyAssertion(
-    Annotation(:reference "Hes01")
-    Annotation(:reference "BCH86")
-    Annotation(:reference "CDL01")
+    Annotation(:reference/zoo "[Hes01]")
+    Annotation(:reference/dblp "conf/icalp/Hesse01")
+    Annotation(:reference/doi "10.1007/3-540-48224-5_9")
+    Annotation(:reference/zoo "[BCH86]")
+    Annotation(:reference/doi "10.1137/0215070")
+    Annotation(:reference/zoo "[CDL01]")
+    Annotation(:reference/doi "10.1051/ita:2001119")
     :isMemberOf :Division :UD_uniform_TC0
 )
 # Indeed division is complete for this class under AC[power]0 reductions.
 ObjectPropertyAssertion(
-    Annotation(:reference "Hes01")
+    Annotation(:reference/zoo "[Hes01]")
+    Annotation(:reference/dblp "conf/icalp/Hesse01")
+    Annotation(:reference/doi "10.1007/3-540-48224-5_9")
     Annotation(:comment "Completeness implies membership in the class.")
     :isHardFor_wrtAC0Reductions :Division :UD_uniform_TC0
 )

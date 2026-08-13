@@ -34,8 +34,10 @@ Ontology(
     ObjectPropertyAssertion(:hasPower :P_parallel_NP :SAT)
 
     ObjectPropertyAssertion(
-        Annotation(:reference "[BH91]")
-        Annotation(:reference "[Hem89]")
+        Annotation(:reference/zoo "[BH91]")
+        Annotation(:reference/doi "10.1016/0890-5401(91)90075-d")
+        Annotation(:reference/zoo "[Hem89]")
+        Annotation(:reference/doi "10.1109/psct.1987.10319270")
         Annotation(rdfs:comment "This equality was established independently in the two referenced papers.")
         :isEqualTo :P_parallel_NP :P_NP_log
     )

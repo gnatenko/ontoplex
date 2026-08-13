@@ -16,7 +16,8 @@ Declaration(NamedIndividual(:AmpMP))
 ############################
 # Individual: :ModP (:ModP)
 ClassAssertion(
-    Annotation(:reference "KT96")
+    Annotation(:reference/zoo "[KT96]")
+    Annotation(:reference/doi "10.1007/s002240000004")
     :Class
     :ModP
 )
@@ -28,7 +29,8 @@ ClassAssertion(:Class :AmpMP)
 #   General Axioms
 ############################
 ObjectPropertyAssertion(
-    Annotation(:reference "KT96")
+    Annotation(:reference/zoo "[KT96]")
+    Annotation(:reference/doi "10.1007/s002240000004")
     :isSubClassOf :ModP :AmpMP
 )
 )

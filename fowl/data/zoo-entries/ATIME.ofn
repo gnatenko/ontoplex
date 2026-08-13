@@ -27,7 +27,15 @@ AnnotationAssertion(rdfs:comment :Poly "Represents the class of polynomials, pol
 ClassAssertion(:Bound :Log)
 AnnotationAssertion(rdfs:comment :Log "Represents the class of logarithms, log(n).")
 # Individual: :_ATIME_DSPACE_Theorem_CKS81 (:_ATIME_DSPACE_Theorem_CKS81)
-
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :aTime "ATIME: Alternating TIME")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :aTime "'''ATIME'''(f(n)) is the class of problems for which there are alternating Turing machines (see AP) which decide the problem in time bounded by f(n). See also ASPACE.\\n\\nIn particular, AP = ATIME(poly(n)) and ALOGTIME = ATIME(log(n)).\\n\\nFor any polynomial time constructable f(n) > n, ATIME(poly(f(n))) = SPACE(poly(f(n))). [CKS81].")
+ClassAssertion(:AbstractEntity :_ATIME_DSPACE_Theorem_CKS81)
+AnnotationAssertion(rdfs:label :_ATIME_DSPACE_Theorem_CKS81 "ATIME = SPACE theorem [CKS81]")
+AnnotationAssertion(rdfs:comment :_ATIME_DSPACE_Theorem_CKS81 "For any polynomial time constructable f(n) > n, ATIME(poly(f(n))) = SPACE(poly(f(n))).")
+AnnotationAssertion(:reference/zoo :_ATIME_DSPACE_Theorem_CKS81 "[CKS81]")
+AnnotationAssertion(:reference/doi :_ATIME_DSPACE_Theorem_CKS81 "10.1093/9780198899594.003.0016")
+# The generic ATIME(f(n)) class, carrying the entry identity.
+Declaration(NamedIndividual(:ATIME))
+ClassAssertion(:Class :ATIME)
+AnnotationAssertion(rdfs:comment :ATIME "The ATIME(f(n)) family: the class of problems for which there are alternating Turing machines (see AP) which decide the problem in time bounded by f(n).")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ATIME "ATIME: Alternating TIME")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ATIME "'''ATIME'''(f(n)) is the class of problems for which there are alternating Turing machines (see AP) which decide the problem in time bounded by f(n). See also ASPACE.\\n\\nIn particular, AP = ATIME(poly(n)) and ALOGTIME = ATIME(log(n)).\\n\\nFor any polynomial time constructable f(n) > n, ATIME(poly(f(n))) = SPACE(poly(f(n))). [CKS81].")
 )

@@ -19,14 +19,16 @@ AnnotationAssertion(rdfs:label :ZK "Zero-Knowledge")
 AnnotationAssertion(rdfs:comment :ZK "Often used as a shorthand for (computational zero-knowledge) CZK, but may also be used as a general paradigm encompassing various classes ranging from perfect and statistical zero-knowledge (SZK) to computational ones (CZK), and also various forms of non-interactive zero-knowledge proof systems.")
 AnnotationAssertion(
     Annotation(rdfs:comment "The paper that introduced zero-knowledge proofs.")
-    :reference :ZK "GMR89"
+    :reference/zoo :ZK "[GMR89]"
 )
+AnnotationAssertion(:reference/doi :ZK "10.1137/0218012")
 AnnotationAssertion(
     Annotation(rdfs:comment "This paper further studied zero-knowledge and demonstrated its wide applicability.")
-    :reference :ZK "GMW91"
+    :reference/zoo :ZK "[GMW91]"
 )
+AnnotationAssertion(:reference/doi :ZK "10.1145/116825.116852")
 ObjectPropertyAssertion(
-    Annotation(rdfs:comment "ZK is often used as a shorthand for CZK.")
+    Annotation(rdfs:comment "This equality formalizes ONLY the common shorthand usage of ZK for CZK; as a paradigm ZK is broader, ranging over SZK, CZK, and non-interactive zero-knowledge systems (see the entry body).")
     :isEqualTo :ZK :CZK
 )
 ############################

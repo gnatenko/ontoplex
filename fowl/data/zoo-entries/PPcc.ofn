@@ -12,14 +12,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PP^cc>
     ############################
     # Individual: :PP[power]cc (:PP[power]cc)
     ClassAssertion(
-        Annotation(:reference "BFS86")
+        Annotation(:reference/zoo "[BFS86]")
+        Annotation(:reference/doi "10.1109/sfcs.1986.15")
         Annotation(rdfs:comment "One of two ways to define a communication complexity analogue of PP. In PP[power]cc, we note that in an algorithm that uses an amount of random bits bounded by c, the bias between the accept and reject probabilities can be no smaller than 2^c. Thus, in PP[power]cc, the communication complexity is defined as the sum of the traditional communication complexity (the number of exchanged bits) and the log of the reciprocal of the worst-case (smallest) bias.")
         Annotation(rdfs:seeAlso <https://ontoplex.org/UPP^cc>)
         :Class
         <https://ontoplex.org/PP^cc>
     )
     AnnotationAssertion(
-        Annotation(:reference "Kla07")
+        Annotation(:reference/zoo "[Kla07]")
+        Annotation(:reference/doi "10.1109/sfcs.2001.959903")
         rdfs:comment
         <https://ontoplex.org/PP^cc>
         "The complexity measure corresponding to PP[power]cc is equivalent to the discrepancy bound."
@@ -30,8 +32,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PP^cc>
     #   Property Assertions
     ############################
     ObjectPropertyAssertion(
-        Annotation(:reference "BVW07")
-        :isSubClassOf
+        Annotation(:reference/zoo "[BVW07]")
+        Annotation(:reference/doi "10.1109/ccc.2007.18")
+        Annotation(rdfs:comment "strict containment per [BVW07]")
+        :isStrictSubClassOf
         <https://ontoplex.org/PP^cc>
         <https://ontoplex.org/UPP^cc>
     )

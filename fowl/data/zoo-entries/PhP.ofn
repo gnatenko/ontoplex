@@ -15,7 +15,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PhP "Defined by Valiant [Va
     ClassAssertion(:Class :BQP)
     AnnotationAssertion(rdfs:label :PhP "Physical Polynomial-Time")
     AnnotationAssertion(
-        Annotation(:reference "[Val03]")
+        Annotation(:reference/zoo "[Val03]")
+        Annotation(:reference/doi "10.1145/602382.602410")
         :comment :PhP "Defined by Valiant to be the class of physically constructible polynomial resource computers (characterizing what can be computed in the physical world in practice)."
     )
     AnnotationAssertion(
@@ -31,16 +32,19 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PhP "Defined by Valiant [Va
         :comment :PhP "The present veterinarian concurs that PhP is an unhealthy animal, although it is valid to ask whether BQP is a realistic class."
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[Val03]")
+        Annotation(:reference/zoo "[Val03]")
+        Annotation(:reference/doi "10.1145/602382.602410")
         :isSubClassOf :P :PhP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[Val03]")
+        Annotation(:reference/zoo "[Val03]")
+        Annotation(:reference/doi "10.1145/602382.602410")
         :isSubClassOf :BPP :PhP
     )
     ObjectPropertyAssertion(
         Annotation(:hypothesis "It is open whether PhP contains BQP.")
-        Annotation(:reference "[Val03]")
+        Annotation(:reference/zoo "[Val03]")
+        Annotation(:reference/doi "10.1145/602382.602410")
         Annotation(:comment "The question is open because no scalable quantum computing proposal has been demonstrated beyond reasonable doubt.")
         :isSubClassOf :BQP :PhP
     )

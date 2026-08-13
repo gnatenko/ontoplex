@@ -27,6 +27,6 @@ AnnotationAssertion(rdfs:comment :MaxPB_PTAS_Closure "The closure of MaxPB under
 ############################
 #   Axioms
 ############################
-ObjectPropertyAssertion(Annotation(:reference "[ACG+99]") :isSubClassOf :NPOPB :NPO)
-ObjectPropertyAssertion(Annotation(:reference "[CKS+99]") :isEqualTo :NPOPB :MaxPB_PTAS_Closure)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[ACG+99]") Annotation(:reference/dblp "books/lib/Ausiello99") Annotation(:reference/doi "10.1007/978-3-642-58412-1") :isSubClassOf :NPOPB :NPO)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS+99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1996/TR96-066/") Annotation(:reference/doi "10.1007/bfb0030875") :isEqualTo :NPOPB :MaxPB_PTAS_Closure)
 )

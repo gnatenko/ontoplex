@@ -9,10 +9,12 @@ Ontology(
 ############################
 #   Individuals
 ############################
-Declaration(NamedIndividual(:FERT))AnnotationAssertion(:reference :FERT "[KW15]")AnnotationAssertion(rdfs:comment :FERT "Fixed Error Randomized Time. FERT is a parameterized complexity class, formally defined as the class of decision problems of the form (x, k), decidable in polynomial time by a probabilistic Turing Machine such that if the answer is yes, the probability of acceptance is at least 1/2 + min(f(k),1/|x|[power]c), and if the answer is no, the probability of acceptance is at most 1/2. Here, f is an arbitrary function (from the reals to <0,1/2]).")
+Declaration(NamedIndividual(:FERT))AnnotationAssertion(:reference/zoo :FERT "[KW15]")
+AnnotationAssertion(:reference/doi :FERT "10.1613/jair.4794")AnnotationAssertion(rdfs:comment :FERT "Fixed Error Randomized Time. FERT is a parameterized complexity class, formally defined as the class of decision problems of the form (x, k), decidable in polynomial time by a probabilistic Turing Machine such that if the answer is yes, the probability of acceptance is at least 1/2 + min(f(k),1/|x|[power]c), and if the answer is no, the probability of acceptance is at most 1/2. Here, f is an arbitrary function (from the reals to <0,1/2]).")
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FERT "FERT: Fixed Error Randomized Time")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :FERT "FERT and FPERT are parameterized classes. FERT formally defined as the class of decision problems of the form (x, k), decidable in polynomial time by a probabilistic Turing Machine such that\\n\\nIf the answer is yes, the probability of acceptance is at least 1/2 + min(f(k),1/|x|^c)\\nIf the answer is no, the probability of acceptance is at most 1/2\\n\\nHere, f is an arbitrary function (from the reals to <0,1/2]).\\n\\nDefined in [KW15]. Contains BPP and is contained in para-PP and in FPERT.")
-Declaration(NamedIndividual(:FPERT))AnnotationAssertion(:reference :FPERT "[KW15]")AnnotationAssertion(rdfs:comment :FPERT "FPERT is a parameterized complexity class.")
+Declaration(NamedIndividual(:FPERT))AnnotationAssertion(:reference/zoo :FPERT "[KW15]")
+AnnotationAssertion(:reference/doi :FPERT "10.1613/jair.4794")AnnotationAssertion(rdfs:comment :FPERT "FPERT is a parameterized complexity class.")
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:Poly))
 Declaration(NamedIndividual(:para-PP))
@@ -27,8 +29,8 @@ ClassAssertion(:Bound :Poly)
 ############################
 #   Property Assertions
 ############################
-ObjectPropertyAssertion(Annotation(:reference "[KW15]") :fertTime :FERT :Poly)
-ObjectPropertyAssertion(Annotation(:reference "[KW15]") :isSubClassOf :BPP :FERT)
-ObjectPropertyAssertion(Annotation(:reference "[KW15]") :isSubClassOf :FERT :para-PP)
-ObjectPropertyAssertion(Annotation(:reference "[KW15]") :isSubClassOf :FERT :FPERT)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :fertTime :FERT :Poly)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :BPP :FERT)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :FERT :para-PP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :FERT :FPERT)
 )

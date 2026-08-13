@@ -26,7 +26,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC_f^
     #   Annotations
     ############################
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/QNC_f^0> "Quantum NC[power]0 With Unbounded Fanout. Defined as the class of problems solvable by constant-depth quantum circuits with unbounded-fanout gates. Defined in [Spa02].")
-    AnnotationAssertion(:reference <https://ontoplex.org/QNC_f^0> "Spa02")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/QNC_f^0> "[Spa02]")
+    AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QNC_f^0> "quant-ph/0208043")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/QNC_f^0> "10.4086/toc.2005.v001a005")
     ############################
     #   Object Property Assertions
     ############################
@@ -36,7 +38,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC_f^
     ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC_f^0> <https://ontoplex.org/QACC^0>)
     # QNC_f[power]0 is equivalent to QAC_f[power]0 due to [Tak12]
     ObjectPropertyAssertion(
-        Annotation(:reference "Tak12")
+        Annotation(:reference/zoo "[Tak12]")
+        Annotation(:reference/doi "10.1109/CCC.2013.25")
         :isEqualTo <https://ontoplex.org/QNC_f^0> <https://ontoplex.org/QAC_f^0>
     )
 )

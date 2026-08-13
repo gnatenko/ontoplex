@@ -9,7 +9,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PCD_log_1 "The class of dec
     Declaration(NamedIndividual(:GPCD_log_1))
     Declaration(NamedIndividual(:PSPACE))
     ClassAssertion(
-        Annotation(:reference "[CFL+93]")
+        Annotation(:reference/zoo "[CFL+93]")
+        Annotation(:reference/doi "10.1145/167088.167190")
         :Class
         :PCD_log_1
     )
@@ -19,7 +20,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PCD_log_1 "The class of dec
     ClassAssertion(:Class :PSPACE)
     ObjectPropertyAssertion(:isSubClassOf :PCD_log_1 :GPCD_log_1)
     ObjectPropertyAssertion(
-        Annotation(:reference "[CFL+93]")
+        Annotation(:reference/zoo "[CFL+93]")
+        Annotation(:reference/doi "10.1145/167088.167190")
         Annotation(:comment "This result was used to show that certain problems are PSPACE-hard even to approximate.")
         :isEqualTo :PCD_log_1 :PSPACE
     )

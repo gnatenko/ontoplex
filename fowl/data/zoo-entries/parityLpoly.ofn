@@ -37,7 +37,9 @@ AnnotationAssertion(rdfs:label :NL "NL")
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/ParityL_/_poly> :ParityL)
 # ⊕L/poly contains NL/poly [GW96].
 ObjectPropertyAssertion(
-    Annotation(:reference "GW96")
+    Annotation(:reference/zoo "[GW96]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-049/")
+    Annotation(:reference/doi "10.1002/(sici)1098-2418(199608/09)9:1/2<99::aid-rsa7>3.3.co;2-o")
     :isSubClassOf <https://ontoplex.org/NL_/_poly> <https://ontoplex.org/ParityL_/_poly>
 )
 # For completeness, we state that NL/poly is the polynomial-advice extension of NL.

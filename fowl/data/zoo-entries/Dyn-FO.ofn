@@ -11,14 +11,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :Dyn-FO "Dyn-FO: Dynamic FO"
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :Dyn-FO "The class of dynamic problems solvable using first-order predicates.\\n\\nBasically what this means is that an algorithm maintains some polynomial-size data structure (say a graph), and receives a sequence of updates (add this edge, delete that one, etc.).  For each update, it computes a new value for the data structure in FO -- that is, for each bit of the data structure, there is an FO function representing the new value of that bit, which takes as input both the update and the previous value of the data structure.  At the end the algorithm needs to answer some question (i.e. is the graph connected?).\\n\\nSee [HI02] for more information, and a complete problem for Dyn-FO.\\n\\nSee also Dyn-ThC^0.")
     ClassAssertion(:Class :Dyn-FO)
     AnnotationAssertion(rdfs:label :Dyn-FO "Dyn-FO")
-    AnnotationAssertion(Annotation(:reference "HI02") rdfs:comment :Dyn-FO "The class of dynamic problems solvable using first-order predicates. Basically what this means is that an algorithm maintains some polynomial-size data structure (say a graph), and receives a sequence of updates (add this edge, delete that one, etc.). For each update, it computes a new value for the data structure in FO -- that is, for each bit of the data structure, there is an FO function representing the new value of that bit, which takes as input both the update and the previous value of the data structure. At the end the algorithm needs to answer some question (i.e. is the graph connected?). See also Dyn-ThC[power]0.")
+    AnnotationAssertion(Annotation(:reference/zoo "[HI02]") Annotation(:reference/doi "10.1109/lics.2002.1029839") rdfs:comment :Dyn-FO "The class of dynamic problems solvable using first-order predicates. Basically what this means is that an algorithm maintains some polynomial-size data structure (say a graph), and receives a sequence of updates (add this edge, delete that one, etc.). For each update, it computes a new value for the data structure in FO -- that is, for each bit of the data structure, there is an FO function representing the new value of that bit, which takes as input both the update and the previous value of the data structure. At the end the algorithm needs to answer some question (i.e. is the graph connected?). See also Dyn-ThC[power]0.")
     Declaration(NamedIndividual(:_dyn-fo_complete_problem))
     ClassAssertion(:Problem :_dyn-fo_complete_problem)
     AnnotationAssertion(rdfs:comment :_dyn-fo_complete_problem "An unnamed problem that is complete for Dyn-FO, shown to exist in [HI02].")
     ObjectPropertyAssertion(
         Annotation(
-            :reference "HI02"
+            :reference/zoo "[HI02]"
         )
+        Annotation(:reference/doi "10.1109/lics.2002.1029839")
         Annotation(
             :comment "A complete problem for Dyn-FO is given in [HI02]."
         )
@@ -26,8 +27,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :Dyn-FO "The class of dynami
     )
     ObjectPropertyAssertion(
         Annotation(
-            :reference "HI02"
+            :reference/zoo "[HI02]"
         )
+        Annotation(:reference/doi "10.1109/lics.2002.1029839")
         Annotation(
             :comment "A complete problem for a class is by definition a member of that class."
         )

@@ -13,7 +13,8 @@ Ontology(
 Declaration(NamedIndividual(:GC_LogSquared_coNP))
 ClassAssertion(:Class :GC_LogSquared_coNP)
 AnnotationAssertion(rdfs:comment :GC_LogSquared_coNP "The class GC(log[power]2 n, coNP), part of the 'Guess and Check' family of classes defined in [CC93].")
-AnnotationAssertion(:reference :GC_LogSquared_coNP "CC93")
+AnnotationAssertion(:reference/zoo :GC_LogSquared_coNP "[CC93]")
+AnnotationAssertion(:reference/doi :GC_LogSquared_coNP "10.1109/istcs.1993.253478")
 ObjectPropertyAssertion(:hasGuessBound :GC_LogSquared_coNP :LogSquared)
 ObjectPropertyAssertion(:hasCheckClass :GC_LogSquared_coNP :coNP)
 # Declaration of the class GC(p(n), P)
@@ -22,7 +23,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :GC_Poly_P "GC(s(n),C): Gues
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :GC_Poly_P "The class of decision problems for which a \"yes\" answer can be verified by\\n\\nguessing s(n) bits, then\\nverifying the answer in complexity class C.\\n\\nFor example, GC(p(n),P) = NP where p is a polynomial.\\n\\nDefined in {{zcite|CC93}}.\\n\\nUmans {{zcite|Uma98}} has shown that given a DNF expression Φ, the Shortest Implicant problem is GC(log^2n, coNP)-complete.")
 ClassAssertion(:Class :GC_Poly_P)
 AnnotationAssertion(rdfs:comment :GC_Poly_P "The class GC(p(n), P), where p is a polynomial. This is an example from the definition of the GC family of classes in [CC93].")
-AnnotationAssertion(:reference :GC_Poly_P "CC93")
+AnnotationAssertion(:reference/zoo :GC_Poly_P "[CC93]")
+AnnotationAssertion(:reference/doi :GC_Poly_P "10.1109/istcs.1993.253478")
 ObjectPropertyAssertion(:hasGuessBound :GC_Poly_P :Poly)
 ObjectPropertyAssertion(:hasCheckClass :GC_Poly_P :P)
 # Declaration of the bound log[power]2 n
@@ -37,12 +39,13 @@ AnnotationAssertion(rdfs:comment :ShortestImplicant "The Shortest Implicant prob
 #   Axioms
 ############################
 # GC(p(n),P) = NP
-ObjectPropertyAssertion(Annotation(:reference "CC93") :isEqualTo :GC_Poly_P :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CC93]") Annotation(:reference/doi "10.1109/istcs.1993.253478") :isEqualTo :GC_Poly_P :NP)
 # Shortest Implicant is a member of GC(log[power]2n, coNP)
-ObjectPropertyAssertion(Annotation(:reference "Uma98") :isMemberOf :ShortestImplicant :GC_LogSquared_coNP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isMemberOf :ShortestImplicant :GC_LogSquared_coNP)
 # Shortest Implicant is hard for GC(log[power]2n, coNP)
 ObjectPropertyAssertion(
-    Annotation(:reference "Uma98")
+    Annotation(:reference/zoo "[Uma98]")
+    Annotation(:reference/doi "10.1006/jcss.2001.1775")
     Annotation(rdfs:comment "The text states the problem is 'complete', implying hardness. The reduction type is not specified, so polynomial-time is assumed as is common for this type of result.")
     :isHardFor_wrtPolyTimeReductions :ShortestImplicant :GC_LogSquared_coNP
 )

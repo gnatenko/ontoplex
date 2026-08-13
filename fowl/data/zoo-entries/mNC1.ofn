@@ -35,22 +35,26 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/mNC^1> "The class of deci
 # Definition of mNC[power]1
 # Defined in [GS90].
 ObjectPropertyAssertion(
-    Annotation(:reference "GS90")
+    Annotation(:reference/zoo "[GS90]")
+    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     :isMonotoneVersionOf <https://ontoplex.org/mNC^1> <https://ontoplex.org/NC^1>
 )
 # Strictly contained in mNL [KW88]
 ObjectPropertyAssertion(
-    Annotation(:reference "KW88")
+    Annotation(:reference/zoo "[KW88]")
+    Annotation(:reference/doi "10.1145/62212.62265")
     :isStrictSubClassOf <https://ontoplex.org/mNC^1> :mNL
 )
 # and indeed in mL [GS91].
 ObjectPropertyAssertion(
-    Annotation(:reference "GS91")
+    Annotation(:reference/zoo "[GS91]")
+    Annotation(:reference/doi "10.1109/sct.1991.160272")
     :isStrictSubClassOf <https://ontoplex.org/mNC^1> :mL
 )
 # Strictly contains mTC[power]0 [Yao89].
 ObjectPropertyAssertion(
-    Annotation(:reference "Yao89")
+    Annotation(:reference/zoo "[Yao89]")
+    Annotation(:reference/doi "10.1145/73007.73025")
     :isStrictSubClassOf <https://ontoplex.org/mTC^0> <https://ontoplex.org/mNC^1>
 )
 )

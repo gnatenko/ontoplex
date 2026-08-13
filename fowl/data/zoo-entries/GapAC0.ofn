@@ -29,9 +29,16 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/GapAC^0> "The class of fu
 #   Object Property Assertions
 ############################
 ObjectPropertyAssertion(
-    Annotation(:reference "[ABL98]")
+    Annotation(:reference/zoo "[ABL98]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-020/")
+    Annotation(:reference/doi "10.1007/bfb0055790")
     Annotation(:comment "This equality holds under logspace uniformity.")
     :isEqualTo <https://ontoplex.org/GapAC^0> <https://ontoplex.org/DiffAC^0>
 )
-ObjectPropertyAssertion(:isGapVersionOf <https://ontoplex.org/GapAC^0> <https://ontoplex.org/AC^0>)
+# The text characterizes GapAC^0 as "Gap #AC^0": the only difference from #AC^0 is the ability to subtract (constant -1).
+# Following the internal isGapVersionOf(X, decision-class) convention (e.g. GapP-NP, GapL-NL), the link is to the decision class AC^0.
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "GapAC^0 is the gap (arithmetic) version of the boolean class AC^0; the text characterizes it as 'Gap #AC^0', the only difference from sharpAC^0 being the ability to subtract.")
+    :isGapVersionOf <https://ontoplex.org/GapAC^0> <https://ontoplex.org/AC^0>
+)
 )

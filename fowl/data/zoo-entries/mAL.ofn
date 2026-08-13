@@ -12,7 +12,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :mAL "mAL: Monotone AL")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :mAL "Defined in [GS90].  Equals mP by definition.")
 Declaration(NamedIndividual(:mP))
 ClassAssertion(
-    Annotation(:reference "GS90")
+    Annotation(:reference/zoo "[GS90]")
+    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     :Class
     :mAL
 )
@@ -22,7 +23,8 @@ ClassAssertion(:Class :mP)
 AnnotationAssertion(rdfs:label :mP "mP")
 ObjectPropertyAssertion(
     Annotation(:comment "Equals mP by definition.")
-    Annotation(:reference "GS90")
+    Annotation(:reference/zoo "[GS90]")
+    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     :isEqualTo :mAL :mP
 )
 )

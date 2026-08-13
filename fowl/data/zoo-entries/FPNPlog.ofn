@@ -58,12 +58,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPNP_log "Given a graph, th
     ObjectPropertyAssertion(:hasPower :PNP_log :SAT)
     ObjectPropertyAssertion(:hasQueryBound :PNP_log :Log)
     
-    # Contextual background assertions
-    ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
-    ObjectPropertyAssertion(:extendsByNondeterminism :NP :P)
-    # Assertions to establish SAT as NP-complete, justifying its use as an oracle for NP
-    ObjectPropertyAssertion(:isMemberOf :SAT :NP)
-    ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
+    # Contextual background assertions (scaffolding, not stated in this entry's text)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not from the Zoo text: FP is the function version of P.") :isFunctionVersionOf :FP :P)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not from the Zoo text: NP extends P by nondeterminism.") :extendsByNondeterminism :NP :P)
+    # Assertions to establish SAT as NP-complete, justifying its use as an oracle for NP (background, not from the text)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not from the Zoo text: SAT is in NP.") :isMemberOf :SAT :NP)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not from the Zoo text: SAT is NP-hard.") :isHardFor_wrtPolyTimeReductions :SAT :NP)
     # Main assertion: The problem of finding the size of the maximum clique is complete for FP[power]NP[log].
     # Completeness implies both membership and hardness.
     ObjectPropertyAssertion(:isMemberOf :MaxCliqueSize :FPNP_log)

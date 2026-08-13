@@ -24,7 +24,8 @@ Declaration(NamedIndividual(:PPPP))
 ClassAssertion(:Class :QCPH)
 AnnotationAssertion(:comment :QCPH "QCPH: Quantum Classical PH. A bounded-error quantum generalization of PH in which all proofs are classical, and the verifier is a quantum circuit.")
 # The class itself is defined in [GSSSY18].
-AnnotationAssertion(:reference :QCPH "[GSSSY18]")
+AnnotationAssertion(:reference/zoo :QCPH "[GSSSY18]")
+AnnotationAssertion(:reference/doi :QCPH "10.1007/s00037-022-00231-8")
 ClassAssertion(:Class :PH)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :PPPP)
@@ -39,12 +40,14 @@ ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PPPP> :P)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PPPP> :PPPP)
 # The fact that QCPH is a quantum generalization of PH is stated in [GSSSY18].
 ObjectPropertyAssertion(
-    Annotation(:reference "[GSSSY18]")
+    Annotation(:reference/zoo "[GSSSY18]")
+    Annotation(:reference/doi "10.1007/s00037-022-00231-8")
     :extendsByQuantumVerification :QCPH :PH
 )
 # The containment of QCPH in P[power]PPPP is from [GSSSY18].
 ObjectPropertyAssertion(
-    Annotation(:reference "[GSSSY18]")
+    Annotation(:reference/zoo "[GSSSY18]")
+    Annotation(:reference/doi "10.1007/s00037-022-00231-8")
     :isSubClassOf :QCPH <https://ontoplex.org/P^PPPP>
 )
 )

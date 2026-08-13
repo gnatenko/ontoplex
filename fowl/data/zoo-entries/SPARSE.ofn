@@ -25,7 +25,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SPARSE "The class of decisi
     # The TPTP formula states that if there exists a problem that is a member of SPARSE, a member of NP,
     # and is NP-hard w.r.t. polynomial-time reductions, then P is equal to NP.
     ObjectPropertyAssertion(
-        Annotation(:reference "Mah82")
+        Annotation(:reference/zoo "[Mah82]")
+        Annotation(:reference/doi "10.1016/0022-0000(82)90002-2")
         Annotation(rdfs:comment "Mahaney's Theorem: If a sparse language is NP-complete, then P = NP.")
         :isSubClassOf :SPARSE :SPARSE
     )

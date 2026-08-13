@@ -7,7 +7,7 @@ Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/QAC^0>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QAC^0> "QAC^0: Quantum AC^0")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QAC^0> "The class of decision problems solvable by a family of constant-depth, polynomial-size quantum circuits.  Here each layer of the circuit is a tensor product of one-qubit gates and Toffoli gates, or is a tensor product of controlled-NOT gates.\\n\\nA uniformity condition may also be imposed.\\n\\nDefined in [Moo99].\\n\\nIt is contained in QAC_f^0, but it is not known if it contains AC^0. Notice that the latter containment is not obvious, since the set of gates in QAC^0 do not allow to implement fanout in any way we may take for granted.")
-    ClassAssertion(Annotation(:reference "Moo99") :Class <https://ontoplex.org/QAC^0>)
+    ClassAssertion(Annotation(:reference/zoo "[Moo99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/") :Class <https://ontoplex.org/QAC^0>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC^0> "QAC^0")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/QAC^0> "Quantum AC^0. The class of decision problems solvable by a family of constant-depth, polynomial-size quantum circuits. Here each layer of the circuit is a tensor product of one-qubit gates and Toffoli gates, or is a tensor product of controlled-NOT gates. A uniformity condition may also be imposed.")
     ClassAssertion(:Class <https://ontoplex.org/QAC_f^0>)

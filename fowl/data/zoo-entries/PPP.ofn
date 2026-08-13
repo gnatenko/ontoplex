@@ -50,7 +50,7 @@ ClassAssertion(:Hierarchy :_ch)
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^PP> "The class of decision problems solvable in polynomial time with an oracle for a problem in PP.")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^PP> "It is not known whether there exists an oracle relative to which P[power]PP does not equal PSPACE.")
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment <https://ontoplex.org/P^PP> "It is not known whether there exists an oracle relative to which P[power]PP does not equal PSPACE.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/#P> "The class of counting functions. Though not a class of decision problems, it is represented as a :Class for convenience in expressing relations like #P-completeness.")
 AnnotationAssertion(rdfs:comment :PERMANENT "The function problem of computing the permanent of an integer matrix. Represented as a :Problem so it can serve as an oracle.")
 AnnotationAssertion(rdfs:comment :_ch "The Counting Hierarchy.")
@@ -68,7 +68,8 @@ ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/P^PP> :_ch)
 ObjectPropertyAssertion(:isUnionOf :CH :_ch)
 # P[power]PP contains PP[power]PH [Tod89].
 ObjectPropertyAssertion(
-    Annotation(:reference "Tod89")
+    Annotation(:reference/zoo "[Tod89]")
+    Annotation(:reference/doi "10.1109/SFCS.1989.63527")
     :isSubClassOf <https://ontoplex.org/PP^PH> <https://ontoplex.org/P^PP>
 )
 # Definition of PP[power]PH
@@ -91,11 +92,13 @@ ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions <https://ontoplex.org/#
 # Definition of #P in relation to NP (see GapP.ofn and sharpP.ofn).
 # The permanent of a matrix is #P-complete [Val79].
 ObjectPropertyAssertion(
-    Annotation(:reference "Val79")
+    Annotation(:reference/zoo "[Val79]")
+    Annotation(:reference/doi "10.1016/0304-3975(79)90044-6")
     :isMemberOf :PERMANENT <https://ontoplex.org/#P>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Val79")
+    Annotation(:reference/zoo "[Val79]")
+    Annotation(:reference/doi "10.1016/0304-3975(79)90044-6")
     :isHardFor_wrtPolyTimeReductions :PERMANENT <https://ontoplex.org/#P>
 )
 # Implication of Toda's theorem: any problem in PH can be solved by computing a sequence of permanents.

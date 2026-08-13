@@ -87,7 +87,7 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/P/poly> "Nonuniform Polynom
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/P/poly> "The class of decision problems solvable by a family of polynomial-size Boolean circuits. The family can be nonuniform; that is, there could be a completely different circuit for each input length. Equivalently, P/poly is the class of decision problems solvable by a polynomial-time Turing machine that receives a trusted 'advice string,' that depends only on the size n of the input, and that itself has size upper-bounded by a polynomial in n.")
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
 # Containments and Equalities
-ObjectPropertyAssertion(Annotation(:reference "Adl78") Annotation(:reference "KL82") :isSubClassOf :BPP <https://ontoplex.org/P/poly>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Adl78]") Annotation(:reference/doi "10.1109/sfcs.1978.37") Annotation(:reference/zoo "[KL82]") Annotation(:reference/doi "10.4324/9780415249126-y009-1") :isSubClassOf :BPP <https://ontoplex.org/P/poly>)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/BPP/poly> <https://ontoplex.org/P/poly>)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/BPP/mpoly> <https://ontoplex.org/P/poly>)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/BPP/rpoly> <https://ontoplex.org/P/poly>)
@@ -100,7 +100,7 @@ ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/P/log> <https:
 # Other conditional statements
 # Relation to P vs NP
 # Natural Proofs barrier
-AnnotationAssertion(Annotation(:reference "RR97") rdfs:comment :NP "A 'natural proof' as defined by [RR97] cannot be used to show NP is outside P/poly, if there is any pseudorandom generator in P/poly that has hardness 2[power]Omega(n[power]epsilon) for some epsilon>0.")
+AnnotationAssertion(Annotation(:reference/zoo "[RR97]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-010/") Annotation(:reference/doi "10.1145/195058.195134") rdfs:comment :NP "A 'natural proof' as defined by [RR97] cannot be used to show NP is outside P/poly, if there is any pseudorandom generator in P/poly that has hardness 2[power]Omega(n[power]epsilon) for some epsilon>0.")
 # Unconditional facts about other classes
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/O_2^p> <https://ontoplex.org/P/poly>)
 # Hierarchy definitions
@@ -123,7 +123,7 @@ ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
 ObjectPropertyAssertion(:isMonotoneVersionOf <https://ontoplex.org/mP/poly> <https://ontoplex.org/P/poly>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/mP/poly> "The monotone version of P/poly is mP/poly.")
 # Measure theory result
-AnnotationAssertion(Annotation(:reference "May94b") rdfs:comment <https://ontoplex.org/P/poly> "P/poly has measure 0 in E with [Sigma]_2P oracle.")
+AnnotationAssertion(Annotation(:reference/zoo "[May94b]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/static/books/Contributions_to_the_Study_of_Resource_Bounded_Measure/") Annotation(:reference/doi "10.12795/hid.1998.i25.09") rdfs:comment <https://ontoplex.org/P/poly> "P/poly has measure 0 in E with [Sigma]_2P oracle.")
 # P/log definition
 ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/P/log> :P)
 # ONP definition

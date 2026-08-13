@@ -65,7 +65,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :EH "Has roughly the same re
     AnnotationAssertion(:comment :EH "Exponential-Time Hierarchy With Linear Exponent. Has roughly the same relationship to E as PH does to P.")
     AnnotationAssertion(:comment :LinExp "Linear Exponent")
     ObjectPropertyAssertion(
-        Annotation(:reference "Har87")
+        Annotation(:reference/zoo "[Har87]")
+        Annotation(:reference/doi "10.1142/9789812794499_0030")
         :isUnionOf :EH :_eh
     )
     ObjectPropertyAssertion(:isLevelOf :_eh_0 :_eh)

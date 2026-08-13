@@ -25,7 +25,8 @@ Declaration(NamedIndividual(:_heurbpp_th))
 ClassAssertion(:Hierarchy :_heurbpp_th)
 AnnotationAssertion(rdfs:comment :_heurbpp_th "The strict time hierarchy for HeurBPP, comprised of classes HeurBPTIME(n[power]c) for constants c.")
 ObjectPropertyAssertion(
-    Annotation(:reference "FS04")
+    Annotation(:reference/zoo "[FS04]")
+    Annotation(:reference/doi "10.1109/FOCS.2004.33")
     Annotation(rdfs:comment "This axiom formalises the statement that [FS04] showed a strict hierarchy theorem for HeurBPP, and thus HeurBPP is not equal to HeurBPTIME(n[power]c) for any fixed c. This is modeled by stating that HeurBPP is the union of the corresponding hierarchy.")
     :isUnionOf :HeurBPP :_heurbpp_th
 )

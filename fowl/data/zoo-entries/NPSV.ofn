@@ -22,7 +22,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSV "The class of NPMV fun
     # Metadata and definition for NPSV
     AnnotationAssertion(rdfs:label :NPSV "NP Single Value")
     AnnotationAssertion(rdfs:comment :NPSV "The class of NPMV functions that are single-valued (i.e., such that every accepting path outputs the same value).")
-    AnnotationAssertion(:reference :NPSV "BLS84")
+    AnnotationAssertion(:reference/zoo :NPSV "[BLS84]")
+    AnnotationAssertion(:reference/doi :NPSV "10.1137/0213030")
     # "The class of NPMV functions that are single-valued" implies NPSV is a subclass of NPMV.
     ObjectPropertyAssertion(:isSubClassOf :NPSV :NPMV)
     # "Contains NPSV_t."

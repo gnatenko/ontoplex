@@ -19,6 +19,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_sup_NP_log2 "P^NP[log^2]:
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_sup_NP_log2 "Same as P^NP[log], except that now log^2 queries can be made.\\n\\nThe model-checking problem for a certain temporal logic is P^NP[log^2]-complete [Sch03].\\n\\nFor all k ≥ 1, P with log^k adaptive queries to NP coincides with P with log^k−1 rounds of (polynomially many) nonadaptive queries [CS92].")
 Declaration(NamedIndividual(:SAT))
 Declaration(NamedIndividual(:MC_TemporalLogic_Sch03))
+Declaration(NamedIndividual(:_CS92_Theorem))
 ############################
 #   Class Assertions
 ############################
@@ -29,6 +30,7 @@ ClassAssertion(:Class :P_sup_NP_log)
 ClassAssertion(:Class :P_sup_NP_log2)
 ClassAssertion(:Oracle :SAT)
 ClassAssertion(:Problem :MC_TemporalLogic_Sch03)
+ClassAssertion(:AbstractEntity :_CS92_Theorem)
 ############################
 #   Annotations
 ############################
@@ -57,10 +59,12 @@ ObjectPropertyAssertion(:isSubClassOf :P_sup_NP_log2 :P_sup_NP)
 # From the text: "The model-checking problem for a certain temporal logic is P[power]NP[log[power]2]-complete [Sch03]."
 # Completeness means the problem is in the class and is hard for the class.
 # We assume standard polynomial-time reductions.
-ObjectPropertyAssertion(Annotation(:reference "Sch03") :isMemberOf :MC_TemporalLogic_Sch03 :P_sup_NP_log2)
-ObjectPropertyAssertion(Annotation(:reference "Sch03") :isHardFor_wrtPolyTimeReductions :MC_TemporalLogic_Sch03 :P_sup_NP_log2)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sch03]") Annotation(:reference/doi "10.1007/3-540-45061-0_62") :isMemberOf :MC_TemporalLogic_Sch03 :P_sup_NP_log2)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sch03]") Annotation(:reference/doi "10.1007/3-540-45061-0_62") :isHardFor_wrtPolyTimeReductions :MC_TemporalLogic_Sch03 :P_sup_NP_log2)
 # From the text: "For all k ≥ 1, P with log[power]k adaptive queries to NP coincides with
 # P with log[power]k−1 rounds of (polynomially many) nonadaptive queries [CS92]."
-# This general theorem is hard to state directly in OWL. We reify it as an abstract entity
-# and describe it with annotations.
+# This general theorem is hard to state directly in OWL. It is formalized as the fowl:tptp_annotation
+# on :_CS92_Theorem in fowl/axioms.ofn (which itself lacks a :reference value; that shared-file edit is deferred).
+AnnotationAssertion(:reference/zoo :_CS92_Theorem "[CS92]")
+AnnotationAssertion(:reference/doi :_CS92_Theorem "10.1007/3-540-55210-3_192")
 )

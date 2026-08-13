@@ -45,14 +45,19 @@ ObjectPropertyAssertion(:dTime :E :TwoExpLin)
 # The predicate 'has_nonzero_measure_in' is not part of the base ontology and is introduced for this formula.
 # ESPACE is not contained in P/poly [Kan82].
 ObjectPropertyAssertion(
-    Annotation(:reference "[Kan82]")
+    Annotation(:reference/zoo "[Kan82]")
+    Annotation(:reference/doi "10.1016/s0019-9958(82)90382-5")
     :isNotSubClassOf :ESPACE :P_poly
 )
 # Formalising the structure of P/poly as an extension of P.
-ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+# Background scaffolding (not stated in this entry's text): P/poly is P with polynomial advice.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of P/poly as P extended by polynomial advice, added as scaffolding; the text only asserts ESPACE is not contained in P/poly.") :extendsByAdvice_polynomial :P_poly :P)
 # ESPACE is not contained in BQP/mpoly [NY03].
 ObjectPropertyAssertion(
-    Annotation(:reference "[NY03]")
+    Annotation(:reference/zoo "[NY03]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/")
+    Annotation(:reference/arxiv "quant-ph/0305100")
+    Annotation(:reference/doi "10.1016/j.ipl.2004.02.005")
     :isNotSubClassOf :ESPACE :BQP_mpoly
 )
 # See also: EXPSPACE.

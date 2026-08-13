@@ -17,7 +17,8 @@ ClassAssertion(:Class :ZPP)
 ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/⊕EXP> :EXP)
 ClassAssertion(
     Annotation(:comment "A reified statement asserting the existence of an oracle A such that ⊕EXP[power]A = ZPP[power]A.")
-    Annotation(:reference "[BBF98]")
+    Annotation(:reference/zoo "[BBF98]")
+    Annotation(:reference/doi "10.1145/276698.276737")
     
     :AbstractEntity <https://ontoplex.org/_rel_⊕EXP_eq_ZPP>
 )

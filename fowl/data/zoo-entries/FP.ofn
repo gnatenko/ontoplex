@@ -85,7 +85,8 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^Har87b_oracle_logqueri
 ObjectPropertyAssertion(:isLogQueryVersionOf <https://ontoplex.org/P^Har87b_oracle_logqueries> <https://ontoplex.org/P^Har87b_oracle>)
 # P[power]O != P[power]O[log] for some oracle O [Har87b]
 ObjectPropertyAssertion(
-    Annotation(:reference "[Har87b]")
+    Annotation(:reference/zoo "[Har87b]")
+    Annotation(:reference/doi "10.1142/9789812794499_0029")
     Annotation(rdfs:comment "This assertion instantiates the fact that P[power]O != P[power]O[log] for some oracle O. The inequality implies non-containment in at least one direction.")
     :isNotSubClassOf <https://ontoplex.org/P^Har87b_oracle> <https://ontoplex.org/P^Har87b_oracle_logqueries>
 )

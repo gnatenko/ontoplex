@@ -43,7 +43,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QNC "The class of decision 
     # The oracle for QNC is a QNC-complete problem.
     ObjectPropertyAssertion(:isHardFor :QNC-complete :QNC)
     ObjectPropertyAssertion(:isMemberOf :QNC-complete :QNC)
-    ObjectPropertyAssertion(Annotation(:reference "CW00") :isMemberOf :factoring <https://ontoplex.org/ZPP^QNC>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[CW00]") Annotation(:reference/arxiv "quant-ph/0006004") Annotation(:reference/doi "10.1109/sfcs.2000.892140") :isMemberOf :factoring <https://ontoplex.org/ZPP^QNC>)
     # Formalises: Is incomparable with BPP as far as anyone knows.
     ObjectPropertyAssertion(
         Annotation(:hypothesis "true")

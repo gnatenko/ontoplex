@@ -22,15 +22,18 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :Q "The class of problems so
     ClassAssertion(:Class :_NTIME_n)
     AnnotationAssertion(:comment :_NTIME_n "A helper individual for the class of problems solvable by a nondeterministic multitape Turing machine in exactly n steps.")
     ObjectPropertyAssertion(
-        Annotation(:reference "[BG69]")
+        Annotation(:reference/zoo "[BG69]")
+        Annotation(:reference/doi "10.1007/bf01705890")
         :nTime :_NTIME_n :Id
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[BG69]")
+        Annotation(:reference/zoo "[BG69]")
+        Annotation(:reference/doi "10.1007/bf01705890")
         :nTime :Q :Lin
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[BG69]")
+        Annotation(:reference/zoo "[BG69]")
+        Annotation(:reference/doi "10.1007/bf01705890")
         :isEqualTo :Q :_NTIME_n
     )
     ObjectPropertyAssertion(:isSubClassOf :GCSL :Q)

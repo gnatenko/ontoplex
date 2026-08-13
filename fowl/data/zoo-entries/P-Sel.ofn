@@ -17,7 +17,8 @@ ClassAssertion(:Class :R)
 # Annotations for P-Sel
 AnnotationAssertion(rdfs:label :P-Sel "P-Selective Sets")
 AnnotationAssertion(:comment :P-Sel "The class of decision problems for which there is a polynomial-time algorithm that, given two instances, one 'yes' and one 'no', can always decide which is the 'yes' instance.")
-AnnotationAssertion(:reference :P-Sel "[Sel79]")
+AnnotationAssertion(:reference/zoo :P-Sel "[Sel79]")
+AnnotationAssertion(:reference/doi :P-Sel "10.1007/3-540-09510-1_44")
 # Annotation for R
 AnnotationAssertion(:comment :R "The class of recursive decision problems, i.e., problems decidable by a Turing machine that always halts.")
 # Fact from [Sel79]: if NP is contained in P-Sel then P = NP.

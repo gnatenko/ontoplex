@@ -26,16 +26,23 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :Check "The class of problem
     ############################
     AnnotationAssertion(rdfs:label :Check "Checkable Languages")
     AnnotationAssertion(rdfs:comment :Check "The class of problems such that a polynomial-time program P that allegedly solves them can be checked efficiently. That is, f is in Check if there exists a BPP algorithm C such that for all programs P and inputs x, If P(y)=f(y) for all inputs y, then C[power]P(x) (C with oracle access to P) accepts with probability at least 2/3. If P(x) is not equal to f(x) then C[power]P(x) accepts with probability at most 1/3.")
-    AnnotationAssertion(Annotation(:comment "The class Check was introduced in [BK89].") :reference :Check "BK89")
+    AnnotationAssertion(Annotation(:comment "The class Check was introduced in [BK89].") :reference/zoo :Check "[BK89]")
+    AnnotationAssertion(:reference/doi :Check "10.1145/73007.73015")
     # It was shown in [BK89] that Check equals frIP ∩ cofrIP.
     # This equality is expressed using a first-order formula, as it involves an intersection of classes represented as individuals.
 
     # Check is contained in NEXP ∩ coNEXP [FRS88].
     # This is equivalent to Check being a subclass of NEXP and a subclass of coNEXP.
-    ObjectPropertyAssertion(Annotation(:reference "FRS88") :isSubClassOf :Check :NEXP)
-    ObjectPropertyAssertion(Annotation(:reference "FRS88") :isSubClassOf :Check :coNEXP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[FRS88]") Annotation(:reference/doi "10.1016/0304-3975(94)90251-8") :isSubClassOf :Check :NEXP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[FRS88]") Annotation(:reference/doi "10.1016/0304-3975(94)90251-8") :isSubClassOf :Check :coNEXP)
     # [BG94] show that if NEE is not contained in BPEE then NP is not contained in Check.
-    # This conditional statement is not expressible in OWL and is captured by a TPTP annotation.
+    # This conditional statement is not expressible in OWL and is captured by a TPTP annotation (fof(bg94_theorem, ...) in fowl/axioms.ofn).
+    Declaration(NamedIndividual(:_fact_bg94_check_conditional))
+    ClassAssertion(:AbstractEntity :_fact_bg94_check_conditional)
+    AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_bg94_check_conditional "If NEE is not contained in BPEE then NP is not contained in Check.")
+    AnnotationAssertion(Annotation(:hypothesis "true") :reference/zoo :_fact_bg94_check_conditional "[BG94]")
+    AnnotationAssertion(:reference/dblp :_fact_bg94_check_conditional "journals/siamcomp/BellareG94")
+    AnnotationAssertion(:reference/doi :_fact_bg94_check_conditional "10.1137/S0097539792228289")
 
     ############################
     # Complementary Classes

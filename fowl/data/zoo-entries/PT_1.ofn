@@ -13,15 +13,18 @@ ClassAssertion(:Class :PL_1)
 ClassAssertion(:Class :PL_infinity)
 AnnotationAssertion(rdfs:label :PT_1 "Polynomial Threshold Functions")
 AnnotationAssertion(
-    Annotation(:reference "BS90")
+    Annotation(:reference/zoo "[BS90]")
+    Annotation(:reference/doi "10.1137/0221003")
     rdfs:comment :PT_1 "The class of Boolean functions f:{-1,1}[power]n->{-1,1} such that f(x)=sgn(p(x)), where p is a polynomial having a number of terms polynomial in n."
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "BS90")
+    Annotation(:reference/zoo "[BS90]")
+    Annotation(:reference/doi "10.1137/0221003")
     :isStrictSubClassOf :PL_1 :PT_1
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "BS90")
+    Annotation(:reference/zoo "[BS90]")
+    Annotation(:reference/doi "10.1137/0221003")
     :isStrictSubClassOf :PT_1 :PL_infinity
 )
 )

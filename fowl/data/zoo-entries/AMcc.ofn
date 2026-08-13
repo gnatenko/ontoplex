@@ -20,6 +20,7 @@ Declaration(NamedIndividual(:AM_cc_cap_coAM_cc))
 ClassAssertion(:Class :AM_cc)
 AnnotationAssertion(rdfs:label :AM_cc "AM[power]cc")
 # "It is open to prove that there exists an explicit two-party function that is not in AM[power]cc."
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :AM_cc "It is open to prove that there exists an explicit two-party function that is not in AM^cc.")
 ############################
 #   Individual: coAM_cc
 ############################
@@ -51,7 +52,8 @@ AnnotationAssertion(
 ObjectPropertyAssertion(:isSubClassOf :AM_cc :PH_cc)
 # "AM[power]cc ∩ coAM[power]cc is not contained in PP[power]cc if partial functions are allowed [Kla11]."
 ObjectPropertyAssertion(
-    Annotation(:reference "Kla11")
+    Annotation(:reference/zoo "[Kla11]")
+    Annotation(:reference/doi "10.1109/ccc.2011.33")
     Annotation(:comment "This statement holds under the condition that partial functions are allowed.")
     :isNotSubClassOf :AM_cc_cap_coAM_cc :PP_cc
 )

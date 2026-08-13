@@ -13,7 +13,8 @@ ClassAssertion(:Bound :QuasiPoly)
 AnnotationAssertion(rdfs:comment :QuasiPoly "The class of functions 2[power]O((log n)[power]k) for some constant k.")
 # Definition of BPQP from [CNS99]
 ObjectPropertyAssertion(
-    Annotation(:reference "[CNS99]")
+    Annotation(:reference/zoo "[CNS99]")
+    Annotation(:reference/doi "10.1145/301250.301444")
     :bpTime :BPQP :QuasiPoly
 )
 Declaration(NamedIndividual(:_bpqp_h))
@@ -23,10 +24,25 @@ Declaration(NamedIndividual(:_bpqp_h))
 # The strictness property itself is expressed using a TPTP formula.
 ClassAssertion(
     Annotation(:hypothesis "This is known to hold if either #P does not have a subexponential-time bounded-error algorithm, or EXP does not have subexponential-size circuits.")
-    Annotation(:reference "[CNS99]")
+    Annotation(:reference/zoo "[CNS99]")
+    Annotation(:reference/doi "10.1145/301250.301444")
     
     
     :Hierarchy :_bpqp_h
+)
+# Hypothesis condition (1): #P does not have a subexponential-time bounded-error algorithm.
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:reference/zoo "[CNS99]")
+    Annotation(:reference/doi "10.1145/301250.301444")
+    :isNotSubClassOf <https://ontoplex.org/#P> :BPSUBEXP
+)
+# Hypothesis condition (2): EXP does not have subexponential-size circuits.
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:reference/zoo "[CNS99]")
+    Annotation(:reference/doi "10.1145/301250.301444")
+    :isNotSubClassOf :EXP :EXP_subexp_advice
 )
 # BPQP is the union of the classes in the BPQP hierarchy.
 ObjectPropertyAssertion(:isUnionOf :BPQP :_bpqp_h)
@@ -43,12 +59,12 @@ ClassAssertion(:Class :EXP)
 # Class P
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
-# Class P/subexp
-Declaration(NamedIndividual(:P_subexp_advice))
-ClassAssertion(:Class :P_subexp_advice)
-AnnotationAssertion(rdfs:comment :P_subexp_advice "The class P/subexp, i.e., problems solvable in polynomial time with subexponential-size advice strings.")
+# Class EXP/subexp (subexponential-size circuits) for hypothesis condition (2)
+Declaration(NamedIndividual(:EXP_subexp_advice))
+ClassAssertion(:Class :EXP_subexp_advice)
+AnnotationAssertion(rdfs:comment :EXP_subexp_advice "The class of problems solvable with subexponential-size circuits, i.e., EXP with subexponential-size advice (condition (2) of the [CNS99] hypothesis).")
 # Custom property to model subexponential advice, analogous to existing :extendsByAdvice_* properties.
-ObjectPropertyAssertion(:extendsByAdvice_subexponential :P_subexp_advice :P)
+ObjectPropertyAssertion(:extendsByAdvice_subexponential :EXP_subexp_advice :EXP)
 # Class BPSUBEXP = BPTIME(2[power](n[power]epsilon))
 Declaration(NamedIndividual(:BPSUBEXP))
 ClassAssertion(:Class :BPSUBEXP)

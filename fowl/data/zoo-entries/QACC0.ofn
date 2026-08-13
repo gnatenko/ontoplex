@@ -5,7 +5,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 ClassAssertion(
-    Annotation(:reference "[Moo99]")
+    Annotation(:reference/zoo "[Moo99]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/")
     Annotation(:comment "The class QACC[power]0 (Quantum ACC[power]0) was defined in [Moo99].")
     :Class
     <https://ontoplex.org/QACC^0>
@@ -21,8 +22,10 @@ AnnotationAssertion(rdfs:label :QAC0_p "QAC^0[p]")
 AnnotationAssertion(:comment :QAC0_p "Represents the class QAC[power]0[p] for an arbitrary prime p.")
 ObjectPropertyAssertion(
     Annotation(
-        :reference "[GHP00]"
+        :reference/zoo "[GHP00]"
     )
+    Annotation(:reference/arxiv "quant-ph/0106017")
+    Annotation(:reference/doi "10.1109/ccc.2000.856756")
     Annotation(
         :comment "The equality QACC[power]0 = QAC[power]0[p] holds for any prime p. This was shown in [GHP00]. The universal quantification 'for any prime p' is captured in the tptp_annotation."
     )

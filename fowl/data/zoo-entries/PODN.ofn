@@ -14,7 +14,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PODN "The subclass of TFNP 
     AnnotationAssertion(rdfs:comment :PODN "The subclass of TFNP function problems that are guaranteed to have a solution because of the lemma that 'every finite graph has an even number of odd-degree nodes.'")
     ObjectPropertyAssertion(:isSubClassOf :PODN :TFNP)
     ObjectPropertyAssertion(
-        Annotation(:reference "Pap90")
+        Annotation(:reference/zoo "[Pap90]")
+        Annotation(:reference/doi "10.1109/FSCS.1990.89602")
         :isEqualTo :PODN :PPA
     )
 )

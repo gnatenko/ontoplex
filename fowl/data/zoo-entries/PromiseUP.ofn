@@ -30,7 +30,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PromiseUP "The class of pro
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/RP^PromiseUP> :RP)
     # The main result of [VV86] is that NP is contained in RP[power]PromiseUP.
     ObjectPropertyAssertion(
-        Annotation(:reference "[VV86]")
+        Annotation(:reference/zoo "[VV86]")
+        Annotation(:reference/doi "10.1016/0304-3975(86)90135-0")
         Annotation(rdfs:comment "Although not originally stated with this notation, this is the main result of [VV86].")
         :isSubClassOf :NP <https://ontoplex.org/RP^PromiseUP>
     )

@@ -40,11 +40,15 @@ AnnotationAssertion(rdfs:label :_sle "Symmetric Linear Exponent Hierarchy")
 AnnotationAssertion(rdfs:comment :S_2E "Same as S_2P, except that the predicate P may be exponential.")
 AnnotationAssertion(rdfs:comment :O_2E "Defined analogously to O_2P.")
 AnnotationAssertion(
-    Annotation(:reference "Li23")
+    Annotation(:reference/zoo "[Li23]")
+    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/")
+    Annotation(:reference/doi "10.3897/bdj.11.e114147.figure2")
     rdfs:comment :S_2E "Requires maximal sized circuits (that is, size [Omega](2[power]n/n))."
 )
 AnnotationAssertion(
-    Annotation(:reference "Li23")
+    Annotation(:reference/zoo "[Li23]")
+    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/")
+    Annotation(:reference/doi "10.3897/bdj.11.e114147.figure2")
     rdfs:comment :O_2E "Requires maximal sized circuits (that is, size [Omega](2[power]n/n))."
 )
 )

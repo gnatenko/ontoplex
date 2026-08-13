@@ -33,12 +33,15 @@ ClassAssertion(:Class :EXP)
 ObjectPropertyAssertion(:isNonSignalingVersionOf :MIPns :MIP)
 # MIP[power]ns with two provers is equal to PSPACE [Ito10].
 ObjectPropertyAssertion(
-    Annotation(:reference "Ito10")
+    Annotation(:reference/zoo "[Ito10]")
+    Annotation(:reference/arxiv "0908.2363")
+    Annotation(:reference/doi "10.1007/978-3-642-14165-2_13")
     :isEqualTo :MIPns_2provers :PSPACE
 )
 # MIP[power]ns with polylogarithmically many provers is equal to EXP [KRR13].
 ObjectPropertyAssertion(
-    Annotation(:reference "KRR13")
+    Annotation(:reference/zoo "[KRR13]")
+    Annotation(:reference/doi "10.1145/2591796.2591809")
     :isEqualTo :MIPns_polylog_provers :EXP
 )
 ############################

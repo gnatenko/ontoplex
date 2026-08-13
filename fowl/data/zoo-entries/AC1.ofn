@@ -41,5 +41,14 @@ ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AC^1> <https://ontop
 ObjectPropertyAssertion(:isSubClassOf :NL :DET)
 ObjectPropertyAssertion(:isSubClassOf :DET <https://ontoplex.org/NC^2>)
 # "...but no containment is known in either direction between AC[power]1 and DET."
-# This is expressed by stating that the two inclusion relationships are open problems (conjectures).
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:comment "It is open whether AC^1 is contained in DET.")
+    :isSubClassOf <https://ontoplex.org/AC^1> :DET
+)
+ObjectPropertyAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:comment "It is open whether DET is contained in AC^1.")
+    :isSubClassOf :DET <https://ontoplex.org/AC^1>
+)
 )

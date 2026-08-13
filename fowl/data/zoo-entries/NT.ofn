@@ -8,23 +8,50 @@ Ontology(
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NT "NT: Near-Testable")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :NT "The class of decision problems such that whether the answer on input x agrees with the answer on input x-1 (that is, the lexicographic predecessor of x) is solvable in polynomial time.  The Turing machine has to decide agreement or disagreement without access to the answer for x-1.\\n\\nIs contained in E, NT*, and ⊕P.  Defined in [GHJ+91] to study ⊕P-complete problems.  They show  that P, NT, NT*, and ⊕P are either all equal or strictly nested.  In particular, they differ with probability 1 relative to a random oracle.")
     Declaration(NamedIndividual(<https://ontoplex.org/NT_*>))
-    Declaration(NamedIndividual(:P))
-    Declaration(NamedIndividual(:ParityP))
-    ClassAssertion(:Class :FP)
-    ClassAssertion(:Class :NT)
-    ClassAssertion(:Class <https://ontoplex.org/NT_*>)
-    ClassAssertion(:Class :P)
-    ClassAssertion(:Class :ParityP)
+     Declaration(NamedIndividual(:P))
+     Declaration(NamedIndividual(:ParityP))
+     Declaration(NamedIndividual(:E))
+     ClassAssertion(:Class :FP)
+     ClassAssertion(:Class :NT)
+     ClassAssertion(:Class <https://ontoplex.org/NT_*>)
+     ClassAssertion(:Class :P)
+     ClassAssertion(:Class :ParityP)
+     ClassAssertion(:Class :E)
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/NT_*> "Defined like NT, but with a more general ordering on inputs. A problem L is in NT* if, first, there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest. The size of the lineage of each x must also be bounded by 2[power]poly(|x|). Second, if L(x) is the Boolean answer to L on input x, then L(x)+L(pred(x)) is computable in polynomial time; or if pred(x) does not exist, L(x) is computable in polynomial time. Defined in [GHJ+91].")
     ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
     ObjectPropertyAssertion(:isParityVersionOf :ParityP :P)
     ObjectPropertyAssertion(
-        Annotation(:reference "GHJ+91")
+        Annotation(:reference/zoo "[GHJ+91]")
+        Annotation(:reference/doi "10.1137/0220033")
         :isSubClassOf :NT <https://ontoplex.org/NT_*>
     )
-    ObjectPropertyAssertion(
-        Annotation(:reference "GHJ+91")
-        :isSubClassOf <https://ontoplex.org/NT_*> :ParityP
-    )
-    
+     ObjectPropertyAssertion(
+         Annotation(:reference/zoo "[GHJ+91]")
+         Annotation(:reference/doi "10.1137/0220033")
+         :isSubClassOf <https://ontoplex.org/NT_*> :ParityP
+     )
+     ObjectPropertyAssertion(
+         Annotation(:reference/zoo "[GHJ+91]")
+         Annotation(:reference/doi "10.1137/0220033")
+         :isSubClassOf :NT :E
+     )
+     # In particular, P, NT, NT*, and ⊕P differ with probability 1 relative to a random oracle.
+     # Modeled after NPSPACE.ofn: a named random oracle and relativised classes, with a non-containment witness.
+     Declaration(NamedIndividual(:RandomOracle_NT))
+     ClassAssertion(:Oracle :RandomOracle_NT)
+     Declaration(NamedIndividual(:P_rel_RandomOracle_NT))
+     ClassAssertion(:Class.Relative :P_rel_RandomOracle_NT)
+     ObjectPropertyAssertion(:hasBase :P_rel_RandomOracle_NT :P)
+     ObjectPropertyAssertion(:hasPower :P_rel_RandomOracle_NT :RandomOracle_NT)
+     Declaration(NamedIndividual(:NT_rel_RandomOracle_NT))
+     ClassAssertion(:Class.Relative :NT_rel_RandomOracle_NT)
+     ObjectPropertyAssertion(:hasBase :NT_rel_RandomOracle_NT :NT)
+     ObjectPropertyAssertion(:hasPower :NT_rel_RandomOracle_NT :RandomOracle_NT)
+     ObjectPropertyAssertion(
+         Annotation(:reference/zoo "[GHJ+91]")
+         Annotation(:reference/doi "10.1137/0220033")
+         Annotation(:comment "Relative to a random oracle, P, NT, NT*, and ⊕P differ with probability 1; P and NT differing is asserted here as the witness.")
+         :isNotSubClassOf :P_rel_RandomOracle_NT :NT_rel_RandomOracle_NT
+     )
+     
 )

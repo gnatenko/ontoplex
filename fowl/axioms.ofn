@@ -41,10 +41,13 @@ Declaration(ObjectProperty(:isHardFor))
 Declaration(ObjectProperty(:isHardFor_wrtLogSpaceReductions))
 Declaration(ObjectProperty(:isHardFor_wrtPolyTimeReductions))
 Declaration(ObjectProperty(:isLevelOf))
+Declaration(ObjectProperty(:isMaximisationVersionOf))
 Declaration(ObjectProperty(:isMemberOf))
+Declaration(ObjectProperty(:isMultivaluedVersionOf))
 Declaration(ObjectProperty(:isNextLevel))
 Declaration(ObjectProperty(:isNotSubClassOf))
 Declaration(ObjectProperty(:isOnLevel))
+Declaration(ObjectProperty(:isOptimisationVersionOf))
 Declaration(ObjectProperty(:isParityVersionOf))
 Declaration(ObjectProperty(:isReducibleTo))
 Declaration(ObjectProperty(:isReducibleTo_inLogSpace))
@@ -61,6 +64,11 @@ Declaration(AnnotationProperty(fowl:tptp_annotation))
 Declaration(AnnotationProperty(:comment))
 Declaration(AnnotationProperty(:hypothesis))
 Declaration(AnnotationProperty(:reference))
+Declaration(AnnotationProperty(:reference/eccc))
+Declaration(AnnotationProperty(:reference/arxiv))
+Declaration(AnnotationProperty(:reference/dblp))
+Declaration(AnnotationProperty(:reference/doi))
+Declaration(AnnotationProperty(:reference/zoo))
 Declaration(AnnotationProperty(<https://ontoplex.org/zoo/body>))
 Declaration(AnnotationProperty(<https://ontoplex.org/zoo/head>))
 Declaration(AnnotationProperty(:alternativeName))
@@ -395,6 +403,14 @@ AsymmetricObjectProperty(:isOnLevel)
 IrreflexiveObjectProperty(:isOnLevel)
 ObjectPropertyDomain(:isOnLevel :Class)
 ObjectPropertyRange(:isOnLevel :LevelOfHierarchy)
+AnnotationAssertion(rdfs:comment :isOptimisationVersionOf "Expresses that the source class is the optimisation version of the target class. E.g., :isOptimisationVersionOf(:OptP, :NP).")
+SubObjectPropertyOf(:isOptimisationVersionOf :modifierRelation)
+FunctionalObjectProperty(:isOptimisationVersionOf)
+InverseFunctionalObjectProperty(:isOptimisationVersionOf)
+AsymmetricObjectProperty(:isOptimisationVersionOf)
+IrreflexiveObjectProperty(:isOptimisationVersionOf)
+ObjectPropertyDomain(:isOptimisationVersionOf :Class)
+ObjectPropertyRange(:isOptimisationVersionOf :Class)
 AnnotationAssertion(:comment :isParityVersionOf "Expresses the relation that is e.g. between [plus]P and P")
 SubObjectPropertyOf(:isParityVersionOf :modifierRelation)
 FunctionalObjectProperty(:isParityVersionOf)
@@ -535,7 +551,8 @@ ObjectPropertyRange(:bqTime :Bound)
 FunctionalObjectProperty(:bqTime)
 AsymmetricObjectProperty(:bqTime)
 IrreflexiveObjectProperty(:bqTime)
-AnnotationAssertion(:reference :cSize "SM02")
+AnnotationAssertion(:reference/zoo :cSize "[SM02]")
+AnnotationAssertion(:reference/doi :cSize "10.1145/602220.602223")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :cSize "The class of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)).\\nSo for example, CSIZE(poly(n)) (the union of CSIZE(n^k) over all k) equals P/poly.\\nDefined in [SM02] among other places.")
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :cSize "CSIZE(f(n)): Circuit Size f(n)")
 AnnotationAssertion(rdfs:comment :cSize "A defining relation for classes of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)), where f(n) is a function from the given bound.")
@@ -1005,6 +1022,14 @@ ObjectPropertyDomain(:isLogQueryVersionOf :Class)
 ObjectPropertyRange(:isLogQueryVersionOf :Class)
 AsymmetricObjectProperty(:isLogQueryVersionOf)
 IrreflexiveObjectProperty(:isLogQueryVersionOf)
+AnnotationAssertion(rdfs:comment :isMaximisationVersionOf "Expresses that the source class is the maximisation version of the target class. E.g., :isMaximisationVersionOf(:MaxNP, :NP) and :isMaximisationVersionOf(:MaxSNP, :SNP).")
+SubObjectPropertyOf(:isMaximisationVersionOf :modifierRelation)
+FunctionalObjectProperty(:isMaximisationVersionOf)
+InverseFunctionalObjectProperty(:isMaximisationVersionOf)
+AsymmetricObjectProperty(:isMaximisationVersionOf)
+IrreflexiveObjectProperty(:isMaximisationVersionOf)
+ObjectPropertyDomain(:isMaximisationVersionOf :Class)
+ObjectPropertyRange(:isMaximisationVersionOf :Class)
 AnnotationAssertion(rdfs:comment :isMiddleBitVersionOf "Expresses that the source class is defined via the middle bit of a function from the target function class. E.g., :isMiddleBitVersionOf(:MP, :sharpP).")
 SubObjectPropertyOf(:isMiddleBitVersionOf :modifierRelation)
 AnnotationAssertion(:comment :isMinimizationAnalogueOf "Expresses that the source class is defined analogously to the target class, but concerns minimization problems whereas the target class concerns maximization problems.")
@@ -1037,6 +1062,14 @@ AsymmetricObjectProperty(:isMonotoneVersionOf)
 IrreflexiveObjectProperty(:isMonotoneVersionOf)
 AnnotationAssertion(rdfs:comment :isMultiPlayerVersionOf "Expresses that a class is a multi-player (k>2) version of a (presumably 2-player) class.")
 SubObjectPropertyOf(:isMultiPlayerVersionOf :modifierRelation)
+AnnotationAssertion(rdfs:comment :isMultivaluedVersionOf "Expresses that the source class is the (possibly partial, possibly multivalued) function version of the target class. E.g., :isMultivaluedVersionOf(:NPMV, :NP).")
+SubObjectPropertyOf(:isMultivaluedVersionOf :modifierRelation)
+FunctionalObjectProperty(:isMultivaluedVersionOf)
+InverseFunctionalObjectProperty(:isMultivaluedVersionOf)
+AsymmetricObjectProperty(:isMultivaluedVersionOf)
+IrreflexiveObjectProperty(:isMultivaluedVersionOf)
+ObjectPropertyDomain(:isMultivaluedVersionOf :Class)
+ObjectPropertyRange(:isMultivaluedVersionOf :Class)
 AnnotationAssertion(:comment :isNonInteractiveVersionOf "Expresses that the source class is a non-interactive version of the target class (e.g., NISZK is the non-interactive version of SZK).")
 SubObjectPropertyOf(:isNonInteractiveVersionOf :modifierRelation)
 FunctionalObjectProperty(:isNonInteractiveVersionOf)
@@ -1333,7 +1366,8 @@ ClassAssertion(:Class :3SUM-hard)
 ClassAssertion(:Class <https://ontoplex.org/AM[polylog]>)
 ClassAssertion(:Class <https://ontoplex.org/AW*>)
 Declaration(NamedIndividual(<https://ontoplex.org/AW[t]>))
-AnnotationAssertion(:reference <https://ontoplex.org/AW[t]> "[DF99]")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/AW[t]> "[DF99]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/AW[t]> "10.1007/978-1-4612-0515-9")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/AW[t]> "Defined as being the same as AW[SAT], except that the underlying formula F can have depth at most t.")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/AW[t]> "Alternating W[t]")
 ClassAssertion(:Class <https://ontoplex.org/AW[t]>)
@@ -1345,10 +1379,13 @@ AnnotationAssertion(rdfs:comment :NonuniformClass "A class of problems defined b
 SubClassOf(:NonuniformClass :Class)
 Declaration(NamedIndividual(<https://ontoplex.org/QNC^1>))
 AnnotationAssertion(
-        Annotation(:reference "[ASV00]")
+        Annotation(:reference/zoo "[ASV00]")
+        Annotation(:reference/arxiv "quant-ph/0003136")
         rdfs:comment <https://ontoplex.org/QNC^1> "In contrast to NC[power]1, it is not clear how to simulate QNC[power]1 on a quantum computer in which one qubit is initialized to a pure state, and the remaining qubits are in the maximally mixed state."
     )
-AnnotationAssertion(:reference <https://ontoplex.org/QNC^1> "[MN02]")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/QNC^1> "[MN02]")
+AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QNC^1> "quant-ph/9808027")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/QNC^1> "10.1137/S0097539799355053")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC^1> "Same as QNC, but logarithmic depth instead of polylogarithmic depth.
 At one point, this wiki incorrectly said that it was QNC but with exact answers instead of bounded error; this was probably someone's confusion with classes like QCMA_1 vs QCMA and QMA_1 vs QMA.
 In theory this could be QNC_1, but such a class does not seem to appear in the literature (yet)!
@@ -1387,7 +1424,8 @@ SubClassOf(:FunctionClass :Class)
 SubClassOf(:SelfReducibleProblem :Problem)
 SubClassOf(:NonuniformClass :Class)
 AnnotationAssertion(
-    Annotation(:reference "[Bra77]")
+    Annotation(:reference/zoo "[Bra77]")
+    Annotation(:reference/doi "10.1007/3-540-08138-0_11")
     fowl:tptp_annotation <https://ontoplex.org/1NAuxPDA^p> "fof(definition_1NAuxPDA_p_closure, axiom, (![L]: (isMemberOf(L, '1NAuxPDA[power]p') <=> (?[L_cfl]: (isMemberOf(L_cfl, 'CFL') & isReducibleTo_inOneWayLogSpace(L, L_cfl))))))."
 )
 AnnotationAssertion(fowl:tptp_annotation :3SUM-hard "fof(definition_3SUM_hard, axiom, (![P]: (isMemberOf(P, 'ontoplex:3SUM-hard') <=> isReducibleTo_inSubQuadraticTime('ontoplex:3SUM', P)))).")
@@ -1414,7 +1452,8 @@ AnnotationAssertion(fowl:tptp_annotation :_fact_oracle_am_not_in_pp "fof(oracle_
 AnnotationAssertion(fowl:tptp_annotation :_fact_derandomization_am_np "fof(derandomization_am_np, axiom, ((?[L]: (isMemberOf(L, class_intersection('NE', 'coNE')) & requires_nondeterministic_circuit_size_2_omega_n(L))) => isEqualTo('AM', 'NP'))).")
 AnnotationAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "[PV04]")
+    Annotation(:reference/zoo "[PV04]")
+    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2004/053/")
     Annotation(rdfs:comment "If coNP is contained in AM[polylog] then EH collapses to AM_EXP [PV04].")
     fowl:tptp_annotation :AM_EXP "fof(if_coNP_in_AMpolylog_then_EH_collapses_to_AM_EXP, axiom, (isSubClassOf(coNP, 'AM_polylog') => isEqualTo('EH', 'AM_EXP')))."
 )
@@ -1443,7 +1482,8 @@ AnnotationAssertion(fowl:tptp_annotation :AUC-SPACE_log "tff(auc_space_log_has_c
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/AW[t]> "fof(aw_t_collapses, axiom, (![T:$int]: isEqualTo(aw(T), aw_star))).")
 AnnotationAssertion(fowl:tptp_annotation :A_0PP "fof(a0pp_eq_pp_implies_ph_in_pp, axiom, (ontoplex_isEqualTo(ontoplex_A_0PP, ontoplex_PP) => ontoplex_isSubClassOf(ontoplex_PH, ontoplex_PP))).")
 AnnotationAssertion(
-    Annotation(:reference "[KI02]")
+    Annotation(:reference/zoo "[KI02]")
+    Annotation(:reference/doi "10.1007/s00037-004-0182-6")
     Annotation(rdfs:comment "This axiom formalises the theorem from [KI02]: If P = BPP or BPP is a subclass of NE, then NEXP is not a subclass of P/poly or the PERMANENT problem is not a member of AlgP/poly. The predicates correspond to object properties in the ontology. The constants p, bpp, ne, nexp, p_poly, algp_poly, permanent correspond to the individuals :P, :BPP, :NE, :NEXP, :P/poly, :AlgP/poly, :PERMANENT respectively.")
     fowl:tptp_annotation <https://ontoplex.org/AlgP/poly> "fof(ki02_theorem, axiom, (isEqualTo(p, bpp) | isSubClassOf(bpp, ne)) => (isNotSubClassOf(nexp, p_poly) | ~ isMemberOf(permanent, algp_poly)))."
 )
@@ -1462,7 +1502,8 @@ AnnotationAssertion(
     % - 'is_bh_level(C)' means that C is a class at some level of the Boolean Hierarchy."
 )
 AnnotationAssertion(
-        Annotation(:reference "[IKW01]")
+        Annotation(:reference/zoo "[IKW01]")
+        Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7")
         Annotation(rdfs:comment "This TPTP annotation formalises the statement 'EE = BPE if and only if EXP = BPP'. The biconditional relationship between two separate axioms is not expressible in OWL.")
         fowl:tptp_annotation
         :BPE
@@ -1483,13 +1524,15 @@ AnnotationAssertion(fowl:tptp_annotation :Sigma_2_p "fof(collapse_if_bpp_path_co
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP^cc> "fof(witness_equality_p, axiom, (isMemberOf('EQUALITY', 'BPP[power]cc') & ~ isMemberOf('EQUALITY', 'P[power]cc'))).")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP^cc> "fof(witness_equality, axiom, (isMemberOf('EQUALITY', 'BPP[power]cc') & ~ isMemberOf('EQUALITY', 'NP[power]cc'))).")
 AnnotationAssertion(
-    Annotation(:reference "TV02")
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
     fowl:tptp_annotation
     :BPP_par_log
     "fof(exp_in_bpp_par_log_implies_exp_eq_bpp, axiom, (isSubClassOf('EXP', 'BPP_par_log') => isEqualTo('EXP', 'BPP')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "TV02")
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
     fowl:tptp_annotation
     :BPP_par_log
     "fof(pspace_in_bpp_par_log_implies_pspace_eq_bpp, axiom, (isSubClassOf('PSPACE', 'BPP_par_log') => isEqualTo('PSPACE', 'BPP')))."
@@ -1549,7 +1592,8 @@ AnnotationAssertion(
 AnnotationAssertion(Annotation(rdfs:comment "This formalises the part of the definition stating that CLOG is not the analog of DTIME(log n).") fowl:tptp_annotation :CLOG "fof(clog_not_analog_of_dtimelog, axiom, (~ isContinuousAnalogOf('ontoplex:CLOG', 'ontoplex:DTIMELog'))).")
 AnnotationAssertion(
         Annotation(rdfs:comment "The class of #P function problems such that some underlying NP machine M witnessing membership in #P has \"clustered\" accepting paths. That is: There exists a polynomial p such that each computation path of M on each input x is exactly p(|x|) bits long. There is a length-respecting total order A having polynomial-time computable adjacency checks on the computation paths of M. The accepting paths of M on any input x are contiguous with respect to A.")
-        Annotation(:reference "[HHK+05]")
+        Annotation(:reference/zoo "[HHK+05]")
+        Annotation(:reference/doi "10.1007/3-540-48224-5_84")
         fowl:tptp_annotation <https://ontoplex.org/CL#P> "fof(cl_sharp_p_definition, axiom, (![F]: (is_member_of(F, cl_sharp_p) <=> (is_member_of(F, sharp_p) & (?[M]: (is_nptm_for(M, F) & (?[P]: (is_polynomial(P) & (![X, PATH]: (is_computation_path(PATH, M, X) => isEqualTo(path_length(PATH), apply(P, input_length(X))))))) & (?[A]: (is_total_order_on_paths(A, M) & is_length_respecting(A) & has_poly_time_adjacency_check(A) & (![X]: is_contiguous(accepted_paths(M, X), A))))))))))."
     )
 AnnotationAssertion(fowl:tptp_annotation :MMSNP "fof(mmsnp_reduces_to_csp, axiom, (![P1]: (isMemberOf(P1, 'MMSNP') => (?[P2]: (isMemberOf(P2, 'CSP') & isReducibleTo_inRandPolyTime(P1, P2)))))).")
@@ -1561,7 +1605,9 @@ AnnotationAssertion(
  <=> isMemberOf(X, cl_poly))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Vad06]")
+    Annotation(:reference/zoo "[Vad06]")
+    Annotation(:reference/eccc "http://eccc.hpi-web.de/eccc-reports/2006/TR06-056/")
+    Annotation(:reference/doi "10.1137/S0097539705447207")
     Annotation(:comment "The text states that CZK is closed under unions, and that its definition can be simplified (to use an honest, public-coin verifier). It is also noted that this was previously known only under the assumption that one-way functions exist [GMW91].")
     fowl:tptp_annotation :CZK "fof(czk_properties, axiom, (closed_under_union('CZK') & has_public_coin_honest_verifier_version('CZK')))."
 )
@@ -1572,11 +1618,14 @@ AnnotationAssertion(
 )
 AnnotationAssertion(fowl:tptp_annotation :ch "fof(counting_hierarchy_definition, axiom, (![Ckp, Ckp1, Lk, Lk1]: ((isLevelOf(Lk, 'ch') & isNextLevel(Lk, Lk1) & isOnLevel(Ckp, Lk) & isOnLevel(Ckp1, Lk1)) => (?[Oracle, RelClass]: (isHardFor(Oracle, Ckp) & isMemberOf(Oracle, Ckp) & hasBase(RelClass, 'PP') & hasPower(RelClass, Oracle) & isEqualTo(Ckp1, RelClass)))))).")
 AnnotationAssertion(
-        Annotation(:reference "BK89")
+        Annotation(:reference/zoo "[BK89]")
+        Annotation(:reference/doi "10.1145/73007.73015")
         fowl:tptp_annotation :Check "fof(check_eq_frIP_intersect_cofrIP, axiom, (![X]: (isMemberOf(X, 'Check') <=> (isMemberOf(X, frIP) & isMemberOf(X, cofrIP)))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "BG94")
+        Annotation(:reference/zoo "[BG94]")
+        Annotation(:reference/dblp "journals/siamcomp/BellareG94")
+        Annotation(:reference/doi "10.1137/S0097539792228289")
         Annotation(:comment "The antecedent 'NEE is not contained in BPEE' is a widely believed hypothesis.")
         fowl:tptp_annotation :Check "fof(bg94_theorem, axiom, (isNotSubClassOf('NEE', 'BPEE') => isNotSubClassOf('NP', 'Check')))."
     )
@@ -1584,7 +1633,9 @@ AnnotationAssertion(fowl:tptp_annotation :Coh_intersect_NP "fof(coh_intersect_np
 AnnotationAssertion(fowl:tptp_annotation :_fact_BG94_Coh_noninclusion "fof(bg94_theorem, axiom, (isNotSubClassOf('NEE', 'BPEE') => (isNotSubClassOf('Coh_intersect_NP', 'compNP') & isNotSubClassOf('Coh_intersect_NP', 'Check') & isNotSubClassOf('Coh_intersect_NP', 'frIP')))).")
 AnnotationAssertion(
     Annotation(:comment "This TPTP axiom formalises the statement that there exists an oracle A such that NP[power]A is not contained in DQP[power]A. The function relativize(C, A) represents the class C relativized to the oracle A.")
-    Annotation(:reference "Aar05")
+    Annotation(:reference/zoo "[Aar05]")
+    Annotation(:reference/arxiv "quant-ph/0408035")
+    Annotation(:reference/doi "10.1103/physreva.71.032325")
     fowl:tptp_annotation :DQP "fof(dqp_rel_np, axiom, (?[A]: (oracle(A) & isNotSubClassOf(relativize('NP', A), relativize('DQP', A)))))."
 )
 AnnotationAssertion(fowl:tptp_annotation :TimeHierarchyTheorem "fof(time_hierarchy_theorem, axiom, (![F]: ((is_time_constructible(F) & is_greater_than_n(F)) => isStrictSubClassOf(dtime_class(F), dtime_class(time_hierarchy_successor(F)))))).")
@@ -1596,28 +1647,33 @@ AnnotationAssertion(
     "fof(bpspace_in_dtisp, axiom, (![S]: ((is_bound(S) & is_space_constructible(S) & is_omega_log(S)) => is_subclass_of(class_bpspace(S), class_dtisp(exponential(S), square(S))))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Raz94]")
+    Annotation(:reference/zoo "[Raz94]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-006/")
+    Annotation(:reference/doi "10.7146/brics.v1i36.21607")
     Annotation(rdfs:comment "If there exists an optimal propositional proof system, then DisNP has a complete pair.")
     fowl:tptp_annotation 
     :DisNP 
     "fof(raz94_implication, axiom, (optimal_propositional_proof_system_exists => has_complete_pair('DisNP')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[GSS+03]")
+    Annotation(:reference/zoo "[GSS+03]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-011/")
     Annotation(rdfs:comment "Relative to this oracle, DisNP does not have a complete pair.")
     fowl:tptp_annotation 
     :_OracleGSS03 
     "fof(gss03_relativization, axiom, (~ has_complete_pair_relative_to('DisNP', '_OracleGSS03')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[GS88]")
+    Annotation(:reference/zoo "[GS88]")
+    Annotation(:reference/doi "10.1137/0217018")
     Annotation(rdfs:comment "If P is not equal to UP, then DisNP contains pairs not separated by any set in P (i.e., P-inseparable pairs).")
     fowl:tptp_annotation 
     :DisNP 
     "fof(gs88_implication, axiom, ((~ isEqualTo('P', 'UP')) => contains_inseparable_pairs('DisNP', 'P')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[HS92]")
+    Annotation(:reference/zoo "[HS92]")
+    Annotation(:reference/doi "10.1016/0022-0000(92)90023-c")
     Annotation(rdfs:comment "Relative to this oracle, DisNP does not contain any P-inseparable pairs.")
     fowl:tptp_annotation 
     :_OracleHS92 
@@ -1627,21 +1683,25 @@ AnnotationAssertion(
         fowl:tptp_annotation :DistNP "fof(distnp_definition, axiom, (![A, Mu]: (is_member_of(pair(A, Mu), 'ontoplex#DistNP') <=> (is_member_of(A, 'ontoplex#NP') & is_p_computable(Mu)))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "[Lev86]")
-        Annotation(:reference "[Gur87]")
+        Annotation(:reference/zoo "[Lev86]")
+        Annotation(:reference/doi "10.1137/0215020")
+        Annotation(:reference/zoo "[Gur87]")
+        Annotation(:reference/doi "10.1109/sfcs.1987.14")
         Annotation(:comment "The existence of complete problems for DistNP is known, although unlike for NP this is not immediate.")
         fowl:tptp_annotation :DistNP "fof(distnp_has_complete_problems, axiom, (?[P]: (is_member_of('P', 'ontoplex#DistNP') & is_hard_for('P', 'ontoplex#DistNP'))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "[IL90]")
+        Annotation(:reference/zoo "[IL90]")
+        Annotation(:reference/doi "10.1109/FSCS.1990.89604")
         fowl:tptp_annotation :DistNP "fof(distnp_complete_implies_npsamplable_complete, axiom, (![P]: ((is_member_of(P, 'ontoplex#DistNP') & is_hard_for(P, 'ontoplex#DistNP')) => (is_member_of(P, 'ontoplex#NP_P_samplable') & is_hard_for(P, 'ontoplex#NP_P_samplable')))))."
     )
-AnnotationAssertion(Annotation(:reference "[Boo72]") fowl:tptp_annotation :E "fof(e_not_equal_np_relativized, axiom, ![O, E_O, NP_O]: ((is_instance_of(O, c_Oracle) & is_instance_of(E_O, c_Class_Relative) & hasBase(E_O, c_E) & p_hasPower(E_O, O) & is_instance_of(NP_O, c_Class_Relative) & hasBase(NP_O, c_NP) & p_hasPower(NP_O, O)) => (~ isEqualTo(E_O, NP_O)))).")
-AnnotationAssertion(Annotation(:reference "[Boo74]") fowl:tptp_annotation :E "fof(e_not_equal_pspace_relativized, axiom, ![O, E_O, PSPACE_O]: ((is_instance_of(O, c_Oracle) & is_instance_of(E_O, c_Class_Relative) & hasBase(E_O, c_E) & p_hasPower(E_O, O) & is_instance_of(PSPACE_O, c_Class_Relative) & hasBase(PSPACE_O, c_PSPACE) & p_hasPower(PSPACE_O, O)) => (~ isEqualTo(E_O, PSPACE_O)))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Boo72]") Annotation(:reference/doi "10.1137/0201019") fowl:tptp_annotation :E "fof(e_not_equal_np_relativized, axiom, ![O, E_O, NP_O]: ((is_instance_of(O, c_Oracle) & is_instance_of(E_O, c_Class_Relative) & hasBase(E_O, c_E) & p_hasPower(E_O, O) & is_instance_of(NP_O, c_Class_Relative) & hasBase(NP_O, c_NP) & p_hasPower(NP_O, O)) => (~ isEqualTo(E_O, NP_O)))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Boo74]") Annotation(:reference/doi "10.1016/s0022-0000(74)80008-5") fowl:tptp_annotation :E "fof(e_not_equal_pspace_relativized, axiom, ![O, E_O, PSPACE_O]: ((is_instance_of(O, c_Oracle) & is_instance_of(E_O, c_Class_Relative) & hasBase(E_O, c_E) & p_hasPower(E_O, O) & is_instance_of(PSPACE_O, c_Class_Relative) & hasBase(PSPACE_O, c_PSPACE) & p_hasPower(PSPACE_O, O)) => (~ isEqualTo(E_O, PSPACE_O)))).")
 AnnotationAssertion(fowl:tptp_annotation :E "fof(def_collapsing, definition, ![A]: (p_is_collapsing(A) <=> (~ p_isMemberOf(A, c_P) & ![B]: ((p_isReducibleTo_inPolyTime_Turing(A, B) & p_isReducibleTo_inPolyTime_Turing(B, A)) => (p_isReducibleTo_inPolyTime_ManyOne(A, B) & p_isReducibleTo_inPolyTime_ManyOne(B, A)))))).
 fof(no_sparse_is_collapsing, axiom, (~ isEqualTo(c_E, c_NE) => ![A]: (p_is_sparse(A) => ~ p_is_collapsing(A)))).")
 AnnotationAssertion(
-    Annotation(:reference "IKW01")
+    Annotation(:reference/zoo "[IKW01]")
+    Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7")
     Annotation(:comment "This TPTP formula expresses the statement that EE = BPE if and only if EXP = BPP.")
     fowl:tptp_annotation :EE "fof(ee_bpe_iff_exp_bpp, axiom, (isEqualTo('EE', 'BPE') <=> isEqualTo('EXP', 'BPP')))."
 )
@@ -1664,23 +1724,28 @@ AnnotationAssertion(fowl:tptp_annotation :NP "fof(np_level, axiom, isOnLevel('NP
 AnnotationAssertion(fowl:tptp_annotation :Sigma_2_P "fof(sigma2p_level, axiom, isOnLevel('Sigma_2_P', '_ph_2')).")
 AnnotationAssertion(
         Annotation(:hypothesis "True")
-        Annotation(:reference "SS04")
+        Annotation(:reference/zoo "[SS04]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-007/")
+        Annotation(:reference/doi "10.1109/ccc.2004.1313805")
         fowl:tptp_annotation :EH "fof(eh_collapse_ss04, hypothesis, (isSubClassOf(coNP, 'AM_polylog') => isEqualTo('EH', 'S_2_EXP_bullet_P_NP')))."
     )
 AnnotationAssertion(
         Annotation(:hypothesis "True")
-        Annotation(:reference "PV04")
+        Annotation(:reference/zoo "[PV04]")
+        Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2004/053/")
         fowl:tptp_annotation :EH "fof(eh_collapse_pv04, hypothesis, (isSubClassOf(coNP, 'AM_polylog') => isEqualTo('EH', 'AM_EXP')))."
     )
 AnnotationAssertion(
-        Annotation(:reference "Hem89")
+        Annotation(:reference/zoo "[Hem89]")
+        Annotation(:reference/doi "10.1109/psct.1987.10319270")
         Annotation(:comment "The function relativize(C, A) represents the complexity class C relativized to oracle A.")
         fowl:tptp_annotation :EH "fof(eh_seh_oracle_separation, axiom, (?[A]: (~ isSubClassOf(relativize('SEH', A), relativize('EH', A)))))."
     )
 AnnotationAssertion(fowl:tptp_annotation :ELEMENTARY "fof(def_ELEMENTARY, axiom, (![Prob]: (isMemberOf(Prob, 'ELEMENTARY') <=> (?[C, F]: (isMemberOf(Prob, C) & dTime(C, F) & is_elementary_bound(F)))))).")
-AnnotationAssertion(Annotation(:reference "BBS86") fowl:tptp_annotation :EL_kP "fof(el_kp_definition, axiom, (![A]: (isMemberOf(A, 'EL_kP') <=> ('Problem'(A) & isSubClassOf(rel('Sigma_kP', A), rel('Sigma_k_minus_1P', oracle_join(A, 'SAT'))))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[BBS86]") Annotation(:reference/doi "10.1137/0215053") fowl:tptp_annotation :EL_kP "fof(el_kp_definition, axiom, (![A]: (isMemberOf(A, 'EL_kP') <=> ('Problem'(A) & isSubClassOf(rel('Sigma_kP', A), rel('Sigma_k_minus_1P', oracle_join(A, 'SAT'))))))).")
 AnnotationAssertion(
-        Annotation(:reference "BHR00")
+        Annotation(:reference/zoo "[BHR00]")
+        Annotation(:reference/doi "10.1112/s146115700000022x")
         Annotation(rdfs:comment "EP is the class of decision problems solvable by an NP machine such that: - If the answer is 'no,' then all computation paths reject. - If the answer is 'yes,' then the number of accepting paths is a power of two. The fact that EP is contained in Mod_kP for any odd k is expressed via the TPTP annotation.")
         fowl:tptp_annotation
         :EP
@@ -1694,12 +1759,14 @@ AnnotationAssertion(fowl:tptp_annotation :_oracle_separation_EQP_Delta_2_p "fof(
 AnnotationAssertion(fowl:tptp_annotation :_oracle_separation_EQP_Mod_pP "fof(eqp_modpp_oracle_separation, axiom, (?[O, RelEQP, RelModP]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & hasBase(RelEQP, 'EQP') & hasPower(RelEQP, O) & 'Class.Relative'(RelModP) & hasBase(RelModP, 'Mod_pP') & hasPower(RelModP, O) & isNotSubClassOf(RelEQP, RelModP)))).")
 AnnotationAssertion(fowl:tptp_annotation :_oracle_separation_EQP_NP "fof(eqp_np_oracle_separation, axiom, (?[O, RelEQP, RelNP]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & hasBase(RelEQP, 'EQP') & hasPower(RelEQP, O) & 'Class.Relative'(RelNP) & hasBase(RelNP, 'NP') & hasPower(RelNP, O) & isNotSubClassOf(RelEQP, RelNP)))).")
 AnnotationAssertion(
-    Annotation(:reference "[HY84]")
+    Annotation(:reference/zoo "[HY84]")
+    Annotation(:reference/doi "10.1016/0304-3975(84)90111-7")
     Annotation(:hypothesis "This statement is conditional on the unproven hypothesis E = ESPACE.")
     fowl:tptp_annotation :ESPACE "fof(if_E_eq_ESPACE_then_P_eq_BPP, axiom, (isEqualTo('ontoplex#E', 'ontoplex#ESPACE') => isEqualTo('ontoplex#P', 'ontoplex#BPP')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Lut91]")
+    Annotation(:reference/zoo "[Lut91]")
+    Annotation(:reference/doi "10.1016/0304-3975(91)90320-2")
     Annotation(:hypothesis "This statement is conditional on a hypothesis from resource-bounded measure theory.")
     fowl:tptp_annotation :ESPACE "fof(if_E_has_measure_in_ESPACE_then_P_eq_BPP, axiom, (has_nonzero_measure_in('ontoplex#E', 'ontoplex#ESPACE') => isEqualTo('ontoplex#P', 'ontoplex#BPP')))."
 )
@@ -1708,22 +1775,28 @@ AnnotationAssertion(
     "fof(l_eq_p_imp_pspace_eq_exp, axiom, (isEqualTo(':L', ':P') => isEqualTo(':PSPACE', ':EXP')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[BFL91]")
+    Annotation(:reference/zoo "[BFL91]")
+    Annotation(:reference/doi "10.1007/bf01200056")
     fowl:tptp_annotation :EXP 
     "fof(exp_in_ppoly_imp_exp_eq_ma, axiom, ('isSubClassOf'(':EXP', ':P_poly') => isEqualTo(':EXP', ':MA')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[SU05]")
+    Annotation(:reference/zoo "[SU05]")
+    Annotation(:reference/doi "10.1007/s00037-007-0218-9")
     fowl:tptp_annotation :EXP 
     "fof(su05_result, axiom, (~ 'isSubClassOf'(':EXP', ':NP_poly') => ~ 'isSubClassOf'(':EXP', ':P_parallel_NP_poly')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Har78]")
+    Annotation(:reference/zoo "[Har78]")
+    Annotation(:reference/doi "10.1016/s0378-4754(82)90618-8")
     Annotation(rdfs:comment "This implication holds for any nondecreasing, unbounded, recursive function g(n). The individual :DTIME_fg represents DTIME(f(n)g(n)) for such a generic function g.")
     fowl:tptp_annotation :FTime_f "fof(ftime_dtime_equality_implies_hierarchy, axiom, (isEqualTo('FTime_f', 'DTIME_f') => isStrictSubClassOf('DTIME_f', 'DTIME_fg')))."
 )
 AnnotationAssertion(
-        Annotation(:reference "Aar03")
+        Annotation(:reference/zoo "[Aar03]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-057/")
+        Annotation(:reference/arxiv "quant-ph/0307149")
+        Annotation(:reference/doi "10.1145/1007352.1007358")
         Annotation(rdfs:comment "The original statement is existential ('There exists an oracle...'). This is modeled by introducing a witness oracle :_oracle_Aar03. The original first-order statement is provided in the TPTP annotation.")
         fowl:tptp_annotation
         :PLS_relative_to_Aar03_oracle
@@ -1738,10 +1811,14 @@ AnnotationAssertion(
 AnnotationAssertion(fowl:tptp_annotation :_fp_fnp_iff_p_np "fof(axiom, axiom, (isEqualTo('FP', 'FNP') <=> isEqualTo('P', 'NP'))).")
 AnnotationAssertion(fowl:tptp_annotation :_npc_self_reducibility "fof(axiom, axiom, ![D]: (isMemberOf(D, 'NPC') => ![F]: ((isMemberOf(F, 'FNP') & isFunctionVersionProblemOf(F, D)) => isReducibleTo(F, D)))).")
 AnnotationAssertion(
-    Annotation(:reference "[BG94]")
+    Annotation(:reference/zoo "[BG94]")
+    Annotation(:reference/dblp "journals/siamcomp/BellareG94")
+    Annotation(:reference/doi "10.1137/S0097539792228289")
     fowl:tptp_annotation :_fnp_self_reducibility_under_ee_neq_nee "fof(axiom, axiom, (isNotSubClassOf('EE', 'NEE') => (?[PNP, PFNP]: (isMemberOf(PNP, 'NP') & isFunctionVersionProblemOf(PFNP, PNP) & ~ isReducibleTo(PFNP, PNP))))).")
 AnnotationAssertion(
-    Annotation(:reference "[BG94]")
+    Annotation(:reference/zoo "[BG94]")
+    Annotation(:reference/dblp "journals/siamcomp/BellareG94")
+    Annotation(:reference/doi "10.1137/S0097539792228289")
     Annotation(rdfs:comment "This result is attributed to Impagliazzo and Sudan in [BG94].")
     fowl:tptp_annotation :_fnp_self_reducibility_under_ne_neq_cone "fof(axiom, axiom, (isNotSubClassOf('NE', coNE) => (?[PNP, PFNP]: (isMemberOf(PNP, 'NP') & isFunctionVersionProblemOf(PFNP, PNP) & ~ isReducibleTo(PFNP, PNP))))).")
 AnnotationAssertion(fowl:tptp_annotation :FO_DTC "fof(deterministic_closure_condition, axiom, (![U, V1, V2]: ((phi(U, V1) & phi(U, V2)) => isEqualTo(V1, V2)))).")
@@ -1749,11 +1826,13 @@ AnnotationAssertion(fowl:tptp_annotation :_fo_log_i_eq_ac_i "fof(fo_log_i_eq_ac_
 AnnotationAssertion(fowl:tptp_annotation :_fo_tn_is_ac_depth_tn "fof(fo_tn_is_ac_depth_tn, axiom, (![T:$function]: (is_time_constructible(T) => equivalent_classes(fo_class(T), fo_uniform_ac_depth_class(T))))).")
 AnnotationAssertion(fowl:tptp_annotation :FP "fof(fp_fnp_p_np_equivalence, axiom, (isEqualTo('FP', 'FNP') <=> isEqualTo('P', 'NP'))).")
 AnnotationAssertion(
-    Annotation(:reference "[Kre88]")
+    Annotation(:reference/zoo "[Kre88]")
+    Annotation(:reference/doi "10.1007/978-3-540-35447-5_25")
     fowl:tptp_annotation :FP "fof(fp_np_log_implies_p_np, axiom, (isEqualTo('FP_power_NP', 'FP_power_NP_logqueries') => isEqualTo('P', 'NP')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "KW15")
+    Annotation(:reference/zoo "[KW15]")
+    Annotation(:reference/doi "10.1613/jair.4794")
     Annotation(:comment "FPERT is formally defined as the class of decision problems of the form (x, k1, k2), decidable in time f1(k1) * p(|x|) by a probabilistic Turing Machine such that if the answer is yes, the probability of acceptance is at least 1/2 + min(f2(k2),1/|x|^c), and if the answer is no, the probability of acceptance is at most 1/2. Here, f1 and f2 are arbitrary functions (f2 from the reals to <0,1/2]) and p is a polynomial.")
     fowl:tptp_annotation
     :FPERT
@@ -1775,9 +1854,10 @@ AnnotationAssertion(
     )
 AnnotationAssertion(
         Annotation(
-            :reference
-            "BS00"
+            :reference/zoo
+            "[BS00]"
         )
+        Annotation(:reference/doi "10.1002/1521-3870(200010)46:4<489::aid-malq489>3.0.co;2-f")
         fowl:tptp_annotation
         :HalfP
         "fof(halfp_in_dyadic_classes, axiom, ![R:$rational]: (($greater(R, 0) & $less(R, 1) & is_dyadic_fraction(R)) => isSubClassOf('HalfP', exactProbP(R))))."
@@ -1790,7 +1870,8 @@ AnnotationAssertion(
         "fof(heurpp_is_distributional, axiom, (![X]: (isMemberOf(X, 'HeurPP') => distributional_problem(X))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "[OKS+94]")
+        Annotation(:reference/zoo "[OKS+94]")
+        Annotation(:reference/doi "10.1145/174644.174648")
         Annotation(:hypothesis "The premise 'NP is a subclass of IC[log,poly]' is a hypothesis, not a proven fact.")
         fowl:tptp_annotation <https://ontoplex.org/IC[log,poly]> "fof(np_in_ic_log_poly_implies_p_eq_np, axiom, ('isSubClassOf'('NP', 'IC[log,poly]') => 'isEqualTo'('P', 'NP')))."
     )
@@ -1799,12 +1880,14 @@ AnnotationAssertion(fowl:tptp_annotation :IPP "fof(ipp_eq_pspace_relativized, ax
 AnnotationAssertion(fowl:tptp_annotation :LOGCFL "fof(logcfl_definition, axiom, (![P]: (isMemberOf(P, 'LOGCFL') <=> isReducibleTo_inLogSpace(P, 'cflMembership')))).")
 AnnotationAssertion(
     Annotation(rdfs:comment "The Pi_n and Sigma_n levels of the alternation hierarchy over loglog space are incomparable for n > 1. The functions sigma_loglog(n) and pi_loglog(n) represent the Sigma_n and Pi_n classes of this hierarchy, respectively.")
-    Annotation(:reference "[BGR93]")
+    Annotation(:reference/zoo "[BGR93]")
+    Annotation(:reference/doi "10.1007/BF01271368")
     fowl:tptp_annotation :LOGLOG "fof(loglog_ah_incomparable, axiom, (![N:$int]: ($greater(N, 1) => (~ isSubClassOf(sigma_loglog(N), pi_loglog(N)) & ~ isSubClassOf(pi_loglog(N), sigma_loglog(N))))))."
 )
 AnnotationAssertion(
     Annotation(:hypothesis "This is a conditional statement: the consequence holds under the assumption that P = LOGSNP.")
-    Annotation(:reference "FK97")
+    Annotation(:reference/zoo "[FK97]")
+    Annotation(:reference/doi "10.4086/cjtcs.1997.001")
     fowl:tptp_annotation :LOGSNP "fof(logsnp_consequence_fk97, hypothesis, (isEqualTo('P', 'LOGSNP') => (![F, G, C1, C2]: ((is_constructible(F) & is_bound_gt_n(F) & big_o(G, mult(F, log(F))) & nTime(C1, F) & dTime(C2, $power(G, sqrt(G)))) => isSubClassOf(C1, C2)))))."
 )
 AnnotationAssertion(fowl:tptp_annotation :NP_cap_coNP "fof(def_NP_cap_coNP, axiom, (![Prob]: (isMemberOf(Prob, 'NP_cap_coNP') <=> (isMemberOf(Prob, 'NP') & isMemberOf(Prob, 'coNP'))))).")
@@ -1812,7 +1895,7 @@ AnnotationAssertion(fowl:tptp_annotation :_lkp "fof(lkp_inclusion, axiom, (![C1,
 AnnotationAssertion(fowl:tptp_annotation :_lkp "fof(lkp_in_NP, axiom, (![C, L]: ((isLevelOf(L, '_lkp') & isOnLevel(C, L)) => isSubClassOf(C, 'NP')))).")
 AnnotationAssertion(fowl:tptp_annotation :L_1P "fof(def_L_1P, axiom, (![A]: ((t_Oracle(A) & isMemberOf(A, 'L_1P')) <=> (?[RelClass]: (t_Class_Relative(RelClass) & hasBase(RelClass, 'Sigma_1[power]p') & hasPower(RelClass, A) & isEqualTo(RelClass, 'Sigma_1[power]p')))))).")
 AnnotationAssertion(fowl:tptp_annotation :L_2P "fof(def_L_2P, axiom, (![A]: ((t_Oracle(A) & isMemberOf(A, 'L_2P')) <=> (?[RelClass]: (t_Class_Relative(RelClass) & hasBase(RelClass, 'Sigma_2[power]p') & hasPower(RelClass, A) & isEqualTo(RelClass, 'Sigma_2[power]p')))))).")
-AnnotationAssertion(Annotation(:reference "BDH+92") Annotation(rdfs:comment "This holds for all integers k > 1. The individual :Mod_kL represents the family of classes Mod_k L.") fowl:tptp_annotation :LogFew "fof(logfew_subclassof_modkl, axiom, ![K:$int]: ($greater(K, 1) => isSubClassOf('LogFew', modL(K)))).")
+AnnotationAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") Annotation(rdfs:comment "This holds for all integers k > 1. The individual :Mod_kL represents the family of classes Mod_k L.") fowl:tptp_annotation :LogFew "fof(logfew_subclassof_modkl, axiom, ![K:$int]: ($greater(K, 1) => isSubClassOf('LogFew', modL(K)))).")
 AnnotationAssertion(fowl:tptp_annotation :LogFewNL "tff(logfewnl_in_modzkl, axiom, (![K:$int]: ($greater(K, 1) => is_subclass_of(c_LogFewNL, f_mod_z_l(K))))).")
 AnnotationAssertion(fowl:tptp_annotation :MAPrime "fof(gi_in_pslashpoly_implies_cogi_in_maprime, axiom, (isMemberOf('GI', 'Pslashpoly') => isMemberOf(coGI, 'MAPrime'))).")
 AnnotationAssertion(fowl:tptp_annotation :_IKW01_theorem1 "fof(ikw01_ma_e_theorem, axiom, (isEqualTo('MA_E', 'NEE') => (![P:$i]: (isMemberOf(P, 'MA') <=> (isMemberOf(P, 'NEXP') & isMemberOf(P, 'coNEXP')))))).")
@@ -1840,7 +1923,8 @@ AnnotationAssertion(fowl:tptp_annotation :SL "fof(fact, axiom, (![K]: (prime(K) 
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/Mod_kL^Mod_kL> "fof(fact, axiom, (![K]: (prime(K) => isEqualTo(mod_k_l_power_mod_k_l(K), mod_k_l(K))))).")
 AnnotationAssertion(fowl:tptp_annotation :LogFew "fof(fact, axiom, (![K]: ((integer(K) & greater(K, 1)) => isSubClassOf(logfew, mod_k_l(K))))).")
 AnnotationAssertion(
-    Annotation(:reference "[AIK04]")
+    Annotation(:reference/zoo "[AIK04]")
+    Annotation(:reference/doi "10.1090/stml/041/04")
     Annotation(:hypothesis "This result is based on cryptographic assumptions, for example the hardness of factoring.")
     Annotation(:comment "This fact, from [AIK04], states that there exist pseudorandom generators (PRGs) and one-way functions (OWFs) in NC[power]0. In the specific construction, every bit of the output depends on only 4 input bits.")
     fowl:tptp_annotation
@@ -1848,7 +1932,8 @@ AnnotationAssertion(
     "fof(aik04_result, axiom, ((?[F]: (is_one_way_function_in_nc0('F') & has_locality('F', 4))) & (?[G]: (is_pseudorandom_generator_in_nc0('G') & has_locality('G', 4)))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[AIK04]")
+    Annotation(:reference/zoo "[AIK04]")
+    Annotation(:reference/doi "10.1090/stml/041/04")
     Annotation(:hypothesis "This is an open problem.")
     Annotation(:comment "Whether the input dependency (locality) can be reduced to 3 bits under the same cryptographic assumptions is an open question. [AIK04] presents some partial results in this direction.")
     rdfs:comment
@@ -1862,51 +1947,66 @@ AnnotationAssertion(
     "fof(locality_2_impossible, axiom, (![G]: ((is_one_way_function_in_nc0('G') | is_pseudorandom_generator_in_nc0('G')) => ~ (has_locality('G', 2)))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[KV94]")
+    Annotation(:reference/zoo "[KV94]")
+    Annotation(:reference/doi "10.1145/174644.174647")
     fowl:tptp_annotation <https://ontoplex.org/NC^1> "fof(kv94_fact, axiom, (is_computable_in(family_kv94, 'NC[power]1') & (is_efficiently_learnable(family_kv94) => ?[Algo]: (is_efficient_algorithm(Algo) & for_factoring_blum_integers(Algo)))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[BT88]")
+    Annotation(:reference/zoo "[BT88]")
+    Annotation(:reference/doi "10.1145/28395.28407")
     fowl:tptp_annotation <https://ontoplex.org/NC^1> "fof(bt88_fact, axiom, (~ isEqualTo('NC[power]1', 'ACC[power]0') => width_5_is_necessary_for_pbp))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[ASV00]")
+    Annotation(:reference/zoo "[ASV00]")
+    Annotation(:reference/arxiv "quant-ph/0003136")
     fowl:tptp_annotation <https://ontoplex.org/NC^1> "fof(asv00_fact, axiom, can_be_simulated_on('NC[power]1', quantum_computer_with_3_qubits_1_pure_2_mixed))."
 )
 AnnotationAssertion(
-    Annotation(:reference "IKW01")
+    Annotation(:reference/zoo "[IKW01]")
+    Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7")
     fowl:tptp_annotation :NEE "fof(ma_equals_nexp_conexp_if_ma_e_equals_nee, axiom, (isEqualTo('MA_E', 'NEE') => (![X]: (isMemberOf(X, 'MA') <=> (isMemberOf(X, 'NEXP') & isMemberOf(X, coNEXP))))))."
 )
-AnnotationAssertion(Annotation(:reference "IKW01") fowl:tptp_annotation :NEXP "fof(nexp_in_p_poly_iff_nexp_eq_ma, axiom, (isSubClassOf('NEXP', 'Pslashpoly') <=> isEqualTo('NEXP', 'MA'))).")
-AnnotationAssertion(Annotation(:reference "KI02") fowl:tptp_annotation :NEXP "fof(p_eq_rp_implies_nexp_not_in_sac, axiom, (isEqualTo('P', 'RP') => isNotSubClassOf('NEXP', 'SAC_poly'))).")
-AnnotationAssertion(Annotation(:reference "KI02") fowl:tptp_annotation :NEXP "fof(bpp_and_problem_in_p_implies_nexp_not_in_pslashpoly, axiom, ((isEqualTo('P', 'BPP') & isMemberOf('BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX', 'P')) => isNotSubClassOf('NEXP', 'Pslashpoly'))).")
-AnnotationAssertion(Annotation(:reference "KI02") fowl:tptp_annotation :NEXP "fof(nexp_in_pslashpoly_implies_nexp_in_p_power_perm, axiom, (isSubClassOf('NEXP', 'Pslashpoly') => isSubClassOf('NEXP', 'P_power_Perm'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[IKW01]") Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7") fowl:tptp_annotation :NEXP "fof(nexp_in_p_poly_iff_nexp_eq_ma, axiom, (isSubClassOf('NEXP', 'Pslashpoly') <=> isEqualTo('NEXP', 'MA'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") fowl:tptp_annotation :NEXP "fof(p_eq_rp_implies_nexp_not_in_sac, axiom, (isEqualTo('P', 'RP') => isNotSubClassOf('NEXP', 'SAC_poly'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") fowl:tptp_annotation :NEXP "fof(bpp_and_problem_in_p_implies_nexp_not_in_pslashpoly, axiom, ((isEqualTo('P', 'BPP') & isMemberOf('BOOLEAN_CIRCUIT_LOW_DEGREE_APPROX', 'P')) => isNotSubClassOf('NEXP', 'Pslashpoly'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") fowl:tptp_annotation :NEXP "fof(nexp_in_pslashpoly_implies_nexp_in_p_power_perm, axiom, (isSubClassOf('NEXP', 'Pslashpoly') => isSubClassOf('NEXP', 'P_power_Perm'))).")
 AnnotationAssertion(fowl:tptp_annotation :NEXP "fof(nexp_neq_exp_iff_sparse_in_np_not_p, axiom, ((~ (isEqualTo('NEXP', 'EXP'))) <=> (?[S]: (isMemberOf(S, 'SPARSE') & isMemberOf(S, 'NP') & ~ (isMemberOf(S, 'P')))))).")
 AnnotationAssertion(
-    Annotation(:reference "[BCHTV17]")
-    Annotation(:reference "[DGPV20]")
+    Annotation(:reference/zoo "[BCHTV17]")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
+    Annotation(:reference/zoo "[DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
     fowl:tptp_annotation :NIPZK "fof(nipzk_oracle_separations, axiom, ((?[O1]: (oracle(O1) & not_subclass(relativize('PZK', O1), relativize('NIPZK', O1)))) & (?[O2]: (oracle(O2) & not_subclass(relativize('NIPZK', O2), relativize('coNIPZK', O2)) & not_subclass(relativize('coNIPZK', O2), relativize('NIPZK', O2)))) & (?[O3]: (oracle(O3) & not_subclass(relativize('NIPZK', O3), relativize('SBP', O3)) & not_subclass(relativize('SBP', O3), relativize('NIPZK', O3))))))."
 )
 AnnotationAssertion(
     Annotation(
-        :reference "GSV99"
+        :reference/zoo "[GSV99]"
     )
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-013/")
+    Annotation(:reference/doi "10.1007/3-540-48405-1_30")
     fowl:tptp_annotation :NISZK "fof(gsv99_implication, axiom, ((~ isEqualTo('SZK', 'BPP')) => (~ isEqualTo('NISZK', 'BPP'))))."
 )
 AnnotationAssertion(
     Annotation(
-        :reference "GSV99"
+        :reference/zoo "[GSV99]"
     )
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-013/")
+    Annotation(:reference/doi "10.1007/3-540-48405-1_30")
     fowl:tptp_annotation :NISZK "fof(niszk_complement_equivalence, axiom, (isEqualTo('NISZK', 'SZK') <=> isEqualTo('NISZK', 'coNISZK')))."
 )
 AnnotationAssertion(
     Annotation(
-        :reference "BCHTV17"
+        :reference/zoo "[BCHTV17]"
     )
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
     fowl:tptp_annotation :NISZK "fof(niszk_pp_separation, axiom, (~ isEqualTo('NISZK_rel_BCHTV17', 'PP_rel_BCHTV17')))."
 )
 AnnotationAssertion(
-        Annotation(:reference "TAN07")
+        Annotation(:reference/zoo "[TAN07]")
+        Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2003/077/")
+        Annotation(:reference/doi "10.1007/s00224-007-2011-1")
         Annotation(:comment "The TPTP annotation formalises the theorem from [TAN07]: the various logspace approximation classes form a hierarchy if and only if L is not equal to NL. The statement isStrictSubClassOf(i_L, i_NL) is a well-known hypothesis.")
         fowl:tptp_annotation :NLO "fof(logspace_hierarchy_equivalence, theorem, (isStrictSubClassOf(i_L, i_NL) <=> logspaceApproximationClassesFormAHierarchy))."
     )
@@ -1933,7 +2033,9 @@ AnnotationAssertion(fowl:tptp_annotation :NE_intersect_coNE "fof(definition_ne_i
 AnnotationAssertion(fowl:tptp_annotation :PH "fof(ax, axiom, (isSubClassOf('NP', 'NP_intersect_coNP_slash_poly') => isEqualTo('PH', 'S_2P_pow_NP_intersect_coNP'))).")
 AnnotationAssertion(fowl:tptp_annotation :NPC "fof(npc_def, axiom, (![X]: (isMemberOf(X, 'NPC') <=> (isMemberOf(X, 'NP') & isHardFor_wrtPolyTimeReductions(X, 'NP'))))).")
 AnnotationAssertion(
-    Annotation(:reference "[RR97]")
+    Annotation(:reference/zoo "[RR97]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-010/")
+    Annotation(:reference/doi "10.1145/195058.195134")
     fowl:tptp_annotation :NP "fof(natural_proofs, axiom, (exists_natural_proof('np_not_subclass_p_poly') => not_exists_secure_PRG))."
 )
 AnnotationAssertion(
@@ -1941,15 +2043,18 @@ AnnotationAssertion(
 )
 AnnotationAssertion(fowl:tptp_annotation :NPI "fof(npi_def, axiom, ![X]: (isMemberOf(X, 'NPI') <=> (isMemberOf(X, 'NP') & ~ isMemberOf(X, 'P') & ~ isMemberOf(X, 'NPC')))).")
 AnnotationAssertion(
-    Annotation(:reference "[Lad75]")
+    Annotation(:reference/zoo "[Lad75]")
+    Annotation(:reference/doi "10.1145/321864.321877")
     fowl:tptp_annotation :NPI "fof(ladner_theorem, axiom, (~ isEqualTo('P', 'NP') => ?[X]: isMemberOf('X', 'NPI')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[BHZ87]")
+    Annotation(:reference/zoo "[BHZ87]")
+    Annotation(:reference/doi "10.1016/0020-0190(87)90232-8")
     fowl:tptp_annotation :PH "fof(bhz_theorem, axiom, ((isSubClassOf('NP', 'coAM') | isSubClassOf('NP', 'BPP')) => isEqualTo('PH', 'Sigma_2_p')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[KL82]")
+    Annotation(:reference/zoo "[KL82]")
+    Annotation(:reference/doi "10.4324/9780415249126-y009-1")
     fowl:tptp_annotation :PH "fof(kl_lemma, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'Sigma_2_p')))."
 )
 AnnotationAssertion(
@@ -1964,44 +2069,51 @@ AnnotationAssertion(
     fowl:tptp_annotation :NPC "fof(npc_definition, axiom, (![X]: (isMemberOf(X, 'NPC') <=> (isMemberOf(X, 'NP') & isHardFor_wrtPolyTimeReductions(X, 'NP')))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "Mah82")
+    Annotation(:reference/zoo "[Mah82]")
+    Annotation(:reference/doi "10.1016/0022-0000(82)90002-2")
     Annotation(:comment "Mahaney's Theorem states that if any NP-complete problem is sparse, then P = NP.")
     fowl:tptp_annotation :NPC "fof(mahaney_theorem, axiom, ((?[X]: (isMemberOf(X, 'NPC') & isMemberOf(X, 'SparseProblems'))) => isEqualTo('P', 'NP')))."
 )
 AnnotationAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "BH77")
+    Annotation(:reference/zoo "[BH77]")
+    Annotation(:reference/doi "10.1145/800113.803628")
     Annotation(:comment "The Berman-Hartmanis conjecture asserts that all NP-complete problems are p-isomorphic. If true, this would mean all NP-complete problems are essentially just relabelings of one another.")
     rdfs:comment :NPC "fof(berman_hartmanis_conjecture, hypothesis, (![X, Y]: ((isMemberOf(X, 'NPC') & isMemberOf(Y, 'NPC')) => isPolyTimeIsomorphicTo(X, Y))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "BKS95")
+    Annotation(:reference/zoo "[BKS95]")
+    Annotation(:reference/doi "10.1109/sct.1994.315822")
     Annotation(:comment "NP-complete problems are p-superterse unless P = NP. This means that if P is not equal to NP, then for any NP-complete problem, it is not possible in polynomial time to rule out even one of the 2[power]k possible satisfying assignments for a set of k instances.")
     fowl:tptp_annotation :NPC "fof(npc_psuperterse_unless_p_eq_np, axiom, (isEqualTo('P', 'NP') | (![X]: (isMemberOf(X, 'NPC') => isMemberOf(X, 'PSuperterseProblems')))))."
 )
 AnnotationAssertion(fowl:tptp_annotation :NPI "fof(npi_definition, axiom, (![X]: (isMemberOf(X, 'NPI') <=> (isMemberOf(X, 'NP') & ~ isMemberOf(X, 'P') & ~ isMemberOf(X, 'NPC'))))).")
 AnnotationAssertion(
-    Annotation(:reference "[Lad75]")
+    Annotation(:reference/zoo "[Lad75]")
+    Annotation(:reference/doi "10.1145/321864.321877")
     Annotation(rdfs:comment "Ladner's theorem states that if P != NP, then NPI is non-empty. The theorem is stronger and states that under the same assumption, NPI contains an infinite number of distinct polynomial-time equivalence classes.")
     fowl:tptp_annotation
     :NPI
     "fof(ladner_theorem, axiom, (isStrictSubClassOf('P', 'NP') => (?[X]: isMemberOf(X, 'NPI'))))."
 )
-AnnotationAssertion(Annotation(:reference "[IL90]") Annotation(rdfs:comment "Any problem complete for DistNP is also complete for (NP,P-samplable).") fowl:tptp_annotation :NP_P-samplable "fof(completeness_implication, axiom, (![Prob]: ((isMemberOf(Prob, 'DistNP') & isHardFor(Prob, 'DistNP')) => (isMemberOf(Prob, 'NP_P-samplable') & isHardFor(Prob, 'NP_P-samplable'))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[IL90]") Annotation(:reference/doi "10.1109/FSCS.1990.89604") Annotation(rdfs:comment "Any problem complete for DistNP is also complete for (NP,P-samplable).") fowl:tptp_annotation :NP_P-samplable "fof(completeness_implication, axiom, (![Prob]: ((isMemberOf(Prob, 'DistNP') & isHardFor(Prob, 'DistNP')) => (isMemberOf(Prob, 'NP_P-samplable') & isHardFor(Prob, 'NP_P-samplable'))))).")
 AnnotationAssertion(fowl:tptp_annotation :NPSV "fof(p_eq_np_iff_fp_eq_npsv, axiom, (isEqualTo('P', 'NP') <=> isEqualTo('FP', 'NPSV'))).")
 AnnotationAssertion(fowl:tptp_annotation :_implication_CKK95 "fof(ckk95_implication, axiom, ((~ isEqualTo(':P/poly', ':NP/poly')) => (~ isEqualTo(':P_C', ':NP_C')))).")
 AnnotationAssertion(fowl:tptp_annotation :_implication_BCS97 "fof(bcs97_implication, axiom, (t_nk_factorial_growth_conjecture => (~ isEqualTo(':P_C', ':NP_C')))).")
 AnnotationAssertion(Annotation(rdfs:comment "It is an open problem to show that P/poly distinct from NP/poly implies P_R distinct from NP_R. The difference is that in the real case, a comparison (or greater-than) operator is available, and it is not known how much power this yields in comparison to the complex case.") rdfs:comment :NP_R "tff(open_problem_implication, conjecture, ((~ isEqualTo(p_slash_poly, np_slash_poly)) => (~ isEqualTo(p_r, np_r)))).")
 AnnotationAssertion(Annotation(rdfs:comment "In contrast to the real case, it is known that if P/poly is distinct from NP/poly, then P_C is distinct from NP_C.") fowl:tptp_annotation :NP_C "tff(known_implication, axiom, ((~ isEqualTo(p_slash_poly, np_slash_poly)) => (~ isEqualTo(p_c, np_c)))).")
 AnnotationAssertion(
-    Annotation(:reference "DP08")
+    Annotation(:reference/zoo "[DP08]")
+    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-014/index.html")
+    Annotation(:reference/doi "10.48550/arXiv.0802.3860")
     Annotation(rdfs:comment "A result of NP_k[power]cc not being contained in BPP_k[power]cc. This holds under the same conditions: for k <= (1-delta)*log(n) players, for any constant delta > 0.")
     fowl:tptp_annotation 
     <https://ontoplex.org/NP_k^cc> 
     "fof(np_k_cc_neq_rp_k_cc, axiom, $true)."
 )
 AnnotationAssertion(
-    Annotation(:reference "FK05")
+    Annotation(:reference/zoo "[FK05]")
+    Annotation(:reference/doi "10.1109/CCC.2005.15")
     Annotation(rdfs:comment "This TPTP axiom formalises the statement that EXP is a subclass of NP/log if and only if EXP is equal to P[power]||NP. The constants c_EXP, c_NP_log, and c_P_parallel_NP correspond to the individuals :EXP, :NP_log, and :P_parallel_NP.")
     fowl:tptp_annotation
     :NP_log
@@ -2011,7 +2123,8 @@ AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/NP/poly> "fof(if_
 AnnotationAssertion(fowl:tptp_annotation :NSPACE_f "fof(savitch_theorem, axiom, ![C1, C2, F, F2]: ((ontoplex_nSpace(C1, F) & ontoplex_dSpace(C2, F2) & ontoplex_isSquareOf(F2, F)) => ontoplex_isSubClassOf(C1, C2))).")
 AnnotationAssertion(Annotation(:comment "The TPTP formula includes the predicate tptp_is_space_constructible, which represents the condition that the upper bound function must be space-constructible.") fowl:tptp_annotation :NSPACE_n_k "fof(nspace_hierarchy_theorem, axiom, ![C1, C2, F1, F2]: ((ontoplex_nSpace(C1, F1) & ontoplex_nSpace(C2, F2) & ontoplex_is_o_of(F1, F2) & tptp_is_space_constructible(F2)) => ontoplex_isStrictSubClassOf(C1, C2))).")
 AnnotationAssertion(
-        Annotation(:reference "GHJ+91")
+        Annotation(:reference/zoo "[GHJ+91]")
+        Annotation(:reference/doi "10.1137/0220033")
         Annotation(rdfs:comment "The inclusions NT ⊆ NT* and NT* ⊆ ⊕P are either both strict or both equalities. If they are equalities, then ⊕P = P as well.")
         fowl:tptp_annotation <https://ontoplex.org/NT_*> "fof(nt_star_inclusions_logic, axiom, (((isStrictSubClassOf('NT', 'NT_star') & isStrictSubClassOf('NT_star', 'ParityP')) | (isEqualTo('NT', 'NT_star') & isEqualTo('NT_star', 'ParityP'))) & ((isEqualTo('NT', 'NT_star') & isEqualTo('NT_star', 'ParityP')) => isEqualTo('ParityP', 'P'))))."
     )
@@ -2023,19 +2136,22 @@ AnnotationAssertion(
     )
 AnnotationAssertion(fowl:tptp_annotation :Nearly-P "tff(nearly_p_definition, axiom, (![L:$i]: (isMemberOf(L, 'Nearly-P') <=> ![K:$int]: (?[LK:$i]: (isMemberOf(LK, 'P') & ![N:$int]: ($greatereq(N, 1) => $lesseq(countDiffs(L, LK, N), $ceiling($quotient($power(2, N), $power(N, K)))))))))).")
 AnnotationAssertion(
-    Annotation(:reference "[FSW09]")
+    Annotation(:reference/zoo "[FSW09]")
+    Annotation(:reference/doi "10.1109/CCC.2009.21")
     fowl:tptp_annotation :OMA "fof(np_in_oma_iff_np_in_p_poly, axiom, (isSubClassOf('NP', 'OMA') <=> isSubClassOf('NP', 'P_poly')))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[FSW09]")
+    Annotation(:reference/zoo "[FSW09]")
+    Annotation(:reference/doi "10.1109/CCC.2009.21")
     fowl:tptp_annotation :OMA "fof(exp_in_p_poly_iff_exp_eq_oma, axiom, (isSubClassOf('EXP', 'P_poly') <=> isEqualTo('EXP', 'OMA')))."
 )
-AnnotationAssertion(Annotation(:reference "FSW09") fowl:tptp_annotation :ONP "fof(fsw09_equivalence_2, axiom, (isEqualTo('ontoplex#ONP', 'ontoplex#NP') <=> isSubClassOf('ontoplex#NP', 'ontoplex#P_poly'))).")
-AnnotationAssertion(Annotation(:reference "FSW09") fowl:tptp_annotation :ONP "fof(fsw09_equivalence_1, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P_poly') <=> isSubClassOf('ontoplex#ONP_1', 'ontoplex#P_poly'))).")
-AnnotationAssertion(Annotation(:reference "GM15") Annotation(:hypothesis "True") fowl:tptp_annotation :ONP "fof(gm15_implication, hypothesis, (isNotSubClassOf('ontoplex#NE', 'ontoplex#E') => ~ (isEqualTo('ontoplex#ONP', 'ontoplex#P')))).")
-AnnotationAssertion(Annotation(:reference "[CR06]") fowl:tptp_annotation :O_2P "fof(karp_lipton_collapse_to_o2p, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'O_2P'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") fowl:tptp_annotation :ONP "fof(fsw09_equivalence_2, axiom, (isEqualTo('ontoplex#ONP', 'ontoplex#NP') <=> isSubClassOf('ontoplex#NP', 'ontoplex#P_poly'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") fowl:tptp_annotation :ONP "fof(fsw09_equivalence_1, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P_poly') <=> isSubClassOf('ontoplex#ONP_1', 'ontoplex#P_poly'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") Annotation(:hypothesis "True") fowl:tptp_annotation :ONP "fof(gm15_implication, hypothesis, (isNotSubClassOf('ontoplex#NE', 'ontoplex#E') => ~ (isEqualTo('ontoplex#ONP', 'ontoplex#P')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[CR06]") fowl:tptp_annotation :O_2P "fof(karp_lipton_collapse_to_o2p, axiom, (isSubClassOf('NP', 'P/poly') => isEqualTo('PH', 'O_2P'))).")
 AnnotationAssertion(
-    Annotation(:reference "[Sel79]")
+    Annotation(:reference/zoo "[Sel79]")
+    Annotation(:reference/doi "10.1007/3-540-09510-1_44")
     fowl:tptp_annotation :P-Sel "fof(p_sel_np_implies_p_eq_np, axiom, (isSubClassOf('NP', 'P-Sel') => isEqualTo('P', 'NP')))."
 )
 AnnotationAssertion(
@@ -2057,24 +2173,28 @@ AnnotationAssertion(
 )
 AnnotationAssertion(
     Annotation(:hypothesis "It is an interesting question whether NP = PFCHK(log n) holds relative to all possible oracles.")
-    Annotation(:reference "For94")
+    Annotation(:reference/zoo "[For94]")
+    Annotation(:reference/doi "10.1007/978-3-642-75357-2_8")
     Annotation(:comment "Fortnow [For94] observes that the answer depends on what oracle access mechanism is used.")
     rdfs:comment :NP "fof(np_eq_pfchk_log_relative, hypothesis, (![A]: (isMemberOf(A, 'Oracle') => isEqualTo(relativized('NP', A), relativized('PFCHK_log', A)))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "Cai86")
+    Annotation(:reference/zoo "[Cai86]")
+    Annotation(:reference/doi "10.1145/12130.12133")
     Annotation(rdfs:comment "This TPTP formula expresses that there exists an oracle A such that PH[power]A is a strict subclass of PSPACE[power]A. The text states this holds for a random oracle with probability 1.")
     Annotation(<https://ontoplex.org/zoo/body> "Relative to a random oracle, PH is strictly contained in PSPACE with probability 1 [Cai86].")
     fowl:tptp_annotation :PH "fof(cai86, axiom, (?[A]: isStrictSubClassOf(relativize('PH', A), relativize('PSPACE', A))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "RST15")
+    Annotation(:reference/zoo "[RST15]")
+    Annotation(:reference/doi "10.1109/focs.2015.67")
     Annotation(rdfs:comment "This TPTP formula states that there exists an oracle A for which the polynomial hierarchy is infinite. The text states this holds for a random oracle with probability 1.")
     Annotation(<https://ontoplex.org/zoo/body> "relative to a random oracle, the hierarchy is infinite: each level is strictly contained in the next, with probability 1 [RST15] (this was an open problem for 29 years)")
     fowl:tptp_annotation :PH "fof(rst15, axiom, (?[A]: (![K]: isStrictSubClassOf(relativize(sigma_p($sum(K, 1)), A), relativize(sigma_p(K), A)))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "Boo94")
+    Annotation(:reference/zoo "[Boo94]")
+    Annotation(:reference/doi "10.1016/0020-0190(94)00157-x")
     Annotation(rdfs:comment "This TPTP formula expresses that if there exists an oracle A under which PH collapses, then PH collapses without an oracle. The actual result is stronger (concerns random oracles).")
     Annotation(<https://ontoplex.org/zoo/body> "if it had collapsed relative to a random oracle, then it would have collapsed unrelativized [Boo94]")
     fowl:tptp_annotation :PH "fof(boo94, axiom, ((?[A]: (?[K]: isEqualTo(relativize('PH', A), relativize('Sigma_k_p', A)))) => (?[K]: isEqualTo('PH', 'Sigma_k_p'))))."
@@ -2093,7 +2213,8 @@ AnnotationAssertion(
 )
 AnnotationAssertion(rdfs:comment :_P_K_contains_R_setminus_PSPACE "fof(p_k_contains_non_pspace_recursive, hypothesis, (?[X]: (isMemberOf(X, 'R') & ~ isMemberOf(X, 'PSPACE') & isMemberOf(X, 'P_K')))).")
 AnnotationAssertion(
-        Annotation(:reference "HO02")
+        Annotation(:reference/zoo "[HO02]")
+        Annotation(:reference/doi "10.1145/568425.568436")
         Annotation(rdfs:comment "This TPTP axiom formalises that PL[power]A = PL for any language A in PL. Here, 'c_PL' is a constant for the class :PL, 'A' is a variable for a problem, and 'RelPL' is a variable for the relativized class PL[power]A.")
         fowl:tptp_annotation
         :PL
@@ -2102,7 +2223,8 @@ AnnotationAssertion(
 AnnotationAssertion(fowl:tptp_annotation :_ct07_conjecture "fof(ct07_conjecture, axiom, (isSubClassOf('PPAD', 'P') => isSubClassOf('PLS', 'P'))).")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP^cc> "fof(axiom, axiom, (allows_partial_functions => isNotSubClassOf('ontoplex#BPP[power]cc', 'ontoplex#P[power]NPcc'))).")
 AnnotationAssertion(
-    Annotation(:reference "Har87b")
+    Annotation(:reference/zoo "[Har87b]")
+    Annotation(:reference/doi "10.1142/9789812794499_0029")
     Annotation(rdfs:comment "If P[power]NP[1] = P[power]NP[2], then P[power]NP[1] = P[power]NP[log] and PH collapses to Delta_3[power]p. Attributed to J. Kadin.")
     fowl:tptp_annotation
     <https://ontoplex.org/P^NP[1]>
@@ -2110,39 +2232,47 @@ AnnotationAssertion(
 )
 AnnotationAssertion(Annotation(rdfs:comment "This TPTP annotation expresses the fact that :P[power]NP[log] contains P[power]NP[k] for all constant integers k >= 0. In the formula, 'p_np_log' represents the individual :P[power]NP[log], and the function 'p_np_k(K)' represents the class P[power]NP[k].") fowl:tptp_annotation <https://ontoplex.org/P^NP[log]> "fof(p_np_k_containment, axiom, (![K:$int]: ($greatereq(K, 0) => isSubClassOf(p_np_k(K), p_np_log)))).")
 AnnotationAssertion(Annotation(:comment "Formal representation of the theorem from [CS92]. 'p_np_adaptive_log_k(K)' represents P[power]NP[log[power]k]. 'p_np_nonadaptive_log_k_minus_1_rounds(K)' represents P with log[power](k-1) rounds of parallel NP queries. 'equal_classes' is a binary predicate for class equality.") fowl:tptp_annotation :_CS92_Theorem "fof(cs92_theorem, axiom, (![K:$int]: ($greatereq(K, 1) => equal_classes(p_np_adaptive_log_k(K), p_np_nonadaptive_log_k_minus_1_rounds(K))))).")
-AnnotationAssertion(Annotation(:reference "BRS91") fowl:tptp_annotation :PP "fof(pp_closure_properties, axiom, ((![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(union(L1, L2), 'PP'))) & (![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(intersection(L1, L2), 'PP'))))).")
-AnnotationAssertion(Annotation(:reference "Bei94") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_not_contains_delta2p, hypothesis, (?[A]: isNotSubClassOf(relativized_class('Delta_2_p', A), relativized_class('PP', A)))).")
-AnnotationAssertion(Annotation(:reference "ABF+94") Annotation(:hypothesis "true") fowl:tptp_annotation :PP "fof(random_oracle_separation, hypothesis, isEqualTo(prob_strict_subclass_of('PP', 'PSPACE'), 1)).")
-AnnotationAssertion(Annotation(:reference "Aar06") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_in_linear_circuits, hypothesis, (?[A]: isSubClassOf(relativized_class('PP', A), 'SIZE_linear'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[BRS91]") Annotation(:reference/doi "10.1145/103418.103426") fowl:tptp_annotation :PP "fof(pp_closure_properties, axiom, ((![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(union(L1, L2), 'PP'))) & (![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(intersection(L1, L2), 'PP'))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Bei94]") Annotation(:reference/doi "10.1007/bf01263422") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_not_contains_delta2p, hypothesis, (?[A]: isNotSubClassOf(relativized_class('Delta_2_p', A), relativized_class('PP', A)))).")
+AnnotationAssertion(Annotation(:reference/zoo "[ABF+94]") Annotation(:reference/doi "10.1007/bf01215346") Annotation(:hypothesis "true") fowl:tptp_annotation :PP "fof(random_oracle_separation, hypothesis, isEqualTo(prob_strict_subclass_of('PP', 'PSPACE'), 1)).")
+AnnotationAssertion(Annotation(:reference/zoo "[Aar06]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR05-040/") Annotation(:reference/arxiv "cs.CC/0504048") Annotation(:reference/doi "10.1109/ccc.2006.32") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_in_linear_circuits, hypothesis, (?[A]: isSubClassOf(relativized_class('PP', A), 'SIZE_linear'))).")
 AnnotationAssertion(fowl:tptp_annotation :_relative_statement1 "fof(relative_ppa_not_contains_pls, axiom, (?[A]: ('Oracle'(A) & is_not_subclass_of(fowl_relativize('PLS', A), fowl_relativize('PPA', A))))).")
 AnnotationAssertion(fowl:tptp_annotation :_relative_statement2 "fof(relative_ppa_not_contains_ppp, axiom, (?[A]: ('Oracle'(A) & is_not_subclass_of(fowl_relativize('PPP', A), fowl_relativize('PPA', A))))).")
 AnnotationAssertion(fowl:tptp_annotation :_relative_statement3 "fof(relative_ppp_not_contains_ppa, axiom, (?[A]: ('Oracle'(A) & is_not_subclass_of(fowl_relativize('PPA', A), fowl_relativize('PPP', A))))).")
 AnnotationAssertion(fowl:tptp_annotation :fact_PQUERY_rel_neq_PSPACE_rel "fof(pquery_rel_inequality, axiom, (~ 'isEqualTo'('PQUERY_rel_A', 'PSPACE_rel_A'))).")
 AnnotationAssertion(
-    Annotation(:reference "Cai86")
+    Annotation(:reference/zoo "[Cai86]")
+    Annotation(:reference/doi "10.1145/12130.12133")
     fowl:tptp_annotation :PSPACE "fof(cai86_fact, axiom, p1_wrt_random_oracle('ph_strict_subclass_pspace_relativized'))."
 )
 AnnotationAssertion(
-    Annotation(:reference "CCG+94")
+    Annotation(:reference/zoo "[CCG+94]")
+    Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4")
     Annotation(rdfs:comment "The equality PSPACE=IP holds, but for a random oracle A, IP[power]A is a strict subclass of PSPACE[power]A with probability 1. The input text 'PSPACE strictly contains IP with probability 1' might be a slightly confusing phrasing of this fact.")
     fowl:tptp_annotation :PSPACE "fof(ccg94_fact, axiom, p1_wrt_random_oracle('ip_strict_subclass_pspace_relativized'))."
 )
 AnnotationAssertion(
-    Annotation(:reference "TV02")
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
     Annotation(rdfs:comment "PSPACE has a complete problem that is both downward self-reducible and random self-reducible.")
     fowl:tptp_annotation :PSPACE "fof(tv02_existence, axiom, (?[P:$i]: (is_member_of(P, 'ontoplex#PSPACE') & is_hard_for_wrt_poly_time_reductions(P, 'ontoplex#PSPACE') & is_downward_self_reducible(P) & is_random_self_reducible(P))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "TV02")
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
     Annotation(rdfs:comment "PSPACE is the largest class with a complete problem that is both downward self-reducible and random self-reducible.")
     fowl:tptp_annotation :PSPACE "fof(tv02_maximality, axiom, (![C:$i]: ((class_assertion('ontoplex#Class', C) & ?[P:$i]: (is_member_of(P, C) & is_hard_for_wrt_poly_time_reductions(P, C) & is_downward_self_reducible(P) & is_random_self_reducible(P))) => is_subclass_of(C, 'ontoplex#PSPACE'))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "Dek76")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     fowl:tptp_annotation :PSPACE "fof(dek76_fact, axiom, (?[O:$i]: (is_oracle(O) & is_strict_subclass_of(relativize('ontoplex#PSPACE', O), relativize('ontoplex#EXP', O)))))."
 )
 AnnotationAssertion(
     Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
     Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to SZK[power]A.")
     fowl:tptp_annotation
     :PZK
@@ -2150,6 +2280,9 @@ AnnotationAssertion(
 )
 AnnotationAssertion(
     Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
     Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to coPZK[power]A.")
     fowl:tptp_annotation
     :PZK
@@ -2157,6 +2290,9 @@ AnnotationAssertion(
 )
 AnnotationAssertion(
     Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
     Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to NIPZK[power]A.")
     fowl:tptp_annotation
     :PZK
@@ -2164,21 +2300,26 @@ AnnotationAssertion(
 )
 AnnotationAssertion(
     Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
     Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to coSBP[power]A.")
     fowl:tptp_annotation
     :PZK
     "fof(pzk_cosbp_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelCoSBP]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelCoSBP) & hasBase(RelPZK, 'PZK') & p_hasPower(RelPZK, O) & hasBase(RelCoSBP, 'coSBP') & p_hasPower(RelCoSBP, O) & (p_isNotSubClassOf(RelPZK, RelCoSBP) | p_isNotSubClassOf(RelCoSBP, RelPZK))))))."
 )
-AnnotationAssertion(Annotation(:reference "[HT03]") fowl:tptp_annotation :PermUP "fof(permup_up_implies_e_ue, axiom, (isEqualTo('ontoplex:PermUP', 'ontoplex:UP') => isEqualTo('ontoplex:E', 'ontoplex:UE'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[HT03]") Annotation(:reference/doi "10.1007/978-0-387-35608-2_21") fowl:tptp_annotation :PermUP "fof(permup_up_implies_e_ue, axiom, (isEqualTo('ontoplex:PermUP', 'ontoplex:UP') => isEqualTo('ontoplex:E', 'ontoplex:UE'))).")
 AnnotationAssertion(
-    Annotation(:reference "[Can96]")
+    Annotation(:reference/zoo "[Can96]")
+    Annotation(:reference/doi "10.1016/0020-0190(96)00016-6")
     Annotation(:comment "Alternative Definition. The class of problems for which there exists a polynomial-time predicate P(x,y,z) such that for all x, if the answer on input x is \"yes,\" then (For all y, there exists a z for which P(x,y,z)) AND (For all z, there exists a y for which P(x,y,z)). This structure is not directly expressible using the given ontology properties.")
     fowl:tptp_annotation 
     :Phi_2P 
     "fof(phi_2p_definition, axiom, (![X]: (accepts(phi_2p, X) <=> ?[P]: (polynomial_time_predicate(P, 3) & (![Y]: ?[Z]: isMemberOf(P, X, Y, Z)) & (![Z]: ?[Y]: isMemberOf(P, X, Y, Z))))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Kan82]")
+    Annotation(:reference/zoo "[Kan82]")
+    Annotation(:reference/doi "10.1016/s0019-9958(82)90382-5")
     Annotation(:comment "This TPTP formula formalizes the statement from [Kan82]: For any integer k, there exists a problem P such that P is in Pi_2_p and P is in Sigma_2_p, and P is not solvable by circuits of size n[power]k. The constants 'pi_2_p' and 'sigma_2_p' in the formula refer to the individuals :Pi_2_p and :Sigma_2_p.")
     fowl:tptp_annotation :_fact_kan82 "fof(kan82_circuit_lower_bound, axiom, ![K:$int]: ?[P:$i]: (is_member_of(P, pi_2_p) & is_member_of(P, sigma_2_p) & not_solvable_by_circuit_size_n_power_k(P, K)))."
 )
@@ -2193,13 +2334,13 @@ AnnotationAssertion(
 )
 AnnotationAssertion(Annotation(rdfs:comment "There is an oracle relative to which BPP/log does not equal BPP/mlog.") fowl:tptp_annotation <https://ontoplex.org/BPP/log> "fof(bpp_log_neq_bpp_mlog_rel, axiom, (?[O]: (~ isEqualTo(relativize('ontoplex#BPP/log', O), relativize('ontoplex#BPP/mlog', O))))).")
 AnnotationAssertion(Annotation(rdfs:comment "BPP/mlog and BPP/rlog are not equal relative to any oracle.") fowl:tptp_annotation <https://ontoplex.org/BPP/mlog> "fof(bpp_mlog_neq_bpp_rlog_rel, axiom, (![O]: (~ isEqualTo(relativize('ontoplex#BPP/mlog', O), relativize('ontoplex#BPP/rlog', O))))).")
-AnnotationAssertion(Annotation(:reference "KL82") Annotation(rdfs:comment "If P/poly contains NP, then PH collapses to the second level, [Sigma]_2P.") fowl:tptp_annotation :NP "fof(p_poly_contains_np_implies_ph_collapse, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => isEqualTo('ontoplex#PH', 'ontoplex#Sigma_2[power]p'))).")
-AnnotationAssertion(Annotation(:reference "KW98") Annotation(rdfs:comment "It was later shown that, if NP is contained in P/poly, then PH collapses to ZPP[power]NP.") fowl:tptp_annotation :NP "fof(p_poly_contains_np_implies_ph_collapse_zpp_np, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => isEqualTo('ontoplex#PH', 'ontoplex#ZPP[power]NP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KL82]") Annotation(:reference/doi "10.4324/9780415249126-y009-1") Annotation(rdfs:comment "If P/poly contains NP, then PH collapses to the second level, [Sigma]_2P.") fowl:tptp_annotation :NP "fof(p_poly_contains_np_implies_ph_collapse, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => isEqualTo('ontoplex#PH', 'ontoplex#Sigma_2[power]p'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KW98]") Annotation(:reference/doi "10.1137/s0097539795296206") Annotation(rdfs:comment "It was later shown that, if NP is contained in P/poly, then PH collapses to ZPP[power]NP.") fowl:tptp_annotation :NP "fof(p_poly_contains_np_implies_ph_collapse_zpp_np, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => isEqualTo('ontoplex#PH', 'ontoplex#ZPP[power]NP'))).")
 AnnotationAssertion(Annotation(:reference "CR06") Annotation(rdfs:comment "and indeed to O_2P.") fowl:tptp_annotation :NP "fof(p_poly_contains_np_implies_ph_collapse_o2p, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => isEqualTo('ontoplex#PH', 'ontoplex#O_2[power]p'))).")
-AnnotationAssertion(Annotation(:reference "Wil85") Annotation(rdfs:comment "This seems close to optimal, since there exists an oracle relative to which the collapse cannot be improved to [Delta]_2P.") fowl:tptp_annotation :PH "fof(oracle_limitation_ph_collapse, axiom, (?[O]: (isSubClassOf(relativize('ontoplex#NP', O), relativize('ontoplex#P/poly', O)) & ~ isEqualTo(relativize('ontoplex#PH', O), relativize('ontoplex#Delta_2[power]p', O))))).")
-AnnotationAssertion(Annotation(:reference "KL82") Annotation(rdfs:comment "If PSPACE is in P/poly then PSPACE equals [Sigma]_2P ∩ [Pi]_2P.") fowl:tptp_annotation :PSPACE "fof(pspace_in_p_poly, axiom, (isSubClassOf('ontoplex#PSPACE', 'ontoplex#P/poly') => isEqualTo('ontoplex#PSPACE', intersection('ontoplex#Sigma_2[power]p', 'ontoplex#Pi_2[power]p')))).")
-AnnotationAssertion(Annotation(:reference "KL82") Annotation(rdfs:comment "If EXP is in P/poly then EXP = [Sigma]_2P.") fowl:tptp_annotation :EXP "fof(exp_in_p_poly, axiom, (isSubClassOf('ontoplex#EXP', 'ontoplex#P/poly') => isEqualTo('ontoplex#EXP', 'ontoplex#Sigma_2[power]p'))).")
-AnnotationAssertion(Annotation(:reference "AKS+95") Annotation(rdfs:comment "If NP is contained in P/poly, then MA = AM.") fowl:tptp_annotation :NP "fof(np_in_p_poly_implies_ma_eq_am, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => isEqualTo('ontoplex#MA', 'ontoplex#AM'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Wil85]") Annotation(:reference/doi "10.1016/0022-0000(85)90040-6") Annotation(rdfs:comment "This seems close to optimal, since there exists an oracle relative to which the collapse cannot be improved to [Delta]_2P.") fowl:tptp_annotation :PH "fof(oracle_limitation_ph_collapse, axiom, (?[O]: (isSubClassOf(relativize('ontoplex#NP', O), relativize('ontoplex#P/poly', O)) & ~ isEqualTo(relativize('ontoplex#PH', O), relativize('ontoplex#Delta_2[power]p', O))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KL82]") Annotation(:reference/doi "10.4324/9780415249126-y009-1") Annotation(rdfs:comment "If PSPACE is in P/poly then PSPACE equals [Sigma]_2P ∩ [Pi]_2P.") fowl:tptp_annotation :PSPACE "fof(pspace_in_p_poly, axiom, (isSubClassOf('ontoplex#PSPACE', 'ontoplex#P/poly') => isEqualTo('ontoplex#PSPACE', intersection('ontoplex#Sigma_2[power]p', 'ontoplex#Pi_2[power]p')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KL82]") Annotation(:reference/doi "10.4324/9780415249126-y009-1") Annotation(rdfs:comment "If EXP is in P/poly then EXP = [Sigma]_2P.") fowl:tptp_annotation :EXP "fof(exp_in_p_poly, axiom, (isSubClassOf('ontoplex#EXP', 'ontoplex#P/poly') => isEqualTo('ontoplex#EXP', 'ontoplex#Sigma_2[power]p'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[AKS+95]") Annotation(:reference/doi "10.1016/0304-3975(95)91133-b") Annotation(rdfs:comment "If NP is contained in P/poly, then MA = AM.") fowl:tptp_annotation :NP "fof(np_in_p_poly_implies_ma_eq_am, axiom, (isSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => isEqualTo('ontoplex#MA', 'ontoplex#AM'))).")
 AnnotationAssertion(Annotation(rdfs:comment "If NP is not contained in P/poly, then P does not equal NP. Much of the effort toward separating P from NP is based on this observation.") fowl:tptp_annotation :NP "fof(p_vs_np_relation, axiom, (isNotSubClassOf('ontoplex#NP', 'ontoplex#P/poly') => ~ isEqualTo('ontoplex#P', 'ontoplex#NP'))).")
 AnnotationAssertion(
     fowl:tptp_annotation
@@ -2207,10 +2348,10 @@ AnnotationAssertion(
     "fof(promisebqp_implication, axiom, (is_equal_to(promisebqp, promisep) => is_equal_to(bqp_slash_mpoly, p_slash_poly)))."
 )
 AnnotationAssertion(fowl:tptp_annotation :PromiseRP "fof(bpp_in_rp_promiserp_one_query, axiom, subclass_relation_holds_with_one_query('BPP', 'RP[power]PromiseRP')).")
-AnnotationAssertion(Annotation(:reference "BRS91") fowl:tptp_annotation :PP "fof(pp_closure_properties, axiom, ((![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(union(L1, L2), 'PP'))) & (![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(intersection(L1, L2), 'PP'))))).")
-AnnotationAssertion(Annotation(:reference "Bei94") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_not_contains_delta2p, hypothesis, (?[A]: isNotSubClassOf(relativized_class('Delta_2_p', A), relativized_class('PP', A)))).")
-AnnotationAssertion(Annotation(:reference "ABF+94") Annotation(:hypothesis "true") fowl:tptp_annotation :PP "fof(random_oracle_separation, hypothesis, isEqualTo(prob_strict_subclass_of('PP', 'PSPACE'), 1)).")
-AnnotationAssertion(Annotation(:reference "Aar06") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_in_linear_circuits, hypothesis, (?[A]: isSubClassOf(relativized_class('PP', A), 'SIZE_linear'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[BRS91]") Annotation(:reference/doi "10.1145/103418.103426") fowl:tptp_annotation :PP "fof(pp_closure_properties, axiom, ((![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(union(L1, L2), 'PP'))) & (![L1, L2]: ((isMemberOf(L1, 'PP') & isMemberOf(L2, 'PP')) => isMemberOf(intersection(L1, L2), 'PP'))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Bei94]") Annotation(:reference/doi "10.1007/bf01263422") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_not_contains_delta2p, hypothesis, (?[A]: isNotSubClassOf(relativized_class('Delta_2_p', A), relativized_class('PP', A)))).")
+AnnotationAssertion(Annotation(:reference/zoo "[ABF+94]") Annotation(:reference/doi "10.1007/bf01215346") Annotation(:hypothesis "true") fowl:tptp_annotation :PP "fof(random_oracle_separation, hypothesis, isEqualTo(prob_strict_subclass_of('PP', 'PSPACE'), 1)).")
+AnnotationAssertion(Annotation(:reference/zoo "[Aar06]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR05-040/") Annotation(:reference/arxiv "cs.CC/0504048") Annotation(:reference/doi "10.1109/ccc.2006.32") Annotation(:hypothesis "true") rdfs:comment :PP "fof(rel_pp_in_linear_circuits, hypothesis, (?[A]: isSubClassOf(relativized_class('PP', A), 'SIZE_linear'))).")
 AnnotationAssertion(
     fowl:tptp_annotation
     <https://ontoplex.org/QACC^0>
@@ -2232,13 +2373,14 @@ AnnotationAssertion(Annotation(:hypothesis "P != QMA") rdfs:comment :QMA "fof(p_
 AnnotationAssertion(Annotation(:hypothesis "QMA = PP") rdfs:comment :QMA "fof(qma_eq_pp, hypothesis, isEqualTo('QMA', 'PP')).")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/QMA[2]> "fof(qma2_strong_amplification, axiom, (strong_amplification_conjecture => isSubClassOf('QMA_p_2_p_', 'PSPACE'))).")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/QMA[2]> "fof(qma2_qcph_qph_implication, axiom, (isEqualTo('QCPH', 'QPH') => isSubClassOf('QMA_p_2_p_', 'P_power_PPPP'))).")
-AnnotationAssertion(Annotation(:reference "[Bra06]")
+AnnotationAssertion(Annotation(:reference/zoo "[Bra06]")
+Annotation(:reference/arxiv "quant-ph/0602108v1")
     Annotation(rdfs:comment "Quantum k-SAT is QMA_1-complete for any k >= 4.")
     fowl:tptp_annotation
     :_fact_Quantum_k-SAT_completeness
     "fof(qksat_completeness_k_ge_4, axiom, ![K:$int]: ($greatereq(K, 4) => (isHardFor(problem('Quantum_k_SAT', K), 'QMA_1') & isMemberOf(problem('Quantum_k_SAT', K), 'QMA_1'))))."
 )
-AnnotationAssertion(Annotation(:hypothesis "It is open whether Q[Sigma]_2=Q[Pi]_2 collapses QPH to its second level.") Annotation(:reference "[GSSSY18]") fowl:tptp_annotation :QPH "fof(qph_collapse_hypothesis, hypothesis, (isEqualTo('Q[Sigma]_2', 'Q[Pi]_2') => isEqualTo('QPH', 'Q[Sigma]_2'))).")
+AnnotationAssertion(Annotation(:hypothesis "It is open whether Q[Sigma]_2=Q[Pi]_2 collapses QPH to its second level.") Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") fowl:tptp_annotation :QPH "fof(qph_collapse_hypothesis, hypothesis, (isEqualTo('Q[Sigma]_2', 'Q[Pi]_2') => isEqualTo('QPH', 'Q[Sigma]_2'))).")
 AnnotationAssertion(fowl:tptp_annotation :QPIP "fof(qpip_prover_restriction, axiom, restricts_prover_power('ontoplex#QPIP', 'ontoplex#IP', 'ontoplex#BQP')).")
 AnnotationAssertion(Annotation(:comment "This axiom formalises the general statement 'QRG[k] is the quantum version of RG[k] for any k'. The TPTP formula uses functions qrg[k] and rg[k] to represent the parameterised classes. The axiom is then instantiated for specific values of k mentioned in the text.") fowl:tptp_annotation <https://ontoplex.org/QRG[1]> "fof(qrgk_is_quantum_version_of_rgk, axiom, (![K]: isQuantumVersionOf('qrg[k]', 'rg[k]'))).")
 AnnotationAssertion(Annotation(:comment "This axiom formalises the general statement 'RG[k] is a subclass of QRG[k] for any k', which is instantiated for the specific k mentioned in the text.") fowl:tptp_annotation <https://ontoplex.org/RG[1]> "fof(rgk_in_qrgk, axiom, (![K]: isSubClassOf('rg[k]', 'qrg[k]'))).")
@@ -2249,21 +2391,24 @@ AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/UP_intersect_coUP
 AnnotationAssertion(fowl:tptp_annotation :R "fof(r_equals_re_intersect_core, axiom, (![P]: (isMemberOf(P, 'R') <=> (isMemberOf(P, 'RE') & isMemberOf(P, 'coRE'))))).")
 AnnotationAssertion(
     Annotation(:comment "This is the resolution of Post's problem [Pos44].")
-    Annotation(:reference "[Fri57]")
-    Annotation(:reference "[Muc56]")
+    Annotation(:reference/zoo "[Fri57]")
+    Annotation(:reference/doi "10.1073/pnas.43.2.236")
+    Annotation(:reference/zoo "[Muc56]")
     fowl:tptp_annotation :RE "fof(re_intermediate_degrees, axiom, (?[P]: (isMemberOf(P, 'ontoplex#RE') & ~ isMemberOf(P, 'ontoplex#R') & ~ isHardFor_wrtTuringReductions(P, 'ontoplex#RE'))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Tur36]")
+    Annotation(:reference/zoo "[Tur36]")
+    Annotation(:reference/doi "10.1112/plms/s2-42.1.230")
     fowl:tptp_annotation :HaltingProblem "fof(halting_not_in_r, axiom, (~ isMemberOf('ontoplex#HaltingProblem', 'ontoplex#R')))."
 )
 AnnotationAssertion(
-        Annotation(:reference "KM92")
+        Annotation(:reference/zoo "[KM92]")
+        Annotation(:reference/doi "10.1016/0899-8256(92)90035-q")
         Annotation(rdfs:comment "This entity represents the fact that for any oracle O, RG[power]O is a subclass of EXP[power]O.")
         fowl:tptp_annotation :_fact_rg_in_exp_relative "fof(rg_in_exp_relative_to_any_oracle, axiom, (![O, RelRG, RelEXP]: ((hasBase(RelRG, rg) & hasPower(RelRG, O) & hasBase(RelEXP, exp) & hasPower(RelEXP, O)) => isSubClassOf(RelRG, RelEXP))))."
     )
 AnnotationAssertion(fowl:tptp_annotation :RG_2 "fof(rg_k_pspace_conjecture, axiom, ![K:$int]: ($greatereq(K, 2) => isEqualTo(rg_k(K), 'PSPACE'))).")
-AnnotationAssertion(Annotation(:reference "IM03") Annotation(:comment "RP has the same p-measure as ZPP.") fowl:tptp_annotation :RP "fof(rp_zpp_p_measure_equality, axiom, isEqualTo(p_measure(c_RP), p_measure(c_ZPP))).")
+AnnotationAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") Annotation(:comment "RP has the same p-measure as ZPP.") fowl:tptp_annotation :RP "fof(rp_zpp_p_measure_equality, axiom, isEqualTo(p_measure(c_RP), p_measure(c_ZPP))).")
 AnnotationAssertion(Annotation(:comment "ZPP is the intersection of RP and co-RP.") fowl:tptp_annotation :ZPP "fof(zpp_is_intersection_of_rp_and_corp, axiom, (![X]: (isMemberOf(X, c_ZPP) <=> (isMemberOf(X, c_RP) & isMemberOf(X, c_coRP))))).")
 AnnotationAssertion(fowl:tptp_annotation :RPP "fof(rpp_definition, axiom, (![L]: (isMemberOf(L, 'RPP') <=> (is_parameterized_problem(L) & solved_by_nondeterministic_tm_simultaneously(L, 'poly(n+m)', 'O(m+log n)'))))).")
 AnnotationAssertion(
@@ -2272,58 +2417,69 @@ AnnotationAssertion(
     fowl:tptp_annotation :S_neq "fof(s_neq_definition, axiom, (![L]: (isMemberOf(L, 'S_neq') <=> (?[P, M]: (is_probabilistic_finite_automaton(M) & is_real_number(P) & (![X]: ((is_in_language(X, L) => ~isEqualTo(acceptance_probability(M, X), P)) & (~ is_in_language(X, L) => isEqualTo(acceptance_probability(M, X), P)))))))))."
 )
 AnnotationAssertion(
-        Annotation(:reference "BCD+89")
+        Annotation(:reference/zoo "[BCD+89]")
+        Annotation(:reference/doi "10.1137/0218038")
         Annotation(:comment "This axiom represents the fact that SAC[power]k is closed under complement. The TPTP annotation clarifies that this property holds for all classes in the SAC hierarchy (i.e., for every k>0).")
         fowl:tptp_annotation 
         :SACk 
         "fof(sac_k_closure, axiom, (![C]: (isFromHierarchy(C, '_sac') => ?[CoC]: (isClassOfComplementsFor(CoC, C) & isEqualTo(CoC, C)))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         fowl:tptp_annotation :SBP
         "fof(sbp_definition, axiom, (![L:$i]: (is_member_of(L, sbp) <=> (?[F:$i, G:$i]: (is_function_in_class(F, sharp_p) & is_function_in_class(G, fp) & ![X:$i]: ((is_yes_instance(X, L) => $greater(apply(F, X), apply(G, X))) & (is_no_instance(X, L) => $less($product(2, apply(F, X)), apply(G, X)))))))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         Annotation(rdfs:comment "There exists an oracle O such that SBP[power]O is not a subset of Sigma_2_p[power]O.")
         fowl:tptp_annotation :SBP
         "fof(sbp_not_in_sigma2p_relativized, axiom, (?[O:$i]: (isMemberOf('O', oracle) & is_not_subclass_of(relativize(sbp, 'O'), relativize(sigma_2_p, 'O')))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         Annotation(rdfs:comment "For any two languages L1, L2 in SBP, their union L1 U L2 is also in SBP.")
         fowl:tptp_annotation :SBP
         "fof(sbp_closed_under_union, axiom, (![L1:$i, L2:$i]: ((is_member_of(L1, sbp) & is_member_of(L2, sbp)) => is_member_of(union(L1, L2), sbp))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "[GLM+15]")
+        Annotation(:reference/zoo "[GLM+15]")
+        Annotation(:reference/doi "10.1145/2746539.2746596")
         Annotation(rdfs:comment "There exists an oracle O such that SBP[power]O is not closed under intersection.")
         fowl:tptp_annotation :SBP
         "fof(sbp_not_closed_under_intersection_relative, axiom, (?[O:$i]: (isMemberOf('O', oracle) & ?[L1:$i, L2:$i]: (is_member_of('L1', relativize(sbp, 'O')) & is_member_of('L2', relativize(sbp, 'O')) & ~ is_member_of(intersection('L1', 'L2'), relativize(sbp, 'O'))))))."
     )
 AnnotationAssertion(
         Annotation(:hypothesis "true")
-        Annotation(:reference "[Vol20]")
+        Annotation(:reference/zoo "[Vol20]")
+        Annotation(:reference/doi "10.1007/978-3-030-50026-9_29")
         fowl:tptp_annotation :SBP
         "fof(conditional_sbp_eq_am, axiom, (sat_in_np_subexp_paths => is_equal_to(sbp, am)))."
     )
 AnnotationAssertion(fowl:tptp_annotation :SC "fof(sc_subclass_p_intersect_polyl, axiom, (![X]: (isMemberOf(X, 'SC') => (isMemberOf(X, 'P') & isMemberOf(X, polyL))))).")
 AnnotationAssertion(
-        Annotation(:reference "[IPZ01]")
+        Annotation(:reference/zoo "[IPZ01]")
+        Annotation(:reference/doi "10.1006/jcss.2001.1774")
         Annotation(rdfs:comment "This TPTP axiom states that the set of problems {k-SAT, k-colorability, k-set-cover, clique, vertex-cover} are either all in SE or none of them are.")
         fowl:tptp_annotation :SE "fof(se_reduction_equivalence, axiom, ((isMemberOf('k-SAT', 'SE') | isMemberOf('k-colorability', 'SE') | isMemberOf('k-set-cover', 'SE') | isMemberOf('clique', 'SE') | isMemberOf('vertex-cover', 'SE')) => (isMemberOf('k-SAT', 'SE') & isMemberOf('k-colorability', 'SE') & isMemberOf('k-set-cover', 'SE') & isMemberOf('clique', 'SE') & isMemberOf('vertex-cover', 'SE'))))."
     )
 AnnotationAssertion(
-        Annotation(:reference "Hem89")
+        Annotation(:reference/zoo "[Hem89]")
+        Annotation(:reference/doi "10.1109/psct.1987.10319270")
         fowl:tptp_annotation :SEH "fof(rel_seh_not_in_eh, axiom, (?[Oracle]: (~ isSubClassOf(relativize('SEH', Oracle), relativize('EH', Oracle)))))."
     )
 AnnotationAssertion(
-    Annotation(:reference "[KW93]")
+    Annotation(:reference/zoo "[KW93]")
+    Annotation(:reference/doi "10.1109/sct.1993.336536")
     Annotation(rdfs:comment "This statement with the TPTP annotation formalises that SL is a subclass of Mod_kL for any prime k. The individual :Mod_pL is a representative for this family of classes.")
     fowl:tptp_annotation :SL "fof(fact, axiom, (![K]: (is_prime(K) => isSubClassOf('ontoplex#SL', mod_k_L(K)))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Rei04]")
+    Annotation(:reference/zoo "[Rei04]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-094/")
+    Annotation(:reference/doi "10.1145/1060590.1060647")
     Annotation(rdfs:comment "This is the main result by Reingold, which subsumes many of the earlier containment results. The equality holds even relative to any oracle, as expressed in the TPTP annotation.")
     fowl:tptp_annotation :SL "fof(fact, axiom, (![O]: ('ontoplex#Oracle'(O) => isEqualTo(relativized('ontoplex#L', O), relativized('ontoplex#SL', O)))))."
 )
@@ -2338,7 +2494,8 @@ AnnotationAssertion(
         "fof(subexp_definition, axiom, (![P]: (isMemberOf(P, 'SUBEXP') <=> (![Eps]: ($greater(Eps, 0) => isMemberOf(P, dtime_class_for_bound_2_n_eps(Eps)))))))."
     )
 AnnotationAssertion(
-    Annotation(:reference "[Ost91]")
+    Annotation(:reference/zoo "[Ost91]")
+    Annotation(:reference/doi "10.1109/SCT.1991.160253")
     Annotation(:hypothesis "true")
     Annotation(:comment "If any hard-on-average language is in SZK, then one-way functions exist. In the TPTP formula, szk refers to the class :SZK.")
     fowl:tptp_annotation
@@ -2346,7 +2503,9 @@ AnnotationAssertion(
     "fof(szk_implies_owf, axiom, ((?[L]: (is_hard_on_average(L) & is_member_of(L, szk))) => (?[F]: is_one_way_function(F))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "[Aar02]")
+    Annotation(:reference/zoo "[Aar02]")
+    Annotation(:reference/arxiv "quant-ph/0111102")
+    Annotation(:reference/doi "10.1145/509907.509999")
     Annotation(:comment "There exists an oracle relative to which SZK is not in BQP. In the TPTP formula, szk refers to :SZK and bqp to :BQP.")
     fowl:tptp_annotation
     :BQP
@@ -2354,21 +2513,23 @@ AnnotationAssertion(
 )
 AnnotationAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "[Vin04]")
+    Annotation(:reference/zoo "[Vin04]")
+    Annotation(:reference/doi "10.1137/S0097539703420651")
     Annotation(rdfs:comment "This formalizes the first part of the 'scandal': a hypothetical inclusion of S_2-EXP.P-pow-NP in AM[polylog] would imply coNP is contained in NP/poly.")
     fowl:tptp_annotation :S_2-EXP.P-pow-NP
     "fof(vinodchandran_2004, axiom, (is_subclass_of('ontoplex:S_2-EXP.P-pow-NP', 'ontoplex:AM[polylog]') => is_subclass_of('ontoplex:coNP', 'ontoplex:NP/poly')))."
 )
 AnnotationAssertion(
     Annotation(:hypothesis "true")
-    Annotation(:reference "[AW90]")
+    Annotation(:reference/zoo "[AW90]")
+    Annotation(:reference/doi "10.1142/9789812794499_0035")
     Annotation(rdfs:comment "This formalizes the second part of the 'scandal': the consequence of the hypothetical inclusion of coNP in NP/poly is a 'collapse' (in a broad sense) of the Exponential Hierarchy EH into S_2-p.")
     fowl:tptp_annotation :coNP
     "fof(arora_watanabe_1990, axiom, (is_subclass_of('ontoplex:coNP', 'ontoplex:NP/poly') => is_subclass_of('ontoplex:EH', 'ontoplex:S_2-p')))."
 )
 AnnotationAssertion(
         Annotation(:hypothesis "true")
-        Annotation(:reference "Cai01")
+        Annotation(:reference/zoo "[Cai01]")
         Annotation(rdfs:comment "If NP is contained in P/poly then PH = S_2P (attributed to Sengupta in [Cai01]).")
         fowl:tptp_annotation
         :S_2P
@@ -2384,9 +2545,10 @@ AnnotationAssertion(
     )
 AnnotationAssertion(fowl:tptp_annotation :_SelfNP_eq_NP_implies_E_eq_NE "fof(conditional, axiom, ('ontoplex#isEqualTo'('ontoplex#SelfNP', 'ontoplex#NP') => 'ontoplex#isEqualTo'('ontoplex#E', 'ontoplex#NE'))).")
 AnnotationAssertion(fowl:tptp_annotation :_shortest_implicant_dnf_axiom "fof(shortest_implicant_dnf_completeness_implies_collapse, axiom, ((isMemberOf('SHORTEST_IMPLICANT_DNF', 'Sigma_2P') & isHardFor_wrtPolyTimeReductions('SHORTEST_IMPLICANT_DNF', 'Sigma_2P')) => isEqualTo('Sigma_2P', 'BH_relative_NP'))).")
-AnnotationAssertion(Annotation(:reference "[Kan82]") fowl:tptp_annotation :_circuit_lower_bound_for_S2P_cap_P2P "fof(circuit_lower_bound_for_S2P_cap_P2P, theorem, (![K:$nat]: ?[P:$i]: (isMemberOf(P, 'Sigma_2P') & isMemberOf(P, 'Pi_2P') & ~ isMemberOf(P, class_solvable_by_circuits_size_n_pow_k(K))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Kan82]") Annotation(:reference/doi "10.1016/s0019-9958(82)90382-5") fowl:tptp_annotation :_circuit_lower_bound_for_S2P_cap_P2P "fof(circuit_lower_bound_for_S2P_cap_P2P, theorem, (![K:$nat]: ?[P:$i]: (isMemberOf(P, 'Sigma_2P') & isMemberOf(P, 'Pi_2P') & ~ isMemberOf(P, class_solvable_by_circuits_size_n_pow_k(K))))).")
 AnnotationAssertion(
-    Annotation(:reference "Mah82")
+    Annotation(:reference/zoo "[Mah82]")
+    Annotation(:reference/doi "10.1016/0022-0000(82)90002-2")
     fowl:tptp_annotation
     :TALLY
     "fof(tally_intersect_npc_implies_p_eq_np, axiom, ((?[X]: (isMemberOf(X, 'TALLY') & isMemberOf(X, 'NPC'))) => isEqualTo('P', 'NP')))."
@@ -2396,7 +2558,8 @@ AnnotationAssertion(fowl:tptp_annotation :TensorIsomorphism "fof(ti_np_hard_impl
 AnnotationAssertion(Annotation(:reference "Sch16") fowl:tptp_annotation :ELEMENTARY "fof(no_elementary_complete_problems, axiom, (![P]: ~ (isMemberOf(P, 'ELEMENTARY') & isHardFor_wrtElementaryReductions(P, 'ELEMENTARY')))).")
 AnnotationAssertion(Annotation(:reference "Sch16") fowl:tptp_annotation :PR "fof(no_pr_complete_problems, axiom, (![P]: ~ (isMemberOf(P, 'PR') & isHardFor_wrtElementaryReductions(P, 'PR')))).")
 AnnotationAssertion(
-    Annotation(:reference "NR98")
+    Annotation(:reference/zoo "[NR98]")
+    Annotation(:reference/doi "10.1016/S0304-3975(97)00005-4")
     Annotation(:hypothesis "true")
     Annotation(rdfs:comment "It is considered unlikely that UAP = PSPACE. This is based on the fact that UAP is a subclass of SPP, and PSPACE = SPP is considered unlikely.")
     rdfs:comment
@@ -2406,11 +2569,11 @@ AnnotationAssertion(
 AnnotationAssertion(fowl:tptp_annotation :UCC "fof(ucc_definition, axiom, (![P]: (isMemberOf(P, 'UCC') <=> isReducibleTo_inLogSpace(P, 'UniqueConnectedComponent_Undirected')))).")
 AnnotationAssertion(fowl:tptp_annotation :UCC_Directed "fof(ucc_directed_definition, axiom, (![P]: (isMemberOf(P, 'UCC_Directed') <=> isReducibleTo_inLogSpace(P, 'UniqueConnectedComponent_Directed')))).")
 AnnotationAssertion(rdfs:comment :FUCC_Directed "fof(fnl_hardness_of_fucc_directed, conjecture, (![P]: (isMemberOf(P, 'FUCC_Directed') => ~ isHardFor(P, 'FNL')))).")
-AnnotationAssertion(Annotation(:reference "AJ93") Annotation(:comment "Represents the proven implication: If UL = NL, then FNL is a subclass of #L.") fowl:tptp_annotation <https://ontoplex.org/ontoplex> "fof(if_ul_eq_nl_then_fnl_in_sharpl, axiom, (isEqualTo('UL', 'NL') => isSubClassOf('FNL', sharp_L))).")
+AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") Annotation(:comment "Represents the proven implication: If UL = NL, then FNL is a subclass of #L.") fowl:tptp_annotation <https://ontoplex.org/ontoplex> "fof(if_ul_eq_nl_then_fnl_in_sharpl, axiom, (isEqualTo('UL', 'NL') => isSubClassOf('FNL', sharp_L))).")
 AnnotationAssertion(fowl:tptp_annotation :UP_intersect_coUP "fof(def_UP_intersect_coUP, axiom, (![X]: (ontoplex_isMemberOf(X, 'UP_intersect_coUP') <=> (ontoplex_isMemberOf(X, 'UP') & ontoplex_isMemberOf(X, 'coUP'))))).")
-AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference "[GS88]") Annotation(:reference "[Ko85]") Annotation(:comment "'Worst-case' one-way functions exist if and only if P != UP. This is a hypothesis.") fowl:tptp_annotation :P "fof(owf_iff_p_neq_up, axiom, (exists_worst_case_owf <=> ~ ontoplex_isEqualTo('P', 'UP'))).")
-AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference "[HT03]") Annotation(:comment "'Worst-case' one-way permutations exist if and only if P != UP intersect coUP. This is a hypothesis. Note that these are weaker than the one-way functions and permutations that are needed for cryptographic applications.") fowl:tptp_annotation :P "fof(owp_iff_p_neq_up_counp, axiom, (exists_worst_case_owp <=> ~ ontoplex_isEqualTo('P', 'UP_intersect_coUP'))).")
-AnnotationAssertion(Annotation(:reference "[Sip82]") Annotation(:reference "[HH86]") fowl:tptp_annotation <https://ontoplex.org/UP^oracle_Sip82_HH86> "fof(up_no_complete_problems_relative, axiom, (~ (?[L]: (isMemberOf(L, 'UP_power_oracle_Sip82_HH86') & isHardFor(L, 'UP_power_oracle_Sip82_HH86'))))).")
+AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference/zoo "[GS88]") Annotation(:reference/doi "10.1137/0217018") Annotation(:reference/zoo "[Ko85]") Annotation(:reference/doi "10.1016/0304-3975(85)90085-4") Annotation(:comment "'Worst-case' one-way functions exist if and only if P != UP. This is a hypothesis.") fowl:tptp_annotation :P "fof(owf_iff_p_neq_up, axiom, (exists_worst_case_owf <=> ~ ontoplex_isEqualTo('P', 'UP'))).")
+AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference/zoo "[HT03]") Annotation(:reference/doi "10.1007/978-0-387-35608-2_21") Annotation(:comment "'Worst-case' one-way permutations exist if and only if P != UP intersect coUP. This is a hypothesis. Note that these are weaker than the one-way functions and permutations that are needed for cryptographic applications.") fowl:tptp_annotation :P "fof(owp_iff_p_neq_up_counp, axiom, (exists_worst_case_owp <=> ~ ontoplex_isEqualTo('P', 'UP_intersect_coUP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Sip82]") Annotation(:reference/dblp "conf/icalp/Sipser82") Annotation(:reference/doi "10.1007/BFB0012797") Annotation(:reference/zoo "[HH86]") Annotation(:reference/doi "10.1007/3-540-16761-7_62") fowl:tptp_annotation <https://ontoplex.org/UP^oracle_Sip82_HH86> "fof(up_no_complete_problems_relative, axiom, (~ (?[L]: (isMemberOf(L, 'UP_power_oracle_Sip82_HH86') & isHardFor(L, 'UP_power_oracle_Sip82_HH86'))))).")
 AnnotationAssertion(fowl:tptp_annotation :_vc "fof(vc_hierarchy_inclusion, axiom, (![K:$int]: ($greatereq(K, 1) => isSubClassOf(vc(K), vc($sum(K, 1)))))).")
 AnnotationAssertion(fowl:tptp_annotation :VC_or "fof(vc_or_definition, axiom, has_definition('VC_or', 'The class of languages that have verification presentable as the OR of m instances of SAT, each of size n, where m is the witness length of an instance and n is the instance length')).")
 AnnotationAssertion(
@@ -2426,7 +2589,8 @@ AnnotationAssertion(
         "fof(vpk_eq_vnpk_implies_ph_collapse, axiom, (isEqualTo('VP_k', 'VNP_k') => isEqualTo('PH', 'Sigma_2_p')))."
     )
 AnnotationAssertion(
-    Annotation(:reference "DF99")
+    Annotation(:reference/zoo "[DF99]")
+    Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
     Annotation(rdfs:comment "TPTP constants fpt, w_1, np, dtime_2_pow_o_n correspond to the individuals :FPT, :W-1, :NP, :DTIME_2_pow_o_n. The predicates isEqualTo and isSubClassOf correspond to the object properties with the same names.")
     fowl:tptp_annotation :fpt_eq_w1_implies_np_subexp "fof(fpt_eq_w1_implies_np_subexp, axiom, (isEqualTo(fpt, w_1) => isSubClassOf(np, dtime_2_pow_o_n)))."
 )
@@ -2434,7 +2598,7 @@ AnnotationAssertion(fowl:tptp_annotation :WAPP "fof(wapp_definition, axiom, (![L
 AnnotationAssertion(
         fowl:tptp_annotation :WAPPcc "fof(wappcc_definition, axiom, (![L]: (is_member_of(L, 'WAPPcc') <=> ?[Eps, Alpha]: (is_positive(Eps) & is_function(Alpha) & ?[P]: (is_protocol_for(P, L) & (![X]: (is_yes_instance(X, L) => ($greatereq(prob_accepts(P, X), $product($difference(1, Eps), alpha(size(X)))) & $lesseq(prob_accepts(P, X), alpha(size(X)))))) & (![Y]: (is_no_instance(Y, L) => ($greatereq(prob_accepts(P, Y), 0) & $lesseq(prob_accepts(P, Y), alpha(size(Y)))))) & isEqualTo(cost(P), $sum(communication_cost(P), log($quotient(1, Alpha)))))))))."
     )
-AnnotationAssertion(Annotation(:reference "[DF99]") fowl:tptp_annotation <https://ontoplex.org/W[P]> "fof(definition_of_w_p, axiom, (![X]: (problem(X) => (is_member_of(X, w_p) <=> is_reducible_to_wrt_fp(X, weighted_circuit_sat))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") fowl:tptp_annotation <https://ontoplex.org/W[P]> "fof(definition_of_w_p, axiom, (![X]: (problem(X) => (is_member_of(X, w_p) <=> is_reducible_to_wrt_fp(X, weighted_circuit_sat))))).")
 AnnotationAssertion(
         Annotation(:comment "The formal definition of WPP via gap-definability is not expressible in the provided OWL schema. This TPTP formula captures the definition using undefined predicates: isNPmachine, isInFP, gap, apply.")
         fowl:tptp_annotation :WPP "fof(wpp_definition, axiom, ![L]: (isMemberOf(L, 'WPP') <=> (?[M, F]: (isNPmachine(M) & isInFP(F) & ![X]: ((isMemberOf(X, L) => isEqualTo(gap(M, X), apply(F, X))) & (~ isMemberOf(X, L) => isEqualTo(gap(M, X), 0)))))))."
@@ -2446,44 +2610,51 @@ AnnotationAssertion(
     fowl:tptp_annotation :YP "fof(yp_is_onp_intersect_coonp, axiom, (![X]: (isMemberOf(X, 'YP') <=> (isMemberOf(X, 'ONP') & isMemberOf(X, 'coONP')))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "IKW01")
+    Annotation(:reference/zoo "[IKW01]")
+    Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7")
     fowl:tptp_annotation :ZPE "fof(zpe_ee_iff_zpp_exp, axiom, (isEqualTo('ZPE', 'EE') <=> isEqualTo('ZPP', 'EXP')))."
 )
 AnnotationAssertion(
     fowl:tptp_annotation :ZPP "fof(zpp_definition_intersection, axiom, (![X]: (problem(X) => (isMemberOf(X, zpp) <=> (isMemberOf(X, rp) & isMemberOf(X, corp))))))."
 )
 AnnotationAssertion(
-    Annotation(:reference "KW98")
+    Annotation(:reference/zoo "[KW98]")
+    Annotation(:reference/doi "10.1137/s0097539795296206")
     Annotation(rdfs:comment "This axiom is an instance of a more general theorem. The TPTP formula formalises the universally quantified statement: 'For any time-constructible superpolynomial function f, the class ZPTIME(f) with an NP oracle is not contained in P/poly'. It quantifies over classes C and their time bounds B. The predicates 'is_superpolynomial_bound' and 'is_time_constructible_bound' are assumed to be defined outside the ontology to check properties of the bound B.")
     fowl:tptp_annotation :ZPTIME_f "fof(kw98_theorem, axiom, (![C, B]: ((ontoplex_zTime(C, B) & is_superpolynomial_bound(B) & is_time_constructible_bound(B)) => (?[RC]: (ontoplex_hasBase(RC, C) & ontoplex_hasPower(RC, ontoplex_SAT) & ontoplex_isNotSubClassOf(RC, ontoplex_P_poly))))))."
 )
 AnnotationAssertion(fowl:tptp_annotation :ZQP "fof(zqp_equals_rqp_intersect_corqp, axiom, (![P:$i]: (isMemberOf(P, 'ZQP') <=> (isMemberOf(P, 'RQP') & isMemberOf(P, 'coRQP'))))).")
 AnnotationAssertion(
-        Annotation(:reference "CTW13")
+        Annotation(:reference/zoo "[CTW13]")
+        Annotation(:reference/doi "10.1145/2540088")
         Annotation(rdfs:comment "States that the problem Parity is not a member of the class [beta]_kFO((log log n)[power]c) for any constants c and k.")
         fowl:tptp_annotation :betaFOLL "fof(betaFOLL, axiom, ~ isMemberOf('Parity', beta_kFOLL_loglogn_c))."
     )
 AnnotationAssertion(
-        Annotation(:reference "CTW13")
+        Annotation(:reference/zoo "[CTW13]")
+        Annotation(:reference/doi "10.1145/2540088")
         Annotation(rdfs:comment "States that Graph Isomorphism is not reducible to Quasigroup Isomorphism via many-to-one AC[power]0 reductions. This is a consequence of the fact that Parity is not in [beta]_kFO((log log n)[power]c).")
         fowl:tptp_annotation :GraphIsomorphism "fof(GraphIsomorphism, axiom, ~ isReducibleTo_inAC0_manyone('GraphIsomorphism', 'QuasigroupIsomorphism'))."
     )
 AnnotationAssertion(
-        Annotation(:reference "BG98")
+        Annotation(:reference/zoo "[BG98]")
+        Annotation(:reference/doi "10.1137/s0097539794277421")
         Annotation(rdfs:comment "There exist oracles relative to which basically any consistent inclusion structure among the [beta]_kP's can be realized. For example, there exists an oracle O1 such that the relativized class [beta]_1P[power]O1 is a strict subset of [beta]_2P[power]O1, and an oracle O2 such that [beta]_1P[power]O2 = [beta]_2P[power]O2.")
         fowl:tptp_annotation :_betaP_h "fof(beta_oracle_realization, axiom, ((?[O1]: ('Oracle'(O1) & ?[C1_rel, C2_rel]: ('Class.Relative'(C1_rel) & 'Class.Relative'(C2_rel) & fact(':hasBase', C1_rel, ':beta_1P') & fact(':hasPower', C1_rel, O1) & fact(':hasBase', C2_rel, ':beta_2P') & fact(':hasPower', C2_rel, O1) & fact(':isStrictSubClassOf', C1_rel, C2_rel))) & (?[O2]: ('Oracle'(O2) & ?[C1_rel_eq, C2_rel_eq]: ('Class.Relative'(C1_rel_eq) & 'Class.Relative'(C2_rel_eq) & fact(':hasBase', C1_rel_eq, ':beta_1P') & fact(':hasPower', C1_rel_eq, O2) & fact(':hasBase', C2_rel_eq, ':beta_2P') & fact(':hasPower', C2_rel_eq, O2) & fact(':isEqualTo', C1_rel_eq, C2_rel_eq)))))))."
     )
 AnnotationAssertion(fowl:tptp_annotation :np_eq_conp_implies_unsat_in_np "fof(np_eq_conp_implies_unsat_in_np, axiom, (isEqualTo('NP', 'coNP') => isMemberOf('UNSAT', 'NP'))).")
 AnnotationAssertion(fowl:tptp_annotation :p_eq_np_implies_np_eq_conp "fof(p_eq_np_implies_np_eq_conp, axiom, (isEqualTo('P', 'NP') => isEqualTo('NP', 'coNP'))).")
 AnnotationAssertion(Annotation(rdfs:comment "This implication is equivalent to the P versus NP problem and is a major open question in computer science.") fowl:tptp_annotation :np_eq_conp_implies_p_eq_np "fof(np_eq_conp_implies_p_eq_np, hypothesis, (isEqualTo('NP', 'coNP') => isEqualTo('P', 'NP'))).")
-AnnotationAssertion(Annotation(:reference "SS04") fowl:tptp_annotation :conp_in_ip_polylog_implies_ph_collapse "fof(conp_in_ip_polylog_implies_ph_collapse, axiom, (isSubClassOf('coNP', 'IP_polylog') => isEqualTo('PH', 'Sigma_2_p'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[SS04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-007/") Annotation(:reference/doi "10.1109/ccc.2004.1313805") fowl:tptp_annotation :conp_in_ip_polylog_implies_ph_collapse "fof(conp_in_ip_polylog_implies_ph_collapse, axiom, (isSubClassOf('coNP', 'IP_polylog') => isEqualTo('PH', 'Sigma_2_p'))).")
 AnnotationAssertion(Annotation(:comment "A problem is coNP-complete if it is in coNP and is coNP-hard. The standard notion of reduction for this is polynomial-time reduction.") fowl:tptp_annotation :coNPC "fof(conpc_definition, axiom, (![P]: (isMemberOf(P, 'coNPC') <=> (isMemberOf(P, 'coNP') & isHardFor_wrtPolyTimeReductions(P, 'coNP'))))).")
 AnnotationAssertion(fowl:tptp_annotation :_fact_coNP_poly_collapse "fof(cch01_implication, axiom, (isSubClassOf('<ontoplex/NP>', '<ontoplex/coNP_poly>') => isEqualTo('<ontoplex/PH>', '<ontoplex/S_2P_power_NP>'))).")
 AnnotationAssertion(fowl:tptp_annotation :coNP_poly_intersect_NP "fof(def_coNP_poly_intersect_NP, axiom, ![P:$i]: (isMemberOf(P, '<ontoplex/coNP_poly_intersect_NP>') <=> (isMemberOf(P, '<ontoplex/coNP_poly>') & isMemberOf(P, '<ontoplex/NP>')))).")
 AnnotationAssertion(fowl:tptp_annotation :NP "fof(bg94_theorem, axiom, (~ isSubClassOf(cNEE, cBPEE) => ((~ isSubClassOf(cNP, cCompIP)) & (~ isSubClassOf(intersection(cNP, cCoh), cCompIP))))).")
 AnnotationAssertion(
-    Annotation(:reference "[VV85]")
-    Annotation(:reference "[Zuc91]")
+    Annotation(:reference/zoo "[VV85]")
+    Annotation(:reference/doi "10.1109/SFCS.1985.45")
+    Annotation(:reference/zoo "[Zuc91]")
+    Annotation(:reference/doi "10.1007/BF01940870")
     Annotation(rdfs:comment "This axiom formalizes the main result that for any delta strictly between 0 and 1/2 (inclusive), the class [delta]-BPP is equal to BPP. This is not expressible directly in OWL as it involves quantification over a parameter of a class. A function `delta_bpp` is introduced in FOL to map a real number to a class.")
     fowl:tptp_annotation :delta-BPP "fof(delta_bpp_is_bpp_for_positive_delta, axiom, ![Delta:$real]: (($greater(Delta, 0) & $lesseq(Delta, 0.5)) => isEqualTo(delta_bpp(Delta), 'BPP')))."
 )
@@ -2510,17 +2681,18 @@ AnnotationAssertion(fowl:tptp_annotation :GapL "fof(gapl_definition, axiom, (![F
 AnnotationAssertion(fowl:tptp_annotation :fact_Sto85_approx "fof(fact_Sto85_tptp, axiom, approximates_poly_factor(sharpP, 'BPP_rel_NP')).")
 AnnotationAssertion(fowl:tptp_annotation :fact_SU05_approx "fof(fact_SU05_tptp, axiom, has_fpras_in(sharpP, 'FP_rel_parNP')).")
 AnnotationAssertion(fowl:tptp_annotation :_FG02_Theorem_1 "fof(fg02_theorem, axiom, (?[P]: (isMemberOf(P, 'sharp_W_1') & isHardFor(P, 'sharp_W_1') & ?[DP]: (isDecisionVersionOf(P, DP) & isMemberOf(DP, 'FPT'))))).")
-AnnotationAssertion(Annotation(:reference "[AJ93]") fowl:tptp_annotation :span-L "fof(span_l_in_fp_iff_p_eq_np, axiom, (isSubClassOf(span_l, fp) <=> isEqualTo(p, np))).")
-AnnotationAssertion(Annotation(:reference "[AJ93]") fowl:tptp_annotation :span-L "fof(span_l_eq_sharpp_implies_nl_eq_np, axiom, (isEqualTo(span_l, sharpp) => isEqualTo(nl, np))).")
+AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") fowl:tptp_annotation :span-L "fof(span_l_in_fp_iff_p_eq_np, axiom, (isSubClassOf(span_l, fp) <=> isEqualTo(p, np))).")
+AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") fowl:tptp_annotation :span-L "fof(span_l_eq_sharpp_implies_nl_eq_np, axiom, (isEqualTo(span_l, sharpp) => isEqualTo(nl, np))).")
 AnnotationAssertion(
-    Annotation(:reference "[KST+89]")
+    Annotation(:reference/zoo "[KST+89]")
+    Annotation(:reference/doi "10.1007/bfb0026095")
     Annotation(rdfs:comment "This axiom formalises the statement that span-P = #P if and only if UP = NP.")
     fowl:tptp_annotation
     :span-P
     "fof(spanP_eq_sharpP_iff_UP_eq_NP, axiom, (isEqualTo('span-P', '#P') <=> isEqualTo('UP', 'NP')))."
 )
-AnnotationAssertion(Annotation(:reference "IW97") Annotation(rdfs:comment "Equals NP under a derandomization assumption: if E requires exponentially-sized circuits, then PromiseBPP = PromiseP, implying that MA = NP.") fowl:tptp_annotation :MA "fof(iw97_derandomization_ma_eq_np, axiom, ((?[L]: (isMemberOf(L, 'E') & requires_circuit_size_2_omega_n(L))) => isEqualTo('MA', 'NP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[IW97]") Annotation(:reference/doi "10.1007/978-3-031-33973-8_18") Annotation(rdfs:comment "Equals NP under a derandomization assumption: if E requires exponentially-sized circuits, then PromiseBPP = PromiseP, implying that MA = NP.") fowl:tptp_annotation :MA "fof(iw97_derandomization_ma_eq_np, axiom, ((?[L]: (isMemberOf(L, 'E') & requires_circuit_size_2_omega_n(L))) => isEqualTo('MA', 'NP'))).")
 AnnotationAssertion(Annotation(:reference "San07") Annotation(rdfs:comment "Shown in [San07] that MA/1 (that is, MA with 1 bit of advice) does not have circuits of size n[power]k for any k>0.") fowl:tptp_annotation <https://ontoplex.org/MA/1> "fof(san07_ma_one_bit_no_circuits_size_nk, axiom, (![K:$int]: ?[P:$i]: (isMemberOf(P, 'MA/1') & not_solvable_by_circuit_size_n_power_k(P, K)))).")
 AnnotationAssertion(Annotation(:reference "San07") Annotation(rdfs:comment "Shown in [San07] that MA does not have arithmetic circuits of size n[power]k.") fowl:tptp_annotation :MA "fof(san07_ma_no_arithmetic_circuits_size_nk, axiom, (![K:$int]: ?[P:$i]: (isMemberOf(P, 'MA') & not_solvable_by_arithmetic_circuit_size_n_power_k(P, K)))).")
-AnnotationAssertion(Annotation(:reference "Raz85b") Annotation(rdfs:comment "Deciding whether a bipartite graph has a perfect matching requires monotone circuits of superpolynomial size [Raz85b]. The perfect matching problem is both monotone and in P but is not in mP, so mP is strictly contained in MONO intersect P.") fowl:tptp_annotation :PERFECT_MATCHING "fof(raz85b_perfect_matching_not_in_mp, axiom, (~ isMemberOf('PERFECT_MATCHING', 'mP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Raz85b]") Annotation(:reference/doi "10.1007/bf00264232") Annotation(rdfs:comment "Deciding whether a bipartite graph has a perfect matching requires monotone circuits of superpolynomial size [Raz85b]. The perfect matching problem is both monotone and in P but is not in mP, so mP is strictly contained in MONO intersect P.") fowl:tptp_annotation :PERFECT_MATCHING "fof(raz85b_perfect_matching_not_in_mp, axiom, (~ isMemberOf('PERFECT_MATCHING', 'mP'))).")
 )

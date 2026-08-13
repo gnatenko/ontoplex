@@ -41,20 +41,27 @@ ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/P^NP[log]> <https://ontoplex.org/Theta_2^p>)
 ObjectPropertyAssertion(
-    Annotation(:reference "[BH91]")
-    Annotation(:reference "[Hem89]")
+    Annotation(:reference/zoo "[BH91]")
+    Annotation(:reference/doi "10.1016/0890-5401(91)90075-d")
+    Annotation(:reference/zoo "[Hem89]")
+    Annotation(:reference/doi "10.1109/psct.1987.10319270")
     :isEqualTo <https://ontoplex.org/P^NP[log]> <https://ontoplex.org/P^||NP>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[BHW89]")
+    Annotation(:reference/zoo "[BHW89]")
+    Annotation(:reference/doi "10.1109/sct.1989.41828")
     :isSubClassOf <https://ontoplex.org/P^NP[log]> :PP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[HHR97]")
+    Annotation(:reference/zoo "[HHR97]")
+    Annotation(:reference/arxiv "cs.CC/9907036")
+    Annotation(:reference/doi "10.1007/3-540-63165-8_179")
     :isMemberOf :DodgsonWinner <https://ontoplex.org/P^NP[log]>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[HHR97]")
+    Annotation(:reference/zoo "[HHR97]")
+    Annotation(:reference/arxiv "cs.CC/9907036")
+    Annotation(:reference/doi "10.1007/3-540-63165-8_179")
     :isHardFor_wrtPolyTimeReductions :DodgsonWinner <https://ontoplex.org/P^NP[log]>
 )
 )

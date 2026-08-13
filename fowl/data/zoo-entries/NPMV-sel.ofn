@@ -8,12 +8,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :NPMV-sel "NPMV-sel: NPMV Se
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPMV-sel "Has the same relation to NPMV as P-Sel does to P.\\n\\nDefined in [HHN+95].")
 AnnotationAssertion(rdfs:label :NPMV-sel "NPMV-sel")
 AnnotationAssertion(:comment :NPMV-sel "NPMV Selective. It has the same relation to NPMV as P-Sel does to P.")
-AnnotationAssertion(:reference :NPMV-sel "HHN+95")
+AnnotationAssertion(:reference/zoo :NPMV-sel "[HHN+95]")
+AnnotationAssertion(:reference/doi :NPMV-sel "10.1142/s0129054195000214")
 ClassAssertion(:Class :NPMV-sel)
 Declaration(NamedIndividual(:NPMV))
 ClassAssertion(:Class :NPMV)
 ObjectPropertyAssertion(
-    Annotation(:reference "HHN+95")
+    Annotation(:reference/zoo "[HHN+95]")
+    Annotation(:reference/doi "10.1142/s0129054195000214")
     :isSelectiveVersionOf :NPMV-sel :NPMV
 )
 )

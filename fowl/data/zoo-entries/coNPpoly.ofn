@@ -44,7 +44,7 @@ ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 Declaration(NamedIndividual(:_fact_coNP_poly_collapse))
 ClassAssertion(:AbstractEntity :_fact_coNP_poly_collapse)
 AnnotationAssertion(:comment :_fact_coNP_poly_collapse "Represents the fact that if NP is contained in coNP/poly then PH collapses to S_2P[power]NP.")
-AnnotationAssertion(:reference :_fact_coNP_poly_collapse "[CCH+01]")
+AnnotationAssertion(:reference/zoo :_fact_coNP_poly_collapse "[CCH+01]")
 # Fact 2: NP[power]NP[power]NP[power](coNP/poly ∩ NP) = NP[power]NP[power]NP [HNO+96]
 # Define the class for the intersection 'coNP/poly ∩ NP'
 Declaration(NamedIndividual(:coNP_poly_intersect_NP))
@@ -78,7 +78,9 @@ ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP^NP^NP^coNP_poly_inters
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP> :P_coNP_poly_intersect_NP)
 # State the equality from Fact 2
 ObjectPropertyAssertion(
-    Annotation(:reference "[HNO+96]")
+    Annotation(:reference/zoo "[HNO+96]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1996/TR96-027/")
+    Annotation(:reference/doi "10.1137/s0097539794268315")
     :isEqualTo <https://ontoplex.org/NP^NP^NP^coNP_poly_intersect_NP> <https://ontoplex.org/NP^NP^NP>
 )
 )

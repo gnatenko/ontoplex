@@ -23,7 +23,8 @@ Declaration(NamedIndividual(:Log_4_3))
 #   Class and Bound Assertions
 ############################
 ClassAssertion(:Class :SL)
-AnnotationAssertion(:reference :SL "[LP82]")
+AnnotationAssertion(:reference/zoo :SL "[LP82]")
+AnnotationAssertion(:reference/doi :SL "10.1016/0304-3975(82)90058-5")
 AnnotationAssertion(rdfs:comment :SL "Symmetric Logarithmic-Space")
 ClassAssertion(:Class :L)
 ClassAssertion(:Class :NL)
@@ -60,32 +61,35 @@ ObjectPropertyAssertion(:isHardFor_wrtLogSpaceReductions :USTCON :SL)
 # Class Inclusions for SL
 ObjectPropertyAssertion(:isSubClassOf :L :SL)
 ObjectPropertyAssertion(:isSubClassOf :SL :NL)
-ObjectPropertyAssertion(Annotation(:reference "[AKL+79]") :isSubClassOf :SL <https://ontoplex.org/L/poly>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AKL+79]") Annotation(:reference/doi "10.1109/sfcs.1979.34") :isSubClassOf :SL <https://ontoplex.org/L/poly>)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/L/poly> :L)
-ObjectPropertyAssertion(Annotation(:reference "[KW93]") :isSubClassOf :SL :ParityL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KW93]") Annotation(:reference/doi "10.1109/sct.1993.336536") :isSubClassOf :SL :ParityL)
 ObjectPropertyAssertion(:isParityVersionOf :ParityL :L)
 # The statement "SL is contained in Mod_kL for every prime k" is universally quantified.
 # We represent one instance (:Mod_pL) and use a TPTP annotation for the general statement.
 ObjectPropertyAssertion(
-    Annotation(:reference "[KW93]")
+    Annotation(:reference/zoo "[KW93]")
+    Annotation(:reference/doi "10.1109/sct.1993.336536")
     Annotation(rdfs:comment "This statement with the TPTP annotation formalises that SL is a subclass of Mod_kL for any prime k. The individual :Mod_pL is a representative for this family of classes.")
     :isSubClassOf :SL :Mod_pL
 )
 ObjectPropertyAssertion(:isModkVersionOf :Mod_pL :L)
-ObjectPropertyAssertion(Annotation(:reference "[NSW92]") :isSubClassOf :SL :DSPACE_log_3_2_n)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NSW92]") Annotation(:reference/doi "10.1109/SFCS.1992.267822") :isSubClassOf :SL :DSPACE_log_3_2_n)
 ObjectPropertyAssertion(:dSpace :DSPACE_log_3_2_n :Log_3_2)
-ObjectPropertyAssertion(Annotation(:reference "[ATW+00]") :isSubClassOf :SL :DSPACE_log_4_3_n)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[ATW+00]") Annotation(:reference/doi "10.1145/333979.333984") :isSubClassOf :SL :DSPACE_log_4_3_n)
 ObjectPropertyAssertion(:dSpace :DSPACE_log_4_3_n :Log_4_3)
 # Equalities for SL
-ObjectPropertyAssertion(Annotation(:reference "[NT95]") :isEqualTo :SL :coSL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NT95]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-003/") Annotation(:reference/doi "10.4086/cjtcs.1995.001") :isEqualTo :SL :coSL)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coSL :SL)
 # SL[power]SL = SL (the symmetric logspace hierarchy collapses)
-ObjectPropertyAssertion(Annotation(:reference "[NT95]") :isEqualTo :SL_rel_SL :SL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NT95]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-003/") Annotation(:reference/doi "10.4086/cjtcs.1995.001") :isEqualTo :SL_rel_SL :SL)
 ObjectPropertyAssertion(:hasBase :SL_rel_SL :SL)
 ObjectPropertyAssertion(:hasPower :SL_rel_SL :USTCON)
 # The main result: SL = L
 ObjectPropertyAssertion(
-    Annotation(:reference "[Rei04]")
+    Annotation(:reference/zoo "[Rei04]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-094/")
+    Annotation(:reference/doi "10.1145/1060590.1060647")
     Annotation(rdfs:comment "This is the main result by Reingold, which subsumes many of the earlier containment results. The equality holds even relative to any oracle, as expressed in the TPTP annotation.")
     :isEqualTo :SL :L
 )

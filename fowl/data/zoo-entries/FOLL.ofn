@@ -16,7 +16,8 @@ Declaration(NamedIndividual(:NL))
 #   Class Assertions
 ############################
 ClassAssertion(
-    Annotation(:reference "BKL+00")
+    Annotation(:reference/zoo "[BKL+00]")
+    Annotation(:reference/doi "10.1006/jcss.2001.1764")
     :Class :FOLL
 )
 ClassAssertion(:Class :FO_loglogn)
@@ -41,7 +42,8 @@ AnnotationAssertion(rdfs:label :NL "NL")
 ############################
 # FOLL = FO(log log n)
 ObjectPropertyAssertion(
-    Annotation(:reference "BKL+00")
+    Annotation(:reference/zoo "[BKL+00]")
+    Annotation(:reference/doi "10.1006/jcss.2001.1764")
     :isEqualTo :FOLL :FO_loglogn
 )
 # uniform AC[power]0 is contained in FOLL

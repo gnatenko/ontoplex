@@ -36,5 +36,5 @@ ObjectPropertyAssertion(:isSubClassOf :AM <https://ontoplex.org/NP/poly>)
 # It is represented by annotating a tautological axiom.
 # The 'hypothesis' annotation captures the conditionality of the statement.
 # The 'reference' annotation provides the source.
-ObjectPropertyAssertion(Annotation(:hypothesis "The statement holds under a pseudorandomness assumption.") Annotation(rdfs:comment "NP/poly-natural proofs cannot show that circuit families are outside P/poly.") Annotation(:reference "[Rud97]") :isSubClassOf <https://ontoplex.org/NP/poly> <https://ontoplex.org/NP/poly>)
+ObjectPropertyAssertion(Annotation(:hypothesis "The statement holds under a pseudorandomness assumption.") Annotation(rdfs:comment "NP/poly-natural proofs cannot show that circuit families are outside P/poly.") Annotation(:reference/zoo "[Rud97]") Annotation(:reference/doi "10.1007/3-540-63248-4_8") :isSubClassOf <https://ontoplex.org/NP/poly> <https://ontoplex.org/NP/poly>)
 )

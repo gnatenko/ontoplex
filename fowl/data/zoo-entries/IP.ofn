@@ -53,11 +53,12 @@ ClassAssertion(:Oracle :RandomOracle)
 #   Annotations on Individuals
 ############################
 AnnotationAssertion(
-    Annotation(:reference "GMR89")
+    Annotation(:reference/zoo "[GMR89]")
+    Annotation(:reference/doi "10.1137/0218012")
     :comment :IP "The class of decision problems for which a yes answer can be verified by an interactive proof. Here a probabilistic polynomial-time verifier sends messages back and forth with an all-powerful prover, with polynomially many rounds of interaction. Given the verifier's algorithm, at the end: If the answer is \"yes,\" the prover must be able to behave in such a way that the verifier accepts with probability at least 2/3 (over the choice of the verifier's random bits). If the answer is \"no,\" then however the prover behaves the verifier must reject with probability at least 2/3."
 )
 AnnotationAssertion(
-    Annotation(:reference "FGM+89")
+    Annotation(:reference/zoo "[FGM+89]")
     :comment :IP "The definitions with one-sided error (perfect completeness) and two-sided error are equivalent."
 )
 AnnotationAssertion(
@@ -80,25 +81,30 @@ AnnotationAssertion(
 ############################
 # IP = PSPACE [Sha90]
 ObjectPropertyAssertion(
-    Annotation(:reference "Sha90")
+    Annotation(:reference/zoo "[Sha90]")
+    Annotation(:reference/doi "10.4324/9780080492421-10")
     Annotation(:comment "The proof shows that the verifier for PSPACE only needs logarithmic space when given two-way, read-only access to its randomness.")
     :isEqualTo :IP :PSPACE
 )
 # PH is contained in IP [LFK+90]
 ObjectPropertyAssertion(
-    Annotation(:reference "LFK+90")
+    Annotation(:reference/zoo "[LFK+90]")
+    Annotation(:reference/doi "10.1145/146585.146605")
     :isSubClassOf :PH :IP
 )
 # Graph Nonisomorphism is in IP [GMW91]
 ObjectPropertyAssertion(
-    Annotation(:reference "GMW91")
+    Annotation(:reference/zoo "[GMW91]")
+    Annotation(:reference/doi "10.1145/116825.116852")
     Annotation(:comment "First demonstration of the power of interactive proofs. Graph Nonisomorphism is a problem not known to be in NP.")
     :isMemberOf :GraphNonIsomorphism :IP
 )
 # IP is equivalent to the Arthur-Merlin (public-coin) model [GS86], which was introduced in [Bab85]
 ObjectPropertyAssertion(
-    Annotation(:reference "GS86")
-    Annotation(:reference "Bab85")
+    Annotation(:reference/zoo "[GS86]")
+    Annotation(:reference/doi "10.1145/12130.12137")
+    Annotation(:reference/zoo "[Bab85]")
+    Annotation(:reference/doi "10.1145/22145.22192")
     Annotation(:comment "IP is equivalent to the Arthur-Merlin (AM) class, defined by a public-coin interactive proof system. The power of general interactive proof systems is not decreased if the verifier is only allowed random queries (i.e., it merely tosses coins and sends any outcome to the prover).")
     :isEqualTo :IP :AM
 )
@@ -106,13 +112,16 @@ ObjectPropertyAssertion(
 ObjectPropertyAssertion(:hasBase :IP_rel_randomOracle :IP)
 ObjectPropertyAssertion(:hasPower :IP_rel_randomOracle :RandomOracle)
 ObjectPropertyAssertion(
-    Annotation(:reference "CCG+94")
+    Annotation(:reference/zoo "[CCG+94]")
+    Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4")
     :isNotSubClassOf :coNP :IP_rel_randomOracle
 )
 # A log-space verifier with read-once access to its randomness can verify exactly the languages in P [Sha90, GKR15]
 ObjectPropertyAssertion(
-    Annotation(:reference "Sha90")
-    Annotation(:reference "GKR15")
+    Annotation(:reference/zoo "[Sha90]")
+    Annotation(:reference/doi "10.4324/9780080492421-10")
+    Annotation(:reference/zoo "[GKR15]")
+    Annotation(:reference/doi "10.1145/2699436")
     Annotation(:comment "The class of languages verifiable by a log-space verifier with read-once access to its randomness is exactly P. Containment in P is from [Sha90], the other direction is from [GKR15].")
     :isEqualTo :IP_logspace_readonce :P
 )

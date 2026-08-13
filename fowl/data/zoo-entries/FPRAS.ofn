@@ -13,14 +13,12 @@ Declaration(NamedIndividual(:FPRAS))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPRAS "FPRAS: Fully Polynomial Randomized Approximation Scheme")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPRAS "The subclass of #P counting problems whose answer, y, is approximable in the following sense.  There exists a randomized algorithm that, with probability at least 1-δ, approximates y to within an ε multiplicative factor in time polynomial in n (the input size), 1/ε, and log(1/δ).\\n\\nThe permanent of a nonnegative matrix is in FPRAS [JSV01].")
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
-Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:PermanentOfNonnegativeMatrix))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :FPRAS)
 ClassAssertion(:Class <https://ontoplex.org/#P>)
-ClassAssertion(:Class :NP)
 ClassAssertion(:Problem :PermanentOfNonnegativeMatrix)
 ############################
 #   Annotations
@@ -32,5 +30,5 @@ AnnotationAssertion(rdfs:label :PermanentOfNonnegativeMatrix "The permanent of a
 #   Object Property Assertions
 ############################
 ObjectPropertyAssertion(:isSubClassOf :FPRAS <https://ontoplex.org/#P>)
-ObjectPropertyAssertion(Annotation(:reference "JSV01") :isMemberOf :PermanentOfNonnegativeMatrix :FPRAS)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[JSV01]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2000/TR00-079/") Annotation(:reference/doi "10.1145/1008731.1008738") :isMemberOf :PermanentOfNonnegativeMatrix :FPRAS)
 )

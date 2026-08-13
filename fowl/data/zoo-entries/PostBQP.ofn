@@ -18,27 +18,37 @@ ClassAssertion(:Class :BPP_path)
 AnnotationAssertion(rdfs:label :PostBQP "BQP With Postselection")
 AnnotationAssertion(rdfs:comment :PostBQP "A class inspired by the proverb, 'if at first you don't succeed, try, try again.'")
 AnnotationAssertion(
-    Annotation(:reference "Aar05b")
+    Annotation(:reference/zoo "[Aar05b]")
+    Annotation(:reference/arxiv "quant-ph/0412187")
+    Annotation(:reference/doi "10.1098/rspa.2005.1546")
     rdfs:comment :PostBQP "Formally, the class of decision problems solvable by a BQP machine such that: If the answer is 'yes' then the second qubit has at least 2/3 probability of being measured 1, conditioned on the first qubit having been measured 1. If the answer is 'no' then the second qubit has at most 1/3 probability of being measured 1, conditioned on the first qubit having been measured 1. On any input, the first qubit has a nonzero probability of being measured 1."
 )
 ObjectPropertyAssertion(
     :extendsByPostselection :PostBQP :BQP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05b")
+    Annotation(:reference/zoo "[Aar05b]")
+    Annotation(:reference/arxiv "quant-ph/0412187")
+    Annotation(:reference/doi "10.1098/rspa.2005.1546")
     :isEqualTo :PostBQP :PP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05b")
+    Annotation(:reference/zoo "[Aar05b]")
+    Annotation(:reference/arxiv "quant-ph/0412187")
+    Annotation(:reference/doi "10.1098/rspa.2005.1546")
     Annotation(rdfs:comment "This is an alternate characterization of PostBQP (and therefore of PP).")
     :isQuantumAnalogueOf :PostBQP :BPP_path
 )
 AnnotationAssertion(
-    Annotation(:reference "Aar05b")
+    Annotation(:reference/zoo "[Aar05b]")
+    Annotation(:reference/arxiv "quant-ph/0412187")
+    Annotation(:reference/doi "10.1098/rspa.2005.1546")
     rdfs:comment :PostBQP "An alternate characterization of PostBQP (and therefore of PP): The class of problems solvable in quantum polynomial time if we allow arbitrary linear operations (not just unitary ones). Before measuring, we divide all amplitudes by a normalizing factor to make the probabilities sum to 1."
 )
 AnnotationAssertion(
-    Annotation(:reference "Aar05b")
+    Annotation(:reference/zoo "[Aar05b]")
+    Annotation(:reference/arxiv "quant-ph/0412187")
+    Annotation(:reference/doi "10.1098/rspa.2005.1546")
     rdfs:comment :PostBQP "An alternate characterization of PostBQP (and therefore of PP): The class of problems solvable in quantum polynomial time if we take the probability of measuring a basis state with amplitude [alpha] to be not |[alpha]|[power]2 but |[alpha]|[power]p, where p is an even integer greater than 2. (Again we need to divide all amplitudes by a normalizing factor to make the probabilities sum to 1.)"
 )
 )

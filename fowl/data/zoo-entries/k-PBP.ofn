@@ -21,7 +21,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :k-PBP "A branching program 
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/ACC^0> "The class of problems solvable by a family of uniform, constant-depth, polynomial-size circuits with AND, OR, NOT, and MOD_m gates for some fixed m.")
     Declaration(NamedIndividual(:k-EQBP))
     ClassAssertion(:Class :k-EQBP)
-    AnnotationAssertion(rdfs:comment :k-EQBP "The class of problems solvable by polynomial-size width-k quantum branching programs with unbounded error.")
+    AnnotationAssertion(rdfs:comment :k-EQBP "The class of problems solvable by polynomial-size width-k exact quantum branching programs (zero probability of error); see the k-EQBP entry.")
     Declaration(NamedIndividual(:PBP))
     ClassAssertion(:Class :PBP)
     AnnotationAssertion(rdfs:comment :PBP "The class of decision problems solvable by a family of polynomial-size branching programs (of unrestricted width).")
@@ -36,13 +36,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :k-PBP "A branching program 
     # Then, we state the equality, annotating the condition on k and the reference.
     ObjectPropertyAssertion(
         Annotation(:comment "This equality holds for constant k at least 5.")
-        Annotation(:reference "Bar89")
+        Annotation(:reference/zoo "[Bar89]")
+        Annotation(:reference/doi "10.1016/0022-0000(89)90037-8")
         :isEqualTo :k-PBP :nonuniform-NC1
     )
     # On the other hand, 4-PBP is in ACC[power]0 [BT88].
     # "in" is formalized as isSubClassOf.
     ObjectPropertyAssertion(
-        Annotation(:reference "BT88")
+        Annotation(:reference/zoo "[BT88]")
+        Annotation(:reference/doi "10.1145/28395.28407")
         :isSubClassOf :4-PBP <https://ontoplex.org/ACC^0>
     )
     # Contained in k-EQBP, as well as PBP.

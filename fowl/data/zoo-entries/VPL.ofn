@@ -14,8 +14,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VPL "The class of problems 
     AnnotationAssertion(rdfs:comment :VPL "In a visibly pushdown automaton, all push and pop transitions have to be triggered by special alphabet symbols, and thus are visible in the input word.")
     AnnotationAssertion(rdfs:comment :VPL "Nondeterminism does not add to the expressive power of this automaton model.")
     AnnotationAssertion(rdfs:comment :VPL "The complexity class is closed under all Boolean operations.")
-    AnnotationAssertion(:reference :VPL "[AM04]")
-    AnnotationAssertion(:reference :VPL "[AM09]")
+    AnnotationAssertion(:reference/zoo :VPL "[AM04]")
+    AnnotationAssertion(:reference/zoo :VPL "[AM09]")
     Declaration(NamedIndividual(:REG))
     ClassAssertion(:Class :REG)
     AnnotationAssertion(rdfs:label :REG "Regular languages")
@@ -28,20 +28,20 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VPL "The class of problems 
     ObjectPropertyAssertion(:isClassOfComplementsFor :coVPL :VPL)
     ObjectPropertyAssertion(
         Annotation(:comment "This axiom formalises that VPL is closed under complement, which is one of the Boolean operations mentioned in the text.")
-        Annotation(:reference "[AM04]")
-        Annotation(:reference "[AM09]")
+        Annotation(:reference/zoo "[AM04]")
+        Annotation(:reference/zoo "[AM09]")
         :isEqualTo :VPL :coVPL
     )
     ObjectPropertyAssertion(
         Annotation(:comment "This fact asserts that VPL is properly contained in DCFL.")
-        Annotation(:reference "[AM04]")
-        Annotation(:reference "[AM09]")
+        Annotation(:reference/zoo "[AM04]")
+        Annotation(:reference/zoo "[AM09]")
         :isStrictSubClassOf :VPL :DCFL
     )
     ObjectPropertyAssertion(
         Annotation(:comment "This fact asserts that REG is properly contained in VPL.")
-        Annotation(:reference "[AM04]")
-        Annotation(:reference "[AM09]")
+        Annotation(:reference/zoo "[AM04]")
+        Annotation(:reference/zoo "[AM09]")
         :isStrictSubClassOf :REG :VPL
     )
 )

@@ -20,7 +20,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :RP_k_cc "The class of funct
     AnnotationAssertion(rdfs:comment :NP_k_cc "The nondeterministic version of P_k[power]cc in the number-on-forehead communication model.")
     ObjectPropertyAssertion(:extendsByRandomness :RP_k_cc :P_k_cc)
     ObjectPropertyAssertion(
-        Annotation(:reference "DP08")
+        Annotation(:reference/zoo "[DP08]")
+        Annotation(:reference/eccc "https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-014/index.html")
+        Annotation(:reference/doi "10.48550/arXiv.0802.3860")
         Annotation(rdfs:comment "The text states that the classes are not equal. This is formalized as NP_k[power]cc not being a subclass of RP_k[power]cc, which is a correct consequence of the separation result in the cited paper. The result holds for k <= (1-delta)*log n players, for any constant delta>0.")
         :isNotSubClassOf :NP_k_cc :RP_k_cc
     )

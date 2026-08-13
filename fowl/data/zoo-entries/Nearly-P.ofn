@@ -23,8 +23,11 @@ Ontology(
     ClassAssertion(:Class :P)
 
     ObjectPropertyAssertion(
-        Annotation(:reference "NS05")
-        Annotation(:reference "Yam99")
+        Annotation(:reference/zoo "[NS05]")
+        Annotation(:reference/doi "10.1109/CCC.2005.4")
+        Annotation(:reference/zoo "[Yam99]")
+        Annotation(:reference/eccc "http://eccc.hpi-web.de/eccc-reports/1995/TR95-039/")
+        Annotation(:reference/doi "10.1006/jcom.1999.0523")
         Annotation(rdfs:comment "Nearly-P is discussed in [NS05] and implicitly defined in [Yam99].")
         :isSuperpolynomiallyCloseTo :Nearly-P :P
     )

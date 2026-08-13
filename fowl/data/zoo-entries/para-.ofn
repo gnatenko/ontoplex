@@ -49,7 +49,11 @@ ObjectPropertyAssertion(
     Annotation(:reference "J. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.")
     :isParameterizedVersionOf :para-P :P
 )
-
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :isParameterizedVersionOf "para-: Parameterized Complexity")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :isParameterizedVersionOf "The para- prefix indicates that a complexity class is parameterized by some other measure of complexity. Specifically, a language L is in the parameterized class para-C, if there is an alphabet A and a computable function pi(k) -> A*, such that every (Q,k) is in para-L if and only if (Q,pi(k)) in L.\\n\\nThe prototypical example (as well the violation of the naming convention) is para-P, which is almost always known as FPT, which is equal to DTIME(f(k)n^c) for some constant c.\\n\\nSpace-parameterized examples include para-L and para-NL, which are equal to DSPACE(f(k)+log(n)) and NDSPACE(f(k)+log(n)), respectively.\\n\\nCompare with the slicewise complexity classes X-, such as X-.\\n\\nDiscussed in:\\nJ. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.\\nand\\nElberfeld M., Stockhusen C., Tantau T. (2012) On the Space Complexity of Parameterized Problems.")
+# Individual: :para- (the para- prefix, a notational modifier for parameterized classes)
+Declaration(NamedIndividual(:para-))
+ClassAssertion(:AbstractEntity :para-)
+AnnotationAssertion(rdfs:comment :para- "The para- prefix indicates that a complexity class is parameterized by some other measure of complexity.")
+AnnotationAssertion(rdfs:comment :para- "The text also says to compare with the slicewise complexity classes X-; the sentence is malformed ('such as X-') so no specific X- classes are encoded.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :para- "para-: Parameterized Complexity")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :para- "The para- prefix indicates that a complexity class is parameterized by some other measure of complexity. Specifically, a language L is in the parameterized class para-C, if there is an alphabet A and a computable function pi(k) -> A*, such that every (Q,k) is in para-L if and only if (Q,pi(k)) in L.\\n\\nThe prototypical example (as well the violation of the naming convention) is para-P, which is almost always known as FPT, which is equal to DTIME(f(k)n^c) for some constant c.\\n\\nSpace-parameterized examples include para-L and para-NL, which are equal to DSPACE(f(k)+log(n)) and NDSPACE(f(k)+log(n)), respectively.\\n\\nCompare with the slicewise complexity classes X-, such as X-.\\n\\nDiscussed in:\\nJ. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.\\nand\\nElberfeld M., Stockhusen C., Tantau T. (2012) On the Space Complexity of Parameterized Problems.")
 )

@@ -88,12 +88,12 @@ ObjectPropertyAssertion(:isHardFor :coNP_Oracle :coNP)
 # Standard relation between coNP and NP
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 # Completeness results for Sigma_2P.
-ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isMemberOf :MIN_EQUIVALENT_DNF :Sigma_2P)
-ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isHardFor_wrtPolyTimeReductions :MIN_EQUIVALENT_DNF :Sigma_2P)
-ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isMemberOf :SHORTEST_IMPLICANT :Sigma_2P)
-ObjectPropertyAssertion(Annotation(:reference "[Uma98]") :isHardFor_wrtPolyTimeReductions :SHORTEST_IMPLICANT :Sigma_2P)
-ObjectPropertyAssertion(Annotation(:reference "[FMF16]") :isMemberOf :PERFECT_GRAPH_2_CLIQUE_COLORABLE :Sigma_2P)
-ObjectPropertyAssertion(Annotation(:reference "[FMF16]") :isHardFor_wrtPolyTimeReductions :PERFECT_GRAPH_2_CLIQUE_COLORABLE :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isMemberOf :MIN_EQUIVALENT_DNF :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isHardFor_wrtPolyTimeReductions :MIN_EQUIVALENT_DNF :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isMemberOf :SHORTEST_IMPLICANT :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isHardFor_wrtPolyTimeReductions :SHORTEST_IMPLICANT :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FMF16]") Annotation(:reference/arxiv "1312.2086") Annotation(:reference/doi "10.1016/j.tcs.2016.01.027") :isMemberOf :PERFECT_GRAPH_2_CLIQUE_COLORABLE :Sigma_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FMF16]") Annotation(:reference/arxiv "1312.2086") Annotation(:reference/doi "10.1016/j.tcs.2016.01.027") :isHardFor_wrtPolyTimeReductions :PERFECT_GRAPH_2_CLIQUE_COLORABLE :Sigma_2P)
 # Conditional completeness for SHORTEST_IMPLICANT on DNF formulas.
 # "(Note that this problem cannot be [Sigma]_2P-complete for DNF formulas unless [Sigma]_2P equals [beta]P[power]NP.)"
 # This translates to: IF SHORTEST_IMPLICANT_DNF is Sigma_2P-complete THEN Sigma_2P = BH[power]NP.

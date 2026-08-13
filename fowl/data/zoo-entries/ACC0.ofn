@@ -37,7 +37,7 @@ ClassAssertion(:Oracle :SAT)
 ############################
 AnnotationAssertion(:comment <https://ontoplex.org/ACC^0> "ACC[power]0 is the class of problems solvable by constant-depth, polynomial-size circuits with AND, OR, NOT, and MOD_m gates for arbitrary m.")
 AnnotationAssertion(:comment <https://ontoplex.org/ACC^0> "Same as AC[power]0[m], but now the constant-depth circuit can contain MOD m gates for any m.")
-AnnotationAssertion(Annotation(:reference "All96") :comment <https://ontoplex.org/ACC^0> "There is no good evidence for the existence of cryptographically secure functions in ACC[power]0.")
+AnnotationAssertion(Annotation(:reference/zoo "[All96]") Annotation(:reference/doi "10.1007/3-540-62034-6_33") :comment <https://ontoplex.org/ACC^0> "There is no good evidence for the existence of cryptographically secure functions in ACC[power]0.")
 AnnotationAssertion(:comment <https://ontoplex.org/ACC^0> "See also: QACC[power]0 and CC[power]0.")
 AnnotationAssertion(:comment :NTIME_2_pow_n "The class of problems solvable in nondeterministic time O(2[power]n).")
 AnnotationAssertion(:comment :Exp "The class of functions f(n) that are O(2[power]p(n)) for some polynomial p. Used here to represent the bound for NTIME[2[power]n].")
@@ -56,13 +56,15 @@ ObjectPropertyAssertion(:hasBase :E_NP :E)
 ObjectPropertyAssertion(:hasPower :E_NP :SAT)
 # ACC[power]0 is contained in TC[power]0.
 ObjectPropertyAssertion(
-    Annotation(:reference "Yao90")
+    Annotation(:reference/zoo "[Yao90]")
+    Annotation(:reference/doi "10.1109/FSCS.1990.89583")
     Annotation(:comment "ACC[power]0 can be simulated by depth-3 threshold circuits of quasipolynomial size.")
     :isSubClassOf <https://ontoplex.org/ACC^0> <https://ontoplex.org/TC^0>
 )
 # ACC[power]0 contains 4-PBP.
 ObjectPropertyAssertion(
-    Annotation(:reference "BT88")
+    Annotation(:reference/zoo "[BT88]")
+    Annotation(:reference/doi "10.1145/28395.28407")
     :isSubClassOf :4-PBP <https://ontoplex.org/ACC^0>
 )
 # Lower Bound: NTIMES[2[power]n] is not in non-uniform ACC[power]0 with polynomial size circuits.

@@ -45,6 +45,7 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/L^C_=L> "L[power]C=L")
 ObjectPropertyAssertion(Annotation(rdfs:comment "C_[equals]L has the same relation to L as C_[equals]P does to P.") :isExactCountingVersionOf <https://ontoplex.org/C_=L> :L)
 ObjectPropertyAssertion(:isExactCountingVersionOf <https://ontoplex.org/C_=P> :P)
 # An oracle for a class is one of its complete problems. Hardness is a necessary condition.
+# Modeling scaffold (not a text-stated fact): the text uses the class C_[equals]L itself as the oracle in the superscript; here the oracle is represented by the individual :_C_=L_complete_problem standing for a C_[equals]L-complete problem.
 ObjectPropertyAssertion(:isHardFor <https://ontoplex.org/_C_=L_complete_problem> <https://ontoplex.org/C_=L>)
 # C_[equals]L[power]C_[equals]L is the class C_[equals]L with an oracle for a C_[equals]L-complete problem.
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/C_=L>)
@@ -53,5 +54,5 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/C_=L^C_=L> <https://onto
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/L^C_=L> :L)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/L^C_=L> <https://ontoplex.org/_C_=L_complete_problem>)
 # "C_[equals]L[power]C=L = L[power]C=L [ABO99]."
-ObjectPropertyAssertion(Annotation(:reference "[ABO99]") :isEqualTo <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/L^C_=L>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[ABO99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1996/TR96-024/") Annotation(:reference/doi "10.1007/s000370050023") :isEqualTo <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/L^C_=L>)
 )

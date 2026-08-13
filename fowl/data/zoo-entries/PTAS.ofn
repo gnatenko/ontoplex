@@ -23,8 +23,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PTAS "The subclass of NPO p
     AnnotationAssertion(rdfs:label :PTAS "Polynomial-Time Approximation Scheme")
     
     
-    AnnotationAssertion(:reference :PTAS "[ACG+99]")
-    AnnotationAssertion(:reference :PTAS "[Aro96]")
+    AnnotationAssertion(:reference/zoo :PTAS "[ACG+99]")
+    AnnotationAssertion(:reference/dblp :PTAS "books/lib/Ausiello99")
+    AnnotationAssertion(:reference/doi :PTAS "10.1007/978-3-642-58412-1")
+    AnnotationAssertion(:reference/zoo :PTAS "[Aro96]")
+    AnnotationAssertion(:reference/doi :PTAS "10.1007/3-540-63248-4_5")
     AnnotationAssertion(rdfs:comment :PTAS "The subclass of NPO problems that admit a polynomial-time approximation scheme. For any epsilon>0, there is a polynomial-time algorithm that is guaranteed to find a solution whose cost is within a 1+epsilon factor of the optimum cost. However, the exponent of the polynomial might depend strongly on epsilon.")
     ClassAssertion(:Class :FPTAS)
     ClassAssertion(:Class :APX)
@@ -32,13 +35,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PTAS "The subclass of NPO p
     ClassAssertion(:Problem :EuclideanTSP)
     AnnotationAssertion(rdfs:comment :EuclideanTSP "The Traveling Salesman Problem in the Euclidean plane.")
     ObjectPropertyAssertion(
-        Annotation(:reference "ACG+99")
+        Annotation(:reference/zoo "[ACG+99]")
+        Annotation(:reference/dblp "books/lib/Ausiello99")
+        Annotation(:reference/doi "10.1007/978-3-642-58412-1")
         :isSubClassOf :PTAS :NPO
     )
     ObjectPropertyAssertion(:isSubClassOf :FPTAS :PTAS)
     ObjectPropertyAssertion(:isSubClassOf :PTAS :APX)
     ObjectPropertyAssertion(
-        Annotation(:reference "Aro96")
+        Annotation(:reference/zoo "[Aro96]")
+        Annotation(:reference/doi "10.1007/3-540-63248-4_5")
         :isMemberOf :EuclideanTSP :PTAS
     )
 )

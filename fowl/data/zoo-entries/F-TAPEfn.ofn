@@ -46,9 +46,12 @@ ObjectPropertyAssertion(:isSubClassOf :F-TIME_f :DTIME_f)
 # Represents the main class from the text, F-TAPE(f(n)).
 ClassAssertion(:Class :F-TAPE_f)
 # Annotations capturing the definition and metadata from the text.
-AnnotationAssertion(:reference :F-TAPE_f "[Har78]")
+AnnotationAssertion(:reference/zoo :F-TAPE_f "[Har78]")
+AnnotationAssertion(:reference/doi :F-TAPE_f "10.1016/s0378-4754(82)90618-8")
+AnnotationAssertion(rdfs:comment :F-TAPE_f "Represents the class F-TAPE(f(n)): the set of decision problems that can be proven to be solvable in O(f(n)) space on a deterministic Turing machine, from the axioms of formal system F.")
 AnnotationAssertion(:comment :F-TAPE_f "See also F-TIME(f(n)). The results about F-TAPE mirror those about F-TIME, but in some cases are sharper.")
 # Axiom: F-TAPE(f(n)) is a subclass of DSPACE(f(n)).
 # This follows from the definition: if a problem is provably in DSPACE(f), it must be in DSPACE(f).
+ObjectPropertyAssertion(:isProvableVersionOf :F-TAPE_f :DSPACE_f)
 ObjectPropertyAssertion(:isSubClassOf :F-TAPE_f :DSPACE_f)
 )

@@ -13,16 +13,27 @@ The class of decision problems of the form (x,k) (k a parameter), that are fixed
 Weighted Weft-t Depth-h Circuit-SAT: Given a Boolean circuit C, with a mixture of fanin-2 and unbounded-fanin gates.
 The number unbounded-fanin gates along any path to the root is at most t, and the total depth (fanin-2 and unbounded-fanin) is at most h.  Does C have a satisfying assignment of Hamming weight k?
 See W[1] for the definition of fixed-parameter reducibility.")
-AnnotationAssertion(:reference :Wt "[DF99]")
+AnnotationAssertion(:reference/zoo :Wt "[DF99]")
+AnnotationAssertion(:reference/doi :Wt "10.1007/978-1-4612-0515-9")
 Declaration(NamedIndividual(:W1))
 ClassAssertion(:Class :W1)
 AnnotationAssertion(rdfs:label :W1 "W[1]")
 Declaration(NamedIndividual(:WSAT))
 ClassAssertion(:Class :WSAT)
 AnnotationAssertion(rdfs:label :WSAT "W[SAT]")
+# Reconciliation with the canonical W[SAT] IRI used in WSAT.ofn/WP.ofn, so the chain W[t] ⊆ W[SAT] ⊆ W[P] composes.
+Declaration(NamedIndividual(<https://ontoplex.org/W[SAT]>))
+ClassAssertion(:Class <https://ontoplex.org/W[SAT]>)
+ObjectPropertyAssertion(:isEqualTo :WSAT <https://ontoplex.org/W[SAT]>)
 Declaration(NamedIndividual(<https://ontoplex.org/W*_t>))
 ClassAssertion(:Class <https://ontoplex.org/W*_t>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/W*_t> "W^*[t]")
+# Weighted Weft-t Depth-h Circuit-SAT: the defining complete problem of W[t] [DF99].
+Declaration(NamedIndividual(:WeightedWeftTDepthHCircuitSAT))
+ClassAssertion(:Problem :WeightedWeftTDepthHCircuitSAT)
+AnnotationAssertion(rdfs:comment :WeightedWeftTDepthHCircuitSAT "Weighted Weft-t Depth-h Circuit-SAT: Given a Boolean circuit C, with a mixture of fanin-2 and unbounded-fanin gates. The number unbounded-fanin gates along any path to the root is at most t, and the total depth (fanin-2 and unbounded-fanin) is at most h. Does C have a satisfying assignment of Hamming weight k?")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isHardFor_wrtFPReductions :WeightedWeftTDepthHCircuitSAT :Wt)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isMemberOf :WeightedWeftTDepthHCircuitSAT :Wt)
 ObjectPropertyAssertion(:isSubClassOf :Wt :WSAT)
 ObjectPropertyAssertion(:isSubClassOf :Wt <https://ontoplex.org/W*_t>)
 )

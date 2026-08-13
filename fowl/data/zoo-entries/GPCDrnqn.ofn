@@ -12,7 +12,8 @@ Declaration(NamedIndividual(:PCD_log_q))
 ############################
 ClassAssertion(:Class :GPCD_log_q)
 AnnotationAssertion(rdfs:label :GPCD_log_q "GPCD(log n, q(n))")
-AnnotationAssertion(:reference :GPCD_log_q "[CFL+93]")
+AnnotationAssertion(:reference/zoo :GPCD_log_q "[CFL+93]")
+AnnotationAssertion(:reference/doi :GPCD_log_q "10.1145/167088.167190")
 AnnotationAssertion(:comment :GPCD_log_q "Represents the family of classes GPCD(log n, q(n)) for any function q(n). The definition of the general class GPCD(r(n),q(n)) is: Same as PCD(r(n),q(n)), except that the verifier is allowed nonadaptively to query O(q(n)) rounds of the debate, with no restriction on the number of bits it looks at within each round.")
 ClassAssertion(:Class :PCD_log_q)
 AnnotationAssertion(rdfs:label :PCD_log_q "PCD(log n, q(n))")
@@ -21,7 +22,8 @@ AnnotationAssertion(:comment :PCD_log_q "Represents the family of classes PCD(lo
 #   Axioms
 ############################
 ObjectPropertyAssertion(
-    Annotation(:reference "[CFL+93]")
+    Annotation(:reference/zoo "[CFL+93]")
+    Annotation(:reference/doi "10.1145/167088.167190")
     Annotation(:comment "This equality holds for every function q(n).")
     :isEqualTo :GPCD_log_q :PCD_log_q
 )

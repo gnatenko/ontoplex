@@ -14,7 +14,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :mP_poly "The class of decis
 #   Individual: mP_poly
 ############################
 ClassAssertion(
-    Annotation(:reference "GS90")
+    Annotation(:reference/zoo "[GS90]")
+    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     :Class
     :mP_poly
 )

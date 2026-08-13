@@ -14,7 +14,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/⊕SAC
     AnnotationAssertion(rdfs:label <https://ontoplex.org/⊕SAC1> "paritySAC^1")
     
     AnnotationAssertion(:comment <https://ontoplex.org/⊕SAC1> "The class of problems solvable by a nonuniform family of polynomial-size, polylog-depth circuits with unbounded-fanin XOR and bounded-fanin AND gates.")
-    AnnotationAssertion(:reference <https://ontoplex.org/⊕SAC1> "GW96")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/⊕SAC1> "[GW96]")
+    AnnotationAssertion(:reference/eccc <https://ontoplex.org/⊕SAC1> "http://eccc.uni-trier.de/eccc-reports/1995/TR95-049/")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/⊕SAC1> "10.1002/(sici)1098-2418(199608/09)9:1/2<99::aid-rsa7>3.3.co;2-o")
     # Declaration of the class SAC[power]1, which is related to ⊕SAC[power]1.
     ClassAssertion(:Class <https://ontoplex.org/SAC^1>)
     ############################
@@ -26,7 +28,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/⊕SAC
     # The text states that "⊕SAC[power]1 contains SAC[power]1", which means SAC[power]1 is a subclass of ⊕SAC[power]1.
     # This fact is annotated with its source.
     ObjectPropertyAssertion(
-        Annotation(:reference "GW96")
+        Annotation(:reference/zoo "[GW96]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-049/")
+        Annotation(:reference/doi "10.1002/(sici)1098-2418(199608/09)9:1/2<99::aid-rsa7>3.3.co;2-o")
         :isSubClassOf <https://ontoplex.org/SAC^1> <https://ontoplex.org/⊕SAC1>
     )
 )

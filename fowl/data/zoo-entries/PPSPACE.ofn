@@ -9,7 +9,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PPSPACE "Same as IPP, excep
 Declaration(NamedIndividual(:IPP))
 Declaration(NamedIndividual(:PSPACE))
 ClassAssertion(:Class :PPSPACE)
-AnnotationAssertion(:reference :PPSPACE "Pap83")
+AnnotationAssertion(:reference/zoo :PPSPACE "[Pap83]")
+AnnotationAssertion(:reference/doi :PPSPACE "10.1016/0022-0000(85)90045-5")
 ClassAssertion(:Class :IPP)
 ClassAssertion(:Class :PSPACE)
 ObjectPropertyAssertion(
@@ -17,11 +18,12 @@ ObjectPropertyAssertion(
     :isEqualTo :PPSPACE :IPP
 )
 ObjectPropertyAssertion(
-    Annotation(:comment "This statement represents the fact that PPSPACE can be defined as a probabilistic version of PSPACE.")
-    :extendsByBoundedProbability :PPSPACE :PSPACE
+    Annotation(:comment "PPSPACE can be defined as the unbounded-error probabilistic version of PSPACE (the PP analogue); :extendsByUnboundedProbability is used rather than the bounded-error variant.")
+    :extendsByUnboundedProbability :PPSPACE :PSPACE
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Pap83")
+    Annotation(:reference/zoo "[Pap83]")
+    Annotation(:reference/doi "10.1016/0022-0000(85)90045-5")
     :isEqualTo :PPSPACE :PSPACE
 )
 )

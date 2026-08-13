@@ -24,7 +24,8 @@ AnnotationAssertion(rdfs:comment :FO_LFP "We can also describe LFP(\\phi_{P,x}) 
 #   Object Property Assertions
 ############################
 ObjectPropertyAssertion(
-    Annotation(:reference "Imm82")
+    Annotation(:reference/zoo "[Imm82]")
+    Annotation(:reference/doi "10.1016/S0019-9958(86)80029-8")
     :isEqualTo :FO_LFP :P
 )
 ObjectPropertyAssertion(

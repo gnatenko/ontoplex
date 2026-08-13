@@ -23,14 +23,19 @@ ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ############################
 AnnotationAssertion(rdfs:label :P-Close "P-Close")
 AnnotationAssertion(rdfs:comment :P-Close "The class of decision problems solvable by a polynomial-time algorithm that outputs the wrong answer on only a sparse (that is, polynomially-bounded) set of instances.")
-AnnotationAssertion(:reference :P-Close "Yes83")
+AnnotationAssertion(:reference/zoo :P-Close "[Yes83]")
+AnnotationAssertion(:reference/doi :P-Close "10.1137/0212027")
 ############################
 #   Object Property Assertions
 ############################
-# Contains Almost-P
-ObjectPropertyAssertion(:isSubClassOf :Almost-P :P-Close)
+# Contains Almost-P [Sch86].
+ObjectPropertyAssertion(
+    Annotation(:reference/zoo "[Sch86]")
+    Annotation(:reference/doi "10.1007/BF01704904")
+    :isSubClassOf :Almost-P :P-Close)
 # is contained in P/poly [Sch86].
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch86")
+    Annotation(:reference/zoo "[Sch86]")
+    Annotation(:reference/doi "10.1007/BF01704904")
     :isSubClassOf :P-Close <https://ontoplex.org/P/poly>)
 )

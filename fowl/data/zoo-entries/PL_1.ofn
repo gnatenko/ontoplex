@@ -14,7 +14,8 @@ ClassAssertion(:Class :PL_1)
 # The name/title of the class from the text header.
 # The definition of the class.
 # Reference for the definition of the class.
-AnnotationAssertion(:reference :PL_1 "[BS90]")
+AnnotationAssertion(:reference/zoo :PL_1 "[BS90]")
+AnnotationAssertion(:reference/doi :PL_1 "10.1137/0221003")
 ############################
 #   Individual: PT_1
 ############################
@@ -23,5 +24,5 @@ ClassAssertion(:Class :PT_1)
 #   Axioms
 ############################
 # It was shown in [BS90] that PL_1 is a strict subclass of PT_1.
-ObjectPropertyAssertion(Annotation(:reference "[BS90]") :isStrictSubClassOf :PL_1 :PT_1)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BS90]") Annotation(:reference/doi "10.1137/0221003") :isStrictSubClassOf :PL_1 :PT_1)
 )

@@ -19,7 +19,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPMV_t-sel "Has the same re
     
 
     ObjectPropertyAssertion(
-        Annotation(:reference "HHN+95")
+        Annotation(:reference/zoo "[HHN+95]")
+        Annotation(:reference/doi "10.1142/s0129054195000214")
         Annotation(:comment "The definition of NPMV_t-sel states that it relates to NPMV_t in the same way P-Sel relates to P. This is captured by asserting that :isSelectiveVersionOf holds for both pairs.")
         :isSelectiveVersionOf :NPMV_t-sel :NPMV_t
     )

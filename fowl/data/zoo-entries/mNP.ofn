@@ -16,16 +16,19 @@ Declaration(NamedIndividual(:_monotone_problems_in_NP))
 ClassAssertion(:Class :_monotone_problems_in_NP)
 AnnotationAssertion(rdfs:comment :_monotone_problems_in_NP "The class containing exactly the monotone problems in NP.")
 ObjectPropertyAssertion(
-    Annotation(:reference "[GS90]")
+    Annotation(:reference/zoo "[GS90]")
+    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     :extendsByNondeterminism :mNP :mP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[GS90]")
+    Annotation(:reference/zoo "[GS90]")
+    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     Annotation(rdfs:comment "mNP is 'trivial': that is, it contains exactly the monotone problems in NP.")
     :isEqualTo :mNP :_monotone_problems_in_NP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[Raz85]")
+    Annotation(:reference/zoo "[Raz85]")
+    Annotation(:reference/doi "10.1090/trans2/147/08")
     :isStrictSubClassOf :mP :mNP
 )
 )

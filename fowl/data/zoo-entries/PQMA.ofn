@@ -34,5 +34,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_parallel_QMA "The class o
     AnnotationAssertion(rdfs:comment :QMA-complete "A generic QMA-complete problem, used as an oracle for relativized classes.")
     ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :QMA-complete :QMA)
     ObjectPropertyAssertion(:isMemberOf :QMA-complete :QMA)
-    ObjectPropertyAssertion(Annotation(:reference "[GPY19]") :isEqualTo :P_parallel_QMA :P_QMA_log)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPY19]") Annotation(:reference/arxiv "1909.05981v1") Annotation(:reference/doi "10.1090/mbk/121/79") :isEqualTo :P_parallel_QMA :P_QMA_log)
 )

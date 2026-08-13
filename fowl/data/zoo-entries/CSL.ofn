@@ -30,5 +30,5 @@ AnnotationAssertion(rdfs:comment :Lin "The class of functions f such that f(n) i
 #   Facts
 ############################
 ObjectPropertyAssertion(:nSpace :NSPACE_n :Lin)
-ObjectPropertyAssertion(Annotation(:reference "Kur64") :isEqualTo :CSL :NSPACE_n)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur64]") Annotation(:reference/doi "10.1016/s0019-9958(64)90120-2") :isEqualTo :CSL :NSPACE_n)
 )

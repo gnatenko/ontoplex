@@ -12,7 +12,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NAuxPDAp "The class of prob
     ClassAssertion(:Class :LOGCFL)
     AnnotationAssertion(rdfs:label :LOGCFL "LOGCFL")
     ObjectPropertyAssertion(
-        Annotation(:reference "[Sud78]")
+        Annotation(:reference/zoo "[Sud78]")
+        Annotation(:reference/doi "10.1145/322077.322083")
         :isEqualTo :NAuxPDAp :LOGCFL
     )
 )

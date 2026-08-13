@@ -92,9 +92,9 @@ ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/coNP_/
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> <https://ontoplex.org/NP_/_poly>)
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> <https://ontoplex.org/coNP_/_poly>)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> :NP_intersect_coNP)
-# Definition of /1 classes (using /log as the closest concept)
-ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/NP_/_1> :NP)
-ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/coNP_/_1> :coNP)
+# Definition of /1 classes: NP/1 and coNP/1 carry ONE bit of (constant) advice (the Zoo /1 convention, cf. OMA.ofn and ONP.ofn).
+ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/NP_/_1> :NP)
+ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/coNP_/_1> :coNP)
 # Definition of intersection class NP/1 ∩ coNP/1
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_/_1> <https://ontoplex.org/NP_/_1>)
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_/_1> <https://ontoplex.org/coNP_/_1>)
@@ -116,8 +116,8 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/NP_intersect_coNP_/_poly_re
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_A> <https://ontoplex.org/NP_intersect_coNP_/_poly>)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_A> :_oracle_A)
 # The separation assertions
-ObjectPropertyAssertion(Annotation(:reference "[FFK+93]") :isNotSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly_rel_A> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_A>)
-ObjectPropertyAssertion(Annotation(:reference "[FFK+93]") :isNotSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_/_1_rel_A> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_A>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK+93]") Annotation(:reference/doi "10.1016/S0890-5401(03)00018-X") :isNotSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly_rel_A> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_A>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK+93]") Annotation(:reference/doi "10.1016/S0890-5401(03)00018-X") :isNotSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_/_1_rel_A> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_A>)
 # Oracle separation result from [FF..]
 # Relativized classes for oracle B
 Declaration(NamedIndividual(<https://ontoplex.org/NP_/_1_intersect_coNP_rel_B>))
@@ -129,7 +129,7 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/NP_intersect_coNP_/_poly_re
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B> <https://ontoplex.org/NP_intersect_coNP_/_poly>)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B> :_oracle_B)
 # The separation assertion
-ObjectPropertyAssertion(Annotation(:reference "[FF..]") :isNotSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_rel_B> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FF..]") Annotation(:reference/doi "10.24894/sprengglossarium_f01941") :isNotSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_rel_B> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B>)
 # If NP is contained in (NP ∩ coNP)/poly, then PH collapses to S_2P[power]NP ∩ coNP
 # Definition of S_2P[power]NP
 ObjectPropertyAssertion(:hasBase :S_2P_pow_NP :S_2P)
@@ -139,9 +139,9 @@ ObjectPropertyAssertion(:isSubClassOf :S_2P_pow_NP_intersect_coNP :S_2P_pow_NP)
 ObjectPropertyAssertion(:isSubClassOf :S_2P_pow_NP_intersect_coNP :coNP)
 # The collapse assertion, annotated as hypothetical
 ObjectPropertyAssertion(
-    Annotation(:hypothesis "")
+    Annotation(:hypothesis "NP is contained in (NP ∩ coNP)/poly")
     Annotation(rdfs:comment "This equality holds under the hypothesis that NP is a subclass of (NP ∩ coNP)/poly.")
-    Annotation(:reference "[CCH+01]")
+    Annotation(:reference/zoo "[CCH+01]")
     
     :isEqualTo :PH :S_2P_pow_NP_intersect_coNP
 )

@@ -12,13 +12,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SZK_h "The class of decisio
 ClassAssertion(:Class :SZK_h)
 AnnotationAssertion(rdfs:label :SZK_h "SZK With Limited Help")
 AnnotationAssertion(rdfs:comment :SZK_h "The class of decision problems for which a \"yes\" answer can be verified by a statistical zero-knowledge proof protocol, and the prover and verifier both have access to a string computed by a trusted probabilistic polynomial-time third party with access to the input.")
-AnnotationAssertion(:reference :SZK_h "BG03")
+AnnotationAssertion(:reference/zoo :SZK_h "[BG03]")
+AnnotationAssertion(:reference/doi :SZK_h "10.1007/s00145-002-0113-0")
 Declaration(NamedIndividual(:SZK))
 ClassAssertion(:Class :SZK)
 Declaration(NamedIndividual(:NISZK_h))
 ClassAssertion(:Class :NISZK_h)
 ObjectPropertyAssertion(
-    Annotation(:reference "BG03")
+    Annotation(:reference/zoo "[BG03]")
+    Annotation(:reference/doi "10.1007/s00145-002-0113-0")
     :isEqualTo :SZK_h :SZK
 )
 ObjectPropertyAssertion(:isSubClassOf :NISZK_h :SZK_h)

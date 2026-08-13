@@ -51,8 +51,10 @@ ClassAssertion(:AbstractEntity :_relative_statement3)
 ############################
 AnnotationAssertion(rdfs:label :PPA "Polynomial Parity Argument")
 AnnotationAssertion(rdfs:comment :PPA "The subclass of TFNP function problems that are guaranteed to have a solution because of the lemma that 'all graphs of maximum degree 2 have an even number of leaves.' More precisely, given a leaf string (i.e. one with only one neighbor) in a graph of polynomial-time computable neighbors (at most two per node), the problem is to output another leaf string.")
-AnnotationAssertion(:reference :PPA "[Pap94b]")
-AnnotationAssertion(:reference :PPA "[BCE+95]")
+AnnotationAssertion(:reference/zoo :PPA "[Pap94b]")
+AnnotationAssertion(:reference/doi :PPA "10.1016/S0022-0000(05)80063-7")
+AnnotationAssertion(:reference/zoo :PPA "[BCE+95]")
+AnnotationAssertion(:reference/doi :PPA "10.1145/225058.225147")
 AnnotationAssertion(rdfs:label :SecondHamiltonianCycle "Finding a second Hamiltonian cycle in a cubic graph")
 AnnotationAssertion(rdfs:comment :SecondHamiltonianCycle "Given a cubic graph (one where every vertex has degree 3), and a Hamiltonian cycle H on that graph. Then by making a sequence of modifications to H (albeit possibly exponentially many), it is always possible to find a second Hamilton cycle.")
 AnnotationAssertion(rdfs:label :ArrowDebreuEquilibrium "Finding an Arrow-Debreu equilibrium")
@@ -68,25 +70,29 @@ AnnotationAssertion(rdfs:label :SpernerNonOrientable3Manifold "Sperner's lemma f
 ObjectPropertyAssertion(:isSubClassOf :PPA :TFNP)
 ObjectPropertyAssertion(:isSubClassOf :PPAD :PPA)
 # Problem memberships in PPA
-ObjectPropertyAssertion(Annotation(:reference "[Pap94]") :isMemberOf :SecondHamiltonianCycle :PPA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Pap94]") Annotation(:reference/doi "10.1093/gmo/9781561592630.article.j661000") :isMemberOf :SecondHamiltonianCycle :PPA)
 ObjectPropertyAssertion(:isMemberOf :ArrowDebreuEquilibrium :PPA)
-ObjectPropertyAssertion(Annotation(:reference "[Jeř12]") :isMemberOf :SquareRootModN :PPA)
-ObjectPropertyAssertion(Annotation(:reference "[Jeř12]") :isMemberOf :QuadraticNonresidueModN :PPA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Jeř12]") Annotation(:reference/arxiv "1207.5220") Annotation(:reference/doi "10.1016/j.jcss.2015.08.001") :isMemberOf :SquareRootModN :PPA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Jeř12]") Annotation(:reference/arxiv "1207.5220") Annotation(:reference/doi "10.1016/j.jcss.2015.08.001") :isMemberOf :QuadraticNonresidueModN :PPA)
 # Hypothetical problem membership
 ObjectPropertyAssertion(Annotation(:hypothesis "true") Annotation(:comment "This membership holds under the assumption of the generalized Riemann hypothesis.") :isMemberOf :IntegerFactorization :PPA)
 # Complete problem for PPA
-ObjectPropertyAssertion(Annotation(:reference "[Gri01]") :isMemberOf :SpernerNonOrientable3Manifold :PPA)
-ObjectPropertyAssertion(Annotation(:reference "[Gri01]") :isHardFor :SpernerNonOrientable3Manifold :PPA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri01]") Annotation(:reference/doi "10.1016/s0020-0190(00)00152-6") :isMemberOf :SpernerNonOrientable3Manifold :PPA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri01]") Annotation(:reference/doi "10.1016/s0020-0190(00)00152-6") :isHardFor :SpernerNonOrientable3Manifold :PPA)
 ############################
 #   Statements about Relativized Worlds
 ############################
 # Fact: There exist oracles relative to which PPA does not contain PLS [BM04].
 AnnotationAssertion(:comment :_relative_statement1 "Represents the fact that there exists an oracle A such that PLS[power]A is not a subclass of PPA[power]A.")
-AnnotationAssertion(:reference :_relative_statement1 "[BM04]")
+AnnotationAssertion(:reference/zoo :_relative_statement1 "[BM04]")
+AnnotationAssertion(:reference/eccc :_relative_statement1 "http://eccc.uni-trier.de/eccc-reports/2003/TR03-084/")
+AnnotationAssertion(:reference/doi :_relative_statement1 "10.1109/ccc.2004.1313795")
 # Fact: There exist oracles relative to which PPA does not contain PPP [BCE+95].
 AnnotationAssertion(:comment :_relative_statement2 "Represents the fact that there exists an oracle A such that PPP[power]A is not a subclass of PPA[power]A.")
-AnnotationAssertion(:reference :_relative_statement2 "[BCE+95]")
+AnnotationAssertion(:reference/zoo :_relative_statement2 "[BCE+95]")
+AnnotationAssertion(:reference/doi :_relative_statement2 "10.1145/225058.225147")
 # Fact: There also exists an oracle relative to which PPA is not contained in PPP [BCE+95].
 AnnotationAssertion(:comment :_relative_statement3 "Represents the fact that there exists an oracle A such that PPA[power]A is not a subclass of PPP[power]A.")
-AnnotationAssertion(:reference :_relative_statement3 "[BCE+95]")
+AnnotationAssertion(:reference/zoo :_relative_statement3 "[BCE+95]")
+AnnotationAssertion(:reference/doi :_relative_statement3 "10.1145/225058.225147")
 )

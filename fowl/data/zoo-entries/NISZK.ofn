@@ -45,7 +45,8 @@ ClassAssertion(:Class.Relative :PP_rel_BCHTV17)
 ############################
 AnnotationAssertion(rdfs:comment :NISZK "Non-Interactive SZK")
 # "Defined in [DDP+98]."
-AnnotationAssertion(:reference :NISZK "DDP+98")
+AnnotationAssertion(:reference/zoo :NISZK "[DDP+98]")
+AnnotationAssertion(:reference/doi :NISZK "10.1007/BFb0055102")
 # "Contained in SZK."
 ObjectPropertyAssertion(:isSubClassOf :NISZK :SZK)
 # "[GSV99] showed the following: If SZK does not equal BPP then NISZK does not equal BPP."

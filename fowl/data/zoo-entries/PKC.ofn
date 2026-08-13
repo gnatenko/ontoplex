@@ -21,7 +21,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PKC "Has the same relation 
     Declaration(NamedIndividual(:SZK))
     # Assertion: PKC is a Class.
     # The definition of the class is found in reference [GP91].
-    ClassAssertion(Annotation(:reference "[GP91]") :Class :PKC)
+    ClassAssertion(Annotation(:reference/zoo "[GP91]") Annotation(:reference/doi "10.1007/s000370050019") :Class :PKC)
     # Assertions for the other classes involved in the analogy.
     ClassAssertion(:Class :PZK)
     ClassAssertion(:Class :SKC)

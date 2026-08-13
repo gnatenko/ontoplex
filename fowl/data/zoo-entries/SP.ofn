@@ -14,7 +14,8 @@ ClassAssertion(:Class :SP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :XP_uniform)
 ObjectPropertyAssertion(
-    Annotation(:reference "KRS90")
+    Annotation(:reference/zoo "[KRS90]")
+    Annotation(:reference/doi "10.1016/0304-3975(90)90192-k")
     :isSubClassOf :SP :P
 )
 ObjectPropertyAssertion(

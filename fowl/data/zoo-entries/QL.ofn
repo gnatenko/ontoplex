@@ -15,7 +15,8 @@ ClassAssertion(:Class :QL)
 AnnotationAssertion(rdfs:label :QL "QL")
 AnnotationAssertion(rdfs:label :QL "Quasi-Linear")
 AnnotationAssertion(rdfs:comment :QL "The class of problems that can be decided in quasi-linear time by a multitape deterministic Turing machine.")
-AnnotationAssertion(:reference :QL "[Sch78]")
+AnnotationAssertion(:reference/zoo :QL "[Sch78]")
+AnnotationAssertion(:reference/doi :QL "10.1145/322047.322060")
 # Individual: :QuasiLinear (:QuasiLinear)
 Declaration(NamedIndividual(:QuasiLinear))
 ClassAssertion(:Bound :QuasiLinear)
@@ -23,21 +24,16 @@ AnnotationAssertion(rdfs:comment :QuasiLinear "The class of functions f(n) such 
 # Individual: :Q (:Q)
 Declaration(NamedIndividual(:Q))
 ClassAssertion(:Class :Q)
-AnnotationAssertion(rdfs:comment :Q "Another name for the complexity class QL.")
-# Individual: :NQL_nearly_linear (NQL, nondeterministic counterpart of QL)
-Declaration(NamedIndividual(<https://ontoplex.org/NQL_nearly_linear>))
-ClassAssertion(:Class <https://ontoplex.org/NQL_nearly_linear>)
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/NQL_nearly_linear> "The nondeterministic counterpart of QL.")
+AnnotationAssertion(rdfs:comment :Q "A distinct class (Quasi-Realtime Languages) referenced by the 'See also: Q, NQL' clause; not equal to QL (see the Q entry).")
 ############################
 #   Object Property Assertions
 ############################
 # :QL is defined as DTIME(QuasiLinear)
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch78")
+    Annotation(:reference/zoo "[Sch78]")
+    Annotation(:reference/doi "10.1145/322047.322060")
     :dTime :QL :QuasiLinear
 )
-# QL is the same as Q
-ObjectPropertyAssertion(:isEqualTo :QL :Q)
-# NQL is the nondeterministic version of QL
-ObjectPropertyAssertion(:extendsByNondeterminism <https://ontoplex.org/NQL_nearly_linear> :QL)
+# Q is only a 'see also' relation in the text, not an equality.
+AnnotationAssertion(rdfs:seeAlso :QL :Q)
 )

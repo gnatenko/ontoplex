@@ -36,12 +36,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG "The class of problems s
     ObjectPropertyAssertion(:isEqualTo :PublicCoinRG :SAPTIME)
     # "...which equals PSPACE [Pap83]"
     ObjectPropertyAssertion(
-        Annotation(:reference "Pap83")
+        Annotation(:reference/zoo "[Pap83]")
+        Annotation(:reference/doi "10.1016/0022-0000(85)90045-5")
         :isEqualTo :SAPTIME :PSPACE
     )
     # "RG ... and EXP ... are equal, unrelativized [FK97b]"
     ObjectPropertyAssertion(
-        Annotation(:reference "FK97b")
+        Annotation(:reference/zoo "[FK97b]")
+        Annotation(:reference/doi "10.1145/258533.258644")
         :isEqualTo :RG :EXP
     )
 )

@@ -51,26 +51,30 @@ ClassAssertion(:AbstractEntity :DtimeOracleNotInPPoly)
 # General definition of DTIME(f(n))
 # "The class of decision problems solvable by a Turing machine in time O(f(n)). Note that some authors choose to call this class TIME."
 # Time Hierarchy Theorem: For any constructible function f(n) greater than n, DTIME(f(n)) is strictly contained in DTIME(f(n) [bslash]log(f(n)) [bslash]log[bslash]log(f(n))) [HS65].
-AnnotationAssertion(:reference :TimeHierarchyTheorem "[HS65]")
+AnnotationAssertion(:reference/zoo :TimeHierarchyTheorem "[HS65]")
+AnnotationAssertion(:reference/doi :TimeHierarchyTheorem "10.1007/978-3-540-69516-5_3")
 AnnotationAssertion(rdfs:comment :TimeHierarchyTheorem "Represents the Time Hierarchy Theorem. The TPTP annotation formalises that for any time-constructible function f(n) > n, DTIME(f(n)) is a strict subset of DTIME(g(n)), where g is f(n)*log(f(n))*log(log(f(n))). In the TPTP formula, dtime_class(F) represents the class DTIME with bound F, and time_hierarchy_successor(F) represents the function g defined from F.")
 # As a corollary, E != EXP.
 ObjectPropertyAssertion(:dTime :E :ExpLin)
 ObjectPropertyAssertion(:dTime :EXP :ExpPoly)
 ObjectPropertyAssertion(Annotation(rdfs:comment "This inequality is a corollary of the Time Hierarchy Theorem.") :isStrictSubClassOf :E :EXP)
 # For any space constructible f(n), DTIME(f(n)) is strictly contained in DSPACE(f(n)) [HPV77].
-AnnotationAssertion(:reference :DtimeDspaceInclusion "[HPV77]")
+AnnotationAssertion(:reference/zoo :DtimeDspaceInclusion "[HPV77]")
+AnnotationAssertion(:reference/doi :DtimeDspaceInclusion "10.1017/cbo9781107340626.010")
 AnnotationAssertion(rdfs:comment :DtimeDspaceInclusion "Represents the theorem that for any space-constructible f(n), DTIME(f(n)) is strictly contained in DSPACE(f(n)). In the TPTP formula, dtime_class(F) and dspace_class(F) represent DTIME and DSPACE with bound F respectively.")
 # Also, DTIME(n) is strictly contained in NTIME(n) [PPS+83] (this result does not work for arbitrary f(n)).
 ObjectPropertyAssertion(:dTime :DTime_n :Lin)
 ObjectPropertyAssertion(:nTime :NTime_n :Lin)
 ObjectPropertyAssertion(
-    Annotation(:reference "[PPS+83]")
+    Annotation(:reference/zoo "[PPS+83]")
+    Annotation(:reference/doi "10.1109/SFCS.1983.39")
     Annotation(rdfs:comment "This result does not work for arbitrary f(n).")
     :isStrictSubClassOf :DTime_n :NTime_n
 )
 # For any constructible superpolynomial f(n), DTIME(f(n)) with PP oracle is not in P/poly (see [All96]).
 ObjectPropertyAssertion(:dTime :P :Poly)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
-AnnotationAssertion(:reference :DtimeOracleNotInPPoly "[All96]")
+AnnotationAssertion(:reference/zoo :DtimeOracleNotInPPoly "[All96]")
+AnnotationAssertion(:reference/doi :DtimeOracleNotInPPoly "10.1007/3-540-62034-6_33")
 AnnotationAssertion(rdfs:comment :DtimeOracleNotInPPoly "Represents the theorem that for any constructible superpolynomial f(n), DTIME(f(n)) with a PP oracle is not contained in P/poly. In the TPTP formula, dtime_class_relativized(F, O) represents the class DTIME with bound F relativized to oracle O. The constants 'pp_oracle' and 'p_slash_poly' refer to the individuals :PP_oracle and :P/poly respectively.")
 )

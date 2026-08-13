@@ -27,6 +27,7 @@ Declaration(NamedIndividual(<https://ontoplex.org/coNEXP^NP>))
 ############################
 ClassAssertion(:Class :Almost-PSPACE)
 AnnotationAssertion(rdfs:comment :Almost-PSPACE "The class of problems that are in PSPACE[power]A with probability 1, where A is an oracle chosen uniformly at random. It is not known whether Almost-PSPACE is equal to PSPACE.")
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :Almost-PSPACE "Open question: whether Almost-PSPACE equals PSPACE (surprising, since PSPACE equals BPPSPACE and even PPSPACE).")
 ClassAssertion(:Class :BPPSPACE)
 ClassAssertion(:Class :BPexp.PSPACE)
 AnnotationAssertion(rdfs:comment :BPexp.PSPACE "A class defined based on PSPACE, related to the BP[power]exp operator. Whereas both BP[power]exp.PSPACE and BPPSPACE machines are allowed exponentially many random bits, the former has a reusable record of all of these bits on a witness tape, while the latter can only preserve a fraction of them on the work tape.")
@@ -48,16 +49,11 @@ ObjectPropertyAssertion(:isEqualTo :PSPACE :BPPSPACE)
 ObjectPropertyAssertion(:isEqualTo :PSPACE :PPSPACE)
 # Almost-PSPACE = BP[power]exp⋅PSPACE [BVW98]
 ObjectPropertyAssertion(
-    :isEqualTo
-    :Almost-PSPACE
-    :BPexp.PSPACE
-)
-ObjectPropertyAssertion(
-    Annotation(:reference  "[BVW98]")
+    Annotation(:reference/zoo  "[BVW98]")
+    Annotation(:reference/doi "10.1007/s000370050012")
     :isEqualTo :Almost-PSPACE :BPexp.PSPACE
 )
 # BP[power]exp⋅ is like the BP⋅ operator
-ObjectPropertyAssertion(:extendsByBoundedProbability :BPexp.PSPACE :PSPACE)
 ObjectPropertyAssertion(
     Annotation(:comment  "This models the application of the BP[power]exp operator, which is a variant of the bounded-probability operator allowing for exponentially-long random strings.")
     :extendsByBoundedProbability :BPexp.PSPACE :PSPACE

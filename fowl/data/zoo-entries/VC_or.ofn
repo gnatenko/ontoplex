@@ -19,7 +19,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VC_or "The class of languag
     ClassAssertion(:Class :VC_or)
     AnnotationAssertion(rdfs:label :VC_or "Verification Class With OR")
     AnnotationAssertion(rdfs:comment :VC_or "The class of languages that have verification presentable as the OR of m instances of SAT, each of size n. (m is the witness length of an instance and n is the instance length.)")
-    AnnotationAssertion(:reference :VC_or "[HN06]")
+    AnnotationAssertion(:reference/zoo :VC_or "[HN06]")
+    AnnotationAssertion(:reference/doi :VC_or "10.1109/focs.2006.54")
     AnnotationAssertion(rdfs:seeAlso :VC_or :VC_k)
 
     ClassAssertion(:Class :VC_k)

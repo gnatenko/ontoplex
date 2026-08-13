@@ -32,7 +32,8 @@ Declaration(NamedIndividual(<https://ontoplex.org/#_MaximalChordlessPath>))
 ClassAssertion(:Class <https://ontoplex.org/#_W_t>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#_W_t> "#W[t]")
 AnnotationAssertion(:comment <https://ontoplex.org/#_W_t> "Roughly, the analogue of #P for parameterized complexity. The class of parameterized counting problems that are fixed-parameter parsimonious reducible to #WSAT.")
-AnnotationAssertion(:reference <https://ontoplex.org/#_W_t> "FG02")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/#_W_t> "[FG02]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/#_W_t> "10.1137/S0097539703427203")
 ClassAssertion(:Class <https://ontoplex.org/#_W_1>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#_W_1> "#W[1]")
 ClassAssertion(:Class <https://ontoplex.org/#_W_2>)
@@ -62,16 +63,19 @@ AnnotationAssertion(:comment <https://ontoplex.org/#_MaximalChordlessPath> "Coun
 ############################
 # #W[t] is the counting version of W[t]
 AnnotationAssertion(:comment <https://ontoplex.org/#_W_1> "Roughly, #W[1] is the analogue of #P for parameterized complexity. It is the counting version of W[1].")
-AnnotationAssertion(:reference <https://ontoplex.org/#_W_1> "FG02")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/#_W_1> "[FG02]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/#_W_1> "10.1137/S0097539703427203")
 ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#_W_1> :W_1)
 AnnotationAssertion(:comment <https://ontoplex.org/#_W_2> "Roughly, #W[2] is the analogue of #P for parameterized complexity. It is the counting version of W[2].")
-AnnotationAssertion(:reference <https://ontoplex.org/#_W_2> "FG02")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/#_W_2> "[FG02]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/#_W_2> "10.1137/S0097539703427203")
 ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#_W_2> :W_2)
 # Definition of #W[t] via #WSAT
 AnnotationAssertion(
     :comment <https://ontoplex.org/#_WSAT> "The class #W[t] is defined as the class of parameterized counting problems that are fixed-parameter parsimonious reducible to #WSAT. This implies #WSAT is complete for #W[t] under these reductions."
 )
-AnnotationAssertion(:reference <https://ontoplex.org/#_WSAT> "FG02")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/#_WSAT> "[FG02]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/#_WSAT> "10.1137/S0097539703427203")
 ObjectPropertyAssertion(:isHardFor_wrtFpParsimoniousReductions <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_1>)
 ObjectPropertyAssertion(:isMemberOf <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_1>)
 ObjectPropertyAssertion(:isHardFor_wrtFpParsimoniousReductions <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_t>)

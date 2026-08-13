@@ -11,7 +11,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decis
     Declaration(NamedIndividual(:BPP))
     Declaration(NamedIndividual(:coRP))
     # Assertions of class membership
-    ClassAssertion(Annotation(:reference "Wat15") :Class :BC_eq_P)
+    ClassAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :Class :BC_eq_P)
     ClassAssertion(:Class :C_eq_P)
     ClassAssertion(:Class :BPP)
     ClassAssertion(:Class :coRP)
@@ -22,29 +22,34 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decis
     # analogous to how BPP is a bounded-error version of P.
     # The class definition is from [Wat15].
     ObjectPropertyAssertion(
-        Annotation(:reference "Wat15")
+        Annotation(:reference/zoo "[Wat15]")
+        Annotation(:reference/doi "10.4086/toc.2015.v011a001")
         Annotation(rdfs:comment "This formalizes the relationship implied by the name 'Bounded-Error C_=P', which is analogous to the relationship between BPP and P. The class C_=P is for problems solvable by an NP machine where 'yes' instances have exactly half of the paths accepting.")
         :extendsByBoundedProbability :BC_eq_P :C_eq_P
     )
     # Relationships from [Wat15]
     ObjectPropertyAssertion(
-        Annotation(:reference "Wat15")
+        Annotation(:reference/zoo "[Wat15]")
+        Annotation(:reference/doi "10.4086/toc.2015.v011a001")
         :isSubClassOf :coRP :BC_eq_P
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Wat15")
+        Annotation(:reference/zoo "[Wat15]")
+        Annotation(:reference/doi "10.4086/toc.2015.v011a001")
         :isSubClassOf :BC_eq_P :BPP
     )
     # Properties from [Wat15] not directly expressible in OWL are added as TPTP annotations.
     # They are attached to ClassAssertion axioms.
     ClassAssertion(
-        Annotation(:reference "Wat15")
+        Annotation(:reference/zoo "[Wat15]")
+        Annotation(:reference/doi "10.4086/toc.2015.v011a001")
         Annotation(rdfs:comment "BC_=P admits efficient amplification.")
         
         :Class :BC_eq_P
     )
     ClassAssertion(
-        Annotation(:reference "Wat15")
+        Annotation(:reference/zoo "[Wat15]")
+        Annotation(:reference/doi "10.4086/toc.2015.v011a001")
         Annotation(rdfs:comment "BC_=P is closed under union, intersection, disjunction, and conjunction.")
         
         :Class :BC_eq_P

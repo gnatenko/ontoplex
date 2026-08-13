@@ -13,14 +13,10 @@ Annotation(<https://ontoplex.org/zoo/body> "The class of problems (Karp-)reducib
 ############################
 #   Named Individuals
 ############################
-Declaration(NamedIndividual(:GA_Class))
-ClassAssertion(:Class :GA_Class)
-AnnotationAssertion(rdfs:label :GA_Class "GA")
-AnnotationAssertion(rdfs:comment :GA_Class "The complexity class for the graph automorphism problem. It contains all problems reducible to the Graph Automorphism decision problem. This class is introduced to formalise the 'Counterpart of GA' statement.")
-Declaration(NamedIndividual(:GraphAutomorphism))
-ClassAssertion(:Problem :GraphAutomorphism)
-AnnotationAssertion(rdfs:label :GraphAutomorphism "Graph Automorphism")
-AnnotationAssertion(rdfs:comment :GraphAutomorphism "The decision problem of determining if a given graph has a non-trivial automorphism.")
+Declaration(NamedIndividual(:GA))
+ClassAssertion(:Class :GA)
+Declaration(NamedIndividual(:GraphAutomorphismProblem))
+ClassAssertion(:Problem :GraphAutomorphismProblem)
 Declaration(NamedIndividual(<https://ontoplex.org/#_GA>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/#_GA> "#GA: Graph Automorphism")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/#_GA> "The class of problems (Karp-)reducible to counting the number of automorphisms of a graph.\\n\\nCounterpart of GA.")
@@ -39,10 +35,10 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/#_GraphAutomorphism> "The
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions <https://ontoplex.org/#_GraphAutomorphism> <https://ontoplex.org/#_GA>)
 ObjectPropertyAssertion(:isMemberOf <https://ontoplex.org/#_GraphAutomorphism> <https://ontoplex.org/#_GA>)
 # #GA is the "Counterpart of GA", which is interpreted as being its function version.
-ObjectPropertyAssertion(:isFunctionVersionOf <https://ontoplex.org/#_GA> :GA_Class)
+ObjectPropertyAssertion(:isFunctionVersionOf <https://ontoplex.org/#_GA> :GA)
 # The counting problem #GraphAutomorphism is the function version of the decision problem GraphAutomorphism.
-ObjectPropertyAssertion(:isFunctionProblemOf <https://ontoplex.org/#_GraphAutomorphism> :GraphAutomorphism)
+ObjectPropertyAssertion(:isFunctionProblemOf <https://ontoplex.org/#_GraphAutomorphism> :GraphAutomorphismProblem)
 # The class GA is implicitly defined by its complete problem, GraphAutomorphism.
-ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :GraphAutomorphism :GA_Class)
-ObjectPropertyAssertion(:isMemberOf :GraphAutomorphism :GA_Class)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :GraphAutomorphismProblem :GA)
+ObjectPropertyAssertion(:isMemberOf :GraphAutomorphismProblem :GA)
 )

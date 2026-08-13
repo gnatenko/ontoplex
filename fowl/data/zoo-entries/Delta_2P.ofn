@@ -23,8 +23,6 @@ Declaration(NamedIndividual(:_BPP_rel_B_kv96))
 Declaration(NamedIndividual(:_Delta_2P_rel_A_bei94))
 Declaration(NamedIndividual(:_Delta_2P_rel_B_kv96))
 Declaration(NamedIndividual(:_Delta_2P_rel_B_wil85))
-Declaration(NamedIndividual(:_P_lin_rel_B_wil85))
-Declaration(NamedIndividual(:_P_poly_rel_B_bgs75))
 Declaration(NamedIndividual(:_PP_rel_A_bei94))
 # Problems
 Declaration(NamedIndividual(:LAST_SAT_ASSIGNMENT_ENDS_WITH_1))
@@ -54,8 +52,6 @@ ClassAssertion(:Class.Relative :_BPP_rel_B_kv96)
 ClassAssertion(:Class.Relative :_Delta_2P_rel_A_bei94)
 ClassAssertion(:Class.Relative :_Delta_2P_rel_B_kv96)
 ClassAssertion(:Class.Relative :_Delta_2P_rel_B_wil85)
-ClassAssertion(:Class.Relative :_P_lin_rel_B_wil85)
-ClassAssertion(:Class.Relative :_P_poly_rel_B_bgs75)
 ClassAssertion(:Class.Relative :_PP_rel_A_bei94)
 ClassAssertion(:Problem :LAST_SAT_ASSIGNMENT_ENDS_WITH_1)
 ClassAssertion(:Problem :LEARNING_POLY_CIRCUITS)
@@ -82,8 +78,8 @@ ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
 ObjectPropertyAssertion(:isOnLevel :Delta_2P :_ph_level_2)
 # One [Delta]_2P-complete problem: Given a Boolean formula, does the lexicographically last satisfying assignment end with a 1?
 AnnotationAssertion(:comment :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 "Given a Boolean formula, does the lexicographically last satisfying assignment end with a 1?")
-ObjectPropertyAssertion(Annotation(:reference "[Kre88]") :isMemberOf :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 :Delta_2P)
-ObjectPropertyAssertion(Annotation(:reference "[Kre88]") :isHardFor_wrtPolyTimeReductions :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 :Delta_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1007/978-3-540-35447-5_25") :isMemberOf :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 :Delta_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1007/978-3-540-35447-5_25") :isHardFor_wrtPolyTimeReductions :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 :Delta_2P)
 # Contains BH.
 ObjectPropertyAssertion(:isSubClassOf :BH :Delta_2P)
 # There exists an oracle relative to which [Delta]_2P is not contained in PP [Bei94].
@@ -93,20 +89,16 @@ ObjectPropertyAssertion(:hasPower :_Delta_2P_rel_A_bei94 :_oracle_A_for_delta2p_
 ObjectPropertyAssertion(:hasBase :_PP_rel_A_bei94 :PP)
 ObjectPropertyAssertion(:hasPower :_PP_rel_A_bei94 :_oracle_A_for_delta2p_vs_pp)
 # The assertion
-ObjectPropertyAssertion(Annotation(:reference "[Bei94]") :isNotSubClassOf :_Delta_2P_rel_A_bei94 :_PP_rel_A_bei94)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Bei94]") Annotation(:reference/doi "10.1007/bf01263422") :isNotSubClassOf :_Delta_2P_rel_A_bei94 :_PP_rel_A_bei94)
 # There exists another oracle relative to which [Delta]_2P is contained in P/poly [BGS75], and indeed has linear-size circuits [Wil85].
 # P/poly definition
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
-# Relativized classes for this fact
+# Relativized class for this fact: the oracle relativizes only the [Delta]_2P side; P/poly and P_lin are the unrelativized classes, matching the text.
 ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_B_wil85 :Delta_2P)
 ObjectPropertyAssertion(:hasPower :_Delta_2P_rel_B_wil85 :_oracle_B_for_delta2p_circuits)
-ObjectPropertyAssertion(:hasBase :_P_poly_rel_B_bgs75 <https://ontoplex.org/P/poly>)
-ObjectPropertyAssertion(:hasPower :_P_poly_rel_B_bgs75 :_oracle_B_for_delta2p_circuits)
-ObjectPropertyAssertion(:hasBase :_P_lin_rel_B_wil85 :P_lin)
-ObjectPropertyAssertion(:hasPower :_P_lin_rel_B_wil85 :_oracle_B_for_delta2p_circuits)
-# The assertions
-ObjectPropertyAssertion(Annotation(:reference "[BGS75]") :isSubClassOf :_Delta_2P_rel_B_wil85 :_P_poly_rel_B_bgs75)
-ObjectPropertyAssertion(Annotation(:reference "[Wil85]") :isSubClassOf :_Delta_2P_rel_B_wil85 :_P_lin_rel_B_wil85)
+# The assertions (against unrelativized P/poly and P_lin)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BGS75]") Annotation(:reference/doi "10.1007/978-3-319-65235-1_10") :isSubClassOf :_Delta_2P_rel_B_wil85 <https://ontoplex.org/P/poly>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wil85]") Annotation(:reference/doi "10.1016/0022-0000(85)90040-6") :isSubClassOf :_Delta_2P_rel_B_wil85 :P_lin)
 # There exists an oracle B for which BPP[power]B is exponentially more powerful than [Delta]_2P[power]B [KV96].
 # Relativized classes for this fact
 ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_B_kv96 :Delta_2P)
@@ -114,12 +106,12 @@ ObjectPropertyAssertion(:hasPower :_Delta_2P_rel_B_kv96 :_oracle_B_for_bpp_vs_de
 ObjectPropertyAssertion(:hasBase :_BPP_rel_B_kv96 :BPP)
 ObjectPropertyAssertion(:hasPower :_BPP_rel_B_kv96 :_oracle_B_for_bpp_vs_delta2p)
 # The assertion
-ObjectPropertyAssertion(Annotation(:reference "[KV96]") Annotation(:comment "BPP relativized to this oracle is exponentially more powerful than Delta_2P relativized to the same oracle.") :isStrictSubClassOf :_Delta_2P_rel_B_kv96 :_BPP_rel_B_kv96)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KV96]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-021/") Annotation(:reference/doi "10.1016/0304-3975(95)00127-1") Annotation(:comment "BPP relativized to this oracle is exponentially more powerful than Delta_2P relativized to the same oracle.") :isStrictSubClassOf :_Delta_2P_rel_B_kv96 :_BPP_rel_B_kv96)
 # If P = NP, then any polynomial-size circuit C can be learned in [Delta]_2P with C oracle [Aar06].
 # Relativized class for this fact
 ObjectPropertyAssertion(:hasBase :Delta_2P_C_oracle :Delta_2P)
 ObjectPropertyAssertion(:hasPower :Delta_2P_C_oracle :CIRCUIT_ORACLE)
 AnnotationAssertion(:comment :LEARNING_POLY_CIRCUITS "Learning polynomial-size circuits")
 # The assertion, annotated with the hypothesis
-ObjectPropertyAssertion(Annotation(:hypothesis "P = NP") Annotation(:reference "[Aar06]") :isMemberOf :LEARNING_POLY_CIRCUITS :Delta_2P_C_oracle)
+ObjectPropertyAssertion(Annotation(:hypothesis "P = NP") Annotation(:reference/zoo "[Aar06]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR05-040/") Annotation(:reference/arxiv "cs.CC/0504048") Annotation(:reference/doi "10.1109/ccc.2006.32") :isMemberOf :LEARNING_POLY_CIRCUITS :Delta_2P_C_oracle)
 )

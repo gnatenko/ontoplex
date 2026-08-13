@@ -19,7 +19,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/TC^1> 
     ClassAssertion(:Class <https://ontoplex.org/ArithAC^1_mod_pn>)
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/ArithAC^1_mod_pn> "The arithmetic/counting analogue of AC[power]1 modulo p_n (the nth prime).")
     ObjectPropertyAssertion(
-        Annotation(:reference "RT92")
+        Annotation(:reference/zoo "[RT92]")
+        Annotation(:reference/doi "10.1137/0221053")
         :isEqualTo <https://ontoplex.org/TC^1> <https://ontoplex.org/ArithAC^1_mod_pn>
     )
 )

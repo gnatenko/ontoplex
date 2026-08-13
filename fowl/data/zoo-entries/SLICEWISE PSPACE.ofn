@@ -13,7 +13,8 @@ Ontology(
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SLICEWISE_PSPACE "SLICEWISE PSPACE: Parametrized PSPACE")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :SLICEWISE_PSPACE "The parameterized version of PSPACE.\\n\\nSame as FPT, except that now on input (x,k) (k a parameter), the space used must be f(k)p(|x|), where p is a polynomial.\\n\\nIf P = PSPACE, then FPT = SLICEWISE PSPACE.\\n\\nDefined in [DF99].")
     ClassAssertion(
-        Annotation(:reference "DF99")
+        Annotation(:reference/zoo "[DF99]")
+        Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
         Annotation(rdfs:label "SLICEWISE PSPACE")
         Annotation(rdfs:comment "The parameterized version of PSPACE. Same as FPT, except that now on input (x,k) (k a parameter), the space used must be f(k)p(|x|), where p is a polynomial.")
         
@@ -28,7 +29,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SLICEWISE_PSPACE "The param
     
 
     ObjectPropertyAssertion(
-        Annotation(:reference "DF99")
+        Annotation(:reference/zoo "[DF99]")
+        Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
         :isParameterizedVersionOf :SLICEWISE_PSPACE :PSPACE
     )
     ObjectPropertyAssertion(

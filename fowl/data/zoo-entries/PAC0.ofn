@@ -28,14 +28,18 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PAC^0>
   
   ObjectPropertyAssertion(
     Annotation(:comment "This equality holds under logspace uniformity")
-    Annotation(:reference "ABL98")
+    Annotation(:reference/zoo "[ABL98]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-020/")
+    Annotation(:reference/doi "10.1007/bfb0055790")
     :isEqualTo
     <https://ontoplex.org/PAC^0>
     <https://ontoplex.org/C_=AC^0>
   )
   ObjectPropertyAssertion(
     Annotation(:comment "This equality holds under logspace uniformity")
-    Annotation(:reference "ABL98")
+    Annotation(:reference/zoo "[ABL98]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-020/")
+    Annotation(:reference/doi "10.1007/bfb0055790")
     :isEqualTo
     <https://ontoplex.org/PAC^0>
     <https://ontoplex.org/TC^0>

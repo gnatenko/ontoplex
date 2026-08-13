@@ -28,10 +28,23 @@ ClassAssertion(:Class :PSPACE)
 ############################
 # The definition of BPP//log from [TV02].
 ObjectPropertyAssertion(
-    Annotation(:reference "TV02")
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
     Annotation(:comment "BPP//log is defined as the class of problems solvable by a BPP machine that is given O(log n) advice bits, which can depend on both the machine's random coin flips and the input length n, but not on the input itself.")
     :extendsByRandomnessDependentLogarithmicAdvice :BPP_par_log :BPP
 )
 # It was shown in [TV02] that if EXP is in BPP//log then EXP = BPP.
+AnnotationAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
+    rdfs:comment :BPP_par_log "If EXP is in BPP//log then EXP = BPP (captured in fowl/axioms.ofn as the TPTP formula exp_in_bpp_par_log_implies_exp_eq_bpp)."
+)
 # It was shown in [TV02] that if PSPACE is in BPP//log then PSPACE = BPP.
+AnnotationAssertion(
+    Annotation(:hypothesis "true")
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
+    rdfs:comment :BPP_par_log "If PSPACE is in BPP//log then PSPACE = BPP (captured in fowl/axioms.ofn as the TPTP formula pspace_in_bpp_par_log_implies_pspace_eq_bpp)."
+)
 )

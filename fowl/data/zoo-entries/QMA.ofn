@@ -70,40 +70,40 @@ ClassAssertion(:Class :NQP)
 # QMA = QIP(1), defined in [Wat00]
 ObjectPropertyAssertion(Annotation(Annotation(rdfs:comment "Defined in [Wat00]") :reference "[Wat00]") :isEqualTo :QMA :QIP_1)
 # [Wat00] shows that group non-membership is in QMA.
-ObjectPropertyAssertion(Annotation(:reference "[Wat00]") :isMemberOf :GroupNonMembership :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat00]") Annotation(:reference/arxiv "cs.CC/0009002") Annotation(:reference/doi "10.1109/SFCS.2000.892141") :isMemberOf :GroupNonMembership :QMA)
 # [Wat00] gives an oracle relative to which MA is strictly contained in QMA.
 ObjectPropertyAssertion(:hasBase :MA_O_Wat00 :MA)
 ObjectPropertyAssertion(:hasPower :MA_O_Wat00 :O_Wat00)
 ObjectPropertyAssertion(:hasBase :QMA_O_Wat00 :QMA)
 ObjectPropertyAssertion(:hasPower :QMA_O_Wat00 :O_Wat00)
-ObjectPropertyAssertion(Annotation(:reference "[Wat00]") :isStrictSubClassOf :MA_O_Wat00 :QMA_O_Wat00)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat00]") Annotation(:reference/arxiv "cs.CC/0009002") Annotation(:reference/doi "10.1109/SFCS.2000.892141") :isStrictSubClassOf :MA_O_Wat00 :QMA_O_Wat00)
 # QMA is contained in PP [MW05], originally by Kitaev and Watrous (unpublished).
-ObjectPropertyAssertion(Annotation(rdfs:comment "Originally shown by Kitaev and Watrous (unpublished).") Annotation(:reference "[MW05]") :isSubClassOf :QMA :PP)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Originally shown by Kitaev and Watrous (unpublished).") Annotation(:reference/zoo "[MW05]") Annotation(:reference/arxiv "cs/0506068") Annotation(:reference/doi "10.1007/s00037-005-0194-x") :isSubClassOf :QMA :PP)
 # There is an oracle relative to which AM is not in QMA, combining [MW05] and [Ver92].
 ObjectPropertyAssertion(:hasBase :AM_relative_to_MW05 :AM)
 ObjectPropertyAssertion(:hasPower :AM_relative_to_MW05 :MW05)
 ObjectPropertyAssertion(:hasBase :QMA_relative_to_MW05 :QMA)
 ObjectPropertyAssertion(:hasPower :QMA_relative_to_MW05 :MW05)
-ObjectPropertyAssertion(Annotation(:reference "[MW05]") :isNotSubClassOf :AM_relative_to_MW05 :QMA_relative_to_MW05)
-ObjectPropertyAssertion(Annotation(:reference "[Ver92]") :isNotSubClassOf :AM_relative_to_MW05 :QMA_relative_to_MW05)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[MW05]") Annotation(:reference/arxiv "cs/0506068") Annotation(:reference/doi "10.1007/s00037-005-0194-x") :isNotSubClassOf :AM_relative_to_MW05 :QMA_relative_to_MW05)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Ver92]") Annotation(:reference/doi "10.1109/SCT.1992.215389") :isNotSubClassOf :AM_relative_to_MW05 :QMA_relative_to_MW05)
 # The 5-Local Hamiltonians Problem is QMA-complete [KSV02, AN02].
-ObjectPropertyAssertion(Annotation(:reference "[KSV02]") :isMemberOf :5LocalHamiltonian :QMA)
-ObjectPropertyAssertion(Annotation(:reference "[AN02]") :isMemberOf :5LocalHamiltonian :QMA)
-ObjectPropertyAssertion(Annotation(:reference "[KSV02]") :isHardFor_wrtPolyTimeReductions :5LocalHamiltonian :QMA)
-ObjectPropertyAssertion(Annotation(:reference "[AN02]") :isHardFor_wrtPolyTimeReductions :5LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KSV02]") Annotation(:reference/doi "10.1007/978-3-540-72816-0_19686") :isMemberOf :5LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AN02]") Annotation(:reference/arxiv "quant-ph/0210077") :isMemberOf :5LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KSV02]") Annotation(:reference/doi "10.1007/978-3-540-72816-0_19686") :isHardFor_wrtPolyTimeReductions :5LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AN02]") Annotation(:reference/arxiv "quant-ph/0210077") :isHardFor_wrtPolyTimeReductions :5LocalHamiltonian :QMA)
 # 3-Local Hamiltonians is QMA-complete [KR03].
-ObjectPropertyAssertion(Annotation(:reference "[KR03]") :isMemberOf :3LocalHamiltonian :QMA)
-ObjectPropertyAssertion(Annotation(:reference "[KR03]") :isHardFor_wrtPolyTimeReductions :3LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KR03]") Annotation(:reference/arxiv "quant-ph/0302079") Annotation(:reference/doi "10.26421/qic3.3-7") :isMemberOf :3LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KR03]") Annotation(:reference/arxiv "quant-ph/0302079") Annotation(:reference/doi "10.26421/qic3.3-7") :isHardFor_wrtPolyTimeReductions :3LocalHamiltonian :QMA)
 # 2-local Hamiltonians is QMA-complete, assuming P != QMA [KKR04].
-ObjectPropertyAssertion(Annotation(:hypothesis "P != QMA") Annotation(:reference "[KKR04]") :isMemberOf :2LocalHamiltonian :QMA)
-ObjectPropertyAssertion(Annotation(:hypothesis "P != QMA") Annotation(:reference "[KKR04]") :isHardFor_wrtPolyTimeReductions :2LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:hypothesis "P != QMA") Annotation(:reference/zoo "[KKR04]") Annotation(:reference/arxiv "quant-ph/0406180") Annotation(:reference/doi "10.1137/s0097539704445226") :isMemberOf :2LocalHamiltonian :QMA)
+ObjectPropertyAssertion(Annotation(:hypothesis "P != QMA") Annotation(:reference/zoo "[KKR04]") Annotation(:reference/arxiv "quant-ph/0406180") Annotation(:reference/doi "10.1137/s0097539704445226") :isHardFor_wrtPolyTimeReductions :2LocalHamiltonian :QMA)
 # If QMA = PP then PP contains PH [Vya03].
-ObjectPropertyAssertion(Annotation(:hypothesis "QMA = PP") Annotation(:reference "[Vya03]") :isSubClassOf :PH :PP)
+ObjectPropertyAssertion(Annotation(:hypothesis "QMA = PP") Annotation(:reference/zoo "[Vya03]") Annotation(:reference/doi "10.1137/24m1710243") :isSubClassOf :PH :PP)
 # The previous result uses the fact that QMA is contained in A_0PP.
-ObjectPropertyAssertion(Annotation(:reference "[Vya03]") :isSubClassOf :QMA :A_0PP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Vya03]") Annotation(:reference/doi "10.1137/24m1710243") :isSubClassOf :QMA :A_0PP)
 # Approximating the ground state energy of a system composed of a line of quantum particles is QMA-complete [AGK07].
-ObjectPropertyAssertion(Annotation(:reference "[AGK07]") :isMemberOf :ApproxGroundStateEnergy :QMA)
-ObjectPropertyAssertion(Annotation(:reference "[AGK07]") :isHardFor_wrtPolyTimeReductions :ApproxGroundStateEnergy :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AGK07]") Annotation(:reference/arxiv "0705.4077") Annotation(:reference/doi "10.1007/s00220-008-0710-3") :isMemberOf :ApproxGroundStateEnergy :QMA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AGK07]") Annotation(:reference/arxiv "0705.4077") Annotation(:reference/doi "10.1007/s00220-008-0710-3") :isHardFor_wrtPolyTimeReductions :ApproxGroundStateEnergy :QMA)
 # QMA/qpoly is the polynomial-advice version of QMA.
 ObjectPropertyAssertion(:extendsByAdvice_polynomial :QMA_qpoly :QMA)
 # Compare to NQP.

@@ -33,7 +33,8 @@ AnnotationAssertion(rdfs:comment :PolyLog "The class of polylogarithmic function
 #   Axioms
 ############################
 ObjectPropertyAssertion(Annotation(
-    :reference "[RG20]")
+    :reference/zoo "[RG20]")
+    Annotation(:reference/doi "10.1145/3427796.3433934")
     :isEqualTo :P-LOCAL :P-RLOCAL
 )
 )

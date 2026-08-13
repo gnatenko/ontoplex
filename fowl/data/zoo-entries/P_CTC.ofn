@@ -14,12 +14,16 @@ ClassAssertion(:Class :BQP_CTC)
 ClassAssertion(:Class :P_CTC)
 AnnotationAssertion(rdfs:comment :P_CTC "P With Closed Time Curves.")
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05c")
+    Annotation(:reference/zoo "[Aar05c]")
+    Annotation(:reference/arxiv "quant-ph/0502072")
+    Annotation(:reference/doi "10.1145/1052796.1052804")
     Annotation(rdfs:comment "P_CTC is implicitly defined as P with access to bits along a closed time curve.")
     :extendsByCTC :P_CTC :P
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05c")
+    Annotation(:reference/zoo "[Aar05c]")
+    Annotation(:reference/arxiv "quant-ph/0502072")
+    Annotation(:reference/doi "10.1145/1052796.1052804")
     :isEqualTo :P_CTC :PSPACE
 )
 AnnotationAssertion(rdfs:comment :P_CTC "See also BQP_CTC.")

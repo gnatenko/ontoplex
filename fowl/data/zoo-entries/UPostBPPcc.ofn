@@ -38,12 +38,14 @@ ObjectPropertyAssertion(
     :isNotSubClassOf <https://ontoplex.org/UPostBPP^cc> <https://ontoplex.org/PostBPP^cc>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "BVW07")
+    Annotation(:reference/zoo "[BVW07]")
+    Annotation(:reference/doi "10.1109/ccc.2007.18")
     Annotation(:comment "The text also states that P[power]NPcc is not contained in PP[power]cc, which implies this since PostBPP[power]cc is a subclass of PP[power]cc.")
     :isNotSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/PostBPP^cc>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "BVW07")
+    Annotation(:reference/zoo "[BVW07]")
+    Annotation(:reference/doi "10.1109/ccc.2007.18")
     :isNotSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/PP^cc>
 )
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/UPostBPP^cc> <https://ontoplex.org/UPP^cc>)

@@ -86,7 +86,7 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/⊕P_rel_BFT98> :OracleB
 # Axiom: Relative to OracleBFT98, MIP_EXP equals the intersection of P/poly, P[power]NP, and ⊕P.
 # The full intersection semantics are captured by a TPTP annotation (see axioms.ofn);
 # here we state the inclusion in each of the three intersected classes.
-ObjectPropertyAssertion(Annotation(:reference "BFT98") :isSubClassOf :MIP_EXP_rel_BFT98 :P_poly_rel_BFT98)
-ObjectPropertyAssertion(Annotation(:reference "BFT98") :isSubClassOf :MIP_EXP_rel_BFT98 <https://ontoplex.org/P^NP_rel_BFT98>)
-ObjectPropertyAssertion(Annotation(:reference "BFT98") :isSubClassOf :MIP_EXP_rel_BFT98 <https://ontoplex.org/⊕P_rel_BFT98>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BFT98]") Annotation(:reference/doi "10.1109/ccc.1998.694585") :isSubClassOf :MIP_EXP_rel_BFT98 :P_poly_rel_BFT98)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BFT98]") Annotation(:reference/doi "10.1109/ccc.1998.694585") :isSubClassOf :MIP_EXP_rel_BFT98 <https://ontoplex.org/P^NP_rel_BFT98>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BFT98]") Annotation(:reference/doi "10.1109/ccc.1998.694585") :isSubClassOf :MIP_EXP_rel_BFT98 <https://ontoplex.org/⊕P_rel_BFT98>)
 )

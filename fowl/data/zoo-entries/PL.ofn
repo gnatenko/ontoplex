@@ -35,11 +35,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL "Has the same relation t
     )
     # "Contains BPL and contained in DET [Coo85]."
     ObjectPropertyAssertion(
-        Annotation(:reference "Coo85")
+        Annotation(:reference/zoo "[Coo85]")
+        Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3")
         :isSubClassOf :BPL :PL
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Coo85")
+        Annotation(:reference/zoo "[Coo85]")
+        Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3")
         :isSubClassOf :PL :DET
     )
     # "PL[power]PL = PL (see [HO02])."

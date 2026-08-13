@@ -32,8 +32,9 @@ ObjectPropertyAssertion(:extendsByModGates <https://ontoplex.org/AC[power]0[p[po
 ObjectPropertyAssertion(:extendsByModGates <https://ontoplex.org/AC[power]0[prod_distinct_primes]> <https://ontoplex.org/AC[power]0>)
 ObjectPropertyAssertion(:extendsByModGates <https://ontoplex.org/AC[power]0[m]> <https://ontoplex.org/AC[power]0>)
 NegativeObjectPropertyAssertion(
-    Annotation(:reference "[Raz87]")
-    Annotation(:reference "[Smo87]")
+    Annotation(:reference/zoo "[Raz87]")
+    Annotation(:reference/zoo "[Smo87]")
+    Annotation(:reference/doi "10.1145/28395.28404")
     
     Annotation(rdfs:comment "If m is a power of a prime p, then for any prime q not equal to p, the MOD-q problem is not in AC[power]0[m].")
     :isMemberOf :MOD-q <https://ontoplex.org/AC[power]0[p[power]k]>

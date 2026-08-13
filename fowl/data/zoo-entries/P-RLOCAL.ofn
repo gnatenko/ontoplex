@@ -13,7 +13,8 @@ ClassAssertion(:Class :P-LOCAL)
 AnnotationAssertion(rdfs:comment :P-LOCAL "The family of locally checkable problems that can be solved by deterministic algorithms in poly(log n) rounds of the LOCAL model of computation on an n node graph. It is the deterministic counterpart to P-RLOCAL.")
 ObjectPropertyAssertion(:extendsByBoundedProbability :P-RLOCAL :P-LOCAL)
 ObjectPropertyAssertion(
-    Annotation(:reference "[RG20]")
+    Annotation(:reference/zoo "[RG20]")
+    Annotation(:reference/doi "10.1145/3427796.3433934")
     :isEqualTo :P-RLOCAL :P-LOCAL
 )
 )

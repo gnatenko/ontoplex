@@ -34,10 +34,10 @@ ClassAssertion(:Problem :DLog_Zp)
 #   Annotations
 ############################
 AnnotationAssertion(:comment :EQP_K "The set of problems that can be answered by a uniform family of polynomial-sized quantum circuits whose gates are drawn from a set K, and that return the correct answer with probability 1, and run in polynomial time with probability 1, and the allowed gates are drawn from a set K.  K may be either finite or countable and enumerated.")
-AnnotationAssertion(Annotation(:reference "[ADH97]") :comment :EQP_K "Defined in [ADH97] in the special case of a finite set of 1-qubit gates controlled by a second qubit.")
+AnnotationAssertion(Annotation(:reference/zoo "[ADH97]") Annotation(:reference/doi "10.1007/978-3-031-64309-5_25") :comment :EQP_K "Defined in [ADH97] in the special case of a finite set of 1-qubit gates controlled by a second qubit.")
 AnnotationAssertion(:comment :EQP_S "If S is a ring, the union of EQP_K over all finite gate sets K whose amplitudes are in the ring R can be written EQP_S.")
 AnnotationAssertion(:comment :EQP_Q "Stands for EQP_S where S is the ring of rational numbers (Q). It is the union of EQP_K over all finite gate sets K whose amplitudes are in Q.")
-AnnotationAssertion(Annotation(:reference "[ADH97]") :comment :EQP_Q "The general class EQP_K was defined in [ADH97] in the special case of a finite set of 1-qubit gates controlled by a second qubit.")
+AnnotationAssertion(Annotation(:reference/zoo "[ADH97]") Annotation(:reference/doi "10.1007/978-3-031-64309-5_25") :comment :EQP_Q "The general class EQP_K was defined in [ADH97] in the special case of a finite set of 1-qubit gates controlled by a second qubit.")
 AnnotationAssertion(:comment :EQP_Qbar "Stands for EQP_S where S is the ring of algebraic numbers (Q-bar).")
 AnnotationAssertion(:comment :HiddenShift_Z2 "The hidden shift problem for a vector space over Z/2.")
 AnnotationAssertion(:comment :DLog_Zp "The discrete logarithm problem over Z/p.")
@@ -48,13 +48,13 @@ AnnotationAssertion(:comment :EQP_finite_algebraic_gates "A representative class
 #   Object Property Assertions
 ############################
 # "It was shown there [ADH97] that transcendental gates may be replaced by algebraic gates without decreasing the size of EQP_K."
-ObjectPropertyAssertion(Annotation(:reference "[ADH97]") Annotation(:comment "It was shown there that transcendental gates may be replaced by algebraic gates without decreasing the size of EQP_K.") :isSubClassOf :EQP_transcendental_gates :EQP_algebraic_gates)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[ADH97]") Annotation(:reference/doi "10.1007/978-3-031-64309-5_25") Annotation(:comment "It was shown there that transcendental gates may be replaced by algebraic gates without decreasing the size of EQP_K.") :isSubClassOf :EQP_transcendental_gates :EQP_algebraic_gates)
 # "[FR98] show that EQP_Q is in LWPP."
-ObjectPropertyAssertion(Annotation(:reference "[FR98]") :isSubClassOf :EQP_Q :LWPP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FR98]") Annotation(:reference/arxiv "cs.CC/9811023") Annotation(:reference/doi "10.1006/jcss.1999.1651") :isSubClassOf :EQP_Q :LWPP)
 # "The proof can be generalized to any finite, algebraic gate set K."
-ObjectPropertyAssertion(Annotation(:reference "[FR98]") Annotation(:comment "This is a generalization of the fact that EQP_Q is in LWPP.") :isSubClassOf :EQP_finite_algebraic_gates :LWPP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FR98]") Annotation(:reference/arxiv "cs.CC/9811023") Annotation(:reference/doi "10.1006/jcss.1999.1651") Annotation(:comment "This is a generalization of the fact that EQP_Q is in LWPP.") :isSubClassOf :EQP_finite_algebraic_gates :LWPP)
 # "The hidden shift problem for a vector space over Z/2 is in EQP_Q by Simon's algorithm."
 ObjectPropertyAssertion(Annotation(:comment "by Simon's algorithm") :isMemberOf :HiddenShift_Z2 :EQP_Q)
 # "The discrete logarithm problem over Z/p is in EQP_Q-bar using infinitely many gates [MZ03]."
-ObjectPropertyAssertion(Annotation(:reference "[MZ03]") Annotation(:comment "This result is achieved using infinitely many gates.") :isMemberOf :DLog_Zp :EQP_Qbar)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[MZ03]") Annotation(:comment "This result is achieved using infinitely many gates.") :isMemberOf :DLog_Zp :EQP_Qbar)
 )

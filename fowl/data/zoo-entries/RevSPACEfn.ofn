@@ -32,7 +32,8 @@ AnnotationAssertion(rdfs:comment :F_n "Represents a generic space-constructible 
 ObjectPropertyAssertion(:revSpace :RevSPACE_fn :F_n)
 ObjectPropertyAssertion(:dSpace :DSPACE_fn :F_n)
 ObjectPropertyAssertion(
-    Annotation(:reference "LMT97")
+    Annotation(:reference/zoo "[LMT97]")
+    Annotation(:reference/doi "10.1006/jcss.1999.1672")
     :isEqualTo :RevSPACE_fn :DSPACE_fn
 )
 )

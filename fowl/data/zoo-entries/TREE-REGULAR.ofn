@@ -8,10 +8,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :TREE-REGULAR "Same as REG, 
 ClassAssertion(:Class :TREE-REGULAR)
 AnnotationAssertion(rdfs:label :TREE-REGULAR "TREE-REGULAR")
 AnnotationAssertion(
-    :reference
+    :reference/zoo
     :TREE-REGULAR
-    "Koz92"
+    "[Koz92]"
 )
+AnnotationAssertion(:reference/doi :TREE-REGULAR "10.1007/978-3-642-85706-5_17")
 AnnotationAssertion(
     rdfs:comment
     :TREE-REGULAR

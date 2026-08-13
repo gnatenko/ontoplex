@@ -40,7 +40,9 @@ ClassAssertion(:AbstractEntity :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS)
 # Annotations for EPTAS
 AnnotationAssertion(rdfs:label :EPTAS "EPTAS")
 AnnotationAssertion(:comment :EPTAS "Efficient Polynomial-Time Approximation Scheme. The class of optimization problems such that, given an instance of length n, we can find a solution within a factor 1+[epsilon] of the optimum in time f([epsilon])p(n), where p is a polynomial and f is arbitrary.")
-AnnotationAssertion(:reference :EPTAS "[CT97]") # For the definition
+AnnotationAssertion(:reference/zoo :EPTAS "[CT97]")
+AnnotationAssertion(:reference/eccc :EPTAS "http://eccc.uni-trier.de/eccc-reports/1997/TR97-001/")
+AnnotationAssertion(:reference/doi :EPTAS "10.1016/s0020-0190(97)00164-6") # For the definition
 # Annotations for other classes
 AnnotationAssertion(rdfs:label :FPTAS "FPTAS")
 AnnotationAssertion(rdfs:label :PTAS "PTAS")
@@ -61,13 +63,19 @@ ObjectPropertyAssertion(:isSubClassOf :EPTAS :PTAS)
 # Fact 1: If FPT = XP_uniform then EPTAS = PTAS. [CT97]
 AnnotationAssertion(:comment :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "Represents the statement: If FPT = XP_uniform then EPTAS = PTAS.")
 AnnotationAssertion(:hypothesis :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "True")
-AnnotationAssertion(:reference :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "[CT97]")
+AnnotationAssertion(:reference/zoo :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "[CT97]")
+AnnotationAssertion(:reference/eccc :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "http://eccc.uni-trier.de/eccc-reports/1997/TR97-001/")
+AnnotationAssertion(:reference/doi :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "10.1016/s0020-0190(97)00164-6")
 # Fact 2: If EPTAS = PTAS then FPT = W[P]. [CT97]
 AnnotationAssertion(:comment :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "Represents the statement: If EPTAS = PTAS then FPT = W[P].")
 AnnotationAssertion(:hypothesis :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "True")
-AnnotationAssertion(:reference :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "[CT97]")
+AnnotationAssertion(:reference/zoo :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "[CT97]")
+AnnotationAssertion(:reference/eccc :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "http://eccc.uni-trier.de/eccc-reports/1997/TR97-001/")
+AnnotationAssertion(:reference/doi :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "10.1016/s0020-0190(97)00164-6")
 # Fact 3: If FPT is strictly contained in W[1], then there is a natural problem that is in PTAS but not in EPTAS. [CT97]
 AnnotationAssertion(:comment :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "Represents the statement: If FPT is strictly contained in W[1], then there is a natural problem that is in PTAS but not in EPTAS. This implies that EPTAS is a strict subclass of PTAS under this condition. The original text notes: (See [CT97] for the statement of the problem, since it's not that natural.)")
 AnnotationAssertion(:hypothesis :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "True")
-AnnotationAssertion(:reference :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "[CT97]")
+AnnotationAssertion(:reference/zoo :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "[CT97]")
+AnnotationAssertion(:reference/eccc :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "http://eccc.uni-trier.de/eccc-reports/1997/TR97-001/")
+AnnotationAssertion(:reference/doi :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "10.1016/s0020-0190(97)00164-6")
 )

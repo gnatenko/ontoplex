@@ -32,7 +32,8 @@ AnnotationAssertion(rdfs:comment :_bppVersionOfAvgP "A helper individual represe
 #   Facts
 ############################
 # AVBPP is defined in [OW93] as an average-case version of BPP.
-ObjectPropertyAssertion(Annotation(:reference "OW93")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[OW93]")
+Annotation(:reference/doi "10.1109/ISTCS.1993.253489")
     :isAverageCaseVersionOf :AVBPP :BPP
 )
 # Note that AVBPP is not the same as the BPP version of AvgP.

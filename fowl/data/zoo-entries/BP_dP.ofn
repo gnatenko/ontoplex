@@ -12,7 +12,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :BP_d_P "BP_d(P): Polynomial
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :BP_d_P "Defined in [Weg88].\\n\\nThe class of decision problems solvable by a family of polynomial size branching programs, with the additional condition that each bit of the input is tested at most d times.\\n\\nBP_d(P) strictly contains BP_d-1(P), for every d > 1 [Tha98].\\n\\nContained in PBP.\\n\\nSee also: P-OBDD, k-PBP.")
 ClassAssertion(:Class :BP_d_P)
 AnnotationAssertion(rdfs:comment :BP_d_P "BP_d(P): Polynomial Size d-Times-Only Branching Program. It is the class of decision problems solvable by a family of polynomial size branching programs, with the additional condition that each bit of the input is tested at most d times. The 'd' is a parameter that can be any integer greater than 0.")
-AnnotationAssertion(:reference :BP_d_P "[Weg88]")
+AnnotationAssertion(:reference/zoo :BP_d_P "[Weg88]")
+AnnotationAssertion(:reference/doi :BP_d_P "10.1145/42282.46161")
 AnnotationAssertion(rdfs:comment :BP_d_P "See also: :P-OBDD, :k-PBP.")
 # Individual: :BP_d_minus_1_P (BP_{d-1}(P))
 Declaration(NamedIndividual(:BP_d_minus_1_P))
@@ -24,7 +25,7 @@ ClassAssertion(:Class :PBP)
 # Individual: :_bp_d_p_hierarchy
 Declaration(NamedIndividual(:_bp_d_p_hierarchy))
 ClassAssertion(:Hierarchy :_bp_d_p_hierarchy)
-AnnotationAssertion(rdfs:comment :_bp_d_p_hierarchy "A hierarchy of BP_d(P) classes, parameterized by the integer d.")
+AnnotationAssertion(rdfs:comment :_bp_d_p_hierarchy "A hierarchy of BP_d(P) classes, parameterized by the integer d. (Inferred modeling choice: the text states strict containment of consecutive BP_d(P) levels for every d > 1, without introducing a named hierarchy.)")
 # Individual: :_level_d
 Declaration(NamedIndividual(:_level_d))
 ClassAssertion(:LevelOfHierarchy :_level_d)
@@ -40,7 +41,9 @@ AnnotationAssertion(rdfs:comment :_level_d_minus_1 "Represents the (d-1)-th leve
 ObjectPropertyAssertion(:isSubClassOf :BP_d_P :PBP)
 # BP_d-1(P) is strictly contained in BP_d(P) for d > 1
 ObjectPropertyAssertion(
-    Annotation(:reference "[Tha98]")
+    Annotation(:reference/zoo "[Tha98]")
+    Annotation(:reference/eccc "http://eccc.hpi-web.de/eccc-reports/1998/TR98-002/")
+    Annotation(:reference/doi "10.1145/276698.276881")
     Annotation(:comment "This strict inclusion holds for every d > 1, meaning any class at a certain level of the BP_d(P) hierarchy is strictly contained in the class at the next level.")
     
     :isStrictSubClassOf :BP_d_minus_1_P :BP_d_P
@@ -50,6 +53,6 @@ ObjectPropertyAssertion(:isLevelOf :_level_d :_bp_d_p_hierarchy)
 ObjectPropertyAssertion(:isLevelOf :_level_d_minus_1 :_bp_d_p_hierarchy)
 ObjectPropertyAssertion(:isNextLevel :_level_d_minus_1 :_level_d)
 # Class-level mapping
-ObjectPropertyAssertion(:isOnLevel :BP_d_P :_level_d)
-ObjectPropertyAssertion(:isOnLevel :BP_d_minus_1_P :_level_d_minus_1)
+ObjectPropertyAssertion(:classIsOnLevel :BP_d_P :_level_d)
+ObjectPropertyAssertion(:classIsOnLevel :BP_d_minus_1_P :_level_d_minus_1)
 )

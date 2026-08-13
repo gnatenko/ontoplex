@@ -19,7 +19,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPIP "Like IP, but the prov
     ClassAssertion(:Class :BQP)
     ClassAssertion(:Class :BPP)
     ClassAssertion(
-        Annotation(:reference "ABOE08")
+        Annotation(:reference/zoo "[ABOE08]")
+        Annotation(:reference/arxiv "0810.5375")
         Annotation(rdfs:comment "QPIP_k is like QPIP, but the verifier is a BPP machine with access to a k-qubit quantum computer, and the verifier and prover can exchange classical and quantum information. QPIP_k was defined in [ABOE08].")
         :Class :QPIP_k
     )
@@ -33,12 +34,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPIP "Like IP, but the prov
         :isSubClassOf :QPIP :IP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Mah18")
+        Annotation(:reference/zoo "[Mah18]")
+        Annotation(:reference/arxiv "1804.01082")
         :isEqualTo :QPIP :BQP
     )
     
     ObjectPropertyAssertion(
-        Annotation(:reference "ABOE08")
+        Annotation(:reference/zoo "[ABOE08]")
+        Annotation(:reference/arxiv "0810.5375")
         Annotation(rdfs:comment "It was shown in [ABOE08] that BQP is equal to QPIP_c, where QPIP_c is an instance of the QPIP_k family for some constant c.")
         :isEqualTo :BQP :QPIP_c
     )

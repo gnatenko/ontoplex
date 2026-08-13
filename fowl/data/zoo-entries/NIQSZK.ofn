@@ -27,9 +27,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NIQSZK "Has the same relati
     ClassAssertion(:Problem :DISTINGUISH_QUANTUM_STATE_FROM_MIXED)
     AnnotationAssertion(rdfs:label :NIQSZK "NIQSZK")
     AnnotationAssertion(:comment :NIQSZK "NIQSZK stands for Non-Interactive Quantum Statistical Zero-Knowledge.")
-    AnnotationAssertion(:reference :NIQSZK "Kob02")
+    AnnotationAssertion(:reference/zoo :NIQSZK "[Kob02]")
+    AnnotationAssertion(:reference/arxiv :NIQSZK "quant-ph/0207158")
     ObjectPropertyAssertion(
-        Annotation(:reference "Kob02")
+        Annotation(:reference/zoo "[Kob02]")
+        Annotation(:reference/arxiv "quant-ph/0207158")
         Annotation(:comment "NIQSZK is defined in [Kob02] as having the same relation to QSZK as NISZK does to SZK.")
         :isNonInteractiveVersionOf :NIQSZK :QSZK
     )
@@ -42,17 +44,18 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NIQSZK "Has the same relati
     AnnotationAssertion(rdfs:label :DISTINGUISH_QUANTUM_STATE_FROM_MIXED "Distinguish Quantum State From Mixed")
     AnnotationAssertion(:comment :DISTINGUISH_QUANTUM_STATE_FROM_MIXED "A promise problem shown to be complete for NIQSZK. Given a quantum circuit, we are promised that the state it prepares (when run on the all-0 state, and tracing out non-output qubits) has trace distance either at most 1/3 or at least 2/3 from the maximally mixed state. The problem is to output 'no' in the former case and 'yes' in the latter.")
     ObjectPropertyAssertion(
-        Annotation(:reference "Kob02")
+        Annotation(:reference/zoo "[Kob02]")
+        Annotation(:reference/arxiv "quant-ph/0207158")
         :isHardFor :DISTINGUISH_QUANTUM_STATE_FROM_MIXED :NIQSZK
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Kob02")
+        Annotation(:reference/zoo "[Kob02]")
+        Annotation(:reference/arxiv "quant-ph/0207158")
         :isMemberOf :DISTINGUISH_QUANTUM_STATE_FROM_MIXED :NIQSZK
     )
-    ObjectPropertyAssertion(
-        Annotation(:comment "NIQPZK is mentioned to be definable similarly to NIQSZK.")
-        :isNonInteractiveVersionOf :NIQPZK :QPZK
-    )
+    # "NIQPZK can be defined similarly." — a definability statement only; kept as a comment (mirroring NISZK.ofn's handling of the analogous NIPZK sentence).
+    AnnotationAssertion(rdfs:comment :NIQPZK "Can be defined similarly to NIQSZK.")
     AnnotationAssertion(rdfs:label :NIQPZK "NIQPZK")
     AnnotationAssertion(rdfs:label :QPZK "QPZK")
+    AnnotationAssertion(rdfs:comment :QPZK "The class QPZK, of which NIQPZK is defined to be the non-interactive version ('NIQPZK can be defined similarly' to NIQSZK).")
 )

@@ -51,5 +51,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BQP-OBDD "Same as P-OBDD, e
     ObjectPropertyAssertion(:extendsByBoundedProbability :BQP-OBDD :QP-OBDD)
     # "Strictly contains BPP-OBDD [NHK00]."
     # This means BPP-OBDD is a strict subclass of BQP-OBDD.
-    ObjectPropertyAssertion(Annotation(:reference "NHK00") :isStrictSubClassOf :BPP-OBDD :BQP-OBDD)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[NHK00]") Annotation(:reference/doi "10.1007/3-540-44968-X_46") :isStrictSubClassOf :BPP-OBDD :BQP-OBDD)
 )

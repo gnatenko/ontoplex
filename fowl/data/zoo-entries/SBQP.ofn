@@ -13,12 +13,14 @@ AnnotationAssertion(rdfs:comment :SBQP "The class of decision problems for which
 Declaration(NamedIndividual(:A_0PP))
 ClassAssertion(:Class :A_0PP)
 ObjectPropertyAssertion(
-    Annotation(:reference "Kup09")
+    Annotation(:reference/zoo "[Kup09]")
+    Annotation(:reference/arxiv "0908.0512")
     Annotation(:comment "SBQP was defined by Kuperberg in [Kup09].")
     :sqbpTime :SBQP :Poly
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Kup09")
+    Annotation(:reference/zoo "[Kup09]")
+    Annotation(:reference/arxiv "0908.0512")
     Annotation(:comment "It was shown by Kuperberg in [Kup09] that SBQP = A_0PP.")
     :isEqualTo :SBQP :A_0PP
 )

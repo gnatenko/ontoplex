@@ -21,7 +21,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :K "A class of number-theore
     ############################
     AnnotationAssertion(:comment :K "A class of number-theoretic functions, defined as the closure of basic integer arithmetic operations (+, -, [bslash]cdot, [bslash]lfloor x/y[bslash]rfloor, as well as constants 0, 1, and projections) under composition and polynomially long sums and products.")
     AnnotationAssertion(rdfs:label :K "Feasibly recursive functions")
-    AnnotationAssertion(:reference :K "Con73")
+    AnnotationAssertion(:reference/zoo :K "[Con73]")
+    AnnotationAssertion(:reference/doi :K "10.1145/800125.804041")
     ############################
     #   Axioms
     ############################
@@ -33,7 +34,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :K "A class of number-theore
     )
     # K equals U_D-uniform FTC[power]0.
     ObjectPropertyAssertion(
-        Annotation(:reference "Hes01")
+        Annotation(:reference/zoo "[Hes01]")
+        Annotation(:reference/dblp "conf/icalp/Hesse01")
+        Annotation(:reference/doi "10.1007/3-540-48224-5_9")
         :isEqualTo :K :U_D-uniform_FTC0
     )
 )

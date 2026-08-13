@@ -22,5 +22,5 @@ ClassAssertion(:Class :NL)
 ############################
 #   Axioms
 ############################
-ObjectPropertyAssertion(Annotation(:reference "Grä92") :isEqualTo :SO_Krom :NL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Grä92]") Annotation(:reference/doi "10.1016/0304-3975(92)90149-a") :isEqualTo :SO_Krom :NL)
 )

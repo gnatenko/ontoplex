@@ -38,27 +38,33 @@ ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/NC^1> :_nc_1)
 # [KV94] give a family of functions that is computable in NC[power]1, but not efficiently learnable unless there exists an efficient algorithm for factoring Blum integers.
 # Was shown to equal 5-PBP [Bar89].
 ObjectPropertyAssertion(
-    Annotation(:reference "[Bar89]")
+    Annotation(:reference/zoo "[Bar89]")
+    Annotation(:reference/doi "10.1016/0022-0000(89)90037-8")
     :isEqualTo <https://ontoplex.org/NC^1> :5-PBP
 )
 # On the other hand, width 5 is necessary unless NC[power]1 = ACC[power]0 [BT88].
 # As an application of this result, NC[power]1 can be simulated on a quantum computer with three qubits, one initialized to a pure state and the remaining two in the maximally mixed state [ASV00].
 # Surprisingly, [AMP02] showed that only a single qubit is needed to simulate NC[power]1 - i.e. that NC[power]1 is contained in 2-EQBP. (Complex amplitudes are needed for this result.)
 ObjectPropertyAssertion(
-    Annotation(:reference "[AMP02]")
+    Annotation(:reference/zoo "[AMP02]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-013/")
+    Annotation(:reference/arxiv "quant-ph/0201139")
+    Annotation(:reference/doi "10.1007/3-540-45465-9_30")
     Annotation(:comment "Complex amplitudes are needed for this result.")
     :isSubClassOf <https://ontoplex.org/NC^1> :2-EQBP
 )
 # Is contained in L [Bor77].
 ObjectPropertyAssertion(
-    Annotation(:reference "[Bor77]")
+    Annotation(:reference/zoo "[Bor77]")
+    Annotation(:reference/doi "10.1137/0206054")
     :isSubClassOf <https://ontoplex.org/NC^1> :L
 )
 # Contains TC[power]0.
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/TC^0> <https://ontoplex.org/NC^1>)
 # NC[power]1 contains the integer division problem [BCH86]...
 ObjectPropertyAssertion(
-    Annotation(:reference "[BCH86]")
+    Annotation(:reference/zoo "[BCH86]")
+    Annotation(:reference/doi "10.1137/0215070")
     :isMemberOf :IntegerDivision <https://ontoplex.org/NC^1>
 )
 # ...even if an L-uniformity condition is imposed [CDL01].
@@ -67,12 +73,14 @@ ObjectPropertyAssertion(
     :isSubClassOf <https://ontoplex.org/L-uniform-NC^1> <https://ontoplex.org/NC^1>
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[CDL01]")
+    Annotation(:reference/zoo "[CDL01]")
+    Annotation(:reference/doi "10.1051/ita:2001119")
     :isMemberOf :IntegerDivision <https://ontoplex.org/L-uniform-NC^1>
 )
 # U_E[power]*-uniform NC[power]1 is equal to ALOGTIME [RUZ81].
 ObjectPropertyAssertion(
-    Annotation(:reference "[RUZ81]")
+    Annotation(:reference/zoo "[RUZ81]")
+    Annotation(:reference/doi "10.1109/sfcs.1979.31")
     :isEqualTo <https://ontoplex.org/UE*-uniform-NC^1> :ALOGTIME
 )
 )

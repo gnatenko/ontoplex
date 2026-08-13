@@ -13,5 +13,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AuxPDA "Equivalent to NAuxP
     AnnotationAssertion(rdfs:label :AuxPDA "Auxiliary Pushdown Automata")
     AnnotationAssertion(rdfs:comment :AuxPDA "Equivalent to NAuxPDA[power]p without the running-time restriction.")
     ClassAssertion(:Class :P)
-    ObjectPropertyAssertion(Annotation(:reference "[Coo71b]") :isEqualTo :AuxPDA :P)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo71b]") Annotation(:reference/doi "10.1145/321623.321625") :isEqualTo :AuxPDA :P)
 )

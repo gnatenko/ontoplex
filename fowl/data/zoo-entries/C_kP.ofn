@@ -50,9 +50,12 @@ ClassAssertion(:Oracle :oracle_for_C1P)
 #   Object Property Assertions
 ############################
 # Definition of the Counting Hierarchy (ch) and the class CH (its union)
-AnnotationAssertion(:reference :ch "[Wag86]")
-AnnotationAssertion(:reference :ch "[Tor91]")
-AnnotationAssertion(:reference :ch "[AW90]")
+AnnotationAssertion(:reference/zoo :ch "[Wag86]")
+AnnotationAssertion(:reference/doi :ch "10.1007/BF00289117")
+AnnotationAssertion(:reference/zoo :ch "[Tor91]")
+AnnotationAssertion(:reference/doi :ch "10.1145/116825.116858")
+AnnotationAssertion(:reference/zoo :ch "[AW90]")
+AnnotationAssertion(:reference/doi :ch "10.1142/9789812794499_0035")
 AnnotationAssertion(rdfs:comment :ch "The Counting Hierarchy, an abstract object representing the hierarchy of C_kP classes.")
 # The general recursive definition "C_k+1P is PP with C_kP oracle" is not expressible
 # in OWL by asserting facts about individuals. It is a universally quantified rule.
@@ -61,7 +64,8 @@ AnnotationAssertion(rdfs:comment :ch "The Counting Hierarchy, an abstract object
 # with corresponding classes Ckp and Ckp1, Ckp1 is equal to a class
 # that is a relativization of PP with a Ckp-complete oracle.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Wag86]")
+    Annotation(:reference/zoo "[Wag86]")
+    Annotation(:reference/doi "10.1007/BF00289117")
     :isUnionOf :CH :ch
 )
 # Hierarchy Structure: Levels and their order
@@ -77,12 +81,14 @@ ObjectPropertyAssertion(:isOnLevel :C_2P :_ch_level_2)
 # Definitions of the first few levels of CH
 # C_0P = P
 ObjectPropertyAssertion(
-    Annotation(:reference "[Wag86]")
+    Annotation(:reference/zoo "[Wag86]")
+    Annotation(:reference/doi "10.1007/BF00289117")
     :isEqualTo :C_0P :P
 )
 # C_1P = PP
 ObjectPropertyAssertion(
-    Annotation(:reference "[Wag86]")
+    Annotation(:reference/zoo "[Wag86]")
+    Annotation(:reference/doi "10.1007/BF00289117")
     :isEqualTo :C_1P :PP
 )
 # We also explicitly model the first steps of the recursive definition: "C_{k+1}P is PP with C_kP oracle"
@@ -104,7 +110,8 @@ ObjectPropertyAssertion(:hasBase :PP_rel_C1P :PP)
 ObjectPropertyAssertion(:hasPower :PP_rel_C1P :oracle_for_C1P)
 # This axiom provides the definition for C_2P.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Wag86]")
+    Annotation(:reference/zoo "[Wag86]")
+    Annotation(:reference/doi "10.1007/BF00289117")
     :isEqualTo :C_2P :PP_rel_C1P
 )
 )

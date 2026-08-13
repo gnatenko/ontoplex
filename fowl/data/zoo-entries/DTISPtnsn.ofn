@@ -13,12 +13,18 @@ Ontology(
 ############################
 #   Named Individuals
 ############################
+Declaration(NamedIndividual(<https://ontoplex.org/DTISP(t(n),s(n))>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/DTISP(t(n),s(n))> "DTISP(t(n),s(n)): Simultaneous t(n)-Time and s(n)-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/DTISP(t(n),s(n))> "The class of decision problems solvable by a Turing machine that uses time O(t(n)) and space O(s(n)) simultaneously.\\n\\nThus SC = DTISP(poly,polylog) for example.\\n\\nDefined in [Nis92], where it was also shown that for all space-constructible s(n)=Ω(log n), BPSPACE(s(n)) is contained in DTISP(2^O(s(n)),s^2(n)).")
 Declaration(NamedIndividual(:SC))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :SC "DTISP(t(n),s(n)): Simultaneous t(n)-Time and s(n)-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SC "The class of decision problems solvable by a Turing machine that uses time O(t(n)) and space O(s(n)) simultaneously.\\n\\nThus SC = DTISP(poly,polylog) for example.\\n\\nDefined in [Nis92], where it was also shown that for all space-constructible s(n)=Ω(log n), BPSPACE(s(n)) is contained in DTISP(2^O(s(n)),s^2(n)).")
+ClassAssertion(:Class <https://ontoplex.org/DTISP(t(n),s(n))>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/DTISP(t(n),s(n))> "DTISP(t(n),s(n))")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/DTISP(t(n),s(n))> "The DTISP(t(n),s(n)) family: decision problems solvable by a Turing machine using time O(t(n)) and space O(s(n)) simultaneously. SC is its DTISP(poly,polylog) instantiation.")
 ClassAssertion(:Class :SC)
 AnnotationAssertion(rdfs:label :SC "SC")
-AnnotationAssertion(:reference :SC "Nis92")
+AnnotationAssertion(rdfs:comment :SC "SC = DTISP(poly,polylog), an instance of the DTISP(t(n),s(n)) family.")
+AnnotationAssertion(:reference/zoo :SC "[Nis92]")
+AnnotationAssertion(:reference/doi :SC "10.1007/BF01205052")
 Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
 AnnotationAssertion(rdfs:label :Poly "poly")
@@ -26,12 +32,14 @@ Declaration(NamedIndividual(:PolyLog))
 ClassAssertion(:Bound :PolyLog)
 AnnotationAssertion(rdfs:label :PolyLog "polylog")
 ObjectPropertyAssertion(
-    Annotation(:reference "Nis92")
+    Annotation(:reference/zoo "[Nis92]")
+    Annotation(:reference/doi "10.1007/BF01205052")
     Annotation(rdfs:comment "Defines SC as an instance of the DTISP(t(n),s(n)) family, where t(n) is polynomial. The DTISP family was defined in [Nis92].")
     :simultaneousTimeBound :SC :Poly
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Nis92")
+    Annotation(:reference/zoo "[Nis92]")
+    Annotation(:reference/doi "10.1007/BF01205052")
     Annotation(rdfs:comment "Defines SC as an instance of the DTISP(t(n),s(n)) family, where s(n) is polylogarithmic. The DTISP family was defined in [Nis92].")
     :simultaneousSpaceBound :SC :PolyLog
 )

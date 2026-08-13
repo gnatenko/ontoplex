@@ -29,25 +29,29 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC_f^0> "QNC_f[power]0")
 ############################
 # The definition of QAC_f[power]0 is as an extension of QAC[power]0
 ObjectPropertyAssertion(
-    Annotation(:reference "Moo99")
+    Annotation(:reference/zoo "[Moo99]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/")
     :extends <https://ontoplex.org/QAC_f^0> <https://ontoplex.org/QAC^0>
 )
 # QAC_f[power]0 = QAC[power]0[2]
 ObjectPropertyAssertion(
     Annotation(:comment "This equality was shown in [Moo99].")
-    Annotation(:reference "Moo99")
+    Annotation(:reference/zoo "[Moo99]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/")
     :isEqualTo <https://ontoplex.org/QAC_f^0> <https://ontoplex.org/QAC^0[2]>
 )
 # QAC[power]0[2] = QACC[power]0
 ObjectPropertyAssertion(
     Annotation(:comment "This equality was shown in [Moo99].")
-    Annotation(:reference "Moo99")
+    Annotation(:reference/zoo "[Moo99]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/")
     :isEqualTo <https://ontoplex.org/QAC^0[2]> <https://ontoplex.org/QACC^0>
 )
 # QAC_f[power]0 is equivalent to QNC_f[power]0
 ObjectPropertyAssertion(
     Annotation(:comment "This equivalence was shown in [Tak12].")
-    Annotation(:reference "Tak12")
+    Annotation(:reference/zoo "[Tak12]")
+    Annotation(:reference/doi "10.1109/CCC.2013.25")
     :isEqualTo <https://ontoplex.org/QAC_f^0> <https://ontoplex.org/QNC_f^0>
 )
 )

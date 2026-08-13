@@ -12,8 +12,10 @@ AnnotationAssertion(rdfs:comment :coNL "Complement of NL")
 ClassAssertion(:Class :NL)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNL :NL)
 ObjectPropertyAssertion(
-	Annotation(:reference "Imm88")
-	Annotation(:reference "Sze87")
+	Annotation(:reference/zoo "[Imm88]")
+	Annotation(:reference/doi "10.1137/0217058")
+	Annotation(:reference/zoo "[Sze87]")
+	Annotation(:reference/doi "10.1007/978-1-4612-1844-9_18")
 	:isEqualTo :coNL :NL
 )
 )

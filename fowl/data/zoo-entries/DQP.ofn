@@ -34,26 +34,36 @@ AnnotationAssertion(rdfs:comment :DynamicalSimulator "An oracle that provides sa
 ############################
 # Definition of DQP as BQP with a dynamical simulator oracle [Aar05].
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05")
+    Annotation(:reference/zoo "[Aar05]")
+    Annotation(:reference/arxiv "quant-ph/0408035")
+    Annotation(:reference/doi "10.1103/physreva.71.032325")
     :hasBase :DQP :BQP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05")
+    Annotation(:reference/zoo "[Aar05]")
+    Annotation(:reference/arxiv "quant-ph/0408035")
+    Annotation(:reference/doi "10.1103/physreva.71.032325")
     :hasPower :DQP :DynamicalSimulator
 )
 # SZK is contained in DQP [Aar05].
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05")
+    Annotation(:reference/zoo "[Aar05]")
+    Annotation(:reference/arxiv "quant-ph/0408035")
+    Annotation(:reference/doi "10.1103/physreva.71.032325")
     :isSubClassOf :SZK :DQP
 )
 # DQP contains BQP [Aar05].
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05")
+    Annotation(:reference/zoo "[Aar05]")
+    Annotation(:reference/arxiv "quant-ph/0408035")
+    Annotation(:reference/doi "10.1103/physreva.71.032325")
     :isSubClassOf :BQP :DQP
 )
 # DQP is contained in EXP [Aar05].
 ObjectPropertyAssertion(
-    Annotation(:reference "Aar05")
+    Annotation(:reference/zoo "[Aar05]")
+    Annotation(:reference/arxiv "quant-ph/0408035")
+    Annotation(:reference/doi "10.1103/physreva.71.032325")
     :isSubClassOf :DQP :EXP
 )
 )

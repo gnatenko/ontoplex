@@ -100,12 +100,14 @@ ObjectPropertyAssertion(:hasPower :AC1_rel_A :Oracle_for_AC_separation)
 ObjectPropertyAssertion(:hasBase :AC2_rel_A :AC2)
 ObjectPropertyAssertion(:hasPower :AC2_rel_A :Oracle_for_AC_separation)
 ObjectPropertyAssertion(
-    Annotation(:reference "[Mil92]")
+    Annotation(:reference/zoo "[Mil92]")
+    Annotation(:reference/doi "10.1016/0020-0190(92)90225-K")
     Annotation(rdfs:comment "This strict inclusion holds for any i with probability 1 for a random oracle. Here instantiated for i=0.")
     :isStrictSubClassOf :AC0_rel_A :AC1_rel_A
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[Mil92]")
+    Annotation(:reference/zoo "[Mil92]")
+    Annotation(:reference/doi "10.1016/0020-0190(92)90225-K")
     Annotation(rdfs:comment "This strict inclusion holds for any i with probability 1 for a random oracle. Here instantiated for i=1.")
     :isStrictSubClassOf :AC1_rel_A :AC2_rel_A
 )
@@ -115,7 +117,8 @@ ObjectPropertyAssertion(:hasPower :uniform_AC_rel_A :Oracle_for_AC_separation)
 ObjectPropertyAssertion(:hasBase :P_rel_A :P)
 ObjectPropertyAssertion(:hasPower :P_rel_A :Oracle_for_AC_separation)
 ObjectPropertyAssertion(
-    Annotation(:reference "[Mil92]")
+    Annotation(:reference/zoo "[Mil92]")
+    Annotation(:reference/doi "10.1016/0020-0190(92)90225-K")
     Annotation(rdfs:comment "This strict inclusion holds with probability 1 for a random oracle A.")
     :isStrictSubClassOf :uniform_AC_rel_A :P_rel_A
 )

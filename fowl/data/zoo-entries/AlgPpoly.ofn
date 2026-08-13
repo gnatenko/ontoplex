@@ -34,9 +34,9 @@ ClassAssertion(:Problem :PERMANENT)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "The class of multivariate polynomials over the integers that can be evaluated using a polynomial (in the input size n) number of additions, subtractions, and multiplications, together with the constants -1 and 1.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "The class is nonuniform, in the sense that the polynomial for each input size n can be completely different.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "Named in [Imp02], though it has been considered since the 1970's.")
-AnnotationAssertion(:reference <https://ontoplex.org/AlgP/poly> "[Imp02]")
-# Formalises that AlgP/poly is the polynomial-advice version of a uniform class AlgP.
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/AlgP/poly> "[Imp02]")
+AnnotationAssertion(:reference/arxiv <https://ontoplex.org/AlgP/poly> "cs.CC/0304040")
+# Inferred background knowledge (not stated in this entry's text): AlgP/poly is the polynomial-advice version of a uniform class AlgP, following the '/poly' naming convention.
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/AlgP/poly> :AlgP)
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/AlgP/poly> "If P = BPP (or even BPP is contained in NE), then either NEXP is not in P/poly, or else the permanent polynomial of a matrix is not in AlgP/poly [KI02].")
-# This conditional statement is not expressible in OWL and is captured by a TPTP annotation.
+AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") rdfs:comment <https://ontoplex.org/AlgP/poly> "If P = BPP (or even BPP is contained in NE), then either NEXP is not in P/poly, or else the permanent polynomial of a matrix is not in AlgP/poly [KI02].")
 )

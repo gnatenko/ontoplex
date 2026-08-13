@@ -26,7 +26,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPL "Has the same relations
     AnnotationAssertion(rdfs:label :BPL "BP•L")
     # Contains BPL [Nis93].
     ObjectPropertyAssertion(
-        Annotation(:reference "[Nis93]")
+        Annotation(:reference/zoo "[Nis93]")
+        Annotation(:reference/doi "10.1016/0304-3975(93)90258-U")
         :isSubClassOf :BPL :ZPL
     )
     # Contained in RNC since L is contained in NC and zero sided error is weaker than one sided error.

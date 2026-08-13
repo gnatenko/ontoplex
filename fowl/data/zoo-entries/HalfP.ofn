@@ -14,8 +14,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HalfP "The class of decisio
     ClassAssertion(:Class :EP)
     ClassAssertion(:Class :EQP)
     AnnotationAssertion(rdfs:comment :HalfP "The class of decision problems solvable by an NP machine such that if the answer is 'yes,' exactly 1/2 of computation paths accept, and if the answer is 'no,' all computation paths reject. Significantly, the number of candidate witnesses is restricted to be a power of 2. (This is implicit if they are binary strings.) It was defined in [BB92], where it was called C_==P[half] (C_==P being an alternative name for WPP, that apparently didn't catch on or stick). The name HalfP is from [BS00].")
-    AnnotationAssertion(:reference :HalfP "BB92")
-    AnnotationAssertion(:reference :HalfP "BS00")
+    AnnotationAssertion(:reference/zoo :HalfP "[BB92]")
+    AnnotationAssertion(:reference/doi :HalfP "10.1109/SCT.1992.215388")
+    AnnotationAssertion(:reference/zoo :HalfP "[BS00]")
+    AnnotationAssertion(:reference/doi :HalfP "10.1002/1521-3870(200010)46:4<489::aid-malq489>3.0.co;2-f")
     ObjectPropertyAssertion(:isSubClassOf :HalfP :RP)
     ObjectPropertyAssertion(:isSubClassOf :HalfP :EP)
     ObjectPropertyAssertion(Annotation(
@@ -30,9 +32,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HalfP "The class of decisio
 
     AnnotationAssertion(
         Annotation(
-            :reference
-            "BS00"
+            :reference/zoo
+            "[BS00]"
         )
+        Annotation(:reference/doi "10.1002/1521-3870(200010)46:4<489::aid-malq489>3.0.co;2-f")
         rdfs:comment
         :HalfP
         "HalfP is contained in every similar class in which 1/2 is replaced by some other dyadic fraction."

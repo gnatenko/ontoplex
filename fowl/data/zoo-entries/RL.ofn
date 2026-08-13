@@ -59,7 +59,7 @@ ObjectPropertyAssertion(:extendsByRandomness :RL :L)
 # "Contains R_HL."
 ObjectPropertyAssertion(:isSubClassOf :R_HL :RL)
 # "Contained in SC [Nis92]."
-ObjectPropertyAssertion(Annotation(:reference "[Nis92]") :isSubClassOf :RL :SC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") :isSubClassOf :RL :SC)
 # "[RTV05] give strong evidence that RL = L."
 ObjectPropertyAssertion(Annotation(Annotation(:hypothesis "") :reference "[RTV05]") :isEqualTo :RL :L)
 # "(since otherwise we would just get NL)."

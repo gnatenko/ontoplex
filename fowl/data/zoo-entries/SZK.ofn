@@ -53,13 +53,13 @@ ObjectPropertyAssertion(:isSubClassOf :SZK :IP)
 ObjectPropertyAssertion(:isMemberOf :GraphNonisomorphism :SZK)
 # SZK is closed under complement [Oka96].
 ObjectPropertyAssertion(:isClassOfComplementsFor :coSZK :SZK)
-ObjectPropertyAssertion(Annotation(:reference "[Oka96]") :isEqualTo :coSZK :SZK)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Oka96]") Annotation(:reference/doi "10.1006/jcss.1999.1664") :isEqualTo :coSZK :SZK)
 # Statistical Difference (SD) is a complete promise problem for SZK [SV97].
-ObjectPropertyAssertion(Annotation(:reference "[SV97]") :isMemberOf :StatisticalDifference :SZK)
-ObjectPropertyAssertion(Annotation(:reference "[SV97]") :isHardFor :StatisticalDifference :SZK)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[SV97]") Annotation(:reference/doi "10.1109/sfcs.1997.646133") :isMemberOf :StatisticalDifference :SZK)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[SV97]") Annotation(:reference/doi "10.1109/sfcs.1997.646133") :isHardFor :StatisticalDifference :SZK)
 # Entropy Difference (ED) is another complete promise problem for SZK [GV99].
-ObjectPropertyAssertion(Annotation(:reference "[GV99]") :isMemberOf :EntropyDifference :SZK)
-ObjectPropertyAssertion(Annotation(:reference "[GV99]") :isHardFor :EntropyDifference :SZK)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GV99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-063/") Annotation(:reference/doi "10.1109/ccc.1999.766262") :isMemberOf :EntropyDifference :SZK)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GV99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-063/") Annotation(:reference/doi "10.1109/ccc.1999.766262") :isHardFor :EntropyDifference :SZK)
 # If any hard-on-average language is in SZK, then one-way functions exist [Ost91].
 ObjectPropertyAssertion(:isSubClassOf :SZK :SZK)
 # Inclusions: PZK and NISZK are contained in SZK.
@@ -75,5 +75,5 @@ ObjectPropertyAssertion(:isSubClassOf :SZK :QSZK)
 # There exists an oracle relative to which SZK is not in BQP [Aar02].
 ObjectPropertyAssertion(:isSubClassOf :BQP :BQP)
 # SZK is contained in DQP [Aar02b].
-ObjectPropertyAssertion(Annotation(:reference "[Aar02b]") :isSubClassOf :SZK :DQP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar02b]") :isSubClassOf :SZK :DQP)
 )

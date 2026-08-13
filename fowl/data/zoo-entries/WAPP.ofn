@@ -11,7 +11,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :WAPP "The class of decision
     AnnotationAssertion(rdfs:label :WAPP "WAPP")
     AnnotationAssertion(rdfs:comment :WAPP "Weak Almost-Wide PP")
     ClassAssertion(
-        Annotation(:reference "BGM02")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         Annotation(rdfs:comment "The class of decision problems for which there exists a #P function f, a polynomial p, and an [epsilon] > 0, such that for all inputs x,
 If the answer is \"yes\" then 2[power]p(|x|) >= f(x) > (1+[epsilon]) 2[power]p(|x|)-1.
 If the answer is \"no\" then 0 <= f(x) < (1-[epsilon]) 2[power]p(|x|)-1.")
@@ -24,11 +25,13 @@ If the answer is \"no\" then 0 <= f(x) < (1-[epsilon]) 2[power]p(|x|)-1.")
     AnnotationAssertion(rdfs:label :SBP "SBP")
     ClassAssertion(:Class :SBP)
     ObjectPropertyAssertion(
-        Annotation(:reference "BGM02")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         :isSubClassOf :WAPP :AWPP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "BGM02")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         :isSubClassOf :WAPP :SBP
     )
 )

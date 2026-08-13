@@ -17,7 +17,9 @@ Declaration(NamedIndividual(:FNL))
 #   Class Assertions
 ############################
 ClassAssertion(:Class :UCC)
-AnnotationAssertion(:reference :UCC "AG00")
+AnnotationAssertion(:reference/zoo :UCC "[AG00]")
+AnnotationAssertion(:reference/eccc :UCC "http://eccc.uni-trier.de/eccc-reports/1996/TR96-039/")
+AnnotationAssertion(:reference/doi :UCC "10.1007/pl00001603")
 ClassAssertion(:Problem :UniqueConnectedComponent_Undirected)
 ClassAssertion(:Class :L)
 ClassAssertion(:Class :UCC_Directed)
@@ -29,7 +31,7 @@ ClassAssertion(:Class :FNL)
 ############################
 #   Object Property Assertions
 ############################
-ObjectPropertyAssertion(Annotation(:reference "Rei04") :isEqualTo :UCC :L)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Rei04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-094/") Annotation(:reference/doi "10.1145/1060590.1060647") :isEqualTo :UCC :L)
 ObjectPropertyAssertion(:isEqualTo :UCC_Directed :NL)
 ObjectPropertyAssertion(Annotation(:comment "The statement that none of UCC_Directed's corresponding search problems are obviously FNL-hard is a statement about the current state of knowledge, formalized as a conjecture.") :isFunctionVersionOf :FUCC_Directed :UCC_Directed)
 )

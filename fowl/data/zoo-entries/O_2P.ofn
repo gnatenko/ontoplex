@@ -38,7 +38,7 @@ ClassAssertion(:Class :PH)
 #   Annotations for O_2P
 ############################
 AnnotationAssertion(rdfs:label :O_2P "O_2P")
-AnnotationAssertion(:reference :O_2P "[CR06]")
+AnnotationAssertion(:reference/zoo :O_2P "[CR06]")
 AnnotationAssertion(rdfs:comment :O_2P "O_2P is the class of decision problems for which there is a polynomial-time predicate P such that, for each length n, there exists y* and z* of length poly(n) such that for all x of length n: If the answer is 'yes,' for all z, P(x,y*,z) is true. If the answer is 'no,' then for all y, P(x,y,z*) is false.")
 AnnotationAssertion(rdfs:comment :O_2P "O_2P differs from S_2P in that the witnesses in each case must only depend on the length of the input, and not on the input itself.")
 AnnotationAssertion(rdfs:comment :O_2P "Less formally, O_2P is the class of one-round games in which a prover and a disprover submit simultaneous moves to a deterministic, polynomial-time referee, and furthermore, there is a single winning move the prover can make that works for all x of length n that are yes-instances, and there is a single winning move the disprover can make that works for all x of length n that are no-instances.")
@@ -56,8 +56,8 @@ ObjectPropertyAssertion(:isLevelOf :_osh_2 :_osh)
 # O_2P is included in P/poly.
 ObjectPropertyAssertion(:isSubClassOf :O_2P <https://ontoplex.org/P/poly>)
 # O_2P contains ONP and coONP [GM15].
-ObjectPropertyAssertion(Annotation(:reference "[GM15]") :isSubClassOf :ONP :O_2P)
-ObjectPropertyAssertion(Annotation(:reference "[GM15]") :isSubClassOf :coONP :O_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") :isSubClassOf :ONP :O_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") :isSubClassOf :coONP :O_2P)
 # O_2P is self-low [CR06].
 # This means O_2P[power]{O_2P} = O_2P.
 # We model the relativized class :O_2P[power]O_2P with base :O_2P and an oracle from O_2P.
@@ -67,7 +67,7 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/O_2P^O_2P> :O_2P-complet
 ObjectPropertyAssertion(:isHardFor :O_2P-complete :O_2P)
 AnnotationAssertion(rdfs:comment :O_2P-complete "A generic O_2P-complete problem to serve as an oracle.")
 # The self-low property.
-ObjectPropertyAssertion(Annotation(:reference "[CR06]") :isEqualTo <https://ontoplex.org/O_2P^O_2P> :O_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CR06]") :isEqualTo <https://ontoplex.org/O_2P^O_2P> :O_2P)
 ############################
 #   TPTP Axioms
 ############################

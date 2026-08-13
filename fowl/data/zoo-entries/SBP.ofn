@@ -49,24 +49,29 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SBP "The class of decision 
     ############################
     # SBP contains MA, WAPP, and [exists]BPP. [BGM02]
     ObjectPropertyAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         :isSubClassOf :MA :SBP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         :isSubClassOf :WAPP :SBP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         :isSubClassOf :existsBPP :SBP
     )
     # SBP is contained in AM and BPP_path. [BGM02]
     ObjectPropertyAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         :isSubClassOf :SBP :AM
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[BGM02]")
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
         :isSubClassOf :SBP :BPP_path
     )
     # There exists an oracle relative to which SBP is not contained in [Sigma]_2P. [BGM02]
@@ -81,7 +86,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SBP "The class of decision 
     # If SAT can be solved by an NP-machine with sub-exponential number of accepting paths, then SBP = AM [Vol20]
     ObjectPropertyAssertion(
         Annotation(:hypothesis "true")
-        Annotation(:reference "[Vol20]")
+        Annotation(:reference/zoo "[Vol20]")
+        Annotation(:reference/doi "10.1007/978-3-030-50026-9_29")
         Annotation(rdfs:comment "This equality holds under the hypothesis that SAT can be solved by an NP-machine with a sub-exponential number of accepting paths.")
         :isEqualTo :SBP :AM
     )

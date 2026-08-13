@@ -24,7 +24,8 @@ ObjectPropertyAssertion(:isSubClassOf :NP :0-1-NP_C)
 ObjectPropertyAssertion(:isSubClassOf :0-1-NP_C :PSPACE)
 # "and in AM assuming the Extended Riemann Hypothesis [Koi96]."
 ObjectPropertyAssertion(
-    Annotation(:reference "[Koi96]")
+    Annotation(:reference/zoo "[Koi96]")
+    Annotation(:reference/doi "10.1006/jcom.1996.0019")
     Annotation(:hypothesis "true")
     Annotation(rdfs:comment "This inclusion holds assuming the Extended Riemann Hypothesis.")
     :isSubClassOf :0-1-NP_C :AM

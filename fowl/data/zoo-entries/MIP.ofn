@@ -4,85 +4,24 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
-    Declaration(NamedIndividual(<https://ontoplex.org/MIP*>))
     Declaration(NamedIndividual(:MIP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MIP "MIP: Multi-Prover Interactive Proof")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :MIP "Same as IP, except that now the verifier can exchange messages with many provers, not just one.  The provers cannot communicate with each other during the execution of the protocol, so the verifier can \"cross-check\" their assertions (as with suspects in separate interrogation rooms).\\n\\nDefined in [BGK+88].\\n\\nLet MIP[k] be the class of decision problems for which a \"yes\" answer can be verified with k provers.  Then for all k>2, MIP[k] = MIP[2] = MIP [BGK+88].\\n\\nMIP equals NEXP [BFL91]; this is a famous non-relativizing result.")
     Declaration(NamedIndividual(:NEXP))
-    Declaration(NamedIndividual(:MIP_2_1))
-    Declaration(NamedIndividual(<https://ontoplex.org/MIP*_4_poly>))
-    Declaration(NamedIndividual(:MIP_5_1))
-    Declaration(NamedIndividual(<https://ontoplex.org/MIP*_2_1>))
-    Declaration(NamedIndividual(<https://ontoplex.org/XOR-MIP*_2_1>))
-    Declaration(NamedIndividual(:QMIP))
-    Declaration(NamedIndividual(:RE))
-    ClassAssertion(:Class <https://ontoplex.org/MIP*>)
+    Declaration(NamedIndividual(:_fact_mip_k_collapse))
     ClassAssertion(:Class :MIP)
     ClassAssertion(:Class :NEXP)
-    ClassAssertion(:Class :MIP_2_1)
-    ClassAssertion(:Class <https://ontoplex.org/MIP*_4_poly>)
-    ClassAssertion(:Class :MIP_5_1)
-    ClassAssertion(:Class <https://ontoplex.org/MIP*_2_1>)
-    ClassAssertion(:Class <https://ontoplex.org/XOR-MIP*_2_1>)
-    ClassAssertion(:Class :QMIP)
-    ClassAssertion(:Class :RE)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/MIP*> "MIP*")
     AnnotationAssertion(rdfs:label :MIP "MIP")
     AnnotationAssertion(rdfs:label :NEXP "NEXP")
-    AnnotationAssertion(rdfs:label :MIP_2_1 "MIP[2,1]")
-    AnnotationAssertion(rdfs:comment :MIP_2_1 "MIP with two provers and one round")
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/MIP*_4_poly> "MIP*[4,poly]")
-    AnnotationAssertion(rdfs:label :MIP_5_1 "MIP[5,1]")
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/MIP*_2_1> "MIP*[2,1]")
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/XOR-MIP*_2_1> "XOR-MIP*[2,1]")
-    AnnotationAssertion(rdfs:label :QMIP "QMIP")
-    AnnotationAssertion(rdfs:label :RE "RE")
-    # "Same as MIP, except that the provers can share arbitrarily many entangled qubits. The verifier is classical, as are all messages between the provers and verifier. Defined in [CHT+04]"
-    AnnotationAssertion(
-        Annotation(:reference "[CHT+04]")
-        rdfs:comment <https://ontoplex.org/MIP*> "Same as MIP, except that the provers can share arbitrarily many entangled qubits. The verifier is classical, as are all messages between the provers and verifier."
-    )
-    
-    # "By contrast, MIP, the corresponding class without entanglement, equals NEXP"
-    AnnotationAssertion(rdfs:comment :MIP "The multi-prover interactive proof class corresponding to MIP*, but without entanglement.")
-    # "...where evidence was given suggesting that MIP* does not "obviously" equal NEXP. [CHT+04]"
-    # This is formalized as a hypothetical statement. Since we know NEXP is a subclass of MIP*, for them to not be equal, MIP* must not be a subclass of NEXP.
+    AnnotationAssertion(Annotation(:reference/zoo "[BGK+88]") Annotation(:reference/doi "10.1145/62212.62223") rdfs:comment :MIP "Same as IP, except that now the verifier can exchange messages with many provers, not just one. The provers cannot communicate with each other during the execution of the protocol, so the verifier can cross-check their assertions (as with suspects in separate interrogation rooms).")
+    # "MIP equals NEXP [BFL91]; this is a famous non-relativizing result."
     ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        Annotation(:reference "[CHT+04]")
-        :isNotSubClassOf <https://ontoplex.org/MIP*> :NEXP
+        Annotation(:reference/zoo "[BFL91]")
+        Annotation(:reference/doi "10.1007/bf01200056")
+        :isEqualTo :MIP :NEXP
     )
-    # "MIP* contains NEXP [IV12]."
-    ObjectPropertyAssertion(
-        Annotation(:reference "[IV12]")
-        :isSubClassOf :NEXP <https://ontoplex.org/MIP*>
-    )
-    # "MIP, the corresponding class without entanglement, equals NEXP"
-    ObjectPropertyAssertion(:isEqualTo :MIP :NEXP)
-    # "...and even MIP[2,1] with two provers and one round equals NEXP"
-    ObjectPropertyAssertion(:isEqualTo :MIP_2_1 :NEXP)
-    # "Even MIP*[4,poly] ... contain NEXP [IV12]."
-    ObjectPropertyAssertion(
-        Annotation(:reference "[IV12]")
-        :isSubClassOf :NEXP <https://ontoplex.org/MIP*_4_poly>
-    )
-    # "... and MIP[5,1] contain NEXP [IV12]."
-    ObjectPropertyAssertion(
-        Annotation(:reference "[IV12]")
-        :isSubClassOf :NEXP :MIP_5_1
-    )
-    # "MIP*[2,1] contains XOR-MIP*[2,1]."
-    ObjectPropertyAssertion(
-        :isSubClassOf <https://ontoplex.org/XOR-MIP*_2_1> <https://ontoplex.org/MIP*_2_1>
-    )
-    # "In 2012 it was shown that QMIP = MIP* [RUV12]"
-    ObjectPropertyAssertion(
-        Annotation(:reference "[RUV12]")
-        :isEqualTo :QMIP <https://ontoplex.org/MIP*>
-    )
-    # "In 2020 it was shown that MIP* = RE [JNVWY20]."
-    ObjectPropertyAssertion(
-        Annotation(:reference "[JNVWY20]")
-        :isEqualTo <https://ontoplex.org/MIP*> :RE
-    )
+    # "Let MIP[k] be the class of decision problems for which a 'yes' answer can be verified with k provers. Then for all k>2, MIP[k] = MIP[2] = MIP [BGK+88]."
+    # The collapse for all k>2 is captured as a reified fact (the parameterized MIP[k]/MIP[2] classes are not modeled as individuals).
+    ClassAssertion(:AbstractEntity :_fact_mip_k_collapse)
+    AnnotationAssertion(Annotation(:reference/zoo "[BGK+88]") Annotation(:reference/doi "10.1145/62212.62223") rdfs:comment :_fact_mip_k_collapse "For all k>2, MIP[k] = MIP[2] = MIP, where MIP[k] is the class of decision problems for which a 'yes' answer can be verified with k provers.")
 )

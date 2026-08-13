@@ -52,7 +52,7 @@ ClassAssertion(:Class :NE_intersect_coNE)
 ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :NP)
 ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :coNP)
 # "Contains factoring [Pra75]."
-ObjectPropertyAssertion(Annotation(:reference "Pra75") :isMemberOf :factoring :NP_intersect_coNP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Pra75]") Annotation(:reference/doi "10.1137/0204018") :isMemberOf :factoring :NP_intersect_coNP)
 # "Contains graph isomorphism under the assumption that some language in NE ∩ coNE
 #  requires nondeterministic circuits of size 2[power][Omega](n) ([MV99], improving [KM99])."
 # (A nondeterministic circuit C has two inputs, x and y, and accepts on x if there exists a y such that C(x,y)=1.)
@@ -70,7 +70,7 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP> :_NP_complete_prob
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^NP_intersect_coNP> <https://ontoplex.org/P^NP>)
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^NP_intersect_coNP> :coNP)
 # Finally, we state the equality.
-ObjectPropertyAssertion(Annotation(:reference "Bra79") :isEqualTo :NP_intersect_coNP <https://ontoplex.org/P^NP_intersect_coNP>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Bra79]") Annotation(:reference/doi "10.1109/tit.1979.1056010") :isEqualTo :NP_intersect_coNP <https://ontoplex.org/P^NP_intersect_coNP>)
 # "In particular, if a problem in NP ∩ coNP is NP-hard with Turing reduction, then NP = coNP."
 # This is a general rule, attached as a TPTP annotation to the relevant class.
 # "Is not believed to contain complete problems."
@@ -79,7 +79,7 @@ AnnotationAssertion(:hypothesis :NP_intersect_coNP "It is conjectured that NP �
 # "Is equal to Low(NP)={L : NP[power]L=NP} [Sch83]."
 # First, we define Low(NP) via a TPTP annotation. Low(NP) is a class of problems.
 # Then, we state the equality.
-ObjectPropertyAssertion(Annotation(:reference "Sch83") :isEqualTo :NP_intersect_coNP :Low_NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sch83]") Annotation(:reference/doi "10.1016/0022-0000(83)90027-2") :isEqualTo :NP_intersect_coNP :Low_NP)
 ############################
 #   Auxiliary Assertions
 ############################

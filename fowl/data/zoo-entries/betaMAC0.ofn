@@ -73,7 +73,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaMAC0 "β_kMAC^0 is the 
     # We note that [beta]_kMAC[power]0 = NMAC[power]0(log[power]k n).
     # The notion of a non-deterministic NC circuit was introduced in [Wol94]; see NNC(f(n)).
     ObjectPropertyAssertion(
-        Annotation(:reference "Wol94")
+        Annotation(:reference/zoo "[Wol94]")
+        Annotation(:reference/doi "10.1016/0304-3975(92)00014-I")
         Annotation(:comment "The reference [Wol94] introduced the notion of a non-deterministic NC circuit (see NNC(f(n))), which is used in this definition.")
         :isEqualTo :beta_k_MAC0 :NMAC0_logk_n
     )

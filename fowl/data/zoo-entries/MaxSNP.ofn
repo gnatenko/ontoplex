@@ -25,25 +25,32 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimi
     AnnotationAssertion(:comment :MaxSNP "Maximization SNP")
     AnnotationAssertion(:comment :Max3SAT "The problem of finding an assignment that maximizes the number of satisfied clauses in a CNF formula with at most 3 literals per clause.")
     ObjectPropertyAssertion(
-        Annotation(:reference "[PY88]")
+        Annotation(:reference/zoo "[PY88]")
+        Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
         :isClosureOfUnderLReductions :MaxSNP :MaxSNP_0
     )
     ObjectPropertyAssertion(
         Annotation(:comment "This statement formalises that any problem in MaxSNP can be approximated to within a fixed ratio.")
-        Annotation(:reference "[PY88]")
+        Annotation(:reference/zoo "[PY88]")
+        Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
         :isSubClassOf :MaxSNP :APX
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[PY88]")
+        Annotation(:reference/zoo "[PY88]")
+        Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
         :isMemberOf :Max3SAT :MaxSNP
     )
     ObjectPropertyAssertion(
         Annotation(:comment "This states that Max3SAT is MaxSNP-hard, with respect to L-reductions. Completeness follows from this and Max3SAT being a member of MaxSNP.")
-        Annotation(:reference "[PY88]")
+        Annotation(:reference/zoo "[PY88]")
+        Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
         :isHardFor :Max3SAT :MaxSNP
     )
     AnnotationAssertion(:comment :_fact_apx_is_ptas_closure_of_maxsnp "Represents the fact that APX is the closure of MaxSNP under PTAS reduction.")
     
-    AnnotationAssertion(:reference :_fact_apx_is_ptas_closure_of_maxsnp "[KMS+99]")
-    AnnotationAssertion(:reference :_fact_apx_is_ptas_closure_of_maxsnp "[CT94]")
+    AnnotationAssertion(:reference/zoo :_fact_apx_is_ptas_closure_of_maxsnp "[KMS+99]")
+    AnnotationAssertion(:reference/eccc :_fact_apx_is_ptas_closure_of_maxsnp "http://eccc.uni-trier.de/eccc-reports/1995/TR95-023/")
+    AnnotationAssertion(:reference/doi :_fact_apx_is_ptas_closure_of_maxsnp "10.1109/sfcs.1994.365712")
+    AnnotationAssertion(:reference/zoo :_fact_apx_is_ptas_closure_of_maxsnp "[CT94]")
+    AnnotationAssertion(:reference/doi :_fact_apx_is_ptas_closure_of_maxsnp "10.1007/s002249910001")
 )

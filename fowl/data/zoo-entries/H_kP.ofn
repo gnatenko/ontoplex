@@ -46,7 +46,8 @@ ClassAssertion(:LevelOfHierarchy :_ph_level_kplus1)
 ############################
 #   General Assertions
 ############################
-AnnotationAssertion(:reference :HkP "Sch83")
+AnnotationAssertion(:reference/zoo :HkP "[Sch83]")
+AnnotationAssertion(:reference/doi :HkP "10.1016/0022-0000(83)90027-2")
 AnnotationAssertion(rdfs:seeAlso :HkP :L_kP)
 AnnotationAssertion(rdfs:comment :HkP "The class of problems A in NP such that [Sigma]_kP^A = [Sigma]_k+1P; that is, adding A as an oracle increases the power of the k^th level of the polynomial hierarchy by a maximum amount.")
 ObjectPropertyAssertion(:isSubClassOf :HkP :NP)
@@ -54,12 +55,9 @@ ObjectPropertyAssertion(:isSubClassOf :HkP :NP)
 ObjectPropertyAssertion(:isSubClassOf :HkP :Hkplus1P)
 # H_0 consists exactly of the problems complete for NP under Cook reductions.
 ObjectPropertyAssertion(:isEqualTo :H_0P :NPC_Cook)
-ObjectPropertyAssertion( :isEqualTo :H_0P :NPC_Cook)
 AnnotationAssertion(rdfs:comment :NPC_Cook "The class of problems complete for NP under Cook reductions (polynomial-time Turing reductions).")
 # H_1 consists exactly of the problems complete for NP under strong non-deterministic Turing reductions [Sch83].
-ObjectPropertyAssertion(:isEqualTo :H_1P :NPC_strong_ND_Turing)
-ObjectPropertyAssertion(Annotation(:reference "Sch83") :isEqualTo :H_1P :NPC_strong_ND_Turing)
-ObjectPropertyAssertion( :isEqualTo :H_1P :NPC_strong_ND_Turing)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sch83]") Annotation(:reference/doi "10.1016/0022-0000(83)90027-2") :isEqualTo :H_1P :NPC_strong_ND_Turing)
 AnnotationAssertion(rdfs:comment :NPC_strong_ND_Turing "The class of problems complete for NP under strong non-deterministic Turing reductions.")
 ############################
 #   Background Knowledge (Polynomial Hierarchy)

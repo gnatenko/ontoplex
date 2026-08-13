@@ -26,28 +26,24 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :L "The class of decision pr
   AnnotationAssertion(rdfs:comment :L "Logarithmic Space")
   AnnotationAssertion(rdfs:comment :L "The class of decision problems solvable by a Turing machine restricted to use an amount of memory logarithmic in the size of the input, n. (The input itself is not counted as part of the memory.)")
   ObjectPropertyAssertion(:dSpace :L :Log)
-  ObjectPropertyAssertion(:isSubClassOf :L <https://ontoplex.org/NC^1>)
   ObjectPropertyAssertion(
-    Annotation(:reference  "[Bor77]")
+    Annotation(:reference/zoo  "[Bor77]")
+    Annotation(:reference/doi "10.1137/0206054")
     :isSubClassOf :L <https://ontoplex.org/NC^1>
   )
   ObjectPropertyAssertion(:isSubClassOf :L :SL)
   ObjectPropertyAssertion(:isSubClassOf :L :ParityL)
   ObjectPropertyAssertion(:isSubClassOf :L :Mod_kL)
-  ObjectPropertyAssertion(:isEqualTo :L :SL)
-  ObjectPropertyAssertion(Annotation(:reference  "[Rei04]") :isEqualTo :L :SL)
+  ObjectPropertyAssertion(Annotation(:reference/zoo  "[Rei04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-094/") Annotation(:reference/doi "10.1145/1060590.1060647") :isEqualTo :L :SL)
   
   ObjectPropertyAssertion(Annotation(rdfs:comment  "Reingold showed that, remarkably, L = SL.") :isEqualTo :L :SL)
 
-  ObjectPropertyAssertion(:isMemberOf :UndirectedGraphConnectivity :L)
   ObjectPropertyAssertion(Annotation(rdfs:comment  "Undirected graph connectivity is solvable in deterministic logarithmic space.") :isMemberOf :UndirectedGraphConnectivity :L)
 
-  ObjectPropertyAssertion(:isEqualTo :L :FO_dtc)
-  ObjectPropertyAssertion(Annotation(:reference  "[Imm83]") :isEqualTo  :L :FO_dtc)
+  ObjectPropertyAssertion(Annotation(:reference/zoo  "[Imm83]") Annotation(:reference/doi "10.1137/0216051") :isEqualTo  :L :FO_dtc)
   
   ObjectPropertyAssertion(Annotation(rdfs:comment  "Immerman showed that L is the class FO(dtc) of first-order expressible queries with a deterministic transitive closure.") :isEqualTo :L :FO_dtc)
 
-  ObjectPropertyAssertion(:isEqualTo :L :RestrictedWhileLanguages)
   ObjectPropertyAssertion(Annotation(rdfs:comment  "L queries are exactly the one that can be written in a syntactic restriction of While languages.") :isEqualTo :L :RestrictedWhileLanguages)
   
 )

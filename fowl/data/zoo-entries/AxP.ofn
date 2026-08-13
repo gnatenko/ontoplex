@@ -17,14 +17,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AxP "Usually called AP in t
     # Definition of AxP, from [KRC00].
     # The definitional properties from the ontology are not expressive enough for this class.
     AnnotationAssertion(
-        Annotation(:reference "KRC00")
+        Annotation(:reference/zoo "[KRC00]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2000/TR00-034/")
         :comment :AxP "The class of real-valued functions from {0,1}[power]n to [0,1] that can be approximated within any [epsilon]>0 by a deterministic Turing machine in time polynomial in n and 1/[epsilon]."
     )
     # A property of AxP, also from [KRC00].
     # This fact is about the set of machines for AxP, which is not expressible in OWL's class/problem-centric view.
     # It is therefore stated as a comment, annotated with a reference and a TPTP formula.
     AnnotationAssertion(
-        
+        Annotation(:reference/zoo "[KRC00]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2000/TR00-034/")
         rdfs:comment :AxP "The set of AxP machines is in RE."
     )
     ############################

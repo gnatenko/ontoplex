@@ -27,7 +27,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :CLOG "CLOG: Continuous Loga
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :CLOG "Roughly, the class of continuous problems solvable by an ordinary differential equation (ODE) with convergence time logarithmic in the size of the input.  The vector field of the ODE is specified by an NC^1 formula, with n parameters that represent the input.  The point to which the ODE converges (assuming it does) is the output.\\n\\nDefined in [BSF02], which should be consulted for more details.\\n\\n[BSF02] show that finding the maximum of n integers is in CLOG.  Thus, CLOG is best thought of as the continuous-time analog of NC^1, not of DTIME(log n).\\n\\nContained in CP.")
     ClassAssertion(:Class :CLOG)
     AnnotationAssertion(rdfs:label :CLOG "Continuous Logarithmic-Time")
-    AnnotationAssertion(:reference :CLOG "[BSF02]")
+    AnnotationAssertion(:reference/zoo :CLOG "[BSF02]")
+    AnnotationAssertion(:reference/doi :CLOG "10.1006/jcom.2001.0581")
     AnnotationAssertion(rdfs:comment :CLOG "Roughly, the class of continuous problems solvable by an ordinary differential equation (ODE) with convergence time logarithmic in the size of the input. The vector field of the ODE is specified by an NC[power]1 formula, with n parameters that represent the input. The point to which the ODE converges (assuming it does) is the output.")
 
     Declaration(NamedIndividual(:Log))
@@ -54,5 +55,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CLOG "Roughly, the class of
     # CLOG is the continuous-time analog of NC[power]1
     ObjectPropertyAssertion(:isContinuousAnalogOf :CLOG <https://ontoplex.org/NC^1>)
     # Finding the maximum of n integers is in CLOG.
-    ObjectPropertyAssertion(Annotation(:reference "[BSF02]") :isMemberOf :MAX :CLOG)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[BSF02]") Annotation(:reference/doi "10.1006/jcom.2001.0581") :isMemberOf :MAX :CLOG)
 )

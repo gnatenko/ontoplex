@@ -37,7 +37,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaFOLL "β_kFOLL is the c
     # We note that [beta]_kFOLL = NFOLL(log[power]k n).
     # The notion of a non-deterministic NC circuit was introduced in [Wol94]; see NNC(f(n)).
     ObjectPropertyAssertion(
-        Annotation(:reference "Wol94")
+        Annotation(:reference/zoo "[Wol94]")
+        Annotation(:reference/doi "10.1016/0304-3975(92)00014-I")
         Annotation(rdfs:comment "The equality is from the text. The reference [Wol94] is for the related notion of a non-deterministic NC circuit, mentioned as context in the source text.")
         :isEqualTo :beta_kFOLL :NFOLL_logk_n
     )
@@ -45,18 +46,18 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaFOLL "β_kFOLL is the c
     # Chattopadhyay, Torán, and Wagner [CTW13] showed that [beta]_2FOLL contains
     # Quasigroup Isomorphism when the inputs are given by their multiplication tables.
     ObjectPropertyAssertion(
-        Annotation(:reference "CTW13")
+        Annotation(:reference/zoo "[CTW13]")
+        Annotation(:reference/doi "10.1145/2540088")
         Annotation(:comment "The problem instance for Quasigroup Isomorphism is specified as being given by its multiplication table.")
         :isMemberOf :QuasigroupIsomorphism :beta_2FOLL
     )
     # Additionally, Chattopadhyay, Torán, and Wagner [CTW13] showed that
     # [beta]_kFO((log log n)[power]c) cannot compute Parity for any constants c and k.
     # This negative statement is attached as an annotation to the class assertion.
-    
     ClassAssertion(:Class :beta_kFOLL_loglogn_c)
+    AnnotationAssertion(rdfs:comment :beta_kFOLL_loglogn_c "Stands for beta_kFO((log log n)^c) (limited-nondeterminism FO, not FOLL); the identifier drops the FO/FOLL distinction.")
     # As a consequence, this rules out many-to-one AC[power]0-computable reduction
     # from Graph Isomorphism to Quasigroup Isomorphism.
     # This negative statement is attached as an annotation to a relevant problem assertion.
     
-    ClassAssertion(:Problem :GraphIsomorphism)
 )

@@ -39,22 +39,26 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SelfNP "The class of langua
     #        SelfNP
     ############################
     AnnotationAssertion(:comment :SelfNP "The class of languages L in NP such that the union, over all x in L, of the set of valid witnesses for x equals L itself.")
-    AnnotationAssertion(:reference :SelfNP "[HT03]")
+    AnnotationAssertion(:reference/zoo :SelfNP "[HT03]")
+    AnnotationAssertion(:reference/doi :SelfNP "10.1007/978-0-387-35608-2_21")
     AnnotationAssertion(:comment :SelfNP "See also: PermUP.")
     # SelfNP is a subclass of NP.
     ObjectPropertyAssertion(:isSubClassOf :SelfNP :NP)
     # The closure of SelfNP under polynomial-time many-one reductions is NP.
     ObjectPropertyAssertion(
-        Annotation(:reference "[HT03]")
+        Annotation(:reference/zoo "[HT03]")
+        Annotation(:reference/doi "10.1007/978-0-387-35608-2_21")
         :isClosureUnderPolyManyOneReductionsOf :NP :SelfNP
     )
     # SAT is contained in SelfNP.
     ObjectPropertyAssertion(
-        Annotation(:reference "[HT03]")
+        Annotation(:reference/zoo "[HT03]")
+        Annotation(:reference/doi "10.1007/978-0-387-35608-2_21")
         :isMemberOf :SAT :SelfNP
     )
     # if SelfNP = NP, then E = NE
     AnnotationAssertion(:comment :_SelfNP_eq_NP_implies_E_eq_NE "Represents the fact that if SelfNP = NP, then E = NE.")
-    AnnotationAssertion(:reference :_SelfNP_eq_NP_implies_E_eq_NE "[HT03]")
+    AnnotationAssertion(:reference/zoo :_SelfNP_eq_NP_implies_E_eq_NE "[HT03]")
+    AnnotationAssertion(:reference/doi :_SelfNP_eq_NP_implies_E_eq_NE "10.1007/978-0-387-35608-2_21")
 
 )

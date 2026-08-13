@@ -28,5 +28,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPPcc_total "Equals P^cc if
     ############################
     ObjectPropertyAssertion(:isParityVersionOf :ParityPcc :Pcc)
     ObjectPropertyAssertion(:isEqualTo :ZPPcc_total :Pcc)
-    ObjectPropertyAssertion(Annotation(:reference "[GPW16b]") :isNotSubClassOf :ZPPcc_partial :ParityPcc)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16b]") Annotation(:reference/doi "10.1007/s00037-018-0166-6") :isNotSubClassOf :ZPPcc_partial :ParityPcc)
 )

@@ -16,7 +16,8 @@ Declaration(NamedIndividual(:FTime_f))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FTime_f "F-TIME(f(n)): Provable DTIME(f(n)) For Formal System F")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :FTime_f "The class of decision problems that can be proven to be solvable in O(f(n)) time on a deterministic Turing machine, from the axioms of formal system F.\\n\\nDefined in [Har78], where the following was also shown:\\n\\nIf F-TIME(f(n)) = DTIME(f(n)), then DTIME(f(n)) is strictly contained in DTIME(f(n)g(n)) for any nondecreasing, unbounded, recursive g(n).\\nThere exist recursive, monotonically increasing f(n) such that F-TIME(f(n)) is strictly contained in DTIME(f(n)).\\n\\nSee also F-TAPE(f(n)).")
 ClassAssertion(:Class :FTime_f)
-AnnotationAssertion(:reference :FTime_f "[Har78]")
+AnnotationAssertion(:reference/zoo :FTime_f "[Har78]")
+AnnotationAssertion(:reference/doi :FTime_f "10.1016/s0378-4754(82)90618-8")
 AnnotationAssertion(rdfs:comment :FTime_f "Represents the class F-TIME(f(n)), the set of decision problems that can be proven to be solvable in O(f(n)) time on a deterministic Turing machine, from the axioms of some formal system F. This individual stands for the concept for a generic function f.")
 AnnotationAssertion(rdfs:comment :FTime_f "See also F-TAPE(f(n)).")
 # DTIME(f(n)) for a generic function f
@@ -61,7 +62,8 @@ ObjectPropertyAssertion(:isProvableVersionOf :FTime_f_strict :DTIME_f_strict)
 # This is an implication, not directly expressible in OWL, hence the TPTP annotation.
 # There exist recursive, monotonically increasing f(n) such that F-TIME(f(n)) is strictly contained in DTIME(f(n)).
 ObjectPropertyAssertion(
-    Annotation(:reference "[Har78]")
+    Annotation(:reference/zoo "[Har78]")
+    Annotation(:reference/doi "10.1016/s0378-4754(82)90618-8")
     :isStrictSubClassOf :FTime_f_strict :DTIME_f_strict
 )
 )

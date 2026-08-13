@@ -62,11 +62,13 @@ AnnotationAssertion(rdfs:comment :Determinant "The problem of computing the dete
 ############################
 #   Object Property Assertions
 ############################
-# Has the same relation to NL as #P does to NP.
-ObjectPropertyAssertion(:isSharpVersionOf <https://ontoplex.org/#L> :NL)
+# Has the same relation to L as #P does to P.
+# The underlying-machine reading (counting accepting paths of NL machines) is captured as isCountingVersionOf in UL.ofn.
+ObjectPropertyAssertion(:isSharpVersionOf <https://ontoplex.org/#L> :L)
 # #L is contained in the function class version of DET [AJ93].
 ObjectPropertyAssertion(
-    Annotation(:reference "AJ93")
+    Annotation(:reference/zoo "[AJ93]")
+    Annotation(:reference/doi "10.1016/0304-3975(93)90252-o")
     :isSubClassOf
     <https://ontoplex.org/#L>
     :FDET

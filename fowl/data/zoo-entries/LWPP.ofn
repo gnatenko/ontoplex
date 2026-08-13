@@ -31,8 +31,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision
     AnnotationAssertion(rdfs:label :LWPP "Length-Dependent Wide PP")
     AnnotationAssertion(
         Annotation(rdfs:comment "LWPP was defined in this paper.")
-        :reference :LWPP "[FFK94]"
+        :reference/zoo :LWPP "[FFK94]"
     )
+    AnnotationAssertion(:reference/doi :LWPP "10.1016/S0022-0000(05)80024-8")
     AnnotationAssertion(rdfs:comment :LWPP "The class of decision problems solvable by an NP machine such that if the answer is no, the number of accepting computation paths exactly equals the number of rejecting paths. If the answer is yes, then the difference of these numbers equals a function f(|x|) computable in polynomial time (i.e. FP). Here |x| is the length of the input x, and ``polynomial time'' means polynomial in |x|, the length of x, rather than the length of |x|.")
     ############################
     #   Other Individuals
@@ -64,14 +65,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP^LWPP> :PP)
     ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^LWPP> :LWPP)
     ObjectPropertyAssertion(
-        Annotation(:reference "[FFK94]")
+        Annotation(:reference/zoo "[FFK94]")
+        Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8")
         :isEqualTo <https://ontoplex.org/PP^LWPP> :PP
     )
     # LWPP is low for C_=P.
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_EQ_P^LWPP> :C_EQ_P)
     ObjectPropertyAssertion(:hasPower <https://ontoplex.org/C_EQ_P^LWPP> :LWPP)
     ObjectPropertyAssertion(
-        Annotation(:reference "[FFK94]")
+        Annotation(:reference/zoo "[FFK94]")
+        Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8")
         :isEqualTo <https://ontoplex.org/C_EQ_P^LWPP> :C_EQ_P
     )
     # Contained in WPP and AWPP.
@@ -81,24 +84,29 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision
     ObjectPropertyAssertion(:isSubClassOf :SPP :LWPP)
     # Contains the graph isomorphism problem.
     ObjectPropertyAssertion(
-        Annotation(:reference "[KST92]")
+        Annotation(:reference/zoo "[KST92]")
+        Annotation(:reference/doi "10.1007/bf01200427")
         :isMemberOf :GI :LWPP
     )
     # Contains problems for solvable black-box groups.
     ObjectPropertyAssertion(
-        Annotation(:reference "[Vin04]")
+        Annotation(:reference/zoo "[Vin04]")
+        Annotation(:reference/doi "10.1137/S0097539703420651")
         :isMemberOf :GroupIntersection :LWPP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[Vin04]")
+        Annotation(:reference/zoo "[Vin04]")
+        Annotation(:reference/doi "10.1137/S0097539703420651")
         :isMemberOf :GroupFactorization :LWPP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[Vin04]")
+        Annotation(:reference/zoo "[Vin04]")
+        Annotation(:reference/doi "10.1137/S0097539703420651")
         :isMemberOf :CosetIntersection :LWPP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[Vin04]")
+        Annotation(:reference/zoo "[Vin04]")
+        Annotation(:reference/doi "10.1137/S0097539703420651")
         :isMemberOf :DoubleCosetMembership :LWPP
     )
     

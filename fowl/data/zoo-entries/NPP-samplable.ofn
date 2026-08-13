@@ -27,5 +27,5 @@ ClassAssertion(:Class :AvgP)
 ############################
 # (NP,P-samplable) extends DistNP.
 # A consequence is that any problem complete for DistNP is complete for (NP,P-samplable).
-ObjectPropertyAssertion(Annotation(:reference "[IL90]") Annotation(rdfs:comment "Any problem complete for DistNP is also complete for (NP,P-samplable).") :extends :NP_P-samplable :DistNP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[IL90]") Annotation(:reference/doi "10.1109/FSCS.1990.89604") Annotation(rdfs:comment "Any problem complete for DistNP is also complete for (NP,P-samplable).") :extends :NP_P-samplable :DistNP)
 )

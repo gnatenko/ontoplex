@@ -38,10 +38,11 @@ ObjectPropertyAssertion(:hasBase :NP_NE :NP)
 ObjectPropertyAssertion(:hasPower :NP_NE :NE-complete_problem)
 # The equality assertion with its reference
 ObjectPropertyAssertion(
-    Annotation(:reference "Hem89")
+    Annotation(:reference/zoo "[Hem89]")
+    Annotation(:reference/doi "10.1109/psct.1987.10319270")
     :isEqualTo :P_NE :NP_NE
 )
-# Completeness of the oracle problem (implied by the P[power]NE notation)
-ObjectPropertyAssertion(:isHardFor :NE-complete_problem :NE)
-ObjectPropertyAssertion(:isMemberOf :NE-complete_problem :NE)
+# Completeness of the oracle problem (implied by the P[power]NE notation; background modeling, not stated in the text)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background modeling, not stated in the text: the oracle problem is NE-complete. Needed to support the relativized P^NE/NP^NE modeling.") :isHardFor :NE-complete_problem :NE)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background modeling, not stated in the text: the oracle problem is a member of NE.") :isMemberOf :NE-complete_problem :NE)
 )

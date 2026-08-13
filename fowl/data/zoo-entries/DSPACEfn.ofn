@@ -45,12 +45,14 @@ ObjectPropertyAssertion(:dSpace :DSPACE_f :f)
 # The Space Hierarchy Theorem: For constructible f(n) greater than log n,
 # DSPACE(f(n)) is strictly contained in DSPACE(f(n) log(f(n))) [HLS65].
 ObjectPropertyAssertion(:dSpace :DSPACE_f_log_f :f_log_f)
-ObjectPropertyAssertion(Annotation(:reference "[HLS65]")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HLS65]")
+Annotation(:reference/doi "10.1109/focs.1965.11")
 Annotation(:comment "This holds for any space-constructible function f(n) greater than log n.")
 :isStrictSubClassOf :DSPACE_f :DSPACE_f_log_f)
 # For space constructible f(n), DSPACE(f(n)) strictly contains DTIME(f(n)) [HPV77].
 ObjectPropertyAssertion(:dTime :DTIME_f :f)
-ObjectPropertyAssertion(Annotation(:reference "[HPV77]")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HPV77]")
+Annotation(:reference/doi "10.1017/cbo9781107340626.010")
 Annotation(:comment "This holds for any space-constructible function f(n).")
 :isStrictSubClassOf :DTIME_f :DSPACE_f)
 # DSPACE(n) does not equal NP (though we have no idea if one contains the other)!
@@ -58,8 +60,7 @@ ObjectPropertyAssertion(:dSpace :DSPACE_n :Lin)
 NegativeObjectPropertyAssertion(Annotation(:comment "It is unknown whether DSPACE(n) is a subclass of NP, or vice versa.")
 :isEqualTo :DSPACE_n :NP)
 # See also: NSPACE(f(n)).
-# This is modeled by stating the fundamental relationship between DSPACE(f) and NSPACE(f),
-# which is that DSPACE(f) is a subclass of NSPACE(f).
-ObjectPropertyAssertion(:nSpace :NSPACE_f :f)
-ObjectPropertyAssertion(:isSubClassOf :DSPACE_f :NSPACE_f)
+# The cross-reference is modeled by stating the standard inclusion DSPACE(f) ⊆ NSPACE(f).
+# This inclusion is NOT explicitly stated in the text; it is standard background knowledge added by the encoder.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Standard inclusion (DSPACE(f) ⊆ NSPACE(f)), added by the encoder; the text only cross-references NSPACE(f(n)).") :isSubClassOf :DSPACE_f :NSPACE_f)
 )

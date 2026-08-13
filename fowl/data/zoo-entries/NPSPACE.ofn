@@ -43,13 +43,15 @@ ObjectPropertyAssertion(:hasPower :NPSPACE_A :_A)
 ############################
 # NPSPACE = PSPACE
 ObjectPropertyAssertion(
-    Annotation(:reference "Sav70")
+    Annotation(:reference/zoo "[Sav70]")
+    Annotation(:reference/doi "10.1016/s0022-0000(70)80006-x")
     :isEqualTo :NPSPACE :PSPACE
 )
 # There exists an oracle relative to which NPSPACE is not contained in EXP.
 # We model this by introducing a named individual :_A for this oracle.
 ObjectPropertyAssertion(
-    Annotation(:reference "GTW+91")
+    Annotation(:reference/zoo "[GTW+91]")
+    Annotation(:reference/doi "10.1007/bfb0029618")
     Annotation(:comment "This result holds in a model where strings of unbounded length can be written to the oracle tape.")
     :isNotSubClassOf :NPSPACE_A :EXP
 )

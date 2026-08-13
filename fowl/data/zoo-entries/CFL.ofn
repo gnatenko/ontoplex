@@ -19,8 +19,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CFL "Does not equal QCFL [M
     ############################
     #   Axioms
     ############################
-    NegativeObjectPropertyAssertion(Annotation(:reference "[MC00]") :isEqualTo :CFL :QCFL)
+    NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[MC00]") Annotation(:reference/arxiv "quant-ph/9707031") Annotation(:reference/doi "10.1016/S0304-3975(98)00191-1") :isEqualTo :CFL :QCFL)
     ObjectPropertyAssertion(:isSubClassOf :CFL :LOGCFL)
-    ObjectPropertyAssertion(Annotation(:reference "[Bra77]") :isStrictSubClassOf :DCFL :CFL)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Bra77]") Annotation(:reference/doi "10.1007/3-540-08138-0_11") :isStrictSubClassOf :DCFL :CFL)
     ObjectPropertyAssertion(:isStrictSubClassOf :UCFL :CFL)
 )

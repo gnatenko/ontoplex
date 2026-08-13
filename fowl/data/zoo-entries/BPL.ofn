@@ -41,17 +41,17 @@ AnnotationAssertion(rdfs:comment :BPL "Bounded-Error Probabilistic L. The Turing
 # Has the same relation to L as BPP does to P.
 ObjectPropertyAssertion(Annotation(rdfs:comment "This relation is analogous to the relation between BPP and P.") :extendsByBoundedProbability :BPL :L)
 # Contained in SC [Nis92]
-ObjectPropertyAssertion(Annotation(:reference "Nis92") :isSubClassOf :BPL :SC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") :isSubClassOf :BPL :SC)
 # Contained in PL
 ObjectPropertyAssertion(:isSubClassOf :BPL :PL)
 # Contained in BP•L
 ObjectPropertyAssertion(:isSubClassOf :BPL :BP.L)
 # Contained in ZP•L [Nis93]
-ObjectPropertyAssertion(Annotation(:reference "Nis93") :isSubClassOf :BPL :ZP.L)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis93]") Annotation(:reference/doi "10.1016/0304-3975(93)90258-U") :isSubClassOf :BPL :ZP.L)
 # Contained in DET [Coo85]
-ObjectPropertyAssertion(Annotation(:reference "Coo85") :isSubClassOf :BPL :DET)
-# Contained in NC[power]2
-ObjectPropertyAssertion(Annotation(rdfs:comment "NC[power]2 is represented as NC2.") :isSubClassOf :BPL <https://ontoplex.org/NC^2>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo85]") Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3") :isSubClassOf :BPL :DET)
+# Contained in NC[power]2 (attribution: the text reads 'NC^2 and P [BCP83]', so [BCP83] is taken to cover both NC^2 and P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") Annotation(rdfs:comment "NC[power]2 is represented as NC2.") :isSubClassOf :BPL <https://ontoplex.org/NC^2>)
 # Contained in P [BCP83]
-ObjectPropertyAssertion(Annotation(:reference "BCP83") :isSubClassOf :BPL :P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :BPL :P)
 )

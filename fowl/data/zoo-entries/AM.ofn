@@ -75,17 +75,20 @@ ClassAssertion(:AbstractEntity :_fact_public_vs_private_coins)
 ############################
 # Surprisingly, it turns out that such a system is just as powerful as a private-coin one [GS86].
 AnnotationAssertion(rdfs:comment :_fact_public_vs_private_coins "Surprisingly, it turns out that such a system is just as powerful as a private-coin one, in which Arthur does not need to send his random coins to Merlin. So, Arthur never needs to hide information from Merlin.")
-AnnotationAssertion(:reference :_fact_public_vs_private_coins "[GS86]")
+AnnotationAssertion(:reference/zoo :_fact_public_vs_private_coins "[GS86]")
+AnnotationAssertion(:reference/doi :_fact_public_vs_private_coins "10.1145/12130.12137")
 # AM[k] = AM[2] = AM for constant k>2 [BM88]
 ObjectPropertyAssertion(
-    Annotation(:reference "[BM88]")
+    Annotation(:reference/zoo "[BM88]")
+    Annotation(:reference/doi "10.1016/0022-0000(88)90028-1")
     Annotation(rdfs:comment "For any constant k > 2, AM[k] = AM[2]. As AM[2] = AM, it follows that AM[k] = AM for constant k > 2. This is represented as a TPTP annotation on the base fact.")
     
     :isEqualTo :AM :AM_2
 )
 # The result of [GS86] can then be stated as follows: IP[k] is contained in AM[k+2] for every k (constant or non-constant).
 AnnotationAssertion(rdfs:comment :_fact_ipk_in_amkplus2 "The statement 'IP[k] is contained in AM[k+2] for every k (constant or non-constant)'.")
-AnnotationAssertion(:reference :_fact_ipk_in_amkplus2 "[GS86]")
+AnnotationAssertion(:reference/zoo :_fact_ipk_in_amkplus2 "[GS86]")
+AnnotationAssertion(:reference/doi :_fact_ipk_in_amkplus2 "10.1145/12130.12137")
 # AM contains graph nonisomorphism.
 ObjectPropertyAssertion(:isMemberOf :GNI :AM)
 # AM contains NP, BPP, and SZK.
@@ -102,14 +105,18 @@ ObjectPropertyAssertion(
     :isSubClassOf :AM :Pi_2_p
 )
 # If AM contains coNP then PH collapses to [Sigma]_2P ∩ [Pi]_2P [BHZ87].
-AnnotationAssertion(rdfs:comment :_fact_am_conp_ph_collapse "If AM contains coNP then PH collapses to Σ₂ᴾ ∩ Π₂ᴾ.")
-AnnotationAssertion(:reference :_fact_am_conp_ph_collapse "[BHZ87]")
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_am_conp_ph_collapse "If AM contains coNP then PH collapses to Σ₂ᴾ ∩ Π₂ᴾ.")
+AnnotationAssertion(:reference/zoo :_fact_am_conp_ph_collapse "[BHZ87]")
+AnnotationAssertion(:reference/doi :_fact_am_conp_ph_collapse "10.1016/0020-0190(87)90232-8")
 # There exists an oracle relative to which AM is not contained in PP [Ver92].
 AnnotationAssertion(rdfs:comment :_fact_oracle_am_not_in_pp "There exists an oracle relative to which AM is not contained in PP.")
-AnnotationAssertion(:reference :_fact_oracle_am_not_in_pp "[Ver92]")
+AnnotationAssertion(:reference/zoo :_fact_oracle_am_not_in_pp "[Ver92]")
+AnnotationAssertion(:reference/doi :_fact_oracle_am_not_in_pp "10.1109/SCT.1992.215389")
 # AM = NP under a strong derandomization assumption... ([MV99], improving [KM99]).
-AnnotationAssertion(rdfs:comment :_fact_derandomization_am_np "AM = NP under the derandomization assumption that some language in NE ∩ coNE requires nondeterministic circuits of size 2[power]Ω(n). (A nondeterministic circuit C has two inputs, x and y, and accepts on x if there exists a y such that C(x,y)=1.)")
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_derandomization_am_np "AM = NP under the derandomization assumption that some language in NE ∩ coNE requires nondeterministic circuits of size 2[power]Ω(n). (A nondeterministic circuit C has two inputs, x and y, and accepts on x if there exists a y such that C(x,y)=1.)")
 AnnotationAssertion(:reference :_fact_derandomization_am_np "[MV99], improving [KM99]")
+AnnotationAssertion(:reference/doi :_fact_derandomization_am_np "10.1145/301250.301428")
+AnnotationAssertion(:reference/doi :_fact_derandomization_am_np "10.1007/s00037-005-0197-7")
 ############################
 #   Background Knowledge
 ############################

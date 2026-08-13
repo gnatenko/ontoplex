@@ -45,11 +45,14 @@ ClassAssertion(:AbstractEntity :_fact_HJV93)
 ############################
 # Definition and references for FewP
 AnnotationAssertion(rdfs:comment :FewP "The class of decision problems solvable by an NP machine such that if the answer is 'no,' then all computation paths reject, and if the answer is 'yes,' then at least one path accepts; furthermore, the number of accepting paths is upper-bounded by a polynomial in n, the size of the input.")
-AnnotationAssertion(:reference :FewP "[AR88]")
-AnnotationAssertion(:reference :FewP "[Tor90]")
+AnnotationAssertion(:reference/zoo :FewP "[AR88]")
+AnnotationAssertion(:reference/doi :FewP "10.1137/0217075")
+AnnotationAssertion(:reference/zoo :FewP "[Tor90]")
+AnnotationAssertion(:reference/doi :FewP "10.1007/BFb0029600")
 # Is contained in ⊕P [CH89].
 ObjectPropertyAssertion(
-    Annotation(:reference "[CH89]")
+    Annotation(:reference/zoo "[CH89]")
+    Annotation(:reference/doi "10.1007/bf02090768")
     :isSubClassOf :FewP <https://ontoplex.org/+P>
 )
 # Contained in Few.
@@ -70,15 +73,18 @@ ObjectPropertyAssertion(:hasBase :NP_rel_Rub88 :NP)
 ObjectPropertyAssertion(:hasPower :NP_rel_Rub88 :_oracle_Rub88)
 # The "distinct" claim from [Rub88] is modeled as strict inclusion, which is the standard interpretation.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Rub88]")
+    Annotation(:reference/zoo "[Rub88]")
+    Annotation(:reference/doi "10.5040/9781350051980.00000005")
     :isStrictSubClassOf :P_rel_Rub88 :UP_rel_Rub88
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[Rub88]")
+    Annotation(:reference/zoo "[Rub88]")
+    Annotation(:reference/doi "10.5040/9781350051980.00000005")
     :isStrictSubClassOf :UP_rel_Rub88 :FewP_rel_Rub88
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[Rub88]")
+    Annotation(:reference/zoo "[Rub88]")
+    Annotation(:reference/doi "10.5040/9781350051980.00000005")
     :isStrictSubClassOf :FewP_rel_Rub88 :NP_rel_Rub88
 )
 # Also, there exists an oracle relative to which FewP does not have a Turing-complete set [HJV93].
@@ -88,5 +94,6 @@ AnnotationAssertion(rdfs:comment :_oracle_HJV93 "An oracle, the existence of whi
 ObjectPropertyAssertion(:hasBase :FewP_rel_HJV93 :FewP)
 ObjectPropertyAssertion(:hasPower :FewP_rel_HJV93 :_oracle_HJV93)
 AnnotationAssertion(rdfs:comment :_fact_HJV93 "Represents the fact from [HJV93] that there exists an oracle (namely, :_oracle_HJV93) relative to which the class FewP does not have a Turing-complete set.")
-AnnotationAssertion(:reference :_fact_HJV93 "[HJV93]")
+AnnotationAssertion(:reference/zoo :_fact_HJV93 "[HJV93]")
+AnnotationAssertion(:reference/doi :_fact_HJV93 "10.1142/s012905419300016x")
 )

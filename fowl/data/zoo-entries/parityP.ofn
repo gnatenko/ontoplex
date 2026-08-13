@@ -21,7 +21,7 @@ Declaration(NamedIndividual(:_oracleSeparation1))
 ############################
 #   Class Assertions
 ############################
-AnnotationAssertion(Annotation(:reference "PZ83") :comment :ParityP "Papadimitriou, C. H., and S. K. Zachos. 'Two remarks on the power of counting.' In Proceedings of the 6th GI-Conference on Theoretical Computer Science, pp. 213-220. Springer, 1983.")
+AnnotationAssertion(Annotation(:reference/zoo "[PZ83]") Annotation(:reference/doi "10.1007/BFb0009651") :comment :ParityP "Papadimitriou, C. H., and S. K. Zachos. 'Two remarks on the power of counting.' In Proceedings of the 6th GI-Conference on Theoretical Computer Science, pp. 213-220. Springer, 1983.")
 ClassAssertion(:Class :ParityP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NP)
@@ -30,7 +30,7 @@ ClassAssertion(:Class :FewP)
 ClassAssertion(:Problem :GraphIsomorphism)
 ClassAssertion(:Class.Relative <https://ontoplex.org/ParityP^GI>)
 ClassAssertion(:AbstractEntity :_oracleSeparation1)
-AnnotationAssertion(Annotation(:reference "BBF98") :comment :_oracleSeparation1 "Beigel, Buhrman, and Fortnow, 1998. 'NP might not be as easy as detecting unique solutions.'")
+AnnotationAssertion(Annotation(:reference/zoo "[BBF98]") Annotation(:reference/doi "10.1145/276698.276737") :comment :_oracleSeparation1 "Beigel, Buhrman, and Fortnow, 1998. 'NP might not be as easy as detecting unique solutions.'")
 AnnotationAssertion(:comment :_oracleSeparation1 "There exists an oracle relative to which P = ⊕P but P is not equal to NP (and indeed NP = EXP).")
 ############################
 #   Object Property Assertions
@@ -38,17 +38,17 @@ AnnotationAssertion(:comment :_oracleSeparation1 "There exists an oracle relativ
 # ⊕P is the parity version of P
 ObjectPropertyAssertion(:isParityVersionOf :ParityP :P)
 # FewP is a subclass of ⊕P
-ObjectPropertyAssertion(Annotation(:reference "CH89") Annotation(:comment "Cai and Hemachandra, 1989. 'On the power of parity polynomial time.'")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CH89]") Annotation(:reference/doi "10.1007/bf02090768") Annotation(:comment "Cai and Hemachandra, 1989. 'On the power of parity polynomial time.'")
     :isSubClassOf :FewP :ParityP
 )
 # Graph Isomorphism is in ⊕P
-ObjectPropertyAssertion(Annotation(:reference "AK02") Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AK02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-037/") Annotation(:reference/doi "10.1109/sfcs.2002.1181999") Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'")
     :isMemberOf :GraphIsomorphism :ParityP
 )
 # Graph Isomorphism is low for ⊕P, i.e., ⊕P[power]GI = ⊕P
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ParityP^GI> :ParityP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ParityP^GI> :GraphIsomorphism)
-ObjectPropertyAssertion(Annotation(:reference "AK02") Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AK02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-037/") Annotation(:reference/doi "10.1109/sfcs.2002.1181999") Annotation(:comment "Allender and Arvind, 2002. 'The complexity of graph isomorphism is low for PP.'")
     :isEqualTo <https://ontoplex.org/ParityP^GI> :ParityP
 )
 )

@@ -45,8 +45,8 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/DTISP[poly,polylog]> "The
 # SC equals DTISP[poly,polylog] by definition.
 ObjectPropertyAssertion(Annotation(:comment "This equality holds by definition of SC.") :isEqualTo :SC <https://ontoplex.org/DTISP[poly,polylog]>)
 # Deterministic context-free languages (DCFLs) can be recognized in SC [Coo79].
-ObjectPropertyAssertion(Annotation(:reference "[Coo79]") :isSubClassOf :DCFL :SC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo79]") Annotation(:reference/doi "10.1145/800135.804426") :isSubClassOf :DCFL :SC)
 # SC contains RL and BPL [Nis92].
-ObjectPropertyAssertion(Annotation(:reference "[Nis92]") :isSubClassOf :RL :SC)
-ObjectPropertyAssertion(Annotation(:reference "[Nis92]") :isSubClassOf :BPL :SC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") :isSubClassOf :RL :SC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") :isSubClassOf :BPL :SC)
 )

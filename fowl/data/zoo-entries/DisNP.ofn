@@ -57,7 +57,8 @@ ObjectPropertyAssertion(:hasPower :NPRelHS92 :_OracleHS92)
 AnnotationAssertion(rdfs:label :NPRelHS92 "NP[power](_OracleHS92)")
 # First part of the conjunction: P[power]O is a strict subclass of NP[power]O. This is expressed using the ontology's properties.
 ObjectPropertyAssertion(
-    Annotation(:reference "[HS92]")
+    Annotation(:reference/zoo "[HS92]")
+    Annotation(:reference/doi "10.1016/0022-0000(92)90023-c")
     Annotation(rdfs:comment "Relative to oracle _OracleHS92, P is a strict subclass of NP.")
     :isStrictSubClassOf :PRelHS92 :NPRelHS92
 )

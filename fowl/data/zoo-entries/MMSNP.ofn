@@ -25,7 +25,8 @@ AnnotationAssertion(rdfs:comment :MMSNP "Seems to capture the class of constrain
 AnnotationAssertion(rdfs:comment :CSP "The class of constraint satisfaction problems with a fixed target structure (template).")
 AnnotationAssertion(rdfs:comment :CSP_complete_problem "A representative problem that is complete for the class CSP, intended for use as an oracle.")
 ObjectPropertyAssertion(
-    Annotation(:reference "FV93")
+    Annotation(:reference/zoo "[FV93]")
+    Annotation(:reference/doi "10.1145/167088.167245")
     :isSubClassOf :MMSNP :SNP
 )
 ObjectPropertyAssertion(:isSubClassOf :MMSNP :NP)

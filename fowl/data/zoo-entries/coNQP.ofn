@@ -40,6 +40,6 @@ ClassAssertion(:Class <https://ontoplex.org/C=P>)
 #   Axioms
 ############################
 
-ObjectPropertyAssertion(Annotation(:reference "FGH+98") :isEqualTo :coNQP <https://ontoplex.org/C=P>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FGH+98]") Annotation(:reference/arxiv "quant-ph/9812056") :isEqualTo :coNQP <https://ontoplex.org/C=P>)
 
 )

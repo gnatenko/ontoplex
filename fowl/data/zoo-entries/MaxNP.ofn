@@ -31,17 +31,20 @@ AnnotationAssertion(rdfs:label :APX "APX")
 # "Has the same relation to NP as MaxSNP does to SNP."
 # This is interpreted as MaxNP being the class of maximization problems
 # corresponding to the decision problems in NP, analogous to MaxSNP and SNP.
-# The :isFunctionVersionOf property captures this type of relationship.
-ObjectPropertyAssertion(:isFunctionVersionOf :MaxNP :NP)
-ObjectPropertyAssertion(:isFunctionVersionOf :MaxSNP :SNP)
+# The :isMaximisationVersionOf property captures this type of relationship.
+ObjectPropertyAssertion(:isMaximisationVersionOf :MaxNP :NP)
+ObjectPropertyAssertion(:isMaximisationVersionOf :MaxSNP :SNP)
 # "Contains MaxPB."
 ObjectPropertyAssertion(:isSubClassOf :MaxPB :MaxNP)
 # "The closure of MaxNP under PTAS reduction is APX [KMS+99], [CT94]."
 # A new object property is introduced to capture the concept of a class
 # being the closure of another class under a specific type of reduction.
 ObjectPropertyAssertion(
-    Annotation(:reference "KMS+99")
-    Annotation(:reference "CT94")
+    Annotation(:reference/zoo "[KMS+99]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-023/")
+    Annotation(:reference/doi "10.1109/sfcs.1994.365712")
+    Annotation(:reference/zoo "[CT94]")
+    Annotation(:reference/doi "10.1007/s002249910001")
     :isClosureOfUnderPTASReductions :APX :MaxNP
 )
 )

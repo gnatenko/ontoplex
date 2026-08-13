@@ -14,7 +14,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/LC^0> 
     AnnotationAssertion(rdfs:label <https://ontoplex.org/LC^0> "Unbounded Fanin Linear Size (gates) Constant-Depth Circuits")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/LC^0> "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a linear number of gates, constant depth and unbounded fanin.")
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/LC^0> "Not to be confused with WLC[power]0, which has a linear number of wires.")
-    ObjectPropertyAssertion(Annotation(:reference "CR96")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[CR96]")
+    Annotation(:reference/doi "10.1145/237814.237824")
         :isStrictSubClassOf <https://ontoplex.org/LC^0> <https://ontoplex.org/AC^0>
     )
 )

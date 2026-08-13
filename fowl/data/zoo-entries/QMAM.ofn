@@ -35,14 +35,16 @@ AnnotationAssertion(
     "The class of decision problems for which a 'yes' answer can be verified by a public-coin quantum MAM protocol, as follows. Merlin sends a polynomial-size quantum state to Arthur. Arthur then flips some classical coins (in fact, he only has to flip one without loss of generality) and sends the outcome to Merlin. At this stage Arthur is not yet allowed to perform any quantum operations. Merlin then sends Arthur another quantum state. Finally, Arthur performs a BQP operation on both of the states simultaneously, and either accepts or rejects. The completeness and soundness requirements are the same as for AM. Also, Merlin's messages might be entangled."
 )
 AnnotationAssertion(
-    :reference
+    :reference/zoo
     :QMAM
     "[MW05]"
 )
+AnnotationAssertion(:reference/arxiv :QMAM "cs/0506068")
+AnnotationAssertion(:reference/doi :QMAM "10.1007/s00037-005-0194-x")
 ############################
 #   Object Property Assertions
 ############################
-ObjectPropertyAssertion(Annotation(:reference "[MW05]") :isEqualTo :QMAM :QIP_3)
-ObjectPropertyAssertion(Annotation(:reference "[MW05]") :isEqualTo :QIP_3 :QIP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[MW05]") Annotation(:reference/arxiv "cs/0506068") Annotation(:reference/doi "10.1007/s00037-005-0194-x") :isEqualTo :QMAM :QIP_3)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[MW05]") Annotation(:reference/arxiv "cs/0506068") Annotation(:reference/doi "10.1007/s00037-005-0194-x") :isEqualTo :QIP_3 :QIP)
 ObjectPropertyAssertion(:isEqualTo :QMAM :PSPACE)
 )

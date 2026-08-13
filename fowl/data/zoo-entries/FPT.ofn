@@ -17,7 +17,8 @@ ClassAssertion(
     Annotation(<https://ontoplex.org/zoo/head> "FPT: Fixed-Parameter Tractable")
     Annotation(<https://ontoplex.org/zoo/body> "The class of decision problems of the form (x,k), k a parameter, that are solvable in time f(k)p(|x|), where f is arbitrary and p is a polynomial.")
     Annotation(rdfs:comment "The basic class of the theory of fixed-parameter tractability, as described by Downey and Fellows [DF99].")
-    Annotation(:reference "[DF99]")
+    Annotation(:reference/zoo "[DF99]")
+    Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
     :Class :FPT
 )
 Declaration(NamedIndividual(:FPTAS))
@@ -52,7 +53,8 @@ ObjectPropertyAssertion(:isSubClassOf :FPT <https://ontoplex.org/W[1]>)
 ObjectPropertyAssertion(:isSubClassOf :FPT :FPR)
 # Contains FPTAS [CC97], as well as FPT_su.
 ObjectPropertyAssertion(
-    Annotation(:reference "[CC97]")
+    Annotation(:reference/zoo "[CC97]")
+    Annotation(:reference/doi "10.1006/jcss.1997.1490")
     :isSubClassOf :FPTAS :FPT
 )
 ObjectPropertyAssertion(:isSubClassOf :FPT_su :FPT)
@@ -60,7 +62,8 @@ ObjectPropertyAssertion(:isSubClassOf :FPT_su :FPT)
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
     Annotation(rdfs:comment "Contains EPTAS unless FPT = W[1].")
-    Annotation(:reference "[Baz95]")
+    Annotation(:reference/zoo "[Baz95]")
+    Annotation(:reference/doi "10.5040/9781501365171.1237")
     
     :isSubClassOf :EPTAS :FPT
 )

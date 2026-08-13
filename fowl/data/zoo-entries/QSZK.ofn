@@ -55,19 +55,19 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QSZK "A quantum analog of S
     ############################
     # QSZK definition and properties
     AnnotationAssertion(rdfs:label :QSZK "Quantum Statistical Zero-Knowledge")
-    AnnotationAssertion(Annotation(:reference "Wat02") :comment :QSZK "A quantum analog of SZK (or more precisely HVSZK). In its definition, Arthur is a BQP (i.e. quantum) verifier who can exchange quantum messages with Merlin. Arthur's \"view\" of his interaction with Merlin is taken to be the sequence of mixed states he has, over all steps of the protocol. The zero-knowledge requirement is that each of these states must have trace distance at most (say) 1/10 from a state that Arthur could prepare himself (in BQP), without help from Merlin. Arthur is assumed to be an honest verifier. One can assume without loss of generality that protocols are public-coin.")
+    AnnotationAssertion(Annotation(:reference/zoo "[Wat02]") Annotation(:reference/arxiv "quant-ph/0202111") Annotation(:reference/doi "10.1109/SFCS.2002.1181970") :comment :QSZK "A quantum analog of SZK (or more precisely HVSZK). In its definition, Arthur is a BQP (i.e. quantum) verifier who can exchange quantum messages with Merlin. Arthur's \"view\" of his interaction with Merlin is taken to be the sequence of mixed states he has, over all steps of the protocol. The zero-knowledge requirement is that each of these states must have trace distance at most (say) 1/10 from a state that Arthur could prepare himself (in BQP), without help from Merlin. Arthur is assumed to be an honest verifier. One can assume without loss of generality that protocols are public-coin.")
     AnnotationAssertion(Annotation(:reference "Wat09b") :comment :QSZK "Honest-verifier and general-verifier quantum statistical zero-knowledge are equivalent.")
     # QSZK is contained in PSPACE. [Wat02]
-    ObjectPropertyAssertion(Annotation(:reference "Wat02") :isSubClassOf :QSZK :PSPACE)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat02]") Annotation(:reference/arxiv "quant-ph/0202111") Annotation(:reference/doi "10.1109/SFCS.2002.1181970") :isSubClassOf :QSZK :PSPACE)
     # QSZK is closed under complement. [Wat02]
     ObjectPropertyAssertion(:isClassOfComplementsFor :coQSZK :QSZK)
-    ObjectPropertyAssertion(Annotation(:reference "Wat02") :isEqualTo :QSZK :coQSZK)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat02]") Annotation(:reference/arxiv "quant-ph/0202111") Annotation(:reference/doi "10.1109/SFCS.2002.1181970") :isEqualTo :QSZK :coQSZK)
     # QSZK is in QIP[2]. [Wat02]
-    ObjectPropertyAssertion(Annotation(:reference "Wat02") :isSubClassOf :QSZK <https://ontoplex.org/QIP[2]>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat02]") Annotation(:reference/arxiv "quant-ph/0202111") Annotation(:reference/doi "10.1109/SFCS.2002.1181970") :isSubClassOf :QSZK <https://ontoplex.org/QIP[2]>)
     # QSZK has a natural complete promise problem, QSD. [Wat02]
     AnnotationAssertion(:comment :QSD "Quantum State Distinguishability (QSD). This is a promise problem. We are given quantum circuits Q_0 and Q_1. Let [rho]_0 and [rho]_1 be the mixed states they produce respectively, when run on the all-0 state (and when non-output qubits are traced out). We are promised that the trace distance between [rho]_0 and [rho]_1 is either at most [alpha] or at least [beta], where [alpha] and [beta] are constants in [0,1] satisfying [alpha] < [beta][power]2. The problem is to decide which of these is the case.")
-    ObjectPropertyAssertion(Annotation(:reference "Wat02") :isMemberOf :QSD :QSZK)
-    ObjectPropertyAssertion(Annotation(:reference "Wat02") :isHardFor :QSD :QSZK)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat02]") Annotation(:reference/arxiv "quant-ph/0202111") Annotation(:reference/doi "10.1109/SFCS.2002.1181970") :isMemberOf :QSD :QSZK)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat02]") Annotation(:reference/arxiv "quant-ph/0202111") Annotation(:reference/doi "10.1109/SFCS.2002.1181970") :isHardFor :QSD :QSZK)
     # UP and coUP relation
     ObjectPropertyAssertion(:isClassOfComplementsFor :coUP :UP)
     # Definition of the intersection class UP intersect coUP
@@ -83,12 +83,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QSZK "A quantum analog of S
     ObjectPropertyAssertion(:hasPower <https://ontoplex.org/coUP^A> :_oracle_A)
     
     AnnotationAssertion(:comment <https://ontoplex.org/UP_intersect_coUP^A> "The class UP[power]A intersect coUP[power]A, relative to the oracle whose existence is asserted in [MW18].")
-    ObjectPropertyAssertion(Annotation(:reference "MW18") Annotation(:comment "Relative to an oracle A, the class UP[power]A intersect coUP[power]A is not a subclass of QSZK[power]A.") :isNotSubClassOf <https://ontoplex.org/UP_intersect_coUP^A> <https://ontoplex.org/QSZK^A>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[MW18]") Annotation(:reference/arxiv "1801.08967") Annotation(:comment "Relative to an oracle A, the class UP[power]A intersect coUP[power]A is not a subclass of QSZK[power]A.") :isNotSubClassOf <https://ontoplex.org/UP_intersect_coUP^A> <https://ontoplex.org/QSZK^A>)
     # Relativization Fact 2: Relative to a random oracle B, UP is not a subclass of QSZK. [MW18]
     AnnotationAssertion(:comment :_random_oracle_B "An abstract individual representing a random oracle as per the result in [MW18].")
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/QSZK^B> :QSZK)
     ObjectPropertyAssertion(:hasPower <https://ontoplex.org/QSZK^B> :_random_oracle_B)
     ObjectPropertyAssertion(:hasBase <https://ontoplex.org/UP^B> :UP)
     ObjectPropertyAssertion(:hasPower <https://ontoplex.org/UP^B> :_random_oracle_B)
-    ObjectPropertyAssertion(Annotation(:reference "MW18") Annotation(:comment "Relative to a random oracle B, UP[power]B is not a subclass of QSZK[power]B.") :isNotSubClassOf <https://ontoplex.org/UP^B> <https://ontoplex.org/QSZK^B>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[MW18]") Annotation(:reference/arxiv "1801.08967") Annotation(:comment "Relative to a random oracle B, UP[power]B is not a subclass of QSZK[power]B.") :isNotSubClassOf <https://ontoplex.org/UP^B> <https://ontoplex.org/QSZK^B>)
 )

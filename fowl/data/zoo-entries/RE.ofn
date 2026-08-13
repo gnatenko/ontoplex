@@ -45,7 +45,8 @@ ObjectPropertyAssertion(:isHardFor_wrtTuringReductions :HaltingProblem :RE)
 # The unsolvability of the halting problem implies R != RE.
 # As R is a subset of RE, this means R is a strict subclass.
 ObjectPropertyAssertion(
-    Annotation(:reference "[Tur36]")
+    Annotation(:reference/zoo "[Tur36]")
+    Annotation(:reference/doi "10.1112/plms/s2-42.1.230")
     :isStrictSubClassOf :R :RE
 )
 # RE != coRE
@@ -58,4 +59,14 @@ AnnotationAssertion(rdfs:comment :RE "RE corresponds to the Σ₁⁰ level of th
 ObjectPropertyAssertion(:isFromHierarchy :coRE :_ah)
 ObjectPropertyAssertion(:isOnLevel :coRE :_ah_level_1)
 AnnotationAssertion(rdfs:comment :coRE "coRE corresponds to the Π₁⁰ level of the arithmetical hierarchy.")
+# Post's problem [Pos44]: there exist recursively enumerable problems that are neither RE-complete under
+# T-reductions nor recursive, resolved independently by Friedberg [Fri57] and Muchnik [Muc56].
+Declaration(NamedIndividual(:_fact_posts_problem))
+ClassAssertion(:AbstractEntity :_fact_posts_problem)
+AnnotationAssertion(Annotation(:reference/zoo "[Fri57]") Annotation(:reference/doi "10.1073/pnas.43.2.236") Annotation(:reference/zoo "[Muc56]") Annotation(:reference/zoo "[Pos44]") Annotation(:reference/doi "10.1090/S0002-9904-1944-08111-1") rdfs:comment :_fact_posts_problem "Resolution of Post's problem [Pos44]: there exist problems in RE that are neither RE-complete under T-reductions nor in R [Fri57] [Muc56].")
+AnnotationAssertion(:reference/zoo :_fact_posts_problem "[Fri57]")
+AnnotationAssertion(:reference/doi :_fact_posts_problem "10.1073/pnas.43.2.236")
+AnnotationAssertion(:reference/zoo :_fact_posts_problem "[Muc56]")
+AnnotationAssertion(:reference/zoo :_fact_posts_problem "[Pos44]")
+AnnotationAssertion(:reference/doi :_fact_posts_problem "10.1090/S0002-9904-1944-08111-1")
 )

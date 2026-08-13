@@ -55,17 +55,24 @@ ObjectPropertyAssertion(:isClassOfComplementsFor :coSZK :SZK)
 ObjectPropertyAssertion(:isEqualTo :coSZK :SZK)
 # "CZK is now known to share other properties with SZK: the verifier may as well be honest and may as well show their coins, and CZK is closed under unions [Vad06]."
 # "Previously, these properties were only established in the presence of one-way functions [GMW91]."
+Declaration(NamedIndividual(:_fact_czk_previous_owf_properties))
+ClassAssertion(:AbstractEntity :_fact_czk_previous_owf_properties)
+AnnotationAssertion(rdfs:comment :_fact_czk_previous_owf_properties "Previously, the properties that the verifier may as well be honest, may as well show their coins, and closure under unions were only established for CZK in the presence of one-way functions.")
+AnnotationAssertion(:reference/zoo :_fact_czk_previous_owf_properties "[GMW91]")
+AnnotationAssertion(:reference/doi :_fact_czk_previous_owf_properties "10.1145/116825.116852")
 # "Assuming the existence of one-way functions, CZK contains NP [GMW91], and actually equals IP=PSPACE [BGG+90]."
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
     Annotation(:comment "Assuming the existence of one-way functions.")
-    Annotation(:reference "[GMW91]")
+    Annotation(:reference/zoo "[GMW91]")
+    Annotation(:reference/doi "10.1145/116825.116852")
     :isSubClassOf :NP :CZK
 )
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
     Annotation(:comment "Assuming the existence of one-way functions.")
-    Annotation(:reference "[BGG+90]")
+    Annotation(:reference/zoo "[BGG+90]")
+    Annotation(:reference/doi "10.1007/0-387-34799-2_4")
     :isEqualTo :CZK :IP
 )
 # The equality IP = PSPACE is a background fact mentioned in the context of the previous statement.
@@ -75,7 +82,8 @@ ObjectPropertyAssertion(:isEqualTo :IP :PSPACE)
 ObjectPropertyAssertion(
     Annotation(:hypothesis "true")
     Annotation(:comment "Assuming one-way functions do not exist.")
-    Annotation(:reference "[OW93]")
+    Annotation(:reference/zoo "[OW93]")
+    Annotation(:reference/doi "10.1109/ISTCS.1993.253489")
     :isEqualTo :CZK :AVBPP
 )
 )

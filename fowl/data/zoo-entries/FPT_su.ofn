@@ -12,8 +12,9 @@ AnnotationAssertion(rdfs:comment :FPT_su "Fixed-Parameter Tractable (strongly un
 Declaration(NamedIndividual(:FPT))
 ClassAssertion(:Class :FPT)
 ObjectPropertyAssertion(Annotation(
-    :reference "DF99"
+    :reference/zoo "[DF99]"
 )
+Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
 Annotation(
     :comment "Defined in [DF99], though they did not use the FPT_su notation."
 ) :isStronglyUniformVersionOf :FPT_su :FPT)

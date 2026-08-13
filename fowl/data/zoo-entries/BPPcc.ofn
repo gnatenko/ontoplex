@@ -49,26 +49,31 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NPcc> :NPcc-complete-p
 ObjectPropertyAssertion(:isHardFor :NPcc-complete-problem <https://ontoplex.org/NP^cc>)
 # BPP[power]cc does not equal P[power]cc, because of the EQUALITY problem.
 ObjectPropertyAssertion(
-    
-    Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in P[power]cc.")
+    Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in P[power]cc (negative membership is expressed in this comment; the schema has no :isNotMemberOf property).")
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^cc>
+)
+ObjectPropertyAssertion(
+    Annotation(rdfs:comment "The EQUALITY problem is a member of BPP[power]cc.")
+    :isMemberOf :EQUALITY <https://ontoplex.org/BPP^cc>
 )
 # BPP[power]cc is not contained in NP[power]cc, because of the EQUALITY problem.
 ObjectPropertyAssertion(
     
-    Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in NP[power]cc.")
+    Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in NP[power]cc (negative membership is expressed in this comment; the schema has no :isNotMemberOf property).")
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/NP^cc>
 )
 # If classes are defined via partial functions, BPP[power]cc is not in P[power]NPcc.
 ObjectPropertyAssertion(
     Annotation(:hypothesis "The classes are defined in terms of partial functions")
-    Annotation(:reference "PPS14")
+    Annotation(:reference/zoo "[PPS14]")
+    Annotation(:reference/doi "10.1109/CCC.2014.37")
     :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^NPcc>
 )
 # If classes are defined via partial functions, NP[power]cc intersect coNP[power]cc is not in BPP[power]cc.
 ObjectPropertyAssertion(
     Annotation(:hypothesis "The classes are defined in terms of partial functions")
-    Annotation(:reference "Kla03")
+    Annotation(:reference/zoo "[Kla03]")
+    Annotation(:reference/doi "10.1109/ccc.2003.1214415")
     :isNotSubClassOf <https://ontoplex.org/NP^cc_int_coNP^cc> <https://ontoplex.org/BPP^cc>
 )
 )

@@ -17,6 +17,7 @@ Every formula of TC can be written in a normal form FO([bslash][bslash]phi_{u,v}
     ClassAssertion(:Class :NL)
     ObjectPropertyAssertion(
         Annotation(:reference "[Imm98] page 150")
+        Annotation(:reference/doi "10.1007/978-1-4612-0539-5")
         :isEqualTo
         :FO_TC
         :NL

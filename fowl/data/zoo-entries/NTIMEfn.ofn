@@ -10,6 +10,9 @@ Ontology(
     Declaration(NamedIndividual(:_NTime_family))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :_NTime_family "NTIME(f(n)): Nondeterministic f(n)-Time")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :_NTime_family "Same as NP, but with f(n)-time (for some constructible function f) rather than polynomial-time machines.\\n\\nThe Nondeterministic Time Hierarchy Theorem: If f and g are time-constructible and f(n+1)=o(g), then NTIME(f(n)) does not equal NTIME(g(n)) [SFM78] (this is actually stronger than the hierarchy theorem for DTIME).\\n\\nNTIME(n) strictly contains DTIME(n) [PPS+83] (this result does not work for arbitrary f(n)).\\n\\nFor any constructible superpolynomial f, NTIME(f(n)) with NP oracle is not in P/poly [Kan82].")
+# Reference for the Nondeterministic Time Hierarchy Theorem (also encoded as fowl:tptp_annotation on :_NondeterministicTimeHierarchyTheorem in fowl/axioms.ofn, which lacks this citation; that shared-file edit is deferred).
+AnnotationAssertion(:reference :_NTime_family "Nondeterministic Time Hierarchy Theorem [SFM78]")
+AnnotationAssertion(:reference/doi :_NTime_family "10.1145/322047.322061")
     ClassAssertion(:AbstractEntity :_NTime_family)
     Declaration(NamedIndividual(:NTIME_n))
     ClassAssertion(:Class :NTIME_n)
@@ -48,7 +51,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :_NTime_family "Same as NP, 
 
     # NTIME(n) strictly contains DTIME(n) [PPS+83].
     ObjectPropertyAssertion(
-        Annotation(:reference "PPS+83")
+        Annotation(:reference/zoo "[PPS+83]")
+        Annotation(:reference/doi "10.1109/SFCS.1983.39")
         Annotation(rdfs:comment "this result does not work for arbitrary f(n).")
         :isStrictSubClassOf :DTIME_n :NTIME_n
     )

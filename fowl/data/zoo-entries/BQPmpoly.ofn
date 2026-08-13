@@ -26,13 +26,15 @@ ClassAssertion(:Class :ESPACE)
 # BQP/mpoly extends BQP by polynomial advice
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/BQP/mpoly> :BQP)
 # BQP/mpoly is an alternative name for BQP/poly
-ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/BQP/mpoly> <https://ontoplex.org/BQP/poly>)
+# This encodes the Zoo text's loose remark that BQP/mpoly is 'referred to with a variety of other ad hoc names, including BQP/poly on occasion'.
+# Reviewer note: the BQP/poly entry describes BQP/poly as a distinct class; no logical contradiction arises there (it asserts BQP/poly ⊆ BQP/mpoly).
+ObjectPropertyAssertion(Annotation(rdfs:comment "Equality taken from the loose naming remark in the source text; see reviewer note on cross-entry tension with BQP/poly.") :isEqualTo <https://ontoplex.org/BQP/mpoly> <https://ontoplex.org/BQP/poly>)
 # BQP/qlog is a subclass of BQP/mpoly
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/qlog> <https://ontoplex.org/BQP/mpoly>)
 # BQP/mpoly is a subclass of BQP/qpoly
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/mpoly> <https://ontoplex.org/BQP/qpoly>)
 # ESPACE is not a subclass of BQP/mpoly [NY03]
-ObjectPropertyAssertion(Annotation(:reference "NY03") :isNotSubClassOf :ESPACE <https://ontoplex.org/BQP/mpoly>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/") Annotation(:reference/arxiv "quant-ph/0305100") Annotation(:reference/doi "10.1016/j.ipl.2004.02.005") :isNotSubClassOf :ESPACE <https://ontoplex.org/BQP/mpoly>)
 ############################
 #   Annotations
 ############################

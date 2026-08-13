@@ -19,7 +19,10 @@ Ontology(
     # Declaration for the specific class 2-EQBP
     Declaration(NamedIndividual(:2-EQBP))
     ClassAssertion(:Class :2-EQBP)
-    AnnotationAssertion(:reference :2-EQBP "AMP02")
+    AnnotationAssertion(:reference/zoo :2-EQBP "[AMP02]")
+    AnnotationAssertion(:reference/eccc :2-EQBP "http://eccc.uni-trier.de/eccc-reports/2002/TR02-013/")
+    AnnotationAssertion(:reference/arxiv :2-EQBP "quant-ph/0201139")
+    AnnotationAssertion(:reference/doi :2-EQBP "10.1007/3-540-45465-9_30")
     AnnotationAssertion(:comment :2-EQBP "The class of decision problems decidable by width-2 polynomial-time exact quantum branching programs. The model uses a quantum state in a 2D Hilbert space, where each step applies a unitary matrix dependent on a single input bit (an oblivious model). The measurement must have zero probability of error.")
     # Declaration for the class NC[power]1
     ClassAssertion(:Class <https://ontoplex.org/NC^1>)
@@ -40,12 +43,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :k-EQBP "See k-PBP for the d
     AnnotationAssertion(:comment :k-BQBP "Represents the family of k-BQBP classes, parameterized by width k.")
     Declaration(NamedIndividual(:k-PBP))
     AnnotationAssertion(:comment :k-PBP "Represents the family of k-PBP classes, parameterized by width k.")
-    AnnotationAssertion(:reference :k-EQBP "AMP02")
+    AnnotationAssertion(:reference/zoo :k-EQBP "[AMP02]")
+    AnnotationAssertion(:reference/eccc :k-EQBP "http://eccc.uni-trier.de/eccc-reports/2002/TR02-013/")
+    AnnotationAssertion(:reference/arxiv :k-EQBP "quant-ph/0201139")
+    AnnotationAssertion(:reference/doi :k-EQBP "10.1007/3-540-45465-9_30")
     ############################
     #   Assertions
     ############################
     # It was shown in [AMP02] that NC[power]1 is contained in 2-EQBP.
-    ObjectPropertyAssertion(Annotation(:reference "AMP02") :isSubClassOf <https://ontoplex.org/NC^1> :2-EQBP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[AMP02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-013/") Annotation(:reference/arxiv "quant-ph/0201139") Annotation(:reference/doi "10.1007/3-540-45465-9_30") :isSubClassOf <https://ontoplex.org/NC^1> :2-EQBP)
     # 2-EQBP is the quantum generalization of 2-PBP.
     ObjectPropertyAssertion(:isQuantumVersionOf :2-EQBP :2-PBP)
     # 2-BQBP is the bounded-error version of 2-EQBP.

@@ -2,7 +2,8 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
-    Declaration(NamedIndividual(:existsR))AnnotationAssertion(:reference :existsR "Sha10")AnnotationAssertion(rdfs:label :existsR "[exists]R")AnnotationAssertion(rdfs:comment :existsR "Existential theory of the reals. Problems reducible to the language of multivariate polynomials with integer coefficients that have a real solution. Equivalently, it is the problem of testing whether a given semialgebraic set is non-empty. Many problems in discrete and computational geometry are contained in this class.")
+    Declaration(NamedIndividual(:existsR))AnnotationAssertion(:reference/zoo :existsR "[Sha10]")
+    AnnotationAssertion(:reference/doi :existsR "10.1007/978-3-642-11805-0_32")AnnotationAssertion(rdfs:label :existsR "[exists]R")AnnotationAssertion(rdfs:comment :existsR "Existential theory of the reals. Problems reducible to the language of multivariate polynomials with integer coefficients that have a real solution. Equivalently, it is the problem of testing whether a given semialgebraic set is non-empty. Many problems in discrete and computational geometry are contained in this class.")
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :existsR "∃R: Existential theory of the reals")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :existsR "Problems reducible to the language of multivariate polynomials with integer coefficients that have a real solution. Equivalently, it is the problem of testing whether a given semialgebraic set is non-empty. Defined in [Sha10].\\n\\nContains NP and is contained in PSPACE.\\n\\nMany problems in discrete and computational geometry are contained in this class.")
     ClassAssertion(:Class :existsR)
@@ -11,11 +12,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :existsR "Problems reducible
     Declaration(NamedIndividual(:PSPACE))
     ClassAssertion(:Class :PSPACE)
     ObjectPropertyAssertion(
-        Annotation(:reference "Sha10")
+        Annotation(:reference/zoo "[Sha10]")
+        Annotation(:reference/doi "10.1007/978-3-642-11805-0_32")
         :isSubClassOf :NP :existsR
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "Sha10")
+        Annotation(:reference/zoo "[Sha10]")
+        Annotation(:reference/doi "10.1007/978-3-642-11805-0_32")
         :isSubClassOf :existsR :PSPACE
     )
 )

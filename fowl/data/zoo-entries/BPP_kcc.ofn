@@ -41,7 +41,9 @@ ObjectPropertyAssertion(:extendsByBoundedProbability <https://ontoplex.org/BPP_k
 # "NP_k[power]cc is not contained in BPP_k[power]cc for k[bslash]le(1-[bslash]delta)[bslash]cdot[bslash]log n players, for any constant [bslash]delta>0 {{zcite|DP08}}."
 # The core fact is the non-containment. The condition on 'k' is added as a comment annotation.
 ObjectPropertyAssertion(
-    Annotation(:reference "DP08")
+    Annotation(:reference/zoo "[DP08]")
+    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-014/index.html")
+    Annotation(:reference/doi "10.48550/arXiv.0802.3860")
     Annotation(:comment "This is asserted to hold for k <= (1-delta)*log(n) players, for any constant delta > 0.")
     :isNotSubClassOf <https://ontoplex.org/NP_k^cc> <https://ontoplex.org/BPP_k^cc>
 )

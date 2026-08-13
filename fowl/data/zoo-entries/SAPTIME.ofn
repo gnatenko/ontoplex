@@ -10,7 +10,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :SAPTIME "SAPTIME: Stochasti
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :SAPTIME "The class of problems solvable by a polynomial-time Turing machine with three kinds of quantifiers: existential, universal, and randomized.\\n\\nDefined in [Pap83], where it was also observed that SAPTIME = PSPACE.")
     AnnotationAssertion(rdfs:label :SAPTIME "Stochastic Alternating Polynomial-Time")
     AnnotationAssertion(:comment :SAPTIME "The class of problems solvable by a polynomial-time Turing machine with three kinds of quantifiers: existential, universal, and randomized.")
-    AnnotationAssertion(:reference :SAPTIME "Pap83")
+    AnnotationAssertion(:reference/zoo :SAPTIME "[Pap83]")
+    AnnotationAssertion(:reference/doi :SAPTIME "10.1016/0022-0000(85)90045-5")
     
     Declaration(NamedIndividual(:PSPACE))
     Declaration(NamedIndividual(:Poly))
@@ -55,7 +56,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SAPTIME "The class of probl
     
     # Formalisation of the text: "[in Pap83] it was also observed that SAPTIME = PSPACE"
     ObjectPropertyAssertion(
-        Annotation(:reference "Pap83")
+        Annotation(:reference/zoo "[Pap83]")
+        Annotation(:reference/doi "10.1016/0022-0000(85)90045-5")
         :isEqualTo :SAPTIME :PSPACE
     )
 )

@@ -24,11 +24,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision
     
 
     AnnotationAssertion(:comment :AWPP "Almost WPP")
-    AnnotationAssertion(:reference :AWPP "[FFK94]")
-    ObjectPropertyAssertion(Annotation(:reference "[Fen02]") :isSubClassOf :AWPP :APP)
+    AnnotationAssertion(:reference/zoo :AWPP "[FFK94]")
+    AnnotationAssertion(:reference/doi :AWPP "10.1016/S0022-0000(05)80024-8")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Fen02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-036/") Annotation(:reference/doi "10.1007/s00224-002-1089-8") :isSubClassOf :AWPP :APP)
     ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
-    ObjectPropertyAssertion(Annotation(:reference "[FR98]") :isSubClassOf :BQP :AWPP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[FR98]") Annotation(:reference/arxiv "cs.CC/9811023") Annotation(:reference/doi "10.1006/jcss.1999.1651") :isSubClassOf :BQP :AWPP)
     ObjectPropertyAssertion(:isSubClassOf :LWPP :AWPP)
-    ObjectPropertyAssertion(Annotation(:reference "[BGM02]") :isSubClassOf :WAPP :AWPP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[BGM02]") Annotation(:reference/doi "10.1007/978-3-540-45138-9_19") :isSubClassOf :WAPP :AWPP)
     ObjectPropertyAssertion(:isSubClassOf :WPP :AWPP)
 )

@@ -18,9 +18,12 @@ Declaration(NamedIndividual(:BQP_rel_O_Aar02))
 #   Class Assertions
 ############################
 ClassAssertion(:Class :NISZK_h)
-AnnotationAssertion(:reference :NISZK_h "[BG03]")
+AnnotationAssertion(:reference/zoo :NISZK_h "[BG03]")
+AnnotationAssertion(:reference/doi :NISZK_h "10.1007/s00145-002-0113-0")
 AnnotationAssertion(rdfs:label :NISZK_h "NISZK With Limited Help")
 AnnotationAssertion(rdfs:comment :NISZK_h "The non-interactive analogue of SZK_h.")
+# "The non-interactive analogue of SZK_h." — encoded structurally via :isNonInteractiveVersionOf (SZK_h is declared in SZK_h.ofn).
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BG03]") Annotation(:reference/doi "10.1007/s00145-002-0113-0") :isNonInteractiveVersionOf :NISZK_h :SZK_h)
 ClassAssertion(:Class :NISZK)
 ClassAssertion(:Class :SZK)
 ClassAssertion(:Class :BQP)
@@ -35,20 +38,22 @@ ClassAssertion(:Class.Relative :BQP_rel_O_Aar02)
 #   Object Property Assertions
 ############################
 # NISZK_h contains NISZK and is contained in SZK. [BG03]
-ObjectPropertyAssertion(Annotation(:reference "[BG03]") :isSubClassOf :NISZK :NISZK_h)
-ObjectPropertyAssertion(Annotation(:reference "[BG03]") :isSubClassOf :NISZK_h :SZK)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BG03]") Annotation(:reference/doi "10.1007/s00145-002-0113-0") :isSubClassOf :NISZK :NISZK_h)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BG03]") Annotation(:reference/doi "10.1007/s00145-002-0113-0") :isSubClassOf :NISZK_h :SZK)
 # Graph Isomorphism is in NISZK_h. [BG03]
-ObjectPropertyAssertion(Annotation(:reference "[BG03]") :isMemberOf :GraphIsomorphism :NISZK_h)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BG03]") Annotation(:reference/doi "10.1007/s00145-002-0113-0") :isMemberOf :GraphIsomorphism :NISZK_h)
 # A problem complete for NISZK_h. [BG03]
-ObjectPropertyAssertion(Annotation(:reference "[BG03]") :isHardFor :AlmostEqualOrDisjointRanges :NISZK_h)
-ObjectPropertyAssertion(Annotation(:reference "[BG03]") :isMemberOf :AlmostEqualOrDisjointRanges :NISZK_h)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BG03]") Annotation(:reference/doi "10.1007/s00145-002-0113-0") :isHardFor :AlmostEqualOrDisjointRanges :NISZK_h)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BG03]") Annotation(:reference/doi "10.1007/s00145-002-0113-0") :isMemberOf :AlmostEqualOrDisjointRanges :NISZK_h)
 # An oracle relative to which NISZK_h is not in BQP. [Aar02]
 ObjectPropertyAssertion(:hasBase :NISZK_h_rel_O_Aar02 :NISZK_h)
 ObjectPropertyAssertion(:hasPower :NISZK_h_rel_O_Aar02 :O_Aar02)
 ObjectPropertyAssertion(:hasBase :BQP_rel_O_Aar02 :BQP)
 ObjectPropertyAssertion(:hasPower :BQP_rel_O_Aar02 :O_Aar02)
 ObjectPropertyAssertion(
-    Annotation(:reference "[Aar02]")
+    Annotation(:reference/zoo "[Aar02]")
+    Annotation(:reference/arxiv "quant-ph/0111102")
+    Annotation(:reference/doi "10.1145/509907.509999")
     Annotation(rdfs:comment "This separation is implied by the quantum lower bound for the set comparison problem in [Aar02].")
     :isNotSubClassOf :NISZK_h_rel_O_Aar02 :BQP_rel_O_Aar02
 )

@@ -64,29 +64,39 @@ ObjectPropertyAssertion(:isStrictSubClassOf :Ack :R)
 # Completeness results under primitive recursive reductions.
 # The reachability problem for Petri nets is complete for this class.
 ObjectPropertyAssertion(
-    Annotation(:reference "Ler22")
+    Annotation(:reference/zoo "[Ler22]")
+    Annotation(:reference/arxiv "2104.12695")
+    Annotation(:reference/doi "10.1109/focs52979.2021.00121")
     :isMemberOf :PetriNetReachability :Ack
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Ler22")
+    Annotation(:reference/zoo "[Ler22]")
+    Annotation(:reference/arxiv "2104.12695")
+    Annotation(:reference/doi "10.1109/focs52979.2021.00121")
     :isHardFor_wrtPrimRecReductions :PetriNetReachability :Ack
 )
 # The reachability problem for vector addition systems is complete for this class.
 ObjectPropertyAssertion(
-    Annotation(:reference "CO22")
+    Annotation(:reference/zoo "[CO22]")
+    Annotation(:reference/arxiv "2104.13866")
+    Annotation(:reference/doi "10.1109/focs52979.2021.00120")
     :isMemberOf :VectorAdditionSystemsReachability :Ack
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "CO22")
+    Annotation(:reference/zoo "[CO22]")
+    Annotation(:reference/arxiv "2104.13866")
+    Annotation(:reference/doi "10.1109/focs52979.2021.00120")
     :isHardFor_wrtPrimRecReductions :VectorAdditionSystemsReachability :Ack
 )
 # The problem of navigating robots through a maze of gadgets with spawner and destroyer nodes is complete for this class.
 ObjectPropertyAssertion(
-    Annotation(:reference "Ani+23")
+    Annotation(:reference/zoo "[Ani+23]")
+    Annotation(:reference/arxiv "2306.01193")
     :isMemberOf :RobotNavigationMaze :Ack
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Ani+23")
+    Annotation(:reference/zoo "[Ani+23]")
+    Annotation(:reference/arxiv "2306.01193")
     :isHardFor_wrtPrimRecReductions :RobotNavigationMaze :Ack
 )
 )

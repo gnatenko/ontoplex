@@ -19,10 +19,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModZkL "The class of decisi
     
     
 
-    ObjectPropertyAssertion(Annotation(:reference "[BDH+92]") :isModZVersionOf :ModZkL :NL)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") :isModZVersionOf :ModZkL :NL)
     ObjectPropertyAssertion(:isSubClassOf :ModZkL :ModkL)
     ObjectPropertyAssertion(:isSubClassOf :ModZkL :NL)
-    ObjectPropertyAssertion(Annotation(:reference "[BDH+92]") :isSubClassOf :LogFewNL :ModZkL)
-    ObjectPropertyAssertion( :isSubClassOf :LogFewNL :ModZkL)
-    ObjectPropertyAssertion(Annotation(rdfs:comment "This relation holds for any integer k > 1.") :isSubClassOf :LogFewNL :ModZkL)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") Annotation(rdfs:comment "This relation holds for any integer k > 1.") :isSubClassOf :LogFewNL :ModZkL)
 )

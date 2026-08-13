@@ -33,7 +33,10 @@ ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/BQP/m
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/BQP/mpoly> :BQP)
 # "Strictly contained in BQP/qlog [NY03]."
 ObjectPropertyAssertion(
-    Annotation(:reference "NY03")
+    Annotation(:reference/zoo "[NY03]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/")
+    Annotation(:reference/arxiv "quant-ph/0305100")
+    Annotation(:reference/doi "10.1016/j.ipl.2004.02.005")
     :isStrictSubClassOf <https://ontoplex.org/BQP/mlog> <https://ontoplex.org/BQP/qlog>
 )
 )

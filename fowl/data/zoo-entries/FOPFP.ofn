@@ -28,7 +28,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_pfp "FO(pfp) is the set 
     #   Axioms
     ############################
     ObjectPropertyAssertion(
-        Annotation(:reference "Imm98")
+        Annotation(:reference/zoo "[Imm98]")
+        Annotation(:reference/doi "10.1007/978-1-4612-0539-5")
         :isEqualTo :FO_pfp :PSPACE
     )
 )

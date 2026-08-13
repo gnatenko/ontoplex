@@ -21,5 +21,5 @@ Ontology(
     ClassAssertion(:Class :EEE)
 
     ObjectPropertyAssertion(:nTime :NEEE :EEE_exp)
-    ObjectPropertyAssertion(:extendsByNondeterminism :NEEE :EEE)
+    ObjectPropertyAssertion(Annotation(rdfs:comment "Inferred from naming (cf. NEEE vs EEE, like NE vs E and NEE vs EE); not stated in the text.") :extendsByNondeterminism :NEEE :EEE)
 )

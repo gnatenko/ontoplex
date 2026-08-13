@@ -22,13 +22,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSK "Yeah, I'm told that's 
     AnnotationAssertion(rdfs:label :SINK "Find a sink in a graph with indegree/outdegree at most 1")
     AnnotationAssertion(rdfs:comment :SINK "The problem of, given a directed graph of indegree and outdegree at most 1 and a given source, finding the corresponding sink. Although this is a function problem, it is represented with the type :Problem for compatibility with the ontology.")
     ObjectPropertyAssertion(
-        Annotation(:reference "[Pap90]")
+        Annotation(:reference/zoo "[Pap90]")
+        Annotation(:reference/doi "10.1109/FSCS.1990.89602")
         :isHardFor
         :SINK
         :PSK
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[Pap90]")
+        Annotation(:reference/zoo "[Pap90]")
+        Annotation(:reference/doi "10.1109/FSCS.1990.89602")
         :isMemberOf
         :SINK
         :PSK

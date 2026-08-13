@@ -35,7 +35,7 @@ ClassAssertion(:Class :P)
 ############################
 AnnotationAssertion(rdfs:label :BP.L "BP•L")
 AnnotationAssertion(rdfs:comment :BP.L "Bounded-Error Probabilistic L with Two Way Access to Randomness. Languages decided with two sided bounded error by a log space machine with a read only tape containing random bits. In contrast with BPL, the random bits can be read multiple times without storing them in working space.")
-AnnotationAssertion(rdfs:comment :BP.L "It is unknown if BP•L is contained in P [Nis93].")
+AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference/zoo "[Nis93]") Annotation(:reference/doi "10.1016/0304-3975(93)90258-U") rdfs:comment :BP.L "It is unknown if BP•L is contained in P [Nis93].")
 ############################
 #   Object Property Assertions
 ############################

@@ -19,5 +19,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPE "Has the same relation 
     Declaration(NamedIndividual(:EXP))
     ClassAssertion(:Class :EXP)
     ObjectPropertyAssertion(:extendsByBoundedProbability :BPE :E)
+    # EE = BPE if and only if EXP = BPP [IKW01].
+    Declaration(NamedIndividual(:_fact_bpe_ee_exp_bpp_iff))
+    ClassAssertion(:AbstractEntity :_fact_bpe_ee_exp_bpp_iff)
+    AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_bpe_ee_exp_bpp_iff "EE = BPE if and only if EXP = BPP.")
+    AnnotationAssertion(:reference/zoo :_fact_bpe_ee_exp_bpp_iff "[IKW01]")
+    AnnotationAssertion(:reference/doi :_fact_bpe_ee_exp_bpp_iff "10.1016/S0022-0000(02)00024-7")
     
 )

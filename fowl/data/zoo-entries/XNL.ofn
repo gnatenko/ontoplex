@@ -25,7 +25,7 @@ AnnotationAssertion(rdfs:comment :XNL "Analogous to XP, as NL is to P.")
 Declaration(NamedIndividual(:XL))
 ClassAssertion(:Class :XL)
 AnnotationAssertion(rdfs:label :XL "XL")
-AnnotationAssertion(rdfs:comment :XL "The deterministic version of XNL, Fixed-Parameter Deterministic Logspace.")
+AnnotationAssertion(rdfs:comment :XL "The deterministic version of XNL (inferred gloss: Fixed-Parameter Deterministic Logspace).")
 # Problem: p-MNFA-ACCEPTANCE
 Declaration(NamedIndividual(:p-MNFA-ACCEPTANCE))
 ClassAssertion(:Problem :p-MNFA-ACCEPTANCE)
@@ -35,7 +35,7 @@ AnnotationAssertion(rdfs:comment :p-MNFA-ACCEPTANCE "Given a finite two-way nond
 Declaration(NamedIndividual(:FkLog))
 ClassAssertion(:Bound :FkLog)
 AnnotationAssertion(rdfs:label :FkLog "f(k)log(n)")
-AnnotationAssertion(rdfs:comment :FkLog "The class of functions f(k) * log(n), for some computable function f, used to define parameterized logspace classes.")
+AnnotationAssertion(rdfs:comment :FkLog "The class of functions f(k) * log(n), for some function f (the text says 'some function f'; 'computable' is an inferred gloss), used to define parameterized logspace classes.")
 ############################
 #   Object Property Assertions
 ############################

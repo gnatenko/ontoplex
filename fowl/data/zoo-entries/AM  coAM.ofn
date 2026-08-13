@@ -38,7 +38,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_intersect_coAM "The clas
     ObjectPropertyAssertion(
         Annotation(:hypothesis "true")
         Annotation(rdfs:comment "This equality holds under the hypothesis that EXP is not contained in AM.")
-        Annotation(:reference "[GST03]")
+        Annotation(:reference/zoo "[GST03]")
+        Annotation(:reference/doi "10.1007/s00037-003-0178-7")
         
         :isEqualTo :AM_intersect_coAM :NP_intersect_coNP
     )
@@ -58,7 +59,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_intersect_coAM "The clas
     ObjectPropertyAssertion(:hasPower :PP_rel_Ver95 :_oracle_Ver95)
     AnnotationAssertion(rdfs:comment :PP_rel_Ver95 "The class PP relativized to the oracle posited to exist by [Ver95].")
     ObjectPropertyAssertion(
-        Annotation(:reference "[Ver95]")
+        Annotation(:reference/zoo "[Ver95]")
+        Annotation(:reference/doi "10.1070/IM1995v059n06ABEH000050")
         :isNotSubClassOf :AM_intersect_coAM_rel_Ver95 :PP_rel_Ver95
     )
 )

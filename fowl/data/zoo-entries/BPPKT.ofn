@@ -20,7 +20,9 @@ AnnotationAssertion(rdfs:label :BPP_KT "BPP[power]KT")
 AnnotationAssertion(rdfs:comment :BPP_KT "BPP with an oracle that, given a string x, returns the minimum over all programs P that output x_i on input i, of the length of P plus the maximum time taken by P on any input.")
 AnnotationAssertion(rdfs:comment :BPP_KT "See also: P[power]K.")
 ClassAssertion(
-    Annotation(:reference "ABK+02")
+    Annotation(:reference/zoo "[ABK+02]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-028/")
+    Annotation(:reference/doi "10.1109/sfcs.2002.1181992")
     Annotation(:comment "A similar class was defined in [ABK+02].")
     
     :Class.Relative :BPP_KT
@@ -30,13 +32,24 @@ ObjectPropertyAssertion(:hasBase :BPP_KT :BPP)
 ObjectPropertyAssertion(:hasPower :BPP_KT :KT)
 # Problems in BPP[power]KT
 ObjectPropertyAssertion(
-    Annotation(:reference "ABK+02")
+    Annotation(:reference/zoo "[ABK+02]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-028/")
+    Annotation(:reference/doi "10.1109/sfcs.2002.1181992")
     :isMemberOf :FACTORING :BPP_KT
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "ABK+02")
+    Annotation(:reference/zoo "[ABK+02]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-028/")
+    Annotation(:reference/doi "10.1109/sfcs.2002.1181992")
     :isMemberOf :DLOG :BPP_KT
 )
+# In BPP[power]KT one can factor, compute discrete logarithms, and more generally invert any one-way function on a non-negligible fraction of inputs [ABK+02].
+Declaration(NamedIndividual(:_fact_bppkt_inverts_owf))
+ClassAssertion(:AbstractEntity :_fact_bppkt_inverts_owf)
+AnnotationAssertion(rdfs:comment :_fact_bppkt_inverts_owf "In BPP^KT one can factor, compute discrete logarithms, and more generally invert any one-way function on a non-negligible fraction of inputs.")
+AnnotationAssertion(:reference/zoo :_fact_bppkt_inverts_owf "[ABK+02]")
+AnnotationAssertion(:reference/eccc :_fact_bppkt_inverts_owf "http://eccc.uni-trier.de/eccc-reports/2002/TR02-028/")
+AnnotationAssertion(:reference/doi :_fact_bppkt_inverts_owf "10.1109/sfcs.2002.1181992")
 ############################
 #   Base Class and Oracle
 ############################

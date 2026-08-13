@@ -23,9 +23,12 @@ ClassAssertion(:Class :QCMA)
 AnnotationAssertion(rdfs:label :QCMA "Quantum Classical MA")
 AnnotationAssertion(:comment :QCMA "The class of decision problems for which a 'yes' answer can be verified by a quantum computer with access to a classical proof.")
 AnnotationAssertion(:comment :QCMA "Also known as the subclass of QMA with classical witnesses.")
-AnnotationAssertion(:reference :QCMA "AN02")
+AnnotationAssertion(:reference/zoo :QCMA "[AN02]")
+AnnotationAssertion(:reference/arxiv :QCMA "quant-ph/0210077")
 AnnotationAssertion(
-    Annotation(:reference "Wat09")
+    Annotation(:reference/zoo "[Wat09]")
+    Annotation(:reference/arxiv "0804.3401")
+    Annotation(:reference/doi "10.1007/978-0-387-30440-3_428")
     :alternativeName :QCMA "MQA"
 )
 ClassAssertion(:Class :QMA)
@@ -44,30 +47,32 @@ ObjectPropertyAssertion(:isSubClassOf :MA :QCMA)
 ObjectPropertyAssertion(:isSubClassOf :QCMA :QMA)
 # GROUND STATE CONNECTIVITY is QCMA-complete [GS15]
 ObjectPropertyAssertion(
-    Annotation(:reference "GS15")
+    Annotation(:reference/zoo "[GS15]")
+    Annotation(:reference/doi "10.1007/978-3-662-47672-7_50")
     :isMemberOf :GROUND_STATE_CONNECTIVITY :QCMA
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "GS15")
+    Annotation(:reference/zoo "[GS15]")
+    Annotation(:reference/doi "10.1007/978-3-662-47672-7_50")
     :isHardFor :GROUND_STATE_CONNECTIVITY :QCMA
 )
 # ...testing non-membership in H has polynomial QCMA query complexity [AK06]
 ObjectPropertyAssertion(
-    Annotation(:reference "AK06")
+    Annotation(:reference/zoo "[AK06]")
+    Annotation(:reference/arxiv "quant-ph/0604056")
     Annotation(:comment "The text states the problem has 'polynomial QCMA query complexity', which is formalized as membership in the class QCMA.")
     :isMemberOf :NonMembershipInH :QCMA
 )
 ############################
 #   Other Axioms
 ############################
-# Oracle separations between QCMA and QMA
-DifferentIndividuals(
-    Annotation(:reference "AK06")
-    Annotation(:comment "A 'quantum oracle separation' between QCMA and QMA exists. This is formalized as the existence of an oracle O such that QCMA[power]O and QMA[power]O are not equal. The TPTP formula uses a function f_rel(Class, Oracle) to represent relativization.")
-    
-    Annotation(:hypothesis "true")
-    Annotation(:comment "No classical oracle separation between QCMA and QMA is currently known. This is formalized as the hypothesis that they are equal relative to all classical oracles. The TPTP formula uses an uninterpreted predicate p_isClassical(O) to denote that an oracle is classical.")
-    
-    :QCMA :QMA
-)
+#   Oracle separations between QCMA and QMA
+############################
+# Reified: the quantum-oracle separation [AK06] is a proven fact about relativized classes; whether a
+# classical-oracle (hence absolute) separation exists is open. A bare DifferentIndividuals would have
+# over-asserted unconditional inequality, so the fact is carried by this AbstractEntity instead.
+Declaration(NamedIndividual(:_oracle_separation_QCMA_QMA))
+ClassAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") :AbstractEntity :_oracle_separation_QCMA_QMA)
+AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") rdfs:comment :_oracle_separation_QCMA_QMA "[AK06] give a 'quantum oracle separation' between QCMA and QMA: there exists an oracle O relative to which QCMA and QMA are not equal (precise content in the fowl:tptp_annotation quantum_oracle_separation_QCMA_QMA).")
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_oracle_separation_QCMA_QMA "No classical oracle separation between QCMA and QMA is currently known; it is open whether they are equal relative to all classical oracles (formalized in the fowl:tptp_annotation conjecture_no_classical_oracle_separation).")
 )

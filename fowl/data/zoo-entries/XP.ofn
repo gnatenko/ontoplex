@@ -12,6 +12,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :XP "The class of decision p
     #   Class Assertions
     ############################
     ClassAssertion(:Class :XP)
+    AnnotationAssertion(:reference/zoo :XP "[DF99]")
+    AnnotationAssertion(:reference/doi :XP "10.1007/978-1-4612-0515-9")
     ClassAssertion(:Class :XP_uniform)
     ClassAssertion(:Class :FPT)
     ############################

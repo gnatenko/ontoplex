@@ -43,19 +43,24 @@ ClassAssertion(:Problem :PRIMES)
 ############################
 # --- Properties of RP ---
 # Definition of RP
-ObjectPropertyAssertion(Annotation(:reference "Gil77") Annotation(:comment "Defined implicitly in [Gil77] as VPP, which is equivalent to RP.") :rTime :RP :Poly)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Gil77]") Annotation(:reference/doi "10.1137/0206049") Annotation(:comment "Defined implicitly in [Gil77] as VPP, which is equivalent to RP.") :rTime :RP :Poly)
 ObjectPropertyAssertion(:extendsByRandomness :RP :P)
 # Relation to other classes
 ObjectPropertyAssertion(:isSubClassOf :RP :BPP)
 ObjectPropertyAssertion(:isSubClassOf :RP :NP)
 # General reference for problems in RP
-AnnotationAssertion(Annotation(:comment "For other problems in RP") :reference :RP "MR95")
+AnnotationAssertion(Annotation(:comment "For other problems in RP") :reference/zoo :RP "[MR95]")
+AnnotationAssertion(:reference/doi :RP "10.1017/cbo9780511814075")
+# Resource-bounded measure statement [IM03]: RP has the same p-measure as the event ZPP = E/EXP.
+AnnotationAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") rdfs:comment :RP "Has the same p-measure as the event {ZPP = E/EXP} [IM03].")
+AnnotationAssertion(:reference/zoo :RP "[IM03]")
+AnnotationAssertion(:reference/doi :RP "10.1016/j.ic.2009.02.002")
 # --- Properties of other entities related to RP ---
 # coRP is the class of complements for RP
 ObjectPropertyAssertion(:isClassOfComplementsFor :coRP :RP)
 # VPP is equivalent to RP
-ObjectPropertyAssertion(Annotation(:reference "Gil77") Annotation(:comment "VPP is equivalent to RP by running the recognizer as many times as necessary to reach probability 1/2.") :isEqualTo :VPP :RP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Gil77]") Annotation(:reference/doi "10.1137/0206049") Annotation(:comment "VPP is equivalent to RP by running the recognizer as many times as necessary to reach probability 1/2.") :isEqualTo :VPP :RP)
 # The primality testing problem
-ObjectPropertyAssertion(Annotation(:reference "AH87") :isMemberOf :PRIMES :RP)
-ObjectPropertyAssertion(Annotation(:reference "AKS02") :isMemberOf :PRIMES :P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AH87]") Annotation(:reference/doi "10.1145/28395.28445") :isMemberOf :PRIMES :RP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AKS02]") Annotation(:reference/doi "10.4007/annals.2004.160.781") :isMemberOf :PRIMES :P)
 )

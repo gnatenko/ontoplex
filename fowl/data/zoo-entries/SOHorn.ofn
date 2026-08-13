@@ -14,7 +14,8 @@ AnnotationAssertion(rdfs:comment :SO_Horn "SO(horn) is the set of boolean querie
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
 ObjectPropertyAssertion(
-    Annotation(:reference "Grä92")
+    Annotation(:reference/zoo "[Grä92]")
+    Annotation(:reference/doi "10.1016/0304-3975(92)90149-a")
     :isEqualTo :SO_Horn :P
 )
 )

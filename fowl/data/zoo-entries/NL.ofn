@@ -49,29 +49,35 @@ ObjectPropertyAssertion(:extendsByNondeterminism :NL :L)
 ObjectPropertyAssertion(:nSpace :NL :Log)
 # In a breakthrough result, was shown to equal coNL [Imm88] [Sze87].
 ObjectPropertyAssertion(
-    Annotation(:reference "Imm88")
-    Annotation(:reference "Sze87")
+    Annotation(:reference/zoo "[Imm88]")
+    Annotation(:reference/doi "10.1137/0217058")
+    Annotation(:reference/zoo "[Sze87]")
+    Annotation(:reference/doi "10.1007/978-1-4612-1844-9_18")
     :isEqualTo :NL :coNL
 )
 # coNL is the class of complements for NL
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNL :NL)
 # Is contained in LOGCFL [Sud78]
 ObjectPropertyAssertion(
-    Annotation(:reference "Sud78")
+    Annotation(:reference/zoo "[Sud78]")
+    Annotation(:reference/doi "10.1145/322077.322083")
     :isSubClassOf :NL :LOGCFL
 )
 # as well as NC[power]2.
 ObjectPropertyAssertion(:isSubClassOf :NL <https://ontoplex.org/NC^2>)
 # Is contained in UL/poly [RA00].
 ObjectPropertyAssertion(
-    Annotation(:reference "RA00")
+    Annotation(:reference/zoo "[RA00]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1997/TR97-014/")
+    Annotation(:reference/doi "10.1137/S0097539798339041")
     :isSubClassOf :NL <https://ontoplex.org/UL/poly>
 )
 # The /poly suffix implies extension by polynomial advice
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/UL/poly> :UL)
 # Deciding whether a bipartite graph has a perfect matching is hard for NL [KUW86].
 ObjectPropertyAssertion(
-    Annotation(:reference "KUW86")
+    Annotation(:reference/zoo "[KUW86]")
+    Annotation(:reference/doi "10.1007/bf02579407")
     Annotation(rdfs:comment "The reduction type is not specified in the source text; log-space reduction is assumed as it is the standard for NL-hardness.")
     :isHardFor_wrtLogSpaceReductions :BIPARTITE_PERFECT_MATCHING :NL
 )

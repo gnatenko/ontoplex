@@ -27,32 +27,38 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FIXP "The class of fixed po
     ############################
     AnnotationAssertion(rdfs:label :FIXP "FIXP")
     AnnotationAssertion(rdfs:comment :FIXP "The class of fixed point problems. In the framework of fixed point problems, an instance I is associated with a (continuous) function F_I, and a solution of I is a fixed point of F_I. Properties of FIXP problems: the function F_I is represented by an algebraic circuit over {+, -, *, /, max, min} with rational constants, and there is a polynomial time algorithm that computes the circuit from I. Every FIXP problem has Partial Computation, Decision, (Strong) Approximation, and Existence counterparts; these can all be solved in PSPACE.")
-    AnnotationAssertion(:reference :FIXP "[EY07]")
+    AnnotationAssertion(:reference/zoo :FIXP "[EY07]")
+    AnnotationAssertion(:reference/doi :FIXP "10.1137/080720826")
     AnnotationAssertion(rdfs:label :NASH_3_PLAYERS "Nash equilibrium for 3+ players")
     AnnotationAssertion(rdfs:comment :NASH_3_PLAYERS "The Nash equilibrium problem for 3 or more players.")
     AnnotationAssertion(rdfs:label :Linear-FIXP "Linear-FIXP")
     ############################
     # Facts
     ############################
-    # Every FIXP problem ... can be solved in PSPACE.
-    # This implies FIXP is a subclass of PSPACE.
+    # Every FIXP problem has Partial Computation, Decision, (Strong) Approximation, and Existence counterparts; these can all be solved in PSPACE.
+    # The text speaks of the counterparts being PSPACE-solvable; FIXP ⊆ PSPACE is an inference drawn from that statement (the counterparts themselves are not modeled).
     ObjectPropertyAssertion(
-        Annotation(:reference "[EY07]")
+        Annotation(:reference/zoo "[EY07]")
+        Annotation(:reference/doi "10.1137/080720826")
+        Annotation(rdfs:comment "Inferred from the text's claim that the Partial Computation/Decision/(Strong) Approximation/Existence counterparts of every FIXP problem can be solved in PSPACE; the counterparts themselves are not modeled here.")
         :isSubClassOf :FIXP :PSPACE
     )
     # The Nash equilibrium problem for 3 or more players is FIXP-complete.
     # This means it is in FIXP and is FIXP-hard.
     ObjectPropertyAssertion(
-        Annotation(:reference "[EY07]")
+        Annotation(:reference/zoo "[EY07]")
+        Annotation(:reference/doi "10.1137/080720826")
         :isMemberOf :NASH_3_PLAYERS :FIXP
     )
     ObjectPropertyAssertion(
-        Annotation(:reference "[EY07]")
+        Annotation(:reference/zoo "[EY07]")
+        Annotation(:reference/doi "10.1137/080720826")
         :isHardFor :NASH_3_PLAYERS :FIXP
     )
     # Linear-FIXP = PPAD.
     ObjectPropertyAssertion(
-        Annotation(:reference "[EY07]")
+        Annotation(:reference/zoo "[EY07]")
+        Annotation(:reference/doi "10.1137/080720826")
         :isEqualTo :Linear-FIXP :PPAD
     )
 )

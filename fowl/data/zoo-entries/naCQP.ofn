@@ -10,7 +10,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :naCQP "Defined in the confe
     ClassAssertion(:Class :naCQP)
     AnnotationAssertion(rdfs:comment :naCQP "non-adaptive Collapse-free Quantum Polynomial time")
     AnnotationAssertion(rdfs:comment :naCQP "Defined in the conference version of [ABFL14].")
-    AnnotationAssertion(:reference :naCQP "[ABFL14]")
+    AnnotationAssertion(:reference/zoo :naCQP "[ABFL14]")
     ClassAssertion(:Class :PDQP)
     ObjectPropertyAssertion(:isEqualTo :naCQP :PDQP)
 )

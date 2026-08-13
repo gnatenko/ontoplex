@@ -58,12 +58,14 @@ ObjectPropertyAssertion(:extendsByUnboundedProbability :PrSPACE_f :DSPACE_f)
 ObjectPropertyAssertion(:extendsByUnboundedProbability :PP :P)
 # "Contained in DSPACE(f(n)[power]2) [BCP83]."
 ObjectPropertyAssertion(
-    Annotation(:reference "BCP83")
+    Annotation(:reference/zoo "[BCP83]")
+    Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6")
     :isSubClassOf :PrSPACE_f :DSPACE_f_squared
 )
 # "Equals Pr_HSPACE(f(n)) [Jun85]."
 ObjectPropertyAssertion(
-    Annotation(:reference "Jun85")
+    Annotation(:reference/zoo "[Jun85]")
+    Annotation(:reference/doi "10.1007/BFb0015756")
     :isEqualTo :PrSPACE_f :Pr_HSPACE_f
 )
 )

@@ -26,8 +26,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLOG "Same as NL -- but if 
     ClassAssertion(
         Annotation(rdfs:label "NL With Nondeterministic Oracle Tape")
         Annotation(rdfs:comment "The definition of NLOG: Same as NL, but with a different oracle access mechanism (nondeterministic queries on a polynomial-size, one-way oracle tape, whereas NL's oracle queries must be deterministic). See referenced papers for details.")
-        Annotation(:reference "LL76")
-        Annotation(:reference "HCK+88")
+        Annotation(:reference/zoo "[LL76]")
+        Annotation(:reference/doi "10.1007/BF01683260")
+        Annotation(:reference/zoo "[HCK+88]")
+        Annotation(:reference/doi "10.1142/9789812794499_0031")
         :Class
         :NLOG
     )

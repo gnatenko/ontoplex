@@ -49,14 +49,16 @@ ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
 ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/OMA_/_1> :OMA)
 # BPP is contained in OMA [GM15].
 ObjectPropertyAssertion(
-    Annotation(:reference "[GM15]")
+    Annotation(:reference/zoo "[GM15]")
+    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/")
+    Annotation(:reference/doi "10.1145/2799645")
     :isSubClassOf :BPP :OMA
 )
 # NP is contained in OMA iff NP is in P/poly [FSW09].
 # EXP is contained in P/poly iff EXP = OMA [FSW09].
 # Implicit in [San07] that OMA/1 does not have circuits of size n[power]k for any k>0.
 ObjectPropertyAssertion(
-    Annotation(:reference "[San07]")
+    Annotation(:reference/zoo "[San07]")
     Annotation(rdfs:comment "This is implicit in the reference. The statement that OMA/1 does not have circuits of size n[power]k for any k > 0 is equivalent to OMA/1 not being a subclass of P/poly.")
     :isNotSubClassOf <https://ontoplex.org/OMA_/_1> :P_poly
 )

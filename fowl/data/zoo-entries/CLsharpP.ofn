@@ -22,7 +22,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CL#P> 
     #   Object Property Assertions
     ############################
     ObjectPropertyAssertion(
-        Annotation(:reference "[HHK+05]")
+        Annotation(:reference/zoo "[HHK+05]")
+        Annotation(:reference/doi "10.1007/3-540-48224-5_84")
         :isSubClassOf <https://ontoplex.org/CL#P> <https://ontoplex.org/#P>
     )
 )

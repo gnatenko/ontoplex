@@ -48,7 +48,8 @@ AnnotationAssertion(rdfs:label :L "L")
 Declaration(NamedIndividual(:P_poly))
 ClassAssertion(:Class :P_poly)
 AnnotationAssertion(rdfs:label :P_poly "P/poly")
-ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+# Background scaffolding (not stated in this entry's text): P/poly is P with polynomial advice.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of P/poly as P extended by polynomial advice; the text only uses P/poly in conditional statements.") :extendsByAdvice_polynomial :P_poly :P)
 # Individual: :MA
 Declaration(NamedIndividual(:MA))
 ClassAssertion(:Class :MA)
@@ -73,7 +74,8 @@ AnnotationAssertion(rdfs:label :MA_POLYLOG "MA_POLYLOG")
 Declaration(NamedIndividual(:NP_poly))
 ClassAssertion(:Class :NP_poly)
 AnnotationAssertion(rdfs:label :NP_poly "NP/poly")
-ObjectPropertyAssertion(:extendsByAdvice_polynomial :NP_poly :NP)
+# Background scaffolding (not stated in this entry's text): NP/poly is NP with polynomial advice.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of NP/poly as NP extended by polynomial advice; the text only uses NP/poly in the [SU05] conditional.") :extendsByAdvice_polynomial :NP_poly :NP)
 # Individual: :P_parallel_NP_poly (P^||NP/poly)
 Declaration(NamedIndividual(:P_parallel_NP_poly))
 ClassAssertion(:Class.Relative :P_parallel_NP_poly)
@@ -89,35 +91,44 @@ ObjectPropertyAssertion(:isEqualTo :EXP :P_E)
 # If EXP is in P/poly then EXP = MA [BFL91].
 # Problems complete for EXP under many-one reductions have measure 0 in EXP [May94], [JL95].
 AnnotationAssertion(
-    Annotation(:reference "[May94]")
-    Annotation(:reference "[JL95]")
+    Annotation(:reference/zoo "[May94]")
+    Annotation(:reference/doi "10.1016/0304-3975(94)00023-C")
+    Annotation(:reference/zoo "[JL95]")
+    Annotation(:reference/doi "10.1137/S0097539792238133")
     rdfs:comment :EXP 
     "Problems complete for EXP under many-one reductions have measure 0 in EXP."
 )
 # There exist oracles relative to which EXP = NP = ZPP [Hel84a], [Hel84b], [Kur85], [Hel86].
 AnnotationAssertion(
-    Annotation(:reference "[Hel84a]")
-    Annotation(:reference "[Hel84b]")
-    Annotation(:reference "[Kur85]")
-    Annotation(:reference "[Hel86]")
+    Annotation(:reference/zoo "[Hel84a]")
+    Annotation(:reference/doi "10.1007/bf01744434")
+    Annotation(:reference/zoo "[Hel84b]")
+    Annotation(:reference/doi "10.1137/0213045")
+    Annotation(:reference/zoo "[Kur85]")
+    Annotation(:reference/doi "10.1016/s0019-9958(86)80012-2")
+    Annotation(:reference/zoo "[Hel86]")
+    Annotation(:reference/doi "10.1016/s0019-9958(86)80012-2")
     rdfs:comment :EXP 
     "There exist oracles relative to which EXP = NP = ZPP."
 )
 # EXP = NEXP but still P does not equal NP [Dek76].
 AnnotationAssertion(
-    Annotation(:reference "[Dek76]")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     rdfs:comment :EXP 
     "There exist oracles relative to which EXP = NEXP but still P does not equal NP."
 )
 # EXP does not equal PSPACE [Dek76].
 AnnotationAssertion(
-    Annotation(:reference "[Dek76]")
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
     rdfs:comment :EXP 
     "There exist oracles relative to which EXP does not equal PSPACE."
 )
 # [BT04] result: A-S is Turing-complete for EXP.
 AnnotationAssertion(
-    Annotation(:reference "[BT04]")
+    Annotation(:reference/zoo "[BT04]")
+    Annotation(:reference/doi "10.1109/ccc.2004.1313820")
     rdfs:comment :EXP 
     "Let A be many-one complete for EXP, and let S be any set in P of subexponential density. Then A-S is Turing-complete for EXP."
 )

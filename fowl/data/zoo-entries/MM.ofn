@@ -17,7 +17,7 @@ AnnotationAssertion(rdfs:comment :MM "The set of problems equivalent to matrix m
 Declaration(NamedIndividual(:MatrixMultiplication))
 ClassAssertion(:Problem :MatrixMultiplication)
 AnnotationAssertion(
-    Annotation(:reference "[CW90]")
+    Annotation(:reference/zoo "[CW90]")
     rdfs:comment :MatrixMultiplication "The best known algorithm for multiplying two n x n matrices is the Coppersmith-Winograd algorithm, which has a time complexity of O(n[power]2.376)."
 )
 # A problem is in MM if it is equivalent to MatrixMultiplication.

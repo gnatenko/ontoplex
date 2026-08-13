@@ -37,12 +37,14 @@ ObjectPropertyAssertion(:isStoicVersionOf :SPL :PL)
 ObjectPropertyAssertion(:isStoicVersionOf :SPP :PP)
 ObjectPropertyAssertion(
     Annotation(:hypothesis "This membership holds under a pseudorandom assumption.")
-    Annotation(:reference "[ARZ99]")
+    Annotation(:reference/zoo "[ARZ99]")
+    Annotation(:reference/doi "10.1006/jcss.1999.1646")
     :isMemberOf :MaxMatching :SPL
 )
 ObjectPropertyAssertion(
     Annotation(:hypothesis "This membership holds under a pseudorandom assumption.")
-    Annotation(:reference "[ARZ99]")
+    Annotation(:reference/zoo "[ARZ99]")
+    Annotation(:reference/doi "10.1006/jcss.1999.1646")
     :isMemberOf :PerfectMatching :SPL
 )
 ObjectPropertyAssertion(:isSubClassOf :UL :SPL)

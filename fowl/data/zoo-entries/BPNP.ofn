@@ -20,6 +20,7 @@ Ontology(
   Declaration(NamedIndividual(:NP))
   ClassAssertion(:Class :NP)
 
+  # Derived from the class name/head 'BP•NP: Probabilistic NP' (BP operator applied to NP), not from the text body (which only says 'Equals AM.').
   ObjectPropertyAssertion(:extendsByBoundedProbability :bpdotnp :NP)
   ObjectPropertyAssertion(:isEqualTo :bpdotnp :AM)
 )

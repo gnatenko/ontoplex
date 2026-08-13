@@ -3,14 +3,14 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
-ObjectPropertyAssertion(Annotation(rdfs:comment "The name of the class is 'Alternating W[t]'. The relation to W[t] is analogous to the relation of PSPACE to NP.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") Annotation(rdfs:comment "The name of the class is 'Alternating W[t]'. The relation to W[t] is analogous to the relation of PSPACE to NP.")
     :isAlternatingVersionOf <https://ontoplex.org/AW[t]> <https://ontoplex.org/W[t]>
 )
-ObjectPropertyAssertion(Annotation(rdfs:comment "This follows from the analogy that AW[t] has the same relation to W[t] as PSPACE does to NP, where NP is a subclass of PSPACE.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") Annotation(rdfs:comment "This follows from the analogy that AW[t] has the same relation to W[t] as PSPACE does to NP, where NP is a subclass of PSPACE.")
     :isSubClassOf <https://ontoplex.org/W[t]> <https://ontoplex.org/AW[t]>
 )
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AW[t]> <https://ontoplex.org/AW*>)
-ObjectPropertyAssertion(Annotation(:reference "[DFT98]")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DFT98]")
     Annotation(rdfs:comment "The equality holds for all values of t, meaning the AW[t] hierarchy collapses.")
     
     :isEqualTo <https://ontoplex.org/AW[t]> <https://ontoplex.org/AW*>
@@ -18,4 +18,5 @@ ObjectPropertyAssertion(Annotation(:reference "[DFT98]")
 
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AW[t]> "AW[t]: Alternating W[t]")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW[t]> "Has the same relation to W[t] as PSPACE does to NP.\\n\\nSame as AW[SAT], except that the formula F can have depth at most t.\\n\\nDefined in [DF99].\\n\\nContained in AW[*].\\n\\n[DFT98] show that for all t, AW[t] = AW[*].")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AW[t]> "Same as AW[SAT], except that the formula F can have depth at most t.")
 )

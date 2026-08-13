@@ -22,7 +22,8 @@ Declaration(NamedIndividual(<https://ontoplex.org/_MP^#P_oracle>))
 ############################
 #   Annotations
 ############################
-AnnotationAssertion(:reference :MP "GKR+95")
+AnnotationAssertion(:reference/zoo :MP "[GKR+95]")
+AnnotationAssertion(:reference/doi :MP "10.1006/jcss.1995.1036")
 ############################
 #   Class Assertions
 ############################
@@ -47,5 +48,5 @@ ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_MP^ModP_oracle> :MP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_MP^ModP_oracle> :ModP_oracle)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_MP^#P_oracle> :MP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_MP^#P_oracle> <https://ontoplex.org/#P_oracle>)
-ObjectPropertyAssertion(Annotation(:reference "KT96") :isEqualTo <https://ontoplex.org/_MP^ModP_oracle> <https://ontoplex.org/_MP^#P_oracle>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KT96]") Annotation(:reference/doi "10.1007/s002240000004") :isEqualTo <https://ontoplex.org/_MP^ModP_oracle> <https://ontoplex.org/_MP^#P_oracle>)
 )

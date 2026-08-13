@@ -20,8 +20,8 @@ ClassAssertion(:Class :UCC)
 #   Object Properties
 ############################
 ObjectPropertyAssertion(:isClassOfComplementsFor :coUCC :UCC)
-ObjectPropertyAssertion(Annotation(:reference "Tor00") :isHardFor_wrtLogSpaceReductions :NontrivialAutomorphism_ColoredGraph :coUCC)
-ObjectPropertyAssertion(Annotation(:reference "Tor00") :isMemberOf :NontrivialAutomorphism_ColoredGraph :coUCC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Tor00]") Annotation(:reference/doi "10.1109/SFCS.2000.892080") :isHardFor_wrtLogSpaceReductions :NontrivialAutomorphism_ColoredGraph :coUCC)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Tor00]") Annotation(:reference/doi "10.1109/SFCS.2000.892080") :isMemberOf :NontrivialAutomorphism_ColoredGraph :coUCC)
 ############################
 #   Annotations
 ############################

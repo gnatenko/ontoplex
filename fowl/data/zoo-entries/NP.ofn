@@ -103,29 +103,31 @@ AnnotationAssertion(:comment :NP "An equivalent definition is that NP is the cla
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 # NP-Completeness
 AnnotationAssertion(
-    Annotation(:reference "[Kar72]")
-    Annotation(:reference "[Lev73]")
+    Annotation(:reference/zoo "[Kar72]")
+    Annotation(:reference/doi "10.1007/978-1-4684-2001-2_9")
+    Annotation(:reference/zoo "[Lev73]")
+    Annotation(:reference/doi "10.1109/MAHC.1984.10036")
     :comment :NPC "Many natural problems are NP-complete."
 )
 AnnotationAssertion(:comment :NPC "The class of NP-complete problems.")
 # SAT and other NP-complete problems
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
-ObjectPropertyAssertion(Annotation(:reference "[Coo71]") :isHardFor_wrtPolyTimeReductions :SAT :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo71]") Annotation(:reference/doi "10.1145/800157.805047") :isHardFor_wrtPolyTimeReductions :SAT :NP)
 ObjectPropertyAssertion(:isMemberOf :3-Colorability :NP)
-ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :3-Colorability :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GJ79]") Annotation(:reference/doi "10.1090/s0273-0979-1980-14848-x") :isHardFor_wrtPolyTimeReductions :3-Colorability :NP)
 ObjectPropertyAssertion(:isMemberOf :Hamiltonian-Cycle :NP)
-ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :Hamiltonian-Cycle :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GJ79]") Annotation(:reference/doi "10.1090/s0273-0979-1980-14848-x") :isHardFor_wrtPolyTimeReductions :Hamiltonian-Cycle :NP)
 ObjectPropertyAssertion(:isMemberOf :Traveling-Salesperson :NP)
-ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :Traveling-Salesperson :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GJ79]") Annotation(:reference/doi "10.1090/s0273-0979-1980-14848-x") :isHardFor_wrtPolyTimeReductions :Traveling-Salesperson :NP)
 ObjectPropertyAssertion(:isMemberOf :Maximum-Clique :NP)
-ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :Maximum-Clique :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GJ79]") Annotation(:reference/doi "10.1090/s0273-0979-1980-14848-x") :isHardFor_wrtPolyTimeReductions :Maximum-Clique :NP)
 ObjectPropertyAssertion(:isMemberOf :Subset-Sum :NP)
-ObjectPropertyAssertion(Annotation(:reference "[GJ79]") :isHardFor_wrtPolyTimeReductions :Subset-Sum :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GJ79]") Annotation(:reference/doi "10.1090/s0273-0979-1980-14848-x") :isHardFor_wrtPolyTimeReductions :Subset-Sum :NP)
 # P vs NP
 ObjectPropertyAssertion(:isSubClassOf :P :NP)
 ObjectPropertyAssertion(
     Annotation(:hypothesis "The P versus NP problem.")
-    Annotation(:reference "[CMI00]")
+    Annotation(:reference/zoo "[CMI00]")
     :isNotSubClassOf :NP :P
 )
 # Oracle and independence results for P vs NP
@@ -134,7 +136,8 @@ ObjectPropertyAssertion(:hasPower :P_rel_BGS75 :Oracle_BGS75)
 ObjectPropertyAssertion(:hasBase :NP_rel_BGS75 :NP)
 ObjectPropertyAssertion(:hasPower :NP_rel_BGS75 :Oracle_BGS75)
 ObjectPropertyAssertion(
-    Annotation(:reference "[BGS75]")
+    Annotation(:reference/zoo "[BGS75]")
+    Annotation(:reference/doi "10.1007/978-3-319-65235-1_10")
     Annotation(:comment "There exists an oracle relative to which P != NP.")
     :isNotSubClassOf :NP_rel_BGS75 :P_rel_BGS75
 )
@@ -143,30 +146,39 @@ ObjectPropertyAssertion(:hasPower :P_rel_RandomOracle :RandomOracle)
 ObjectPropertyAssertion(:hasBase :NP_rel_RandomOracle :NP)
 ObjectPropertyAssertion(:hasPower :NP_rel_RandomOracle :RandomOracle)
 ObjectPropertyAssertion(
-    Annotation(:reference "[BG81]")
-    Annotation(:reference "[AFM01]")
+    Annotation(:reference/zoo "[BG81]")
+    Annotation(:reference/doi "10.1109/sct.1994.315807")
+    Annotation(:reference/zoo "[AFM01]")
+    Annotation(:reference/doi "10.1109/ccc.2001.933893")
+    Annotation(:reference/zoo "[CCG+94]")
+    Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4")
     Annotation(:comment "P != NP relative to a random oracle with probability 1. The reference [CCG+94] notes that random oracle results are not always indicative of the unrelativized case.")
     :isNotSubClassOf :NP_rel_RandomOracle :P_rel_RandomOracle
 )
 ClassAssertion(
-    Annotation(:reference "[HH76]")
+    Annotation(:reference/zoo "[HH76]")
+    Annotation(:reference/dblp "journals/sigact/HartmanisH76")
+    Annotation(:reference/doi "10.1145/1008335.1008336")
     Annotation(:comment "There exists an oracle relative to which the P versus NP problem is independent of ZFC set theory.")
     :Oracle :HH76_Oracle
 )
 # Monotone classes
 ObjectPropertyAssertion(
-    Annotation(:reference "[Raz85]")
+    Annotation(:reference/zoo "[Raz85]")
+    Annotation(:reference/doi "10.1090/trans2/147/08")
     :isStrictSubClassOf :mP :mNP
 )
 # Natural Proofs
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
 AnnotationAssertion(
-    Annotation(:reference "[MS02]")
-    Annotation(:reference "[Reg02]")
+    Annotation(:reference/zoo "[MS02]")
+    Annotation(:reference/doi "10.1137/S009753970038715X")
+    Annotation(:reference/zoo "[Reg02]")
+    Annotation(:reference/doi "10.20944/preprints202409.2053.v21")
     :comment :NP "To obtain unnatural proof techniques, some people suspect we need to relate P versus NP to heavy-duty 'traditional' mathematics, for instance algebraic geometry."
 )
-AnnotationAssertion(Annotation(:reference "[Sip92]") :comment :NP "For more on P versus NP (circa 1992).")
-AnnotationAssertion(Annotation(:reference "[Gas02]") :comment :NP "For an opinion poll on P versus NP.")
+AnnotationAssertion(Annotation(:reference/zoo "[Sip92]") Annotation(:reference/doi "10.1145/129712.129771") :comment :NP "For more on P versus NP (circa 1992).")
+AnnotationAssertion(Annotation(:reference/zoo "[Gas02]") :comment :NP "For an opinion poll on P versus NP.")
 # NP vs coNP and the Polynomial Hierarchy
 AnnotationAssertion(:comment :NP "It is an open question whether NP = coNP.")
 ObjectPropertyAssertion(:isUnionOf :PH :_ph)
@@ -190,21 +202,55 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP_rel_BBB+97> <https://
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP_rel_BBB+97> :BQP)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP_rel_BBB+97> <https://ontoplex.org/Oracle_BBB+97>)
 ObjectPropertyAssertion(
-    Annotation(:reference "[BBB+97]")
+    Annotation(:reference/zoo "[BBB+97]")
+    Annotation(:reference/arxiv "quant-ph/9701001")
+    Annotation(:reference/doi "10.1137/s0097539796300933")
     Annotation(:comment "There exists an oracle relative to which NP is not contained in BQP.")
     :isNotSubClassOf <https://ontoplex.org/NP_rel_BBB+97> <https://ontoplex.org/BQP_rel_BBB+97>
 )
 # Alternative characterizations of NP
 ObjectPropertyAssertion(
-    Annotation(:reference "[ALM+98]")
+    Annotation(:reference/zoo "[ALM+98]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-008/")
+    Annotation(:reference/doi "10.1145/278298.278306")
     :isEqualTo :NP :PCP_log_1
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "[Fag74]")
+    Annotation(:reference/zoo "[Fag74]")
     :isEqualTo :NP :SO-E
 )
 AnnotationAssertion(:comment :SO-E "The class of second-order queries where the second-order quantifiers are only existential.")
 ObjectPropertyAssertion(:isSubClassOf :SNP :NP)
 AnnotationAssertion(:comment :SNP "A subclass of NP derived from Fagin's theorem.")
 # Sparseness and P vs NP
+# No 'natural proof' can separate P from NP (place NP outside P/poly), unless secure pseudorandom generators do not exist [RR97].
+Declaration(NamedIndividual(:_fact_np_natural_proofs_rr97))
+ClassAssertion(:AbstractEntity :_fact_np_natural_proofs_rr97)
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_np_natural_proofs_rr97 "No 'natural proof' can separate P from NP (or more precisely, place NP outside of P/poly), unless secure pseudorandom generators do not exist.")
+AnnotationAssertion(:reference/zoo :_fact_np_natural_proofs_rr97 "[RR97]")
+AnnotationAssertion(:reference/eccc :_fact_np_natural_proofs_rr97 "http://eccc.uni-trier.de/eccc-reports/1994/TR94-010/")
+AnnotationAssertion(:reference/doi :_fact_np_natural_proofs_rr97 "10.1145/195058.195134")
+# Ladner's theorem: if P != NP then NPI is nonempty [Lad75].
+Declaration(NamedIndividual(:_fact_np_ladner_npi))
+ClassAssertion(:AbstractEntity :_fact_np_ladner_npi)
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_np_ladner_npi "The set of decision problems in NP but not in P or NPC (called NPI) is nonempty if P does not equal NP.")
+AnnotationAssertion(:reference/zoo :_fact_np_ladner_npi "[Lad75]")
+AnnotationAssertion(:reference/doi :_fact_np_ladner_npi "10.1145/321864.321877")
+# If NP is in coAM (or BPP), then PH collapses to Sigma_2_p [BHZ87].
+Declaration(NamedIndividual(:_fact_np_coam_ph_collapse_bhz87))
+ClassAssertion(:AbstractEntity :_fact_np_coam_ph_collapse_bhz87)
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_np_coam_ph_collapse_bhz87 "If NP is in coAM (or BPP), then PH collapses to Σ2P.")
+AnnotationAssertion(:reference/zoo :_fact_np_coam_ph_collapse_bhz87 "[BHZ87]")
+AnnotationAssertion(:reference/doi :_fact_np_coam_ph_collapse_bhz87 "10.1016/0020-0190(87)90232-8")
+# PH collapses to Sigma_2_p if NP is in P/poly [KL82].
+Declaration(NamedIndividual(:_fact_np_poly_ph_collapse_kl82))
+ClassAssertion(:AbstractEntity :_fact_np_poly_ph_collapse_kl82)
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_np_poly_ph_collapse_kl82 "If NP is in P/poly, then PH collapses to Σ2P.")
+AnnotationAssertion(:reference/zoo :_fact_np_poly_ph_collapse_kl82 "[KL82]")
+AnnotationAssertion(:reference/doi :_fact_np_poly_ph_collapse_kl82 "10.4324/9780415249126-y009-1")
+# Mahaney's theorem: if any NP-complete language is sparse, then P = NP (no citation in the text; standard reference is [Mah82]).
+Declaration(NamedIndividual(:_fact_np_sparse_complete_mahoney))
+ClassAssertion(:AbstractEntity :_fact_np_sparse_complete_mahoney)
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_np_sparse_complete_mahoney "If any NP-complete language is sparse, then P = NP.")
+AnnotationAssertion(rdfs:comment :_fact_np_sparse_complete_mahoney "Mahaney's theorem; the text gives no citation, the standard reference is [Mah82].")
 )

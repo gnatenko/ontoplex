@@ -23,12 +23,14 @@ ClassAssertion(:Problem :PRIMES)
 #   Object Property Assertions
 ############################
 ObjectPropertyAssertion(
-    Annotation(:reference "Gil77")
+    Annotation(:reference/zoo "[Gil77]")
+    Annotation(:reference/doi "10.1137/0206049")
     Annotation(:comment "The text notes that [Gil77] does not actually discuss coRP, other than implicitly mentioning that ZPP = RP ∩ co-RP, and questions if a better reference exists.")
     :isClassOfComplementsFor :coRP :RP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "SS77")
+    Annotation(:reference/zoo "[SS77]")
+    Annotation(:reference/doi "10.1137/0206006")
     :isMemberOf :PRIMES :coRP
 )
 )

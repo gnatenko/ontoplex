@@ -68,8 +68,10 @@ ObjectPropertyAssertion(:isLevelOf :_level_3 :_ph)
 ############################
 # Equals P with 2[power]k-1 parallel queries to NP ([BH91] and [Hem89])
 ObjectPropertyAssertion(
-    Annotation(:reference "BH91")
-    Annotation(:reference "Hem89")
+    Annotation(:reference/zoo "[BH91]")
+    Annotation(:reference/doi "10.1016/0890-5401(91)90075-d")
+    Annotation(:reference/zoo "[Hem89]")
+    Annotation(:reference/doi "10.1109/psct.1987.10319270")
     Annotation(rdfs:comment "P[power]NP[k] equals P with 2[power]k-1 parallel queries to NP (i.e. queries that do not depend on the outcomes of previous queries).")
     :hasBase <https://ontoplex.org/P^NP[k]> :P
 )

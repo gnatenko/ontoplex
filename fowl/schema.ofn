@@ -160,6 +160,11 @@ Declaration(AnnotationProperty(<https://ontoplex.org/zoo/head>))
 
 Declaration(AnnotationProperty(:hypothesis))
 Declaration(AnnotationProperty(:reference))
+Declaration(AnnotationProperty(:reference/eccc))
+Declaration(AnnotationProperty(:reference/arxiv))
+Declaration(AnnotationProperty(:reference/dblp))
+Declaration(AnnotationProperty(:reference/doi))
+Declaration(AnnotationProperty(:reference/zoo))
 Declaration(AnnotationProperty(fowl:tptp_annotation))
 
 ############################
@@ -325,6 +330,18 @@ ObjectPropertyRange(:isNotSubClassOf :Class)
 AsymmetricObjectProperty(:isOnLevel)
 IrreflexiveObjectProperty(:isOnLevel)
 
+# Object Property: :isOptimisationVersionOf (:isOptimisationVersionOf)
+
+Declaration(ObjectProperty(:isOptimisationVersionOf))
+AnnotationAssertion(rdfs:comment :isOptimisationVersionOf "Expresses that the source class is the optimisation version of the target class. E.g., :isOptimisationVersionOf(:OptP, :NP).")
+SubObjectPropertyOf(:isOptimisationVersionOf :modifierRelation)
+FunctionalObjectProperty(:isOptimisationVersionOf)
+InverseFunctionalObjectProperty(:isOptimisationVersionOf)
+AsymmetricObjectProperty(:isOptimisationVersionOf)
+IrreflexiveObjectProperty(:isOptimisationVersionOf)
+ObjectPropertyDomain(:isOptimisationVersionOf :Class)
+ObjectPropertyRange(:isOptimisationVersionOf :Class)
+
 # Object Property: :isParityVersionOf (:isParityVersionOf)
 
 SubObjectPropertyOf(:isParityVersionOf :modifierRelation)
@@ -476,7 +493,8 @@ AnnotationAssertion(rdfs:comment :bqTime "A defining relation standing for Bound
 
 # Object Property: :cSize (:cSize)
 Declaration(ObjectProperty(:cSize))
-AnnotationAssertion(:reference :cSize "SM02")
+AnnotationAssertion(:reference/zoo :cSize "[SM02]")
+AnnotationAssertion(:reference/doi :cSize "10.1145/602220.602223")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :cSize "The class of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)).\\nSo for example, CSIZE(poly(n)) (the union of CSIZE(n^k) over all k) equals P/poly.\\nDefined in [SM02] among other places.")
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :cSize "CSIZE(f(n)): Circuit Size f(n)")
 AnnotationAssertion(rdfs:comment :cSize "A defining relation for classes of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)), where f(n) is a function from the given bound.")
@@ -944,6 +962,17 @@ AnnotationAssertion(rdfs:comment :isLinearTimeVersionOf "Expresses that the sour
 Declaration(ObjectProperty(:isLogQueryVersionOf))
 AnnotationAssertion(rdfs:comment :isLogQueryVersionOf "Expresses that a class is a version of another class with a logarithmic bound on the number of oracle queries.")
 
+# Object Property: :isMaximisationVersionOf (:isMaximisationVersionOf)
+Declaration(ObjectProperty(:isMaximisationVersionOf))
+AnnotationAssertion(rdfs:comment :isMaximisationVersionOf "Expresses that the source class is the maximisation version of the target class. E.g., :isMaximisationVersionOf(:MaxNP, :NP) and :isMaximisationVersionOf(:MaxSNP, :SNP).")
+SubObjectPropertyOf(:isMaximisationVersionOf :modifierRelation)
+FunctionalObjectProperty(:isMaximisationVersionOf)
+InverseFunctionalObjectProperty(:isMaximisationVersionOf)
+AsymmetricObjectProperty(:isMaximisationVersionOf)
+IrreflexiveObjectProperty(:isMaximisationVersionOf)
+ObjectPropertyDomain(:isMaximisationVersionOf :Class)
+ObjectPropertyRange(:isMaximisationVersionOf :Class)
+
 # Object Property: :isMiddleBitVersionOf (:isMiddleBitVersionOf)
 Declaration(ObjectProperty(:isMiddleBitVersionOf))
 AnnotationAssertion(rdfs:comment :isMiddleBitVersionOf "Expresses that the source class is defined via the middle bit of a function from the target function class. E.g., :isMiddleBitVersionOf(:MP, :sharpP).")
@@ -979,6 +1008,17 @@ AnnotationAssertion(rdfs:comment :isMonotoneVersionOf "Expresses that the source
 # Object Property: :isMultiPlayerVersionOf (:isMultiPlayerVersionOf)
 Declaration(ObjectProperty(:isMultiPlayerVersionOf))
 AnnotationAssertion(rdfs:comment :isMultiPlayerVersionOf "Expresses that a class is a multi-player (k>2) version of a (presumably 2-player) class.")
+
+# Object Property: :isMultivaluedVersionOf (:isMultivaluedVersionOf)
+Declaration(ObjectProperty(:isMultivaluedVersionOf))
+AnnotationAssertion(rdfs:comment :isMultivaluedVersionOf "Expresses that the source class is the (possibly partial, possibly multivalued) function version of the target class. E.g., :isMultivaluedVersionOf(:NPMV, :NP).")
+SubObjectPropertyOf(:isMultivaluedVersionOf :modifierRelation)
+FunctionalObjectProperty(:isMultivaluedVersionOf)
+InverseFunctionalObjectProperty(:isMultivaluedVersionOf)
+AsymmetricObjectProperty(:isMultivaluedVersionOf)
+IrreflexiveObjectProperty(:isMultivaluedVersionOf)
+ObjectPropertyDomain(:isMultivaluedVersionOf :Class)
+ObjectPropertyRange(:isMultivaluedVersionOf :Class)
 
 # Object Property: :isNonInteractiveVersionOf (:isNonInteractiveVersionOf)
 Declaration(ObjectProperty(:isNonInteractiveVersionOf))
