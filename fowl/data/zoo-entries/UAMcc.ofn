@@ -15,20 +15,24 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :UAM_cc "Similar to AM^cc ex
     ClassAssertion(:Class :UAM_cc)
     
 
-    Declaration(NamedIndividual(:AM_cc))
-    ClassAssertion(:Class :AM_cc)
-    Declaration(NamedIndividual(:NP_cc))
-    ClassAssertion(:Class :NP_cc)
-    Declaration(NamedIndividual(:SBP_cc))
-    ClassAssertion(:Class :SBP_cc)
-    Declaration(NamedIndividual(:PostBPP_cc))
-    ClassAssertion(:Class :PostBPP_cc)
+    Declaration(NamedIndividual(<https://ontoplex.org/AM~cc>))
+    ClassAssertion(:Class <https://ontoplex.org/AM~cc>)
+    Declaration(NamedIndividual(<https://ontoplex.org/NP~cc>))
+    ClassAssertion(:Class <https://ontoplex.org/NP~cc>)
+    Declaration(NamedIndividual(<https://ontoplex.org/SBP~cc>))
+    ClassAssertion(:Class <https://ontoplex.org/SBP~cc>)
+    Declaration(NamedIndividual(<https://ontoplex.org/PostBPP~cc>))
+    ClassAssertion(:Class <https://ontoplex.org/PostBPP~cc>)
     # UAM[power]cc is the unambiguous version of AM[power]cc
-    ObjectPropertyAssertion(:isUnambiguousVersionOf :UAM_cc :AM_cc)
+    ObjectPropertyAssertion(:isUnambiguousVersionOf :UAM_cc <https://ontoplex.org/AM~cc>)
     # UAM[power]cc does not contain NP[power]cc [GPW16a]
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16a]") Annotation(:reference/doi "10.1007/s00453-015-0104-9") :isNotSubClassOf :NP_cc :UAM_cc)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16a]") Annotation(:reference/doi "10.1007/s00453-015-0104-9") :isNotSubClassOf <https://ontoplex.org/NP~cc> :UAM_cc)
     # UAM[power]cc is not contained in SBP[power]cc [GPW16a], [GLM+15]
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16a]") Annotation(:reference/doi "10.1007/s00453-015-0104-9") Annotation(:reference/zoo "[GLM+15]") Annotation(:reference/doi "10.1145/2746539.2746596") :isNotSubClassOf :UAM_cc :SBP_cc)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16a]") Annotation(:reference/doi "10.1007/s00453-015-0104-9") Annotation(:reference/zoo "[GLM+15]") Annotation(:reference/doi "10.1145/2746539.2746596") :isNotSubClassOf :UAM_cc <https://ontoplex.org/SBP~cc>)
     # UAM[power]cc is contained in PostBPP[power]cc
-    ObjectPropertyAssertion(:isSubClassOf :UAM_cc :PostBPP_cc)
+    ObjectPropertyAssertion(:isSubClassOf :UAM_cc <https://ontoplex.org/PostBPP~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AM~cc> "AM^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP~cc> "NP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/SBP~cc> "SBP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PostBPP~cc> "PostBPP^cc")
 )

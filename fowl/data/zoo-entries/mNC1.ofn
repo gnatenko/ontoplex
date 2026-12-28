@@ -9,26 +9,26 @@ Ontology(
 ############################
 #   Named Individuals
 ############################
-Declaration(NamedIndividual(<https://ontoplex.org/mNC^1>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/mNC^1> "mNC^1: Monotone NC^1")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/mNC^1> "The class of decision problems solvable by a family of monotone NC^1 circuits (i.e. AND and OR gates only).\\n\\nA uniformity condition could also be imposed.\\n\\nDefined in [GS90].\\n\\nStrictly contained in mNL [KW88], and indeed in mL [GS91].\\n\\nStrictly contains mTC^0 [Yao89].")
-Declaration(NamedIndividual(<https://ontoplex.org/NC^1>))
+Declaration(NamedIndividual(<https://ontoplex.org/mNC~1>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/mNC~1> "mNC^1: Monotone NC^1")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/mNC~1> "The class of decision problems solvable by a family of monotone NC^1 circuits (i.e. AND and OR gates only).\\n\\nA uniformity condition could also be imposed.\\n\\nDefined in [GS90].\\n\\nStrictly contained in mNL [KW88], and indeed in mL [GS91].\\n\\nStrictly contains mTC^0 [Yao89].")
+Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
 Declaration(NamedIndividual(:mNL))
 Declaration(NamedIndividual(:mL))
-Declaration(NamedIndividual(<https://ontoplex.org/mTC^0>))
+Declaration(NamedIndividual(<https://ontoplex.org/mTC~0>))
 ############################
 #   Class Assertions
 ############################
-ClassAssertion(:Class <https://ontoplex.org/mNC^1>)
-ClassAssertion(:Class <https://ontoplex.org/NC^1>)
+ClassAssertion(:Class <https://ontoplex.org/mNC~1>)
+ClassAssertion(:Class <https://ontoplex.org/NC~1>)
 ClassAssertion(:Class :mNL)
 ClassAssertion(:Class :mL)
-ClassAssertion(:Class <https://ontoplex.org/mTC^0>)
+ClassAssertion(:Class <https://ontoplex.org/mTC~0>)
 ############################
 #   Annotations
 ############################
-AnnotationAssertion(rdfs:label <https://ontoplex.org/mNC^1> "Monotone NC[power]1")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/mNC^1> "The class of decision problems solvable by a family of monotone NC[power]1 circuits (i.e. AND and OR gates only). A uniformity condition could also be imposed.")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/mNC~1> "Monotone NC[power]1")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/mNC~1> "The class of decision problems solvable by a family of monotone NC[power]1 circuits (i.e. AND and OR gates only). A uniformity condition could also be imposed.")
 ############################
 #   Object Property Assertions
 ############################
@@ -37,24 +37,26 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/mNC^1> "The class of deci
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GS90]")
     Annotation(:reference/doi "10.1017/cbo9780511526633.006")
-    :isMonotoneVersionOf <https://ontoplex.org/mNC^1> <https://ontoplex.org/NC^1>
+    :isMonotoneVersionOf <https://ontoplex.org/mNC~1> <https://ontoplex.org/NC~1>
 )
 # Strictly contained in mNL [KW88]
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[KW88]")
     Annotation(:reference/doi "10.1145/62212.62265")
-    :isStrictSubClassOf <https://ontoplex.org/mNC^1> :mNL
+    :isStrictSubClassOf <https://ontoplex.org/mNC~1> :mNL
 )
 # and indeed in mL [GS91].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GS91]")
     Annotation(:reference/doi "10.1109/sct.1991.160272")
-    :isStrictSubClassOf <https://ontoplex.org/mNC^1> :mL
+    :isStrictSubClassOf <https://ontoplex.org/mNC~1> :mL
 )
 # Strictly contains mTC[power]0 [Yao89].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Yao89]")
     Annotation(:reference/doi "10.1145/73007.73025")
-    :isStrictSubClassOf <https://ontoplex.org/mTC^0> <https://ontoplex.org/mNC^1>
+    :isStrictSubClassOf <https://ontoplex.org/mTC~0> <https://ontoplex.org/mNC~1>
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~1> "NC^1")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/mTC~0> "mTC^0")
 )

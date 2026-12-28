@@ -9,7 +9,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:TC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :TC "TC: Threshold Circuits")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :TC "TC^i is the class of decision problems solvable by polynomial-size, depth O(\\log^i n) circuits with unbounded fanin AND, OR, and threshold (THR) gates.  A threshold gate returns 1 if at least half of its inputs are 1, and 0 otherwise. Other gates that can be used in place of threshold (up to polynomial size equivalence) are majority (MAJ) and MOD_pn, where p_n is the nth prime.\\n\\nA uniformity requirement is sometimes also placed.\\n\\nEach TC^i contains AC^i (in fact ACC^i) and is contained in NC^i+1. Thus NC = AC = TC.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :TC "TC^i is the class of decision problems solvable by polynomial-size, depth O(log^i n) circuits with unbounded fanin AND, OR, and majority (MAJ) gates. A majority gate returns 1 if at least half of its inputs are 1, and 0 otherwise. Other gates that can be used in place of majority (up to polynomial size equivalence) are threshold gates (THR) and MOD_p_n, where p_n is the nth prime.\\n\\nA uniformity requirement is sometimes also placed.\\n\\nEach TC^i contains AC^i (in fact ACC^i) and is contained in NC^{i+1}. Thus NC = AC = TC.")
     ClassAssertion(:Class :TC)
     AnnotationAssertion(rdfs:label :TC "TC")
     AnnotationAssertion(:comment :TC "Threshold Circuits")
@@ -22,7 +22,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :TC "TC^i is the class of de
     AnnotationAssertion(rdfs:label :NC "NC")
     Declaration(NamedIndividual(:_tc))
     ClassAssertion(:Hierarchy :_tc)
-    AnnotationAssertion(:comment :_tc "The hierarchy of TC[power]i classes. TC[power]i is the class of decision problems solvable by polynomial-size, depth O(log[power]i n) circuits with unbounded fanin AND, OR, and threshold (THR) gates. A uniformity requirement is sometimes also placed.")
+    AnnotationAssertion(:comment :_tc "The hierarchy of TC[power]i classes. TC[power]i is the class of decision problems solvable by polynomial-size, depth O(log[power]i n) circuits with unbounded fanin AND, OR, and majority (MAJ) gates. A uniformity requirement is sometimes also placed.")
     
     Declaration(NamedIndividual(:_ac))
     ClassAssertion(:Hierarchy :_ac)
@@ -32,37 +32,37 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :TC "TC^i is the class of de
     ClassAssertion(:Hierarchy :_nc)
     AnnotationAssertion(:comment :_nc "The hierarchy of NC[power]i classes.")
     
-    Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
-    ClassAssertion(:Class <https://ontoplex.org/TC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/TC^0> "TC[power]0")
-    AnnotationAssertion(:comment <https://ontoplex.org/TC^0> "This is the class TC[power]i for i=0. A threshold gate returns 1 if at least half of its inputs are 1, and 0 otherwise. Other gates that can be used in place of threshold (up to polynomial size equivalence) are majority (MAJ) and MOD_pn, where p_n is the nth prime.")
+    Declaration(NamedIndividual(<https://ontoplex.org/TC~0>))
+    ClassAssertion(:Class <https://ontoplex.org/TC~0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/TC~0> "TC[power]0")
+    AnnotationAssertion(:comment <https://ontoplex.org/TC~0> "This is the class TC[power]i for i=0. A majority gate returns 1 if at least half of its inputs are 1, and 0 otherwise. Other gates that can be used in place of majority (up to polynomial size equivalence) are threshold gates (THR) and MOD_{p_n}, where p_n is the nth prime.")
     
-    Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
-    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
-    Declaration(NamedIndividual(<https://ontoplex.org/ACC^0>))
-    ClassAssertion(:Class <https://ontoplex.org/ACC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/ACC^0> "ACC[power]0")
-    Declaration(NamedIndividual(<https://ontoplex.org/NC^1>))
-    ClassAssertion(:Class <https://ontoplex.org/NC^1>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
+    Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
+    ClassAssertion(:Class <https://ontoplex.org/AC~0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC[power]0")
+    Declaration(NamedIndividual(<https://ontoplex.org/ACC~0>))
+    ClassAssertion(:Class <https://ontoplex.org/ACC~0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/ACC~0> "ACC[power]0")
+    Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
+    ClassAssertion(:Class <https://ontoplex.org/NC~1>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~1> "NC[power]1")
     Declaration(NamedIndividual(:_tc_0))
     ClassAssertion(:LevelOfHierarchy :_tc_0)
     ObjectPropertyAssertion(:isLevelOf :_tc_0 :_tc)
-    ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/TC^0> :_tc_0)
+    ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/TC~0> :_tc_0)
     ObjectPropertyAssertion(
         Annotation(:comment "This is an instance for i=0 of the general fact that AC[power]i is contained in TC[power]i for any i >= 0.")
-        :isSubClassOf <https://ontoplex.org/AC^0> <https://ontoplex.org/TC^0>
+        :isSubClassOf <https://ontoplex.org/AC~0> <https://ontoplex.org/TC~0>
     )
     
     ObjectPropertyAssertion(
         Annotation(:comment "This is an instance for i=0 of the general fact that ACC[power]i is contained in TC[power]i for any i >= 0.")
-        :isSubClassOf <https://ontoplex.org/ACC^0> <https://ontoplex.org/TC^0>
+        :isSubClassOf <https://ontoplex.org/ACC~0> <https://ontoplex.org/TC~0>
     )
     
     ObjectPropertyAssertion(
         Annotation(:comment "This is an instance for i=0 of the general fact that TC[power]i is contained in NC[power](i+1) for any i >= 0.")
-        :isSubClassOf <https://ontoplex.org/TC^0> <https://ontoplex.org/NC^1>
+        :isSubClassOf <https://ontoplex.org/TC~0> <https://ontoplex.org/NC~1>
     )
     
     ObjectPropertyAssertion(:isUnionOf :TC :_tc)
@@ -71,4 +71,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :TC "TC^i is the class of de
     
     ObjectPropertyAssertion(:isEqualTo :NC :AC)
     ObjectPropertyAssertion(:isEqualTo :AC :TC)
+# Definition of TC[power]i for every i >= 0 (without a uniformity condition); tc_i(I) is TC[power]I.
+AnnotationAssertion(fowl:tptp_annotation :_tc "fof(tc_i_definition, axiom, (![I:$int, L]: ($greatereq(I, 0) => ('isMemberOf'(L, tc_i(I)) <=> (?[C]: (boolean_circuit_family(C) & computes(C, L) & has_size_bound(C, 'Poly') & has_depth_bound(C, log_power_i(I)) & has_unbounded_fanin_and_or_threshold_gates(C))))))).")
+AnnotationAssertion(fowl:tptp_annotation :_tc "fof(tc_i_names, axiom, ('isEqualTo'(tc_i(0), 'TC~0') & 'isEqualTo'(tc_i(1), 'TC~1') & 'isEqualTo'(acc_i(0), 'ACC~0') & (![I:$int]: ($greatereq(I, 0) => 'isFromHierarchy'(tc_i(I), '_tc'))))).")
+# Each TC[power]i contains ACC[power]i, which contains AC[power]i, and is contained in NC[power](i+1); ac_i, acc_i and nc_i are the levels of AC, ACC and NC.
+AnnotationAssertion(fowl:tptp_annotation :_tc "fof(tc_i_inclusions, axiom, (![I:$int]: ($greatereq(I, 0) => ('isSubClassOf'(ac_i(I), acc_i(I)) & 'isSubClassOf'(acc_i(I), tc_i(I)) & 'isSubClassOf'(tc_i(I), nc_i($sum(I, 1))))))).")
 )

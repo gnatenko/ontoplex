@@ -11,22 +11,22 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:NNLT))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NNLT "NNLT: Nondeterministic Nearly Linear Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NNLT "Class of functions computable in nearly linear time n(log n)^O(1) on nondeterministic random access machines.  Equals NQL [GS89].\\n\\nDefined in [GS89].")
-Declaration(NamedIndividual(<https://ontoplex.org/NQL_nearly_linear>))
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NNLT "Class of functions computable in nearly linear time n(log n)^{O(1)} on nondeterministic random access machines. Equals NQL [GS89].\\n\\nDefined in [GS89].")
+Declaration(NamedIndividual(:NQL_nearly_linear))
 Declaration(NamedIndividual(:NearlyLinear))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :NNLT)
-ClassAssertion(:Class <https://ontoplex.org/NQL_nearly_linear>)
+ClassAssertion(:Class :NQL_nearly_linear)
 ClassAssertion(:Bound :NearlyLinear)
 ############################
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:label :NNLT "NNLT")
 AnnotationAssertion(rdfs:comment :NNLT "Nondeterministic Nearly Linear Time. Although the original text mentions 'Class of functions', it is equated with NQL (Nondeterministic Quasilinear Time), which is a class of decision problems. We formalise it as such.")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/NQL_nearly_linear> "NQL")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/NQL_nearly_linear> "Nondeterministic Quasilinear Time. An alternative name for NNLT.")
+AnnotationAssertion(rdfs:label :NQL_nearly_linear "NQL")
+AnnotationAssertion(rdfs:comment :NQL_nearly_linear "Nondeterministic Quasilinear Time. An alternative name for NNLT.")
 AnnotationAssertion(rdfs:label :NearlyLinear "n(log n)[power]O(1)")
 AnnotationAssertion(rdfs:comment :NearlyLinear "The class of nearly linear functions, i.e., functions f(n) such that f(n) is in n(log n)[power]O(1).")
 ############################
@@ -34,12 +34,12 @@ AnnotationAssertion(rdfs:comment :NearlyLinear "The class of nearly linear funct
 ############################
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GS89]")
-    Annotation(:reference/doi "10.1017/cbo9780511546549.006")
+    Annotation(:reference/doi "10.1007/3-540-51237-3_10")
     :nTime :NNLT :NearlyLinear
 )
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GS89]")
-    Annotation(:reference/doi "10.1017/cbo9780511546549.006")
-    :isEqualTo :NNLT <https://ontoplex.org/NQL_nearly_linear>
+    Annotation(:reference/doi "10.1007/3-540-51237-3_10")
+    :isEqualTo :NNLT :NQL_nearly_linear
 )
 )

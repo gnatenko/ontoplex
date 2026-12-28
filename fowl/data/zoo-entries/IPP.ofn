@@ -9,7 +9,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:IPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :IPP "IPP: Unbounded IP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :IPP "Same as IP, except that if the answer is \"yes,\" there need only be a prover strategy that causes the verifier to accept with probability greater than 1/2, while if the answer is \"no,\" then for all prover strategies the verifier accepts with probability less than 1/2.\\n\\nDefined in [CCG+94], where it was also shown that IPP = PSPACE relative to all oracles.  Since IP is strictly contained in PSPACE relative to a random oracle, the authors interpreted this as evidence against the Random Oracle Hypothesis (a slight change in definition can cause the behavior of a class relative to a random oracle to change drastically).\\n\\nSee also: PPSPACE.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :IPP "Same as IP, except that if the answer is \"yes,\" there need only be a prover strategy that causes the verifier to accept with probability greater than 1/2, while if the answer is \"no,\" then for all prover strategies the verifier accepts with probability less than 1/2.\\n\\nDefined in [CCG+94], where it was also shown that IPP = PSPACE relative to all oracles. Since IP is strictly contained in PSPACE relative to a random oracle, the authors interpreted this as evidence against the Random Oracle Hypothesis (a slight change in definition can cause the behavior of a class relative to a random oracle to change drastically).\\n\\nSee also: PPSPACE.")
 Declaration(NamedIndividual(:IP))
 Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:PPSPACE))
@@ -74,4 +74,5 @@ ObjectPropertyAssertion(:hasBase :PSPACE_rel_RandomOracle :PSPACE)
 ObjectPropertyAssertion(:hasPower :PSPACE_rel_RandomOracle :RandomOracle)
 # "Since IP is strictly contained in PSPACE relative to a random oracle..."
 ObjectPropertyAssertion(:isStrictSubClassOf :IP_rel_RandomOracle :PSPACE_rel_RandomOracle)
+AnnotationAssertion(Annotation(:reference/zoo "[CCG+94]") Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4") fowl:tptp_annotation :IPP "fof(ipp_eq_pspace_relativized, axiom, (![A]: ('Oracle'(A) => 'isEqualTo'(relativize('IPP', A), relativize('PSPACE', A))))).")
 )

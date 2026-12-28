@@ -9,7 +9,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:S_2E))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :S_2E "S_2E: Second Level of the Symmetric Linear Exponent Hierarchy")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2E "Same as S_2P, except that the predicate P may be exponential.\\n\\nRequires maximal sized circuits (that is, size Ω(2^n/n)) [Li23]. In fact, this holds for the more general class of O_2E (defined analaguosly to  O_2P).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2E "Same as S_2P, except that the predicate P may be exponential.\\n\\nRequires near-maximal sized circuits (that is, size Ω(2^n/n)) [Li23]. In fact, this holds for the more general class O_2E (defined analogously to O_2P).")
 Declaration(NamedIndividual(:O_2E))
 Declaration(NamedIndividual(:S_2P))
 Declaration(NamedIndividual(:O_2P))
@@ -30,8 +30,8 @@ ClassAssertion(:LevelOfHierarchy :_sle_2)
 # S_2E is the second level of the Symmetric Linear Exponent Hierarchy.
 ObjectPropertyAssertion(:isOnLevel :S_2E :_sle_2)
 ObjectPropertyAssertion(:isLevelOf :_sle_2 :_sle)
-# O_2E is a more general class than S_2E.
-ObjectPropertyAssertion(:isSubClassOf :S_2E :O_2E)
+# O_2E is the input-oblivious version of S_2E, so it is contained in S_2E; the circuit lower bound for O_2E is therefore the more general result.
+ObjectPropertyAssertion(:isSubClassOf :O_2E :S_2E)
 ############################
 #   Annotations
 ############################
@@ -39,16 +39,16 @@ AnnotationAssertion(rdfs:label :S_2E "S_2E: Second Level of the Symmetric Linear
 AnnotationAssertion(rdfs:label :_sle "Symmetric Linear Exponent Hierarchy")
 AnnotationAssertion(rdfs:comment :S_2E "Same as S_2P, except that the predicate P may be exponential.")
 AnnotationAssertion(rdfs:comment :O_2E "Defined analogously to O_2P.")
-AnnotationAssertion(
-    Annotation(:reference/zoo "[Li23]")
-    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/")
-    Annotation(:reference/doi "10.3897/bdj.11.e114147.figure2")
-    rdfs:comment :S_2E "Requires maximal sized circuits (that is, size [Omega](2[power]n/n))."
-)
-AnnotationAssertion(
-    Annotation(:reference/zoo "[Li23]")
-    Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/")
-    Annotation(:reference/doi "10.3897/bdj.11.e114147.figure2")
-    rdfs:comment :O_2E "Requires maximal sized circuits (that is, size [Omega](2[power]n/n))."
-)
+AnnotationAssertion(Annotation(:reference/zoo "[Li23]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/") Annotation(:reference/doi "10.1145/3618260.3649615") rdfs:comment :S_2E "Requires near-maximal sized circuits (that is, size [Omega](2[power]n/n)).")
+AnnotationAssertion(Annotation(:reference/zoo "[Li23]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/") Annotation(:reference/doi "10.1145/3618260.3649615") rdfs:comment :O_2E "Requires near-maximal sized circuits (that is, size [Omega](2[power]n/n)).")
+# S_2E is the same as S_2P, except that the predicate may be exponential; O_2E is defined analogously to O_2P.
+ObjectPropertyAssertion(:isExponentialTimeVersionOf :S_2E :S_2P)
+ObjectPropertyAssertion(:isExponentialTimeVersionOf :O_2E :O_2P)
+ObjectPropertyAssertion(:isInputObliviousVersionOf :O_2E :S_2E)
+# S_2E and even O_2E require circuits of size [Omega](2[power]n/n) [Li23].
+Declaration(NamedIndividual(:MaximalCircuitSize))
+ClassAssertion(:Bound :MaximalCircuitSize)
+AnnotationAssertion(:comment :MaximalCircuitSize "The bound 2[power]n/n, the maximal circuit size of a Boolean function on n bits up to a constant factor.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Li23]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/") Annotation(:reference/doi "10.1145/3618260.3649615") :hasCircuitLowerBound :S_2E :MaximalCircuitSize)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Li23]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2023/156/") Annotation(:reference/doi "10.1145/3618260.3649615") :hasCircuitLowerBound :O_2E :MaximalCircuitSize)
 )

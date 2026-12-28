@@ -7,9 +7,11 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:REG))
+ClassAssertion(:Class :REG)
 Declaration(NamedIndividual(:LOGLOG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LOGLOG "LOGLOG: loglog Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGLOG "There are several possible definitions of this class; the most common is the class of languages which can be computed in space O(log log n) by a deterministic Turing machine with two-way access to the input. A typical nonregular language in this class has a form such as 00..00a00..01b00..10b00..11a..., with the successive numbers having logarithmic length. It is the smallest of a collection of sublogarithmically bounded space classes, since any smaller space class contains only the regular languages. These and related classes are studied extensively in BGR93), and the Pi_n and Sigma_n levels are incomparable unless n = 1; however, the nondeterministic version of the class is closed under complement ({{zcite|Geff91}}).\\n\\nSublogarithmically-bounded Turing reductions are equivalent to \"regular\" (constant-bounded) reductions, however ({{zcite|Agr01}}).\\n\\nNote that while there are no decision problems that can be tested in one-way loglog space, there are promise problems which can be so tested, such as Balanced Monotone Boolean Sentence Value {{zcite|Buss91}}. Also, the alternation hierarchy over 1-way loglog space still does not collapse.\\n\\nObviously contained in {{zcls|L|L}}.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGLOG "There are several possible definitions of this class; the most common is the class of languages which can be computed in space O(log log n) by a deterministic Turing machine with two-way access to the input. A typical nonregular language in this class has a form such as 00..00a00..01b00..10b00..11a..., with the successive numbers having logarithmic length. It is the smallest of a collection of sublogarithmically bounded space classes, since any smaller space class contains only the regular languages. These and related classes are studied extensively in [Szep94] and [LiRe93]. The alternation hierarchy for this class is infinite ([BGR93]), and the Pi_n and Sigma_n levels are incomparable unless n = 1; however, the nondeterministic version of the class is closed under complement ([Geff91]).\\n\\nSublogarithmically-bounded Turing reductions are equivalent to \"regular\" (constant-bounded) reductions, however ([Agr01]).\\n\\nNote that while there are no decision problems that can be tested in one-way loglog space, there are promise problems which can be so tested, such as Balanced Monotone Boolean Sentence Value [Buss91]. Also, the alternation hierarchy over 1-way loglog space still does not collapse.\\n\\nObviously contained in L.")
 Declaration(NamedIndividual(:NLOGLOG))
 Declaration(NamedIndividual(:coNLOGLOG))
 Declaration(NamedIndividual(:L))
@@ -53,17 +55,27 @@ ObjectPropertyAssertion(:dSpace :LOGLOG :loglog)
 ObjectPropertyAssertion(:nSpace :NLOGLOG :loglog)
 # Definition of L
 ObjectPropertyAssertion(:dSpace :L :Log)
-# NLOGLOG is closed under complement
+# The Zoo says that NLOGLOG is closed under complement; for general languages this is not known, so it is recorded as an open claim
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNLOGLOG :NLOGLOG)
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Geff91]")
-    Annotation(:reference/doi "10.1137/0220031")
-    Annotation(rdfs:comment "The nondeterministic version of the class is closed under complement.")
-    :isEqualTo :NLOGLOG :coNLOGLOG
-)
+Declaration(NamedIndividual(:_claim_LOGLOG_1))
+ClassAssertion(:Claim :_claim_LOGLOG_1)
+AnnotationAssertion(:claimStatus :_claim_LOGLOG_1 "open")
+AnnotationAssertion(:claimRelation :_claim_LOGLOG_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_LOGLOG_1 :NLOGLOG)
+ObjectPropertyAssertion(:claimObject :_claim_LOGLOG_1 :coNLOGLOG)
 # LOGLOG is contained in L
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "LOGLOG is obviously contained in L (as stated in the text). The strictness asserted here is a modeler inference not stated in the text: the inclusion is strict by the Space Hierarchy Theorem, since log log n = o(log n).")
     :isStrictSubClassOf :LOGLOG :L
 )
+AnnotationAssertion(
+    Annotation(rdfs:comment "The Pi_n and Sigma_n levels of the alternation hierarchy over loglog space are incomparable for n > 1. The functions sigma_loglog(n) and pi_loglog(n) represent the Sigma_n and Pi_n classes of this hierarchy, respectively.")
+    Annotation(:reference/zoo "[BGR93]")
+    Annotation(:reference/doi "10.1007/BF01271368")
+    fowl:tptp_annotation :LOGLOG "fof(loglog_ah_incomparable, axiom, (![N:$int]: ($greater(N, 1) => (~ 'isSubClassOf'(sigma_loglog(N), pi_loglog(N)) & ~ 'isSubClassOf'(pi_loglog(N), sigma_loglog(N))))))."
+)
+ObjectPropertyAssertion(:isStrictSubClassOf :REG :LOGLOG)
+AnnotationAssertion(Annotation(rdfs:comment "Any space class with a bound o(log log n) contains only regular languages.") fowl:tptp_annotation :LOGLOG "fof(below_loglog_only_regular, axiom, (![C, F]: (('dSpace'(C, F) & 'is_o_of'(F, 'loglog')) => 'isSubClassOf'(C, 'REG')))).")
+AnnotationAssertion(Annotation(rdfs:comment "The first levels of the alternation hierarchy over loglog space are NLOGLOG and coNLOGLOG.") fowl:tptp_annotation :LOGLOG "fof(loglog_ah_first_level, axiom, ('isEqualTo'(sigma_loglog(1), 'NLOGLOG') & 'isEqualTo'(pi_loglog(1), 'coNLOGLOG'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[BGR93]") Annotation(:reference/doi "10.1007/BF01271368") Annotation(rdfs:comment "The alternation hierarchy over loglog space is infinite.") fowl:tptp_annotation :LOGLOG "fof(loglog_ah_infinite, axiom, (![N:$int]: ($greater(N, 0) => ('isStrictSubClassOf'(sigma_loglog(N), sigma_loglog($sum(N, 1))) & 'isStrictSubClassOf'(pi_loglog(N), pi_loglog($sum(N, 1))))))).")
 )

@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:MIP))
+ClassAssertion(:Class :MIP)
 ############################
 #   New Object Properties
 ############################
@@ -16,8 +18,8 @@ AnnotationAssertion(rdfs:comment :Exp "The class of functions of the form 2[powe
 #   Class Individuals
 ############################
 Declaration(NamedIndividual(:FewEXP))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :FewEXP "FewEXP: {{zcls|n|nexp}} With Few Witnesses")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FewEXP "The class of decision problems solvable by an {{zcls|n|nexp}} machine such that, given a \"yes\" instance, no more than an exponential number of computation paths accept.\\n\\nContained in n|np^FewEXP] (MIP where provers are not unbounded in computational power, but are limited to NP^FewEXP) {{zcite|AKS+94}}.\\n\\nAlternatively, FewEXP can refer to the sparsity of accepting paths in a given instance. In exp-solvable\" and \"FewEXP decision instances are EXP/poly-solvable\" are equivalent. That is, for all NEXP machines N, the following conditions are equivalent:\\n# There exists an EXP machine M such that if given a string x, N(x) accepts and has exponentially bounded accepting paths, then M(x) produces one such path.\\n# There exists an EXP/poly machine M which accepts a string x if and only N(x) accepts.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FewEXP "FewEXP: NEXP With Few Witnesses")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FewEXP "The class of decision problems solvable by an NEXP machine such that, given a \"yes\" instance, no more than an exponential number of computation paths accept.\\n\\nContained in MIP[NP^FewEXP] (MIP where provers are not unbounded in computational power, but are limited to NP^FewEXP) [AKS+94].\\n\\nAlternatively, FewEXP can refer to the sparsity of accepting paths in a given instance. In [AKR+03], the authors show that the conjectures \"FewEXP search instances are EXP-solvable\" and \"FewEXP decision instances are EXP/poly-solvable\" are equivalent. That is, for all NEXP machines N, the following conditions are equivalent:\\n# There exists an EXP machine M such that if given a string x, N(x) accepts and has exponentially bounded accepting paths, then M(x) produces one such path.\\n# There exists an EXP/poly machine M which accepts a string x if and only N(x) accepts.")
 ClassAssertion(:Class :FewEXP)
 AnnotationAssertion(rdfs:comment :FewEXP "The class of decision problems solvable by an NEXP machine such that, for any 'yes' instance, there are at most exponentially many accepting computation paths. Alternatively, the name can refer to the sparsity of accepting paths in a given instance.")
 ObjectPropertyAssertion(:isFewWitnessVersionOf :FewEXP :NEXP)
@@ -34,22 +36,25 @@ Declaration(NamedIndividual(:FEXP))
 ClassAssertion(:Class :FEXP)
 AnnotationAssertion(rdfs:comment :FEXP "The class of function problems solvable by a deterministic Turing machine in exponential time.")
 ObjectPropertyAssertion(:isFunctionVersionOf :FEXP :EXP)
-Declaration(NamedIndividual(:EXP_poly))
-ClassAssertion(:Class :EXP_poly)
-AnnotationAssertion(rdfs:comment :EXP_poly "The class of decision problems solvable by a deterministic exponential-time Turing machine that takes a polynomial-sized advice string.")
-ObjectPropertyAssertion(:extendsByAdvice_polynomial :EXP_poly :EXP)
+Declaration(NamedIndividual(<https://ontoplex.org/EXP/poly>))
+ClassAssertion(:Class <https://ontoplex.org/EXP/poly>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/EXP/poly> "The class of decision problems solvable by a deterministic exponential-time Turing machine that takes a polynomial-sized advice string.")
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/EXP/poly> :EXP)
 Declaration(NamedIndividual(:SearchFewEXP))
 ClassAssertion(:Class :SearchFewEXP)
 AnnotationAssertion(rdfs:comment :SearchFewEXP "The class of function problems corresponding to the decision problems in FewEXP, where the task is to find a witness.")
 ObjectPropertyAssertion(:isFunctionVersionOf :SearchFewEXP :FewEXP)
-Declaration(NamedIndividual(:MangledClass_from_FewEXP_page))
-ClassAssertion(:Class :MangledClass_from_FewEXP_page)
-AnnotationAssertion(rdfs:comment :MangledClass_from_FewEXP_page "Represents a class written as 'n|np^FewEXP]' in the source text, which is likely a typo. It is described as 'MIP where provers are not unbounded in computational power, but are limited to NP^FewEXP'.")
-ObjectPropertyAssertion(Annotation(:reference "AKS+94") :isSubClassOf :FewEXP :MangledClass_from_FewEXP_page)
+Declaration(NamedIndividual(<https://ontoplex.org/MIP(NP~FewEXP)>))
+ClassAssertion(:Class <https://ontoplex.org/MIP(NP~FewEXP)>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/MIP(NP~FewEXP)> "MIP[NP[power]FewEXP]: MIP where the provers are not unbounded in computational power, but limited to NP[power]FewEXP.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AKS+94]") :isSubClassOf :FewEXP <https://ontoplex.org/MIP(NP~FewEXP)>)
 ############################
 #   AbstractEntity Individuals
 ############################
 Declaration(NamedIndividual(:_equivalence_FewEXP_solvability))
 ClassAssertion(:AbstractEntity :_equivalence_FewEXP_solvability)
 AnnotationAssertion(rdfs:comment :_equivalence_FewEXP_solvability "Represents the theorem stating that the search versions of problems in FewEXP are solvable in functional exponential time if and only if the decision versions of problems in FewEXP are solvable in exponential time with polynomial advice. This formalises the statement that for all NEXP machines N, the following are equivalent: (1) There exists an EXP machine M that can find an accepting path of N for any input that has an exponentially bounded number of them. (2) The language accepted by N is in EXP/poly.")
+AnnotationAssertion(fowl:tptp_annotation :FewEXP "fof(fewexp_characterisation, axiom, ('isSubClassOf'('SearchFewEXP', 'FEXP') <=> 'isSubClassOf'('FewEXP', 'EXP/poly'))).")
+# The containing class is described as a version of MIP whose provers are limited to NP[power]FewEXP.
+ObjectPropertyAssertion(:isRestrictedVersionOf <https://ontoplex.org/MIP(NP~FewEXP)> :MIP)
 )

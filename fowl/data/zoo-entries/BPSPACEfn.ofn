@@ -8,6 +8,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(zoo:=<http://complexityzoo.net/Complexipedia/>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/BP_HSPACE(f)>))
+ClassAssertion(:Class <https://ontoplex.org/BP_HSPACE(f)>)
 ############################
 #   New Object Properties
 ############################
@@ -23,8 +25,7 @@ ClassAssertion(:Class :BPSPACE_f)
 Declaration(NamedIndividual(:RSPACE_f))
 ClassAssertion(:Class :RSPACE_f)
 # Represents the class BP_HSPACE(f(n)) for the same generic space bound f(n).
-Declaration(NamedIndividual(:BP_HSPACE_f))
-ClassAssertion(:Class :BP_HSPACE_f)
+
 # Represents a generic space-constructible function bound f(n).
 Declaration(NamedIndividual(:f))
 ClassAssertion(:Bound :f)
@@ -39,5 +40,5 @@ ObjectPropertyAssertion(:rSpace :RSPACE_f :f)
 # BPSPACE(f(n)) contains RSPACE(f(n)).
 ObjectPropertyAssertion(:isSubClassOf :RSPACE_f :BPSPACE_f)
 # BPSPACE(f(n)) contains BP_HSPACE(f(n)).
-ObjectPropertyAssertion(:isSubClassOf :BP_HSPACE_f :BPSPACE_f)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BP_HSPACE(f)> :BPSPACE_f)
 )

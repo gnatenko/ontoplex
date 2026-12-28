@@ -8,7 +8,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(<https://ontoplex.org/NT_*>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NT_*> "NT*: Near-Testable With Forest Ordering")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NT_*> "Defined like NT, but with a more general ordering on inputs.  A problem L is in NT* if, first, there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest.  The size of the lineage of each x must also be bounded by 2^poly(|x|).  Second, if L(x) is the Boolean answer to L on input x, then L(x)+L(pred(x)) is computable in polynomial time; or if pred(x) does not exist, L(x) is computable in polynomial time.\\n\\nDefined in [GHJ+91].\\n\\nContains NT and is contained in ⊕P.  The inclusions are either both strict or both equalities (whence ⊕P = P as well).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NT_*> "Defined like NT, but with a more general ordering on inputs. A problem L is in NT* if, first, there is a partially defined predecessor function pred(x) in FP that organizes the space of inputs into a forest. The size of the lineage of each x must also be bounded by 2^{poly(|x|)}. Second, if L(x) is the Boolean answer to L on input x, then L(x)+L(pred(x)) is computable in polynomial time; or if pred(x) does not exist, L(x) is computable in polynomial time.\\n\\nDefined in [GHJ+91].\\n\\nContains NT and is contained in ⊕P. The inclusions are either both strict or both equalities (whence ⊕P = P as well).")
 Declaration(NamedIndividual(:NT))
 Declaration(NamedIndividual(:ParityP))
 ############################
@@ -39,4 +39,5 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1137/0220033")
     :isSubClassOf <https://ontoplex.org/NT_*> :ParityP
 )
+AnnotationAssertion(Annotation(:reference/zoo "[GHJ+91]") Annotation(:reference/doi "10.1137/0220033") Annotation(rdfs:comment "The inclusions NT ⊆ NT* and NT* ⊆ ⊕P are either both strict or both equalities. If they are equalities, then ⊕P = P as well.") fowl:tptp_annotation <https://ontoplex.org/NT_*> "fof(nt_star_inclusions_logic, axiom, ((('isStrictSubClassOf'('NT', 'NT_*') & 'isStrictSubClassOf'('NT_*', 'ParityP')) | ('isEqualTo'('NT', 'NT_*') & 'isEqualTo'('NT_*', 'ParityP'))) & (('isEqualTo'('NT', 'NT_*') & 'isEqualTo'('NT_*', 'ParityP')) => 'isEqualTo'('ParityP', 'P')))).")
 )

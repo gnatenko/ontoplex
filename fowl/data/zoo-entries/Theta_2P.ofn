@@ -4,24 +4,18 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 Ontology(
-    Declaration(NamedIndividual(:Theta_2P))
-    Declaration(NamedIndividual(:P_sup_NP-log-))
+    Declaration(NamedIndividual(<https://ontoplex.org/Theta_2~p>))
+    Declaration(NamedIndividual(<https://ontoplex.org/P~NP(log)>))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:SAT))
-
-    
 
     ############################
     #   New Object Properties
     ############################
 
     
-    
-    
-    
-    
-    
+
     
 
     ############################
@@ -29,15 +23,15 @@ Ontology(
     ############################
 
     # Individual: :Theta_2P (Θ₂ᴾ)
-    ClassAssertion(:Class :Theta_2P)
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :Theta_2P "[Theta]_2P: Alternate name for P^NP[log]")
-    AnnotationAssertion(rdfs:comment :Theta_2P "The complexity class Θ₂ᴾ, also written as Theta_2P.")
+    ClassAssertion(:Class <https://ontoplex.org/Theta_2~p>)
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/Theta_2~p> "Θ_2P: Alternate name for P^{NP[log]}")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/Theta_2~p> "The complexity class Θ₂ᴾ, also written as Theta_2P.")
 
-    # Individual: :P_sup_NP-log- (P[power]NP[log])
-    ClassAssertion(:Class.Relative :P_sup_NP-log-)
-    AnnotationAssertion(rdfs:comment :P_sup_NP-log- "The class of problems solvable by a deterministic polynomial-time Turing machine that makes O(log n) queries to an NP oracle.")
-    ObjectPropertyAssertion(:hasBase :P_sup_NP-log- :P)
-    ObjectPropertyAssertion(:hasPower_logQueries :P_sup_NP-log- :SAT)
+    # Individual: <https://ontoplex.org/P~NP(log)> (P[power]NP[log])
+    ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(log)>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~NP(log)> "The class of problems solvable by a deterministic polynomial-time Turing machine that makes O(log n) queries to an NP oracle.")
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(log)> :P)
+    ObjectPropertyAssertion(:hasPower_logQueries <https://ontoplex.org/P~NP(log)> :SAT)
 
     # Individual: :P
     ClassAssertion(:Class :P)
@@ -51,11 +45,11 @@ Ontology(
     ObjectPropertyAssertion(:isMemberOf :SAT :NP)
     ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
 
-
     ############################
     #   Facts
     ############################
 
     # [Theta]_2P is an alternate name for P[power]NP[log]
-    ObjectPropertyAssertion(:isEqualTo :Theta_2P :P_sup_NP-log-)
+    ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/Theta_2~p> <https://ontoplex.org/P~NP(log)>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Theta_2~p> "Theta_2^p")
 )

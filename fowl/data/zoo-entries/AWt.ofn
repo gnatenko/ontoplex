@@ -3,20 +3,32 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/W(t)>))
+ClassAssertion(:Class <https://ontoplex.org/W(t)>)
+Declaration(NamedIndividual(<https://ontoplex.org/AW*>))
+ClassAssertion(:Class <https://ontoplex.org/AW*>)
+Declaration(NamedIndividual(:AW_SAT_))
+ClassAssertion(:Class :AW_SAT_)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") Annotation(rdfs:comment "The name of the class is 'Alternating W[t]'. The relation to W[t] is analogous to the relation of PSPACE to NP.")
-    :isAlternatingVersionOf <https://ontoplex.org/AW[t]> <https://ontoplex.org/W[t]>
+    :isAlternatingVersionOf <https://ontoplex.org/AW(t)> <https://ontoplex.org/W(t)>
 )
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") Annotation(rdfs:comment "This follows from the analogy that AW[t] has the same relation to W[t] as PSPACE does to NP, where NP is a subclass of PSPACE.")
-    :isSubClassOf <https://ontoplex.org/W[t]> <https://ontoplex.org/AW[t]>
+    :isSubClassOf <https://ontoplex.org/W(t)> <https://ontoplex.org/AW(t)>
 )
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AW[t]> <https://ontoplex.org/AW*>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AW(t)> <https://ontoplex.org/AW*>)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DFT98]")
     Annotation(rdfs:comment "The equality holds for all values of t, meaning the AW[t] hierarchy collapses.")
     
-    :isEqualTo <https://ontoplex.org/AW[t]> <https://ontoplex.org/AW*>
+    :isEqualTo <https://ontoplex.org/AW(t)> <https://ontoplex.org/AW*>
 )
 
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AW[t]> "AW[t]: Alternating W[t]")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW[t]> "Has the same relation to W[t] as PSPACE does to NP.\\n\\nSame as AW[SAT], except that the formula F can have depth at most t.\\n\\nDefined in [DF99].\\n\\nContained in AW[*].\\n\\n[DFT98] show that for all t, AW[t] = AW[*].")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/AW[t]> "Same as AW[SAT], except that the formula F can have depth at most t.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AW(t)> "AW[t]: Alternating W[t]")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW(t)> "Has the same relation to W[t] as PSPACE does to NP.\\n\\nSame as AW[SAT], except that the formula F can have depth at most t.\\n\\nDefined in [DF99].\\n\\nContained in AW[*].\\n\\n[DFT98] show that for all t, AW[t] = AW[*].")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AW(t)> "Same as AW[SAT], except that the formula F can have depth at most t.")
+Declaration(NamedIndividual(<https://ontoplex.org/AW(t)>))
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AW(t)> "Defined as being the same as AW[SAT], except that the underlying formula F can have depth at most t.")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AW(t)> "Alternating W[t]")
+ClassAssertion(:Class <https://ontoplex.org/AW(t)>)
+AnnotationAssertion(Annotation(:reference/zoo "[DFT98]") fowl:tptp_annotation <https://ontoplex.org/AW(t)> "fof(aw_t_collapses, axiom, (![C]: ('isFromHierarchy'(C, '_awh') => 'isEqualTo'(C, 'AW*')))).")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isRestrictedVersionOf <https://ontoplex.org/AW(t)> :AW_SAT_)
 )

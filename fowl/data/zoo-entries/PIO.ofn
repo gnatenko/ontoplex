@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:PIO))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PIO "PIO: Polynomial Input Output")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PIO "The class of function problems, f:{0,1}^n->{0,1}^m, such that f(x) is computable in time polynomial in n and m.  Allows us to discuss whether a function is \"efficiently computable\" or not, even if the output is too long to write down in polynomial time.\\n\\nDefined in [Yan81].\\n\\nStrictly contains PINC.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PIO "The class of function problems, f:{0,1}^n->{0,1}^m, such that f(x) is computable in time polynomial in n and m. Allows us to discuss whether a function is \"efficiently computable\" or not, even if the output is too long to write down in polynomial time.\\n\\nDefined in [Yan81].\\n\\nStrictly contains PINC.")
 ClassAssertion(:Class :PIO)
 AnnotationAssertion(rdfs:label :PIO "Polynomial Input Output")
 AnnotationAssertion(rdfs:comment :PIO "The class of function problems, f:{0,1}[power]n->{0,1}[power]m, such that f(x) is computable in time polynomial in n and m. Allows us to discuss whether a function is 'efficiently computable' or not, even if the output is too long to write down in polynomial time.")
@@ -15,7 +15,6 @@ Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Yan81]")
-    Annotation(:reference/doi "10.1145/800076.802489")
     :dTimeInOut :PIO :Poly
 )
 ObjectPropertyAssertion(:isStrictSubClassOf :PINC :PIO)

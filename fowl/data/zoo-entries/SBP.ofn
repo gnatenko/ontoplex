@@ -11,13 +11,13 @@ Ontology(
     # Classes
     Declaration(NamedIndividual(:SBP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SBP "SBP: Small Bounded-Error Probability")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SBP "The class of decision problems for which the following holds.  There exists a #P function f and an FP function g such that, for all inputs x,\\n\\nIf the answer is \"yes\" then f(x) > g(x).\\nIf the answer is \"no\" then f(x) < g(x)/2.\\n\\nDefined in [BGM02], where the following was also shown:\\n\\nSBP contains MA, WAPP, and ∃BPP.\\nSBP is contained in AM and BPP_path.\\nThere exists an oracle relative to which SBP is not contained in Σ_2P.\\nSBP is closed under union.\\n\\nThere exists an oracle relative to which SBP is not closed under intersection [GLM+15].\\n\\nIf SAT can be solved by an NP-machine with sub-exponential number of accepting paths, then SBP = AM  {{zcite|Vol20}}.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SBP "The class of decision problems for which the following holds. There exists a #P function f and an FP function g such that, for all inputs x,\\n\\n* If the answer is \"yes\" then f(x) > g(x).\\n* If the answer is \"no\" then f(x) < g(x)/2.\\n\\nDefined in [BGM02], where the following was also shown:\\n\\n* SBP contains MA, WAPP, and ∃BPP.\\n* SBP is contained in AM and BPP_path.\\n\\n* There exists an oracle relative to which SBP is not contained in Σ_2P.\\n* SBP is closed under union.\\n\\nThere exists an oracle relative to which SBP is not closed under intersection [GLM+15].\\n\\nIf SAT can be solved by an NP-machine with sub-exponential number of accepting paths, then SBP = AM [Vol20].")
     Declaration(NamedIndividual(:MA))
     Declaration(NamedIndividual(:WAPP))
     Declaration(NamedIndividual(:existsBPP))
     Declaration(NamedIndividual(:AM))
     Declaration(NamedIndividual(:BPP_path))
-    Declaration(NamedIndividual(:Sigma_2_p))
+    Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
     Declaration(NamedIndividual(<https://ontoplex.org/#P>))
     Declaration(NamedIndividual(:FP))
     # Problems
@@ -38,7 +38,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SBP "The class of decision 
     ClassAssertion(:Class :existsBPP)
     ClassAssertion(:Class :AM)
     ClassAssertion(:Class :BPP_path)
-    ClassAssertion(:Class :Sigma_2_p)
+    ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
     ClassAssertion(:Class <https://ontoplex.org/#P>)
     ClassAssertion(:Class :FP)
     ClassAssertion(:Problem :SAT)
@@ -76,20 +76,40 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SBP "The class of decision 
     )
     # There exists an oracle relative to which SBP is not contained in [Sigma]_2P. [BGM02]
     
-    ObjectPropertyAssertion(:isFromHierarchy :Sigma_2_p :_ph)
+    ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_2~p> :_ph)
     ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
-    ObjectPropertyAssertion(:isOnLevel :Sigma_2_p :_ph_level_2)
+    ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_2~p> :_ph_level_2)
     # SBP is closed under union. [BGM02]
 
     # There exists an oracle relative to which SBP is not closed under intersection [GLM+15].
 
     # If SAT can be solved by an NP-machine with sub-exponential number of accepting paths, then SBP = AM [Vol20]
-    ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        Annotation(:reference/zoo "[Vol20]")
-        Annotation(:reference/doi "10.1007/978-3-030-50026-9_29")
-        Annotation(rdfs:comment "This equality holds under the hypothesis that SAT can be solved by an NP-machine with a sub-exponential number of accepting paths.")
-        :isEqualTo :SBP :AM
-    )
+    Declaration(NamedIndividual(:_claim_SBP_2))
+ClassAssertion(:Claim :_claim_SBP_2)
+AnnotationAssertion(:claimStatus :_claim_SBP_2 "conditional")
+AnnotationAssertion(:claimCondition :_claim_SBP_2 "SAT can be solved by an NP-machine with a sub-exponential number of accepting paths")
+AnnotationAssertion(:claimRelation :_claim_SBP_2 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_SBP_2 :SBP)
+ObjectPropertyAssertion(:claimObject :_claim_SBP_2 :AM)
+AnnotationAssertion(:reference/zoo :_claim_SBP_2 "[Vol20]")
+AnnotationAssertion(:reference/doi :_claim_SBP_2 "10.1007/978-3-030-50026-9_29")
+
     
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+AnnotationAssertion(
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
+        fowl:tptp_annotation :SBP
+        "fof(sbp_definition, axiom, (![L:$i]: ('isMemberOf'(L, 'SBP') <=> (?[F:$i, G:$i]: (is_function_in_class(F, '#P') & is_function_in_class(G, 'FP') & ![X:$i]: ((is_yes_instance(X, L) => $greater(apply(F, X), apply(G, X))) & (is_no_instance(X, L) => $less($product(2, apply(F, X)), apply(G, X)))))))))."
+    )
+AnnotationAssertion( Annotation(:reference/zoo "[BGM02]") Annotation(:reference/doi "10.1007/978-3-540-45138-9_19") Annotation(rdfs:comment "There exists an oracle O such that SBP[power]O is not a subset of Sigma_2_p[power]O.") fowl:tptp_annotation :SBP "fof(sbp_not_in_sigma2p_relativized, axiom, (?[O]: ('Oracle'(O) & ~ 'isSubClassOf'(relativize('SBP', O), relativize('Sigma_2~p', O))))).")
+AnnotationAssertion(
+        Annotation(:reference/zoo "[BGM02]")
+        Annotation(:reference/doi "10.1007/978-3-540-45138-9_19")
+        Annotation(rdfs:comment "For any two languages L1, L2 in SBP, their union L1 U L2 is also in SBP.")
+        fowl:tptp_annotation :SBP
+        "fof(sbp_closed_under_union, axiom, (![L1:$i, L2:$i]: (('isMemberOf'(L1, 'SBP') & 'isMemberOf'(L2, 'SBP')) => 'isMemberOf'(union(L1, L2), 'SBP'))))."
+    )
+AnnotationAssertion( Annotation(:reference/zoo "[GLM+15]") Annotation(:reference/doi "10.1145/2746539.2746596") Annotation(rdfs:comment "There exists an oracle O such that SBP[power]O is not closed under intersection.") fowl:tptp_annotation :SBP "fof(sbp_not_closed_under_intersection_relative, axiom, (?[O]: ('Oracle'(O) & ?[L1, L2]: ('isMemberOf'(L1, relativize('SBP', O)) & 'isMemberOf'(L2, relativize('SBP', O)) & ~ 'isMemberOf'(intersection(L1, L2), relativize('SBP', O)))))).")
+AnnotationAssertion( Annotation(:reference/zoo "[Vol20]") Annotation(:reference/doi "10.1007/978-3-030-50026-9_29") fowl:tptp_annotation :SBP "fof(conditional_sbp_eq_am, axiom, ((?[M]: (is_np_machine(M) & decides(M, 'SAT') & number_of_accepting_paths_bounded_by(M, 'SubExp'))) => 'isEqualTo'('SBP', 'AM'))).")
 )

@@ -8,22 +8,20 @@ Ontology(
 ############################
 Declaration(NamedIndividual(<https://ontoplex.org/W*_t>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/W*_t> "W^*[t]: W[t] With Parameter-Dependent Depth")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W*_t> "Same as W[t], except that now the circuit depth can depend on the parameter k rather than being constant.  (The number of unbounded-fanin gates along any path to the root is still at most t.)\\n\\nW^*[1] = W[1] [DFT96], and W^*[2] = W[2] [DF97], but the problem is open for larger t.")
-Declaration(NamedIndividual(:Wt))
-Declaration(NamedIndividual(:W1))
-Declaration(NamedIndividual(:W2))
-Declaration(NamedIndividual(:W_1))
-Declaration(NamedIndividual(:W_2))
-Declaration(NamedIndividual(<https://ontoplex.org/W[1]>))
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W*_t> "Same as W[t], except that now the circuit depth can depend on the parameter k rather than being constant. (The number of unbounded-fanin gates along any path to the root is still at most t.)\\n\\nW^*[1] = W[1] [DFT96], and W^*[2] = W[2] [DF97], but the problem is open for larger t.")
+Declaration(NamedIndividual(<https://ontoplex.org/W(t)>))
+Declaration(NamedIndividual(<https://ontoplex.org/W(1)>))
+Declaration(NamedIndividual(<https://ontoplex.org/W(2)>))
+
 Declaration(NamedIndividual(<https://ontoplex.org/W*_1>))
 Declaration(NamedIndividual(<https://ontoplex.org/W*_2>))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class <https://ontoplex.org/W*_t>)
-ClassAssertion(:Class :Wt)
-ClassAssertion(:Class :W1)
-ClassAssertion(:Class :W2)
+ClassAssertion(:Class <https://ontoplex.org/W(t)>)
+ClassAssertion(:Class <https://ontoplex.org/W(1)>)
+ClassAssertion(:Class <https://ontoplex.org/W(2)>)
 ClassAssertion(:Class <https://ontoplex.org/W*_1>)
 ClassAssertion(:Class <https://ontoplex.org/W*_2>)
 ############################
@@ -33,24 +31,31 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/W*_t> "W[power]*[t]")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/W*_t> "W[t] with parameter-dependent depth. Same as W[t], except that now the circuit depth can depend on the parameter k rather than being constant. The number of unbounded-fanin gates along any path to the root is still at most t. W[power]*[1] = W[1] [DFT96] and W[power]*[2] = W[2] [DF97], but the problem is open for larger t.")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/W*_1> "The class W[power]*[1], which equals W[1] [DFT96].")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/W*_2> "The class W[power]*[2], which equals W[2] [DF97].")
-AnnotationAssertion(rdfs:label :W2 "W[2]")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/W(2)> "W[2]")
 ############################
 #   Object Property Assertions
 ############################
 # W[power]*[1] = W[1] [DFT96].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[DFT96]")
-    :isEqualTo <https://ontoplex.org/W*_1> :W1
+    :isEqualTo <https://ontoplex.org/W*_1> <https://ontoplex.org/W(1)>
 )
 # W[power]*[2] = W[2] [DF97].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[DF97]")
     Annotation(:reference/doi "10.1016/S0304-3975(97)00101-1")
-    :isEqualTo <https://ontoplex.org/W*_2> :W2
+    :isEqualTo <https://ontoplex.org/W*_2> <https://ontoplex.org/W(2)>
 )
 # Cross-entry IRI reconciliation for the W-hierarchy (W_star_t-001): W[1] appears as :W1 (Wt.ofn, this file),
 # :W_1 (sharpWt.ofn) and <https://ontoplex.org/W[1]> (EPTAS.ofn); W[2] as :W2 (this file) and :W_2 (sharpWt.ofn).
-ObjectPropertyAssertion(:isEqualTo :W1 :W_1)
-ObjectPropertyAssertion(:isEqualTo :W1 <https://ontoplex.org/W[1]>)
-ObjectPropertyAssertion(:isEqualTo :W2 :W_2)
+# W*(t) is defined like W(t), but with circuit depth depending on the parameter k.
+ObjectPropertyAssertion(Annotation(rdfs:comment "Same as W[t], except that the circuit depth can depend on the parameter k rather than being constant.") :extends <https://ontoplex.org/W*_t> <https://ontoplex.org/W(t)>)
+# Whether W*(t) = W(t) is open for t > 2.
+Declaration(NamedIndividual(:_claim_W_star_t_1))
+ClassAssertion(:Claim :_claim_W_star_t_1)
+AnnotationAssertion(:claimStatus :_claim_W_star_t_1 "open")
+AnnotationAssertion(:claimCondition :_claim_W_star_t_1 "for t greater than 2; for t = 1 and t = 2 equality is proven")
+AnnotationAssertion(:claimRelation :_claim_W_star_t_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_W_star_t_1 <https://ontoplex.org/W*_t>)
+ObjectPropertyAssertion(:claimObject :_claim_W_star_t_1 <https://ontoplex.org/W(t)>)
 )

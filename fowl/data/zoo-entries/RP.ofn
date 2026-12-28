@@ -12,7 +12,7 @@ Ontology(
 # Individuals for classes
 Declaration(NamedIndividual(:RP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RP "RP: Randomized Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :RP "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is 'yes,' at least 1/2 of computation paths accept.\\nIf the answer is 'no,' all computation paths reject.\\n\\nDefined in [Gil77] (implicitly: the class VPP that is defined is equivalent to RP by running the recognizer as many times as necessary to reach probability 1/2).\\n\\nContains the problem of testing whether an integer is prime [AH87], although this problem was subsequently shown to be in P [AKS02].\\n\\nFor other problems in RP, see the standard text on randomized algorithms, [MR95].\\n\\nHas the same p-measure as z|zpp = e|exp {{zcite|IM03}}.\\n\\nSee also: coRP, ZPP, BPP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RP "The class of decision problems solvable by an NP machine such that\\n\\n* If the answer is 'yes,' at least 1/2 of computation paths accept.\\n* If the answer is 'no,' all computation paths reject.\\n\\nDefined in [Gil77] (implicitly: the class VPP that is defined is equivalent to RP by running the recognizer as many times as necessary to reach probability 1/2).\\n\\nContains the problem of testing whether an integer is prime [AH87], although this problem was subsequently shown to be in P [AKS02].\\n\\nFor other problems in RP, see the standard text on randomized algorithms, [MR95].\\n\\nHas the same p-measure as ZPP. Moreover, this measure is either zero or one. If the measure is non-zero, then ZPP = BPP = EXP [IM03].\\n\\nSee also: coRP, ZPP, BPP.")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:coRP))
 Declaration(NamedIndividual(:NP))
@@ -51,8 +51,8 @@ ObjectPropertyAssertion(:isSubClassOf :RP :NP)
 # General reference for problems in RP
 AnnotationAssertion(Annotation(:comment "For other problems in RP") :reference/zoo :RP "[MR95]")
 AnnotationAssertion(:reference/doi :RP "10.1017/cbo9780511814075")
-# Resource-bounded measure statement [IM03]: RP has the same p-measure as the event ZPP = E/EXP.
-AnnotationAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") rdfs:comment :RP "Has the same p-measure as the event {ZPP = E/EXP} [IM03].")
+# Resource-bounded measure statement [IM03]: RP has the same p-measure as ZPP.
+AnnotationAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") rdfs:comment :RP "Has the same p-measure as ZPP [IM03].")
 AnnotationAssertion(:reference/zoo :RP "[IM03]")
 AnnotationAssertion(:reference/doi :RP "10.1016/j.ic.2009.02.002")
 # --- Properties of other entities related to RP ---
@@ -63,4 +63,6 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Gil77]") Annotation(:referen
 # The primality testing problem
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AH87]") Annotation(:reference/doi "10.1145/28395.28445") :isMemberOf :PRIMES :RP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AKS02]") Annotation(:reference/doi "10.4007/annals.2004.160.781") :isMemberOf :PRIMES :P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") Annotation(:comment "RP has the same p-measure as ZPP.") :hasSamePMeasureAs :RP :ZPP)
+AnnotationAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") Annotation(rdfs:comment "The p-measure of RP and ZPP is zero or one; if it is not zero, then ZPP = BPP = EXP.") fowl:tptp_annotation :RP "fof(rp_zpp_zero_one_law, axiom, (p_measure_is_zero('RP') | (p_measure_is_one('RP') & 'isEqualTo'('ZPP', 'BPP') & 'isEqualTo'('BPP', 'EXP')))).")
 )

@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:GPCD_log_1))
+ClassAssertion(:Class :GPCD_log_1)
 Declaration(NamedIndividual(:GPCD_log_q))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :GPCD_log_q "GPCD(r(n),q(n)): Generalized Probabilistically Checkable Debate")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :GPCD_log_q "Same as PCD(r(n),q(n)), except that now the verifier is allowed nonadaptively to query O(q(n)) rounds of the debate, with no restriction on the number of bits it looks at within each round.\\n\\nDefined in [CFL+93], who also showed that PCD(log n, q(n)) = GPCD(log n, q(n)) for every q(n).")
@@ -27,4 +29,8 @@ ObjectPropertyAssertion(
     Annotation(:comment "This equality holds for every function q(n).")
     :isEqualTo :GPCD_log_q :PCD_log_q
 )
+# The instance q(n) = 1 of the equality, for the individuals of the PCD entry.
+Declaration(NamedIndividual(:PCD_log_1))
+ClassAssertion(:Class :PCD_log_1)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CFL+93]") Annotation(:reference/doi "10.1145/167088.167190") :isEqualTo :GPCD_log_1 :PCD_log_1)
 )

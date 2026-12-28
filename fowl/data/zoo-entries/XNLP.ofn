@@ -3,9 +3,11 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:FkLog))
+ClassAssertion(:Bound :FkLog)
     Declaration(NamedIndividual(:XNLP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :XNLP "XNLP: Fixed-Parameter Nondeterministic Logspace and Polytime for Each Parameter")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNLP "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)) and time O(f(k) n^c), by a nondeterministic Turing machine, for some function f.  The algorithm used may depend on k.\\n\\nContained in XNL, which has the same space restriction but allows runtimes of O(n^f(k)). \\n\\nWithout the nondeterminism, this would also be contained in FPT, as the runtime is fixed-parameter tractable. But, it is nondeterministic.\\n\\nReference: [https://arxiv.org/abs/2201.13119]")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNLP "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)) and time O(f(k) n^c), by a nondeterministic Turing machine, for some function f. The algorithm used may depend on k.\\n\\nContained in XNL, which has the same space restriction but allows runtimes of O(n^{f(k)}).\\n\\nWithout the nondeterminism, this would also be contained in FPT, as the runtime is fixed-parameter tractable. But, it is nondeterministic.\\n\\nReference: [https://arxiv.org/abs/2201.13119]")
     ClassAssertion(:Class :XNLP)
     
     
@@ -35,4 +37,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNLP "The class of decision
         Annotation(:comment "This axiom formalises the phrase 'Without the nondeterminism, this would also be contained in FPT'. The hypothetical class XLP represents this deterministic version.")
         :isSubClassOf :XLP :FPT
     )
+Declaration(NamedIndividual(:FkPoly))
+ClassAssertion(:Bound :FkPoly)
+AnnotationAssertion(:comment :FkPoly "The class of functions f(k) * n[power]c, for some function f and constant c.")
+# XNLP is the nondeterministic version (extendsByNondeterminism) of XLP, which has the following simultaneous bounds.
+ObjectPropertyAssertion(:simultaneousSpaceBound :XLP :FkLog)
+ObjectPropertyAssertion(:simultaneousTimeBound :XLP :FkPoly)
 )

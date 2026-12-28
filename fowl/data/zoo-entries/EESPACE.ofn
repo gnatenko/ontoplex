@@ -3,25 +3,27 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/BQP/qpoly>))
+ClassAssertion(:Class <https://ontoplex.org/BQP/qpoly>)
     Declaration(NamedIndividual(:EESPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :EESPACE "EESPACE: Double-Exponential Space With Linear Exponent")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :EESPACE "Equals DSPACE(2^2O(n)).\\n\\nIs not contained in BQP/qpoly [NY03].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EESPACE "Equals DSPACE(2^{2^{O(n)}}).\\n\\nIs not contained in BQP/qpoly [NY03].")
     ClassAssertion(:Class :EESPACE)
     AnnotationAssertion(rdfs:comment :EESPACE "Double-Exponential Space With Linear Exponent")
-    Declaration(NamedIndividual(:TwoExpLinExp))
-    ClassAssertion(:Bound :TwoExpLinExp)
-    AnnotationAssertion(rdfs:comment :TwoExpLinExp "Represents the function class 2[power](2[power]O(n)).")
+    Declaration(NamedIndividual(:DoubleExpLin))
+    ClassAssertion(:Bound :DoubleExpLin)
+    AnnotationAssertion(rdfs:comment :DoubleExpLin "Represents the function class 2[power](2[power]O(n)).")
     Declaration(NamedIndividual(:BQP))
     ClassAssertion(:Class :BQP)
-    Declaration(NamedIndividual(:BQP_qpoly))
-    ClassAssertion(:Class :BQP_qpoly)
+    
+    
     
     
 
     # EESPACE = DSPACE(2[power]2O(n))
-    ObjectPropertyAssertion(:dSpace :EESPACE :TwoExpLinExp)
+    ObjectPropertyAssertion(:dSpace :EESPACE :DoubleExpLin)
     # BQP/qpoly is the class BQP extended by polynomial-size quantum advice.
-    ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial :BQP_qpoly :BQP)
+    ObjectPropertyAssertion(:extendsByAdvice_quantumPolynomial <https://ontoplex.org/BQP/qpoly> :BQP)
     # EESPACE is not contained in BQP/qpoly [NY03].
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/") Annotation(:reference/arxiv "quant-ph/0305100") Annotation(:reference/doi "10.1016/j.ipl.2004.02.005") :isNotSubClassOf :EESPACE :BQP_qpoly)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/") Annotation(:reference/arxiv "quant-ph/0305100") Annotation(:reference/doi "10.1016/j.ipl.2004.02.005") :isNotSubClassOf :EESPACE <https://ontoplex.org/BQP/qpoly>)
 )

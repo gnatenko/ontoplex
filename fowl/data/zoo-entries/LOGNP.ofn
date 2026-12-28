@@ -8,7 +8,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:LOGNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LOGNP "LOGNP: Logarithmically-Restricted NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGNP "The class of decision problems expressible in logical form as\\n The set of I for which there exists a subset S={s_1,...,s_log n} of {1,...,n} of size log n, such that for all x there exists y such that for all j in S, the predicate φ(I,s_j,x,y,j) holds.  Here x and y are logarithmic-length strings, or equivalently polynomially bounded numbers, and φ is computable in P. \\nLOGNP_0 is the subclass in which φ is a first-order predicate without quantifiers and x and y are bounded lists of indices of input bits.  LOGNP is also the closure of LOGNP_0 under polynomial-time many-one reductions.\\n\\nThe motivation is that the analogue of LOGNP_0 without the logarithmic bound on |S| is SO-E, which by Fagin's theorem equals NP [Fag74].\\n\\nDefined in [PY96], where it was also shown that the following problem is complete for LOGNP under many-one reductions:\\n Vapnik-Chervonenkis (V-C) Dimension.  Given a family F of subsets of a set U, find a subset of S of U of maximum cardinality, such that every subset of S can be written as the intersection of S with some set in F. \\nContains LOGSNP, and is contained in βP (indeed β_2P).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGNP "The class of decision problems expressible in logical form as\\n\\nThe set of I for which there exists a subset S={s_1,...,s_{log n}} of {1,...,n} of size log n, such that for all x there exists y such that for all j in S, the predicate φ(I,s_j,x,y,j) holds. Here x and y are logarithmic-length strings, or equivalently polynomially bounded numbers, and φ is computable in P.\\n\\nLOGNP_0 is the subclass in which φ is a first-order predicate without quantifiers and x and y are bounded lists of indices of input bits. LOGNP is also the closure of LOGNP_0 under polynomial-time many-one reductions.\\n\\nThe motivation is that the analogue of LOGNP_0 without the logarithmic bound on |S| is SO-E, which by Fagin's theorem equals NP [Fag74].\\n\\nDefined in [PY96], where it was also shown that the following problem is complete for LOGNP under many-one reductions:\\n\\nVapnik-Chervonenkis (V-C) Dimension. Given a family F of subsets of a set U, find a subset of S of U of maximum cardinality, such that every subset of S can be written as the intersection of S with some set in F.\\n\\nContains LOGSNP, and is contained in βP (indeed β_2P).")
 Declaration(NamedIndividual(:LOGNP_0))
 Declaration(NamedIndividual(:VC-Dimension))
 Declaration(NamedIndividual(:SO-E))
@@ -42,7 +42,7 @@ AnnotationAssertion(rdfs:comment :VC-Dimension "Given a family F of subsets of a
 #   Object Property Assertions
 ############################
 # LOGNP is the closure of LOGNP_0 under polynomial-time many-one reductions.
-ObjectPropertyAssertion(Annotation(:reference/zoo "[PY96]") Annotation(:reference/doi "10.1006/jcss.1996.0058") :isClosureOfUnderPolyTimeReductions :LOGNP :LOGNP_0)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[PY96]") Annotation(:reference/doi "10.1006/jcss.1996.0058") :isClosureOf_wrtPolyTimeManyOneReductions :LOGNP :LOGNP_0)
 # LOGNP_0 is the subclass...
 ObjectPropertyAssertion(:isSubClassOf :LOGNP_0 :LOGNP)
 # The analogue of LOGNP_0 without the logarithmic bound on |S| is SO-E, which by Fagin's theorem equals NP.

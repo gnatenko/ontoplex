@@ -11,7 +11,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:OIP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :OIP "OIP: Oblivious IP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :OIP "IP where only the input size is known during the interaction with the prover, and after that interaction, the verifier gets the specific input.\\n\\nL is in OIP if there exists a randomized, polynomial time interrogator I which takes an input size and interacts with a prover to produce a witness, and polynomial time verifier V that takes an input and a witness so that\\n\\nGiven an input size n, there is prover so that I given n and interacting with the prover produces a witness w so that, for any input x of length n where x is in L, V accepts on x and w.\\nFor any x not in L of length n, for any prover interacting with I on input n gives a witness w' which V will reject with x and w' with probability at least 2/3.\\n\\nOIP = IP ∩ P/poly [GM15].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :OIP "IP where only the input size is known during the interaction with the prover, and after that interaction, the verifier gets the specific input.\\n\\nL is in OIP if there exists a randomized, polynomial time interrogator I which takes an input size and interacts with a prover to produce a witness, and polynomial time verifier V that takes an input and a witness so that\\n\\n* Given an input size n, there is prover so that I given n and interacting with the prover produces a witness w so that, for any input x of length n where x is in L, V accepts on x and w.\\n* For any x not in L of length n, for any prover interacting with I on input n gives a witness w' which V will reject with x and w' with probability at least 2/3.\\n\\nOIP = IP ∩ P/poly [GM15].")
 Declaration(NamedIndividual(:IP))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 Declaration(NamedIndividual(:P))
@@ -31,4 +31,7 @@ ClassAssertion(:Class :P)
 # here we state the inclusion in each of the two intersected classes.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") :isSubClassOf :OIP :IP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") :isSubClassOf :OIP <https://ontoplex.org/P/poly>)
+AnnotationAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") fowl:tptp_annotation :OIP "fof(oip_equals_ip_cap_p_poly, axiom, (![P]: ('isMemberOf'(P, 'OIP') <=> ('isMemberOf'(P, 'IP') & 'isMemberOf'(P, 'P/poly'))))).")
+# OIP is IP where only the input size is known during the interaction with the prover.
+ObjectPropertyAssertion(:isInputObliviousVersionOf :OIP :IP)
 )

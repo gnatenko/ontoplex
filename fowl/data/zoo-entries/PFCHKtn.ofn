@@ -13,13 +13,12 @@ Ontology(
 # Declaration for the class PFCHK(log n).
 Declaration(NamedIndividual(:PFCHK_log))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PFCHK_log "PFCHK(t(n)): Proof-Checker")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PFCHK_log "The class of decision problems solvable in time O(t(n)) by a nondeterministic Turing machine, as follows.  The machine is given oracle access to a proof string of unbounded length.\\n\\nIf the answer is \"yes,\" then there exists a value of the proof string such that all computation paths accept.\\nIf the answer is \"no,\" then for all values of the proof string, there exists a computation path that rejects.\\n\\nCredited in [For94] to S. Arora, R. Impagliazzo, and U. Vazirani.\\n\\nAn interesting question is whether NP = PFCHK(log n) relative to all possible oracles.  Fortnow [For94] observes that the answer depends on what oracle access mechanism is used.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PFCHK_log "The class of decision problems solvable in time O(t(n)) by a nondeterministic Turing machine, as follows. The machine is given oracle access to a proof string of unbounded length.\\n\\n* If the answer is \"yes,\" then there exists a value of the proof string such that all computation paths accept.\\n* If the answer is \"no,\" then for all values of the proof string, there exists a computation path that rejects.\\n\\nCredited in [For94] to S. Arora, R. Impagliazzo, and U. Vazirani.\\n\\nAn interesting question is whether NP = PFCHK(log n) relative to all possible oracles. Fortnow [For94] observes that the answer depends on what oracle access mechanism is used.")
 ClassAssertion(:Class :PFCHK_log)
 AnnotationAssertion(rdfs:label :PFCHK_log "PFCHK(log n)")
 AnnotationAssertion(:comment :PFCHK_log "The class of decision problems solvable by a proof-checker in logarithmic time, as described in [For94].")
 AnnotationAssertion(:comment :PFCHK_log "Credited in [For94] to S. Arora, R. Impagliazzo, and U. Vazirani.")
 AnnotationAssertion(:reference/zoo :PFCHK_log "[For94]")
-AnnotationAssertion(:reference/doi :PFCHK_log "10.1007/978-3-642-75357-2_8")
 # Declaration for the complexity class NP.
 Declaration(NamedIndividual(:NP))
 ClassAssertion(:Class :NP)
@@ -41,4 +40,5 @@ ObjectPropertyAssertion(
 # The open question of whether NP = PFCHK(log n) relative to all oracles.
 # This is a hypothetical statement, qualified by universal quantification over oracles.
 # The universal quantification is not expressible in OWL and is captured in a TPTP annotation.
+AnnotationAssertion(Annotation(:reference/zoo "[For94]") Annotation(rdfs:comment "An interesting question is whether NP = PFCHK(log n) relative to all possible oracles. Fortnow observes that the answer depends on what oracle access mechanism is used.") :openFormula :PFCHK_log "fof(np_equals_pfchk_log_all_oracles, hypothesis, (![A]: ('Oracle'(A) => 'isEqualTo'(relativize('NP', A), relativize('PFCHK_log', A))))).")
 )

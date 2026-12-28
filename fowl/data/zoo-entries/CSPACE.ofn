@@ -3,11 +3,13 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/CL/poly>))
+ClassAssertion(:Class <https://ontoplex.org/CL/poly>)
 # New property declarations for Catalytic Space
 # Individual declarations
 Declaration(NamedIndividual(:CSPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :CSPACE "CSPACE: Catalytic space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :CSPACE "A catalytic Turing machine with space s and catalytic space c is defined as an ordinary Turing machine with a worktape of size s plus an additional worktape of size c, called the catalytic tape, with the restriction that the catalytic tape starts in some configuration \\tau \\in \\{0,1\\}^c and with the restriction that every computation path of the machine ends with the catalytic tape in the same configuration \\tau.\\n\\nCSPACE(s,c) is the class of decision problems recognizable by catalytic Turing machines with space s and catalytic space c. In most works c is exponential in s, as this is the largest amount of catalytic space which can still be addressed into by the worktape.\\n\\nDefined in [BCKLS14]. Main variant studied is CL.\\n\\nCan also be defined non-uniformly by way of catalytic branching programs [GKM15], but the relationship to traditional advice classes (i.e. CSPACE/poly) is unknown. In this setting the relationship between s and c is less constrained, often with s being constant.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CSPACE "A catalytic Turing machine with space s and catalytic space c is defined as an ordinary Turing machine with a worktape of size s plus an additional worktape of size c, called the catalytic tape, with the restriction that the catalytic tape starts in some configuration τ ∈ {0,1}^c and with the restriction that every computation path of the machine ends with the catalytic tape in the same configuration τ.\\n\\nCSPACE(s,c) is the class of decision problems recognizable by catalytic Turing machines with space s and catalytic space c. In most works c is exponential in s, as this is the largest amount of catalytic space which can still be addressed into by the worktape.\\n\\nDefined in [BCKLS14]. Main variant studied is CL.\\n\\nCan also be defined non-uniformly by way of catalytic branching programs [GKM15], but the relationship to traditional advice classes (i.e. CSPACE/poly) is unknown. In this setting the relationship between s and c is less constrained, often with s being constant.")
 Declaration(NamedIndividual(:CL))
 Declaration(NamedIndividual(:_cl_bounds))
 Declaration(NamedIndividual(:Log))
@@ -16,7 +18,7 @@ Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Class :CSPACE)
 AnnotationAssertion(rdfs:comment :CSPACE "The CSPACE(s,c) family: decision problems recognizable by catalytic Turing machines with space s and catalytic space c. CL is the main variant studied, corresponding to s=log(n) and c=poly(n).")
 ClassAssertion(:Class :CL)
-ClassAssertion(:Class <https://ontoplex.org/CL/poly>)
+
 ClassAssertion(:AbstractEntity :_cl_bounds)
 ClassAssertion(:Bound :Log)
 ClassAssertion(:Bound :Poly)
@@ -38,13 +40,19 @@ ObjectPropertyAssertion(:hasWorkSpaceBound :_cl_bounds :Log)
 ObjectPropertyAssertion(:hasCatalyticSpaceBound :_cl_bounds :Poly)
 AnnotationAssertion(:comment :_cl_bounds "The bounds s=log(n) and c=poly(n) are taken from the CL entry (the main variant studied); they are not stated in the CSPACE text.")
 # Axioms and annotations for the non-uniform version CL/poly
-AnnotationAssertion(
-    :comment
-    <https://ontoplex.org/CL/poly>
-    "The non-uniform version of CL. The relationship to the base class CL (e.g. whether they are equal) is unknown."
-)
+AnnotationAssertion( :comment <https://ontoplex.org/CL/poly> "The version of CL with polynomial-size advice. How the catalytic branching program model relates to such traditional advice classes is unknown." )
 ObjectPropertyAssertion(
     Annotation(:comment "CL/poly as the polynomial-advice version of CL. The text leaves open the relationship of the non-uniform (catalytic branching program) definition to the traditional advice classes; this assertion captures only the advice reading of CL/poly.")
     :extendsByAdvice_polynomial <https://ontoplex.org/CL/poly> :CL
 )
+Declaration(NamedIndividual(:CL_catalytic_branching_programs))
+ClassAssertion(:Class :CL_catalytic_branching_programs)
+AnnotationAssertion(Annotation(:reference/zoo "[GKM15]") :comment :CL_catalytic_branching_programs "The non-uniform counterpart of CL defined by way of catalytic branching programs.")
+Declaration(NamedIndividual(:_claim_CSPACE_1))
+ClassAssertion(:Claim :_claim_CSPACE_1)
+AnnotationAssertion(:claimStatus :_claim_CSPACE_1 "open")
+AnnotationAssertion(:claimRelation :_claim_CSPACE_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_CSPACE_1 :CL_catalytic_branching_programs)
+ObjectPropertyAssertion(:claimObject :_claim_CSPACE_1 <https://ontoplex.org/CL/poly>)
+AnnotationAssertion(Annotation(:reference/zoo "[BCKLS14]") fowl:tptp_annotation :CSPACE "fof(cspace_definition, axiom, ((![M, X, T, PATH]: ((is_catalytic_turing_machine(M) & is_computation_path(PATH, M, X, T)) => final_catalytic_tape(PATH) = T)) & (![C, B, S, K]: (('isDefinedByCatalyticSpace'(C, B) & 'hasWorkSpaceBound'(B, S) & 'hasCatalyticSpaceBound'(B, K)) => (![P]: ('isMemberOf'(P, C) <=> (?[M]: (is_catalytic_turing_machine(M) & decides(M, P) & uses_work_space(M, S) & uses_catalytic_space(M, K))))))))).")
 )

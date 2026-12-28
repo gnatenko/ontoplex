@@ -19,11 +19,11 @@ Ontology(
     ############################
     Declaration(NamedIndividual(:QPLIN))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QPLIN "QPLIN: Linear Quasipolynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPLIN "Equals DTIME(n^O(log n)).\\n\\nHas the same relationship to QP that E does to EXP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPLIN "Equals DTIME(n^{O(log n)}).\\n\\nHas the same relationship to QP that E does to EXP.")
     Declaration(NamedIndividual(:QP))
     Declaration(NamedIndividual(:E))
     Declaration(NamedIndividual(:EXP))
-    Declaration(NamedIndividual(<https://ontoplex.org/n^O[log_n]>))
+    Declaration(NamedIndividual(<https://ontoplex.org/n~O(log_n)>))
     ############################
     #   Class Assertions
     ############################
@@ -35,15 +35,17 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPLIN "Equals DTIME(n^O(log
     ClassAssertion(:Class :E)
     ClassAssertion(:Class :EXP)
     
-    ClassAssertion(:Bound <https://ontoplex.org/n^O[log_n]>)
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/n^O[log_n]> "The class of functions f(n) = n[power]O(log n).")
+    ClassAssertion(:Bound <https://ontoplex.org/n~O(log_n)>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/n~O(log_n)> "The class of functions f(n) = n[power]O(log n).")
     ############################
     #   Property Assertions
     ############################
     # Equals DTIME(n[power]O(log n)).
     
-    ObjectPropertyAssertion(:dTime :QPLIN <https://ontoplex.org/n^O[log_n]>)
+    ObjectPropertyAssertion(:dTime :QPLIN <https://ontoplex.org/n~O(log_n)>)
     # Has the same relationship to QP that E does to EXP.
     ObjectPropertyAssertion(:isLinearTimeVersionOf :QPLIN :QP)
     ObjectPropertyAssertion(:isLinearTimeVersionOf :E :EXP)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/n~O(log_n)> "n^O(log_n)")
+ObjectPropertyAssertion(:isStrictSubClassOf :QPLIN :QP)
 )

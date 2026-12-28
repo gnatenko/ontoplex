@@ -59,4 +59,5 @@ ObjectPropertyAssertion(
 )
 # As a consequence of both UL/poly and UL/mpoly being equal to NL/poly, they are equal to each other.
 ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/UL/poly> <https://ontoplex.org/UL/mpoly>)
+ObjectPropertyAssertion(:extendsByAdvice_mpolynomial <https://ontoplex.org/UL/mpoly> :UL)
 )

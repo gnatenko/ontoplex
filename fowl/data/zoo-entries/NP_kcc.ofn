@@ -4,45 +4,50 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
-Declaration(NamedIndividual(<https://ontoplex.org/NP_k^cc>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NP_k^cc> "NP_k^cc: NP^cc in NOF model, k players")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NP_k^cc> "Has the same relation to NP^cc and NP as P_k^cc does to P^cc and {{zcls|p|p}}.\\n\\nNP_k^cc is not contained in BPP_k^cc for k\\le(1-\\delta)\\cdot\\log n players, for any constant \\delta>0. As a result, NP_k^cc is not equal to RP_k^cc under the same conditions {{zcite|DP08}}.")
-Declaration(NamedIndividual(<https://ontoplex.org/NP^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/NP_k~cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NP_k~cc> "NP_k^cc: NP^cc in NOF model, k players")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NP_k~cc> "Has the same relation to NP^cc and NP as P_k^cc does to P^cc and P.\\n\\nNP_k^cc is not contained in BPP_k^cc for k≤(1-δ)·log n players, for any constant δ>0. As a result, NP_k^cc is not equal to RP_k^cc under the same conditions [DP08].")
+Declaration(NamedIndividual(<https://ontoplex.org/NP~cc>))
 Declaration(NamedIndividual(:NP))
-Declaration(NamedIndividual(<https://ontoplex.org/P_k^cc>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/P_k~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~cc>))
 Declaration(NamedIndividual(:P))
-Declaration(NamedIndividual(<https://ontoplex.org/BPP_k^cc>))
-Declaration(NamedIndividual(<https://ontoplex.org/RP_k^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP_k~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/RP_k~cc>))
 ############################
 #   Class Assertions
 ############################
-ClassAssertion(:Class <https://ontoplex.org/NP_k^cc>)
-ClassAssertion(:Class <https://ontoplex.org/NP^cc>)
+ClassAssertion(:Class <https://ontoplex.org/NP_k~cc>)
+ClassAssertion(:Class <https://ontoplex.org/NP~cc>)
 ClassAssertion(:Class :NP)
-ClassAssertion(:Class <https://ontoplex.org/P_k^cc>)
-ClassAssertion(:Class <https://ontoplex.org/P^cc>)
+ClassAssertion(:Class <https://ontoplex.org/P_k~cc>)
+ClassAssertion(:Class <https://ontoplex.org/P~cc>)
 ClassAssertion(:Class :P)
-ClassAssertion(:Class <https://ontoplex.org/BPP_k^cc>)
-ClassAssertion(:Class <https://ontoplex.org/RP_k^cc>)
+ClassAssertion(:Class <https://ontoplex.org/BPP_k~cc>)
+ClassAssertion(:Class <https://ontoplex.org/RP_k~cc>)
 ############################
 #   Annotations
 ############################
-AnnotationAssertion(rdfs:label <https://ontoplex.org/NP_k^cc> "NP_k[power]cc")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/NP_k^cc> "The class NP[power]cc in the Number-on-Forehead (NOF) communication complexity model with k players.")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/NP_k^cc> "The relation of NP_k[power]cc to NP[power]cc and NP is analogous to the relation of P_k[power]cc to P[power]cc and P.")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP_k~cc> "NP_k[power]cc")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/NP_k~cc> "The class NP[power]cc in the Number-on-Forehead (NOF) communication complexity model with k players.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/NP_k~cc> "The relation of NP_k[power]cc to NP[power]cc and NP is analogous to the relation of P_k[power]cc to P[power]cc and P.")
 ############################
 #   Object Property Assertions
 ############################
-ObjectPropertyAssertion(
-    Annotation(rdfs:comment "This holds for k <= (1-delta)*log(n) players, for any constant delta > 0.")
-    :isNotSubClassOf <https://ontoplex.org/NP_k^cc> <https://ontoplex.org/BPP_k^cc>
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DP08]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-014/index.html") Annotation(:reference/doi "10.48550/arXiv.0802.3860") Annotation(rdfs:comment "This holds for k <= (1-delta)*log(n) players, for any constant delta > 0.") :isNotSubClassOf <https://ontoplex.org/NP_k~cc> <https://ontoplex.org/BPP_k~cc>)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[DP08]")
     Annotation(:reference/eccc "https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-014/index.html")
     Annotation(:reference/doi "10.48550/arXiv.0802.3860")
     Annotation(rdfs:comment "A result of NP_k[power]cc not being contained in BPP_k[power]cc. This holds under the same conditions: for k <= (1-delta)*log(n) players, for any constant delta > 0.")
-    :isNotSubClassOf <https://ontoplex.org/NP_k^cc> <https://ontoplex.org/RP_k^cc>
+    :isNotSubClassOf <https://ontoplex.org/NP_k~cc> <https://ontoplex.org/RP_k~cc>
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP~cc> "NP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P_k~cc> "P_k^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~cc> "P^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP_k~cc> "BPP_k^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/RP_k~cc> "RP_k^cc")
+AnnotationAssertion(Annotation(:reference/zoo "[DP08]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-014/index.html") Annotation(:reference/doi "10.48550/arXiv.0802.3860") Annotation(rdfs:comment "K is the number of players as a function of n; np_k_cc(K), bpp_k_cc(K) and rp_k_cc(K) are the classes NP_k[power]cc, BPP_k[power]cc and RP_k[power]cc for K players; at_least_two_players(K) says K(n) >= 2; at_most_one_minus_delta_times_log(K, Delta) says K(n) <= (1-Delta)*log(n).") fowl:tptp_annotation <https://ontoplex.org/NP_k~cc> "fof(np_k_cc_separations, axiom, (![K, Delta:$real]: (($greater(Delta, 0.0) & at_least_two_players(K) & at_most_one_minus_delta_times_log(K, Delta)) => ('isMultiPlayerVersionOf'(np_k_cc(K), 'NP~cc') & 'isMultiPlayerVersionOf'(bpp_k_cc(K), 'BPP~cc') & ~ 'isSubClassOf'(np_k_cc(K), bpp_k_cc(K)) & ~ 'isEqualTo'(np_k_cc(K), rp_k_cc(K)))))).")
+ObjectPropertyAssertion(:isMultiPlayerVersionOf <https://ontoplex.org/NP_k~cc> <https://ontoplex.org/NP~cc>)
+ObjectPropertyAssertion(:isKPlayerCommunicationVersionOf <https://ontoplex.org/NP_k~cc> :NP)
 )

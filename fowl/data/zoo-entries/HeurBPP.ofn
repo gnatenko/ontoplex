@@ -6,6 +6,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:BPP))
+ClassAssertion(:Class :BPP)
 Declaration(NamedIndividual(:HeurBPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurBPP "HeurBPP: Heuristic BPP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurBPP "The class of problems for which a 1-1/poly(n) fraction of instances are solvable by a BPP machine.\\n\\n[FS04] showed a strict hierarchy theorem for HeurBPP; thus, HeurBPP does not equal HeurBPTIME(n^c) for any fixed c.")
@@ -18,16 +20,13 @@ ClassAssertion(:Class :HeurBPP)
 ############################
 # HeurBPP is the heuristic version of BPP.
 ObjectPropertyAssertion(:isHeuristicVersionOf :HeurBPP :BPP)
-# The hierarchy theorem for HeurBPP from [FS04] implies that
+# By definition,
 # HeurBPP is the union of its time hierarchy levels (HeurBPTIME(n[power]c)).
-# This implies HeurBPP != HeurBPTIME(n[power]c) for any fixed c.
+# That HeurBPP != HeurBPTIME(n[power]c) for any fixed c is the theorem of [FS04], stated as a formula.
 Declaration(NamedIndividual(:_heurbpp_th))
 ClassAssertion(:Hierarchy :_heurbpp_th)
 AnnotationAssertion(rdfs:comment :_heurbpp_th "The strict time hierarchy for HeurBPP, comprised of classes HeurBPTIME(n[power]c) for constants c.")
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[FS04]")
-    Annotation(:reference/doi "10.1109/FOCS.2004.33")
-    Annotation(rdfs:comment "This axiom formalises the statement that [FS04] showed a strict hierarchy theorem for HeurBPP, and thus HeurBPP is not equal to HeurBPTIME(n[power]c) for any fixed c. This is modeled by stating that HeurBPP is the union of the corresponding hierarchy.")
-    :isUnionOf :HeurBPP :_heurbpp_th
-)
+ObjectPropertyAssertion( Annotation(rdfs:comment "HeurBPP is the union of the classes HeurBPTIME(n[power]c) over all constants c.") :isUnionOf :HeurBPP :_heurbpp_th )
+# [FS04]: strict hierarchy theorem; HeurBPP does not equal HeurBPTIME(n[power]c) for any fixed c.
+AnnotationAssertion(Annotation(:reference/zoo "[FS04]") Annotation(:reference/doi "10.1109/FOCS.2004.33") fowl:tptp_annotation :HeurBPP "fof(heurbpp_not_fixed_poly_time, axiom, (![K:$int, C]: (($greater(K, 0) & 'heurBpTime'(C, n_power(K))) => ('isFromHierarchy'(C, '_heurbpp_th') & 'isStrictSubClassOf'(C, 'HeurBPP'))))).")
 )

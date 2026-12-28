@@ -8,14 +8,14 @@ Ontology(
 ############################
 Declaration(NamedIndividual(<https://ontoplex.org/MIP*>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/MIP*> "MIP*: MIP With Quantum Provers")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/MIP*> "Same as MIP, except that the provers can share arbitrarily many entangled qubits.  The verifier is classical, as are all messages between the provers and verifier.\\n\\nDefined in [CHT+04], where evidence was given suggesting that MIP* does not \"obviously\" equal NEXP.\\n\\nMIP* contains NEXP [IV12]. By contrast, MIP, the corresponding class without entanglement, equals NEXP (and even MIP[2,1] with two provers and one round equals NEXP).\\n\\nEven MIP*[4,poly] and MIP[5,1] contain NEXP [IV12].\\n\\nMIP*[2,1] contains XOR-MIP*[2,1].\\n\\nIn 2012 it was shown that QMIP = MIP* [RUV12].\\n\\nIn 2020 it was shown that MIP* = RE [JNVWY20].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/MIP*> "Same as MIP, except that the provers can share arbitrarily many entangled qubits. The verifier is classical, as are all messages between the provers and verifier.\\n\\nDefined in [CHT+04], where evidence was given suggesting that MIP* does not \"obviously\" equal NEXP.\\n\\nMIP* contains NEXP [IV12]. By contrast, MIP, the corresponding class without entanglement, equals NEXP (and even MIP[2,1] with two provers and one round equals NEXP).\\n\\nEven MIP*[4,poly] and MIP[5,1] contain NEXP [IV12].\\n\\nMIP*[2,1] contains XOR-MIP*[2,1].\\n\\nIn 2012 it was shown that QMIP = MIP* [RUV12]\\n\\nIn 2020 it was shown that MIP* = RE [JNVWY20].")
 Declaration(NamedIndividual(:MIP))
 Declaration(NamedIndividual(:NEXP))
 Declaration(NamedIndividual(:MIP_2_1))
 Declaration(NamedIndividual(<https://ontoplex.org/MIP*_4_poly>))
 Declaration(NamedIndividual(:MIP_5_1))
-Declaration(NamedIndividual(<https://ontoplex.org/MIP*_2_1>))
-Declaration(NamedIndividual(<https://ontoplex.org/XOR-MIP*_2_1>))
+Declaration(NamedIndividual(<https://ontoplex.org/MIP-*-2-1>))
+Declaration(NamedIndividual(<https://ontoplex.org/XOR-MIP-*-2-1>))
 Declaration(NamedIndividual(:QMIP))
 Declaration(NamedIndividual(:RE))
 ############################
@@ -27,8 +27,8 @@ ClassAssertion(:Class :NEXP)
 ClassAssertion(:Class :MIP_2_1)
 ClassAssertion(:Class <https://ontoplex.org/MIP*_4_poly>)
 ClassAssertion(:Class :MIP_5_1)
-ClassAssertion(:Class <https://ontoplex.org/MIP*_2_1>)
-ClassAssertion(:Class <https://ontoplex.org/XOR-MIP*_2_1>)
+ClassAssertion(:Class <https://ontoplex.org/MIP-*-2-1>)
+ClassAssertion(:Class <https://ontoplex.org/XOR-MIP-*-2-1>)
 ClassAssertion(:Class :QMIP)
 ClassAssertion(:Class :RE)
 ############################
@@ -46,8 +46,8 @@ AnnotationAssertion(rdfs:label :NEXP "NEXP")
 AnnotationAssertion(rdfs:label :MIP_2_1 "MIP[2,1]")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/MIP*_4_poly> "MIP*[4,poly]")
 AnnotationAssertion(rdfs:label :MIP_5_1 "MIP[5,1]")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/MIP*_2_1> "MIP*[2,1]")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/XOR-MIP*_2_1> "XOR-MIP*[2,1]")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/MIP-*-2-1> "MIP*[2,1]")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/XOR-MIP-*-2-1> "XOR-MIP*[2,1]")
 AnnotationAssertion(rdfs:label :QMIP "QMIP")
 AnnotationAssertion(rdfs:label :RE "RE")
 ############################
@@ -75,7 +75,7 @@ ObjectPropertyAssertion(
 )
 # MIP*[2,1] contains XOR-MIP*[2,1].
 ObjectPropertyAssertion(
-    :isSubClassOf <https://ontoplex.org/XOR-MIP*_2_1> <https://ontoplex.org/MIP*_2_1>
+    :isSubClassOf <https://ontoplex.org/XOR-MIP-*-2-1> <https://ontoplex.org/MIP-*-2-1>
 )
 # In 2012 it was shown that QMIP = MIP* [RUV12].
 ObjectPropertyAssertion(
@@ -86,20 +86,16 @@ ObjectPropertyAssertion(
 # In 2020 it was shown that MIP* = RE [JNVWY20].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[JNVWY20]")
-    Annotation(:reference/doi "10.1007/springerreference_5823")
+    Annotation(:reference/arxiv "2001.04383")
     :isEqualTo <https://ontoplex.org/MIP*> :RE
 )
 # By contrast, MIP, the corresponding class without entanglement, equals NEXP,
 # and even MIP[2,1] with two provers and one round equals NEXP.
 ObjectPropertyAssertion(Annotation(rdfs:comment "MIP, the corresponding class without entanglement, equals NEXP.") :isEqualTo :MIP :NEXP)
 ObjectPropertyAssertion(Annotation(rdfs:comment "Even MIP[2,1] with two provers and one round equals NEXP.") :isEqualTo :MIP_2_1 :NEXP)
-# The suggestion in [CHT+04] that MIP* does not 'obviously' equal NEXP is
-# formalized as a hypothetical statement.
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[CHT+04]")
-    Annotation(:reference/arxiv "quant-ph/0404076")
-    Annotation(:reference/doi "10.1109/ccc.2004.1313847")
-    :isNotSubClassOf <https://ontoplex.org/MIP*> :NEXP
-)
+# [CHT+04] only gave evidence that MIP* does not 'obviously' equal NEXP (see the comment on MIP*).
+# Today MIP* is known not to be contained in NEXP, because MIP* = RE [JNVWY20].
+ObjectPropertyAssertion(Annotation(:reference/zoo "[JNVWY20]") Annotation(:reference/arxiv "2001.04383") Annotation(rdfs:comment "Consequence of MIP* = RE, since NEXP is strictly contained in RE.") :isNotSubClassOf <https://ontoplex.org/MIP*> :NEXP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CHT+04]") Annotation(:reference/arxiv "quant-ph/0404076") Annotation(:reference/doi "10.1109/ccc.2004.1313847") :isVersionWithoutEntanglementOf :MIP <https://ontoplex.org/MIP*>)
+
 )

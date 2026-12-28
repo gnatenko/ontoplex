@@ -4,7 +4,6 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-Prefix(ontoplex:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/mlog>))
@@ -30,7 +29,7 @@ ClassAssertion(:Class <https://ontoplex.org/BQP/mpoly>)
 ObjectPropertyAssertion(:extendsByAdvice_logarithmic <https://ontoplex.org/BQP/mlog> :BQP)
 # "Same as BQP/mpoly except that the advice is ... instead of a polynomial number."
 # This implies BQP/mpoly is BQP with polynomial advice.
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/BQP/mpoly> :BQP)
+ObjectPropertyAssertion(:extendsByAdvice_mpolynomial <https://ontoplex.org/BQP/mpoly> :BQP)
 # "Strictly contained in BQP/qlog [NY03]."
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[NY03]")

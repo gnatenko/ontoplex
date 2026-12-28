@@ -4,31 +4,35 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/Delta_2~p>))
+ClassAssertion(:Class <https://ontoplex.org/Delta_2~p>)
+Declaration(NamedIndividual(:_bh_2))
+ClassAssertion(:LevelOfHierarchy :_bh_2)
 Declaration(NamedIndividual(:BH))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BH "BH: Boolean Hierarchy Over NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :BH "The smallest class that contains NP and is closed under union, intersection, and complement.\\n\\nThe levels are defined as follows:\\n\\nBH_1 = NP.\\nBH_2i is the class of languages that are the intersection of a BH_2i-1 language with a coNP language.\\nBH_2i+1 is the class of languages that are the union of a BH_2i language with an NP language.\\n\\nThen BH is the union over all i of BH_i.\\n\\nDefined in [WW85].\\n\\nFor more detail see [CGH+88].\\n\\nContained in Δ_2P and indeed in P^NP[log].\\n\\nIf BH collapses at any level, then PH collapses to Σ_3P [Kad88].\\n\\n''See also'': {{zcls|d|dp}}, QH.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BH "The smallest class that contains NP and is closed under union, intersection, and complement.\\n\\nThe levels are defined as follows:\\n\\n* BH_1 = NP.\\n* BH_2i is the class of languages that are the intersection of a BH_{2i-1} language with a coNP language.\\n\\n* BH_{2i+1} is the class of languages that are the union of a BH_2i language with an NP language.\\n\\nThen BH is the union over all i of BH_i.\\n\\nDefined in [WW85].\\n\\nFor more detail see [CGH+88].\\n\\nContained in Δ_2P and indeed in P^{NP[log]}.\\n\\nIf BH collapses at any level, then PH collapses to Σ_3P [Kad88].\\n\\nSee also: DP, QH.")
 Declaration(NamedIndividual(:_bh))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:coNP))
-Declaration(NamedIndividual(:DP))
+Declaration(NamedIndividual(<https://ontoplex.org/D~p>))
 Declaration(NamedIndividual(:BH_1))
 Declaration(NamedIndividual(:BH_2))
-Declaration(NamedIndividual(:Delta_p_2))
-Declaration(NamedIndividual(:P_np_log))
-Declaration(NamedIndividual(:PH))
-Declaration(NamedIndividual(:Sigma_p_3))
+
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP(log)>))
+
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_3~p>))
 Declaration(NamedIndividual(:QH))
 # Class Assertions for complexity classes
 ClassAssertion(:Class :BH)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :coNP)
-ClassAssertion(:Class :DP)
+ClassAssertion(:Class <https://ontoplex.org/D~p>)
 ClassAssertion(:Class :BH_1)
 ClassAssertion(:Class :BH_2)
-ClassAssertion(:Class :Delta_p_2)
-ClassAssertion(:Class :P_np_log)
-ClassAssertion(:Class :PH)
-ClassAssertion(:Class :Sigma_p_3)
+
+ClassAssertion(:Class <https://ontoplex.org/P~NP(log)>)
+
+ClassAssertion(:Class <https://ontoplex.org/Sigma_3~p>)
 ClassAssertion(:Class :QH)
 # Class Assertion for the hierarchy object
 ClassAssertion(:Hierarchy :_bh)
@@ -55,21 +59,17 @@ ObjectPropertyAssertion(
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[WW85]")
     Annotation(:reference/doi "10.1007/BFb0028832")
-    :isEqualTo :BH_2 :DP
+    :isEqualTo :BH_2 <https://ontoplex.org/D~p>
 )
 # coNP is the class of complements for NP.
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 # Containment relations for BH.
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[CGH+88]")
-    Annotation(:reference/doi "10.1137/0217078")
-    :isSubClassOf :BH :Delta_p_2
-)
+ObjectPropertyAssertion( Annotation(:reference/zoo "[CGH+88]") Annotation(:reference/doi "10.1137/0217078") :isSubClassOf :BH <https://ontoplex.org/Delta_2~p> )
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CGH+88]")
     Annotation(:reference/doi "10.1137/0217078")
     Annotation(rdfs:comment "BH is contained in P[power]NP[log], which is P with oracle access to NP and a logarithmic bound on the number of queries.")
-    :isSubClassOf :BH :P_np_log
+    :isSubClassOf :BH <https://ontoplex.org/P~NP(log)>
 )
 # "If BH collapses at any level, then PH collapses to Sigma_3[power]P" [Kad88]
 # This conditional statement is not directly expressible in OWL and is captured by a comment annotated with :hypothesis and :reference.
@@ -83,6 +83,25 @@ AnnotationAssertion(
 )
 AnnotationAssertion(:reference/doi :BH "10.1109/sct.1988.5287")
 # See also relation from the source text.
-AnnotationAssertion(rdfs:seeAlso :BH :DP)
+AnnotationAssertion(rdfs:seeAlso :BH <https://ontoplex.org/D~p>)
 AnnotationAssertion(rdfs:seeAlso :BH :QH)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/D~p> "D^p")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(log)> "P^NP(log)")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_3~p> "Sigma_3^p")
+AnnotationAssertion(Annotation(:reference/zoo "[Kad88]") fowl:tptp_annotation :BH "fof(bh_collapse_implies_ph_collapse, axiom, ((?[C1, C2, L1, L2]: ('isLevelOf'(L1, '_bh') & 'isLevelOf'(L2, '_bh') & 'isNextLevel'(L1, L2) & 'isOnLevel'(C1, L1) & 'isOnLevel'(C2, L2) & 'isEqualTo'(C1, C2))) => 'isEqualTo'('PH', 'Sigma_3~p'))).")
+# BH is the smallest class that contains NP and is closed under union, intersection and complement.
+ObjectPropertyAssertion(:isClassOfComplementsFor :BH :BH)
+AnnotationAssertion(fowl:tptp_annotation :BH "fof(bh_closed_under_union_and_intersection, axiom, (![L1, L2]: (('isMemberOf'(L1, 'BH') & 'isMemberOf'(L2, 'BH')) => ('isMemberOf'(union(L1, L2), 'BH') & 'isMemberOf'(intersection(L1, L2), 'BH'))))).")
+AnnotationAssertion(fowl:tptp_annotation :BH "fof(bh_is_smallest_boolean_closure_of_np, axiom, (![C]: (('Class'(C) & 'isSubClassOf'('NP', C) & 'isClassOfComplementsFor'(C, C) & (![L1, L2]: (('isMemberOf'(L1, C) & 'isMemberOf'(L2, C)) => ('isMemberOf'(union(L1, L2), C) & 'isMemberOf'(intersection(L1, L2), C))))) => 'isSubClassOf'('BH', C)))).")
+Declaration(NamedIndividual(:_bh_1))
+ClassAssertion(:LevelOfHierarchy :_bh_1)
+# BH_1 and BH_2 are on the first and second level of the Boolean hierarchy.
+ObjectPropertyAssertion(:isLevelOf :_bh_1 :_bh)
+ObjectPropertyAssertion(:isLevelOf :_bh_2 :_bh)
+ObjectPropertyAssertion(:isNextLevel :_bh_1 :_bh_2)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[WW85]") Annotation(:reference/doi "10.1007/BFb0028832") :isOnLevel :BH_1 :_bh_1)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[WW85]") Annotation(:reference/doi "10.1007/BFb0028832") :isOnLevel :BH_2 :_bh_2)
+# Recursive definition of the levels; bh_class(K) is BH_K and bh_level(K) is its level.
+AnnotationAssertion(Annotation(:reference/zoo "[WW85]") Annotation(:reference/doi "10.1007/BFb0028832") fowl:tptp_annotation :BH "fof(bh_levels_definition, axiom, ((bh_class(1) = 'BH_1') & (bh_class(2) = 'BH_2') & (bh_level(1) = '_bh_1') & (bh_level(2) = '_bh_2') & (![K:$int]: ($greatereq(K, 1) => ('isLevelOf'(bh_level(K), '_bh') & 'isOnLevel'(bh_class(K), bh_level(K)) & 'isNextLevel'(bh_level(K), bh_level($sum(K, 1)))))) & (![I:$int, L]: ($greatereq(I, 1) => ('isMemberOf'(L, bh_class($product(2, I))) <=> (?[A, B]: ('isMemberOf'(A, bh_class($difference($product(2, I), 1))) & 'isMemberOf'(B, 'coNP') & (L = intersection(A, B))))))) & (![I:$int, L]: ($greatereq(I, 1) => ('isMemberOf'(L, bh_class($sum($product(2, I), 1))) <=> (?[A, B]: ('isMemberOf'(A, bh_class($product(2, I))) & 'isMemberOf'(B, 'NP') & (L = union(A, B))))))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[WW85]") Annotation(:reference/doi "10.1007/BFb0028832") fowl:tptp_annotation :BH "fof(bh_is_union_of_levels, axiom, (![L]: ('isMemberOf'(L, 'BH') <=> (?[K:$int]: ($greatereq(K, 1) & 'isMemberOf'(L, bh_class(K))))))).")
 )

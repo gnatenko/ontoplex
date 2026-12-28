@@ -3,21 +3,21 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
-    Declaration(NamedIndividual(<https://ontoplex.org/G[t]>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/G[t]> "G[t]: Stratification of Fixed-Parameter Tractable Problems")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/G[t]> "(Basically) the class of decision problems of the form (x,k) (k a parameter), that are solvable by a parameterized family of circuits with unbounded fanin and depth t.  A uniformity condition may also be imposed.\\n\\nDefined in [DF99], which should be consulted for the full definition.\\n\\nUniform G[P] (i.e. with no restriction on depth) is equal to FPT.")
+    Declaration(NamedIndividual(<https://ontoplex.org/G(t)>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/G(t)> "G[t]: Stratification of Fixed-Parameter Tractable Problems")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/G(t)> "(Basically) the class of decision problems of the form (x,k) (k a parameter), that are solvable by a parameterized family of circuits with unbounded fanin and depth t. A uniformity condition may also be imposed.\\n\\nDefined in [DF99], which should be consulted for the full definition.\\n\\nUniform G[P] (i.e. with no restriction on depth) is equal to FPT.")
     ClassAssertion(
         Annotation(rdfs:label "G[t]")
         Annotation(:reference/zoo "[DF99]")
         Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
         Annotation(rdfs:comment "Represents a stratification of fixed-parameter tractable problems. It is defined as the class of decision problems of the form (x,k) (where k is a parameter), that are solvable by a parameterized family of circuits with unbounded fan-in and depth t. A uniformity condition may also be imposed.")
-        :Class <https://ontoplex.org/G[t]>
+        :Class <https://ontoplex.org/G(t)>
     )
-    Declaration(NamedIndividual(<https://ontoplex.org/uniformG[P]>))
+    Declaration(NamedIndividual(<https://ontoplex.org/uniformG(P)>))
     ClassAssertion(
         Annotation(rdfs:label "Uniform G[P]")
         Annotation(rdfs:comment "Represents the class 'Uniform G[P]', which is a variant of G[t] with no restriction on depth (i.e. unbounded depth) and with a uniformity condition imposed.")
-        :Class <https://ontoplex.org/uniformG[P]>
+        :Class <https://ontoplex.org/uniformG(P)>
     )
     Declaration(NamedIndividual(:FPT))
     ClassAssertion(
@@ -28,6 +28,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/G[t]> 
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[DF99]")
         Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
-        :isEqualTo <https://ontoplex.org/uniformG[P]> :FPT
+        :isEqualTo <https://ontoplex.org/uniformG(P)> :FPT
     )
 )

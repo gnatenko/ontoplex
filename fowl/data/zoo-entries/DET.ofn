@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/NC~2>))
+ClassAssertion(:Class <https://ontoplex.org/NC~2>)
+Declaration(NamedIndividual(:Determinant))
+ClassAssertion(:Problem :Determinant)
 ############################
 #   Declarations
 ############################
@@ -23,7 +27,7 @@ ClassAssertion(:Class :FDET)
 ClassAssertion(:Class :GapL)
 ClassAssertion(:Problem :GraphIsomorphism)
 ClassAssertion(:Problem :IntegerMatrixDeterminant)
-ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+
 ClassAssertion(:Class :NL)
 ClassAssertion(:Class :PL)
 ############################
@@ -35,7 +39,7 @@ AnnotationAssertion(rdfs:label :FDET "FDET")
 AnnotationAssertion(rdfs:label :GapL "GapL")
 AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism")
 AnnotationAssertion(rdfs:label :IntegerMatrixDeterminant "Integer Matrix Determinant")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^2> "NC2")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~2> "NC2")
 AnnotationAssertion(rdfs:label :NL "NL")
 AnnotationAssertion(rdfs:label :PL "PL")
 AnnotationAssertion(
@@ -53,7 +57,7 @@ AnnotationAssertion(rdfs:comment :IntegerMatrixDeterminant "Represents the decis
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo85]") Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3") :isHardFor_wrtLogSpaceReductions :IntegerMatrixDeterminant :DET)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo85]") Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3") :isMemberOf :IntegerMatrixDeterminant :DET)
 # Contained in NC[power]2 [BCP83].
-ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :DET <https://ontoplex.org/NC^2>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :DET <https://ontoplex.org/NC~2>)
 # Contains NL [BCP83].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :NL :DET)
 # Contains PL [BCP83].
@@ -67,6 +71,6 @@ ObjectPropertyAssertion(:isFunctionVersionOf :FDET :DET)
 ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isEqualTo :FDET :GapL)
 # that is, the determinant of integer matrices is GapL-complete.
 # Completeness is hardness plus membership. Reductions are log-space.
-ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isHardFor_wrtLogSpaceReductions :IntegerMatrixDeterminant :GapL)
-ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isMemberOf :IntegerMatrixDeterminant :GapL)
+ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isHardFor_wrtLogSpaceReductions :Determinant :GapL)
+ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isMemberOf :Determinant :GapL)
 )

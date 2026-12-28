@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 Ontology(
+Declaration(NamedIndividual(:DoubleExpLin))
+ClassAssertion(:Bound :DoubleExpLin)
     Declaration(NamedIndividual(:BPEE))
     Declaration(NamedIndividual(:EE))
 
@@ -16,9 +18,9 @@ Ontology(
     ClassAssertion(:Class :EE)
     AnnotationAssertion(rdfs:label :EE "EE")
 
-
     ObjectPropertyAssertion(
         Annotation(rdfs:comment "The text states that BPEE has the same relation to EE as BPP does to P. The relation between BPP and P is :extendsByBoundedProbability.")
         :extendsByBoundedProbability :BPEE :EE
     )
+ObjectPropertyAssertion(:bpTime :BPEE :DoubleExpLin)
 )

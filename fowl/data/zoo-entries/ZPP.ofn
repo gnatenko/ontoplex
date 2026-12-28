@@ -10,7 +10,7 @@ Ontology(
 # Declaration of complexity classes
 Declaration(NamedIndividual(:ZPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :ZPP "ZPP: Zero-Error Probabilistic Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPP "Defined as RP ∩ coRP.\\n\\nDefined as the class of problems solvable by randomized algorithms that always return the correct answer, and whose expected running time (on any input) is polynomial, in [Gil77].  (Proposition 5.5(iii) in this paper shows that the two definitions above are equivalent.)\\n\\nContains the problem of testing whether an integer is prime [SS77] [AH87].\\n\\nIn contrast to BPP and RP, it is not known whether showing ZPP = P requires proving superpolynomial circuit lower bounds [KI02].\\n\\nThere exists an oracle relative to which ZPP = EXP [Hel84a], [Hel84b], [Kur85], [Hel86].\\n\\nHas the same p-measure as b|bpp = IM03.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPP "Defined as RP ∩ coRP.\\n\\nDefined as the class of problems solvable by randomized algorithms that always return the correct answer, and whose expected running time (on any input) is polynomial, in [Gil77]. (Proposition 5.5(iii) in this paper shows that the two definitions above are equivalent.)\\n\\nContains the problem of testing whether an integer is prime [SS77] [AH87].\\n\\nIn contrast to BPP and RP, it is not known whether showing ZPP = P requires proving superpolynomial circuit lower bounds [KI02].\\n\\nThere exists an oracle relative to which ZPP = EXP [Hel84a], [Hel84b], [Kur85], [Hel86].\\n\\nHas the same p-measure as RP. Moreover, this measure is either zero or one. If the measure is non-zero, then ZPP = BPP = EXP [IM03].")
 ClassAssertion(:Class :ZPP)
 AnnotationAssertion(rdfs:label :ZPP "ZPP")
 AnnotationAssertion(rdfs:comment :ZPP "Zero-Error Probabilistic Polynomial-Time")
@@ -23,9 +23,7 @@ AnnotationAssertion(rdfs:label :coRP "coRP")
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :P "P")
-Declaration(NamedIndividual(:BPP))
-ClassAssertion(:Class :BPP)
-AnnotationAssertion(rdfs:label :BPP "BPP")
+
 Declaration(NamedIndividual(:EXP))
 ClassAssertion(:Class :EXP)
 AnnotationAssertion(rdfs:label :EXP "EXP")
@@ -65,13 +63,15 @@ ObjectPropertyAssertion(
     :isMemberOf :PRIMES :ZPP
 )
 # Fact: ZPP = P is a major open problem.
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[KI02]")
-    Annotation(:reference/doi "10.1007/s00037-004-0182-6")
-    Annotation(rdfs:comment "In contrast to BPP and RP, it is not known whether showing ZPP = P requires proving superpolynomial circuit lower bounds.")
-    :isEqualTo :ZPP :P
-)
+Declaration(NamedIndividual(:_claim_ZPP_1))
+ClassAssertion(:Claim :_claim_ZPP_1)
+AnnotationAssertion(:claimStatus :_claim_ZPP_1 "open")
+AnnotationAssertion(:claimRelation :_claim_ZPP_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_ZPP_1 :ZPP)
+ObjectPropertyAssertion(:claimObject :_claim_ZPP_1 :P)
+AnnotationAssertion(:reference/zoo :_claim_ZPP_1 "[KI02]")
+AnnotationAssertion(:reference/doi :_claim_ZPP_1 "10.1007/s00037-004-0182-6")
+AnnotationAssertion(rdfs:comment :_claim_ZPP_1 "In contrast to BPP and RP, it is not known whether showing ZPP = P requires proving superpolynomial circuit lower bounds.")
 # Fact: There exists an oracle relative to which ZPP = EXP.
 # We represent the existentially quantified oracle via a named individual (Skolem constant).
 Declaration(NamedIndividual(:_oracle_for_ZPP_eq_EXP))
@@ -100,11 +100,12 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1016/s0019-9958(86)80012-2")
     :isEqualTo :ZPP_pow_A_for_EXP :EXP_pow_A_for_ZPP
 )
-# Fact: Has the same p-measure as b|bpp = IM03.
+# Fact: Has the same p-measure as RP [IM03].
 # This requires a new property, as p-measure is not in the base ontology.
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[IM03]")
-    Annotation(:reference/doi "10.1016/j.ic.2009.02.002")
-    :hasSamePMeasureAs :ZPP :BPP
+ObjectPropertyAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") :hasSamePMeasureAs :ZPP :RP)
+AnnotationAssertion(Annotation(:comment "ZPP is the intersection of RP and co-RP.") fowl:tptp_annotation :ZPP "fof(zpp_is_intersection_of_rp_and_corp, axiom, (![X]: ('isMemberOf'(X, 'ZPP') <=> ('isMemberOf'(X, 'RP') & 'isMemberOf'(X, 'coRP'))))).")
+AnnotationAssertion(
+    fowl:tptp_annotation :ZPP "fof(zpp_definition_intersection, axiom, (![X]: ('Problem'(X) => ('isMemberOf'(X, 'ZPP') <=> ('isMemberOf'(X, 'RP') & 'isMemberOf'(X, 'coRP'))))))."
 )
+AnnotationAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") Annotation(rdfs:comment "The p-measure of RP and ZPP is zero or one; if it is not zero, then ZPP = BPP = EXP.") fowl:tptp_annotation :ZPP "fof(rp_zpp_zero_one_law, axiom, (p_measure_is_zero('RP') | (p_measure_is_one('RP') & 'isEqualTo'('ZPP', 'BPP') & 'isEqualTo'('BPP', 'EXP')))).")
 )

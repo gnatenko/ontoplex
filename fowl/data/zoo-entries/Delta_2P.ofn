@@ -4,15 +4,17 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Lin))
+ClassAssertion(:Bound :Lin)
 ############################
 #   Named Individuals
 ############################
 # Classes
 Declaration(NamedIndividual(:BH))
 Declaration(NamedIndividual(:BPP))
-Declaration(NamedIndividual(:Delta_2P))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :Delta_2P "Δ_2P: P With NP Oracle")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Delta_2P "A level of PH, the polynomial hierarchy.\\n\\nOne Δ_2P-complete problem: Given a Boolean formula, does the lexicographically last satisfying assignment end with a 1? [Kre88]\\n\\nContains BH.\\n\\nThere exists an oracle relative to which Δ_2P is not contained in PP [Bei94].\\n\\nThere exists another oracle relative to which Δ_2P is contained in P/poly [BGS75], and indeed has linear-size circuits [Wil85].\\n\\nThere exists an oracle B for which BPP^B is exponentially more powerful than Δ_2P^B [KV96].\\n\\nIf P = NP, then any polynomial-size circuit C can be learned in Δ_2P with C oracle [Aar06].")
+Declaration(NamedIndividual(<https://ontoplex.org/Delta_2~p>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/Delta_2~p> "Δ_2P: P With NP Oracle")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/Delta_2~p> "A level of PH, the polynomial hierarchy.\\n\\nOne Δ_2P-complete problem: Given a Boolean formula, does the lexicographically last satisfying assignment end with a 1? [Kre88]\\n\\nContains BH.\\n\\nThere exists an oracle relative to which Δ_2P is not contained in PP [Bei94].\\n\\nThere exists another oracle relative to which Δ_2P is contained in P/poly [BGS75], and indeed has linear-size circuits [Wil85].\\n\\nThere exists an oracle B for which BPP^B is exponentially more powerful than Δ_2P^B [KV96].\\n\\nIf P = NP, then any polynomial-size circuit C can be learned in Δ_2P with C oracle [Aar06].")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:PP))
@@ -46,7 +48,7 @@ ClassAssertion(:Class :P)
 ClassAssertion(:Class :PP)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ClassAssertion(:Class :P_lin)
-ClassAssertion(:Class.Relative :Delta_2P)
+ClassAssertion(:Class.Relative <https://ontoplex.org/Delta_2~p>)
 ClassAssertion(:Class.Relative :Delta_2P_C_oracle)
 ClassAssertion(:Class.Relative :_BPP_rel_B_kv96)
 ClassAssertion(:Class.Relative :_Delta_2P_rel_A_bei94)
@@ -66,25 +68,25 @@ ClassAssertion(:LevelOfHierarchy :_ph_level_2)
 #   Facts and Relations
 ############################
 # [Delta]_2P definition: P with an NP Oracle (SAT)
-AnnotationAssertion(:comment :Delta_2P "P With NP Oracle")
-ObjectPropertyAssertion(:hasBase :Delta_2P :P)
-ObjectPropertyAssertion(:hasPower :Delta_2P :SAT)
+AnnotationAssertion(:comment <https://ontoplex.org/Delta_2~p> "P With NP Oracle")
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Delta_2~p> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/Delta_2~p> :SAT)
 # SAT is an NP-complete oracle
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
 # A level of PH, the polynomial hierarchy.
 AnnotationAssertion(:comment :_ph "The polynomial hierarchy")
 ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
-ObjectPropertyAssertion(:isOnLevel :Delta_2P :_ph_level_2)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Delta_2~p> :_ph_level_2)
 # One [Delta]_2P-complete problem: Given a Boolean formula, does the lexicographically last satisfying assignment end with a 1?
 AnnotationAssertion(:comment :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 "Given a Boolean formula, does the lexicographically last satisfying assignment end with a 1?")
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1007/978-3-540-35447-5_25") :isMemberOf :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 :Delta_2P)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1007/978-3-540-35447-5_25") :isHardFor_wrtPolyTimeReductions :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 :Delta_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1016/0022-0000(88)90039-6") :isMemberOf :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 <https://ontoplex.org/Delta_2~p>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1016/0022-0000(88)90039-6") :isHardFor_wrtPolyTimeReductions :LAST_SAT_ASSIGNMENT_ENDS_WITH_1 <https://ontoplex.org/Delta_2~p>)
 # Contains BH.
-ObjectPropertyAssertion(:isSubClassOf :BH :Delta_2P)
+ObjectPropertyAssertion(:isSubClassOf :BH <https://ontoplex.org/Delta_2~p>)
 # There exists an oracle relative to which [Delta]_2P is not contained in PP [Bei94].
 # Relativized classes for this fact
-ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_A_bei94 :Delta_2P)
+ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_A_bei94 <https://ontoplex.org/Delta_2~p>)
 ObjectPropertyAssertion(:hasPower :_Delta_2P_rel_A_bei94 :_oracle_A_for_delta2p_vs_pp)
 ObjectPropertyAssertion(:hasBase :_PP_rel_A_bei94 :PP)
 ObjectPropertyAssertion(:hasPower :_PP_rel_A_bei94 :_oracle_A_for_delta2p_vs_pp)
@@ -93,15 +95,23 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Bei94]") Annotation(:referen
 # There exists another oracle relative to which [Delta]_2P is contained in P/poly [BGS75], and indeed has linear-size circuits [Wil85].
 # P/poly definition
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
-# Relativized class for this fact: the oracle relativizes only the [Delta]_2P side; P/poly and P_lin are the unrelativized classes, matching the text.
-ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_B_wil85 :Delta_2P)
+# Relativized classes for this fact: the oracle relativizes [Delta]_2P and the circuit classes.
+ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_B_wil85 <https://ontoplex.org/Delta_2~p>)
 ObjectPropertyAssertion(:hasPower :_Delta_2P_rel_B_wil85 :_oracle_B_for_delta2p_circuits)
-# The assertions (against unrelativized P/poly and P_lin)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[BGS75]") Annotation(:reference/doi "10.1007/978-3-319-65235-1_10") :isSubClassOf :_Delta_2P_rel_B_wil85 <https://ontoplex.org/P/poly>)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Wil85]") Annotation(:reference/doi "10.1016/0022-0000(85)90040-6") :isSubClassOf :_Delta_2P_rel_B_wil85 :P_lin)
+# The assertions
+Declaration(NamedIndividual(<https://ontoplex.org/_P/poly_rel_B_wil85>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/_P/poly_rel_B_wil85>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/_P/poly_rel_B_wil85> <https://ontoplex.org/P/poly>)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/_P/poly_rel_B_wil85> :_oracle_B_for_delta2p_circuits)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BGS75]") Annotation(:reference/doi "10.1137/0204037") :isSubClassOf :_Delta_2P_rel_B_wil85 <https://ontoplex.org/_P/poly_rel_B_wil85>)
+Declaration(NamedIndividual(:_P_lin_rel_B_wil85))
+ClassAssertion(:Class.Relative :_P_lin_rel_B_wil85)
+ObjectPropertyAssertion(:hasBase :_P_lin_rel_B_wil85 :P_lin)
+ObjectPropertyAssertion(:hasPower :_P_lin_rel_B_wil85 :_oracle_B_for_delta2p_circuits)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wil85]") Annotation(:reference/doi "10.1016/0022-0000(85)90040-6") :isSubClassOf :_Delta_2P_rel_B_wil85 :_P_lin_rel_B_wil85)
 # There exists an oracle B for which BPP[power]B is exponentially more powerful than [Delta]_2P[power]B [KV96].
 # Relativized classes for this fact
-ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_B_kv96 :Delta_2P)
+ObjectPropertyAssertion(:hasBase :_Delta_2P_rel_B_kv96 <https://ontoplex.org/Delta_2~p>)
 ObjectPropertyAssertion(:hasPower :_Delta_2P_rel_B_kv96 :_oracle_B_for_bpp_vs_delta2p)
 ObjectPropertyAssertion(:hasBase :_BPP_rel_B_kv96 :BPP)
 ObjectPropertyAssertion(:hasPower :_BPP_rel_B_kv96 :_oracle_B_for_bpp_vs_delta2p)
@@ -109,9 +119,22 @@ ObjectPropertyAssertion(:hasPower :_BPP_rel_B_kv96 :_oracle_B_for_bpp_vs_delta2p
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KV96]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-021/") Annotation(:reference/doi "10.1016/0304-3975(95)00127-1") Annotation(:comment "BPP relativized to this oracle is exponentially more powerful than Delta_2P relativized to the same oracle.") :isStrictSubClassOf :_Delta_2P_rel_B_kv96 :_BPP_rel_B_kv96)
 # If P = NP, then any polynomial-size circuit C can be learned in [Delta]_2P with C oracle [Aar06].
 # Relativized class for this fact
-ObjectPropertyAssertion(:hasBase :Delta_2P_C_oracle :Delta_2P)
+ObjectPropertyAssertion(:hasBase :Delta_2P_C_oracle <https://ontoplex.org/Delta_2~p>)
 ObjectPropertyAssertion(:hasPower :Delta_2P_C_oracle :CIRCUIT_ORACLE)
 AnnotationAssertion(:comment :LEARNING_POLY_CIRCUITS "Learning polynomial-size circuits")
 # The assertion, annotated with the hypothesis
-ObjectPropertyAssertion(Annotation(:hypothesis "P = NP") Annotation(:reference/zoo "[Aar06]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR05-040/") Annotation(:reference/arxiv "cs.CC/0504048") Annotation(:reference/doi "10.1109/ccc.2006.32") :isMemberOf :LEARNING_POLY_CIRCUITS :Delta_2P_C_oracle)
+Declaration(NamedIndividual(:_claim_Delta_2P_1))
+ClassAssertion(:Claim :_claim_Delta_2P_1)
+AnnotationAssertion(:claimStatus :_claim_Delta_2P_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_Delta_2P_1 "P = NP")
+AnnotationAssertion(:claimRelation :_claim_Delta_2P_1 :isMemberOf)
+ObjectPropertyAssertion(:claimSubject :_claim_Delta_2P_1 :LEARNING_POLY_CIRCUITS)
+ObjectPropertyAssertion(:claimObject :_claim_Delta_2P_1 :Delta_2P_C_oracle)
+AnnotationAssertion(:reference/zoo :_claim_Delta_2P_1 "[Aar06]")
+AnnotationAssertion(:reference/eccc :_claim_Delta_2P_1 "http://eccc.uni-trier.de/eccc-reports/2004/TR05-040/")
+AnnotationAssertion(:reference/arxiv :_claim_Delta_2P_1 "cs.CC/0504048")
+AnnotationAssertion(:reference/doi :_claim_Delta_2P_1 "10.1109/ccc.2006.32")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Delta_2~p> "Delta_2^p")
+# P_lin: the class of problems with linear-size circuits
+ObjectPropertyAssertion(:cSize :P_lin :Lin)
 )

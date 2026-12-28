@@ -14,5 +14,4 @@ Ontology(
     ClassAssertion(:Class :UP)
 
     ObjectPropertyAssertion(:isClassOfComplementsFor :coUP :UP)
-
 )

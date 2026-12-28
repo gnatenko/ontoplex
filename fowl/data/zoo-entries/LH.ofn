@@ -9,13 +9,13 @@ Ontology(
     Declaration(NamedIndividual(:FO))
     Declaration(NamedIndividual(:LH))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LH "LH: Logarithmic Time Hierarchy")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :LH "A ''logarithmic-time alternating Turing machine'' is an alternating Turing machine that halts in logarithmic time, assuming the model of computation in which the machine has a special query tape on which it can write the binary integer ''i'' and receive the ''i''th bit of the input string as a response, thus allowing any bit of an input string of length ''n'' to be read in time logarithmic in ''n''. (There are other ways of defining the model of computation; see [RV97].)\\n\\nThe ''i''th level of the Logarithmic Time Hierarchy is the set of languages recognised by a logarithmic-time alternating Turing machine making at most ''i'' alternations, beginning with existential state. LH is the union of all levels of the hierarchy.\\n\\nLH equals AC^0 and FO [Imm98].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LH "A logarithmic-time alternating Turing machine is an alternating Turing machine that halts in logarithmic time, assuming the model of computation in which the machine has a special query tape on which it can write the binary integer i and receive the ith bit of the input string as a response, thus allowing any bit of an input string of length n to be read in time logarithmic in n. (There are other ways of defining the model of computation; see [RV97].)\\n\\nThe ith level of the Logarithmic Time Hierarchy is the set of languages recognised by a logarithmic-time alternating Turing machine making at most i alternations, beginning with existential state. LH is the union of all levels of the hierarchy.\\n\\nLH equals AC^0 and FO [Imm98].")
     Declaration(NamedIndividual(:_lh))
     ############################
     #   Individual: AC0
     ############################
-    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
+    ClassAssertion(:Class <https://ontoplex.org/AC~0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC[power]0")
     ############################
     #   Individual: FO
     ############################
@@ -40,8 +40,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LH "A ''logarithmic-time al
     ############################
     # LH is the union of the levels of the hierarchy _lh.
     ObjectPropertyAssertion(:isUnionOf :LH :_lh)
-    # LH equals AC[power]0 [Imm98].
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Imm98]") Annotation(:reference/doi "10.1007/978-1-4612-0539-5") :isEqualTo :LH <https://ontoplex.org/AC^0>)
+    # LH equals uniform AC[power]0 [Imm98].
+    Declaration(NamedIndividual(:AC0_uniform))
+ClassAssertion(:Class :AC0_uniform)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Imm98]") Annotation(:reference/doi "10.1007/978-1-4612-0539-5") :isEqualTo :LH :AC0_uniform)
     # LH equals FO [Imm98].
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Imm98]") Annotation(:reference/doi "10.1007/978-1-4612-0539-5") :isEqualTo :LH :FO)
+# The i-th level of the hierarchy.
+Declaration(NamedIndividual(:Sigma_i_LOGTIME))
+ClassAssertion(:Class :Sigma_i_LOGTIME)
+AnnotationAssertion(:comment :Sigma_i_LOGTIME "The i-th level of the Logarithmic Time Hierarchy: the languages recognised by a logarithmic-time alternating Turing machine making at most i alternations, beginning with an existential state.")
+ObjectPropertyAssertion(:isFromHierarchy :Sigma_i_LOGTIME :_lh)
 )

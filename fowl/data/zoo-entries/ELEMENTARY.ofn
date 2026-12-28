@@ -7,8 +7,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(:ELEMENTARY))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :ELEMENTARY "ELEMENTARY: Iterated Exponential Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ELEMENTARY "Equals the union of DTIME(2^n), DTIME(2^2n), DTIME(2^22n), and so on.\\n\\nContained in PR.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ELEMENTARY "ELEMENTARY: Finitely Iterated Exponential Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ELEMENTARY "Equals the union of DTIME(2^n), DTIME(2^{2^n}), DTIME(2^{2^{2^n}}), and so on.\\n\\nContained in PR and in TOWER.")
 Declaration(NamedIndividual(:PR))
 Declaration(NamedIndividual(:_elementary_h))
 ############################
@@ -39,4 +39,8 @@ ObjectPropertyAssertion(
 )
 # ELEMENTARY is contained in PR.
 ObjectPropertyAssertion(:isSubClassOf :ELEMENTARY :PR)
+AnnotationAssertion(fowl:tptp_annotation :ELEMENTARY "fof(def_ELEMENTARY, axiom, (![Prob]: ('isMemberOf'(Prob, 'ELEMENTARY') <=> (?[C, F]: ('isMemberOf'(Prob, C) & 'dTime'(C, F) & is_elementary_bound(F)))))).")
+AnnotationAssertion(Annotation(:reference "Sch16") fowl:tptp_annotation :ELEMENTARY "fof(no_elementary_complete_problems, axiom, (![P]: ~ ('isMemberOf'(P, 'ELEMENTARY') & 'isHardFor_wrtPolyTimeReductions'(P, 'ELEMENTARY')))).")
+AnnotationAssertion(fowl:tptp_annotation :ELEMENTARY "fof(elementary_bounds, axiom, (is_elementary_bound('LinExp') & is_elementary_bound('DoubleExpLin') & is_elementary_bound('TripleExpLin') & (![F]: (is_elementary_bound(F) => is_elementary_bound(exponential(F)))))).")
+AnnotationAssertion(fowl:tptp_annotation :ELEMENTARY "fof(elementary_hierarchy_members, axiom, (![C, F]: (('dTime'(C, F) & is_elementary_bound(F)) => 'isFromHierarchy'(C, '_elementary_h')))).")
 )

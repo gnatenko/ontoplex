@@ -16,7 +16,7 @@ Ontology(
     ############################
     Declaration(NamedIndividual(:NLOG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NLOG "NLOG: NL With Nondeterministic Oracle Tape")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLOG "Same as NL -- but if there's an oracle, then NLOG can make queries nondeterministically on a polynomial-size, one-way oracle tape.  (NL, by contrast, can use nondeterministic transitions only on the worktape; oracle queries have to be deterministic.)\\n\\nSee [LL76] or [HCK+88] for more information.\\n\\nAlthough NLOG is contained in P, there exists an oracle relative to which that is not the case.  This illustrates that care is needed when defining oracle access mechanisms.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLOG "Same as NL -- but if there's an oracle, then NLOG can make queries nondeterministically on a polynomial-size, one-way oracle tape. (NL, by contrast, can use nondeterministic transitions only on the worktape; oracle queries have to be deterministic.)\\n\\nSee [LL76] or [HCK+88] for more information.\\n\\nAlthough NLOG is contained in P, there exists an oracle relative to which that is not the case. This illustrates that care is needed when defining oracle access mechanisms.")
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:_NLOG_P_oracle_separation))
@@ -41,6 +41,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLOG "Same as NL -- but if 
     ############################
     # NLOG is a variant of NL with a different oracle mechanism.
     ObjectPropertyAssertion(:hasDifferentOracleMechanism :NLOG :NL)
+# Without an oracle the two classes are the same.
+ObjectPropertyAssertion(:isEqualTo :NLOG :NL)
     
     # NLOG is contained in P.
     ObjectPropertyAssertion(
@@ -60,4 +62,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLOG "Same as NL -- but if 
     )
     # TPTP formalization of the oracle separation fact.
     
+AnnotationAssertion(fowl:tptp_annotation :_NLOG_P_oracle_separation "fof(nlog_p_oracle_separation, axiom, (?[A]: ('Oracle'(A) & ~ 'isSubClassOf'(relativize('NLOG', A), relativize('P', A))))).")
 )

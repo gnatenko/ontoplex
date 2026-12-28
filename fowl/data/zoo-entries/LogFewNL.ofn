@@ -37,4 +37,10 @@ ObjectPropertyAssertion(
     
     :isSubClassOf :LogFewNL :ModZ_kL
 )
+
+AnnotationAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") fowl:tptp_annotation :LogFewNL "fof(logfewnl_in_modzkl, axiom, (![K:$int]: ($greatereq(K, 2) => 'isSubClassOf'('LogFewNL', mod_z_l(K))))).")
+# LogFewNL relates to NL as FewP relates to NP.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") :isFewWitnessVersionOf :LogFewNL :NL)
+ObjectPropertyAssertion(:isSubClassOf :LogFewNL :NL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") :isAnalogOf :LogFewNL :FewP)
 )

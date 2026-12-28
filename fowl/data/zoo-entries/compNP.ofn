@@ -5,7 +5,6 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-Prefix(ontoplex:=<https://ontoplex.org/>)
 Ontology(
 Declaration(NamedIndividual(:BPEE))
 Declaration(NamedIndividual(:NEE))
@@ -38,14 +37,17 @@ ObjectPropertyAssertion(:isSubClassOf :compNP :NP)
 ObjectPropertyAssertion(:isSubClassOf :NPC :compNP)
 # [BG94] show that compNP is contained in frIP.
 ObjectPropertyAssertion(
-    Annotation(ontoplex:reference "BG94")
+    Annotation(:reference/zoo "[BG94]") Annotation(:reference/doi "10.1137/S0097539792228289")
     :isSubClassOf :compNP :frIP
 )
 # [BG94] show that assuming NEE is not contained in BPEE, compNP does not equal NP.
 # Since we already know compNP is a subclass of NP, this means NP is not a subclass of compNP.
-ObjectPropertyAssertion(
-    Annotation(ontoplex:reference "BG94")
-    Annotation(ontoplex:hypothesis "NEE is not contained in BPEE")
-    :isNotSubClassOf :NP :compNP
-)
+Declaration(NamedIndividual(:_claim_compNP_1))
+ClassAssertion(:Claim :_claim_compNP_1)
+AnnotationAssertion(:claimStatus :_claim_compNP_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_compNP_1 "NEE is not contained in BPEE")
+AnnotationAssertion(:claimRelation :_claim_compNP_1 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_compNP_1 :NP)
+ObjectPropertyAssertion(:claimObject :_claim_compNP_1 :compNP)
+AnnotationAssertion(:reference/zoo :_claim_compNP_1 "[BG94]")
 )

@@ -5,7 +5,7 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
     Declaration(NamedIndividual(:DCFL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :DCFL "DCFL: Deterministic CFL")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :DCFL "The class of languages accepted by deterministic pushdown automata.\\n\\nDefined in [GG66], where it was also shown that DCFL is strictly contained in CFL, contained in UCFL, and strictly contains REG.  The inclusion in UCFL is also strict.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :DCFL "The class of languages accepted by deterministic pushdown automata.\\n\\nDefined in [GG66], where it was also shown that DCFL is strictly contained in CFL, contained in UCFL, and strictly contains REG. The inclusion in UCFL is also strict.")
     Declaration(NamedIndividual(:CFL))
     Declaration(NamedIndividual(:UCFL))
     Declaration(NamedIndividual(:REG))
@@ -29,12 +29,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :DCFL "The class of language
         Annotation(:reference/doi "10.1016/s0019-9958(66)80019-0")
         :isSubClassOf :DCFL :UCFL
     )
-    ObjectPropertyAssertion(
-        Annotation(:reference/zoo "[GG66]")
-        Annotation(:reference/doi "10.1016/s0019-9958(66)80019-0")
-        Annotation(rdfs:comment "Strictness of the DCFL ⊆ UCFL inclusion; the text states it immediately after the [GG66] attribution, so it is attributed to [GG66].")
-        :isStrictSubClassOf :DCFL :UCFL
-    )
+    ObjectPropertyAssertion(:isStrictSubClassOf :DCFL :UCFL)
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[GG66]")
         Annotation(:reference/doi "10.1016/s0019-9958(66)80019-0")

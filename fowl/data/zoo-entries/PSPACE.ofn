@@ -21,11 +21,11 @@ Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:PH))
 Declaration(NamedIndividual(:PSPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PSPACE "PSPACE: Polynomial-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSPACE "The class of decision problems solvable by a Turing machine in polynomial space.\\n\\nEquals NPSPACE [Sav70], AP [CKS81], and CZK assuming the existence of one-way functions [BGG+90].\\n\\nEquals IP [Sha90], but PSPACE strictly contains IP with probability 1 [CCG+94].\\n\\nContains P^#P (P with a #P oracle).\\n\\nA canonical PSPACE-complete problem is QBF.\\n\\nRelative to a random oracle, PSPACE strictly contains PH with probability 1 [Cai86].\\n\\nPSPACE has a complete problem that is both downward self-reducible and random self-reducible [TV02].  It is the largest class with such a complete problem.\\n\\nContained in EXP.  There exists an oracle relative to which this containment is proper [Dek76].\\n\\nIn descriptive complexity, PSPACE can be defined with 4 differents kind of formulae, FO(2^{n^{O(1)}}) which is also FO(PFP) and SO(n^{O(1)}) which is also SO(TC).")
-Declaration(NamedIndividual(<https://ontoplex.org/P^#P>))
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSPACE "The class of decision problems solvable by a Turing machine in polynomial space.\\n\\nEquals NPSPACE [Sav70], AP [CKS81], and CZK assuming the existence of one-way functions [BGG+90].\\n\\nEquals IP [Sha90], but for a random oracle A, PSPACE^A strictly contains IP^A with probability 1 [CCG+94].\\n\\nContains P^#P (P with a #P oracle).\\n\\nA canonical PSPACE-complete problem is QBF.\\n\\nRelative to a random oracle, PSPACE strictly contains PH with probability 1 [Cai86].\\n\\nPSPACE has a complete problem that is both downward self-reducible and random self-reducible [TV02]. It is the largest class with such a complete problem.\\n\\nContained in EXP. There exists an oracle relative to which this containment is proper [Dek76].\\n\\nIn descriptive complexity, PSPACE can be defined with 4 differents kind of formulae, FO(2^{n^{O(1)}}) which is also FO(PFP) and SO(n^{O(1)}) which is also SO(TC).")
+Declaration(NamedIndividual(<https://ontoplex.org/P~#P>))
 Declaration(NamedIndividual(:Poly))
 Declaration(NamedIndividual(:QBF))
-Declaration(NamedIndividual(:SO_TC))
+Declaration(NamedIndividual(<https://ontoplex.org/SO(TC)>))
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
 ############################
 #   Class Assertions
@@ -39,11 +39,11 @@ ClassAssertion(:Class :IP)
 ClassAssertion(:Class :NPSPACE)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :PH)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^#P>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~#P>)
 ClassAssertion(:Bound :Poly)
 ClassAssertion(:Problem :QBF)
-ClassAssertion(:Class :SO_TC)
-AnnotationAssertion(rdfs:comment :SO_TC "The class of problems expressible in second-order logic with a transitive closure operator, also denoted SO(TC) or SO(n[power]{O(1)}).")
+ClassAssertion(:Class <https://ontoplex.org/SO(TC)>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/SO(TC)> "The class of problems expressible in second-order logic with a transitive closure operator, also denoted SO(TC) or SO(n[power]{O(1)}).")
 # PSPACE Class Assertions and Annotations
 ClassAssertion(:Class :PSPACE)
 ############################
@@ -55,20 +55,23 @@ ObjectPropertyAssertion(:dSpace :PSPACE :Poly)
 # PSPACE = NPSPACE [Sav70]
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Sav70]") Annotation(:reference/doi "10.1016/s0022-0000(70)80006-x") :isEqualTo :PSPACE :NPSPACE)
 # PSPACE = AP [CKS81]
-ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS81]") Annotation(:reference/doi "10.1093/9780198899594.003.0016") :isEqualTo :PSPACE :AP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS81]") Annotation(:reference/doi "10.1145/322234.322243") :isEqualTo :PSPACE :AP)
 # PSPACE = CZK assuming the existence of one-way functions [BGG+90]
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "Assuming the existence of one-way functions")
-    Annotation(:reference/zoo "[BGG+90]")
-    Annotation(:reference/doi "10.1007/0-387-34799-2_4")
-    :isEqualTo :PSPACE :CZK
-)
+Declaration(NamedIndividual(:_claim_PSPACE_1))
+ClassAssertion(:Claim :_claim_PSPACE_1)
+AnnotationAssertion(:claimStatus :_claim_PSPACE_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_PSPACE_1 "Assuming the existence of one-way functions")
+AnnotationAssertion(:claimRelation :_claim_PSPACE_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_PSPACE_1 :PSPACE)
+ObjectPropertyAssertion(:claimObject :_claim_PSPACE_1 :CZK)
+AnnotationAssertion(:reference/zoo :_claim_PSPACE_1 "[BGG+90]")
+AnnotationAssertion(:reference/doi :_claim_PSPACE_1 "10.1007/0-387-34799-2_4")
 # PSPACE = IP [Sha90]
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Sha90]") Annotation(:reference/doi "10.4324/9780080492421-10") :isEqualTo :PSPACE :IP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sha90]") Annotation(:reference/doi "10.1109/FSCS.1990.89519") :isEqualTo :PSPACE :IP)
 # Contains P[power]#P
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P^#P> :PSPACE)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^#P> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^#P> <https://ontoplex.org/#SAT>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/P~#P> :PSPACE)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~#P> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P~#P> <https://ontoplex.org/#SAT>)
 # A canonical PSPACE-complete problem is QBF.
 ObjectPropertyAssertion(:isMemberOf :QBF :PSPACE)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :QBF :PSPACE)
@@ -77,5 +80,30 @@ ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :QBF :PSPACE)
 ObjectPropertyAssertion(:isSubClassOf :PSPACE :EXP)
 # In descriptive complexity, PSPACE can be defined with ... FO(PFP) and ... SO(TC).
 ObjectPropertyAssertion(:isEqualTo :PSPACE :FO_PFP)
-ObjectPropertyAssertion(:isEqualTo :PSPACE :SO_TC)
+ObjectPropertyAssertion(:isEqualTo :PSPACE <https://ontoplex.org/SO(TC)>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~#P> "P^#P")
+Declaration(NamedIndividual(:RandomOracle))
+ClassAssertion(:Oracle :RandomOracle)
+AnnotationAssertion(Annotation(:reference/zoo "[Cai86]") Annotation(:reference/doi "10.1145/12130.12133") fowl:tptp_annotation :PSPACE "fof(cai86_fact, axiom, ('isStrictSubClassOf'(relativize('PH', 'RandomOracle'), relativize('PSPACE', 'RandomOracle')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[CCG+94]") Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4") Annotation(rdfs:comment "The equality PSPACE=IP holds, but for a random oracle A, IP[power]A is a strict subclass of PSPACE[power]A with probability 1.") fowl:tptp_annotation :PSPACE "fof(ccg94_fact, axiom, ('isStrictSubClassOf'(relativize('IP', 'RandomOracle'), relativize('PSPACE', 'RandomOracle')))).")
+AnnotationAssertion(
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
+    Annotation(rdfs:comment "PSPACE has a complete problem that is both downward self-reducible and random self-reducible.")
+    fowl:tptp_annotation :PSPACE "fof(tv02_existence, axiom, (?[P:$i]: ('isMemberOf'(P, 'PSPACE') & 'isHardFor_wrtPolyTimeReductions'(P, 'PSPACE') & is_downward_self_reducible(P) & is_random_self_reducible(P))))."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
+    Annotation(rdfs:comment "PSPACE is the largest class with a complete problem that is both downward self-reducible and random self-reducible.")
+    fowl:tptp_annotation :PSPACE "fof(tv02_maximality, axiom, (![C:$i]: (('Class'(C) & ?[P:$i]: ('isMemberOf'(P, C) & 'isHardFor_wrtPolyTimeReductions'(P, C) & is_downward_self_reducible(P) & is_random_self_reducible(P))) => 'isSubClassOf'(C, 'PSPACE'))))."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Dek76]")
+    Annotation(:reference/doi "10.1007/3-540-07854-1_183")
+    fowl:tptp_annotation :PSPACE "fof(dek76_fact, axiom, (?[O:$i]: ('Oracle'(O) & 'isStrictSubClassOf'(relativize('PSPACE', O), relativize('EXP', O)))))."
+)
+AnnotationAssertion(Annotation(:reference/zoo "[KL82]") Annotation(rdfs:comment "If PSPACE is in P/poly then PSPACE equals [Sigma]_2P ∩ [Pi]_2P.") fowl:tptp_annotation :PSPACE "fof(pspace_in_p_poly, axiom, ('isSubClassOf'('PSPACE', 'P/poly') => 'isEqualTo'('PSPACE', intersection('Sigma_2~p', 'Pi_2~p')))).")
+Declaration(NamedIndividual(<https://ontoplex.org/#SAT>))
+ClassAssertion(:Problem <https://ontoplex.org/#SAT>)
 )

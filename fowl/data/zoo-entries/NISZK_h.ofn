@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:NISZK_h))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NISZK_h "NISZK_h: NISZK With Limited Help")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NISZK_h "The non-interactive analogue of SZK_h.\\n\\nDefined in [BG03], where the following was also shown:\\n\\nNISZK_h contains NISZK and is contained in SZK.\\nGraph Isomorphism is in NISZK_h.\\nThe following problem is complete for NISZK_h: Given two functions from {0,1}^n to {0,1}^n (specified by circuits), decide whether their ranges are almost equal or almost disjoint, given that one of these is the case.\\n\\nThe quantum lower bound for the set comparison problem in [Aar02] implies an oracle relative to which NISZK_h is not in BQP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NISZK_h "The non-interactive analogue of SZK_h.\\n\\nDefined in [BG03], where the following was also shown:\\n\\n* NISZK_h contains NISZK and is contained in SZK.\\n* Graph Isomorphism is in NISZK_h.\\n\\n* The following problem is complete for NISZK_h: Given two functions from {0,1}^n to {0,1}^n (specified by circuits), decide whether their ranges are almost equal or almost disjoint, given that one of these is the case.\\n\\nThe quantum lower bound for the set comparison problem in [Aar02] implies an oracle relative to which NISZK_h is not in BQP.")
 Declaration(NamedIndividual(:NISZK))
 Declaration(NamedIndividual(:SZK))
 Declaration(NamedIndividual(:BQP))

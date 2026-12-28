@@ -31,7 +31,7 @@ ClassAssertion(:Class :NP)
 #   Facts
 ############################
 # US is the unique-path version of NP. Defined in [BG82]
-ObjectPropertyAssertion(Annotation(:reference/zoo "[BG82]") Annotation(:reference/doi "10.1016/s0019-9958(82)90439-9") :isUniqueVersionOf :US :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BG82]") Annotation(:reference/doi "10.1016/s0019-9958(82)90439-9") :isUnambiguousVersionOf :US :NP)
 # coNP is a subclass of US
 ObjectPropertyAssertion(:isSubClassOf :coNP :US)
 )

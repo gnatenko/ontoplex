@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:SUBEXP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SUBEXP "SUBEXP: Deterministic Subexponential-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SUBEXP "The intersection of DTIME(2^n^ε) over all ε>0.  (Note that the algorithm used may vary with ε.)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SUBEXP "The intersection of DTIME(2^{n^ε}) over all ε>0. (Note that the algorithm used may vary with ε.)")
     ClassAssertion(:Class :SUBEXP)
     
 
@@ -24,10 +24,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SUBEXP "The intersection of
     ObjectPropertyAssertion(:dTime :P :Poly)
     Declaration(NamedIndividual(:EXP))
     ClassAssertion(:Class :EXP)
-    Declaration(NamedIndividual(:TwoToThePoly))
-    ClassAssertion(:Bound :TwoToThePoly)
-    AnnotationAssertion(rdfs:comment :TwoToThePoly "The class of functions f(n) = 2[power](p(n)) for some polynomial p.")
-    ObjectPropertyAssertion(:dTime :EXP :TwoToThePoly)
+    Declaration(NamedIndividual(:Exp))
+    ClassAssertion(:Bound :Exp)
+    AnnotationAssertion(rdfs:comment :Exp "The class of functions f(n) = 2[power](p(n)) for some polynomial p.")
+    ObjectPropertyAssertion(:dTime :EXP :Exp)
     ############################
     #   Class Relationships
     ############################
@@ -35,4 +35,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SUBEXP "The intersection of
     # and SUBEXP is a subclass of EXP.
     ObjectPropertyAssertion(:isSubClassOf :P :SUBEXP)
     ObjectPropertyAssertion(:isSubClassOf :SUBEXP :EXP)
+AnnotationAssertion(Annotation(rdfs:comment "This formula defines SUBEXP as the intersection of all classes DTIME(2[power](n[power]Eps)) for real Eps > 0. The term two_to_n_power(Eps) is the bound 2[power](n[power]Eps). The class C, and so the algorithm, may vary with Eps.") fowl:tptp_annotation :SUBEXP "fof(subexp_definition, axiom, (![P]: ('isMemberOf'(P, 'SUBEXP') <=> (![Eps:$real]: ($greater(Eps, 0.0) => (?[C]: ('dTime'(C, two_to_n_power(Eps)) & 'isMemberOf'(P, C)))))))).")
 )

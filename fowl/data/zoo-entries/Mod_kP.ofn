@@ -12,12 +12,12 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:Mod_kP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Mod_kP "Mod_kP: Mod-k Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Mod_kP "For any k > 1: The class of decision problems solvable by an NP machine such that the number of accepting paths is divisible by k, if and only if the answer is \"no.\"\\n\\nMod_2P is more commonly known as ⊕P \"parity-P.\"\\n\\nFor every k, Mod_kP contains graph isomorphism [AK02].\\n\\nDefined in [CH89], [Her90].\\n\\n[Her90] and [BG92] showed that Mod_kP is the set of unions of languages in Mod_pP for each prime p that divides k.  In particular, if p is prime, then Mod_pP = Mod_p^mP for all positive integers m.  A further fact is that Mod_pP is closed under union, intersection, and complement, and low for itself, for p prime.\\n\\nOn the other hand, if k is not a prime power, then there exists an oracle relative to which Mod_kP is not closed under intersection or complement [BBR94].\\n\\nFor prime p, there exists an oracle relative to which Mod_pP does not contain EQP [GV02].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Mod_kP "For any k>1: The class of decision problems solvable by an NP machine such that the number of accepting paths is divisible by k, if and only if the answer is \"no.\"\\n\\nMod_2P is more commonly known as ⊕P \"parity-P.\"\\n\\nFor every k, Mod_kP contains graph isomorphism [AK02].\\n\\nDefined in [CH89], [Her90].\\n\\n[Her90] and [BG92] showed that Mod_kP is the set of unions of languages in Mod_pP for each prime p that divides k. In particular, if p is prime, then Mod_pP = Mod_{p^m}P for all positive integers m. A further fact is that Mod_pP is closed under union, intersection, and complement, and low for itself, for p prime.\\n\\nOn the other hand, if k is not a prime power, then there exists an oracle relative to which Mod_kP is not closed under intersection or complement [BBR94].\\n\\nFor prime p, there exists an oracle relative to which Mod_pP does not contain EQP [GV02].")
 Declaration(NamedIndividual(:Mod_2P))
-Declaration(NamedIndividual(<https://ontoplex.org/+P>))
+Declaration(NamedIndividual(:ParityP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:Mod_pP))
-Declaration(NamedIndividual(<https://ontoplex.org/Mod_p^m_P>))
+Declaration(NamedIndividual(<https://ontoplex.org/Mod_p~m_P>))
 Declaration(NamedIndividual(:EQP))
 Declaration(NamedIndividual(:GraphIsomorphism))
 Declaration(NamedIndividual(:A_BBR94))
@@ -33,16 +33,16 @@ AnnotationAssertion(rdfs:comment :Mod_kP "The class Mod_kP, for an integer k > 1
 ClassAssertion(:Class :Mod_2P)
 AnnotationAssertion(rdfs:label :Mod_2P "Mod_2P")
 AnnotationAssertion(rdfs:comment :Mod_2P "More commonly known as parityP \"parity-P\".")
-ClassAssertion(:Class <https://ontoplex.org/+P>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/+P> "⊕P")
+ClassAssertion(:Class :ParityP)
+AnnotationAssertion(rdfs:label :ParityP "⊕P")
 ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :P "P")
 ClassAssertion(:Class :Mod_pP)
 AnnotationAssertion(rdfs:label :Mod_pP "Mod_pP")
 AnnotationAssertion(rdfs:comment :Mod_pP "The class Mod_pP, for a prime p.")
-ClassAssertion(:Class <https://ontoplex.org/Mod_p^m_P>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/Mod_p^m_P> "Mod_p[power]mP")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/Mod_p^m_P> "The class Mod_p[power]mP, for a prime p and positive integer m.")
+ClassAssertion(:Class <https://ontoplex.org/Mod_p~m_P>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Mod_p~m_P> "Mod_p[power]mP")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/Mod_p~m_P> "The class Mod_p[power]mP, for a prime p and positive integer m.")
 ClassAssertion(:Class :EQP)
 AnnotationAssertion(rdfs:label :EQP "EQP")
 ClassAssertion(:Problem :GraphIsomorphism)
@@ -64,7 +64,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/bf02090768")
     Annotation(:reference/zoo "[Her90]")
     Annotation(:reference/doi "10.1016/0304-3975(90)90081-r")
-    :isMod_k_VersionOf :Mod_kP :P
+    :isMod_kVersionOf :Mod_kP :P
 )
 AnnotationAssertion(
     Annotation(:reference/zoo "[Her90]")
@@ -74,8 +74,8 @@ AnnotationAssertion(
     rdfs:comment :Mod_kP "Mod_kP is the set of unions of languages in Mod_pP for each prime p that divides k."
 )
 # Mod_2P is more commonly known as ⊕P "parity-P."
-ObjectPropertyAssertion(:isEqualTo :Mod_2P <https://ontoplex.org/+P>)
-ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/+P> :P)
+ObjectPropertyAssertion(:isEqualTo :Mod_2P :ParityP)
+ObjectPropertyAssertion(:isParityVersionOf :ParityP :P)
 # For every k, Mod_kP contains graph isomorphism [AK02].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[AK02]")
@@ -91,7 +91,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1016/0304-3975(90)90081-r")
     Annotation(:reference/zoo "[BG92]")
     Annotation(:reference/doi "10.1016/0304-3975(92)90084-s")
-    :isEqualTo :Mod_pP <https://ontoplex.org/Mod_p^m_P>
+    :isEqualTo :Mod_pP <https://ontoplex.org/Mod_p~m_P>
 )
 # For p prime, Mod_pP is closed under union, intersection, and complement, and low for itself.
 ObjectPropertyAssertion(
@@ -124,10 +124,25 @@ AnnotationAssertion(
 # For prime p, there exists an oracle relative to which Mod_pP does not contain EQP [GV02].
 ObjectPropertyAssertion(:hasBase :Mod_pP_rel_B_GV02 :Mod_pP)
 ObjectPropertyAssertion(:hasPower :Mod_pP_rel_B_GV02 :B_GV02)
+Declaration(NamedIndividual(:EQP_rel_B_GV02))
+ClassAssertion(:Class.Relative :EQP_rel_B_GV02)
+ObjectPropertyAssertion(:hasBase :EQP_rel_B_GV02 :EQP)
+ObjectPropertyAssertion(:hasPower :EQP_rel_B_GV02 :B_GV02)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GV02]")
     Annotation(:reference/arxiv "quant-ph/0211179")
     Annotation(rdfs:comment "This holds for prime p. B_GV02 is the witnessing oracle.")
-    :isNotSubClassOf :EQP :Mod_pP_rel_B_GV02
+    :isNotSubClassOf :EQP_rel_B_GV02 :Mod_pP_rel_B_GV02
 )
+# Mod_kP is the set of unions of languages in Mod_pP for each prime p that divides k; mod_k_p(K) is the class Mod_kP for the value K.
+AnnotationAssertion( Annotation(:reference/zoo "[Her90]") Annotation(:reference/zoo "[BG92]") fowl:tptp_annotation :Mod_kP "fof(mod_kp_unions_of_mod_pp, axiom, (![K:$int, L]: ($greater(K, 1) => ('isMemberOf'(L, mod_k_p(K)) <=> (?[F]: ((![P:$int]: ((prime(P) & divides(P, K)) => 'isMemberOf'(language_for_prime(F, P), mod_k_p(P)))) & equal(L, union_over_prime_divisors(F, K)))))))).")
+AnnotationAssertion(fowl:tptp_annotation :Mod_2P "fof(mod_2p_is_mod_kp_for_2, axiom, 'isEqualTo'(mod_k_p(2), 'Mod_2P')).")
+AnnotationAssertion( Annotation(rdfs:comment "This property holds for prime p.") fowl:tptp_annotation :Mod_pP "fof(mod_pp_closed_under_union, axiom, (![L1, L2]: (('isMemberOf'(L1, 'Mod_pP') & 'isMemberOf'(L2, 'Mod_pP')) => 'isMemberOf'(union(L1, L2), 'Mod_pP')))).")
+AnnotationAssertion( Annotation(rdfs:comment "This property holds for prime p.") fowl:tptp_annotation :Mod_pP "fof(mod_pp_closed_under_intersection, axiom, (![L1, L2]: (('isMemberOf'(L1, 'Mod_pP') & 'isMemberOf'(L2, 'Mod_pP')) => 'isMemberOf'(intersection(L1, L2), 'Mod_pP')))).")
+Declaration(NamedIndividual(<https://ontoplex.org/Mod_pP~Mod_pP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/Mod_pP~Mod_pP>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_pP~Mod_pP> :Mod_pP)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/Mod_pP~Mod_pP> :Mod_pP)
+ObjectPropertyAssertion( Annotation(rdfs:comment "This holds for prime p. It expresses that Mod_pP is low for itself.") :isEqualTo <https://ontoplex.org/Mod_pP~Mod_pP> :Mod_pP )
+AnnotationAssertion( Annotation(:reference/zoo "[BBR94]") Annotation(:reference/doi "10.1007/bf01263424") Annotation(rdfs:comment "This holds for k that is not a prime power. A_BBR94 is the witnessing oracle.") fowl:tptp_annotation :Mod_kP_rel_A_BBR94 "fof(mod_kp_rel_not_closed_under_intersection, axiom, (?[L1, L2]: ('isMemberOf'(L1, 'Mod_kP_rel_A_BBR94') & 'isMemberOf'(L2, 'Mod_kP_rel_A_BBR94') & ~ 'isMemberOf'(intersection(L1, L2), 'Mod_kP_rel_A_BBR94')))).")
 )

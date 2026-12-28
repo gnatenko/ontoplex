@@ -7,19 +7,21 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Declarations
 ############################
 Declaration(NamedIndividual(:AlgP))
 Declaration(NamedIndividual(<https://ontoplex.org/AlgP/poly>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AlgP/poly> "AlgP/poly: Polynomial-Size Algebraic Circuits")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AlgP/poly> "The class of multivariate polynomials over the integers that can be evaluated using a polynomial (in the input size n) number of additions, subtractions, and multiplications, together with the constants -1 and 1.  The class is nonuniform, in the sense that the polynomial for each input size n can be completely different.\\n\\nNamed in [Imp02], though it has been considered since the 1970's.\\n\\nIf P = BPP (or even BPP is contained in NE), then either NEXP is not in P/poly, or else the permanent polynomial of a matrix is not in AlgP/poly [KI02].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AlgP/poly> "The class of multivariate polynomials over the integers that can be evaluated using a polynomial (in the input size n) number of additions, subtractions, and multiplications, together with the constants -1 and 1. The class is nonuniform, in the sense that the polynomial for each input size n can be completely different.\\n\\nNamed in [Imp02], though it has been considered since the 1970's.\\n\\nIf P = BPP (or even BPP is contained in NE), then either NEXP is not in P/poly, or else the permanent polynomial of a matrix is not in AlgP/poly [KI02].")
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:NE))
 Declaration(NamedIndividual(:NEXP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
-Declaration(NamedIndividual(:PERMANENT))
+Declaration(NamedIndividual(:Permanent))
 ClassAssertion(:Class :AlgP)
 ClassAssertion(:Class <https://ontoplex.org/AlgP/poly>)
 ClassAssertion(:Class :BPP)
@@ -27,7 +29,7 @@ ClassAssertion(:Class :NE)
 ClassAssertion(:Class :NEXP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
-ClassAssertion(:Problem :PERMANENT)
+ClassAssertion(:Problem :Permanent)
 ############################
 #   AlgP/poly Axioms
 ############################
@@ -39,4 +41,7 @@ AnnotationAssertion(:reference/arxiv <https://ontoplex.org/AlgP/poly> "cs.CC/030
 # Inferred background knowledge (not stated in this entry's text): AlgP/poly is the polynomial-advice version of a uniform class AlgP, following the '/poly' naming convention.
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/AlgP/poly> :AlgP)
 AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") rdfs:comment <https://ontoplex.org/AlgP/poly> "If P = BPP (or even BPP is contained in NE), then either NEXP is not in P/poly, or else the permanent polynomial of a matrix is not in AlgP/poly [KI02].")
+AnnotationAssertion(Annotation(:reference/zoo "[KI02]") Annotation(:reference/doi "10.1007/s00037-004-0182-6") fowl:tptp_annotation <https://ontoplex.org/AlgP/poly> "fof(ki02_theorem, axiom, (('isEqualTo'('P', 'BPP') | 'isSubClassOf'('BPP', 'NE')) => (~ 'isSubClassOf'('NEXP', 'P/poly') | ~ 'isMemberOf'('Permanent', 'AlgP/poly')))).")
+ObjectPropertyAssertion(:hasValiantComplexityBound <https://ontoplex.org/AlgP/poly> :Poly)
+ClassAssertion(:NonuniformClass <https://ontoplex.org/AlgP/poly>)
 )

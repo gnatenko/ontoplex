@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/FP~NP_logqueries>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/FP~NP_logqueries>)
     ############################
     #   New Object Properties
     ############################
@@ -18,8 +20,8 @@ Ontology(
     ############################
     # Individual: :FPNP_log
     Declaration(NamedIndividual(:FPNP_log))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPNP_log "FP^NP[log]: FP With Logarithmically Many Queries To NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPNP_log "Given a graph, the problem of outputting the size of its maximum clique is complete for FP^NP[log].")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPNP_log "FP^{NP[log]}: FP With Logarithmically Many Queries To NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPNP_log "Given a graph, the problem of outputting the size of its maximum clique is complete for FP^{NP[log]}.")
     ClassAssertion(:Class :FPNP_log)
     AnnotationAssertion(:comment :FPNP_log "The complexity class FP[power]NP[log], consisting of function problems solvable in polynomial time with a logarithmic number of queries to an NP oracle.")
     # Individual: :MaxCliqueSize
@@ -27,9 +29,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPNP_log "Given a graph, th
     ClassAssertion(:Problem :MaxCliqueSize)
     AnnotationAssertion(:comment :MaxCliqueSize "The function problem of computing the size of the maximum clique in a given graph. This is represented as an individual of type :Problem as the ontology does not have a separate type for function problems.")
     # Individual: :PNP_log
-    Declaration(NamedIndividual(:PNP_log))
-    ClassAssertion(:Class.Relative :PNP_log)
-    AnnotationAssertion(:comment :PNP_log "The complexity class P[power]NP[log], the decision-problem equivalent of FP[power]NP[log].")
+    Declaration(NamedIndividual(<https://ontoplex.org/P~NP(log)>))
+    ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(log)>)
+    AnnotationAssertion(:comment <https://ontoplex.org/P~NP(log)> "The complexity class P[power]NP[log], the decision-problem equivalent of FP[power]NP[log].")
     # Individual: :FP
     Declaration(NamedIndividual(:FP))
     ClassAssertion(:Class :FP)
@@ -51,12 +53,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPNP_log "Given a graph, th
     #   Object Property Assertions
     ############################
     # Definition of FP[power]NP[log]
-    ObjectPropertyAssertion(:isFunctionVersionOf :FPNP_log :PNP_log)
+    ObjectPropertyAssertion(:isFunctionVersionOf :FPNP_log <https://ontoplex.org/P~NP(log)>)
     
     # Definition of P[power]NP[log]
-    ObjectPropertyAssertion(:hasBase :PNP_log :P)
-    ObjectPropertyAssertion(:hasPower :PNP_log :SAT)
-    ObjectPropertyAssertion(:hasQueryBound :PNP_log :Log)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(log)> :P)
+    
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~NP(log)> :NP)
+    ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~NP(log)> :Log)
     
     # Contextual background assertions (scaffolding, not stated in this entry's text)
     ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not from the Zoo text: FP is the function version of P.") :isFunctionVersionOf :FP :P)
@@ -68,4 +72,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPNP_log "Given a graph, th
     # Completeness implies both membership and hardness.
     ObjectPropertyAssertion(:isMemberOf :MaxCliqueSize :FPNP_log)
     ObjectPropertyAssertion(Annotation(:comment "Hardness for function classes is typically defined via specific function-preserving reductions. As these are not available in the schema, the general :isHardFor property is used.") :isHardFor :MaxCliqueSize :FPNP_log)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(log)> "P^NP(log)")
+# The same class is named FP~NP_logqueries in the entry FP, where it is defined by base FP, oracle class NP and query bound Log.
+ObjectPropertyAssertion(:isEqualTo :FPNP_log <https://ontoplex.org/FP~NP_logqueries>)
 )

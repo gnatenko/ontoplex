@@ -11,8 +11,8 @@ Ontology(
 #   Declarations
 ############################
 Declaration(NamedIndividual(:Tower))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :Tower "Tower: Tetrational Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Tower "Defined in [Sch16] as the union of DTIME(F_3(p(n))) over all elementary functions p(n), where F_3 is a single application of the third level of the extended Grzegorczyk hierarchy. The author describes this as the class of problems that are not in ELEMENTARY but only barely so. Unlike ELEMENTARY and PR, which have no complete problems, Tower has several natural examples of complete problems (under elementary reductions). Specifically, the Star-Free Expression Equivalence ('''SFEq''') problem is complete for this class, as is the satisfiability of the ''Weak Monadic Theory of One Successor'' ('''WS1S''').\\n\\nStrictly contains ELEMENTARY and is strictly contained in PR.\\n\\nNote that the same class is obtained if DTIME is replaced by NTIME or DSPACE in the definition.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :Tower "TOWER: Iterated Exponential Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Tower "Defined in [Sch16] as the union of DTIME(F_3(p(n))) over all elementary functions p(n), where F_3 is the third level of the fast growing hierarchy, i.e., the iterated exponential function. The author describes this as the class of problems that are not in ELEMENTARY but only barely so. Unlike ELEMENTARY and PR, which have no complete problems, Tower has several natural examples of complete problems (under elementary reductions). Specifically, the Star-Free Expression Equivalence (SFEq) problem is complete for this class, as is the satisfiability of the Weak Monadic Theory of One Successor (WS1S).\\n\\nStrictly contains ELEMENTARY and is strictly contained in PR.\\n\\nNote that the same class is obtained if DTIME is replaced by NTIME or DSPACE in the definition.")
 Declaration(NamedIndividual(:ELEMENTARY))
 Declaration(NamedIndividual(:PR))
 Declaration(NamedIndividual(:NTower))
@@ -38,10 +38,10 @@ ClassAssertion(:Class :DSpaceTower)
 AnnotationAssertion(rdfs:comment :DSpaceTower "Auxiliary class representing the union of DSPACE(F_3(p(n))) over all elementary functions p(n). This class is equal to Tower.")
 # Class: ELEMENTARY
 ClassAssertion(:Class :ELEMENTARY)
-AnnotationAssertion(rdfs:comment :ELEMENTARY "The fact that ELEMENTARY has no complete problems with respect to elementary reductions is expressed in the TPTP annotation.")
+AnnotationAssertion(rdfs:comment :ELEMENTARY "ELEMENTARY has no complete problems with respect to polynomial-time reductions; this is expressed in the TPTP annotation in the entry ELEMENTARY. (With respect to elementary reductions the notion is trivial for ELEMENTARY, since the class is closed under them and every nontrivial problem in it is complete.)")
 # Class: PR
 ClassAssertion(:Class :PR)
-AnnotationAssertion(rdfs:comment :PR "The fact that PR has no complete problems with respect to elementary reductions is expressed in the TPTP annotation.")
+AnnotationAssertion(rdfs:comment :PR "The fact that PR has no complete problems with respect to elementary reductions is expressed in the TPTP annotation in the entry PR.")
 # Bound: TetrationalBound
 ClassAssertion(:Bound :TetrationalBound)
 AnnotationAssertion(rdfs:comment :TetrationalBound "The class of functions f(n) of the form F_3(p(n)), where F_3 is a single application of the third level of the extended Grzegorczyk hierarchy and p(n) is an elementary function.")
@@ -56,43 +56,43 @@ AnnotationAssertion(rdfs:label :WS1S "Weak Monadic Theory of One Successor satis
 ############################
 # Definition of Tower and its equivalent characterizations
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :dTime :Tower :TetrationalBound
 )
 ObjectPropertyAssertion(:nTime :NTower :TetrationalBound)
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isEqualTo :Tower :NTower
 )
 ObjectPropertyAssertion(:dSpace :DSpaceTower :TetrationalBound)
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isEqualTo :Tower :DSpaceTower
 )
 # Class hierarchy
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isStrictSubClassOf :ELEMENTARY :Tower
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isStrictSubClassOf :Tower :PR
 )
 # Tower-complete problems
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isMemberOf :SFEq :Tower
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isHardFor_wrtElementaryReductions :SFEq :Tower
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isMemberOf :WS1S :Tower
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "Sch16")
+    Annotation(:reference/zoo "[Sch16]")
     :isHardFor_wrtElementaryReductions :WS1S :Tower
 )
 )

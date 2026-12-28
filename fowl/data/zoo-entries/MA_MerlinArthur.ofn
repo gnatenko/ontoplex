@@ -10,20 +10,20 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:MA))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA "MA: Merlin-Arthur")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA "The class of decision problems solvable by a Merlin-Arthur protocol, which goes as follows.  Merlin, who has unbounded computational resources, sends Arthur a polynomial-size purported proof that the answer to the problem is \"yes.\"  Arthur must verify the proof in BPP (i.e. probabilistic polynomial-time), so that\\n\\nIf the answer is \"yes,\" then there exists a proof such that Arthur accepts with probability at least 2/3.\\nIf the answer is \"no,\" then for all proofs Arthur accepts with probability at most 1/3.\\n\\nDefined in [Bab85].\\n\\nAn alternative definition requires that if the answer is \"yes,\" then there exists a proof such that Arthur accepts with certainty.  However, the definitions with one-sided and two-sided error can be shown to be equivalent (see [FGM+89]).\\n\\nContains NP and BPP (in fact also &#8707;BPP), and is contained in AM and in QMA.\\n\\nAlso contained in &#931;_2P &#8745; &#928;_2P.\\n\\nThere exists an oracle relative to which BQP is not in MA [Wat00].\\n\\nEquals NP under a derandomization assumption: if E requires exponentially-sized circuits, then PromiseBPP = PromiseP, implying that MA = NP [IW97].\\n\\nShown in [San07] that MA/1 (that is, MA with 1 bit of advice) does not have circuits of size n^k for any k>0. In the same paper, the result was used to show that MA/1 cannot be solved on more than a 1/2 + 1/n^k fraction of inputs having length n by any circuit of size n^k. Finally, it was shown that MA does not have ''arithmetic'' circuits of size n^k.\\n\\n''See also'': MA_E, MA_EXP, OMA.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA "The class of decision problems solvable by a Merlin-Arthur protocol, which goes as follows. Merlin, who has unbounded computational resources, sends Arthur a polynomial-size purported proof that the answer to the problem is \"yes.\" Arthur must verify the proof in BPP (i.e. probabilistic polynomial-time), so that\\n\\n* If the answer is \"yes,\" then there exists a proof such that Arthur accepts with probability at least 2/3.\\n* If the answer is \"no,\" then for all proofs Arthur accepts with probability at most 1/3.\\n\\nDefined in [Bab85].\\n\\nAn alternative definition requires that if the answer is \"yes,\" then there exists a proof such that Arthur accepts with certainty. However, the definitions with one-sided and two-sided error can be shown to be equivalent (see [FGM+89]).\\n\\nContains NP and BPP\\n(in fact also ∃BPP), and is contained in AM and in QMA.\\n\\nAlso contained in Σ_2P ∩ Π_2P.\\n\\nThere exists an oracle relative to which BQP is not in MA [Wat00].\\n\\nEquals NP under a derandomization assumption: if E requires exponentially-sized circuits, then PromiseBPP = PromiseP, implying that MA = NP [IW97].\\n\\nShown in [San07] that MA/1 (that is, MA with 1 bit of advice) does not have circuits of size n^k for any k>0. In the same paper, the result was used to show that MA/1 cannot be solved on more than a 1/2 + 1/{n^k} fraction of inputs having length n by any circuit of size n^k. Finally, it was shown that MA does not have arithmetic circuits of size n^k.\\n\\nSee also: MA_E, MA_EXP, OMA.")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:existsBPP))
 Declaration(NamedIndividual(:AM))
 Declaration(NamedIndividual(:QMA))
-Declaration(NamedIndividual(:Sigma_2P))
-Declaration(NamedIndividual(:Pi_2_p))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Pi_2~p>))
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(<https://ontoplex.org/MA/1>))
 # Oracle witnesses for [Wat00]: BQP is not contained in MA relative to some oracle.
-Declaration(NamedIndividual(:_oracle_wat00_bqp_vs_ma))
-Declaration(NamedIndividual(:_BQP_rel_wat00))
-Declaration(NamedIndividual(:_MA_rel_wat00))
+Declaration(NamedIndividual(:_oracle_Wat00))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP~Wat00>))
+Declaration(NamedIndividual(<https://ontoplex.org/MA~Wat00>))
 ############################
 #   Class Assertions
 ############################
@@ -33,13 +33,13 @@ ClassAssertion(:Class :BPP)
 ClassAssertion(:Class :existsBPP)
 ClassAssertion(:Class :AM)
 ClassAssertion(:Class :QMA)
-ClassAssertion(:Class :Sigma_2P)
-ClassAssertion(:Class :Pi_2_p)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
+ClassAssertion(:Class <https://ontoplex.org/Pi_2~p>)
 ClassAssertion(:Class :BQP)
 ClassAssertion(:Class <https://ontoplex.org/MA/1>)
-ClassAssertion(:Oracle :_oracle_wat00_bqp_vs_ma)
-ClassAssertion(:Class.Relative :_BQP_rel_wat00)
-ClassAssertion(:Class.Relative :_MA_rel_wat00)
+ClassAssertion(:Oracle :_oracle_Wat00)
+ClassAssertion(:Class.Relative <https://ontoplex.org/BQP~Wat00>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/MA~Wat00>)
 ############################
 #   Annotations
 ############################
@@ -60,17 +60,32 @@ ObjectPropertyAssertion(Annotation(rdfs:comment "Contains NP and BPP (in fact al
 ObjectPropertyAssertion(:isSubClassOf :MA :AM)
 ObjectPropertyAssertion(:isSubClassOf :MA :QMA)
 # Also contained in Sigma_2P and Pi_2P.
-ObjectPropertyAssertion(Annotation(rdfs:comment "MA is contained in the intersection Sigma_2P intersect Pi_2P.") :isSubClassOf :MA :Sigma_2P)
-ObjectPropertyAssertion(Annotation(rdfs:comment "MA is contained in the intersection Sigma_2P intersect Pi_2P.") :isSubClassOf :MA :Pi_2_p)
+ObjectPropertyAssertion(Annotation(rdfs:comment "MA is contained in the intersection Sigma_2P intersect Pi_2P.") :isSubClassOf :MA <https://ontoplex.org/Sigma_2~p>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "MA is contained in the intersection Sigma_2P intersect Pi_2P.") :isSubClassOf :MA <https://ontoplex.org/Pi_2~p>)
 ############################
 #   Complex Axioms
 ############################
 # There exists an oracle relative to which BQP is not in MA [Wat00].
 # Relativized classes and the oracle witnessing this fact.
-ObjectPropertyAssertion(:hasBase :_BQP_rel_wat00 :BQP)
-ObjectPropertyAssertion(:hasPower :_BQP_rel_wat00 :_oracle_wat00_bqp_vs_ma)
-ObjectPropertyAssertion(:hasBase :_MA_rel_wat00 :MA)
-ObjectPropertyAssertion(:hasPower :_MA_rel_wat00 :_oracle_wat00_bqp_vs_ma)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BQP~Wat00> :BQP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BQP~Wat00> :_oracle_Wat00)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/MA~Wat00> :MA)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/MA~Wat00> :_oracle_Wat00)
 # The assertion
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat00]") Annotation(:reference/arxiv "cs.CC/0009002") Annotation(:reference/doi "10.1109/SFCS.2000.892141") :isNotSubClassOf :_BQP_rel_wat00 :_MA_rel_wat00)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat00]") Annotation(:reference/arxiv "cs.CC/0009002") Annotation(:reference/doi "10.1109/SFCS.2000.892141") :isNotSubClassOf <https://ontoplex.org/BQP~Wat00> <https://ontoplex.org/MA~Wat00>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Pi_2~p> "Pi_2^p")
+AnnotationAssertion(Annotation(:reference/zoo "[IW97]") Annotation(:reference/doi "10.1145/258533.258590") Annotation(rdfs:comment "Equals NP under a derandomization assumption: if E requires exponentially-sized circuits, then PromiseBPP = PromiseP, implying that MA = NP.") fowl:tptp_annotation :MA "fof(iw97_derandomization_ma_eq_np, axiom, ((?[L]: ('isMemberOf'(L, 'E') & requires_circuit_size_2_omega_n(L))) => 'isEqualTo'('MA', 'NP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[San07]") Annotation(rdfs:comment "Shown in [San07] that MA/1 (that is, MA with 1 bit of advice) does not have circuits of size n[power]k for any k>0.") fowl:tptp_annotation <https://ontoplex.org/MA/1> "fof(san07_ma_one_bit_no_circuits_size_nk, axiom, (![K:$int]: ?[P:$i]: ('isMemberOf'(P, 'MA/1') & not_solvable_by_circuit_size_n_power_k(P, K)))).")
+AnnotationAssertion(Annotation(:reference/zoo "[San07]") Annotation(rdfs:comment "Shown in [San07] that MA does not have arithmetic circuits of size n[power]k.") fowl:tptp_annotation :MA "fof(san07_ma_no_arithmetic_circuits_size_nk, axiom, (![K:$int]: ?[P:$i]: ('isMemberOf'(P, 'MA') & not_solvable_by_arithmetic_circuit_size_n_power_k(P, K)))).")
+# MA/1 is MA with 1 bit of advice.
+ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/MA/1> :MA)
+AnnotationAssertion(Annotation(:reference/zoo "[IW97]") Annotation(:reference/doi "10.1145/258533.258590") fowl:tptp_annotation :MA "fof(iw97_derandomization_promisebpp, axiom, ((?[L]: ('isMemberOf'(L, 'E') & requires_circuit_size_2_omega_n(L))) => 'isEqualTo'('PromiseBPP', 'PromiseP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[IW97]") Annotation(:reference/doi "10.1145/258533.258590") fowl:tptp_annotation :MA "fof(promisebpp_eq_promisep_implies_ma_eq_np, axiom, ('isEqualTo'('PromiseBPP', 'PromiseP') => 'isEqualTo'('MA', 'NP'))).")
+# The one-sided-error (perfect completeness) definition of MA is equivalent to the two-sided one [FGM+89].
+Declaration(NamedIndividual(:MA_1))
+ClassAssertion(:Class :MA_1)
+AnnotationAssertion(:comment :MA_1 "MA with one-sided error: if the answer is 'yes', there exists a proof such that Arthur accepts with certainty. Not to be confused with MA/1 (one bit of advice).")
+ObjectPropertyAssertion(:isOneSidedVersionOf :MA_1 :MA)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FGM+89]") :isEqualTo :MA_1 :MA)
 )

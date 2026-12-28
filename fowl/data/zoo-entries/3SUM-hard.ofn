@@ -12,22 +12,31 @@ Ontology(
 ############################
 #   Individuals
 ############################
-Declaration(NamedIndividual(:3SUM))
-ClassAssertion(:Problem :3SUM)
-AnnotationAssertion(rdfs:comment :3SUM "The decision problem that asks, for a given set of n numbers, do there exist three elements a, b, c in the set such that a + b = c?")
+Declaration(NamedIndividual(<https://ontoplex.org/3SUM>))
+ClassAssertion(:Problem <https://ontoplex.org/3SUM>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/3SUM> "The decision problem that asks, for a given set of n numbers, do there exist three elements a, b, c in the set such that a + b + c = 0? The variant that asks for a + b = c is 3SUM'.")
 ObjectPropertyAssertion(
-    Annotation(:reference "GO95")
-    :isMemberOf :3SUM :3SUM-hard
+    Annotation(:reference/zoo "[GO95]")
+    :isMemberOf <https://ontoplex.org/3SUM> <https://ontoplex.org/3SUM-hard>
 )
-Declaration(NamedIndividual(:3-Points-On-Line))
-ClassAssertion(:Problem :3-Points-On-Line)
-AnnotationAssertion(rdfs:comment :3-Points-On-Line "The decision problem that asks, for a given set of points on the plane, does a line exist connecting three of them?")
+Declaration(NamedIndividual(<https://ontoplex.org/3-Points-On-Line>))
+ClassAssertion(:Problem <https://ontoplex.org/3-Points-On-Line>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/3-Points-On-Line> "The decision problem that asks, for a given set of points on the plane, does a line exist connecting three of them?")
 ObjectPropertyAssertion(
-    Annotation(:reference "GO95")
-    :isMemberOf :3-Points-On-Line :3SUM-hard
+    Annotation(:reference/zoo "[GO95]")
+    :isMemberOf <https://ontoplex.org/3-Points-On-Line> <https://ontoplex.org/3SUM-hard>
 )
 
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :3SUM-hard "3SUM-hard: Problems hard for 3SUM")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :3SUM-hard "Defined in {{zcite|GO95}}, '''3SUM-hard''' is the set of problems P for which 3SUM is reducible to a constant number of instances of P with additional time o(n^2), using a real RAM model of computation as opposed to a Turing machine. That is, a problem is 3SUM-hard if 3SUM is reducible to it in sub-quadratic time.\\n\\nKnown to contain many problems from computational geometry, including:\\n* '''3SUM'''': do there exist a,b,c such that a+b=c?\\n* '''3-Points-On-Line''': given a set of points on the plane, does a line exist connecting three of them?\\n\\nIn {{zcite|GO95}}, the authors list many more computational geometry problems in 3SUM-hard.\\n\\nUsing a model of computation strictly weaker than the real RAM machine model, a lower bound of \\Omega(n^2) has been shown, but this model is weak enough that not all problems in 3SUM-hard are even decidable under the model.")
-AnnotationAssertion(rdfs:comment :3SUM-hard "Using a model of computation strictly weaker than the real RAM machine model, a lower bound of \\Omega(n^2) has been shown, but this model is weak enough that not all problems in 3SUM-hard are even decidable under the model.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/3SUM-hard> "3SUM-hard: Problems hard for 3SUM")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/3SUM-hard> "Defined in [GO95], 3SUM-hard is the set of problems P for which 3SUM is reducible to a constant number of instances of P with additional time o(n^2), using a real RAM model of computation as opposed to a Turing machine. That is, a problem is 3SUM-hard if 3SUM is reducible to it in sub-quadratic time.\\n\\nKnown to contain many problems from computational geometry, including:\\n* 3SUM': do there exist a,b,c such that a+b=c?\\n* 3-Points-On-Line: given a set of points on the plane, does a line exist connecting three of them?\\n\\nIn [GO95], the authors list many more computational geometry problems in 3SUM-hard.\\n\\nUsing a model of computation strictly weaker than the real RAM machine model, a lower bound of Ω(n^2) has been shown, but this model is weak enough that not all problems in 3SUM-hard are even decidable under the model.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/3SUM-hard> "Using a model of computation strictly weaker than the real RAM machine model, a lower bound of \\Omega(n^2) has been shown, but this model is weak enough that not all problems in 3SUM-hard are even decidable under the model.")
+Declaration(NamedIndividual(<https://ontoplex.org/3SUM-hard>))
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/3SUM-hard> "Defined in [GO95], 3SUM-hard is the set of problems P for which 3SUM is reducible to a constant number of instances of P with additional time o(n[power]2), using a real RAM model of computation as opposed to a Turing machine. That is, a problem is 3SUM-hard if 3SUM is reducible to it in sub-quadratic time. Known to contain many problems from computational geometry, including: 3SUM' (do there exist a,b,c such that a+b=c?) and 3-Points-On-Line (given a set of points on the plane, does a line exist connecting three of them?). In [GO95], the authors list many more computational geometry problems in 3SUM-hard. Using a model of computation strictly weaker than the real RAM machine model, a lower bound of Omega(n[power]2) has been shown, but this model is weak enough that not all problems in 3SUM-hard are even decidable under the model.")
+ClassAssertion(:Class <https://ontoplex.org/3SUM-hard>)
+AnnotationAssertion(Annotation(:reference/zoo "[GO95]") fowl:tptp_annotation <https://ontoplex.org/3SUM-hard> "fof(definition_3SUM_hard, axiom, (![P]: ('isMemberOf'(P, '3SUM-hard') <=> 'isReducibleTo_inSubQuadraticTime'('3SUM', P)))).")
+Declaration(NamedIndividual(:3SUM_prime))
+ClassAssertion(:Problem :3SUM_prime)
+AnnotationAssertion(rdfs:label :3SUM_prime "3SUM'")
+AnnotationAssertion(rdfs:comment :3SUM_prime "The decision problem 3SUM': do there exist a, b, c such that a + b = c?")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GO95]") :isMemberOf :3SUM_prime <https://ontoplex.org/3SUM-hard>)
 )

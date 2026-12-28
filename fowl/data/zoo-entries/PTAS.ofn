@@ -13,7 +13,7 @@ Ontology(
 
     Declaration(NamedIndividual(:PTAS))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PTAS "PTAS: Polynomial-Time Approximation Scheme")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PTAS "The subclass of NPO problems that admit an approximation scheme in the following sense.  For any ε>0, there is a polynomial-time algorithm that is guaranteed to find a solution whose cost is within a 1+ε factor of the optimum cost.  (However, the exponent of the polynomial might depend strongly on ε.)\\n\\nContains FPTAS, and is contained in APX.\\n\\nAs an example, the Traveling Salesman Problem in the Euclidean plane is in PTAS [Aro96].\\n\\nDefined in [ACG+99].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PTAS "The subclass of NPO problems that admit an approximation scheme in the following sense. For any ε>0, there is a polynomial-time algorithm that is guaranteed to find a solution whose cost is within a 1+ε factor of the optimum cost. (However, the exponent of the polynomial might depend strongly on ε.)\\n\\nContains FPTAS, and is contained in APX.\\n\\nAs an example, the Traveling Salesman Problem in the Euclidean plane is in PTAS [Aro96].\\n\\nDefined in [ACG+99].")
     Declaration(NamedIndividual(:FPTAS))
     Declaration(NamedIndividual(:APX))
     Declaration(NamedIndividual(:NPO))

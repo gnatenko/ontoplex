@@ -7,8 +7,8 @@ Declaration(NamedIndividual(:MAPrime))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MAPrime "MA': Sparse MA")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :MAPrime "The subclass of MA such that for each input size n, there is a sparse set S_n that Merlin's proof string always belongs to (no matter what the input is).\\n\\nDefined in [KST93], where it is also observed that if graph isomorphism is in P/poly, then the complement of graph isomorphism is in MA'.")
 Declaration(NamedIndividual(:MA))
-Declaration(NamedIndividual(:GI))
-Declaration(NamedIndividual(:coGI))
+Declaration(NamedIndividual(:GraphIsomorphism))
+Declaration(NamedIndividual(:GraphNonIsomorphism))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 Declaration(NamedIndividual(:P))
 ############################
@@ -16,8 +16,8 @@ Declaration(NamedIndividual(:P))
 ############################
 ClassAssertion(:Class :MAPrime)
 ClassAssertion(:Class :MA)
-ClassAssertion(:Problem :GI)
-ClassAssertion(:Problem :coGI)
+ClassAssertion(:Problem :GraphIsomorphism)
+ClassAssertion(:Problem :GraphNonIsomorphism)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ClassAssertion(:Class :P)
 ############################
@@ -26,10 +26,10 @@ ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :MAPrime "MA': Sparse MA")
 AnnotationAssertion(rdfs:comment :MAPrime "The subclass of MA such that for each input size n, there is a sparse set S_n that Merlin's proof string always belongs to (no matter what the input is). Also known as Sparse MA.")
 AnnotationAssertion(:reference/zoo :MAPrime "[KST93]")
-AnnotationAssertion(:reference/doi :MAPrime "10.24894/sprengglossarium_k04353")
+AnnotationAssertion(:reference/doi :MAPrime "10.1007/978-1-4612-0333-9")
 AnnotationAssertion(rdfs:label :MA "MA")
-AnnotationAssertion(rdfs:label :GI "Graph Isomorphism")
-AnnotationAssertion(rdfs:label :coGI "Complement of Graph Isomorphism")
+AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism")
+AnnotationAssertion(rdfs:label :GraphNonIsomorphism "Complement of Graph Isomorphism")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/P/poly> "P/poly")
 AnnotationAssertion(rdfs:label :P "P")
 ############################
@@ -48,8 +48,9 @@ AnnotationAssertion(
     Annotation(
         :reference/zoo "[KST93]"
     )
-    Annotation(:reference/doi "10.24894/sprengglossarium_k04353")
-    
+    Annotation(:reference/doi "10.1007/978-1-4612-0333-9")
     rdfs:comment :MAPrime "If graph isomorphism is in P/poly, then the complement of graph isomorphism is in MA'."
 )
+AnnotationAssertion(fowl:tptp_annotation :MAPrime "fof(gi_in_pslashpoly_implies_cogi_in_maprime, axiom, ('isMemberOf'('GraphIsomorphism', 'P/poly') => 'isMemberOf'('GraphNonIsomorphism', 'MAPrime'))).")
+ObjectPropertyAssertion(:isComplementOf :GraphNonIsomorphism :GraphIsomorphism)
 )

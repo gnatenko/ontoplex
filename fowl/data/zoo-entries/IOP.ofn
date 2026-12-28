@@ -6,6 +6,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:PCP_poly_poly))
+ClassAssertion(:Class :PCP_poly_poly)
 Declaration(NamedIndividual(:IOP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :IOP "IOP: Interactive Oracle Proof")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :IOP "An interactive oracle proof (IOP) is a proof system that combines PCP and IP. An IOP allows both the prover and verifier to send messages like in the interactive proof model, but the verifier is given oracle access to the prover's messages. This is similar to a PCP, but instead of sending one fixed proof, the prover can send multiple proofs during the interaction, with the proofs' contents depending on the verifier messages. The verifier can then randomly query symbols from the received proofs.\\n\\nThe class of problems solved by IOP is NEXP, which is also the class of problems solved by PCP. Therefore IOPs are not more powerful than PCPs, but they can achieve better parameters such as total proof length, alphabet size, and query complexity. The parameters of an IOP are determined by simply summing up the parameters at each round. IOPs can be converted to IPs using Merkle trees via the BCS compiler, the same way PCPs are converted.\\n\\nSee also: IP, NEXP, PCP.")
@@ -34,5 +36,5 @@ ClassAssertion(:Class :NEXP)
 #   Individual: :PCP
 ############################
 ClassAssertion(:Class :PCP)
-ObjectPropertyAssertion(:isEqualTo :PCP :NEXP)
+ObjectPropertyAssertion(:isEqualTo :PCP_poly_poly :NEXP)
 )

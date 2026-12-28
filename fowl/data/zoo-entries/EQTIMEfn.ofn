@@ -30,5 +30,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :EQTIME_f "Same as EQP, but 
     ############################
     #   Axioms
     ############################
-    ObjectPropertyAssertion(Annotation(Annotation(rdfs:comment "The text states: 'Same as EQP, but with f(n)-time (for some constructible function f) rather than polynomial-time machines'. This is captured by using the same definitional relation :eqTime as would be used for EQP, but with a generic bound :f instead of :Poly.") :reference "BV97") :eqTime :EQTIME_f :f)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[BV97]") Annotation(:reference/doi "10.1137/s0097539796300921") Annotation(rdfs:comment "The text states: 'Same as EQP, but with f(n)-time (for some constructible function f) rather than polynomial-time machines'. This is captured by using the same definitional relation :eqTime as would be used for EQP, but with a generic bound :f instead of :Poly.") :eqTime :EQTIME_f :f)
 )

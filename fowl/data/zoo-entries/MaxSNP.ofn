@@ -9,7 +9,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:MaxSNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MaxSNP "MaxSNP: Maximization SNP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimization problems reducible by an \"L-reduction\" to a problem in MaxSNP_0.  (Note: 'L' stands for linear -- this is not the same as an L reduction!  For more details see [PY88].)\\n\\nDefined in [PY88], where the following was also shown:\\n\\nMax3SAT is MaxSNP-complete.  (Max3SAT is the problem of finding an assignment that maximizes the number of satisfied clauses in a CNF formula with at most 3 literals per clause.)\\nAny problem in MaxSNP can be approximated to within a fixed ratio.\\n\\nThe closure of MaxSNP under PTAS reduction is APX [KMS+99], [CT94].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimization problems reducible by an \"L-reduction\" to a problem in MaxSNP_0. (Note: 'L' stands for linear -- this is not the same as an L reduction! For more details see [PY88].)\\n\\nDefined in [PY88], where the following was also shown:\\n\\n* Max3SAT is MaxSNP-complete. (Max3SAT is the problem of finding an assignment that maximizes the number of satisfied clauses in a CNF formula with at most 3 literals per clause.)\\n* Any problem in MaxSNP can be approximated to within a fixed ratio.\\n\\nThe closure of MaxSNP under PTAS reduction is APX [KMS+99], [CT94].")
     Declaration(NamedIndividual(:MaxSNP_0))
     Declaration(NamedIndividual(:APX))
     Declaration(NamedIndividual(:Max3SAT))
@@ -21,13 +21,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimi
     ClassAssertion(:AbstractEntity :_fact_apx_is_ptas_closure_of_maxsnp)
     
 
-
     AnnotationAssertion(:comment :MaxSNP "Maximization SNP")
     AnnotationAssertion(:comment :Max3SAT "The problem of finding an assignment that maximizes the number of satisfied clauses in a CNF formula with at most 3 literals per clause.")
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[PY88]")
         Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
-        :isClosureOfUnderLReductions :MaxSNP :MaxSNP_0
+        :isClosureOf_wrtLReductions :MaxSNP :MaxSNP_0
     )
     ObjectPropertyAssertion(
         Annotation(:comment "This statement formalises that any problem in MaxSNP can be approximated to within a fixed ratio.")
@@ -53,4 +52,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimi
     AnnotationAssertion(:reference/doi :_fact_apx_is_ptas_closure_of_maxsnp "10.1109/sfcs.1994.365712")
     AnnotationAssertion(:reference/zoo :_fact_apx_is_ptas_closure_of_maxsnp "[CT94]")
     AnnotationAssertion(:reference/doi :_fact_apx_is_ptas_closure_of_maxsnp "10.1007/s002249910001")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KMS+99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-023/") Annotation(:reference/doi "10.1109/sfcs.1994.365712") Annotation(:reference/zoo "[CT94]") :isClosureOf_wrtPTASReductions :APX :MaxSNP)
 )

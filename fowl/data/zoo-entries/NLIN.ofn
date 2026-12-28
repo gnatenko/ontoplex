@@ -4,6 +4,8 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 Ontology(
+Declaration(NamedIndividual(:Lin))
+ClassAssertion(:Bound :Lin)
     Declaration(NamedIndividual(:NLIN))
     Declaration(NamedIndividual(:LIN))
 
@@ -29,4 +31,5 @@ Ontology(
     AnnotationAssertion(rdfs:comment :NLIN "Nondeterministic LIN")
     AnnotationAssertion(<https://ontoplex.org/zoo/head> :NLIN "NLIN: Nondeterministic LIN")
     AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLIN "Has the same relation to LIN as NP does to P.")
+ObjectPropertyAssertion(:nTime :NLIN :Lin)
 )

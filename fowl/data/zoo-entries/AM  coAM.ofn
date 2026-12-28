@@ -8,7 +8,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:AM_intersect_coAM))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :AM_intersect_coAM "AM ∩ coAM")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :AM_intersect_coAM "AM ∩ coAM: The intersection of AM and coAM")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_intersect_coAM "The class of decision problems for which both \"yes\" and \"no\" answers can be verified by an AM protocol.\\n\\nIf EXP requires exponential time even for AM protocols, then AM ∩ coAM = NP ∩ coNP [GST03].\\n\\nThere exists an oracle relative to which AM ∩ coAM is not contained in PP [Ver95].")
     ClassAssertion(:Class :AM_intersect_coAM)
     AnnotationAssertion(rdfs:comment :AM_intersect_coAM "The class of decision problems for which both \"yes\" and \"no\" answers can be verified by an AM protocol.")
@@ -34,15 +34,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_intersect_coAM "The clas
     ClassAssertion(:Class :PP)
     # Fact: If EXP requires exponential time even for AM protocols, then AM ∩ coAM = NP ∩ coNP [GST03].
     # This conditional is represented by annotating the consequent as hypothetical and providing the full formula in TPTP.
-    # The condition "EXP requires exponential time even for AM protocols" is interpreted as EXP not being a subset of AM.
-    ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        Annotation(rdfs:comment "This equality holds under the hypothesis that EXP is not contained in AM.")
-        Annotation(:reference/zoo "[GST03]")
-        Annotation(:reference/doi "10.1007/s00037-003-0178-7")
-        
-        :isEqualTo :AM_intersect_coAM :NP_intersect_coNP
-    )
+    # The condition "EXP requires exponential time even for AM protocols" is stronger than EXP not being a subset of AM; it is kept as a separate predicate.
+    Declaration(NamedIndividual(:_claim_AM__coAM_2))
+ClassAssertion(:Claim :_claim_AM__coAM_2)
+AnnotationAssertion(:claimStatus :_claim_AM__coAM_2 "conditional")
+AnnotationAssertion(:claimCondition :_claim_AM__coAM_2 "EXP requires exponential time even for AM protocols")
+AnnotationAssertion(:claimRelation :_claim_AM__coAM_2 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_AM__coAM_2 :AM_intersect_coAM)
+ObjectPropertyAssertion(:claimObject :_claim_AM__coAM_2 :NP_intersect_coNP)
+AnnotationAssertion(:reference/zoo :_claim_AM__coAM_2 "[GST03]")
+
     # Fact: There exists an oracle relative to which AM ∩ coAM is not contained in PP [Ver95].
     # We introduce a Skolem constant :_oracle_Ver95 for the existential oracle, and individuals for the relativized classes.
     Declaration(NamedIndividual(:_oracle_Ver95))
@@ -63,4 +64,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_intersect_coAM "The clas
         Annotation(:reference/doi "10.1070/IM1995v059n06ABEH000050")
         :isNotSubClassOf :AM_intersect_coAM_rel_Ver95 :PP_rel_Ver95
     )
+AnnotationAssertion(Annotation(:reference/zoo "[GST03]") fowl:tptp_annotation :AM_intersect_coAM "fof(gst03_implication, axiom, (requires_exponential_time_for_am_protocols('EXP') => 'isEqualTo'('AM_intersect_coAM', 'NP_intersect_coNP'))).")
+AnnotationAssertion(fowl:tptp_annotation :AM_intersect_coAM "fof(def_am_intersect_coam, axiom, (![X]: ('isMemberOf'(X, 'AM_intersect_coAM') <=> ('isMemberOf'(X, 'AM') & 'isMemberOf'(X, 'coAM'))))).")
+ObjectPropertyAssertion(:isSubClassOf :AM_intersect_coAM :AM)
+ObjectPropertyAssertion(:isSubClassOf :AM_intersect_coAM :coAM)
 )

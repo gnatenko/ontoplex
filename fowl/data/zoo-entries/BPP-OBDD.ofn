@@ -22,8 +22,8 @@ ClassAssertion(:Problem :INT-MULT)
 ############################
 # BPP-OBDD extends P-OBDD by bounded probability
 ObjectPropertyAssertion(:extendsByBoundedProbability :BPP-OBDD :P-OBDD)
-# BPP-OBDD is strictly contained in BQP-OBDD
-ObjectPropertyAssertion(Annotation(:reference/zoo "[NHK00]") Annotation(:reference/doi "10.1007/3-540-44968-X_46") :isStrictSubClassOf :BPP-OBDD :BQP-OBDD)
+# Not asserted: the strict inclusion of BPP-OBDD in BQP-OBDD [NHK00]; see the comment in BQP-OBDD.ofn.
+
 ############################
 #   Negative Class Assertions
 ############################

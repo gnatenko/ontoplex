@@ -7,7 +7,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
     Declaration(NamedIndividual(:PLL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PLL "PLL: Polynomial Local Lemma")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PLL "The class of TFNP function problems that are guaranteed to have a solution because of the Lovász Local Lemma.  Defined in [Pap94b].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PLL "The class of TFNP function problems that are guaranteed to have a solution because of the Lovász Local Lemma. Defined in [Pap94b].")
     Declaration(NamedIndividual(:TFNP))
     ClassAssertion(:Class :PLL)
     AnnotationAssertion(rdfs:label :PLL "Polynomial Local Lemma")

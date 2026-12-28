@@ -17,22 +17,22 @@ Ontology(
 #   Named Individuals
 ############################
 # Individual: :AW[P] (:AW[P])
-Declaration(NamedIndividual(<https://ontoplex.org/AW[P]>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AW[P]> "AW[P]: Alternating W[P]")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW[P]> "Same as AW[SAT] but with 'circuit' instead of 'formula.'\\n\\nHas the same relation to AW[SAT] as W[P] has to W[SAT].\\n\\nDefined in [DF99].")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/AW[P]> "Alternating W[P]")
-AnnotationAssertion(:reference/zoo <https://ontoplex.org/AW[P]> "[DF99]")
-AnnotationAssertion(:reference/doi <https://ontoplex.org/AW[P]> "10.1007/978-1-4612-0515-9")
-ClassAssertion(:Class <https://ontoplex.org/AW[P]>)
+Declaration(NamedIndividual(<https://ontoplex.org/AW(P)>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AW(P)> "AW[P]: Alternating W[P]")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW(P)> "Same as AW[SAT] but with 'circuit' instead of 'formula.'\\n\\nHas the same relation to AW[SAT] as W[P] has to W[SAT].\\n\\nDefined in [DF99].")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AW(P)> "Alternating W[P]")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/AW(P)> "[DF99]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/AW(P)> "10.1007/978-1-4612-0515-9")
+ClassAssertion(:Class <https://ontoplex.org/AW(P)>)
 # Individual: :AW[SAT] (:AW[SAT])
-Declaration(NamedIndividual(<https://ontoplex.org/AW[SAT]>))
-ClassAssertion(:Class <https://ontoplex.org/AW[SAT]>)
+Declaration(NamedIndividual(:AW_SAT_))
+ClassAssertion(:Class :AW_SAT_)
 # Individual: :W[P] (:W[P])
-Declaration(NamedIndividual(<https://ontoplex.org/W[P]>))
-ClassAssertion(:Class <https://ontoplex.org/W[P]>)
+Declaration(NamedIndividual(<https://ontoplex.org/W(P)>))
+ClassAssertion(:Class <https://ontoplex.org/W(P)>)
 # Individual: :W[SAT] (:W[SAT])
-Declaration(NamedIndividual(<https://ontoplex.org/W[SAT]>))
-ClassAssertion(:Class <https://ontoplex.org/W[SAT]>)
+Declaration(NamedIndividual(<https://ontoplex.org/W(SAT)>))
+ClassAssertion(:Class <https://ontoplex.org/W(SAT)>)
 ############################
 #   Object Property Assertions
 ############################
@@ -43,18 +43,18 @@ ClassAssertion(:Class <https://ontoplex.org/W[SAT]>)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[DF99]")
     Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
-    :isCircuitVersionOf <https://ontoplex.org/AW[P]> <https://ontoplex.org/AW[SAT]>
+    :isCircuitVersionOf <https://ontoplex.org/AW(P)> :AW_SAT_
 )
 # Implied by the name "Alternating W[P]" from the text.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[DF99]")
     Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
-    :isAlternatingVersionOf <https://ontoplex.org/AW[P]> <https://ontoplex.org/W[P]>
+    :isAlternatingVersionOf <https://ontoplex.org/AW(P)> <https://ontoplex.org/W(P)>
 )
 # The following assertions represent the background knowledge assumed by the text
 # to establish the analogy.
 # From "as W[P] has to W[SAT]".
-ObjectPropertyAssertion(:isCircuitVersionOf <https://ontoplex.org/W[P]> <https://ontoplex.org/W[SAT]>)
+ObjectPropertyAssertion(:isCircuitVersionOf <https://ontoplex.org/W(P)> <https://ontoplex.org/W(SAT)>)
 # Implied background knowledge on AW[SAT].
-ObjectPropertyAssertion(:isAlternatingVersionOf <https://ontoplex.org/AW[SAT]> <https://ontoplex.org/W[SAT]>)
+ObjectPropertyAssertion(:isAlternatingVersionOf :AW_SAT_ <https://ontoplex.org/W(SAT)>)
 )

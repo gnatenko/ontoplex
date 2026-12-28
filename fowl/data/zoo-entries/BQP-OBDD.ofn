@@ -26,9 +26,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BQP-OBDD "Same as P-OBDD, e
     
 
     # Declaration of BPP-OBDD
-    Declaration(NamedIndividual(:BPP-OBDD))
-    ClassAssertion(:Class :BPP-OBDD)
-    AnnotationAssertion(rdfs:label :BPP-OBDD "BPP-OBDD")
+    
+    
+    
     # Declaration of P-OBDD
     Declaration(NamedIndividual(:P-OBDD))
     ClassAssertion(:Class :P-OBDD)
@@ -45,11 +45,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BQP-OBDD "Same as P-OBDD, e
     #   Axioms
     ############################
     # "Same as P-OBDD, except that unitary (quantum) transitions are allowed and the OBDD need only accept with probability at least 2/3."
-    # This is modelled as a chained extension: P-OBDD is first extended by quantumness to QP-OBDD,
+    # This is modelled as a chained extension: QP-OBDD is the quantum version of P-OBDD (no containment is claimed),
     # which is then extended by bounded probability to BQP-OBDD.
-    ObjectPropertyAssertion(:extendsByQuantumness :QP-OBDD :P-OBDD)
+    ObjectPropertyAssertion(:isQuantumVersionOf :QP-OBDD :P-OBDD)
     ObjectPropertyAssertion(:extendsByBoundedProbability :BQP-OBDD :QP-OBDD)
     # "Strictly contains BPP-OBDD [NHK00]."
-    # This means BPP-OBDD is a strict subclass of BQP-OBDD.
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[NHK00]") Annotation(:reference/doi "10.1007/3-540-44968-X_46") :isStrictSubClassOf :BPP-OBDD :BQP-OBDD)
+    # Not asserted: with unitary transitions the inclusion fails, because the disjointness function has linear-size deterministic OBDDs but needs exponential-size quantum OBDDs. [NHK00] proves the separation for bounded-width OBDDs only.
+    
 )

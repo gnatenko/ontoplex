@@ -9,15 +9,15 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:O_2P))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :O_2P "O_2P: Second Level of the Oblivious Symmetric Hierarchy")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :O_2P "The class of decision problems for which there is a polynomial-time predicate P such that, for each length n, there exists y* and z* of length poly(n) such that for all x of length n\\n\\nIf the answer is 'yes,' for all z, P(x,y*,z) is true.\\nIf the answer is 'no,' then for all y, P(x,y,z*) is false.\\n\\nNote that this differs from S_2P in that the witnesses in each case must only depend on the length of the input, and not on the input itself. In particular, since the conditions imply that the answer is 'yes' iff P(x,y*,z*), the class O_2P is included in P/poly.\\n\\nLess formally, O_2P is the class of one-round games in which a prover and a disprover submit simultaneous moves to a deterministic, polynomial-time referee, and furthermore, there is a single winning move the prover can make that works for all x of length n that are yes-instances, and there is a single winning move the disprover can make that works for all x of length n that are no-instances.\\n\\nDefined in [CR06], where it was shown (among other properties) that O_2P is self-low, and that the Karp–Lipton collapse goes all the way down to O_2P: if NP is contained in P/poly then PH = O_2P.\\n\\nContains ONP and coONP [GM15].\\n\\nContrast with S_2P.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :O_2P "The class of decision problems for which there is a polynomial-time predicate P such that, for each length n, there exists y* and z* of length poly(n) such that for all x of length n\\n\\n* If the answer is 'yes,' for all z, P(x,y*,z) is true.\\n* If the answer is 'no,' then for all y, P(x,y,z*) is false.\\n\\nNote that this differs from S_2P in that the witnesses in each case must only depend on the length of the input, and not on the input itself. In particular, since the conditions imply that the answer is 'yes' iff P(x,y*,z*), the class O_2P is included in P/poly.\\n\\nLess formally, O_2P is the class of one-round games in which a prover and a disprover submit simultaneous moves to a deterministic, polynomial-time referee, and furthermore, there is a single winning move the prover can make that works for all x of length n that are yes-instances, and there is a single winning move the disprover can make that works for all x of length n that are no-instances.\\n\\nDefined in [CR06], where it was shown (among other properties) that O_2P is self-low, and that the Karp–Lipton collapse goes all the way down to O_2P: if NP is contained in P/poly then PH = O_2P.\\n\\nContains ONP and coONP [GM15].\\n\\nIt follows [GLV24] from results of [Li23] that for each k, O_2P contains a language that has circuit complexity at least n^k. (Previously, this was known for NP ∪ O_2P based on [CR06].)")
 Declaration(NamedIndividual(:S_2P))
 Declaration(NamedIndividual(:_osh))
 Declaration(NamedIndividual(:_osh_2))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 Declaration(NamedIndividual(:ONP))
 Declaration(NamedIndividual(:coONP))
-Declaration(NamedIndividual(:O_2P-complete))
-Declaration(NamedIndividual(<https://ontoplex.org/O_2P^O_2P>))
+
+Declaration(NamedIndividual(<https://ontoplex.org/O_2P~O_2P>))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:PH))
 ############################
@@ -30,8 +30,8 @@ ClassAssertion(:LevelOfHierarchy :_osh_2)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ClassAssertion(:Class :ONP)
 ClassAssertion(:Class :coONP)
-ClassAssertion(:Oracle :O_2P-complete)
-ClassAssertion(:Class.Relative <https://ontoplex.org/O_2P^O_2P>)
+
+ClassAssertion(:Class.Relative <https://ontoplex.org/O_2P~O_2P>)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :PH)
 ############################
@@ -60,17 +60,20 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:referenc
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") :isSubClassOf :coONP :O_2P)
 # O_2P is self-low [CR06].
 # This means O_2P[power]{O_2P} = O_2P.
-# We model the relativized class :O_2P[power]O_2P with base :O_2P and an oracle from O_2P.
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/O_2P^O_2P> :O_2P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/O_2P^O_2P> :O_2P-complete)
-# We state that :O_2P-complete is a hard problem for O_2P, to justify its use as the oracle.
-ObjectPropertyAssertion(:isHardFor :O_2P-complete :O_2P)
-AnnotationAssertion(rdfs:comment :O_2P-complete "A generic O_2P-complete problem to serve as an oracle.")
+# We model the relativized class :O_2P[power]O_2P with base :O_2P and the class :O_2P as oracle.
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/O_2P~O_2P> :O_2P)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/O_2P~O_2P> :O_2P)
+
 # The self-low property.
-ObjectPropertyAssertion(Annotation(:reference/zoo "[CR06]") :isEqualTo <https://ontoplex.org/O_2P^O_2P> :O_2P)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CR06]") :isEqualTo <https://ontoplex.org/O_2P~O_2P> :O_2P)
 ############################
 #   TPTP Axioms
 ############################
 # The Karp-Lipton collapse goes all the way down to O_2P:
 # if NP is contained in P/poly then PH = O_2P [CR06].
+AnnotationAssertion(rdfs:label <https://ontoplex.org/O_2P~O_2P> "O_2P^O_2P")
+AnnotationAssertion(Annotation(:reference/zoo "[CR06]") fowl:tptp_annotation :O_2P "fof(karp_lipton_collapse_to_o2p, axiom, ('isSubClassOf'('NP', 'P/poly') => 'isEqualTo'('PH', 'O_2P'))).")
+# O_2P differs from S_2P only in that the witnesses depend on the input length alone.
+ObjectPropertyAssertion(:isInputObliviousVersionOf :O_2P :S_2P)
+AnnotationAssertion(Annotation(:reference/zoo "[GLV24]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2024/049/") Annotation(rdfs:comment "For each k, O_2P contains a language of circuit complexity at least n[power]k.") fowl:tptp_annotation :O_2P "fof(o2p_no_fixed_poly_size_circuits, axiom, (![K:$int, C]: (($greater(K, 0) & 'cSize'(C, n_power(K))) => ~ 'isSubClassOf'('O_2P', C)))).")
 )

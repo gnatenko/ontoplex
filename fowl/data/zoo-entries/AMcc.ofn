@@ -7,54 +7,62 @@ Ontology(
 ############################
 #   Named Individuals
 ############################
-Declaration(NamedIndividual(:AM_cc))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :AM_cc "AM^cc: Communication Complexity AM")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_cc "Here, Alice and Bob collectively constitute \"Arthur\", and Merlin sends a message that depends on the input and all the randomness, and the cost is defined to be the bit length of Merlin's message plus the communication cost of the ensuing verification protocol between Alice and Bob. (Without loss of generality, the verification protocol consists only of checking containment in a rectangle, since Merlin could always include the transcript of the verification in his message.)\\n\\nIt is open to prove that there exists an explicit two-party function that is not in AM^cc.\\n\\nContained in PH^cc.\\n\\nAM^cc ∩ coAM^cc is not contained in PP^cc if partial functions are allowed [Kla11].")
-Declaration(NamedIndividual(:coAM_cc))
-Declaration(NamedIndividual(:PH_cc))
-Declaration(NamedIndividual(:PP_cc))
-Declaration(NamedIndividual(:AM_cc_cap_coAM_cc))
+Declaration(NamedIndividual(<https://ontoplex.org/AM~cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/AM~cc> "AM^cc: Communication Complexity AM")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AM~cc> "Here, Alice and Bob collectively constitute \"Arthur\", and Merlin sends a message that depends on the input and all the randomness, and the cost is defined to be the bit length of Merlin's message plus the communication cost of the ensuing verification protocol between Alice and Bob. (Without loss of generality, the verification protocol consists only of checking containment in a rectangle, since Merlin could always include the transcript of the verification in his message.)\\n\\nIt is open to prove that there exists an explicit two-party function that is not in AM^cc.\\n\\nContained in PH^cc.\\n\\nAM^cc ∩ coAM^cc is not contained in PP^cc if partial functions are allowed [Kla11].")
+Declaration(NamedIndividual(<https://ontoplex.org/coAM~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/PH~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/PP~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/AM~cc_cap_coAM~cc>))
 ############################
 #   Individual: AM_cc
 ############################
-ClassAssertion(:Class :AM_cc)
-AnnotationAssertion(rdfs:label :AM_cc "AM[power]cc")
+ClassAssertion(:Class <https://ontoplex.org/AM~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AM~cc> "AM[power]cc")
 # "It is open to prove that there exists an explicit two-party function that is not in AM[power]cc."
-AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :AM_cc "It is open to prove that there exists an explicit two-party function that is not in AM^cc.")
+AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment <https://ontoplex.org/AM~cc> "It is open to prove that there exists an explicit two-party function that is not in AM^cc.")
 ############################
 #   Individual: coAM_cc
 ############################
-ClassAssertion(:Class :coAM_cc)
-AnnotationAssertion(rdfs:label :coAM_cc "coAM[power]cc")
-ObjectPropertyAssertion(:isClassOfComplementsFor :coAM_cc :AM_cc)
+ClassAssertion(:Class <https://ontoplex.org/coAM~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/coAM~cc> "coAM[power]cc")
+ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coAM~cc> <https://ontoplex.org/AM~cc>)
 ############################
 #   Individual: PH_cc
 ############################
-ClassAssertion(:Class :PH_cc)
-AnnotationAssertion(rdfs:label :PH_cc "PH[power]cc")
+ClassAssertion(:Class <https://ontoplex.org/PH~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PH~cc> "PH[power]cc")
 ############################
 #   Individual: PP_cc
 ############################
-ClassAssertion(:Class :PP_cc)
-AnnotationAssertion(rdfs:label :PP_cc "PP[power]cc")
+ClassAssertion(:Class <https://ontoplex.org/PP~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PP~cc> "PP[power]cc")
 ############################
 #   Individual: AM_cc_cap_coAM_cc
 ############################
-ClassAssertion(:Class :AM_cc_cap_coAM_cc)
-AnnotationAssertion(rdfs:label :AM_cc_cap_coAM_cc "AM[power]cc ∩ coAM[power]cc")
+ClassAssertion(:Class <https://ontoplex.org/AM~cc_cap_coAM~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AM~cc_cap_coAM~cc> "AM[power]cc ∩ coAM[power]cc")
 AnnotationAssertion(
-    :comment :AM_cc_cap_coAM_cc "The intersection of the complexity classes AM[power]cc and coAM[power]cc."
+    :comment <https://ontoplex.org/AM~cc_cap_coAM~cc> "The intersection of the complexity classes AM[power]cc and coAM[power]cc."
 )
 ############################
 #   Axioms
 ############################
 # "Contained in PH[power]cc."
-ObjectPropertyAssertion(:isSubClassOf :AM_cc :PH_cc)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/AM~cc> <https://ontoplex.org/PH~cc>)
 # "AM[power]cc ∩ coAM[power]cc is not contained in PP[power]cc if partial functions are allowed [Kla11]."
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Kla11]")
-    Annotation(:reference/doi "10.1109/ccc.2011.33")
-    Annotation(:comment "This statement holds under the condition that partial functions are allowed.")
-    :isNotSubClassOf :AM_cc_cap_coAM_cc :PP_cc
+Declaration(NamedIndividual(:_claim_AMcc_1))
+ClassAssertion(:Claim :_claim_AMcc_1)
+AnnotationAssertion(:claimStatus :_claim_AMcc_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_AMcc_1 "The classes are defined in terms of partial functions")
+AnnotationAssertion(:claimRelation :_claim_AMcc_1 :isSubClassOf)
+AnnotationAssertion(:claimNegated :_claim_AMcc_1 "true")
+ObjectPropertyAssertion(:claimSubject :_claim_AMcc_1 <https://ontoplex.org/AM~cc_cap_coAM~cc>)
+ObjectPropertyAssertion(:claimObject :_claim_AMcc_1 <https://ontoplex.org/PP~cc>)
+AnnotationAssertion(:reference/zoo :_claim_AMcc_1 "[Kla11]")
+AnnotationAssertion(:reference/doi :_claim_AMcc_1 "10.1109/ccc.2011.33")
+
+AnnotationAssertion(
+    fowl:tptp_annotation <https://ontoplex.org/AM~cc_cap_coAM~cc> "fof(def_AM_cc_cap_coAM_cc, axiom, (![X]: ('isMemberOf'(X, 'AM~cc_cap_coAM~cc') <=> ('isMemberOf'(X, 'AM~cc') & 'isMemberOf'(X, 'coAM~cc')))))."
 )
 )

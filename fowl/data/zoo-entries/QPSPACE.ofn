@@ -9,7 +9,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:QPSPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QPSPACE "QPSPACE: Quasipolynomial-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPSPACE "Equals DSPACE(2^polylog(n)).\\n\\nAccording to [BG94], Beigel and Feigenbaum and (independently) Krawczyk showed that QPSPACE is not contained in Check.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPSPACE "Equals DSPACE(2^{polylog(n)}).\\n\\nAccording to [BG94], Beigel and Feigenbaum and (independently) Krawczyk showed that QPSPACE is not contained in Check.")
 Declaration(NamedIndividual(:Check))
 Declaration(NamedIndividual(:QuasiPoly))
 ############################

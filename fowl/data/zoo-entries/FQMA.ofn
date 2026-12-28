@@ -6,7 +6,7 @@ Ontology(
 
     Declaration(NamedIndividual(:FQMA))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FQMA "FQMA: Function QMA")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FQMA "The class of problems for which the task is to output a quantum certificate for a QMA problem, when such a certificate exists.  Thus, the desired output is a quantum state.\\n\\nDefined in [JWB03], where it is also shown that state preparation for 3-local Hamiltonians is FQMA-complete.  The authors also observe that, in contrast to the case of FNP versus NP, there is no obvious reduction of FQMA problems to QMA problems.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FQMA "The class of problems for which the task is to output a quantum certificate for a QMA problem, when such a certificate exists. Thus, the desired output is a quantum state.\\n\\nDefined in [JWB03], where it is also shown that state preparation for 3-local Hamiltonians is FQMA-complete. The authors also observe that, in contrast to the case of FNP versus NP, there is no obvious reduction of FQMA problems to QMA problems.")
     Declaration(NamedIndividual(:QMA))
     Declaration(NamedIndividual(:state_preparation_for_3_local_Hamiltonians))
     AnnotationAssertion(:comment :FQMA "The class of problems for which the task is to output a quantum certificate for a QMA problem, when such a certificate exists. Thus, the desired output is a quantum state.")

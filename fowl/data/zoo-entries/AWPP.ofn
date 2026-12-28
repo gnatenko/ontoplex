@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:AWPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :AWPP "AWPP: Almost WPP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision problems solvable by an NP machine such that for some polynomial-time computable (i.e. FP) function f,\\n\\nIf the answer is \"no,\" then the difference between the number of accepting and rejecting paths is non-negative and at most 2^-poly(n)f(x).\\nIf the answer is \"yes,\" then the difference is between (1-2^-poly(n))f(x) and f(x).\\n\\nDefined in [FFK94].\\n\\nContains BQP [FR98], WAPP [BGM02], LWPP, and WPP.\\n\\nContained in APP [Fen02].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision problems solvable by an NP machine such that for some polynomial-time computable (i.e. FP) function f,\\n\\n* If the answer is \"no,\" then the difference between the number of accepting and rejecting paths is non-negative and at most 2^{-poly(n)}f(x).\\n* If the answer is \"yes,\" then the difference is between (1-2^{-poly(n)})f(x) and f(x).\\n\\nDefined in [FFK94].\\n\\nContains BQP [FR98], WAPP [BGM02], LWPP, and WPP.\\n\\nContained in APP [Fen02].")
     Declaration(NamedIndividual(:APP))
     Declaration(NamedIndividual(:BQP))
     Declaration(NamedIndividual(:FP))
@@ -32,4 +32,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision
     ObjectPropertyAssertion(:isSubClassOf :LWPP :AWPP)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[BGM02]") Annotation(:reference/doi "10.1007/978-3-540-45138-9_19") :isSubClassOf :WAPP :AWPP)
     ObjectPropertyAssertion(:isSubClassOf :WPP :AWPP)
+# Definition; G is the difference between accepting and rejecting paths of the NP machine, a GapP function; f is positive.
+AnnotationAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") fowl:tptp_annotation :AWPP "fof(awpp_definition, axiom, (![L]: ('isMemberOf'(L, 'AWPP') <=> (![P]: (is_polynomial(P) => (?[G, F]: ('isMemberOf'(G, 'GapP') & 'isMemberOf'(F, 'FP') & (![X]: ($greater(apply(F, X), 0) & (is_no_instance(L, X) => ($lesseq(0, apply(G, X)) & $lesseq($product($power(2, apply(P, length(X))), apply(G, X)), apply(F, X)))) & (is_yes_instance(L, X) => ($lesseq($product($difference($power(2, apply(P, length(X))), 1), apply(F, X)), $product($power(2, apply(P, length(X))), apply(G, X))) & $lesseq(apply(G, X), apply(F, X))))))))))))).")
 )

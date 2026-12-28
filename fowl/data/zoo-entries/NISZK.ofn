@@ -13,7 +13,7 @@ Ontology(
 # Individuals for classes
 Declaration(NamedIndividual(:NISZK))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NISZK "NISZK: Non-Interactive SZK")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NISZK "Defined in [DDP+98].\\n\\nContained in SZK.\\n\\n[GSV99] showed the following:\\n\\nIf SZK does not equal BPP then NISZK does not equal BPP.\\nNISZK equals SZK if and only if NISZK is closed under complement.\\nNISZK has natural complete promise problems:\\n  \\n    Statistical Distance from Uniform (SDU): Given a circuit, consider the distribution over outputs when the circuit is given a uniformly random n-bit string.  We're promised that the trace distance between this distribution and the uniform distribution is either at most 1/3 or at least 2/3.  The problem is to output \"yes\" in the former case and \"no\" in the latter.\\n    Entropy Approximation (EA): Now we're promised that the entropy of the circuit's output distribution is either at least k+1 or at most k-1.  The problem is to output \"yes\" in the former case and \"no\" in the latter.\\n  \\n\\nNIPZK can be defined similarly.\\n\\nThere is an oracle separating NISZK from PP [BCHTV17].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NISZK "Defined in [DDP+98].\\n\\nContained in SZK.\\n\\n[GSV99] showed the following:\\n\\n* If SZK does not equal BPP then NISZK does not equal BPP.\\n* NISZK equals SZK if and only if NISZK is closed under complement.\\n\\n* NISZK has natural complete promise problems:\\n* Statistical Distance from Uniform (SDU): Given a circuit, consider the distribution over outputs when the circuit is given a uniformly random n-bit string. We're promised that the trace distance between this distribution and the uniform distribution is either at most 1/3 or at least 2/3. The problem is to output \"yes\" in the former case and \"no\" in the latter.\\n\\n* Entropy Approximation (EA): Now we're promised that the entropy of the circuit's output distribution is either at least k+1 or at most k-1. The problem is to output \"yes\" in the former case and \"no\" in the latter.\\n\\nNIPZK can be defined similarly.\\n\\nThere is an oracle separating NISZK from PP [BCHTV17].")
 Declaration(NamedIndividual(:SZK))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:PP))
@@ -66,11 +66,29 @@ AnnotationAssertion(rdfs:comment :EA "Entropy Approximation (EA): Now we're prom
 AnnotationAssertion(rdfs:comment :NIPZK "Can be defined similarly to NISZK.")
 # "There is an oracle separating NISZK from PP [BCHTV17]."
 # This is represented by creating an oracle and two relativized classes,
-# and then stating that they are not equal via a TPTP annotation.
+# and then stating via a TPTP annotation that the first is not contained in the second.
 # Setting up the relativized classes
 ObjectPropertyAssertion(:hasBase :NISZK_rel_BCHTV17 :NISZK)
 ObjectPropertyAssertion(:hasPower :NISZK_rel_BCHTV17 :_oracle_BCHTV17)
 ObjectPropertyAssertion(:hasBase :PP_rel_BCHTV17 :PP)
 ObjectPropertyAssertion(:hasPower :PP_rel_BCHTV17 :_oracle_BCHTV17)
 # The separation fact itself
+AnnotationAssertion(
+    Annotation(
+        :reference/zoo "[GSV99]"
+    )
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-013/")
+    Annotation(:reference/doi "10.1007/3-540-48405-1_30")
+    fowl:tptp_annotation :NISZK "fof(gsv99_implication, axiom, ((~ 'isEqualTo'('SZK', 'BPP')) => (~ 'isEqualTo'('NISZK', 'BPP'))))."
+)
+AnnotationAssertion(
+    Annotation(
+        :reference/zoo "[GSV99]"
+    )
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-013/")
+    Annotation(:reference/doi "10.1007/3-540-48405-1_30")
+    fowl:tptp_annotation :NISZK "fof(niszk_complement_equivalence, axiom, ('isEqualTo'('NISZK', 'SZK') <=> 'isEqualTo'('NISZK', 'coNISZK')))."
+)
+AnnotationAssertion(Annotation( :reference/zoo "[BCHTV17]" ) Annotation(:reference/arxiv "1609.02888") Annotation(:reference/doi "10.1109/focs.2017.71") fowl:tptp_annotation :NISZK "fof(niszk_pp_separation, axiom, (~ 'isSubClassOf'('NISZK_rel_BCHTV17', 'PP_rel_BCHTV17'))).")
+ObjectPropertyAssertion(:isPerfectVersionOf :NIPZK :NISZK)
 )

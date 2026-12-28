@@ -5,23 +5,23 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:PDQP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PDQP "PDQP: Product Dynamical Quantum Polynomial time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PDQP "This class is a generalization of BQP where one is allowed to perform measuresments without collapsing the wavefunction.[ABFL14]\\n\\nUnlike, BQP this is likely to be a not physically realizable class.\\n\\nContains SZK and thus contains graph isomorphism.\\n\\nThere is an oracle relative to which BQP is not equal to PDQP and an oracle relative to which NP is not contained in PDQP. \\n\\nPDQP can perform unordered searches faster than BQP. \\n\\nCompare DQP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PDQP "This class is a generalization of BQP where one is allowed to perform measuresments without collapsing the wavefunction.[ABFL14]\\n\\nUnlike, BQP this is likely to be a not physically realizable class.\\n\\nContains SZK and thus contains graph isomorphism.\\n\\nThere is an oracle relative to which BQP is not equal to PDQP and an oracle relative to which NP is not contained in PDQP.\\n\\nPDQP can perform unordered searches faster than BQP.\\n\\nCompare DQP.")
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(:SZK))
-Declaration(NamedIndividual(:GI))
+Declaration(NamedIndividual(:GraphIsomorphism))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:DQP))
 ClassAssertion(:Class :PDQP)
 ClassAssertion(:Class :BQP)
 ClassAssertion(:Class :SZK)
-ClassAssertion(:Problem :GI)
+ClassAssertion(:Problem :GraphIsomorphism)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :DQP)
 AnnotationAssertion(rdfs:label :PDQP "PDQP")
 AnnotationAssertion(rdfs:comment :PDQP "Product Dynamical Quantum Polynomial time")
-AnnotationAssertion(rdfs:label :GI "Graph Isomorphism")
+AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism")
 AnnotationAssertion(
-    Annotation(:reference "ABFL14")
+    Annotation(:reference/zoo "[ABFL14]")
     rdfs:comment :PDQP "This class is a generalization of BQP where one is allowed to perform measuresments without collapsing the wavefunction."
 )
 AnnotationAssertion(rdfs:comment :PDQP "Unlike, BQP this is likely to be a not physically realizable class.")
@@ -34,20 +34,23 @@ AnnotationAssertion(
     :comment :PDQP "There is an oracle relative to which NP is not contained in PDQP."
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "ABFL14")
+    Annotation(:reference/zoo "[ABFL14]")
     Annotation(rdfs:comment "This class is a generalization of BQP where one is allowed to perform measuresments without collapsing the wavefunction.")
     :isSubClassOf :BQP :PDQP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "ABFL14")
+    Annotation(:reference/zoo "[ABFL14]")
     :isSubClassOf :SZK :PDQP
 )
 ObjectPropertyAssertion(
-    Annotation(:reference "ABFL14")
-    :isMemberOf :GI :PDQP
+    Annotation(:reference/zoo "[ABFL14]")
+    :isMemberOf :GraphIsomorphism :PDQP
 )
-ObjectPropertyAssertion(
-    Annotation(:reference "ABFL14")
-    :isMemberOf :GI :SZK
+ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :SZK)
+AnnotationAssertion(
+    fowl:tptp_annotation :PDQP "fof(bqp_neq_pdqp_relative, axiom, (?[O, BQP_O, PDQP_O]: ('Oracle'(O) & 'Class.Relative'(BQP_O) & 'hasBase'(BQP_O, 'BQP') & 'hasPower'(BQP_O, O) & 'Class.Relative'(PDQP_O) & 'hasBase'(PDQP_O, 'PDQP') & 'hasPower'(PDQP_O, O) & ('isNotSubClassOf'(BQP_O, PDQP_O) | 'isNotSubClassOf'(PDQP_O, BQP_O)))))."
+)
+AnnotationAssertion(
+    fowl:tptp_annotation :PDQP "fof(np_not_in_pdqp_relative, axiom, (?[O, NP_O, PDQP_O]: ('Oracle'(O) & 'Class.Relative'(NP_O) & 'hasBase'(NP_O, 'NP') & 'hasPower'(NP_O, O) & 'Class.Relative'(PDQP_O) & 'hasBase'(PDQP_O, 'PDQP') & 'hasPower'(PDQP_O, O) & 'isNotSubClassOf'(NP_O, PDQP_O))))."
 )
 )

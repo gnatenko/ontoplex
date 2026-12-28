@@ -10,7 +10,7 @@ Ontology(
 Declaration(NamedIndividual(:SC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SC "SC: Steve's Class")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :SC "(Named in honor of Stephen Cook.)\\n\\nThe class of decision problems solvable by a Turing machine that simultaneously uses polynomial time and polylogarithmic space.\\n\\nNote that SC might be smaller than P ∩ polyL, since for the latter, it suffices to have two separate algorithms: one polynomial-time and the other polylogarithmic-space.\\n\\nDeterministic context-free languages (DCFLs) can be recognized in SC [Coo79].\\n\\nSC contains RL and BPL [Nis92].\\n\\nSC equals DTISP(poly,polylog) by definition.")
-Declaration(NamedIndividual(<https://ontoplex.org/DTISP[poly,polylog]>))
+Declaration(NamedIndividual(<https://ontoplex.org/DTISP(poly,polylog)>))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:polyL))
 Declaration(NamedIndividual(:DCFL))
@@ -23,7 +23,7 @@ Declaration(NamedIndividual(:PolyLog))
 #   Class Assertions
 ############################
 ClassAssertion(:Class :SC)
-ClassAssertion(:Class <https://ontoplex.org/DTISP[poly,polylog]>)
+ClassAssertion(:Class <https://ontoplex.org/DTISP(poly,polylog)>)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :polyL)
 ClassAssertion(:Class :DCFL)
@@ -38,15 +38,18 @@ AnnotationAssertion(rdfs:label :SC "Steve's Class")
 AnnotationAssertion(rdfs:comment :SC "Named in honor of Stephen Cook.")
 AnnotationAssertion(rdfs:comment :SC "The class of decision problems solvable by a Turing machine that simultaneously uses polynomial time and polylogarithmic space.")
 AnnotationAssertion(rdfs:comment :SC "Note that SC might be smaller than P ∩ polyL, since for the latter, it suffices to have two separate algorithms: one polynomial-time and the other polylogarithmic-space.")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/DTISP[poly,polylog]> "The class of decision problems solvable by a deterministic Turing machine that simultaneously uses polynomial time and polylogarithmic space.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/DTISP(poly,polylog)> "The class of decision problems solvable by a deterministic Turing machine that simultaneously uses polynomial time and polylogarithmic space.")
 ############################
 #   Object Property Assertions
 ############################
 # SC equals DTISP[poly,polylog] by definition.
-ObjectPropertyAssertion(Annotation(:comment "This equality holds by definition of SC.") :isEqualTo :SC <https://ontoplex.org/DTISP[poly,polylog]>)
+ObjectPropertyAssertion(Annotation(:comment "This equality holds by definition of SC.") :isEqualTo :SC <https://ontoplex.org/DTISP(poly,polylog)>)
 # Deterministic context-free languages (DCFLs) can be recognized in SC [Coo79].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo79]") Annotation(:reference/doi "10.1145/800135.804426") :isSubClassOf :DCFL :SC)
 # SC contains RL and BPL [Nis92].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") :isSubClassOf :RL :SC)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") :isSubClassOf :BPL :SC)
+AnnotationAssertion(fowl:tptp_annotation :SC "fof(sc_subclass_p_intersect_polyl, axiom, (![X]: ('isMemberOf'(X, 'SC') => ('isMemberOf'(X, 'P') & 'isMemberOf'(X, polyL))))).")
+# SC might be smaller than P ∩ polyL (open)
+AnnotationAssertion(:openFormula :SC "fof(sc_smaller_than_p_intersect_polyl, hypothesis, (?[X]: ('isMemberOf'(X, 'P') & 'isMemberOf'(X, 'polyL') & ~ 'isMemberOf'(X, 'SC')))).")
 )

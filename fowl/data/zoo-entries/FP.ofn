@@ -7,26 +7,27 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:SAT))
+ClassAssertion(:Oracle :SAT)
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP(log)>))
+ClassAssertion(:Class <https://ontoplex.org/P~NP(log)>)
 ############################
 #   Named Individuals
 ############################
 # Classes
 Declaration(NamedIndividual(:FP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FP "FP: Function Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FP "Sometimes defined as the class of functions computable in polynomial time by a Turing machine.  (Generalizes P, which is defined in terms of decision problems only.)\\n\\nHowever, if we want to compare FP to FNP, we should instead define it as the class of FNP problems (that is, polynomial-time predicates P(x,y)) for which there exists a polynomial-time algorithm that, given x, outputs any y such that P(x,y).  That is, there could be more than one valid output, even though any given algorithm only returns one of them.\\n\\nFP = FNP if and only if P = NP.\\n\\nIf FP^NP = FP^NP[log] (that is, allowed only a logarithmic number of queries), then P = NP [Kre88].  The corresponding result for P^NP versus P^NP[log] is not known, and indeed fails relative to some oracles (see [Har87b]).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FP "Sometimes defined as the class of functions computable in polynomial time by a Turing machine. (Generalizes P, which is defined in terms of decision problems only.)\\n\\nHowever, if we want to compare FP to FNP, we should instead define it as the class of FNP problems (that is, polynomial-time predicates P(x,y)) for which there exists a polynomial-time algorithm that, given x, outputs some y such that P(x,y). That is, there could be more than one valid output, even though any given algorithm only returns one of them.\\n\\nFP = FNP if and only if P = NP.\\n\\nIf FP^NP = FP^{NP[log]} (that is, allowed only a logarithmic number of queries), then P = NP [Kre88]. The corresponding result for P^NP versus P^{NP[log]} is not known, and indeed fails relative to some oracles (see [Har87b]).")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:FNP))
 Declaration(NamedIndividual(:NP))
 # Relativized Classes
-Declaration(NamedIndividual(<https://ontoplex.org/FP^NP>))
-Declaration(NamedIndividual(<https://ontoplex.org/FP^NP_logqueries>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^NP>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^NP_logqueries>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^Har87b_oracle>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^Har87b_oracle_logqueries>))
+Declaration(NamedIndividual(<https://ontoplex.org/FP~NP>))
+Declaration(NamedIndividual(<https://ontoplex.org/FP~NP_logqueries>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP>))
+
 # Oracles
-Declaration(NamedIndividual(:NP_oracle))
-Declaration(NamedIndividual(:Har87b_oracle))
+
 ############################
 #   Class Assertions
 ############################
@@ -34,14 +35,11 @@ ClassAssertion(:Class :FP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :FNP)
 ClassAssertion(:Class :NP)
-ClassAssertion(:Class.Relative <https://ontoplex.org/FP^NP>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/FP^NP_logqueries>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP_logqueries>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^Har87b_oracle>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^Har87b_oracle_logqueries>)
-ClassAssertion(:Oracle :NP_oracle)
-ClassAssertion(:Oracle :Har87b_oracle)
+ClassAssertion(:Class.Relative <https://ontoplex.org/FP~NP>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/FP~NP_logqueries>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(log)>)
+
 ############################
 #   Annotations
 ############################
@@ -50,13 +48,12 @@ AnnotationAssertion(rdfs:comment :FP "The class of function problems where for a
 AnnotationAssertion(rdfs:label :P "P")
 AnnotationAssertion(rdfs:label :FNP "FNP")
 AnnotationAssertion(rdfs:label :NP "NP")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/FP^NP> "FP[power]NP")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/FP^NP_logqueries> "FP[power]NP[log]")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/P^NP> "P[power]NP")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/P^NP_logqueries> "P[power]NP[log]")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^NP> "The relationship between P[power]NP and P[power]NP[log] is not known. It is not known if they are equal.")
-AnnotationAssertion(rdfs:comment :NP_oracle "An oracle representing the computational power of the class NP.")
-AnnotationAssertion(rdfs:comment :Har87b_oracle "An oracle relative to which P[power]O is not equal to P[power]O[log], as described in [Har87b].")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/FP~NP> "FP[power]NP")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/FP~NP_logqueries> "FP[power]NP[log]")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP> "P[power]NP")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(log)> "P[power]NP[log]")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~NP> "It is not known whether P[power]NP = P[power]NP[log] implies P = NP; the implication fails relative to some oracles (see [Har87b]).")
+
 ############################
 #   Object Property Assertions
 ############################
@@ -68,31 +65,34 @@ ObjectPropertyAssertion(
     :isSubClassOf :FP :FNP
 )
 # Relativization definitions
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/FP^NP> :FP)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/FP^NP> :NP_oracle)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/FP^NP_logqueries> :FP)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/FP^NP_logqueries> :NP_oracle)
-ObjectPropertyAssertion(:isLogQueryVersionOf <https://ontoplex.org/FP^NP_logqueries> <https://ontoplex.org/FP^NP>)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP> :NP_oracle)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP_logqueries> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP_logqueries> :NP_oracle)
-ObjectPropertyAssertion(:isLogQueryVersionOf <https://ontoplex.org/P^NP_logqueries> <https://ontoplex.org/P^NP>)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^Har87b_oracle> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^Har87b_oracle> :Har87b_oracle)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^Har87b_oracle_logqueries> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^Har87b_oracle_logqueries> :Har87b_oracle)
-ObjectPropertyAssertion(:isLogQueryVersionOf <https://ontoplex.org/P^Har87b_oracle_logqueries> <https://ontoplex.org/P^Har87b_oracle>)
-# P[power]O != P[power]O[log] for some oracle O [Har87b]
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Har87b]")
-    Annotation(:reference/doi "10.1142/9789812794499_0029")
-    Annotation(rdfs:comment "This assertion instantiates the fact that P[power]O != P[power]O[log] for some oracle O. The inequality implies non-containment in at least one direction.")
-    :isNotSubClassOf <https://ontoplex.org/P^Har87b_oracle> <https://ontoplex.org/P^Har87b_oracle_logqueries>
-)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/FP~NP> :FP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/FP~NP> :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/FP~NP_logqueries> :FP)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/FP~NP_logqueries> :NP)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/FP~NP_logqueries> :Log)
+ObjectPropertyAssertion(:isLogQueryVersionOf <https://ontoplex.org/FP~NP_logqueries> <https://ontoplex.org/FP~NP>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P~NP> :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(log)> :P)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~NP(log)> :NP)
+
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~NP(log)> :Log)
+ObjectPropertyAssertion(:isLogQueryVersionOf <https://ontoplex.org/P~NP(log)> <https://ontoplex.org/P~NP>)
+
+# The implication (P[power]NP = P[power]NP[log] => P = NP) fails relative to some oracles [Har87b]
+AnnotationAssertion(Annotation(:reference/zoo "[Har87b]") Annotation(:reference/doi "10.1142/9789812794499_0029") fowl:tptp_annotation <https://ontoplex.org/P~NP> "fof(har87b_oracle, axiom, (?[A]: ('Oracle'(A) & 'isEqualTo'(relativize('P~NP', A), relativize('P~NP(log)', A)) & ~ 'isEqualTo'(relativize('P', A), relativize('NP', A))))).")
+AnnotationAssertion(:openFormula <https://ontoplex.org/P~NP> "fof(p_np_log_implies_p_np, hypothesis, ('isEqualTo'('P~NP', 'P~NP(log)') => 'isEqualTo'('P', 'NP'))).")
 ############################
 #   TPTP Annotations
 ############################
 # FP = FNP if and only if P = NP
 # If FP[power]NP = FP[power]NP[log], then P = NP [Kre88]
+
+AnnotationAssertion(fowl:tptp_annotation :FP "fof(fp_fnp_p_np_equivalence, axiom, ('isEqualTo'('FP', 'FNP') <=> 'isEqualTo'('P', 'NP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1016/0022-0000(88)90039-6") fowl:tptp_annotation :FP "fof(fp_np_log_implies_p_np, axiom, ('isEqualTo'('FP~NP', 'FP~NP_logqueries') => 'isEqualTo'('P', 'NP'))).")
+
 )

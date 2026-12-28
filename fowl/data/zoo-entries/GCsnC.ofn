@@ -3,6 +3,16 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:coNP))
+ClassAssertion(:Class :coNP)
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
+Declaration(NamedIndividual(:SHORTEST_IMPLICANT_DNF))
+ClassAssertion(:Problem :SHORTEST_IMPLICANT_DNF)
 ############################
 #   New Object Properties
 ############################
@@ -20,7 +30,7 @@ ObjectPropertyAssertion(:hasCheckClass :GC_LogSquared_coNP :coNP)
 # Declaration of the class GC(p(n), P)
 Declaration(NamedIndividual(:GC_Poly_P))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :GC_Poly_P "GC(s(n),C): Guess and Check")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :GC_Poly_P "The class of decision problems for which a \"yes\" answer can be verified by\\n\\nguessing s(n) bits, then\\nverifying the answer in complexity class C.\\n\\nFor example, GC(p(n),P) = NP where p is a polynomial.\\n\\nDefined in {{zcite|CC93}}.\\n\\nUmans {{zcite|Uma98}} has shown that given a DNF expression Φ, the Shortest Implicant problem is GC(log^2n, coNP)-complete.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :GC_Poly_P "The class of decision problems for which a \"yes\" answer can be verified by\\n\\n* guessing s(n) bits, then\\n* verifying the answer in complexity class C.\\n\\nFor example, GC(p(n),P) = NP where p is a polynomial.\\n\\nDefined in [CC93].\\n\\nUmans [Uma98] has shown that given a DNF expression Φ, the Shortest Implicant problem is GC(log^2n, coNP)-complete.")
 ClassAssertion(:Class :GC_Poly_P)
 AnnotationAssertion(rdfs:comment :GC_Poly_P "The class GC(p(n), P), where p is a polynomial. This is an example from the definition of the GC family of classes in [CC93].")
 AnnotationAssertion(:reference/zoo :GC_Poly_P "[CC93]")
@@ -32,21 +42,15 @@ Declaration(NamedIndividual(:LogSquared))
 ClassAssertion(:Bound :LogSquared)
 AnnotationAssertion(rdfs:comment :LogSquared "The class of functions f(n) such that f(n) is in O(log[power]2 n).")
 # Declaration of the Shortest Implicant problem
-Declaration(NamedIndividual(:ShortestImplicant))
-ClassAssertion(:Problem :ShortestImplicant)
-AnnotationAssertion(rdfs:comment :ShortestImplicant "The Shortest Implicant problem asks, for a given DNF expression [Phi] and an integer k, whether [Phi] has a prime implicant of size at most k.")
+
+AnnotationAssertion(rdfs:comment :SHORTEST_IMPLICANT_DNF "The Shortest Implicant problem for DNF asks, for a given DNF expression [Phi] and an integer k, whether [Phi] has an implicant of at most k literals.")
 ############################
 #   Axioms
 ############################
 # GC(p(n),P) = NP
 ObjectPropertyAssertion(Annotation(:reference/zoo "[CC93]") Annotation(:reference/doi "10.1109/istcs.1993.253478") :isEqualTo :GC_Poly_P :NP)
 # Shortest Implicant is a member of GC(log[power]2n, coNP)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isMemberOf :ShortestImplicant :GC_LogSquared_coNP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isMemberOf :SHORTEST_IMPLICANT_DNF :GC_LogSquared_coNP)
 # Shortest Implicant is hard for GC(log[power]2n, coNP)
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Uma98]")
-    Annotation(:reference/doi "10.1006/jcss.2001.1775")
-    Annotation(rdfs:comment "The text states the problem is 'complete', implying hardness. The reduction type is not specified, so polynomial-time is assumed as is common for this type of result.")
-    :isHardFor_wrtPolyTimeReductions :ShortestImplicant :GC_LogSquared_coNP
-)
+ObjectPropertyAssertion( Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") Annotation(rdfs:comment "The text states the problem is 'complete', implying hardness. The reduction type is not specified, so polynomial-time is assumed as is common for this type of result.") :isHardFor_wrtPolyTimeReductions :SHORTEST_IMPLICANT_DNF :GC_LogSquared_coNP )
 )

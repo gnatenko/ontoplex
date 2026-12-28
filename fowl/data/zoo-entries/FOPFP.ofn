@@ -5,22 +5,24 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:FO))
+ClassAssertion(:Class :FO)
     ############################
     #   Named Individuals
     ############################
-    Declaration(NamedIndividual(:FO_pfp))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO_pfp "FO(PFP): First-order with partial fixed point")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_pfp "FO(pfp) is the set of boolean queries definable with first-order formulae with a partial fixed point operator.\\n\\nLet k be an integer, x, y  vectors of k variables, P a second-order variable of arity k, and \\phi a FO(PFP) function using x and P as variables, then we can define iteratively (P_i)_{i\\in N} such that P_0(x)=false and P_i(x)=\\phi(P_{i-1},x) which means that the property P_i is true on the input x if \\phi is true on input x, and when the variable P is replaced by P_{i-1}. Then, either there is a fixed point, or the list of (P_i) is looping. \\n\\nPFP(\\phi_{P,x})(y) is defined as the value of the fixed point of (P_i) on y if there is a fixed point, else as false.\\n\\nSince Ps are property of arity k, there is at most 2^{n^k} values for the P_is, so with a poly-space counter we can check if there is a loop or not.\\n\\nIt was proved in [Imm98] that FO(pfp) is equal to PSPACE.")
+    Declaration(NamedIndividual(:FO_PFP))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO_PFP "FO(PFP): First-order with partial fixed point")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_PFP "FO(pfp) is the set of boolean queries definable with first-order formulae with a partial fixed point operator.\\n\\nLet k be an integer, x, y vectors of k variables, P a second-order variable of arity k, and φ a FO(PFP) function using x and P as variables, then we can define iteratively (P_i)_{i∈ N} such that P_0(x)=false and P_i(x)=φ(P_{i-1},x) which means that the property P_i is true on the input x if φ is true on input x, and when the variable P is replaced by P_{i-1}. Then, either there is a fixed point, or the list of (P_i) is looping.\\n\\nPFP(φ_{P,x})(y) is defined as the value of the fixed point of (P_i) on y if there is a fixed point, else as false.\\n\\nSince Ps are property of arity k, there is at most 2^{n^k} values for the P_is, so with a poly-space counter we can check if there is a loop or not.\\n\\nIt was proved in [Imm98] that FO(pfp) is equal to PSPACE.")
     Declaration(NamedIndividual(:PSPACE))
     ############################
     #   Class Assertions
     ############################
-    ClassAssertion(:Class :FO_pfp)
+    ClassAssertion(:Class :FO_PFP)
     ClassAssertion(:Class :PSPACE)
     ############################
     #   Annotations
     ############################
-    AnnotationAssertion(rdfs:label :FO_pfp "FO(PFP)")
+    AnnotationAssertion(rdfs:label :FO_PFP "FO(PFP)")
     
 
     AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
@@ -30,6 +32,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_pfp "FO(pfp) is the set 
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Imm98]")
         Annotation(:reference/doi "10.1007/978-1-4612-0539-5")
-        :isEqualTo :FO_pfp :PSPACE
+        :isEqualTo :FO_PFP :PSPACE
     )
+# FO(pfp) is first-order logic (FO) extended with a partial fixed point operator.
+ObjectPropertyAssertion(:extends :FO_PFP :FO)
 )

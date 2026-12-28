@@ -5,6 +5,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/Delta_2~p>))
+ClassAssertion(:Class <https://ontoplex.org/Delta_2~p>)
     ############################
     # Property Declarations
     ############################
@@ -13,9 +15,9 @@ Ontology(
     # Individuals
     ############################
     # Problems
-    Declaration(NamedIndividual(:GI))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :GI "GI: Graph Isomorphism")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :GI "Can be defined as the class of problems polynomial-time Turing reducible to the Graph Isomorphism problem.\\n\\nContains GA and is contained in Δ_2P.\\n\\nThe Graph Isomorphism problem itself (as opposed to the set of problems Turing reducible to Graph Isomorphism) is contained in NP as well as coAM (and indeed SZK).  So in particular, if Graph Isomorphism is NP-complete, then PH collapses.\\n\\nMany natural problems are GI-complete (polynomial-time Turing equivalent to GI); for a partial list see the [https://en.wikipedia.org/wiki/Graph_isomorphism_problem#GI-complete_and_GI-hard_problems Wikipedia page]. While many of these are GI for a restricted class of graphs, some surprising GI-complete problems are: isomorphism of finite automata, isomorphism of commutative class 3 nilpotent semigroups, isomorphism of algebras over a field whose radical squares to zero and whose radical quotient is abelian [Gri83], and isomorphism of context-free grammars (for all of these and further references see [ZKT85]). Conjugacy of semisimple Lie algebras given by matrices is also GI-hard, and is even GI-complete assuming one can compute relevant eigenvalues [Gro12].\\n\\nSee [KST93] for much more information about GI.")
+    Declaration(NamedIndividual(:GraphIsomorphism))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :GraphIsomorphism "GI: Graph Isomorphism")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :GraphIsomorphism "Can be defined as the class of problems polynomial-time Turing reducible to the Graph Isomorphism problem.\\n\\nContains GA and is contained in Δ_2P.\\n\\nThe Graph Isomorphism problem itself (as opposed to the set of problems Turing reducible to Graph Isomorphism) is contained in NP as well as coAM (and indeed SZK). So in particular, if Graph Isomorphism is NP-complete, then PH collapses.\\n\\nMany natural problems are GI-complete (polynomial-time Turing equivalent to GI); for a partial list see the Wikipedia page (https://en.wikipedia.org/wiki/Graph_isomorphism_problem#GI-complete_and_GI-hard_problems). While many of these are GI for a restricted class of graphs, some surprising GI-complete problems are: isomorphism of finite automata, isomorphism of commutative class 3 nilpotent semigroups, isomorphism of algebras over a field whose radical squares to zero and whose radical quotient is abelian [Gri83], and isomorphism of context-free grammars (for all of these and further references see [ZKT85]). Conjugacy of semisimple Lie algebras given by matrices is also GI-hard, and is even GI-complete assuming one can compute relevant eigenvalues [Gro12].\\n\\nSee [KST93] for much more information about GI.")
     Declaration(NamedIndividual(:FiniteAutomataIsomorphism))
     Declaration(NamedIndividual(:CommutativeClass3NilpotentSemigroupIsomorphism))
     Declaration(NamedIndividual(:SpecificAlgebraIsomorphism))
@@ -24,9 +26,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :GI "Can be defined as the c
     # Classes
     Declaration(NamedIndividual(:GI_class))
     Declaration(NamedIndividual(:GA))
-    Declaration(NamedIndividual(:Delta_p_2))
+    
     Declaration(NamedIndividual(:P))
-    Declaration(NamedIndividual(<https://ontoplex.org/P^GI>))
+    Declaration(NamedIndividual(<https://ontoplex.org/P~GI>))
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:coAM))
     Declaration(NamedIndividual(:SZK))
@@ -36,7 +38,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :GI "Can be defined as the c
     # Class Assertions
     ############################
     # Problem Assertions
-    ClassAssertion(:Problem :GI)
+    ClassAssertion(:Problem :GraphIsomorphism)
     ClassAssertion(:Problem :FiniteAutomataIsomorphism)
     ClassAssertion(:Problem :CommutativeClass3NilpotentSemigroupIsomorphism)
     ClassAssertion(:Problem :SpecificAlgebraIsomorphism)
@@ -45,14 +47,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :GI "Can be defined as the c
     # Class Assertions
     ClassAssertion(:Class :GI_class)
     ClassAssertion(:Class :GA)
-    ClassAssertion(:Class :Delta_p_2)
+    
     ClassAssertion(:Class :P)
     ClassAssertion(:Class :NP)
     ClassAssertion(:Class :coAM)
     ClassAssertion(:Class :SZK)
     ClassAssertion(:Class :PH)
-    ClassAssertion(:Class :Sigma_p_2)
-    ClassAssertion(:Class.Relative <https://ontoplex.org/P^GI>)
+    Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
+ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/P~GI>)
     ############################
     # Facts about GI_class (the class)
     ############################
@@ -61,77 +64,80 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :GI "Can be defined as the c
         :Class :GI_class)
     # Definition of the class GI: "the class of problems polynomial-time Turing reducible to the Graph Isomorphism problem."
     # This is equivalent to P relativized to the GI problem, P[power]GI.
-    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^GI> :P)
-    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^GI> :GI)
-    ObjectPropertyAssertion(:isEqualTo :GI_class <https://ontoplex.org/P^GI>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~GI> :P)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P~GI> :GraphIsomorphism)
+    ObjectPropertyAssertion(:isEqualTo :GI_class <https://ontoplex.org/P~GI>)
     # Contains GA
     ObjectPropertyAssertion(:isSubClassOf :GA :GI_class)
     # is contained in [Delta]_2P
-    ObjectPropertyAssertion(:isSubClassOf :GI_class :Delta_p_2)
+    ObjectPropertyAssertion(:isSubClassOf :GI_class <https://ontoplex.org/Delta_2~p>)
     # The problem GI is a member of the class GI.
-    ObjectPropertyAssertion(:isMemberOf :GI :GI_class)
+    ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :GI_class)
     ############################
     # Facts about GI (the problem)
     ############################
     # See [KST93] for much more information about GI.
     ClassAssertion(Annotation(:reference/zoo "[KST93]")
-    Annotation(:reference/doi "10.24894/sprengglossarium_k04353")
-        :Problem :GI)
+    Annotation(:reference/doi "10.1007/978-1-4612-0333-9")
+        :Problem :GraphIsomorphism)
     # The Graph Isomorphism problem itself ... is contained in NP
-    ObjectPropertyAssertion(:isMemberOf :GI :NP)
+    ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :NP)
     # ... as well as coAM
-    ObjectPropertyAssertion(:isMemberOf :GI :coAM)
+    ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :coAM)
     # ... (and indeed SZK)
-    ObjectPropertyAssertion(:isMemberOf :GI :SZK)
+    ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :SZK)
     # "So in particular, if Graph Isomorphism is NP-complete, then PH collapses."
     # GI is in NP, so being NP-complete is equivalent to being NP-hard.
     # The collapse of PH is commonly interpreted as PH = Sigma_2[power]P.
-    ClassAssertion(
-        :Problem :GI)
+    
     ############################
     # GI-complete and GI-hard problems
     ############################
     # While many of these are GI for a restricted class of graphs, some surprising GI-complete problems are:
     # isomorphism of finite automata is GI-complete.
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
-    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
-        :isReducibleTo_inPolyTime :FiniteAutomataIsomorphism :GI)
+    Annotation(:reference/doi "10.1007/BF02104746")
+        :isReducibleTo_inPolyTime :FiniteAutomataIsomorphism :GraphIsomorphism)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
-    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
-        :isReducibleTo_inPolyTime :GI :FiniteAutomataIsomorphism)
+    Annotation(:reference/doi "10.1007/BF02104746")
+        :isReducibleTo_inPolyTime :GraphIsomorphism :FiniteAutomataIsomorphism)
     # isomorphism of commutative class 3 nilpotent semigroups is GI-complete.
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
-    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
-        :isReducibleTo_inPolyTime :CommutativeClass3NilpotentSemigroupIsomorphism :GI)
+    Annotation(:reference/doi "10.1007/BF02104746")
+        :isReducibleTo_inPolyTime :CommutativeClass3NilpotentSemigroupIsomorphism :GraphIsomorphism)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
-    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
-        :isReducibleTo_inPolyTime :GI :CommutativeClass3NilpotentSemigroupIsomorphism)
+    Annotation(:reference/doi "10.1007/BF02104746")
+        :isReducibleTo_inPolyTime :GraphIsomorphism :CommutativeClass3NilpotentSemigroupIsomorphism)
     
     # isomorphism of algebras over a field whose radical squares to zero and whose radical quotient is abelian is GI-complete.
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri83]")
-    Annotation(:reference/doi "10.1007/BF01084390")
-        :isReducibleTo_inPolyTime :SpecificAlgebraIsomorphism :GI)
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri83]")
-    Annotation(:reference/doi "10.1007/BF01084390")
-        :isReducibleTo_inPolyTime :GI :SpecificAlgebraIsomorphism)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri83]") Annotation(:reference/doi "10.1007/BF01084390") Annotation(:reference/zoo "[ZKT85]") Annotation(:reference/doi "10.1007/BF02104746") :isReducibleTo_inPolyTime :SpecificAlgebraIsomorphism :GraphIsomorphism)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Gri83]") Annotation(:reference/doi "10.1007/BF01084390") Annotation(:reference/zoo "[ZKT85]") Annotation(:reference/doi "10.1007/BF02104746") :isReducibleTo_inPolyTime :GraphIsomorphism :SpecificAlgebraIsomorphism)
     # isomorphism of context-free grammars is GI-complete.
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
-    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
-        :isReducibleTo_inPolyTime :ContextFreeGrammarIsomorphism :GI)
+    Annotation(:reference/doi "10.1007/BF02104746")
+        :isReducibleTo_inPolyTime :ContextFreeGrammarIsomorphism :GraphIsomorphism)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ZKT85]")
-    Annotation(:reference/doi "10.21276/ijircst.2020.8.3.15")
-        :isReducibleTo_inPolyTime :GI :ContextFreeGrammarIsomorphism)
+    Annotation(:reference/doi "10.1007/BF02104746")
+        :isReducibleTo_inPolyTime :GraphIsomorphism :ContextFreeGrammarIsomorphism)
     # Conjugacy of semisimple Lie algebras given by matrices is also GI-hard.
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Gro12]")
     Annotation(:reference/eccc "http://eccc.weizmann.ac.il/report/2011/168/")
     Annotation(:reference/doi "10.1109/CCC.2012.34")
-        :isReducibleTo_inPolyTime :GI :SemisimpleLieAlgebraConjugacy)
+        :isReducibleTo_inPolyTime :GraphIsomorphism :SemisimpleLieAlgebraConjugacy)
     # and is even GI-complete assuming one can compute relevant eigenvalues.
-    ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        Annotation(rdfs:comment "GI-completeness holds under the assumption that one can compute relevant eigenvalues.")
-        Annotation(:reference/zoo "[Gro12]")
-        Annotation(:reference/eccc "http://eccc.weizmann.ac.il/report/2011/168/")
-        Annotation(:reference/doi "10.1109/CCC.2012.34")
-        :isReducibleTo_inPolyTime :SemisimpleLieAlgebraConjugacy :GI)
+    Declaration(NamedIndividual(:_claim_GI_2))
+ClassAssertion(:Claim :_claim_GI_2)
+AnnotationAssertion(:claimStatus :_claim_GI_2 "conditional")
+AnnotationAssertion(:claimCondition :_claim_GI_2 "one can compute the relevant eigenvalues")
+AnnotationAssertion(:claimRelation :_claim_GI_2 :isReducibleTo_inPolyTime)
+ObjectPropertyAssertion(:claimSubject :_claim_GI_2 :SemisimpleLieAlgebraConjugacy)
+ObjectPropertyAssertion(:claimObject :_claim_GI_2 :GraphIsomorphism)
+AnnotationAssertion(:reference/zoo :_claim_GI_2 "[Gro12]")
+AnnotationAssertion(:reference/eccc :_claim_GI_2 "http://eccc.weizmann.ac.il/report/2011/168/")
+AnnotationAssertion(:reference/doi :_claim_GI_2 "10.1109/CCC.2012.34")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~GI> "P^GI")
+AnnotationAssertion(Annotation(:reference/zoo "[CTW13]") Annotation(:reference/doi "10.1145/2540088") Annotation(rdfs:comment "States that Graph Isomorphism is not reducible to Quasigroup Isomorphism via many-to-one AC[power]0 reductions. This is a consequence of the fact that Parity is not in [beta]_kFO((log log n)[power]c).") fowl:tptp_annotation :GraphIsomorphism "fof(gi_not_ac0_reducible_to_quasigroup_iso, axiom, (~ 'isReducibleTo_inAC0_manyone'('GraphIsomorphism', 'QuasigroupIsomorphism'))).")
+AnnotationAssertion(fowl:tptp_annotation :GraphIsomorphism "fof(gi_np_complete_implies_ph_collapse, axiom, ('isHardFor_wrtPolyTimeReductions'('GraphIsomorphism', 'NP') => 'isEqualTo'('PH', 'Sigma_2~p'))).")
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeTuringReductions :GraphIsomorphism :GI_class)
 )

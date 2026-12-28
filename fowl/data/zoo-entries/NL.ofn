@@ -14,7 +14,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:NL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NL "NL: Nondeterministic Logarithmic-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NL "Has the same relation to L as NP does to P.\\n\\nIn a breakthrough result, was shown to equal coNL [Imm88] [Sze87].  (Though contrast to mNL.)\\n\\nIs contained in LOGCFL [Sud78], as well as NC^2.\\n\\nIs contained in UL/poly [RA00].\\n\\nDeciding whether a bipartite graph has a perfect matching is hard for NL [KUW86].\\n\\nNL can be defined in a logical formalism as SO(krom) and also as FO(tc), reachability in directed graph is NL-Complete under FO-reduction.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NL "NL is to L as NP is to P. Not known whether a particular relation (equality or inequality) between P and NP implies the same relation between L and NL.\\n\\nIn a breakthrough result, was shown to equal coNL [Imm88] [Sze87]. (Though contrast to mNL.)\\n\\nIs contained in LOGCFL [Sud78], as well as NC^2.\\n\\nIs contained in UL/poly [RA00].\\n\\nDeciding whether a bipartite graph has a perfect matching is hard for NL [KUW86].\\n\\nNL can be defined in a logical formalism as SO(krom) and also as FO(tc), reachability in directed graph is NL-Complete under FO-reduction.")
 ClassAssertion(:Class :NL)
 AnnotationAssertion(rdfs:comment :NL "Contrast to mNL.")
 Declaration(NamedIndividual(:L))
@@ -23,8 +23,8 @@ Declaration(NamedIndividual(:coNL))
 ClassAssertion(:Class :coNL)
 Declaration(NamedIndividual(:LOGCFL))
 ClassAssertion(:Class :LOGCFL)
-Declaration(NamedIndividual(<https://ontoplex.org/NC^2>))
-ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+Declaration(NamedIndividual(<https://ontoplex.org/NC~2>))
+ClassAssertion(:Class <https://ontoplex.org/NC~2>)
 Declaration(NamedIndividual(<https://ontoplex.org/UL/poly>))
 ClassAssertion(:Class <https://ontoplex.org/UL/poly>)
 Declaration(NamedIndividual(:UL))
@@ -33,9 +33,9 @@ Declaration(NamedIndividual(:mNL))
 ClassAssertion(:Class :mNL)
 Declaration(NamedIndividual(:Log))
 ClassAssertion(:Bound :Log)
-Declaration(NamedIndividual(:BIPARTITE_PERFECT_MATCHING))
-ClassAssertion(:Problem :BIPARTITE_PERFECT_MATCHING)
-AnnotationAssertion(rdfs:label :BIPARTITE_PERFECT_MATCHING "Deciding whether a bipartite graph has a perfect matching")
+Declaration(NamedIndividual(:BipartitePerfectMatching))
+ClassAssertion(:Problem :BipartitePerfectMatching)
+AnnotationAssertion(rdfs:label :BipartitePerfectMatching "Deciding whether a bipartite graph has a perfect matching")
 Declaration(NamedIndividual(:REACHABILITY))
 ClassAssertion(:Problem :REACHABILITY)
 AnnotationAssertion(rdfs:label :REACHABILITY "Reachability in a directed graph")
@@ -52,7 +52,6 @@ ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Imm88]")
     Annotation(:reference/doi "10.1137/0217058")
     Annotation(:reference/zoo "[Sze87]")
-    Annotation(:reference/doi "10.1007/978-1-4612-1844-9_18")
     :isEqualTo :NL :coNL
 )
 # coNL is the class of complements for NL
@@ -64,7 +63,7 @@ ObjectPropertyAssertion(
     :isSubClassOf :NL :LOGCFL
 )
 # as well as NC[power]2.
-ObjectPropertyAssertion(:isSubClassOf :NL <https://ontoplex.org/NC^2>)
+ObjectPropertyAssertion(:isSubClassOf :NL <https://ontoplex.org/NC~2>)
 # Is contained in UL/poly [RA00].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[RA00]")
@@ -79,7 +78,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/zoo "[KUW86]")
     Annotation(:reference/doi "10.1007/bf02579407")
     Annotation(rdfs:comment "The reduction type is not specified in the source text; log-space reduction is assumed as it is the standard for NL-hardness.")
-    :isHardFor_wrtLogSpaceReductions :BIPARTITE_PERFECT_MATCHING :NL
+    :isHardFor_wrtLogSpaceReductions :BipartitePerfectMatching :NL
 )
 # NL can be defined in a logical formalism as SO(krom)
 AnnotationAssertion(:descriptiveDefinition :NL "SO(krom)")
@@ -89,4 +88,6 @@ AnnotationAssertion(:descriptiveDefinition :NL "FO(tc)")
 # Completeness means membership in the class and hardness for the class.
 ObjectPropertyAssertion(:isMemberOf :REACHABILITY :NL)
 ObjectPropertyAssertion(:isHardFor_wrtFOReductions :REACHABILITY :NL)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~2> "NC^2")
+AnnotationAssertion(rdfs:comment :descriptiveDefinition "A property to capture definitions from descriptive complexity.")
 )

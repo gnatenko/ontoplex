@@ -5,7 +5,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/CL#P>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/CL#P> "CL#P: Cluster Sharp-P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CL#P> "The class of #P function problems such that some underlying NP machine M witnessing membership in #P has\\n\"clustered\" accepting paths. That is:\\n\\nThere exists a polynomial p such that each computation path of M on each input x is exactly p(|x|) bits long.\\nThere is a length-respecting total order A having polynomial-time computable adjacency checks on the computation paths of M.\\nThe accepting paths of M on any input x are contiguous with respect to A.\\n\\nDefined in [HHK+05].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CL#P> "The class of #P function problems such that some underlying NP machine M witnessing membership in #P has\\n\"clustered\" accepting paths. That is:\\n\\n* There exists a polynomial p such that each computation path of M on each input x is exactly p(|x|) bits long.\\n* There is a length-respecting total order A having polynomial-time computable adjacency checks on the computation paths of M.\\n\\n* The accepting paths of M on any input x are contiguous with respect to A.\\n\\nDefined in [HHK+05].")
     Declaration(NamedIndividual(<https://ontoplex.org/#P>))
     ############################
     #   Class Assertions
@@ -26,4 +26,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CL#P> 
         Annotation(:reference/doi "10.1007/3-540-48224-5_84")
         :isSubClassOf <https://ontoplex.org/CL#P> <https://ontoplex.org/#P>
     )
+AnnotationAssertion( Annotation(rdfs:comment "The class of #P function problems such that some underlying NP machine M witnessing membership in #P has \"clustered\" accepting paths. That is: There exists a polynomial p such that each computation path of M on each input x is exactly p(|x|) bits long. There is a length-respecting total order A having polynomial-time computable adjacency checks on the computation paths of M. The accepting paths of M on any input x are contiguous with respect to A.") Annotation(:reference/zoo "[HHK+05]") Annotation(:reference/doi "10.1007/3-540-48224-5_84") fowl:tptp_annotation <https://ontoplex.org/CL#P> "fof(cl_sharp_p_definition, axiom, (![F]: ('isMemberOf'(F, 'CL#P') <=> ('isMemberOf'(F, '#P') & (?[M]: (is_nptm_for(M, F) & (?[P]: (is_polynomial(P) & (![X, PATH]: (is_computation_path(PATH, M, X) => (path_length(PATH) = apply(P, input_length(X))))))) & (?[A]: (is_total_order_on_paths(A, M) & is_length_respecting(A) & has_poly_time_adjacency_check(A) & (![X]: is_contiguous(accepted_paths(M, X), A))))))))))." )
 )

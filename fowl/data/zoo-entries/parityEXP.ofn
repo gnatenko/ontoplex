@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:ParityP))
+ClassAssertion(:Class :ParityP)
 Declaration(NamedIndividual(<https://ontoplex.org/⊕EXP>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/⊕EXP> "⊕EXP: Parity EXP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/⊕EXP> "The exponential-time analogue of ⊕P.\\n\\nThere exists an oracle relative to which ⊕EXP = ZPP [BBF98].")
@@ -22,4 +24,6 @@ ClassAssertion(
     
     :AbstractEntity <https://ontoplex.org/_rel_⊕EXP_eq_ZPP>
 )
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/_rel_⊕EXP_eq_ZPP> "fof(rel_oplusEXP_eq_ZPP, axiom, (?[Oracle]: ('Oracle'(Oracle) & (?[RelOplusEXP, RelZPP]: ('Class.Relative'(RelOplusEXP) & 'Class.Relative'(RelZPP) & 'hasPower'(RelOplusEXP, Oracle) & 'hasBase'(RelOplusEXP, '⊕EXP') & 'hasPower'(RelZPP, Oracle) & 'hasBase'(RelZPP, 'ZPP') & 'isEqualTo'(RelOplusEXP, RelZPP)))))).")
+ObjectPropertyAssertion(:isExponentialTimeVersionOf <https://ontoplex.org/⊕EXP> :ParityP)
 )

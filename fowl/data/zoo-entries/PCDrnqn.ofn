@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:PCD_log_1))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PCD_log_1 "PCD(r(n),q(n)): Probabilistically Checkable Debate")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PCD_log_1 "The class of decision problems decidable by a probabilistically checkable debate system, as follows.\\n\\nTwo debaters B and C alternate writing strings on a \"debate tape,\" with B arguing that the answer is \"yes\" and C arguing the answer is \"no.\"  Then a polynomial-time verifier flips O(r(n)) random coins and makes O(q(n)) nonadaptive queries to the debate tape (meaning that they depend only on the input and the random coins, not the results of previous queries).  The verifier then outputs an answer, which should be correct with high probability.\\n\\nDefined in [CFL+93], who also showed that PCD(log n, 1) = PSPACE.  This result was used to show that certain problems are PSPACE-hard even to approximate.\\n\\nContained in GPCD(r(n),q(n)).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PCD_log_1 "The class of decision problems decidable by a probabilistically checkable debate system, as follows.\\n\\nTwo debaters B and C alternate writing strings on a \"debate tape,\" with B arguing that the answer is \"yes\" and C arguing the answer is \"no.\" Then a polynomial-time verifier flips O(r(n)) random coins and makes O(q(n)) nonadaptive queries to the debate tape (meaning that they depend only on the input and the random coins, not the results of previous queries). The verifier then outputs an answer, which should be correct with high probability.\\n\\nDefined in [CFL+93], who also showed that PCD(log n, 1) = PSPACE. This result was used to show that certain problems are PSPACE-hard even to approximate.\\n\\nContained in GPCD(r(n),q(n)).")
     Declaration(NamedIndividual(:GPCD_log_1))
     Declaration(NamedIndividual(:PSPACE))
     ClassAssertion(
@@ -25,4 +25,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PCD_log_1 "The class of dec
         Annotation(:comment "This result was used to show that certain problems are PSPACE-hard even to approximate.")
         :isEqualTo :PCD_log_1 :PSPACE
     )
+AnnotationAssertion(Annotation(:comment "pcd(R, Q) and gpcd(R, Q) stand for PCD(r(n),q(n)) and GPCD(r(n),q(n)) with O(r(n)) random coins and O(q(n)) queries.") fowl:tptp_annotation :PCD_log_1 "fof(pcd_in_gpcd, axiom, ((![R, Q]: (('Bound'(R) & 'Bound'(Q)) => 'isSubClassOf'(pcd(R, Q), gpcd(R, Q)))) & 'isEqualTo'(pcd('Log', 'Const'), 'PCD_log_1') & 'isEqualTo'(gpcd('Log', 'Const'), 'GPCD_log_1'))).")
 )

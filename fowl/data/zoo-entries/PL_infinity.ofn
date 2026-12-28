@@ -7,8 +7,8 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:PL_infinity))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :PL_infinity "PL_∞: Polynomially-Bounded L_∞^-1 Spectral Norm")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL_infinity "The class of Boolean functions f:{-1,1}^n->{-1,1} such that the maximum of |α|^-1, over all Fourier coefficients α of f, is upper-bounded by a polynomial in n.\\n\\nDefined in [BS90], where it was also shown that PL_∞ contains PT_1 (and this inclusion is strict).")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :PL_infinity "PL_∞: Polynomially-Bounded L_∞^{-1} Spectral Norm")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL_infinity "The class of Boolean functions f:{-1,1}^n->{-1,1} such that the maximum of |α|^{-1}, over all Fourier coefficients α of f, is upper-bounded by a polynomial in n.\\n\\nDefined in [BS90], where it was also shown that PL_∞ contains PT_1 (and this inclusion is strict).")
     Declaration(NamedIndividual(:PT_1))
     ############################
     #   Individual Axioms

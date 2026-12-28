@@ -9,37 +9,40 @@ Ontology(
     ############################
     #   Named Individuals
     ############################
-    Declaration(NamedIndividual(<https://ontoplex.org/QAC_f^0>))
-    Declaration(NamedIndividual(<https://ontoplex.org/QACC^0>))
-    Declaration(NamedIndividual(<https://ontoplex.org/QNC_f^0>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QNC_f^0> "QNC_f^0: Quantum NC^0 With Unbounded Fanout")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC_f^0> "Constant-depth quantum circuits with unbounded-fanout gates.\\n\\nDefined in [Spa02].\\n\\nContains QNC^0, and is contained in QACC^0.\\nIs equivalent to QAC_f^0 due to [Tak12].")
-    Declaration(NamedIndividual(<https://ontoplex.org/QNC^0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/QAC_f~0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/QACC~0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/QNC_f~0>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QNC_f~0> "QNC_f^0: Quantum NC^0 With Unbounded Fanout")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC_f~0> "Constant-depth quantum circuits with unbounded-fanout gates.\\n\\nDefined in [Spa02].\\n\\nContains QNC^0, and is contained in QACC^0.\\nIs equivalent to QAC_f^0 due to [Tak12].")
+    Declaration(NamedIndividual(<https://ontoplex.org/QNC~0>))
     ############################
     #   Class Assertions
     ############################
-    ClassAssertion(:Class <https://ontoplex.org/QAC_f^0>)
-    ClassAssertion(:Class <https://ontoplex.org/QACC^0>)
-    ClassAssertion(:Class <https://ontoplex.org/QNC_f^0>)
-    ClassAssertion(:Class <https://ontoplex.org/QNC^0>)
+    ClassAssertion(:Class <https://ontoplex.org/QAC_f~0>)
+    ClassAssertion(:Class <https://ontoplex.org/QACC~0>)
+    ClassAssertion(:Class <https://ontoplex.org/QNC_f~0>)
+    ClassAssertion(:Class <https://ontoplex.org/QNC~0>)
     ############################
     #   Annotations
     ############################
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/QNC_f^0> "Quantum NC[power]0 With Unbounded Fanout. Defined as the class of problems solvable by constant-depth quantum circuits with unbounded-fanout gates. Defined in [Spa02].")
-    AnnotationAssertion(:reference/zoo <https://ontoplex.org/QNC_f^0> "[Spa02]")
-    AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QNC_f^0> "quant-ph/0208043")
-    AnnotationAssertion(:reference/doi <https://ontoplex.org/QNC_f^0> "10.4086/toc.2005.v001a005")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/QNC_f~0> "Quantum NC[power]0 With Unbounded Fanout. Defined as the class of problems solvable by constant-depth quantum circuits with unbounded-fanout gates. Defined in [Spa02].")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/QNC_f~0> "[Spa02]")
+    AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QNC_f~0> "quant-ph/0208043")
     ############################
     #   Object Property Assertions
     ############################
     # QNC_f[power]0 contains QNC[power]0
-    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC^0> <https://ontoplex.org/QNC_f^0>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC~0> <https://ontoplex.org/QNC_f~0>)
     # QNC_f[power]0 is contained in QACC[power]0
-    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC_f^0> <https://ontoplex.org/QACC^0>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC_f~0> <https://ontoplex.org/QACC~0>)
     # QNC_f[power]0 is equivalent to QAC_f[power]0 due to [Tak12]
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Tak12]")
         Annotation(:reference/doi "10.1109/CCC.2013.25")
-        :isEqualTo <https://ontoplex.org/QNC_f^0> <https://ontoplex.org/QAC_f^0>
+        :isEqualTo <https://ontoplex.org/QNC_f~0> <https://ontoplex.org/QAC_f~0>
     )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC_f~0> "QAC_f^0")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QACC~0> "QACC^0")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC_f~0> "QNC_f^0")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC~0> "QNC^0")
 )

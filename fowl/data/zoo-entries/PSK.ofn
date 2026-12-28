@@ -8,7 +8,7 @@ Prefix(xsd:= <http://www.w3.org/2001/XMLSchema#>)
 Ontology(
     Declaration(NamedIndividual(:PSK))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PSK "PSK: Polynomial Sink")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSK "Yeah, I'm told that's what the S and K stand for.  Go figure.\\n\\nThe class of total function problems definable as follows: given a directed graph of indegree and outdegree at most 1, and given a source, find a sink.\\n\\nDefined in [Pap90].\\n\\nEquals PPADS.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSK "Yeah, I'm told that's what the S and K stand for. Go figure.\\n\\nThe class of total function problems definable as follows: given a directed graph of indegree and outdegree at most 1, and given a source, find a sink.\\n\\nDefined in [Pap90].\\n\\nEquals PPADS.")
     
     
     AnnotationAssertion(rdfs:label :PSK "Polynomial Sink")
@@ -20,7 +20,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSK "Yeah, I'm told that's 
     Declaration(NamedIndividual(:SINK))
     ClassAssertion(:Problem :SINK)
     AnnotationAssertion(rdfs:label :SINK "Find a sink in a graph with indegree/outdegree at most 1")
-    AnnotationAssertion(rdfs:comment :SINK "The problem of, given a directed graph of indegree and outdegree at most 1 and a given source, finding the corresponding sink. Although this is a function problem, it is represented with the type :Problem for compatibility with the ontology.")
+    AnnotationAssertion(rdfs:comment :SINK "The problem of, given a directed graph of indegree and outdegree at most 1 and a given source, finding a sink (any sink, not necessarily the one at the end of the path from the given source). Although this is a function problem, it is represented with the type :Problem for compatibility with the ontology.")
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Pap90]")
         Annotation(:reference/doi "10.1109/FSCS.1990.89602")

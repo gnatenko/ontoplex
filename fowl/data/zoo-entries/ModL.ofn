@@ -10,8 +10,8 @@ Ontology(
 #   Individuals
 ############################
 Declaration(NamedIndividual(:ModL))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :ModL "ModL: Mod{{zcls|l|l}}")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModL "A language L\\in\\mathsf{ModL} if there are functions f\\in\\mathsf{GapL} and g\\in\\mathsf{FL} such that for all strings x:\\n* There exists a prime p and a natural number \\alpha such that g(x)=0^{p^{\\alpha}}.\\n* x\\in L if and only if f(x)\\equiv0(\\left|g(x)\\right|).\\n\\nThus, for any prime p and natural number \\alpha, \\mathsf{Mod}_{p^{\\alpha}}\\mathsf{L}\\subseteq\\mathsf{ModL}. Moreover, f|fl^GapL {{zcite|AV04}}.\\n\\nDefined in {{zcite|AV04}}.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :ModL "ModL: ModL")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModL "A language L∈ModL if there are functions f∈GapL and g∈FL such that for all strings x:\\n* There exists a prime p and a natural number α such that g(x)=0^{p^α}.\\n* x∈ L if and only if f(x)≡0(|g(x)|).\\n\\nThus, for any prime p and natural number α, Mod_{p^α}L⊆ModL. Moreover, FL^ModL = FL^GapL [AV04].\\n\\nDefined in [AV04].")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:FL))
 Declaration(NamedIndividual(:GapL))
@@ -20,19 +20,12 @@ Declaration(NamedIndividual(:Mod_p_alpha_L))
 #   Class Assertions
 ############################
 ClassAssertion(
-    Annotation(:reference "AV04")
-    Annotation(<https://ontoplex.org/zoo/head> "ModL: Mod{{zcls|l|l}}")
-    Annotation(<https://ontoplex.org/zoo/body> "A language L\\in\\mathsf{ModL} if there are functions f\\in\\mathsf{GapL} and g\\in\\mathsf{FL} such that for all strings x:
-* There exists a prime p and a natural number \\alpha such that g(x)=0^{p^{\\alpha}}.
-* x\\in L if and only if f(x)\\equiv0(\\left|g(x)\\right|).
-Thus, for any prime p and natural number \\alpha, \\mathsf{Mod}_{p^{\\alpha}}\\mathsf{L}\\subseteq\\mathsf{ModL}.
-Moreover, f|fl^GapL {{zcite|AV04}}.
-Defined in {{zcite|AV04}}.")
-    Annotation(:comment "ModL is defined based on a generic class L. A language is in ModL if there are functions f in GapL and g in FL such that for all strings x: 1. There exists a prime p and a natural number alpha s.t. the length of g(x) is p[power]alpha. 2. x is in the language if and only if f(x) is congruent to 0 modulo the length of g(x).")
+    Annotation(:reference/zoo "[AV04]")
+    Annotation(:comment "ModL is defined based on the class L (logarithmic space). A language is in ModL if there are functions f in GapL and g in FL such that for all strings x: 1. There exists a prime p and a natural number alpha s.t. the length of g(x) is p[power]alpha. 2. x is in the language if and only if f(x) is congruent to 0 modulo the length of g(x).")
     
     :Class :ModL
 )
-ClassAssertion(Annotation(rdfs:comment "A generic complexity class used as a parameter for the ModL definition.") :Class :L)
+ClassAssertion(Annotation(rdfs:comment "Deterministic logarithmic space, the base class of the logspace counting class ModL.") :Class :L)
 ClassAssertion(Annotation(rdfs:comment "The class of functions computable by a machine for the class L.") :Class :FL)
 ClassAssertion(Annotation(rdfs:comment "The class of functions that are the difference of two #L functions.") :Class :GapL)
 ClassAssertion(Annotation(rdfs:comment "A class Mod_k L where k is a prime power (p[power]alpha).") :Class :Mod_p_alpha_L)
@@ -40,19 +33,27 @@ ClassAssertion(Annotation(rdfs:comment "A class Mod_k L where k is a prime power
 #   Object Property Assertions
 ############################
 ObjectPropertyAssertion(
-    Annotation(:reference "AV04")
-    :isModularVersionOf :ModL :L
+    Annotation(:reference/zoo "[AV04]")
+    :isMod_kVersionOf :ModL :L
 )
 ObjectPropertyAssertion(:isFunctionVersionOf :FL :L)
 ObjectPropertyAssertion(
-    Annotation(:reference "AV04")
+    Annotation(:reference/zoo "[AV04]")
     Annotation(:comment "This statement represents the fact that for any prime p and natural number alpha, the class Mod_{p[power]alpha}L is a subclass of ModL.")
     :isSubClassOf :Mod_p_alpha_L :ModL
 )
-# The mangled text fragment "Moreover, f|fl^GapL" is read as the containment FL ⊆ GapL (functions f in GapL, g in FL); annotated as an interpretation of the garbled sentence.
-ObjectPropertyAssertion(
-    Annotation(:reference "AV04")
-    Annotation(rdfs:comment "Interpretation of the garbled text fragment 'Moreover, f|fl^GapL': the containment FL ⊆ GapL is the plausible intended statement, consistent with the surrounding definition (f in GapL, g in FL).")
-    :isSubClassOf :FL :GapL
-)
+# FL^ModL = FL^GapL [AV04]
+Declaration(NamedIndividual(<https://ontoplex.org/FL~ModL>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/FL~ModL>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/FL~ModL> :FL)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/FL~ModL> :ModL)
+Declaration(NamedIndividual(<https://ontoplex.org/FL~GapL>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/FL~GapL>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/FL~GapL> :FL)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/FL~GapL> :GapL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AV04]") :isEqualTo <https://ontoplex.org/FL~ModL> <https://ontoplex.org/FL~GapL>)
+# Background fact, not stated in the text: FL is contained in GapL.
+ObjectPropertyAssertion(:isSubClassOf :FL :GapL)
+AnnotationAssertion(Annotation(:reference/zoo "[AV04]") fowl:tptp_annotation :ModL "fof(modl_definition, axiom, (![L]: ('isMemberOf'(L, 'ModL') <=> (?[F, G]: ('isMemberOf'(F, 'GapL') & 'isMemberOf'(G, 'FL') & (![X]: (?[P:$int, A:$int]: (is_prime(P) & is_natural(A) & apply(G, X) = unary(int_power(P, A)) & (is_in_language(X, L) <=> congruent(apply(F, X), 0, int_power(P, A))))))))))).")
+ObjectPropertyAssertion(:isMod_kVersionOf :Mod_p_alpha_L :L)
 )

@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:NE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NE "NE: Nondeterministic E")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NE "Nondeterministic exponential time with linear exponent (i.e. NTIME(2^O(n))).\\n\\nP^NE = NP^NE [Hem89].\\n\\nContained in NEXP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NE "Nondeterministic exponential time with linear exponent (i.e. NTIME(2^{O(n)})).\\n\\nP^NE = NP^NE [Hem89].\\n\\nContained in NEXP.\\n\\nHas an MIP where the verifier is quasilinear time [CM23].")
 Declaration(NamedIndividual(:LinExp))
 Declaration(NamedIndividual(:NEXP))
 Declaration(NamedIndividual(:P))
@@ -45,4 +45,8 @@ ObjectPropertyAssertion(
 # Completeness of the oracle problem (implied by the P[power]NE notation; background modeling, not stated in the text)
 ObjectPropertyAssertion(Annotation(rdfs:comment "Background modeling, not stated in the text: the oracle problem is NE-complete. Needed to support the relativized P^NE/NP^NE modeling.") :isHardFor :NE-complete_problem :NE)
 ObjectPropertyAssertion(Annotation(rdfs:comment "Background modeling, not stated in the text: the oracle problem is a member of NE.") :isMemberOf :NE-complete_problem :NE)
+AnnotationAssertion(
+        fowl:tptp_annotation :NE "fof(ne_level, axiom, 'isOnLevel'('NE', '_eh_1'))."
+    )
+AnnotationAssertion(Annotation(:reference/zoo "[CM23]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2022/014/") rdfs:comment :NE "Has an MIP in which the verifier runs in quasilinear time.")
 )

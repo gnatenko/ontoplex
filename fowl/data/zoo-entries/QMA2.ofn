@@ -4,35 +4,36 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:QΣ_2))
+ClassAssertion(:Class :QΣ_2)
+Declaration(NamedIndividual(:QΠ_2))
+ClassAssertion(:Class :QΠ_2)
 ############################
 #   Named Individuals
 ############################
 # Individuals for Classes
-Declaration(NamedIndividual(<https://ontoplex.org/QMA[2]>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QMA[2]> "QMA(2): Quantum MA With Multiple Certificates")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QMA[2]> "Same as QMA, except that now the verifier is given two polynomial-size quantum certificates, which are guaranteed to be unentangled.\\n\\nDefined in [KMY01]. \\n\\nIn ABD+08|abd08. It was shown shown there  that a conjecture they call the ''Strong Amplification Conjecture'' implies that QMA(2) is contained in {{zcls|p|pspace}}. The authors also show that there exists no ''perfectly disentangler'' that can be used to simulate QMA(2) in QMA, though other approaches to showing QMA = QMA(2) may still exist.\\n\\nIt was shown in BCY11|bcy11 that QMA(2) = QMA if the verifier is restricted to one-way LOCC protocols.\\n\\nThe best known unconditional upper bound is n|nexp, then QΣ_2=QΠ_2 (see  QPH) (alternating quantifiers provide no additional power in the quantum setting) [GSSSY18]. If QCPH=QPH (quantum proofs provide no additional power in the presence of alternating quantifiers), then QMA(2) is in P^PPPP [GSSSY18].\\n\\nApproximating the minimal energy of a sparse Hamiltonian with respect to a separable state (which is known as the Separable Sparse Hamiltonian problem) is QMA(2)-complete CS12|cs12.")
-ClassAssertion(:Class <https://ontoplex.org/QMA[2]>)
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/QMA[2]> "Quantum MA With Multiple Certificates. Same as QMA, except that the verifier is given two polynomial-size quantum certificates, which are guaranteed to be unentangled.")
-AnnotationAssertion(:reference/zoo <https://ontoplex.org/QMA[2]> "[KMY01]")
-AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QMA[2]> "quant-ph/0110006")
+Declaration(NamedIndividual(<https://ontoplex.org/QMA(2)>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QMA(2)> "QMA(2): Quantum MA With Multiple Certificates")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QMA(2)> "Same as QMA, except that now the verifier is given two polynomial-size quantum certificates, which are guaranteed to be unentangled.\\n\\nDefined in [KMY01].\\n\\nIn [BT09], the authored presented a QMA_log(2) (that is, the length of the certificates is logarithmic in the size of the problem -- see, e.g., QMA_log) protocol for 3-Coloring, with perfect completeness and 1-1/poly(n) soundness. Note that a similar construction for QMA is highly unlikely, since it would imply NP is contained in QMA_log=BQP. An analogous result, with constant soundness but with quadratic proof length was shown in [ABD+08]. It was shown shown there that a conjecture they call the Strong Amplification Conjecture implies that QMA(2) is contained in PSPACE. The authors also show that there exists no perfectly disentangler that can be used to simulate QMA(2) in QMA, though other approaches to showing QMA = QMA(2) may still exist.\\n\\nIt was shown in [HM13] that QMA(k) = QMA(2) for k >= 2. However we still do not know if QMA(2) = QMA. It was shown in [BCY11] that QMA(2) = QMA if the verifier is restricted to one-way LOCC protocols.\\n\\nThe best known unconditional upper bound is NEXP. If QMA(2)=NEXP, then QΣ_2=QΠ_2 (see QPH) (alternating quantifiers provide no additional power in the quantum setting) [GSSSY18]. If QCPH=QPH (quantum proofs provide no additional power in the presence of alternating quantifiers), then QMA(2) is in P^{PP^PP} [GSSSY18].\\n\\nApproximating the minimal energy of a sparse Hamiltonian with respect to a separable state (which is known as the Separable Sparse Hamiltonian problem) is QMA(2)-complete [CS12]. This is in contrast to the Separable Local Hamiltonian problem which is in QMA [CS12].")
+ClassAssertion(:Class <https://ontoplex.org/QMA(2)>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/QMA(2)> "Quantum MA With Multiple Certificates. Same as QMA, except that the verifier is given two polynomial-size quantum certificates, which are guaranteed to be unentangled.")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/QMA(2)> "[KMY01]")
+AnnotationAssertion(:reference/arxiv <https://ontoplex.org/QMA(2)> "quant-ph/0110006")
 Declaration(NamedIndividual(:QMA))
 ClassAssertion(:Class :QMA)
 Declaration(NamedIndividual(:PSPACE))
 ClassAssertion(:Class :PSPACE)
 Declaration(NamedIndividual(:NEXP))
 ClassAssertion(:Class :NEXP)
-Declaration(NamedIndividual(:QSigma_2))
-ClassAssertion(:Class :QSigma_2)
-Declaration(NamedIndividual(:QPi_2))
-ClassAssertion(:Class :QPi_2)
+
 Declaration(NamedIndividual(:QPH))
 ClassAssertion(:Class :QPH)
 Declaration(NamedIndividual(:QCPH))
 ClassAssertion(:Class :QCPH)
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
-Declaration(NamedIndividual(<https://ontoplex.org/P^PPPP>))
-ClassAssertion(:Class <https://ontoplex.org/P^PPPP>)
+Declaration(NamedIndividual(<https://ontoplex.org/P~PPPP>))
+ClassAssertion(:Class <https://ontoplex.org/P~PPPP>)
 # Individuals for Problems/Oracles
 Declaration(NamedIndividual(:PPPP))
 AnnotationAssertion(rdfs:comment :PPPP "Used as an oracle in a proof.")
@@ -46,50 +47,79 @@ ClassAssertion(:Hierarchy :_qph)
 #   Object Property Assertions
 ############################
 # QMA[2] is a subclass of PSPACE, under the Strong Amplification Conjecture
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference "abd08")
-    Annotation(rdfs:comment "This inclusion holds if the Strong Amplification Conjecture is true. The authors also show that there exists no 'perfectly disentangler' that can be used to simulate QMA[2] in QMA, though other approaches to showing QMA = QMA[2] may still exist.")
-    :isSubClassOf <https://ontoplex.org/QMA[2]> :PSPACE
-)
-# QMA[2] = QMA if the verifier is restricted to one-way LOCC protocols
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[bcy11]")
-    Annotation(:reference/arxiv "1011.2751")
-    Annotation(:reference/doi "10.1145/1993636.1993683")
-    Annotation(rdfs:comment "This equality holds if the verifier is restricted to one-way LOCC protocols.")
-    :isEqualTo :QMA <https://ontoplex.org/QMA[2]>
-)
+Declaration(NamedIndividual(:_claim_QMA2_5))
+ClassAssertion(:Claim :_claim_QMA2_5)
+AnnotationAssertion(:claimStatus :_claim_QMA2_5 "conditional")
+AnnotationAssertion(:claimCondition :_claim_QMA2_5 "the Strong Amplification Conjecture holds")
+AnnotationAssertion(:claimRelation :_claim_QMA2_5 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_QMA2_5 <https://ontoplex.org/QMA(2)>)
+ObjectPropertyAssertion(:claimObject :_claim_QMA2_5 :PSPACE)
+AnnotationAssertion(:reference/zoo :_claim_QMA2_5 "[ABD+08]")
+AnnotationAssertion(:comment :_claim_QMA2_5 "This inclusion holds if the Strong Amplification Conjecture is true.")
+
+# QMA[2] = QMA if the verifier is restricted to one-way LOCC protocols; whether QMA = QMA[2] holds without the restriction is open
+Declaration(NamedIndividual(<https://ontoplex.org/QMA(2)_LOCC1>))
+ClassAssertion(:Class <https://ontoplex.org/QMA(2)_LOCC1>)
+AnnotationAssertion(:comment <https://ontoplex.org/QMA(2)_LOCC1> "QMA[2] with the verifier restricted to one-way LOCC protocols.")
+ObjectPropertyAssertion(:isRestrictedVersionOf <https://ontoplex.org/QMA(2)_LOCC1> <https://ontoplex.org/QMA(2)>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCY11]") :isEqualTo <https://ontoplex.org/QMA(2)_LOCC1> :QMA)
+Declaration(NamedIndividual(:_claim_QMA2_4))
+ClassAssertion(:Claim :_claim_QMA2_4)
+AnnotationAssertion(:claimStatus :_claim_QMA2_4 "open")
+AnnotationAssertion(:claimRelation :_claim_QMA2_4 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_QMA2_4 :QMA)
+ObjectPropertyAssertion(:claimObject :_claim_QMA2_4 <https://ontoplex.org/QMA(2)>)
+AnnotationAssertion(:reference/zoo :_claim_QMA2_4 "[ABD+08]")
+
 # The best known unconditional upper bound for QMA[2] is NEXP
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GSSSY18]")
     Annotation(:reference/doi "10.1007/s00037-022-00231-8")
-    :isSubClassOf <https://ontoplex.org/QMA[2]> :NEXP
+    :isSubClassOf <https://ontoplex.org/QMA(2)> :NEXP
 )
-# Q[Sigma]_2 = Q[Pi]_2
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[GSSSY18]")
-    Annotation(:reference/doi "10.1007/s00037-022-00231-8")
-    Annotation(rdfs:comment "This is because alternating quantifiers provide no additional power in the quantum setting. These classes are levels of the QPH hierarchy.")
-    :isEqualTo :QSigma_2 :QPi_2
-)
+# Q[Sigma]_2 = Q[Pi]_2 is only the conclusion of an implication; its hypothesis is QMA(2) = NEXP
+Declaration(NamedIndividual(:_claim_QMA2_6))
+ClassAssertion(:Claim :_claim_QMA2_6)
+AnnotationAssertion(:claimStatus :_claim_QMA2_6 "conditional")
+AnnotationAssertion(:claimCondition :_claim_QMA2_6 "QMA(2) = NEXP")
+AnnotationAssertion(:claimRelation :_claim_QMA2_6 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_QMA2_6 :QΣ_2)
+ObjectPropertyAssertion(:claimObject :_claim_QMA2_6 :QΠ_2)
+AnnotationAssertion(:reference/zoo :_claim_QMA2_6 "[GSSSY18]")
+AnnotationAssertion(:reference/doi :_claim_QMA2_6 "10.1007/s00037-022-00231-8")
+AnnotationAssertion(:comment :_claim_QMA2_6 "If QMA(2) = NEXP, then alternating quantifiers provide no additional power in the quantum setting.")
 # Definition of the QPH hierarchy
 ObjectPropertyAssertion(:isUnionOf :QPH :_qph)
-ObjectPropertyAssertion(:isFromHierarchy :QSigma_2 :_qph)
-ObjectPropertyAssertion(:isFromHierarchy :QPi_2 :_qph)
+ObjectPropertyAssertion(:isFromHierarchy :QΣ_2 :_qph)
+ObjectPropertyAssertion(:isFromHierarchy :QΠ_2 :_qph)
 # Definition of the relativised class P[power]PPPP
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PPPP> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PPPP> :PPPP)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~PPPP> :P)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~PPPP> :PPPP)
 # If QCPH = QPH, then QMA[2] is a subclass of P[power]PPPP
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[GSSSY18]")
-    Annotation(:reference/doi "10.1007/s00037-022-00231-8")
-    Annotation(rdfs:comment "This inclusion holds if QCPH = QPH (i.e., quantum proofs provide no additional power in the presence of alternating quantifiers).")
-    :isSubClassOf <https://ontoplex.org/QMA[2]> <https://ontoplex.org/P^PPPP>
-)
+Declaration(NamedIndividual(:_claim_QMA2_7))
+ClassAssertion(:Claim :_claim_QMA2_7)
+AnnotationAssertion(:claimStatus :_claim_QMA2_7 "conditional")
+AnnotationAssertion(:claimCondition :_claim_QMA2_7 "QCPH = QPH")
+AnnotationAssertion(:claimRelation :_claim_QMA2_7 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_QMA2_7 <https://ontoplex.org/QMA(2)>)
+ObjectPropertyAssertion(:claimObject :_claim_QMA2_7 <https://ontoplex.org/P~PPPP>)
+AnnotationAssertion(:reference/zoo :_claim_QMA2_7 "[GSSSY18]")
+AnnotationAssertion(:reference/doi :_claim_QMA2_7 "10.1007/s00037-022-00231-8")
+AnnotationAssertion(:comment :_claim_QMA2_7 "This inclusion holds if QCPH = QPH (i.e., quantum proofs provide no additional power in the presence of alternating quantifiers).")
+
 # The Separable Sparse Hamiltonian problem is QMA[2]-complete
-ObjectPropertyAssertion(Annotation(:reference/zoo "[cs12]") Annotation(:reference/arxiv "1111.5247") Annotation(:reference/doi "10.1109/ccc.2012.42") :isMemberOf :SeparableSparseHamiltonian <https://ontoplex.org/QMA[2]>)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[cs12]") Annotation(:reference/arxiv "1111.5247") Annotation(:reference/doi "10.1109/ccc.2012.42") :isHardFor :SeparableSparseHamiltonian <https://ontoplex.org/QMA[2]>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CS12]") Annotation(:reference/arxiv "1111.5247") Annotation(:reference/doi "10.1109/ccc.2012.42") :isMemberOf :SeparableSparseHamiltonian <https://ontoplex.org/QMA(2)>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CS12]") Annotation(:reference/arxiv "1111.5247") Annotation(:reference/doi "10.1109/ccc.2012.42") :isHardFor :SeparableSparseHamiltonian <https://ontoplex.org/QMA(2)>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~PPPP> "P^PPPP")
+AnnotationAssertion(Annotation(:reference/zoo "[ABD+08]") fowl:tptp_annotation <https://ontoplex.org/QMA(2)> "fof(qma2_strong_amplification, axiom, (strong_amplification_conjecture => 'isSubClassOf'('QMA(2)', 'PSPACE'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") fowl:tptp_annotation <https://ontoplex.org/QMA(2)> "fof(qma2_qcph_qph_implication, axiom, ('isEqualTo'('QCPH', 'QPH') => 'isSubClassOf'('QMA(2)', 'P~PPPP'))).")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KMY01]") :extendsByMultiProver <https://ontoplex.org/QMA(2)> :QMA)
+Declaration(NamedIndividual(<https://ontoplex.org/QMA(k)>))
+ClassAssertion(:Class <https://ontoplex.org/QMA(k)>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/QMA(k)> "Same as QMA, with k unentangled certificates, for any fixed k of at least 2.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HM13]") Annotation(:reference/arxiv "1001.0017") Annotation(:reference/doi "10.1145/2432622.2432625") :isEqualTo <https://ontoplex.org/QMA(k)> <https://ontoplex.org/QMA(2)>)
+Declaration(NamedIndividual(:SeparableLocalHamiltonian))
+ClassAssertion(:Problem :SeparableLocalHamiltonian)
+AnnotationAssertion(rdfs:comment :SeparableLocalHamiltonian "The problem of approximating the minimal energy of a local Hamiltonian with respect to a separable state.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[CS12]") Annotation(:reference/arxiv "1111.5247") Annotation(:reference/doi "10.1109/ccc.2012.42") :isMemberOf :SeparableLocalHamiltonian :QMA)
 )

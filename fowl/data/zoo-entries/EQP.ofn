@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -10,12 +12,12 @@ Ontology(
 Declaration(NamedIndividual(:BQP))
 ClassAssertion(:Class :BQP)
 # Individual: :Delta_2_p (:Delta_2_p)
-Declaration(NamedIndividual(:Delta_2_p))
-ClassAssertion(:Class :Delta_2_p)
+Declaration(NamedIndividual(<https://ontoplex.org/Delta_2~p>))
+ClassAssertion(:Class <https://ontoplex.org/Delta_2~p>)
 # Individual: :EQP (:EQP)
 Declaration(NamedIndividual(:EQP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :EQP "EQP: Exact Quantum Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :EQP "The same as BQP, except that the quantum algorithm must return the correct answer with probability 1, and run in polynomial time with probability 1.  Unlike bounded-error quantum computing, there is no theory of universal QTMs for exact quantum computing models.  In the original definition in [BV97], each language in EQP is computed by a single QTM, equivalently to a uniform family of quantum circuits with a finite gate set K whose amplitudes can be computed in polynomial time. See EQP_K.  However, some results require an infinite gate set.  The official definition here is that the gate set should be finite.\\n\\nWithout loss of generality, the amplitudes in the gate set K are algebraic numbers [ADH97].\\n\\nThere is an oracle that separates EQP from NP [BV97], indeed from Δ_2P [GP01].  There is also an oracle relative to which EQP is not in Mod_pP where p is prime [GV02].  On the other hand, EQP is in LWPP [FR98].\\n\\nP^||NP[2k] is contained in EQP^||NP[k], where \"||NP[k]\" denotes k nonadaptive oracle queries to NP (queries that cannot depend on the results of previous queries) [BD99].\\n\\nSee also ZBQP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EQP "The same as BQP, except that the quantum algorithm must return the correct answer with probability 1, and run in polynomial time with probability 1. Unlike bounded-error quantum computing, there is no theory of universal QTMs for exact quantum computing models. In the original definition in [BV97], each language in EQP is computed by a single QTM, equivalently to a uniform family of quantum circuits with a finite gate set K whose amplitudes can be computed in polynomial time. See EQP_K. However, some results require an infinite gate set. The official definition here is that the gate set should be finite.\\n\\nWithout loss of generality, the amplitudes in the gate set K are algebraic numbers [ADH97].\\n\\nThere is an oracle that separates EQP from NP [BV97], indeed from Δ_2P [GP01]. There is also an oracle relative to which EQP is not in Mod_pP where p is prime [GV02]. On the other hand, EQP is in LWPP [FR98].\\n\\nP^{||NP[2k]} is contained in EQP^{||NP[k]}, where \"||NP[k]\" denotes k nonadaptive oracle queries to NP (queries that cannot depend on the results of previous queries) [BD99].\\n\\nSee also ZBQP.")
 ClassAssertion(:Class :EQP)
 AnnotationAssertion(:comment :EQP "Exact Quantum Polynomial-Time. The same as BQP, except that the quantum algorithm must return the correct answer with probability 1, and run in polynomial time with probability 1. Unlike bounded-error quantum computing, there is no theory of universal QTMs for exact quantum computing models.")
 AnnotationAssertion(:comment :EQP "In the original definition in [BV97], each language in EQP is computed by a single QTM, equivalently to a uniform family of quantum circuits with a finite gate set K whose amplitudes can be computed in polynomial time. However, some results require an infinite gate set. The official definition here is that the gate set should be finite.")
@@ -23,7 +25,7 @@ AnnotationAssertion(:comment :EQP "Without loss of generality, the amplitudes in
 AnnotationAssertion(rdfs:seeAlso :EQP :EQP_K)
 AnnotationAssertion(rdfs:seeAlso :EQP :ZBQP)
 AnnotationAssertion(:reference/zoo :EQP "[ADH97]")
-AnnotationAssertion(:reference/doi :EQP "10.1007/978-3-031-64309-5_25")
+AnnotationAssertion(:reference/doi :EQP "10.1137/S0097539795293639")
 AnnotationAssertion(:reference/zoo :EQP "[BV97]")
 AnnotationAssertion(:reference/doi :EQP "10.1137/s0097539796300921")
 # Individual: :EQP_K (:EQP_K)
@@ -75,4 +77,11 @@ AnnotationAssertion(:reference/doi :_oracle_separation_EQP_NP "10.1137/s00975397
 ############################
 # Object Property Assertion: :isSubClassOf(:EQP, :LWPP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FR98]") Annotation(:reference/arxiv "cs.CC/9811023") Annotation(:reference/doi "10.1006/jcss.1999.1651") :isSubClassOf :EQP :LWPP)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Delta_2~p> "Delta_2^p")
+AnnotationAssertion(fowl:tptp_annotation :_inclusion_P_rel_NP_in_EQP_rel_NP "fof(inclusion_p_rel_np_in_eqp_rel_np, axiom, (![K:$int, RelP, RelEQP]: (($greater(K, 0) & 'Class.Relative'(RelP) & 'hasBase'(RelP, 'P') & 'hasPowerClass'(RelP, 'NP') & 'hasQueryBound'(RelP, nonadaptive_queries($product(2, K))) & 'Class.Relative'(RelEQP) & 'hasBase'(RelEQP, 'EQP') & 'hasPowerClass'(RelEQP, 'NP') & 'hasQueryBound'(RelEQP, nonadaptive_queries(K))) => 'isSubClassOf'(RelP, RelEQP)))).")
+AnnotationAssertion(fowl:tptp_annotation :_oracle_separation_EQP_Delta_2_p "fof(eqp_delta2p_oracle_separation, axiom, (?[O, RelEQP, RelD2P]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & 'hasBase'(RelEQP, 'EQP') & 'hasPower'(RelEQP, O) & 'Class.Relative'(RelD2P) & 'hasBase'(RelD2P, 'Delta_2~p') & 'hasPower'(RelD2P, O) & 'isNotSubClassOf'(RelEQP, RelD2P)))).")
+AnnotationAssertion(fowl:tptp_annotation :_oracle_separation_EQP_Mod_pP "fof(eqp_modpp_oracle_separation, axiom, (?[O, RelEQP, RelModP]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & 'hasBase'(RelEQP, 'EQP') & 'hasPower'(RelEQP, O) & 'Class.Relative'(RelModP) & 'hasBase'(RelModP, 'Mod_pP') & 'hasPower'(RelModP, O) & 'isNotSubClassOf'(RelEQP, RelModP)))).")
+AnnotationAssertion(fowl:tptp_annotation :_oracle_separation_EQP_NP "fof(eqp_np_oracle_separation, axiom, (?[O, RelEQP, RelNP]: ('Oracle'(O) & 'Class.Relative'(RelEQP) & 'hasBase'(RelEQP, 'EQP') & 'hasPower'(RelEQP, O) & 'Class.Relative'(RelNP) & 'hasBase'(RelNP, 'NP') & 'hasPower'(RelNP, O) & 'isNotSubClassOf'(RelEQP, RelNP)))).")
+# EQP is exact quantum polynomial time
+ObjectPropertyAssertion(:eqTime :EQP :Poly)
 )

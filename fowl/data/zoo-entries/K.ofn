@@ -7,7 +7,7 @@ Ontology(
     ############################
     Declaration(NamedIndividual(:K))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :K "K: Feasibly recursive functions")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :K "A class of number-theoretic functions, defined as the closure of basic integer arithmetic operations (+, -, \\cdot, \\lfloor x/y\\rfloor, as well as constants 0, 1, and projections) under composition and polynomially long sums and products. Defined by [Con73], who mistakenly claimed it coincides with FP.\\n\\nEquals U_D-uniform FTC^0 by [Hes01].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :K "A class of number-theoretic functions, defined as the closure of basic integer arithmetic operations (+, -, ·, ⌊ x/y⌋, as well as constants 0, 1, and projections) under composition and polynomially long sums and products. Defined by [Con73], who mistakenly claimed it coincides with FP.\\n\\nEquals U_D-uniform FTC^0 by [Hes01].")
     Declaration(NamedIndividual(:FP))
     Declaration(NamedIndividual(:U_D-uniform_FTC0))
     ############################
@@ -27,11 +27,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :K "A class of number-theore
     #   Axioms
     ############################
     # In [Con73], it was mistakenly claimed that K coincides with FP.
-    # Therefore, K and FP are different.
-    DifferentIndividuals(
-        Annotation(:comment "This axiom reflects the fact that K is not equal to FP, correcting the mistaken claim from [Con73] that they coincide.")
-        :K :FP
-    )
+    # The claim was not established: since K = U_D-uniform FTC[power]0, whether K = FP is open.
+    Declaration(NamedIndividual(:_claim_K_1))
+ClassAssertion(:Claim :_claim_K_1)
+AnnotationAssertion(:claimStatus :_claim_K_1 "open")
+AnnotationAssertion(:claimRelation :_claim_K_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_K_1 :K)
+ObjectPropertyAssertion(:claimObject :_claim_K_1 :FP)
     # K equals U_D-uniform FTC[power]0.
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Hes01]")

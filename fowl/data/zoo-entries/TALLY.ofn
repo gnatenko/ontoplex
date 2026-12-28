@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:TALLY))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :TALLY "TALLY: Tally Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :TALLY "The class of decision problems for which every 'yes' instance has the form 0^n (i.e. inputs are encoded in unary).  If TALLY intersects NPC then P = NP [Mah82].\\n\\nContained in SPARSE.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :TALLY "The class of decision problems for which every 'yes' instance has the form 0^n (i.e. inputs are encoded in unary). If TALLY intersects NPC then P = NP [Mah82].\\n\\nContained in SPARSE.")
 Declaration(NamedIndividual(:SPARSE))
 Declaration(NamedIndividual(:NPC))
 Declaration(NamedIndividual(:P))
@@ -18,4 +18,11 @@ ClassAssertion(:Class :NP)
 AnnotationAssertion(rdfs:label :TALLY "Tally Languages")
 AnnotationAssertion(rdfs:comment :TALLY "The class of decision problems for which every 'yes' instance has the form 0[power]n (i.e. inputs are encoded in unary).")
 ObjectPropertyAssertion(:isSubClassOf :TALLY :SPARSE)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Mah82]")
+    Annotation(:reference/doi "10.1016/0022-0000(82)90002-2")
+    fowl:tptp_annotation
+    :TALLY
+    "fof(tally_intersect_npc_implies_p_eq_np, axiom, ((?[X]: ('isMemberOf'(X, 'TALLY') & 'isMemberOf'(X, 'NPC') & ![Y]: ('isMemberOf'(Y, 'NP') => p_isReducibleTo_inPolyTime_ManyOne(Y, X)))) => 'isEqualTo'('P', 'NP')))."
+)
 )

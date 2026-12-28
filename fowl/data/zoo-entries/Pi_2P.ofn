@@ -6,25 +6,25 @@ Ontology(
 ############################
 #   Named Individuals
 ############################
-Declaration(NamedIndividual(:Pi_2_p))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :Pi_2_p "Π_2P: coNP With NP Oracle")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Pi_2_p "Complement of Σ_2P.\\n\\nAlong with Σ_2P, comprises the second level of PH, the polynomial hierarchy. For any fixed k, there is a problem in Π_2P ∩ Σ_2P that cannot be solved by circuits of size n^k [Kan82].")
-AnnotationAssertion(rdfs:label :Pi_2_p "[Pi]_2P")
-Declaration(NamedIndividual(:Sigma_2_p))
+Declaration(NamedIndividual(<https://ontoplex.org/Pi_2~p>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/Pi_2~p> "Π_2P: coNP With NP Oracle")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/Pi_2~p> "Complement of Σ_2P.\\n\\nAlong with Σ_2P, comprises the second level of PH, the polynomial hierarchy. For any fixed k, there is a problem in Π_2P ∩ Σ_2P that cannot be solved by circuits of size n^k [Kan82].")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Pi_2~p> "[Pi]_2P")
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
 Declaration(NamedIndividual(:coNP))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:SAT))
 Declaration(NamedIndividual(:_ph))
-Declaration(NamedIndividual(:_level_2_of_ph))
+Declaration(NamedIndividual(:_ph_level_2))
 Declaration(NamedIndividual(:_fact_kan82))
 ############################
 #   Class Assertions
 ############################
 # [Pi]_2P is a complexity class, specifically a relative class.
-ClassAssertion(:Class :Pi_2_p)
-ClassAssertion(:Class.Relative :Pi_2_p)
+ClassAssertion(:Class <https://ontoplex.org/Pi_2~p>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/Pi_2~p>)
 # Other classes mentioned in the text.
-ClassAssertion(:Class :Sigma_2_p)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
 ClassAssertion(:Class :coNP)
 ClassAssertion(:Class :NP)
 # SAT is a decision problem, used as an oracle.
@@ -32,7 +32,7 @@ ClassAssertion(:Problem :SAT)
 ClassAssertion(:Oracle :SAT)
 # Abstract individuals for the hierarchy and its level.
 ClassAssertion(:Hierarchy :_ph)
-ClassAssertion(:LevelOfHierarchy :_level_2_of_ph)
+ClassAssertion(:LevelOfHierarchy :_ph_level_2)
 # An abstract entity for reifying a complex fact.
 ClassAssertion(:AbstractEntity :_fact_kan82)
 ############################
@@ -40,19 +40,19 @@ ClassAssertion(:AbstractEntity :_fact_kan82)
 ############################
 # Definition of [Pi]_2_p as coNP with an NP oracle.
 # The NP oracle is represented by a canonical NP-complete problem, SAT.
-ObjectPropertyAssertion(:hasBase :Pi_2_p :coNP)
-ObjectPropertyAssertion(:hasPower :Pi_2_p :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Pi_2~p> :coNP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/Pi_2~p> :SAT)
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
 # [Pi]_2_p is the class of complements for [Sigma]_2_p.
-ObjectPropertyAssertion(:isClassOfComplementsFor :Pi_2_p :Sigma_2_p)
+ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/Pi_2~p> <https://ontoplex.org/Sigma_2~p>)
 # [Pi]_2_p and [Sigma]_2_p belong to the polynomial hierarchy (_ph)
 # and are on its second level (_level_2_of_ph).
-ObjectPropertyAssertion(:isFromHierarchy :Pi_2_p :_ph)
-ObjectPropertyAssertion(:isFromHierarchy :Sigma_2_p :_ph)
-ObjectPropertyAssertion(:isOnLevel :Pi_2_p :_level_2_of_ph)
-ObjectPropertyAssertion(:isOnLevel :Sigma_2_p :_level_2_of_ph)
-ObjectPropertyAssertion(:isLevelOf :_level_2_of_ph :_ph)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Pi_2~p> :_ph)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_2~p> :_ph)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Pi_2~p> :_ph_level_2)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_2~p> :_ph_level_2)
+ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
 ############################
 #   Fact from [Kan82]
 ############################
@@ -60,4 +60,6 @@ ObjectPropertyAssertion(:isLevelOf :_level_2_of_ph :_ph)
 # that cannot be solved by circuits of size n[power]k" is represented using
 # a reified individual :_fact_kan82 and a TPTP annotation because
 # it involves quantification that is beyond OWL's expressivity.
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+AnnotationAssertion(Annotation(:reference/zoo "[Kan82]") Annotation(:reference/doi "10.1016/s0019-9958(82)90382-5") Annotation(:comment "For any fixed k there is a problem P in Pi_2P and in Sigma_2P that cannot be solved by circuits of size n[power]k; n_power(K) is the bound n[power]K.") fowl:tptp_annotation :_fact_kan82 "fof(kan82_circuit_lower_bound, axiom, (![K:$int, C]: (($greater(K, 0) & 'cSize'(C, n_power(K))) => (?[P]: ('isMemberOf'(P, 'Pi_2~p') & 'isMemberOf'(P, 'Sigma_2~p') & ~ 'isMemberOf'(P, C)))))).")
 )

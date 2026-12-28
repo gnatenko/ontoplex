@@ -15,25 +15,25 @@ Ontology(
 Declaration(NamedIndividual(:RevSPACE_fn))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RevSPACE_fn "RevSPACE(f(n)): Reversible f(n)-Space")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :RevSPACE_fn "The class of decision problems solvable in space O(f(n)) by a reversible Turing machine (a deterministic Turing machine for which every configuration has at most one immediate predecessor).\\n\\nWas shown to equal DSPACE(f(n)) [LMT97].")
-Declaration(NamedIndividual(:DSPACE_fn))
-Declaration(NamedIndividual(:F_n))
+Declaration(NamedIndividual(:DSPACE_f))
+Declaration(NamedIndividual(:f))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :RevSPACE_fn)
 AnnotationAssertion(rdfs:comment :RevSPACE_fn "Represents the class RevSPACE(f(n)) for a generic function f(n).")
-ClassAssertion(:Class :DSPACE_fn)
-AnnotationAssertion(rdfs:comment :DSPACE_fn "Represents the class DSPACE(f(n)) for a generic function f(n).")
-ClassAssertion(:Bound :F_n)
-AnnotationAssertion(rdfs:comment :F_n "Represents a generic space-constructible function f(n).")
+ClassAssertion(:Class :DSPACE_f)
+AnnotationAssertion(rdfs:comment :DSPACE_f "Represents the class DSPACE(f(n)) for a generic function f(n).")
+ClassAssertion(:Bound :f)
+AnnotationAssertion(rdfs:comment :f "Represents a generic space-constructible function f(n).")
 ############################
 #   Object Property Assertions
 ############################
-ObjectPropertyAssertion(:revSpace :RevSPACE_fn :F_n)
-ObjectPropertyAssertion(:dSpace :DSPACE_fn :F_n)
+ObjectPropertyAssertion(:revSpace :RevSPACE_fn :f)
+ObjectPropertyAssertion(:dSpace :DSPACE_f :f)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[LMT97]")
     Annotation(:reference/doi "10.1006/jcss.1999.1672")
-    :isEqualTo :RevSPACE_fn :DSPACE_fn
+    :isEqualTo :RevSPACE_fn :DSPACE_f
 )
 )

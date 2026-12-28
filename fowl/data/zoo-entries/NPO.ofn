@@ -25,16 +25,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPO "The class of function 
         Annotation(:comment "NPO is the class of NP optimization problems. This is represented by stating that NPO is the function version of the decision class NP. The natural language definition describes NPO as the class of function problems that involve maximizing a polynomial-time computable cost function, which corresponds to the standard definition of optimization problems whose decision versions are in NP.")
         :isFunctionVersionOf :NPO :NP
     )
-    ObjectPropertyAssertion(
-        Annotation(:reference/zoo "[ACG+99]")
-        Annotation(:reference/dblp "books/lib/Ausiello99")
-        Annotation(:reference/doi "10.1007/978-3-642-58412-1")
-        :isSubClassOf :APX :NPO
-    )
-    ObjectPropertyAssertion(
-        Annotation(:reference/zoo "[ACG+99]")
-        Annotation(:reference/dblp "books/lib/Ausiello99")
-        Annotation(:reference/doi "10.1007/978-3-642-58412-1")
-        :isSubClassOf :NPOPB :NPO
-    )
+    ObjectPropertyAssertion(:isSubClassOf :APX :NPO)
+    ObjectPropertyAssertion(:isSubClassOf :NPOPB :NPO)
 )

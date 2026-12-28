@@ -4,6 +4,16 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/ACC~0>))
+ClassAssertion(:Class <https://ontoplex.org/ACC~0>)
+Declaration(NamedIndividual(<https://ontoplex.org/TC~0>))
+ClassAssertion(:Class <https://ontoplex.org/TC~0>)
+Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
+ClassAssertion(:Class <https://ontoplex.org/NC~1>)
+Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
+ClassAssertion(:Class <https://ontoplex.org/AC~0>)
+Declaration(NamedIndividual(:IntegerDivision))
+ClassAssertion(:Problem :IntegerDivision)
 ############################
 #   Property Declarations
 ############################
@@ -11,14 +21,14 @@ Ontology(
 #   Individual Declarations
 ############################
 # Classes
-ClassAssertion(:Class <https://ontoplex.org/TC^0>)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/TC^0> "TC^0: Constant-Depth Threshold Circuits")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/TC^0> "See TC for definition.\\n\\nTC^0 contains ACC^0, and is contained in NC^1.\\n\\nTC^0 circuits of depth 3 are strictly more powerful than TC^0 circuits of depth 2 [HMP+93].\\n\\nTC^0 circuits of depth 3 and quasipolynomial size can simulate all of ACC^0 [Yao90].\\n\\nThere is a function in AC^0 (explicitly given in [She08]), whose computation with TC^0  circuits of depth 2 requires an exponential number of gates. \\n\\n[NR97] give a candidate pseudorandom function family computable in TC^0, that is secure assuming a subexponential lower bound on the hardness of factoring.  (See also [NRR01] for an improvement of this construction, as well as [Kha93].)\\n\\nOne implication is that, assuming such a bound, there is no natural proof in the sense of [RR97] separating TC^0 from P/poly.  (It is important for this that a function family, and not just a candidate pseudorandom generator, is computable in TC^0.)  Another implication is that functions in TC^0 are likely to be difficult to learn.\\n\\nThe permanent of a 0-1 matrix cannot be computed in uniform TC^0 [All99].\\n\\nIn a breakthrough result [Hes01] (building on [BCH86] and [CDL01]), integer division was shown to be in U_D-uniform TC^0.  Indeed division is complete for this class under AC^0 reductions.")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/TC^0> "TC[power]0")
-ClassAssertion(:Class <https://ontoplex.org/ACC^0>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/ACC^0> "ACC[power]0")
-ClassAssertion(:Class <https://ontoplex.org/NC^1>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
+
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/TC~0> "TC^0: Constant-Depth Threshold Circuits")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/TC~0> "See TC for definition.\\n\\nTC^0 contains ACC^0, and is contained in NC^1.\\n\\nTC^0 circuits of depth 3 are strictly more powerful than TC^0 circuits of depth 2 [HMP+93].\\n\\nTC^0 circuits of depth 3 and quasipolynomial size can simulate all of ACC^0 [Yao90].\\n\\nThere is a function in AC^0 (explicitly given in [She08]), whose computation with TC^0 circuits of depth 2 requires an exponential number of gates.\\n\\n[NR97] give a candidate pseudorandom function family computable in TC^0, that is secure assuming a subexponential lower bound on the hardness of factoring. (See also [NRR01] for an improvement of this construction, as well as [Kha93].)\\n\\nOne implication is that, assuming such a bound, there is no natural proof in the sense of [RR97] separating TC^0 from P/poly. (It is important for this that a function family, and not just a candidate pseudorandom generator, is computable in TC^0.) Another implication is that functions in TC^0 are likely to be difficult to learn.\\n\\nThe permanent of a 0-1 matrix cannot be computed in uniform TC^0 [All99].\\n\\nIn a breakthrough result [Hes01] (building on [BCH86] and [CDL01]), integer division was shown to be in U_D-uniform TC^0. Indeed division is complete for this class under AC^0 reductions.")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/TC~0> "TC[power]0")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ACC~0> "ACC[power]0")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~1> "NC[power]1")
 Declaration(NamedIndividual(:TC0_2))
 ClassAssertion(:Class :TC0_2)
 AnnotationAssertion(rdfs:label :TC0_2 "TC[power]0_2")
@@ -31,11 +41,11 @@ Declaration(NamedIndividual(:TC0_3_qpoly))
 ClassAssertion(:Class :TC0_3_qpoly)
 AnnotationAssertion(rdfs:label :TC0_3_qpoly "TC[power]0_3_qpoly")
 AnnotationAssertion(rdfs:comment :TC0_3_qpoly "The class of problems solvable by TC[power]0 circuits of depth 3 and quasipolynomial size.")
-ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
-Declaration(NamedIndividual(:P_poly))
-ClassAssertion(:Class :P_poly)
-AnnotationAssertion(rdfs:label :P_poly "P/poly")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC[power]0")
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P/poly> "P/poly")
 Declaration(NamedIndividual(:uniform_TC0))
 ClassAssertion(:Class :uniform_TC0)
 AnnotationAssertion(rdfs:label :uniform_TC0 "uniform TC[power]0")
@@ -47,10 +57,7 @@ Declaration(NamedIndividual(:Permanent))
 ClassAssertion(:Problem :Permanent)
 AnnotationAssertion(rdfs:label :Permanent "Permanent")
 AnnotationAssertion(rdfs:comment :Permanent "The problem of computing the permanent of a 0-1 matrix.")
-Declaration(NamedIndividual(:Division))
-ClassAssertion(:Problem :Division)
-AnnotationAssertion(rdfs:label :Division "Division")
-AnnotationAssertion(rdfs:comment :Division "The problem of integer division.")
+
 Declaration(NamedIndividual(:NR97_PRF_Family))
 ClassAssertion(:Problem :NR97_PRF_Family)
 AnnotationAssertion(rdfs:label :NR97_PRF_Family "NR97_PRF_Family")
@@ -59,8 +66,8 @@ AnnotationAssertion(rdfs:comment :NR97_PRF_Family "A candidate pseudorandom func
 #   Axioms
 ############################
 # TC[power]0 contains ACC[power]0, and is contained in NC[power]1.
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/ACC^0> <https://ontoplex.org/TC^0>)
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/TC^0> <https://ontoplex.org/NC^1>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/ACC~0> <https://ontoplex.org/TC~0>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/TC~0> <https://ontoplex.org/NC~1>)
 # TC[power]0 circuits of depth 3 are strictly more powerful than TC[power]0 circuits of depth 2 [HMP+93].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[HMP+93]")
@@ -71,58 +78,34 @@ ObjectPropertyAssertion(
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Yao90]")
     Annotation(:reference/doi "10.1109/FSCS.1990.89583")
-    :isSubClassOf <https://ontoplex.org/ACC^0> :TC0_3_qpoly
+    :isSubClassOf <https://ontoplex.org/ACC~0> :TC0_3_qpoly
 )
 # There is a function in AC[power]0 ... whose computation with TC[power]0 circuits of depth 2 requires an exponential number of gates [She08].
 # This implies AC[power]0 is not a subclass of (poly-size) TC[power]0_2.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[She08]")
     Annotation(:reference/doi "10.1137/08071421x")
-    :isNotSubClassOf <https://ontoplex.org/AC^0> :TC0_2
+    :isNotSubClassOf <https://ontoplex.org/AC~0> :TC0_2
 )
 # [NR97] give a candidate pseudorandom function family computable in TC[power]0...
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[NR97]")
-    Annotation(:reference/doi "10.1145/972639.972643")
-    Annotation(:reference/zoo "[NRR01]")
-    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2001/TR01-064/")
-    Annotation(:reference/doi "10.1137/S0097539701389257")
-    Annotation(:reference/zoo "[Kha93]")
-    Annotation(:reference/doi "10.1145/167088.167197")
-    Annotation(:reference/zoo "[RR97]")
-    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-010/")
-    Annotation(:reference/doi "10.1145/195058.195134")
-    Annotation(:hypothesis "true")
-    Annotation(Annotation(:hypothesis "true") :comment "The construction is secure assuming a subexponential lower bound on the hardness of factoring.")
-    Annotation(:comment "The existence of this PRF family in TC[power]0 implies that, assuming a subexponential lower bound on the hardness of factoring, there is no 'natural proof' [RR97] separating TC[power]0 from P/poly. (It is important for this that a function family, and not just a candidate pseudorandom generator, is computable in TC[power]0.) Another implication is that functions in TC[power]0 are likely to be difficult to learn. An improved construction is given in [NRR01].")
-    :isMemberOf :NR97_PRF_Family <https://ontoplex.org/TC^0>
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NR97]") :isMemberOf :NR97_PRF_Family <https://ontoplex.org/TC~0>)
+AnnotationAssertion(Annotation(:reference/zoo "[NR97]") Annotation(:reference/zoo "[RR97]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-010/") Annotation(:reference/doi "10.1145/195058.195134") :comment :NR97_PRF_Family "The family is secure assuming a subexponential lower bound on the hardness of factoring. One implication is that, assuming such a bound, there is no natural proof in the sense of [RR97] separating TC[power]0 from P/poly. (It is important for this that a function family, and not just a candidate pseudorandom generator, is computable in TC[power]0.) Another implication is that functions in TC[power]0 are likely to be difficult to learn.")
+AnnotationAssertion(Annotation(:reference/zoo "[NRR01]") Annotation(:reference/zoo "[Kha93]") :comment :NR97_PRF_Family "See also [NRR01] for an improvement of this construction, as well as [Kha93].")
+
 # The permanent of a 0-1 matrix cannot be computed in uniform TC[power]0 [All99].
 NegativeObjectPropertyAssertion(
     Annotation(:reference/zoo "[All99]")
-    Annotation(:reference/doi "10.7551/mitpress/1836.003.0014")
+    Annotation(:reference/doi "10.4086/cjtcs.1999.007")
     :isMemberOf :Permanent :uniform_TC0
 )
 # integer division was shown to be in U_D-uniform TC[power]0 [Hes01] (building on [BCH86] and [CDL01]).
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Hes01]")
-    Annotation(:reference/dblp "conf/icalp/Hesse01")
-    Annotation(:reference/doi "10.1007/3-540-48224-5_9")
-    Annotation(:reference/zoo "[BCH86]")
-    Annotation(:reference/doi "10.1137/0215070")
-    Annotation(:reference/zoo "[CDL01]")
-    Annotation(:reference/doi "10.1051/ita:2001119")
-    :isMemberOf :Division :UD_uniform_TC0
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Hes01]") Annotation(:reference/dblp "conf/icalp/Hesse01") Annotation(:reference/doi "10.1007/3-540-48224-5_9") Annotation(:reference/zoo "[BCH86]") Annotation(:reference/doi "10.1137/0215070") Annotation(:reference/zoo "[CDL01]") Annotation(:reference/doi "10.1051/ita:2001119") :isMemberOf :IntegerDivision :UD_uniform_TC0)
 # Indeed division is complete for this class under AC[power]0 reductions.
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Hes01]")
-    Annotation(:reference/dblp "conf/icalp/Hesse01")
-    Annotation(:reference/doi "10.1007/3-540-48224-5_9")
-    Annotation(:comment "Completeness implies membership in the class.")
-    :isHardFor_wrtAC0Reductions :Division :UD_uniform_TC0
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Hes01]") Annotation(:reference/dblp "conf/icalp/Hesse01") Annotation(:reference/doi "10.1007/3-540-48224-5_9") Annotation(:comment "Completeness implies membership in the class.") :isHardFor_wrtAC0Reductions :IntegerDivision :UD_uniform_TC0)
 # Standard assumptions about uniformity
-ObjectPropertyAssertion(:isSubClassOf :uniform_TC0 <https://ontoplex.org/TC^0>)
+ObjectPropertyAssertion(:isSubClassOf :uniform_TC0 <https://ontoplex.org/TC~0>)
 ObjectPropertyAssertion(:isSubClassOf :UD_uniform_TC0 :uniform_TC0)
+ObjectPropertyAssertion(:isSubClassOf :TC0_3 <https://ontoplex.org/TC~0>)
+ObjectPropertyAssertion(:isSubClassOf :TC0_3 :TC0_3_qpoly)
+ObjectPropertyAssertion(:isQuasiPolyVersionOf :TC0_3_qpoly :TC0_3)
 )

@@ -12,28 +12,28 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:NEEXP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NEEXP "NEEXP: Nondeterministic EEXP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NEEXP "Nondeterministic double-exponential time (i.e. NTIME(2^2p(n)) for p a polynomial).\\n\\nEquals MIP_EXP (unrelativized).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NEEXP "Nondeterministic double-exponential time (i.e. NTIME(2^{2^{p(n)}}) for p a polynomial).\\n\\nEquals MIP_EXP (unrelativized).")
 Declaration(NamedIndividual(:MIP_EXP))
-Declaration(NamedIndividual(:DoubleExp))
+Declaration(NamedIndividual(:DoubleExpPoly))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :NEEXP)
 ClassAssertion(:Class :MIP_EXP)
-ClassAssertion(:Bound :DoubleExp)
+ClassAssertion(:Bound :DoubleExpPoly)
 ############################
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:label :NEEXP "NEEXP")
 AnnotationAssertion(rdfs:comment :NEEXP "Nondeterministic double-exponential time.")
-AnnotationAssertion(rdfs:label :DoubleExp "DoubleExp")
-AnnotationAssertion(rdfs:comment :DoubleExp "The class of functions of the form 2[power]{2[power]{p(n)}} for some polynomial p.")
+AnnotationAssertion(rdfs:label :DoubleExpPoly "DoubleExp")
+AnnotationAssertion(rdfs:comment :DoubleExpPoly "The class of functions of the form 2[power]{2[power]{p(n)}} for some polynomial p.")
 AnnotationAssertion(rdfs:label :MIP_EXP "MIP_EXP")
 ############################
 #   Object Property Assertions
 ############################
 # Definition: NEEXP is NTIME(2[power]2p(n)) for p a polynomial
-ObjectPropertyAssertion(:nTime :NEEXP :DoubleExp)
+ObjectPropertyAssertion(:nTime :NEEXP :DoubleExpPoly)
 # Equals MIP_EXP (unrelativized).
 ObjectPropertyAssertion(:isEqualTo :NEEXP :MIP_EXP)
 )

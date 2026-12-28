@@ -4,6 +4,8 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Mod_pL))
+ClassAssertion(:Class :Mod_pL)
 ############################
 #   New Object Properties
 ############################
@@ -34,9 +36,9 @@ ClassAssertion(:Class :SL)
 Declaration(NamedIndividual(:LogFew))
 ClassAssertion(:Class :LogFew)
 # Individual: :Mod_kL_power_Mod_kL
-Declaration(NamedIndividual(<https://ontoplex.org/Mod_kL^Mod_kL>))
-ClassAssertion(:Class.Relative <https://ontoplex.org/Mod_kL^Mod_kL>)
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/Mod_kL^Mod_kL> "Represents the class Mod_kL relativized to itself, i.e., with an oracle for a Mod_kL-complete problem.")
+Declaration(NamedIndividual(<https://ontoplex.org/Mod_kL~Mod_kL>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/Mod_kL~Mod_kL>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/Mod_kL~Mod_kL> "Represents the class Mod_kL relativized to itself, i.e., with an oracle for a Mod_kL-complete problem.")
 # Individual: :Mod_kL_complete
 Declaration(NamedIndividual(:Mod_kL_complete))
 ClassAssertion(:Oracle :Mod_kL_complete)
@@ -59,16 +61,14 @@ ObjectPropertyAssertion(
 )
 # "For any prime k, Mod_kL[power]ModkL = Mod_kL [HRV00]."
 # First, define the relativized class
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL_complete)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_kL~Mod_kL> :Mod_kL)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/Mod_kL~Mod_kL> :Mod_kL_complete)
 # Then, state the equality
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[HRV00]")
-    Annotation(:reference/doi "10.1016/s0020-0190(00)00091-0")
-    Annotation(rdfs:comment "This statement holds for any prime k. mod_k_l_power_mod_k_l(K) in the TPTP formula represents the class Mod_kL(K) with an oracle for a Mod_kL(K)-complete problem.")
-    
-    :isEqualTo <https://ontoplex.org/Mod_kL^Mod_kL> :Mod_kL
-)
+Declaration(NamedIndividual(<https://ontoplex.org/Mod_pL~Mod_pL>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/Mod_pL~Mod_pL>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_pL~Mod_pL> :Mod_pL)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/Mod_pL~Mod_pL> :Mod_pL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HRV00]") Annotation(:reference/doi "10.1016/s0020-0190(00)00091-0") Annotation(rdfs:comment "This holds for any prime p. :Mod_pL represents Mod_kL for a prime k.") :isEqualTo <https://ontoplex.org/Mod_pL~Mod_pL> :Mod_pL)
 # "For any k>1, contains LogFew [BDH+92]."
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[BDH+92]")
@@ -77,4 +77,8 @@ ObjectPropertyAssertion(
     
     :isSubClassOf :LogFew :Mod_kL
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Mod_kL~Mod_kL> "Mod_kL^Mod_kL")
+AnnotationAssertion(Annotation(:reference/zoo "[HRV00]") Annotation(:reference/doi "10.1016/s0020-0190(00)00091-0") fowl:tptp_annotation <https://ontoplex.org/Mod_kL~Mod_kL> "fof(mod_kl_self_low_for_prime_k, axiom, (![K, X]: ((prime(K) & 'hasBase'(X, mod_k_l(K)) & 'hasPowerClass'(X, mod_k_l(K))) => 'isEqualTo'(X, mod_k_l(K))))).")
+ObjectPropertyAssertion(:isMemberOf :Mod_kL_complete :Mod_kL)
+ObjectPropertyAssertion(:isHardFor_wrtLogSpaceReductions :Mod_kL_complete :Mod_kL)
 )

@@ -9,7 +9,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(:PZK))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PZK "PZK: Perfect Zero Knowledge")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PZK "Same as SZK, but now the two distributions must be identical, not merely statistically close.  (The \"two distributions\" are (1) the distribution over the verifier's view of his interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help.)\\n\\nContained in SZK and HVPZK.\\nThere are oracles separating PZK from SZK, coPZK, NIPZK, and coSBP. [BCHTV17], [DGPV20].\\n\\nSee also: CZK.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PZK "Same as SZK, but now the two distributions must be identical, not merely statistically close. (The \"two distributions\" are (1) the distribution over the verifier's view of his interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help.)\\n\\nContained in SZK and HVPZK.\\nThere are oracles separating PZK from SZK, coPZK, NIPZK, and coSBP. [BCHTV17], [DGPV20].\\n\\nSee also: CZK.")
 Declaration(NamedIndividual(:SZK))
 Declaration(NamedIndividual(:HVPZK))
 Declaration(NamedIndividual(:coPZK))
@@ -37,4 +37,44 @@ ObjectPropertyAssertion(:isPerfectVersionOf :PZK :SZK)
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:comment :PZK "Same as SZK, but now the two distributions must be identical, not merely statistically close. The 'two distributions' are (1) the distribution over the verifier's view of his interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help. See also: CZK.")
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to SZK[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_szk_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelSZK]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelSZK) & 'hasBase'(RelPZK, 'PZK') & 'hasPower'(RelPZK, O) & 'hasBase'(RelSZK, 'SZK') & 'hasPower'(RelSZK, O) & ('isNotSubClassOf'(RelPZK, RelSZK) | 'isNotSubClassOf'(RelSZK, RelPZK))))))."
+)
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to coPZK[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_copzk_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelCoPZK]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelCoPZK) & 'hasBase'(RelPZK, 'PZK') & 'hasPower'(RelPZK, O) & 'hasBase'(RelCoPZK, 'coPZK') & 'hasPower'(RelCoPZK, O) & ('isNotSubClassOf'(RelPZK, RelCoPZK) | 'isNotSubClassOf'(RelCoPZK, RelPZK))))))."
+)
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to NIPZK[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_nipzk_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelNIPZK]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelNIPZK) & 'hasBase'(RelPZK, 'PZK') & 'hasPower'(RelPZK, O) & 'hasBase'(RelNIPZK, 'NIPZK') & 'hasPower'(RelNIPZK, O) & ('isNotSubClassOf'(RelPZK, RelNIPZK) | 'isNotSubClassOf'(RelNIPZK, RelPZK))))))."
+)
+AnnotationAssertion(
+    Annotation(:reference "[BCHTV17], [DGPV20]")
+    Annotation(:reference/doi "10.1007/978-3-030-64375-1_24")
+    Annotation(:reference/arxiv "1609.02888")
+    Annotation(:reference/doi "10.1109/focs.2017.71")
+    Annotation(rdfs:comment "There is an oracle A such that PZK[power]A is not equal to coSBP[power]A.")
+    fowl:tptp_annotation
+    :PZK
+    "fof(pzk_cosbp_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelCoSBP]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelCoSBP) & 'hasBase'(RelPZK, 'PZK') & 'hasPower'(RelPZK, O) & 'hasBase'(RelCoSBP, 'coSBP') & 'hasPower'(RelCoSBP, O) & ('isNotSubClassOf'(RelPZK, RelCoSBP) | 'isNotSubClassOf'(RelCoSBP, RelPZK))))))."
+)
 )

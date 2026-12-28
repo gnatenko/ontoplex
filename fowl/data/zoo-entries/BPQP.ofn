@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:BPQP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPQP "BPQP: Bounded-Error Probabilistic QP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPQP "Equals BPTIME(2^O((log n)^k)); that is, the class of problems solvable in quasipolynomial-time on a bounded-error machine.\\n\\nDefined in [CNS99], where the following was also shown:\\n\\nIf either (1) #P does not have a subexponential-time bounded-error algorithm, or (2) EXP does not have subexponential-size circuits, then the BPQP hierarchy is strict -- that is, for all a < b at least 1, BPTIME(2^(log n)^a) is strictly contained in BPTIME(2^(log n)^b).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPQP "Equals BPTIME(2^{O((log n)^k)}); that is, the class of problems solvable in quasipolynomial-time on a bounded-error machine.\\n\\nDefined in [CNS99], where the following was also shown:\\n\\nIf either (1) #P does not have a subexponential-time bounded-error algorithm, or (2) EXP does not have subexponential-size circuits, then the BPQP hierarchy is strict -- that is, for all a < b at least 1, BPTIME(2^{(log n)^a}) is strictly contained in BPTIME(2^{(log n)^b}).")
 ClassAssertion(:Class :BPQP)
 AnnotationAssertion(rdfs:comment :BPQP "Bounded-Error Probabilistic Quasipolynomial-Time. Equals BPTIME(2[power]O((log n)[power]k)); that is, the class of problems solvable in quasipolynomial-time on a bounded-error machine.")
 Declaration(NamedIndividual(:QuasiPoly))
@@ -19,7 +19,7 @@ ObjectPropertyAssertion(
 )
 Declaration(NamedIndividual(:_bpqp_h))
 # The fact that the BPQP hierarchy is strict is a conditional result from [CNS99].
-# The conclusion (strictness) is stated here, annotated as hypothetical,
+# The conclusion (strictness) is not asserted on its own: the theorem is the implication from condition (1) or condition (2),
 # with the conditions explained in the comment.
 # The strictness property itself is expressed using a TPTP formula.
 ClassAssertion(
@@ -31,19 +31,25 @@ ClassAssertion(
     :Hierarchy :_bpqp_h
 )
 # Hypothesis condition (1): #P does not have a subexponential-time bounded-error algorithm.
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[CNS99]")
-    Annotation(:reference/doi "10.1145/301250.301444")
-    :isNotSubClassOf <https://ontoplex.org/#P> :BPSUBEXP
-)
+Declaration(NamedIndividual(:_claim_BPQP_3))
+ClassAssertion(:Claim :_claim_BPQP_3)
+AnnotationAssertion(:claimStatus :_claim_BPQP_3 "open")
+AnnotationAssertion(:claimRelation :_claim_BPQP_3 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_BPQP_3 <https://ontoplex.org/#P>)
+ObjectPropertyAssertion(:claimObject :_claim_BPQP_3 :BPSUBEXP)
+AnnotationAssertion(:reference/zoo :_claim_BPQP_3 "[CNS99]")
+AnnotationAssertion(:reference/doi :_claim_BPQP_3 "10.1145/301250.301444")
+
 # Hypothesis condition (2): EXP does not have subexponential-size circuits.
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[CNS99]")
-    Annotation(:reference/doi "10.1145/301250.301444")
-    :isNotSubClassOf :EXP :EXP_subexp_advice
-)
+Declaration(NamedIndividual(:_claim_BPQP_4))
+ClassAssertion(:Claim :_claim_BPQP_4)
+AnnotationAssertion(:claimStatus :_claim_BPQP_4 "open")
+AnnotationAssertion(:claimRelation :_claim_BPQP_4 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_BPQP_4 :EXP)
+ObjectPropertyAssertion(:claimObject :_claim_BPQP_4 :EXP_subexp_advice)
+AnnotationAssertion(:reference/zoo :_claim_BPQP_4 "[CNS99]")
+AnnotationAssertion(:reference/doi :_claim_BPQP_4 "10.1145/301250.301444")
+
 # BPQP is the union of the classes in the BPQP hierarchy.
 ObjectPropertyAssertion(:isUnionOf :BPQP :_bpqp_h)
 ############################
@@ -62,9 +68,9 @@ ClassAssertion(:Class :P)
 # Class EXP/subexp (subexponential-size circuits) for hypothesis condition (2)
 Declaration(NamedIndividual(:EXP_subexp_advice))
 ClassAssertion(:Class :EXP_subexp_advice)
-AnnotationAssertion(rdfs:comment :EXP_subexp_advice "The class of problems solvable with subexponential-size circuits, i.e., EXP with subexponential-size advice (condition (2) of the [CNS99] hypothesis).")
+AnnotationAssertion(rdfs:comment :EXP_subexp_advice "The class of problems solvable with subexponential-size circuits, i.e., P with subexponential-size advice (condition (2) of the [CNS99] hypothesis).")
 # Custom property to model subexponential advice, analogous to existing :extendsByAdvice_* properties.
-ObjectPropertyAssertion(:extendsByAdvice_subexponential :EXP_subexp_advice :EXP)
+ObjectPropertyAssertion(:extendsByAdvice_subexponential :EXP_subexp_advice :P)
 # Class BPSUBEXP = BPTIME(2[power](n[power]epsilon))
 Declaration(NamedIndividual(:BPSUBEXP))
 ClassAssertion(:Class :BPSUBEXP)
@@ -74,4 +80,10 @@ Declaration(NamedIndividual(:SubExp))
 ClassAssertion(:Bound :SubExp)
 AnnotationAssertion(rdfs:comment :SubExp "The class of functions 2[power](n[power]epsilon) for some epsilon < 1.")
 ObjectPropertyAssertion(:bpTime :BPSUBEXP :SubExp)
+AnnotationAssertion(fowl:tptp_annotation :_bpqp_h "%% Signature for a function mapping a real number A to the complexity class BPTIME(2[power]((log n)[power]A)).
+fof(bp_qpoly_class_type, type, bp_qpoly_class: $real > $i).")
+AnnotationAssertion(Annotation(:reference/zoo "[CNS99]") Annotation(:reference/doi "10.1145/301250.301444") fowl:tptp_annotation :_bpqp_h "%% If #P has no subexponential-time bounded-error algorithm, or EXP has no subexponential-size circuits, then the BPQP hierarchy is strict: for all 1 <= a < b, BPTIME(2[power]((log n)[power]a)) is a strict subclass of BPTIME(2[power]((log n)[power]b)).
+fof(bpqp_hierarchy_is_strict_if, axiom, (('isNotSubClassOf'('#P', 'BPSUBEXP') | 'isNotSubClassOf'('EXP', 'EXP_subexp_advice')) => (![A:$real, B:$real]: (($greatereq(A, 1.0) & $greater(B, A)) => 'isStrictSubClassOf'(bp_qpoly_class(A), bp_qpoly_class(B)))))).")
+AnnotationAssertion(fowl:tptp_annotation :_bpqp_h "%% The classes BPTIME(2[power]((log n)[power]a)) with a >= 1 are the classes of the BPQP hierarchy.
+fof(bpqp_hierarchy_members, axiom, (![A:$real]: ($greatereq(A, 1.0) => 'isFromHierarchy'(bp_qpoly_class(A), '_bpqp_h')))).")
 )

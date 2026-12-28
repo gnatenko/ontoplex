@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:FO))
+ClassAssertion(:Class :FO)
+Declaration(NamedIndividual(:SO))
+ClassAssertion(:Class :SO)
 ############################
 # Individuals
 ############################
@@ -10,15 +14,14 @@ Ontology(
 # The indices i, j, o are used as placeholders in the names to represent parameters from the definitions.
 Declaration(NamedIndividual(:HO_o))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :HO_o "HO: High-Order logic")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :HO_o "High order logic is an extension of Second order, First order where we add quantification over higher order variables.\\n\\nWe define a relation of order o and arity k to be a subset of k-tuple of relation of order o-1 and arity k. When o=1 it is by extension a first order variable. \"The quantification of formula in HO is over a given order (which is a straightforward extension of SO where we add quantification over constants (first-order variables) and relations (second-order variables)). The atomic predicates now can be general application of relations of order o and arity k to k relations of order o-1 and arity a and test of equality between two relations of the same order and arity.\\n\\nHO^o is the set of formulae with quantification up to order O. \\Sigma^i_j(resp. \\Pi_j^i) is defined as the set of formula in HO^{i+1} beginning by an existential (resp universal) quantifier followed by at most j-1 alternation of quantifiers.\\n\\nThis class was defined in [HT06], and it was proved that \\Sigma^i_j=\\exp_2^{i-1}(n^O(1))^{\\Sigma^P_{j-1}} where \\Sigma^P_{j-1} is the jth level of the polynomial hierarchy.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :HO_o "High order logic is an extension of Second order, First order where we add quantification over higher order variables.\\n\\nWe define a relation of order o and arity k to be a subset of k-tuple of relation of order o-1 and arity k. When o=1 it is by extension a first order variable. \"The quantification of formula in HO is over a given order (which is a straightforward extension of SO where we add quantification over constants (first-order variables) and relations (second-order variables)). The atomic predicates now can be general application of relations of order o and arity k to k relations of order o-1 and arity a and test of equality between two relations of the same order and arity.\\n\\nHO^o is the set of formulae with quantification up to order O. Σ^i_j(resp. Π_j^i) is defined as the set of formula in HO^{i+1} beginning by an existential (resp universal) quantifier followed by at most j-1 alternation of quantifiers.\\n\\nThis class was defined in [HT06], and it was proved that Σ^i_j=exp_2^{i-1}(n^O(1))^{Σ^P_{j-1}} where Σ^P_{j-1} is the jth level of the polynomial hierarchy.")
 Declaration(NamedIndividual(:HO_i_plus_1))
-Declaration(NamedIndividual(<https://ontoplex.org/Sigma_j^i>))
-Declaration(NamedIndividual(<https://ontoplex.org/Pi_j^i>))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_j~i>))
+Declaration(NamedIndividual(<https://ontoplex.org/Pi_j~i>))
 Declaration(NamedIndividual(:_ho_hierarchy_i))
-Declaration(NamedIndividual(:DTIME_TowerExp_i_rel_SigmaP_j_minus_1))
-Declaration(NamedIndividual(:DTIME_TowerExp_i))
+
 Declaration(NamedIndividual(:TowerExp_i_minus_1_Poly))
-Declaration(NamedIndividual(<https://ontoplex.org/Sigma^p_j_minus_1>))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma~p_j_minus_1>))
 Declaration(NamedIndividual(:QSAT_j_minus_1))
 ############################
 # Class Assertions
@@ -30,29 +33,31 @@ AnnotationAssertion(:comment :HO_o "Represents the class HO[power]o from high-or
 ClassAssertion(:Class :HO_i_plus_1)
 AnnotationAssertion(:comment :HO_i_plus_1 "Represents the class HO[power]{i+1} from high-order logic, the set of formulae with quantification up to order i+1.")
 # Sigma_j[power]i and Pi_j[power]i are levels of a hierarchy within HO[power]{i+1}.
-ClassAssertion(:Class <https://ontoplex.org/Sigma_j^i>)
-AnnotationAssertion(:comment <https://ontoplex.org/Sigma_j^i> "Represents the class Sigma[power]i_j, defined as the set of formulae in HO[power]{i+1} beginning with an existential quantifier, followed by at most j-1 quantifier alternations.")
-AnnotationAssertion(:reference/zoo <https://ontoplex.org/Sigma_j^i> "[HT06]")
-AnnotationAssertion(:reference/doi <https://ontoplex.org/Sigma_j^i> "10.1016/j.tcs.2006.01.009")
-ClassAssertion(:Class <https://ontoplex.org/Pi_j^i>)
-AnnotationAssertion(:comment <https://ontoplex.org/Pi_j^i> "Represents the class Pi[power]i_j, defined as the set of formulae in HO[power]{i+1} beginning with a universal quantifier, followed by at most j-1 quantifier alternations.")
-AnnotationAssertion(:reference/zoo <https://ontoplex.org/Pi_j^i> "[HT06]")
-AnnotationAssertion(:reference/doi <https://ontoplex.org/Pi_j^i> "10.1016/j.tcs.2006.01.009")
+ClassAssertion(:Class <https://ontoplex.org/Sigma_j~i>)
+AnnotationAssertion(:comment <https://ontoplex.org/Sigma_j~i> "Represents the class Sigma[power]i_j, defined as the set of formulae in HO[power]{i+1} beginning with an existential quantifier, followed by at most j-1 quantifier alternations.")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/Sigma_j~i> "[HT06]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/Sigma_j~i> "10.1016/j.tcs.2006.01.009")
+ClassAssertion(:Class <https://ontoplex.org/Pi_j~i>)
+AnnotationAssertion(:comment <https://ontoplex.org/Pi_j~i> "Represents the class Pi[power]i_j, defined as the set of formulae in HO[power]{i+1} beginning with a universal quantifier, followed by at most j-1 quantifier alternations.")
+AnnotationAssertion(:reference/zoo <https://ontoplex.org/Pi_j~i> "[HT06]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/Pi_j~i> "10.1016/j.tcs.2006.01.009")
 # The hierarchy itself is represented by an abstract entity.
 ClassAssertion(:Hierarchy :_ho_hierarchy_i)
 AnnotationAssertion(:comment :_ho_hierarchy_i "An abstract object representing the high-order hierarchy for a fixed order i, containing classes Sigma[power]i_j and Pi[power]i_j for varying j.")
 # The class on the right-hand side of the main equality is a relativized class.
-ClassAssertion(:Class.Relative :DTIME_TowerExp_i_rel_SigmaP_j_minus_1)
-AnnotationAssertion(:comment :DTIME_TowerExp_i_rel_SigmaP_j_minus_1 "Represents the class DTIME(exp_2[power]{i-1}(n[power]O(1))) relativized with an oracle for Sigma[power]p_{j-1}.")
-# Its base class is a deterministic time-bounded class.
-ClassAssertion(:Class :DTIME_TowerExp_i)
-AnnotationAssertion(:comment :DTIME_TowerExp_i "Represents the base class DTIME(exp_2[power]{i-1}(n[power]O(1))).")
+Declaration(NamedIndividual(:NTIME_TowerExp_i_rel_SigmaP_j_minus_1))
+ClassAssertion(:Class.Relative :NTIME_TowerExp_i_rel_SigmaP_j_minus_1)
+AnnotationAssertion(:comment :NTIME_TowerExp_i_rel_SigmaP_j_minus_1 "Represents the class NTIME(exp_2[power]{i-1}(n[power]O(1))) relativized with an oracle for Sigma[power]p_{j-1}.")
+# Its base class is a nondeterministic time-bounded class (the Zoo text omits the N; for i=j=1 the result is Fagin's theorem).
+Declaration(NamedIndividual(:NTIME_TowerExp_i))
+ClassAssertion(:Class :NTIME_TowerExp_i)
+AnnotationAssertion(:comment :NTIME_TowerExp_i "Represents the base class NTIME(exp_2[power]{i-1}(n[power]O(1))).")
 # The time bound for the base class.
 ClassAssertion(:Bound :TowerExp_i_minus_1_Poly)
 AnnotationAssertion(:comment :TowerExp_i_minus_1_Poly "Represents the class of functions exp_2[power]{i-1}(p(n)) for a polynomial p, which corresponds to the expression exp_2[power]{i-1}(n[power]O(1)). The parameter 'i' is from the definition of Sigma[power]i_j.")
 # The (j-1)-th level of the Polynomial Hierarchy, used in the oracle definition.
-ClassAssertion(:Class <https://ontoplex.org/Sigma^p_j_minus_1>)
-AnnotationAssertion(:comment <https://ontoplex.org/Sigma^p_j_minus_1> "Represents the class Sigma[power]p_{j-1}, the (j-1)-th level of the polynomial hierarchy.")
+ClassAssertion(:Class <https://ontoplex.org/Sigma~p_j_minus_1>)
+AnnotationAssertion(:comment <https://ontoplex.org/Sigma~p_j_minus_1> "Represents the class Sigma[power]p_{j-1}, the (j-1)-th level of the polynomial hierarchy.")
 # A complete problem for Sigma[power]p_{j-1}, used as the oracle.
 ClassAssertion(:Oracle :QSAT_j_minus_1)
 AnnotationAssertion(:comment :QSAT_j_minus_1 "Represents a canonical complete problem for the class Sigma[power]p_{j-1}, used as an oracle. The parameter 'j' is from the definition of Sigma[power]i_j.")
@@ -60,30 +65,31 @@ AnnotationAssertion(:comment :QSAT_j_minus_1 "Represents a canonical complete pr
 # Object Property Assertions
 ############################
 # Sigma[power]i_j and Pi[power]i_j are subclasses of HO[power]{i+1}.
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/Sigma_j^i> :HO_i_plus_1)
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/Pi_j^i> :HO_i_plus_1)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/Sigma_j~i> :HO_i_plus_1)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/Pi_j~i> :HO_i_plus_1)
 # Pi[power]i_j is the class of complements for Sigma[power]i_j.
-ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/Pi_j^i> <https://ontoplex.org/Sigma_j^i>)
+ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/Pi_j~i> <https://ontoplex.org/Sigma_j~i>)
 # Sigma[power]i_j and Pi[power]i_j belong to the high-order hierarchy for a fixed i.
-ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_j^i> :_ho_hierarchy_i)
-ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Pi_j^i> :_ho_hierarchy_i)
-# Definition of the relativized class DTIME_TowerExp_i_rel_SigmaP_j_minus_1.
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_j~i> :_ho_hierarchy_i)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Pi_j~i> :_ho_hierarchy_i)
+# Definition of the relativized class NTIME_TowerExp_i_rel_SigmaP_j_minus_1.
 # It has a base class...
-ObjectPropertyAssertion(:hasBase :DTIME_TowerExp_i_rel_SigmaP_j_minus_1 :DTIME_TowerExp_i)
+ObjectPropertyAssertion(:hasBase :NTIME_TowerExp_i_rel_SigmaP_j_minus_1 :NTIME_TowerExp_i)
 # ...and an oracle power.
-ObjectPropertyAssertion(:hasPower :DTIME_TowerExp_i_rel_SigmaP_j_minus_1 :QSAT_j_minus_1)
-# Definition of the base class DTIME_TowerExp_i.
-ObjectPropertyAssertion(:dTime :DTIME_TowerExp_i :TowerExp_i_minus_1_Poly)
+ObjectPropertyAssertion(:hasPower :NTIME_TowerExp_i_rel_SigmaP_j_minus_1 :QSAT_j_minus_1)
+# Definition of the base class NTIME_TowerExp_i.
+ObjectPropertyAssertion(:nTime :NTIME_TowerExp_i :TowerExp_i_minus_1_Poly)
 # Asserting that QSAT_{j-1} is a complete problem for Sigma[power]p_{j-1}.
 # Completeness = hard + member. Reductions are typically polynomial-time.
 # These completeness facts are standard textbook knowledge, not stated in this entry's text.
-ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not stated in the text: QSAT_{j-1} is hard for Sigma^p_{j-1}.") :isHardFor_wrtPolyTimeReductions :QSAT_j_minus_1 <https://ontoplex.org/Sigma^p_j_minus_1>)
-ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not stated in the text: QSAT_{j-1} is in Sigma^p_{j-1}.") :isMemberOf :QSAT_j_minus_1 <https://ontoplex.org/Sigma^p_j_minus_1>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not stated in the text: QSAT_{j-1} is hard for Sigma^p_{j-1}.") :isHardFor_wrtPolyTimeReductions :QSAT_j_minus_1 <https://ontoplex.org/Sigma~p_j_minus_1>)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background scaffolding, not stated in the text: QSAT_{j-1} is in Sigma^p_{j-1}.") :isMemberOf :QSAT_j_minus_1 <https://ontoplex.org/Sigma~p_j_minus_1>)
 # The main result from the text: the equality between Sigma[power]i_j and the relativized class.
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[HT06]")
-    Annotation(:reference/doi "10.1016/j.tcs.2006.01.009")
-    Annotation(:comment "This axiom formalizes the equality Sigma[power]i_j = exp_2[power]{i-1}(n[power]O(1))[power](Sigma[power]P_{j-1}). It is a definitional schema for any integers i>=1, j>=1. The individuals with names containing 'i' and 'j' represent the corresponding entities for any such choice of parameters.")
-    :isEqualTo <https://ontoplex.org/Sigma_j^i> :DTIME_TowerExp_i_rel_SigmaP_j_minus_1
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HT06]") Annotation(:reference/doi "10.1016/j.tcs.2006.01.009") Annotation(:comment "This axiom formalizes the equality Sigma[power]i_j = NTIME(exp_2[power]{i-1}(n[power]O(1)))[power](Sigma[power]P_{j-1}). It is a definitional schema for any integers i>=1, j>=1. The individuals with names containing 'i' and 'j' represent the corresponding entities for any such choice of parameters.") :isEqualTo <https://ontoplex.org/Sigma_j~i> :NTIME_TowerExp_i_rel_SigmaP_j_minus_1)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_j~i> "Sigma_j^i")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Pi_j~i> "Pi_j^i")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma~p_j_minus_1> "Sigma^p_j_minus_1")
+# High-order logic extends first-order logic (o>=1) and second-order logic (order i+1>=2).
+ObjectPropertyAssertion(:isSubClassOf :FO :HO_o)
+ObjectPropertyAssertion(:isSubClassOf :SO :HO_i_plus_1)
 )

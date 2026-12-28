@@ -8,12 +8,12 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:BQP))
 Declaration(NamedIndividual(:EQP))
-Declaration(NamedIndividual(:FACTORING))
+Declaration(NamedIndividual(:Factoring))
 Declaration(NamedIndividual(:FBQP))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:RBQP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RBQP "RBQP: Strict Quantum RP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :RBQP "The class of problems in NP whose witnesses are in FBQP.  For example, the set of square-free numbers is in coRBQP using only the fact that factoring is in FBQP.  (Even without a proof that the factors are prime, the factorization proves that there is a square divisor.)\\n\\nContains RP and ZBQP, and is contained in BQP and RQP.  Defined here to clarify EQP; see also ZBQP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RBQP "The class of problems in NP whose witnesses are in FBQP. For example, the set of square-free numbers is in coRBQP using only the fact that factoring is in FBQP. (Even without a proof that the factors are prime, the factorization proves that there is a square divisor.)\\n\\nContains RP and ZBQP, and is contained in BQP and RQP. Defined here to clarify EQP; see also ZBQP.")
 Declaration(NamedIndividual(:RQP))
 Declaration(NamedIndividual(:RP))
 Declaration(NamedIndividual(:SQUARE-FREE-NUMBERS))
@@ -31,7 +31,7 @@ ClassAssertion(:Class :RQP)
 ClassAssertion(:Class :RP)
 ClassAssertion(:Class :ZBQP)
 ClassAssertion(:Class :coRBQP)
-ClassAssertion(:Problem :FACTORING)
+ClassAssertion(:Problem :Factoring)
 ClassAssertion(:Problem :SQUARE-FREE-NUMBERS)
 ############################
 #   Annotations
@@ -54,6 +54,6 @@ ObjectPropertyAssertion(:isClassOfComplementsFor :coRBQP :RBQP)
 # FBQP is the function version of BQP
 ObjectPropertyAssertion(:isFunctionVersionOf :FBQP :BQP)
 # Example problem memberships
-ObjectPropertyAssertion(:isMemberOf :FACTORING :FBQP)
+ObjectPropertyAssertion(:isMemberOf :Factoring :FBQP)
 ObjectPropertyAssertion(Annotation(:comment "The set of square-free numbers is in coRBQP using only the fact that factoring is in FBQP. (Even without a proof that the factors are prime, the factorization proves that there is a square divisor.)") :isMemberOf :SQUARE-FREE-NUMBERS :coRBQP)
 )

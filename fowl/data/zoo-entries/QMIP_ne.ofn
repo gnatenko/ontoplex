@@ -5,7 +5,7 @@ Prefix(rdfs:= <http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:QMIP_ne))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QMIP_ne "QMIP_ne: Quantum Multi-Prover Interactive Proofs With No Prior Entanglement")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMIP_ne "Same as QMIP, except that now the provers have no prior entanglement.\\n\\nDefined in [KM02], where it was also shown that QMIP_ne = NEXP.  Thus, QMIP_ne contains QMIP_le.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMIP_ne "Same as QMIP, except that now the provers have no prior entanglement.\\n\\nDefined in [KM02], where it was also shown that QMIP_ne = NEXP. Thus, QMIP_ne contains QMIP_le.")
 Declaration(NamedIndividual(:QMIP))
 Declaration(NamedIndividual(:QMIP_le))
 Declaration(NamedIndividual(:NEXP))

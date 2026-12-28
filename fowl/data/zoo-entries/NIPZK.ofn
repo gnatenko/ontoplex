@@ -8,7 +8,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:NIPZK))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NIPZK "NIPZK: Non-Interactive PZK")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NIPZK "Defined in [M08] based on [DDPY98],[BFM88].\\n\\nContained in PZK and coSBP.\\nThere are oracles separating NIPZK from PZK, coNIPZK, and SBP [BCHTV17], [DGPV20].\\n\\n[M08] showed a complete promise-problem for NIPZK, called Uniform (UN). Instances \\nin UN are circuits with n+1 output bits. The first n bits represent the uniform distribution, and the last bit is 1 with probability at least 2/3. For instances not in UN, when the last bit is 1, at most 1/3 of the strings of length n can appear as the output of the circuit. The problem is to decide which is the case. [DGPV20] showed Uniform is in coSBP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NIPZK "Defined in [M08] based on [DDPY98],[BFM88].\\n\\nContained in PZK and coSBP.\\nThere are oracles separating NIPZK from PZK, coNIPZK, and SBP [BCHTV17], [DGPV20].\\n\\n[M08] showed a complete promise-problem for NIPZK, called Uniform (UN). Instances\\nin UN are circuits with n+1 output bits. The first n bits represent the uniform distribution, and the last bit is 1 with probability at least 2/3. For instances not in UN, when the last bit is 1, at most 1/3 of the strings of length n can appear as the output of the circuit. The problem is to decide which is the case. [DGPV20] showed Uniform is in coSBP.")
 Declaration(NamedIndividual(:PZK))
 Declaration(NamedIndividual(:coSBP))
 Declaration(NamedIndividual(:SBP))
@@ -23,7 +23,7 @@ AnnotationAssertion(:reference/zoo :NIPZK "[M08]")
 AnnotationAssertion(:reference/doi :NIPZK "10.1007/s00145-013-9165-6")
 AnnotationAssertion(:reference/zoo :NIPZK "[DDPY98]")
 AnnotationAssertion(:reference/zoo :NIPZK "[BFM88]")
-AnnotationAssertion(:reference/doi :NIPZK "10.70675/5e2b1e25za187z4b1czaaa7ze15516c36fa7")
+AnnotationAssertion(:reference/doi :NIPZK "10.1145/62212.62222")
 ClassAssertion(:Class :PZK)
 ClassAssertion(:Class :coSBP)
 ClassAssertion(:Class :SBP)
@@ -45,4 +45,5 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[M08]") Annotation(:reference
 # Uniform is in coSBP
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DGPV20]") Annotation(:reference/doi "10.1007/978-3-030-64375-1_24") :isMemberOf :Uniform :coSBP)
 # Oracle separation results
+AnnotationAssertion( Annotation( :reference/zoo "[BCHTV17]" ) Annotation(:reference/arxiv "1609.02888") Annotation(:reference/doi "10.1109/focs.2017.71") Annotation(:reference/zoo "[DGPV20]") Annotation(:reference/doi "10.1007/978-3-030-64375-1_24") fowl:tptp_annotation :NIPZK "fof(nipzk_oracle_separations, axiom, ((?[O1]: ('Oracle'(O1) & 'isNotSubClassOf'(relativize('PZK', O1), relativize('NIPZK', O1)))) & (?[O2]: ('Oracle'(O2) & 'isNotSubClassOf'(relativize('NIPZK', O2), relativize('coNIPZK', O2)) & 'isNotSubClassOf'(relativize('coNIPZK', O2), relativize('NIPZK', O2)))) & (?[O3]: ('Oracle'(O3) & 'isNotSubClassOf'(relativize('NIPZK', O3), relativize('SBP', O3))))))." )
 )

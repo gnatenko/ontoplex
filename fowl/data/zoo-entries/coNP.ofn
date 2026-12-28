@@ -11,24 +11,24 @@ Ontology(
 Declaration(NamedIndividual(:np_eq_conp_implies_unsat_in_np))
 Declaration(NamedIndividual(:p_eq_np_implies_np_eq_conp))
 Declaration(NamedIndividual(:np_eq_conp_implies_p_eq_np))
-Declaration(NamedIndividual(:conp_in_ip_polylog_implies_ph_collapse))
+
 # Individuals
 Declaration(NamedIndividual(:coNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNP "coNP: Complement of NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNP "If NP = coNP, then any inconsistent Boolean formula of size n has a proof of inconsistency of size polynomial in n.\\n\\nIf NP does not equal coNP, then P does not equal NP.  But the other direction is not known.\\n\\nSee also: NP ∩ coNP.\\n\\nEvery problem in coNP has an IP (interactive proof) system, where moreover the prover can be restricted to BPP^#P. If every problem in coNP has an interactive protocol whose rounds are bounded by a polylogarithmic function, then SS04.\\n\\nCo-NP is equal to SO-A, the second-order queries where the second-order quantifiers are only universals.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNP "If NP = coNP, then any inconsistent Boolean formula of size n has a proof of inconsistency of size polynomial in n.\\n\\nIf NP does not equal coNP, then P does not equal NP. But the other direction is not known.\\n\\nSee also: NP ∩ coNP.\\n\\nEvery problem in coNP has an IP (interactive proof) system, where moreover the prover can be restricted to BPP^#P. If every problem in coNP has an interactive protocol whose rounds are bounded by a polylogarithmic function, then EH collapses to the third level [SS04].\\n\\nCo-NP is equal to SO-A, the second-order queries where the second-order quantifiers are only universals.")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:UNSAT))
 Declaration(NamedIndividual(:NP_intersect_coNP))
 Declaration(NamedIndividual(:IP))
 Declaration(NamedIndividual(:BPP))
-Declaration(NamedIndividual(<https://ontoplex.org/#P_problem>))
-Declaration(NamedIndividual(<https://ontoplex.org/BPP^#P>))
+
+Declaration(NamedIndividual(<https://ontoplex.org/BPP~#P>))
 Declaration(NamedIndividual(:IP_polylog))
 Declaration(NamedIndividual(:PH))
-Declaration(NamedIndividual(:Sigma_2_p))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
 Declaration(NamedIndividual(:_ph))
-Declaration(NamedIndividual(:_l_2))
+Declaration(NamedIndividual(:_ph_level_2))
 Declaration(NamedIndividual(:SO_A))
 ############################
 #   Class Assertions
@@ -41,15 +41,14 @@ ClassAssertion(:Problem :UNSAT)
 ClassAssertion(:Class :NP_intersect_coNP)
 ClassAssertion(:Class :IP)
 ClassAssertion(:Class :BPP)
-ClassAssertion(:Oracle <https://ontoplex.org/#P_problem>)
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/#P_problem> "A decision problem oracle capturing the computational power of the function class #P.")
-ClassAssertion(:Class.Relative <https://ontoplex.org/BPP^#P>)
+
+ClassAssertion(:Class.Relative <https://ontoplex.org/BPP~#P>)
 ClassAssertion(:Class :IP_polylog)
 AnnotationAssertion(rdfs:comment :IP_polylog "The class of problems having an interactive protocol whose number of rounds is bounded by a polylogarithmic function.")
 ClassAssertion(:Class :PH)
-ClassAssertion(:Class :Sigma_2_p)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
 ClassAssertion(:Hierarchy :_ph)
-ClassAssertion(:LevelOfHierarchy :_l_2)
+ClassAssertion(:LevelOfHierarchy :_ph_level_2)
 ClassAssertion(:Class :SO_A)
 AnnotationAssertion(rdfs:comment :SO_A "The class of second-order queries where the second-order quantifiers are only universals (SO-A).")
 ############################
@@ -69,16 +68,31 @@ AnnotationAssertion(rdfs:seeAlso :coNP :NP_intersect_coNP)
 # This implies coNP is a subclass of IP. The prover power is added as a comment.
 ObjectPropertyAssertion(Annotation(rdfs:comment "The interactive proof system for any coNP problem can have a prover with computational power restricted to BPP[power]#P.") :isSubClassOf :coNP :IP)
 # Formalisation of BPP[power]#P
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP^#P> :BPP)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BPP^#P> <https://ontoplex.org/#P_problem>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP~#P> :BPP)
+Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+ClassAssertion(:Class <https://ontoplex.org/#P>)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/BPP~#P> <https://ontoplex.org/#P>)
 # "If every problem in coNP has an interactive protocol whose rounds are bounded by a polylogarithmic function, then SS04."
-# This is formalised as (coNP subset IP[polylog]) => (PH = Sigma_2[power]p), with reference [SS04].
+# This is formalised as (coNP subset IP[polylog]) => (EH = S_2-EXP.P[power]NP), the theorem of [SS04].
 # The implication is a theorem, so we use the TPTP role 'axiom'.
 # Hierarchy definitions for PH and Sigma_2[power]p
 ObjectPropertyAssertion(:isUnionOf :PH :_ph)
-ObjectPropertyAssertion(:isLevelOf :_l_2 :_ph)
-ObjectPropertyAssertion(:isOnLevel :Sigma_2_p :_l_2)
-ObjectPropertyAssertion(:isFromHierarchy :Sigma_2_p :_ph)
+ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_2~p> :_ph_level_2)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_2~p> :_ph)
 # "Co-NP is equal to SO-A, the second-order queries where the second-order quantifiers are only universals."
 ObjectPropertyAssertion(:isEqualTo :coNP :SO_A)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP~#P> "BPP^#P")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+
+AnnotationAssertion(fowl:tptp_annotation :np_eq_conp_implies_unsat_in_np "fof(np_eq_conp_implies_unsat_in_np, axiom, ('isEqualTo'('NP', 'coNP') => 'isMemberOf'('UNSAT', 'NP'))).")
+AnnotationAssertion(fowl:tptp_annotation :p_eq_np_implies_np_eq_conp "fof(p_eq_np_implies_np_eq_conp, axiom, ('isEqualTo'('P', 'NP') => 'isEqualTo'('NP', 'coNP'))).")
+AnnotationAssertion(Annotation(rdfs:comment "It is not known whether NP = coNP implies P = NP.") :openFormula :np_eq_conp_implies_p_eq_np "fof(np_eq_conp_implies_p_eq_np, hypothesis, ('isEqualTo'('NP', 'coNP') => 'isEqualTo'('P', 'NP'))).")
+Declaration(NamedIndividual(:EH))
+ClassAssertion(:Class :EH)
+Declaration(NamedIndividual(:S_2-EXP.P-pow-NP))
+ClassAssertion(:Class :S_2-EXP.P-pow-NP)
+AnnotationAssertion(Annotation(:reference/zoo "[SS04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-007/") Annotation(:reference/doi "10.1109/ccc.2004.1313805") fowl:tptp_annotation :coNP "fof(conp_in_ip_polylog_implies_eh_collapse, axiom, ('isSubClassOf'('coNP', 'IP_polylog') => 'isSubClassOf'('EH', 'S_2-EXP.P-pow-NP'))).")
+ObjectPropertyAssertion(:isMemberOf :UNSAT :coNP)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :UNSAT :coNP)
 )

@@ -48,7 +48,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SelfNP "The class of langua
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[HT03]")
         Annotation(:reference/doi "10.1007/978-0-387-35608-2_21")
-        :isClosureUnderPolyManyOneReductionsOf :NP :SelfNP
+        :isClosureOf_wrtPolyTimeManyOneReductions :NP :SelfNP
     )
     # SAT is contained in SelfNP.
     ObjectPropertyAssertion(
@@ -61,4 +61,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SelfNP "The class of langua
     AnnotationAssertion(:reference/zoo :_SelfNP_eq_NP_implies_E_eq_NE "[HT03]")
     AnnotationAssertion(:reference/doi :_SelfNP_eq_NP_implies_E_eq_NE "10.1007/978-0-387-35608-2_21")
 
+AnnotationAssertion(fowl:tptp_annotation :_SelfNP_eq_NP_implies_E_eq_NE "fof(conditional, axiom, ('isEqualTo'('SelfNP', 'NP') => 'isEqualTo'('E', 'NE'))).")
 )

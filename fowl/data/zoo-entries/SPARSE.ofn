@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:SPARSE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SPARSE "SPARSE: Sparse Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SPARSE "The class of decision problems for which the number of 'yes' instances of size n is upper-bounded by a polynomial in n.  If SPARSE intersects NPC then P = NP [Mah82].\\n\\nContains TALLY.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SPARSE "The class of decision problems for which the number of 'yes' instances of size n is upper-bounded by a polynomial in n. If SPARSE intersects NPC then P = NP [Mah82].\\n\\nContains TALLY.")
     Declaration(NamedIndividual(:TALLY))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:NP))
@@ -24,10 +24,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SPARSE "The class of decisi
     # The implication is not directly expressible in OWL and is captured by a TPTP annotation on a tautological axiom.
     # The TPTP formula states that if there exists a problem that is a member of SPARSE, a member of NP,
     # and is NP-hard w.r.t. polynomial-time reductions, then P is equal to NP.
-    ObjectPropertyAssertion(
-        Annotation(:reference/zoo "[Mah82]")
-        Annotation(:reference/doi "10.1016/0022-0000(82)90002-2")
-        Annotation(rdfs:comment "Mahaney's Theorem: If a sparse language is NP-complete, then P = NP.")
-        :isSubClassOf :SPARSE :SPARSE
-    )
+    
+AnnotationAssertion(Annotation(:reference/zoo "[Mah82]") Annotation(:reference/doi "10.1016/0022-0000(82)90002-2") fowl:tptp_annotation :SPARSE "fof(mahaney_theorem, axiom, ((?[Problem]: ('isMemberOf'(Problem, 'SPARSE') & 'isMemberOf'(Problem, 'NP') & ![Y]: ('isMemberOf'(Y, 'NP') => p_isReducibleTo_inPolyTime_ManyOne(Y, Problem)))) => 'isEqualTo'('P', 'NP'))).")
 )

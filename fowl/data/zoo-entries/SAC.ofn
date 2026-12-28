@@ -5,12 +5,12 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:_sac))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :_sac "SAC: Semi-Unbounded-Fanin AC")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :_sac "SAC^k is the class of decision problems solvable by a family of depth-O(log^kn) circuits with unbounded-fanin OR & bounded-fanin AND gates.  Negations are only allowed at the input level.\\n\\nA uniformity condition may also be imposed.\\n\\nDefined by [BCD+89], who also showed that SAC_k is closed under complement for every k>0.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :_sac "SAC^k is the class of decision problems solvable by a family of depth-O(log^kn) circuits, with polynomial size, with unbounded-fanin OR & bounded-fanin AND gates. Negations are only allowed at the input level.\\n\\nA uniformity condition may also be imposed.\\n\\nDefined by [BCD+89], who also showed that SAC_k is closed under complement for every k>0.")
     ClassAssertion(:Hierarchy :_sac)
     AnnotationAssertion(:comment :_sac "The SAC (Semi-Unbounded-Fanin AC) hierarchy, comprised of classes SAC[power]k for integers k>0.")
     Declaration(NamedIndividual(:SACk))
     ClassAssertion(:Class :SACk)
-    AnnotationAssertion(:comment :SACk "A representative for the class SAC[power]k, which is the class of decision problems solvable by a family of depth-O(log[power]k n) circuits with unbounded-fanin OR & bounded-fanin AND gates. Negations are only allowed at the input level. A uniformity condition may also be imposed. This class belongs to the SAC hierarchy.")
+    AnnotationAssertion(:comment :SACk "A representative for the class SAC[power]k, which is the class of decision problems solvable by a family of polynomial-size, depth-O(log[power]k n) circuits with unbounded-fanin OR and bounded-fanin AND gates. Negations are only allowed at the input level. A uniformity condition may also be imposed. This class belongs to the SAC hierarchy.")
     ClassAssertion(Annotation(:reference/zoo "[BCD+89]") Annotation(:reference/doi "10.1137/0218038") :Class :SACk)
     ObjectPropertyAssertion(:isFromHierarchy :SACk :_sac)
     Declaration(NamedIndividual(:coSACk))
@@ -23,4 +23,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :_sac "SAC^k is the class of
         :isEqualTo :coSACk :SACk
     )
     
+AnnotationAssertion(
+        Annotation(:reference/zoo "[BCD+89]")
+        Annotation(:reference/doi "10.1137/0218038")
+        Annotation(:comment "This axiom represents the fact that SAC[power]k is closed under complement. The TPTP annotation clarifies that this property holds for all classes in the SAC hierarchy (i.e., for every k>0).")
+        fowl:tptp_annotation 
+        :SACk 
+        "fof(sac_k_closure, axiom, (![C]: ('isFromHierarchy'(C, '_sac') => ?[CoC]: ('isClassOfComplementsFor'(CoC, C) & 'isEqualTo'(CoC, C)))))."
+    )
+# Definition of SAC[power]k for every k >= 0 (without a uniformity condition; polynomial size as for AC); sac_i(K) is SAC[power]K.
+AnnotationAssertion(Annotation(:reference/zoo "[BCD+89]") Annotation(:reference/doi "10.1137/0218038") fowl:tptp_annotation :_sac "fof(sac_k_definition, axiom, (![K:$int, L]: ($greatereq(K, 0) => ('isMemberOf'(L, sac_i(K)) <=> (?[C]: (boolean_circuit_family(C) & computes(C, L) & has_size_bound(C, 'Poly') & has_depth_bound(C, log_power_i(K)) & has_unbounded_fanin_or_gates(C) & has_bounded_fanin_and_gates(C) & has_negations_only_at_inputs(C))))))).")
+AnnotationAssertion(fowl:tptp_annotation :_sac "fof(sac_k_names, axiom, ('isEqualTo'(sac_i(0), 'SAC0') & 'isEqualTo'(sac_i(1), 'SAC~1') & (![K:$int]: ($greater(K, 0) => 'isFromHierarchy'(sac_i(K), '_sac'))))).")
 )

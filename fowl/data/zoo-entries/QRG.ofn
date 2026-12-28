@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:QRG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QRG "QRG: Quantum Refereed Games")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QRG "Same as RG, except that now the verifier is a BQP machine, and can exchange polynomially many quantum messages with the competing provers.\\n\\nThe two provers are computationally unbounded, but must obey the laws of quantum mechanics.  Also, we can assume without loss of generality that the provers share no entanglement, because adversaries gain no advantage by sharing information.\\n\\nDefined in [Gut05], where it was also shown that QRG is contained in NEXP ∩ coNEXP.\\n\\nQRG trivially contains RG (and hence EXP), as well as SQG.\\n\\nQRG is contained in EXP [GW07].  Hence QRG = RG = EXP and finding optimal strategies for zero-sum quantum games is no harder than finding optimal strategies for zero-sum classical games.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QRG "Same as RG, except that now the verifier is a BQP machine, and can exchange polynomially many quantum messages with the competing provers.\\n\\nThe two provers are computationally unbounded, but must obey the laws of quantum mechanics. Also, we can assume without loss of generality that the provers share no entanglement, because adversaries gain no advantage by sharing information.\\n\\nDefined in [Gut05], where it was also shown that QRG is contained in NEXP ∩ coNEXP.\\n\\nQRG trivially contains RG (and hence EXP), as well as SQG.\\n\\nQRG is contained in EXP [GW07]. Hence QRG = RG = EXP and finding optimal strategies for zero-sum quantum games is no harder than finding optimal strategies for zero-sum classical games.")
 Declaration(NamedIndividual(:RG))
 Declaration(NamedIndividual(:EXP))
 Declaration(NamedIndividual(:NEXP))
@@ -15,7 +15,7 @@ AnnotationAssertion(rdfs:comment :QRG "Quantum Refereed Games. Same as RG, excep
 AnnotationAssertion(:reference/zoo :QRG "[Gut05]")
 AnnotationAssertion(:reference/doi :QRG "10.1109/ccc.2005.37")
 # Formalization of "Same as RG, except that now the verifier is a BQP machine..."
-ObjectPropertyAssertion(:extendsByQuantumVerifier :QRG :RG)
+ObjectPropertyAssertion(:extendsByQuantumness :QRG :RG)
 # "QRG is contained in NEXP ∩ coNEXP" [Gut05]
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Gut05]") Annotation(:reference/doi "10.1109/ccc.2005.37") :isSubClassOf :QRG :NEXP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Gut05]") Annotation(:reference/doi "10.1109/ccc.2005.37") :isSubClassOf :QRG :coNEXP)

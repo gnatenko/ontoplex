@@ -10,7 +10,7 @@ Ontology(
 
     Declaration(NamedIndividual(:AvgP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :AvgP "AvgP: Average Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :AvgP "A distributional problem consists of a decision problem A, and a probability distribution μ over problem instances.\\n\\nA function f, from strings to integers, is polynomial on μ-average if there exists a constant ε>0 such that the expectation of f^ε(x) is finite, when x is drawn from μ.\\n\\nThen (A,μ) is in AvgP if there is an algorithm for A whose running time is polynomial on μ-average.\\n\\nThis convoluted definition is due to Levin [Lev86], who realized that simpler definitions lead to classes that fail to satisfy basic closure properties.  Also see [Gol97] for more information.\\n\\nIf AvgP = DistNP then EXP = NEXP [BCG+92].\\n\\nStrictly contained in HeurP [NS05].\\n\\nSee also: (NP,P-samplable).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AvgP "A distributional problem consists of a decision problem A, and a probability distribution μ over problem instances.\\n\\nA function f, from strings to integers, is polynomial on μ-average if there exists a constant ε>0 such that the expectation of f^ε(x) is finite, when x is drawn from μ.\\n\\nThen (A,μ) is in AvgP if there is an algorithm for A whose running time is polynomial on μ-average.\\n\\nThis convoluted definition is due to Levin [Lev86], who realized that simpler definitions lead to classes that fail to satisfy basic closure properties. Also see [Gol97] for more information.\\n\\nIf AvgP = DistNP then EXP = NEXP [BCG+92].\\n\\nStrictly contained in HeurP [NS05].\\n\\nSee also: (NP,P-samplable).")
     Declaration(NamedIndividual(:DistNP))
     Declaration(NamedIndividual(:EXP))
     Declaration(NamedIndividual(:NEXP))
@@ -45,5 +45,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AvgP "A distributional prob
     ClassAssertion(:AbstractEntity :_fact_avgp_distnp_exp_nexp)
     AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_avgp_distnp_exp_nexp "If AvgP = DistNP then EXP = NEXP.")
     AnnotationAssertion(:reference/zoo :_fact_avgp_distnp_exp_nexp "[BCG+92]")
-    AnnotationAssertion(:reference/doi :_fact_avgp_distnp_exp_nexp "10.21236/ada222821")
+    AnnotationAssertion(:reference/doi :_fact_avgp_distnp_exp_nexp "10.1016/0022-0000(92)90019-F")
+AnnotationAssertion(Annotation(:reference/zoo "[BCG+92]") fowl:tptp_annotation :AvgP "fof(avgp_eq_distnp_implies_exp_eq_nexp, axiom, ('isEqualTo'('AvgP', 'DistNP') => 'isEqualTo'('EXP', 'NEXP'))).")
 )

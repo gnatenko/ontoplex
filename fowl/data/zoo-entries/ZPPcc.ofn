@@ -6,8 +6,8 @@ Ontology(
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :ZPPcc_total "ZPP^cc: Communication Complexity ZPP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPPcc_total "Equals P^cc if defined in terms of total functions; is not contained in ⊕P^cc if defined in terms of partial functions [GPW16b].")
     Declaration(NamedIndividual(:ZPPcc_partial))
-    Declaration(NamedIndividual(:Pcc))
-    Declaration(NamedIndividual(:ParityPcc))
+    Declaration(NamedIndividual(<https://ontoplex.org/P~cc>))
+    Declaration(NamedIndividual(<https://ontoplex.org/ParityP~cc>))
     ############################
     #   Individual Assertions
     ############################
@@ -17,16 +17,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :ZPPcc_total "Equals P^cc if
     ClassAssertion(:Class :ZPPcc_partial)
     AnnotationAssertion(rdfs:label :ZPPcc_partial "ZPP^cc (partial)")
     AnnotationAssertion(rdfs:comment :ZPPcc_partial "The communication complexity class ZPP[power]cc, when defined in terms of partial functions.")
-    ClassAssertion(:Class :Pcc)
-    AnnotationAssertion(rdfs:label :Pcc "P^cc")
-    AnnotationAssertion(rdfs:comment :Pcc "The communication complexity class P[power]cc.")
-    ClassAssertion(:Class :ParityPcc)
-    AnnotationAssertion(rdfs:label :ParityPcc "parityP^cc")
-    AnnotationAssertion(rdfs:comment :ParityPcc "The communication complexity class Parity-P[power]cc (⊕P[power]cc).")
+    ClassAssertion(:Class <https://ontoplex.org/P~cc>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/P~cc> "P^cc")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~cc> "The communication complexity class P[power]cc.")
+    ClassAssertion(:Class <https://ontoplex.org/ParityP~cc>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/ParityP~cc> "parityP^cc")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/ParityP~cc> "The communication complexity class Parity-P[power]cc (⊕P[power]cc).")
     ############################
     #   Property Assertions
     ############################
-    ObjectPropertyAssertion(:isParityVersionOf :ParityPcc :Pcc)
-    ObjectPropertyAssertion(:isEqualTo :ZPPcc_total :Pcc)
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16b]") Annotation(:reference/doi "10.1007/s00037-018-0166-6") :isNotSubClassOf :ZPPcc_partial :ParityPcc)
+    ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/ParityP~cc> <https://ontoplex.org/P~cc>)
+    ObjectPropertyAssertion(:isEqualTo :ZPPcc_total <https://ontoplex.org/P~cc>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16b]") Annotation(:reference/doi "10.1007/s00037-018-0166-6") :isNotSubClassOf :ZPPcc_partial <https://ontoplex.org/ParityP~cc>)
 )

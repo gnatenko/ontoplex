@@ -3,17 +3,19 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/AC~1>))
+ClassAssertion(:Class <https://ontoplex.org/AC~1>)
     ############################
     #   Named Individuals
     ############################
     Declaration(NamedIndividual(:LOGCFL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LOGCFL "LOGCFL: Logarithmically Reducible to CFL")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decision problems reducible in L to the problem of deciding membership in a context-free language.\\n\\nEquivalently, LOGCFL is the class of decision problems solvable by a uniform family of AC^1 circuits, in which no AND gate has fan-in exceeding 2 (see e.g. [Joh90], p. 137).\\n\\nLOGCFL is closed under complement [BCD+89].\\n\\nContains NL [Sud78].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decision problems reducible in L to the problem of deciding membership in a context-free language.\\n\\nEquals uniform SAC^1 [Ven91]: LOGCFL is the class of decision problems solvable by a uniform family of AC^1 circuits, in which no AND gate has fan-in exceeding 2 (see e.g. [Joh90], p. 137).\\n\\nLOGCFL is closed under complement [BCD+89]. For more on LOGCFL from the descriptive complexity viewpoint, including completeness results under FO reductions, see [LMSV01].\\n\\nContains NL [Sud78], and also the problem of recognizing graphs of bounded tree-width [Wan94].")
     Declaration(NamedIndividual(:coLOGCFL))
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:CFL))
     Declaration(NamedIndividual(:cflMembership))
-    Declaration(NamedIndividual(<https://ontoplex.org/SAC^1>))
+    Declaration(NamedIndividual(<https://ontoplex.org/SAC~1>))
     ############################
     #   Class Assertions
     ############################
@@ -23,8 +25,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decisi
     ClassAssertion(:Class :coLOGCFL)
     AnnotationAssertion(rdfs:comment :coLOGCFL "The class of problems whose complement is in LOGCFL.")
     ClassAssertion(:Class :NL)
-    ClassAssertion(:Class <https://ontoplex.org/AC^1>)
-    ClassAssertion(:Class <https://ontoplex.org/SAC^1>)
+    
+    ClassAssertion(:Class <https://ontoplex.org/SAC~1>)
     ClassAssertion(:Class :CFL)
     ClassAssertion(:Problem :cflMembership)
     AnnotationAssertion(rdfs:comment :cflMembership "The decision problem of deciding membership in a context-free language. This problem is complete for the class CFL with respect to log-space reductions.")
@@ -47,19 +49,26 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGCFL "The class of decisi
     # Equivalently, LOGCFL is the class of decision problems solvable by a uniform family of AC[power]1 circuits,
     # in which no AND gate has fan-in exceeding 2 (see e.g. [Joh90], p. 137).
     # The "Equivalently" claim is an equality with the class SAC[power]1 (uniform AC^1 with AND fan-in at most 2).
-    ObjectPropertyAssertion(
-        Annotation(:reference "[Joh90], p. 137")
-        Annotation(:reference/doi "10.1016/b978-0-444-88071-0.50007-2")
-        Annotation(rdfs:comment "The text gives an equivalence ('Equivalently, LOGCFL is the class of problems solvable by uniform AC^1 circuits with AND gate fan-in at most 2'), i.e. LOGCFL = SAC^1. This equality is asserted below; the earlier containment captures the AC^1 relationship as the closest available concept.")
-        :isEqualTo :LOGCFL <https://ontoplex.org/SAC^1>
-    )
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Ven91]") Annotation(:reference/doi "10.1016/0022-0000(91)90020-6") Annotation(:reference "[Joh90], p. 137") Annotation(rdfs:comment "Equivalently, LOGCFL is the class of problems solvable by uniform AC[power]1 circuits with AND gate fan-in at most 2. The class SAC~1 of the entry SAC[power]1 is nonuniform and equals LOGCFL/poly.") :isEqualTo :LOGCFL :SAC1_uniform)
     ObjectPropertyAssertion(
         Annotation(:reference "[Joh90], p. 137")
         Annotation(:reference/doi "10.1016/b978-0-444-88071-0.50007-2")
         Annotation(rdfs:comment "The text describes a characterization of LOGCFL via AC[power]1 circuits where AND gates have bounded fan-in. This is also known as the class SAC[power]1, which is a subclass of AC[power]1. The assertion represents the closest available concept in the ontology.")
-        :isSubClassOf :LOGCFL <https://ontoplex.org/AC^1>
+        :isSubClassOf :LOGCFL <https://ontoplex.org/AC~1>
     )
     # Ancillary fact: cflMembership is complete for CFL under log-space reductions.
     ObjectPropertyAssertion(:isHardFor_wrtLogSpaceReductions :cflMembership :CFL)
     ObjectPropertyAssertion(:isMemberOf :cflMembership :CFL)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/SAC~1> "SAC^1")
+Declaration(NamedIndividual(:SAC1_uniform))
+ClassAssertion(:Class :SAC1_uniform)
+AnnotationAssertion(rdfs:label :SAC1_uniform "uniform SAC^1")
+AnnotationAssertion(rdfs:comment :SAC1_uniform "Uniform SAC^1: uniform AC^1 circuits in which every AND gate has fan-in at most 2. The nonuniform class is SAC~1.")
+ObjectPropertyAssertion(:isUniformVersionOf :SAC1_uniform <https://ontoplex.org/SAC~1>)
+ObjectPropertyAssertion(:isSubClassOf :SAC1_uniform <https://ontoplex.org/SAC~1>)
+AnnotationAssertion(fowl:tptp_annotation :LOGCFL "fof(logcfl_definition, axiom, (![P]: ('isMemberOf'(P, 'LOGCFL') <=> 'isReducibleTo_inLogSpace'(P, 'cflMembership')))).")
+Declaration(NamedIndividual(:BoundedTreeWidthRecognition))
+ClassAssertion(:Problem :BoundedTreeWidthRecognition)
+AnnotationAssertion(rdfs:comment :BoundedTreeWidthRecognition "The problem of recognizing graphs of bounded tree-width, i.e. of tree-width at most k for a fixed k.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wan94]") Annotation(:reference/doi "10.1006/jagm.1994.1022") :isMemberOf :BoundedTreeWidthRecognition :LOGCFL)
 )

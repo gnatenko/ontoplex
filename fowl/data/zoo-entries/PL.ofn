@@ -49,4 +49,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PL "Has the same relation t
     # This is a universally quantified statement, not directly expressible in OWL DL.
     # We annotate the class :PL itself with this fact using a TPTP formula.
     
+AnnotationAssertion(
+        Annotation(:reference/zoo "[HO02]")
+        Annotation(:reference/doi "10.1145/568425.568436")
+        Annotation(rdfs:comment "This TPTP axiom formalises that PL[power]A = PL for any language A in PL. Here, 'c_PL' is a constant for the class :PL, 'A' is a variable for a problem, and 'RelPL' is a variable for the relativized class PL[power]A.")
+        fowl:tptp_annotation
+        :PL
+        "fof(pl_self_relativization, axiom, (![A, RelPL]: (('isMemberOf'(A, 'PL') & 'hasBase'(RelPL, 'PL') & 'hasPower'(RelPL, A)) => 'isEqualTo'(RelPL, 'PL'))))."
+    )
 )

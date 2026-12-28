@@ -9,8 +9,8 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:FewP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FewP "FewP: NP With Few Witnesses")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FewP "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is 'no,' then all computation paths reject.\\nIf the answer is 'yes,' then at least one path accepts; furthermore, the number of accepting paths is upper-bounded by a polynomial in n, the size of the input.\\n\\nDefined in [AR88].\\n\\nIs contained in ⊕P [CH89].\\n\\nThere exists an oracle relative to which P, UP, FewP, and NP are all distinct [Rub88].\\n\\nAlso, there exists an oracle relative to which FewP does not have a Turing-complete set [HJV93].\\n\\nContained in Few.\\n\\nSee also the survey [Tor90].")
-Declaration(NamedIndividual(<https://ontoplex.org/+P>))
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FewP "The class of decision problems solvable by an NP machine such that\\n\\n* If the answer is 'no,' then all computation paths reject.\\n* If the answer is 'yes,' then at least one path accepts; furthermore, the number of accepting paths is upper-bounded by a polynomial in n, the size of the input.\\n\\nDefined in [AR88].\\n\\nIs contained in ⊕P [CH89].\\n\\nThere exists an oracle relative to which P, UP, FewP, and NP are all distinct [Rub88].\\n\\nAlso, there exists an oracle relative to which FewP does not have a Turing-complete set [HJV93].\\n\\nContained in Few.\\n\\nSee also the survey [Tor90].")
+Declaration(NamedIndividual(:ParityP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:UP))
 Declaration(NamedIndividual(:NP))
@@ -27,7 +27,7 @@ Declaration(NamedIndividual(:_fact_HJV93))
 #   Class Assertions
 ############################
 ClassAssertion(:Class :FewP)
-ClassAssertion(:Class <https://ontoplex.org/+P>)
+ClassAssertion(:Class :ParityP)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :UP)
 ClassAssertion(:Class :NP)
@@ -53,7 +53,7 @@ AnnotationAssertion(:reference/doi :FewP "10.1007/BFb0029600")
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CH89]")
     Annotation(:reference/doi "10.1007/bf02090768")
-    :isSubClassOf :FewP <https://ontoplex.org/+P>
+    :isSubClassOf :FewP :ParityP
 )
 # Contained in Few.
 ObjectPropertyAssertion(:isSubClassOf :FewP :Few)
@@ -74,17 +74,14 @@ ObjectPropertyAssertion(:hasPower :NP_rel_Rub88 :_oracle_Rub88)
 # The "distinct" claim from [Rub88] is modeled as strict inclusion, which is the standard interpretation.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Rub88]")
-    Annotation(:reference/doi "10.5040/9781350051980.00000005")
     :isStrictSubClassOf :P_rel_Rub88 :UP_rel_Rub88
 )
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Rub88]")
-    Annotation(:reference/doi "10.5040/9781350051980.00000005")
     :isStrictSubClassOf :UP_rel_Rub88 :FewP_rel_Rub88
 )
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Rub88]")
-    Annotation(:reference/doi "10.5040/9781350051980.00000005")
     :isStrictSubClassOf :FewP_rel_Rub88 :NP_rel_Rub88
 )
 # Also, there exists an oracle relative to which FewP does not have a Turing-complete set [HJV93].
@@ -96,4 +93,7 @@ ObjectPropertyAssertion(:hasPower :FewP_rel_HJV93 :_oracle_HJV93)
 AnnotationAssertion(rdfs:comment :_fact_HJV93 "Represents the fact from [HJV93] that there exists an oracle (namely, :_oracle_HJV93) relative to which the class FewP does not have a Turing-complete set.")
 AnnotationAssertion(:reference/zoo :_fact_HJV93 "[HJV93]")
 AnnotationAssertion(:reference/doi :_fact_HJV93 "10.1142/s012905419300016x")
+AnnotationAssertion(Annotation(:reference/zoo "[HJV93]") fowl:tptp_annotation :_fact_HJV93 "fof(hjv93_no_complete_set_for_relativized_fewp, axiom, (![L]: ~ ('isMemberOf'(L, 'FewP_rel_HJV93') & 'isHardFor_wrtPolyTimeTuringReductions'(L, 'FewP_rel_HJV93')))).")
+# FewP is NP with the number of accepting paths bounded by a polynomial.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AR88]") :isFewWitnessVersionOf :FewP :NP)
 )

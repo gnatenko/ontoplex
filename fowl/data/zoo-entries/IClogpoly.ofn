@@ -6,14 +6,14 @@ Ontology(
     
     
 
-    Declaration(NamedIndividual(<https://ontoplex.org/IC[log,poly]>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/IC[log,poly]> "IC[log,poly]: Logarithmic Instance Complexity, Polynomial Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/IC[log,poly]> "The class of decision problems such that, for every n-bit string x, there exists a program A of size O(log n) that, given x as input, \"correctly decides\" the answer on x in time polynomial in n.  This means:\\n\\nThere exists a polynomial p such that for any input y, A returns either \"yes\", \"no\", or \"I don't know\" in time p(|y|).\\nWhenever A returns \"yes\" or \"no\", it is correct.\\nA returns either \"yes\" or \"no\" on x.\\n\\nDefined in [OKS+94]; see also [LV97].\\n\\nIf NP is contained in IC[log,poly], then P = NP [OKS+94].  Indeed, any self-reducible problem in IC[log,poly] is also in P.\\n\\nStrictly contains P/log, and is strictly contained in P/poly.")
+    Declaration(NamedIndividual(<https://ontoplex.org/IC(log,poly)>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/IC(log,poly)> "IC[log,poly]: Logarithmic Instance Complexity, Polynomial Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/IC(log,poly)> "The class of decision problems such that, for every n-bit string x, there exists a program A of size O(log n) that, given x as input, \"correctly decides\" the answer on x in time polynomial in n. This means:\\n\\n* There exists a polynomial p such that for any input y, A returns either \"yes\", \"no\", or \"I don't know\" in time p(|y|).\\n* Whenever A returns \"yes\" or \"no\", it is correct.\\n\\n* A returns either \"yes\" or \"no\" on x.\\n\\nDefined in [OKS+94]; see also [LV97].\\n\\nIf NP is contained in IC[log,poly], then P = NP [OKS+94]. Indeed, any self-reducible problem in IC[log,poly] is also in P.\\n\\nStrictly contains P/log, and is strictly contained in P/poly.")
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(<https://ontoplex.org/P/log>))
     Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
-    ClassAssertion(:Class <https://ontoplex.org/IC[log,poly]>)
+    ClassAssertion(:Class <https://ontoplex.org/IC(log,poly)>)
     ClassAssertion(:Class :NP)
     ClassAssertion(:Class :P)
     ClassAssertion(:Class <https://ontoplex.org/P/log>)
@@ -24,17 +24,24 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/IC[log
     # Definition from [OKS+94], see also [LV97]
     
     
-    AnnotationAssertion(:reference/zoo <https://ontoplex.org/IC[log,poly]> "[OKS+94]")
-    AnnotationAssertion(:reference/doi <https://ontoplex.org/IC[log,poly]> "10.1145/174644.174648")
-    AnnotationAssertion(:reference/zoo <https://ontoplex.org/IC[log,poly]> "[LV97]")
-    AnnotationAssertion(:reference/doi <https://ontoplex.org/IC[log,poly]> "10.1007/978-0-387-49820-1")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/IC(log,poly)> "[OKS+94]")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/IC(log,poly)> "10.1145/174644.174648")
+    AnnotationAssertion(:reference/zoo <https://ontoplex.org/IC(log,poly)> "[LV97]")
+    AnnotationAssertion(:reference/doi <https://ontoplex.org/IC(log,poly)> "10.1007/978-0-387-49820-1")
     # Containment relations: P/log is a strict subclass of IC[log,poly], which is a strict subclass of P/poly.
-    ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/P/log> <https://ontoplex.org/IC[log,poly]>)
-    ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/IC[log,poly]> <https://ontoplex.org/P/poly>)
+    ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/P/log> <https://ontoplex.org/IC(log,poly)>)
+    ObjectPropertyAssertion(:isStrictSubClassOf <https://ontoplex.org/IC(log,poly)> <https://ontoplex.org/P/poly>)
     # Implication from [OKS+94]: If NP is contained in IC[log,poly], then P = NP.
     # The premise is hypothetical.
 
     # Property regarding self-reducible problems
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/IC[log,poly]> "Any self-reducible problem in IC[log,poly] is also in P.")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/IC(log,poly)> "Any self-reducible problem in IC[log,poly] is also in P.")
 
+AnnotationAssertion(
+        Annotation(:reference/zoo "[OKS+94]")
+        Annotation(:reference/doi "10.1145/174644.174648")
+        Annotation(:hypothesis "The premise 'NP is a subclass of IC[log,poly]' is a hypothesis, not a proven fact.")
+        fowl:tptp_annotation <https://ontoplex.org/IC(log,poly)> "fof(np_in_ic_log_poly_implies_p_eq_np, axiom, ('isSubClassOf'('NP', 'IC(log,poly)') => 'isEqualTo'('P', 'NP')))."
+    )
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/IC(log,poly)> "fof(self_reducible_in_ic_log_poly_is_in_p, axiom, (![X]: (('SelfReducibleProblem'(X) & 'isMemberOf'(X, 'IC(log,poly)')) => 'isMemberOf'(X, 'P')))).")
 )

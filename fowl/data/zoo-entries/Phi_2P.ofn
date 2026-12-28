@@ -6,10 +6,10 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(:Phi_2P))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Phi_2P "Φ_2P: Second Level of the Symmetric Hierarchy, Alternative Definition")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Phi_2P "The class of problems for which there exists a polynomial-time predicate P(x,y,z) such that for all x, if the answer on input x is \"yes,\" then\\n\\nFor all y, there exists a z for which P(x,y,z).\\nFor all z, there exists a y for which P(x,y,z).\\n\\nContained in Σ_2P and Π_2P.\\n\\nDefined in [Can96], where it was also observed that Φ_2P = S_2P.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Phi_2P "The class of problems for which there exists a polynomial-time predicate P(x,y,z) such that for all x, if the answer on input x is \"yes,\" then\\n\\n* For all y, there exists a z for which P(x,y,z).\\n* For all z, there exists a y for which P(x,y,z).\\n\\nContained in Σ_2P and Π_2P.\\n\\nDefined in [Can96], where it was also observed that Φ_2P = S_2P.")
 Declaration(NamedIndividual(:S_2P))
-Declaration(NamedIndividual(:Sigma_2P))
-Declaration(NamedIndividual(:Pi_2P))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
+Declaration(NamedIndividual(<https://ontoplex.org/Pi_2~p>))
 Declaration(NamedIndividual(:_sh))
 Declaration(NamedIndividual(:_sh_2))
 ############################
@@ -18,14 +18,14 @@ Declaration(NamedIndividual(:_sh_2))
 # Class: :Phi_2P
 # The class [Phi]_2P, from the second level of the Symmetric Hierarchy.
 # It is defined in [Can96]. The logical definition, based on quantifier alternation,
-# is not directly expressible in OWL and is captured in a TPTP annotation.
+# is not directly expressible in OWL and is kept as a comment; the class is fixed formally by its equality with S_2P.
 ClassAssertion(:Class :Phi_2P)
 # Class: :S_2P
 ClassAssertion(:Class :S_2P)
 # Class: :Sigma_2P
-ClassAssertion(:Class :Sigma_2P)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
 # Class: :Pi_2P
-ClassAssertion(:Class :Pi_2P)
+ClassAssertion(:Class <https://ontoplex.org/Pi_2~p>)
 # Hierarchy: :_sh (Symmetric Hierarchy)
 ClassAssertion(:Hierarchy :_sh)
 # Level: :_sh_2 (Second level of the Symmetric Hierarchy)
@@ -40,13 +40,13 @@ ObjectPropertyAssertion(:isOnLevel :Phi_2P :_sh_2)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Can96]")
     Annotation(:reference/doi "10.1016/0020-0190(96)00016-6")
-    :isSubClassOf :Phi_2P :Sigma_2P
+    :isSubClassOf :Phi_2P <https://ontoplex.org/Sigma_2~p>
 )
 # [Phi]_2P is contained in [Pi]_2P.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Can96]")
     Annotation(:reference/doi "10.1016/0020-0190(96)00016-6")
-    :isSubClassOf :Phi_2P :Pi_2P
+    :isSubClassOf :Phi_2P <https://ontoplex.org/Pi_2~p>
 )
 # [Phi]_2P is equal to S_2P.
 ObjectPropertyAssertion(
@@ -54,4 +54,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1016/0020-0190(96)00016-6")
     :isEqualTo :Phi_2P :S_2P
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Pi_2~p> "Pi_2^p")
+AnnotationAssertion(Annotation(:reference/zoo "[Can96]") Annotation(:reference/doi "10.1016/0020-0190(96)00016-6") :comment :Phi_2P "Definition as given in the Zoo: the class of problems for which there exists a polynomial-time predicate P(x,y,z) such that for all x, if the answer on input x is 'yes', then (for all y, there exists a z for which P(x,y,z)) and (for all z, there exists a y for which P(x,y,z)). The Zoo gives no condition for the answer 'no'.")
 )

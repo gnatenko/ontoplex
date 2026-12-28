@@ -7,18 +7,15 @@ Ontology(
     ############################
     #   Property Declarations
     ############################
-    
-    
-    
-    
+
     
 
     ############################
     #   Individual Declarations
     ############################
     Declaration(NamedIndividual(:MA_POLYLOG))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA_POLYLOG "MA_POLYLOG: {{zcls|m|ma}} With Polylog Verifier")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_POLYLOG "Identical to {{zcls|m|ma}} except for that Arthur (the verifier) has random access to the proof string given by Merlin, and is limited to running times of order O(\\textrm{poly}(\\log n)).\\n\\nThis class was used by [BFNW93] to show that if NEXP has circuits of polynomial size, then EXP = MA.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA_POLYLOG "MA_POLYLOG: MA With Polylog Verifier")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_POLYLOG "Identical to MA except for that Arthur (the verifier) has random access to the proof string given by Merlin, and is limited to running times of order O(poly(log n)).\\n\\nThis class was used by [SM03] to show that if EXP has circuits of polynomial size, then EXP = MA.")
     ClassAssertion(:Class :MA_POLYLOG)
     AnnotationAssertion(rdfs:comment :MA_POLYLOG "Identical to MA except for that Arthur (the verifier) has random access to the proof string given by Merlin, and is limited to running times of order O(polylog(n)).")
     Declaration(NamedIndividual(:MA))
@@ -28,9 +25,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_POLYLOG "Identical to {{
     
     Declaration(NamedIndividual(:NEXP))
     ClassAssertion(:Class :NEXP)
-    Declaration(NamedIndividual(:P_poly))
-    ClassAssertion(:Class :P_poly)
-    AnnotationAssertion(rdfs:comment :P_poly "The class P with polynomial-length advice, i.e., P/poly.")
+    Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+    ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/P/poly> "The class P with polynomial-length advice, i.e., P/poly.")
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
     Declaration(NamedIndividual(:PolyLog))
@@ -46,10 +43,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_POLYLOG "Identical to {{
     
     # Contextual definitions
     ObjectPropertyAssertion(:maTime :MA :Poly)
-    ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
     # The theorem from [BFNW93]
     # "if NEXP has circuits of polynomial size, then EXP = MA"
     # This is a conditional statement not directly expressible in OWL.
     # We annotate the class MA_POLYLOG with this fact using a TPTP formula.
     
+AnnotationAssertion(Annotation(:reference/zoo "[SM03]") Annotation(rdfs:comment "If EXP has circuits of polynomial size, then EXP = MA. The class MA_POLYLOG was used in the proof of this result.") fowl:tptp_annotation :MA_POLYLOG "fof(exp_in_ppoly_implies_exp_eq_ma, axiom, ('isSubClassOf'('EXP', 'P/poly') => 'isEqualTo'('EXP', 'MA'))).")
 )

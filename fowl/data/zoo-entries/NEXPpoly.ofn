@@ -9,7 +9,7 @@ Ontology(
     # Individual: :NEXP/poly
     Declaration(NamedIndividual(<https://ontoplex.org/NEXP/poly>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NEXP/poly> "NEXP/poly: Nonuniform NEXP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NEXP/poly> "Contains coNEXP (folklore result reported in [http://oldblog.computationalcomplexity.org/2004/01/little-theorem.html Fortnow's weblog]).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NEXP/poly> "Contains coNEXP (folklore result reported in Fortnow's weblog (https://blog.computationalcomplexity.org/2004/01/little-theorem.html)).")
     ClassAssertion(:Class <https://ontoplex.org/NEXP/poly>)
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/NEXP/poly> "Nonuniform NEXP. The class of problems solvable in nondeterministic exponential time with polynomial-size advice.")
     # Individual: :coNEXP

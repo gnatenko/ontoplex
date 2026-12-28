@@ -5,12 +5,12 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 # Individuals Declaration
-Declaration(NamedIndividual(:PH_cc))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :PH_cc "PH^cc: Communication Complexity PH")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PH_cc "The polynomial hierarchy for communication complexity, naturally built with NP^cc and coNP^cc forming the first level. Specifically, a cost-k protocol in the PH^cc model corresponds to a constant-depth 2^k-ary tree whose internal nodes are alternating layers of AND and OR gates, and whose leaves represent (the indicator functions of) either rectangles or complements of rectangles, as appropriate.\\n\\nIt is unknown whether Σ_2^cc equals Π_2^cc.\\n\\nDefined in [BFS86], where it was also shown (among other things) that BPP^cc is contained in Σ_2^cc ∩ Π_2^cc.\\n\\nΣ₂^cc \\n∩")
-Declaration(NamedIndividual(:NP_cc))
-Declaration(NamedIndividual(:coNP_cc))
-Declaration(NamedIndividual(:BPP_cc))
+Declaration(NamedIndividual(<https://ontoplex.org/PH~cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/PH~cc> "PH^cc: Communication Complexity PH")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PH~cc> "The polynomial hierarchy for communication complexity, naturally built with NP^cc and coNP^cc forming the first level. Specifically, a cost-k protocol in the PH^cc model corresponds to a constant-depth 2^k-ary tree whose internal nodes are alternating layers of AND and OR gates, and whose leaves represent (the indicator functions of) either rectangles or complements of rectangles, as appropriate.\\n\\nIt is unknown whether Σ_2^cc equals Π_2^cc.\\n\\nDefined in [BFS86], where it was also shown (among other things) that BPP^cc is contained in Σ_2^cc ∩ Π_2^cc.")
+Declaration(NamedIndividual(<https://ontoplex.org/NP~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/coNP~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP~cc>))
 Declaration(NamedIndividual(:Sigma_1_cc))
 Declaration(NamedIndividual(:Pi_1_cc))
 Declaration(NamedIndividual(:Sigma_2_cc))
@@ -19,10 +19,10 @@ Declaration(NamedIndividual(:_ph_cc))
 Declaration(NamedIndividual(:_ph_cc_1))
 Declaration(NamedIndividual(:_ph_cc_2))
 # Class Assertions
-ClassAssertion(:Class :PH_cc)
-ClassAssertion(:Class :NP_cc)
-ClassAssertion(:Class :coNP_cc)
-ClassAssertion(:Class :BPP_cc)
+ClassAssertion(:Class <https://ontoplex.org/PH~cc>)
+ClassAssertion(:Class <https://ontoplex.org/NP~cc>)
+ClassAssertion(:Class <https://ontoplex.org/coNP~cc>)
+ClassAssertion(:Class <https://ontoplex.org/BPP~cc>)
 ClassAssertion(:Class :Sigma_1_cc)
 ClassAssertion(:Class :Pi_1_cc)
 ClassAssertion(:Class :Sigma_2_cc)
@@ -35,29 +35,29 @@ AnnotationAssertion(
     Annotation(:reference/zoo "[BFS86]")
     Annotation(:reference/doi "10.1109/sfcs.1986.15")
     rdfs:comment
-    :PH_cc
+    <https://ontoplex.org/PH~cc>
     "The polynomial hierarchy for communication complexity, naturally built with NP[power]cc and coNP[power]cc forming the first level. Defined in [BFS86]."
 )
 AnnotationAssertion(
     rdfs:comment
-    :PH_cc
+    <https://ontoplex.org/PH~cc>
     "A cost-k protocol in the PH[power]cc model corresponds to a constant-depth 2[power]k-ary tree whose internal nodes are alternating layers of AND and OR gates, and whose leaves represent (the indicator functions of) either rectangles or complements of rectangles, as appropriate."
 )
 # Hierarchy axioms
-ObjectPropertyAssertion(:isUnionOf :PH_cc :_ph_cc)
+ObjectPropertyAssertion(:isUnionOf <https://ontoplex.org/PH~cc> :_ph_cc)
 ObjectPropertyAssertion(:isLevelOf :_ph_cc_1 :_ph_cc)
 ObjectPropertyAssertion(:isLevelOf :_ph_cc_2 :_ph_cc)
-ObjectPropertyAssertion(:isNextLevel :_ph_cc_2 :_ph_cc_1)
+ObjectPropertyAssertion(:isNextLevel :_ph_cc_1 :_ph_cc_2)
 # First level of the hierarchy
 AnnotationAssertion(rdfs:comment :Sigma_1_cc "The first sigma-level of the communication complexity polynomial hierarchy, corresponding to NP[power]cc.")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BFS86]") Annotation(:reference/doi "10.1109/sfcs.1986.15") :isOnLevel :Sigma_1_cc :_ph_cc_1)
 ObjectPropertyAssertion(:isFromHierarchy :Sigma_1_cc :_ph_cc)
-ObjectPropertyAssertion(:isEqualTo :Sigma_1_cc :NP_cc)
+ObjectPropertyAssertion(:isEqualTo :Sigma_1_cc <https://ontoplex.org/NP~cc>)
 AnnotationAssertion(rdfs:comment :Pi_1_cc "The first pi-level of the communication complexity polynomial hierarchy, corresponding to coNP[power]cc.")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BFS86]") Annotation(:reference/doi "10.1109/sfcs.1986.15") :isOnLevel :Pi_1_cc :_ph_cc_1)
 ObjectPropertyAssertion(:isFromHierarchy :Pi_1_cc :_ph_cc)
-ObjectPropertyAssertion(:isEqualTo :Pi_1_cc :coNP_cc)
-ObjectPropertyAssertion(:isClassOfComplementsFor :coNP_cc :NP_cc)
+ObjectPropertyAssertion(:isEqualTo :Pi_1_cc <https://ontoplex.org/coNP~cc>)
+ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coNP~cc> <https://ontoplex.org/NP~cc>)
 # Second level of the hierarchy
 AnnotationAssertion(rdfs:comment :Sigma_2_cc "The second sigma-level of the communication complexity polynomial hierarchy.")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BFS86]") Annotation(:reference/doi "10.1109/sfcs.1986.15") :isOnLevel :Sigma_2_cc :_ph_cc_2)
@@ -72,7 +72,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1109/sfcs.1986.15")
     Annotation(rdfs:comment "BPP[power]cc is contained in Sigma_2[power]cc. Together with the containment in Pi_2[power]cc, this means BPP[power]cc is contained in their intersection.")
     :isSubClassOf
-    :BPP_cc
+    <https://ontoplex.org/BPP~cc>
     :Sigma_2_cc
 )
 ObjectPropertyAssertion(
@@ -80,7 +80,20 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1109/sfcs.1986.15")
     Annotation(rdfs:comment "BPP[power]cc is contained in Pi_2[power]cc. Together with the containment in Sigma_2[power]cc, this means BPP[power]cc is contained in their intersection.")
     :isSubClassOf
-    :BPP_cc
+    <https://ontoplex.org/BPP~cc>
     :Pi_2_cc
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PH~cc> "PH^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP~cc> "NP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/coNP~cc> "coNP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP~cc> "BPP^cc")
+Declaration(NamedIndividual(:_claim_PHcc_1))
+ClassAssertion(:Claim :_claim_PHcc_1)
+AnnotationAssertion(:claimStatus :_claim_PHcc_1 "open")
+AnnotationAssertion(:claimRelation :_claim_PHcc_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_PHcc_1 :Sigma_2_cc)
+ObjectPropertyAssertion(:claimObject :_claim_PHcc_1 :Pi_2_cc)
+Declaration(NamedIndividual(:PH))
+ClassAssertion(:Class :PH)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BFS86]") Annotation(:reference/doi "10.1109/sfcs.1986.15") :isAnalogOf <https://ontoplex.org/PH~cc> :PH)
 )

@@ -25,7 +25,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurPP "The class of distri
     ClassAssertion(:Class :PP)
     ClassAssertion(:Class :HPP)
     ClassAssertion(
-        Annotation(:reference "Ill95")
+        Annotation(:reference/zoo "[Ill95]")
         :Class 
         :HeurPP
     )
@@ -34,12 +34,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurPP "The class of distri
     #   Property Assertions
     ############################
     ObjectPropertyAssertion(
-        Annotation(:reference "Ill95")
+        Annotation(:reference/zoo "[Ill95]")
         :isHeuristicVersionOf :HeurPP :PP
     )
     # [Ill95] defines this class under the name HPP.
     ObjectPropertyAssertion(
-        Annotation(:reference "Ill95")
+        Annotation(:reference/zoo "[Ill95]")
         :isEqualTo :HeurPP :HPP
     )
     ############################
@@ -47,4 +47,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurPP "The class of distri
     ############################
     AnnotationAssertion(rdfs:comment :HeurPP "The class of distributional problems solvable by a PP machine. Defined in [Ill95], though he calls the class HPP.")
     AnnotationAssertion(rdfs:label :HeurPP "Heuristic PP")
+AnnotationAssertion(
+        Annotation(:comment "HeurPP is a class of distributional problems, not decision problems as is standard for most classes in this ontology. This TPTP axiom formalises this.")
+        fowl:tptp_annotation 
+        :HeurPP 
+        "fof(heurpp_is_distributional, axiom, (![X]: ('isMemberOf'(X, 'HeurPP') => distributional_problem(X))))."
+    )
 )

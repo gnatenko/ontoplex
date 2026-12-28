@@ -11,20 +11,20 @@ Ontology(
 #   Named Individuals
 ############################
 # Individual: :ParityL_slash_poly (⊕L/poly)
-Declaration(NamedIndividual(<https://ontoplex.org/ParityL_/_poly>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/ParityL_/_poly> "⊕L/poly: Nonuniform ⊕L")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/ParityL_/_poly> "Has the same relation to ⊕L as P/poly does to P.\\n\\nContains NL/poly [GW96].")
-ClassAssertion(:Class <https://ontoplex.org/ParityL_/_poly>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/ParityL_/_poly> "⊕L/poly")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/ParityL_/_poly> "The complexity class Nonuniform ⊕L.")
+Declaration(NamedIndividual(<https://ontoplex.org/ParityL/poly>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/ParityL/poly> "⊕L/poly: Nonuniform ⊕L")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/ParityL/poly> "Has the same relation to ⊕L as P/poly does to P.\\n\\nContains NL/poly [GW96].")
+ClassAssertion(:Class <https://ontoplex.org/ParityL/poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ParityL/poly> "⊕L/poly")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/ParityL/poly> "The complexity class Nonuniform ⊕L.")
 # Individual: :ParityL (⊕L)
 Declaration(NamedIndividual(:ParityL))
 ClassAssertion(:Class :ParityL)
 AnnotationAssertion(rdfs:label :ParityL "⊕L")
 # Individual: :NL_slash_poly (NL/poly)
-Declaration(NamedIndividual(<https://ontoplex.org/NL_/_poly>))
-ClassAssertion(:Class <https://ontoplex.org/NL_/_poly>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/NL_/_poly> "NL/poly")
+Declaration(NamedIndividual(<https://ontoplex.org/NL/poly>))
+ClassAssertion(:Class <https://ontoplex.org/NL/poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NL/poly> "NL/poly")
 # Individual: :NL (NL)
 Declaration(NamedIndividual(:NL))
 ClassAssertion(:Class :NL)
@@ -34,14 +34,14 @@ AnnotationAssertion(rdfs:label :NL "NL")
 ############################
 # ⊕L/poly has the same relation to ⊕L as P/poly does to P.
 # This means ⊕L/poly is the polynomial-advice extension of ⊕L.
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/ParityL_/_poly> :ParityL)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/ParityL/poly> :ParityL)
 # ⊕L/poly contains NL/poly [GW96].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GW96]")
     Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-049/")
     Annotation(:reference/doi "10.1002/(sici)1098-2418(199608/09)9:1/2<99::aid-rsa7>3.3.co;2-o")
-    :isSubClassOf <https://ontoplex.org/NL_/_poly> <https://ontoplex.org/ParityL_/_poly>
+    :isSubClassOf <https://ontoplex.org/NL/poly> <https://ontoplex.org/ParityL/poly>
 )
 # For completeness, we state that NL/poly is the polynomial-advice extension of NL.
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NL_/_poly> :NL)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NL/poly> :NL)
 )

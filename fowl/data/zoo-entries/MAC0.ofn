@@ -2,24 +2,26 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
-    Declaration(NamedIndividual(<https://ontoplex.org/AC^0>))
-    Declaration(NamedIndividual(<https://ontoplex.org/MAC^0>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/MAC^0> "MAC^0: Majority of AC^0")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/MAC^0> "Same as AC^0, except now we're allowed a single unbounded-fanin majority gate at the root.\\n\\nDefined in [JKS02].\\n\\nMAC^0 is strictly contained in TC^0 [ABF+94].")
-    Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
-    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-    ClassAssertion(:Class <https://ontoplex.org/MAC^0>)
-    ClassAssertion(:Class <https://ontoplex.org/TC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/MAC^0> "Majority of AC^0")
+    Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/MAC~0>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/MAC~0> "MAC^0: Majority of AC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/MAC~0> "Same as AC^0, except now we're allowed a single unbounded-fanin majority gate at the root.\\n\\nDefined in [JKS02].\\n\\nMAC^0 is strictly contained in TC^0 [ABF+94].")
+    Declaration(NamedIndividual(<https://ontoplex.org/TC~0>))
+    ClassAssertion(:Class <https://ontoplex.org/AC~0>)
+    ClassAssertion(:Class <https://ontoplex.org/MAC~0>)
+    ClassAssertion(:Class <https://ontoplex.org/TC~0>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/MAC~0> "Majority of AC^0")
     ObjectPropertyAssertion(
         Annotation(:comment "MAC[power]0 is defined as AC[power]0 with an added single unbounded-fanin majority gate at the root.")
         Annotation(:reference/zoo "[JKS02]")
         Annotation(:reference/doi "10.1145/509907.510018")
-        :extends <https://ontoplex.org/MAC^0> <https://ontoplex.org/AC^0>
+        :extends <https://ontoplex.org/MAC~0> <https://ontoplex.org/AC~0>
     )
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[ABF+94]")
         Annotation(:reference/doi "10.1007/bf01215346")
-        :isStrictSubClassOf <https://ontoplex.org/MAC^0> <https://ontoplex.org/TC^0>
+        :isStrictSubClassOf <https://ontoplex.org/MAC~0> <https://ontoplex.org/TC~0>
     )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC^0")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/TC~0> "TC^0")
 )

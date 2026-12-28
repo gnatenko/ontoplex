@@ -2,10 +2,13 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:NP))
+ClassAssertion(:Class :NP)
 Declaration(NamedIndividual(:mNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :mNP "mNP: Monotone NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :mNP "The class of decision problems for which a 'yes' answer can be verified in mP (that is, monotone polynomial-time).  The monotonicity requirement applies only to the input bits, not to the bits that are guessed nondeterministically. So, in the corresponding circuit, one can have NOT gates so long as they depend only on the nondeterministic guess bits.\\n\\nDefined in [GS90], where it was also shown that mNP is 'trivial': that is, it contains exactly the monotone problems in NP.\\n\\nStrictly contains mP [Raz85].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :mNP "The class of decision problems for which a 'yes' answer can be verified in mP (that is, monotone polynomial-time). The monotonicity requirement applies only to the input bits, not to the bits that are guessed nondeterministically. So, in the corresponding circuit, one can have NOT gates so long as they depend only on the nondeterministic guess bits.\\n\\nDefined in [GS90], where it was also shown that mNP is 'trivial': that is, it contains exactly the monotone problems in NP.\\n\\nStrictly contains mP [Raz85].")
 ClassAssertion(:Class :mNP)
 AnnotationAssertion(rdfs:comment :mNP "The class of decision problems for which a 'yes' answer can be verified in mP (that is, monotone polynomial-time). The monotonicity requirement applies only to the input bits, not to the bits that are guessed nondeterministically. So, in the corresponding circuit, one can have NOT gates so long as they depend only on the nondeterministic guess bits.")
 AnnotationAssertion(rdfs:label :mNP "Monotone NP")
@@ -31,4 +34,6 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1090/trans2/147/08")
     :isStrictSubClassOf :mP :mNP
 )
+ObjectPropertyAssertion(:isSubClassOf :_monotone_problems_in_NP :NP)
+AnnotationAssertion(fowl:tptp_annotation :_monotone_problems_in_NP "fof(monotone_problems_in_np_definition, axiom, (![L]: ('isMemberOf'(L, '_monotone_problems_in_NP') <=> ('isMemberOf'(L, 'NP') & is_monotone_problem(L))))).")
 )

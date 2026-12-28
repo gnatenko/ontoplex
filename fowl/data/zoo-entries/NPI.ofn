@@ -9,12 +9,12 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(:NPI))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NPI "NPI: NP-Intermediate")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPI "Sometimes used to denote the set of decision problems in NP that are neither NP-complete (that is, in NPC) nor in P.\\n\\nIs thought to contain (for example) decision versions of factoring and graph isomorphism.\\n\\nIs nonempty if P does not equal NP [Lad75].  Indeed, under this assumption, it contains an infinite number of distinct polynomial-time equivalence classes.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPI "Sometimes used to denote the set of decision problems in NP that are neither NP-complete (that is, in NPC) nor in P.\\n\\nIs thought to contain (for example) decision versions of factoring and graph isomorphism.\\n\\nIs nonempty if P does not equal NP [Lad75]. Indeed, under this assumption, it contains an infinite number of distinct polynomial-time equivalence classes.")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:NPC))
-Declaration(NamedIndividual(:FACTORING))
-Declaration(NamedIndividual(:GI))
+Declaration(NamedIndividual(:Factoring))
+Declaration(NamedIndividual(:GraphIsomorphism))
 ############################
 #   Individual Axioms
 ############################
@@ -36,13 +36,36 @@ AnnotationAssertion(rdfs:label :NP "NP")
 ClassAssertion(:Class :NPC)
 AnnotationAssertion(rdfs:label :NPC "NPC")
 # Individual: :FACTORING
-ClassAssertion(:Problem :FACTORING)
-AnnotationAssertion(rdfs:label :FACTORING "FACTORING")
+ClassAssertion(:Problem :Factoring)
+AnnotationAssertion(rdfs:label :Factoring "FACTORING")
 # "Is thought to contain (for example) decision versions of factoring..."
-ObjectPropertyAssertion(Annotation(:hypothesis "true") :isMemberOf :FACTORING :NPI)
+Declaration(NamedIndividual(:_claim_NPI_3))
+ClassAssertion(:Claim :_claim_NPI_3)
+AnnotationAssertion(:claimStatus :_claim_NPI_3 "conjectured")
+AnnotationAssertion(:claimRelation :_claim_NPI_3 :isMemberOf)
+ObjectPropertyAssertion(:claimSubject :_claim_NPI_3 :Factoring)
+ObjectPropertyAssertion(:claimObject :_claim_NPI_3 :NPI)
+
 # Individual: :GI
-ClassAssertion(:Problem :GI)
-AnnotationAssertion(rdfs:label :GI "GI")
+ClassAssertion(:Problem :GraphIsomorphism)
+AnnotationAssertion(rdfs:label :GraphIsomorphism "GI")
 # "...and graph isomorphism."
-ObjectPropertyAssertion(Annotation(:hypothesis "true") :isMemberOf :GI :NPI)
+Declaration(NamedIndividual(:_claim_NPI_4))
+ClassAssertion(:Claim :_claim_NPI_4)
+AnnotationAssertion(:claimStatus :_claim_NPI_4 "conjectured")
+AnnotationAssertion(:claimRelation :_claim_NPI_4 :isMemberOf)
+ObjectPropertyAssertion(:claimSubject :_claim_NPI_4 :GraphIsomorphism)
+ObjectPropertyAssertion(:claimObject :_claim_NPI_4 :NPI)
+
+AnnotationAssertion(fowl:tptp_annotation :NPI "fof(npi_def, axiom, ![X]: ('isMemberOf'(X, 'NPI') <=> ('isMemberOf'(X, 'NP') & ~ 'isMemberOf'(X, 'P') & ~ 'isMemberOf'(X, 'NPC')))).")
+
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Lad75]")
+    Annotation(:reference/doi "10.1145/321864.321877")
+    Annotation(rdfs:comment "Ladner's theorem states that if P != NP, then NPI is non-empty. The theorem is stronger and states that under the same assumption, NPI contains an infinite number of distinct polynomial-time equivalence classes.")
+    fowl:tptp_annotation
+    :NPI
+    "fof(ladner_theorem, axiom, ('isStrictSubClassOf'('P', 'NP') => (?[X]: 'isMemberOf'(X, 'NPI'))))."
+)
+AnnotationAssertion(Annotation(rdfs:comment "npi_problem(I) is a family of problems in NPI that are pairwise not polynomial-time equivalent.") Annotation(:reference/zoo "[Lad75]") Annotation(:reference/doi "10.1145/321864.321877") fowl:tptp_annotation :NPI "fof(npi_infinitely_many_classes, axiom, (~ 'isEqualTo'('P', 'NP') => (![I:$int, J:$int]: (($greatereq(I, 0) & $greater(J, I)) => ('isMemberOf'(npi_problem(I), 'NPI') & 'isMemberOf'(npi_problem(J), 'NPI') & ~ ('isReducibleTo_inPolyTime'(npi_problem(I), npi_problem(J)) & 'isReducibleTo_inPolyTime'(npi_problem(J), npi_problem(I)))))))).")
 )

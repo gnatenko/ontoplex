@@ -10,13 +10,13 @@ Ontology(
 # Individuals for Classes
 Declaration(NamedIndividual(:EPTAS))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :EPTAS "EPTAS: Efficient Polynomial-Time Approximation Scheme")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :EPTAS "The class of optimization problems such that, given an instance of length n, we can find a solution within a factor 1+ε of the optimum in time f(ε)p(n), where p is a polynomial and f is arbitrary.\\n\\nContains FPTAS and is contained in PTAS.\\n\\nDefined in [CT97], where the following was also shown:\\n\\nIf FPT = XP_uniform then EPTAS = PTAS.\\nIf EPTAS = PTAS then FPT = W[P].\\nIf FPT is strictly contained in W[1], then there is a natural problem that is in PTAS but not in EPTAS.  (See [CT97] for the statement of the problem, since it's not that natural.)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EPTAS "The class of optimization problems such that, given an instance of length n, we can find a solution within a factor 1+ε of the optimum in time f(ε)p(n), where p is a polynomial and f is arbitrary.\\n\\nContains FPTAS and is contained in PTAS.\\n\\nDefined in [CT97], where the following was also shown:\\n\\n* If FPT = XP_uniform then EPTAS = PTAS.\\n* If EPTAS = PTAS then FPT = W[P].\\n\\n* If FPT is strictly contained in W[1], then there is a natural problem that is in PTAS but not in EPTAS. (See [CT97] for the statement of the problem, since it's not that natural.)")
 Declaration(NamedIndividual(:FPTAS))
 Declaration(NamedIndividual(:PTAS))
 Declaration(NamedIndividual(:FPT))
 Declaration(NamedIndividual(:XP_uniform))
-Declaration(NamedIndividual(<https://ontoplex.org/W[P]>))
-Declaration(NamedIndividual(<https://ontoplex.org/W[1]>))
+Declaration(NamedIndividual(<https://ontoplex.org/W(P)>))
+Declaration(NamedIndividual(<https://ontoplex.org/W(1)>))
 # Individuals for Reified Facts
 Declaration(NamedIndividual(:_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS))
 Declaration(NamedIndividual(:_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP))
@@ -29,8 +29,8 @@ ClassAssertion(:Class :FPTAS)
 ClassAssertion(:Class :PTAS)
 ClassAssertion(:Class :FPT)
 ClassAssertion(:Class :XP_uniform)
-ClassAssertion(:Class <https://ontoplex.org/W[P]>)
-ClassAssertion(:Class <https://ontoplex.org/W[1]>)
+ClassAssertion(:Class <https://ontoplex.org/W(P)>)
+ClassAssertion(:Class <https://ontoplex.org/W(1)>)
 ClassAssertion(:AbstractEntity :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS)
 ClassAssertion(:AbstractEntity :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP)
 ClassAssertion(:AbstractEntity :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS)
@@ -48,8 +48,8 @@ AnnotationAssertion(rdfs:label :FPTAS "FPTAS")
 AnnotationAssertion(rdfs:label :PTAS "PTAS")
 AnnotationAssertion(rdfs:label :FPT "FPT")
 AnnotationAssertion(rdfs:label :XP_uniform "XP_uniform")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/W[P]> "W[P]")
-AnnotationAssertion(rdfs:label <https://ontoplex.org/W[1]> "W[1]")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/W(P)> "W[P]")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/W(1)> "W[1]")
 ############################
 #   Object Property Assertions
 ############################
@@ -62,20 +62,23 @@ ObjectPropertyAssertion(:isSubClassOf :EPTAS :PTAS)
 ############################
 # Fact 1: If FPT = XP_uniform then EPTAS = PTAS. [CT97]
 AnnotationAssertion(:comment :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "Represents the statement: If FPT = XP_uniform then EPTAS = PTAS.")
-AnnotationAssertion(:hypothesis :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "True")
+
 AnnotationAssertion(:reference/zoo :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "[CT97]")
 AnnotationAssertion(:reference/eccc :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "http://eccc.uni-trier.de/eccc-reports/1997/TR97-001/")
 AnnotationAssertion(:reference/doi :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "10.1016/s0020-0190(97)00164-6")
 # Fact 2: If EPTAS = PTAS then FPT = W[P]. [CT97]
 AnnotationAssertion(:comment :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "Represents the statement: If EPTAS = PTAS then FPT = W[P].")
-AnnotationAssertion(:hypothesis :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "True")
+
 AnnotationAssertion(:reference/zoo :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "[CT97]")
 AnnotationAssertion(:reference/eccc :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "http://eccc.uni-trier.de/eccc-reports/1997/TR97-001/")
 AnnotationAssertion(:reference/doi :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "10.1016/s0020-0190(97)00164-6")
 # Fact 3: If FPT is strictly contained in W[1], then there is a natural problem that is in PTAS but not in EPTAS. [CT97]
 AnnotationAssertion(:comment :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "Represents the statement: If FPT is strictly contained in W[1], then there is a natural problem that is in PTAS but not in EPTAS. This implies that EPTAS is a strict subclass of PTAS under this condition. The original text notes: (See [CT97] for the statement of the problem, since it's not that natural.)")
-AnnotationAssertion(:hypothesis :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "True")
+
 AnnotationAssertion(:reference/zoo :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "[CT97]")
 AnnotationAssertion(:reference/eccc :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "http://eccc.uni-trier.de/eccc-reports/1997/TR97-001/")
 AnnotationAssertion(:reference/doi :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "10.1016/s0020-0190(97)00164-6")
+AnnotationAssertion(Annotation(:reference/zoo "[CT97]") fowl:tptp_annotation :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "fof(fpt_eq_xp_uniform_implies_eptas_eq_ptas, axiom, ('isEqualTo'('FPT', 'XP_uniform') => 'isEqualTo'('EPTAS', 'PTAS'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[CT97]") fowl:tptp_annotation :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "fof(eptas_eq_ptas_implies_fpt_eq_wp, axiom, ('isEqualTo'('EPTAS', 'PTAS') => 'isEqualTo'('FPT', 'W(P)'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[CT97]") fowl:tptp_annotation :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "fof(fpt_strict_in_w1_implies_eptas_strict_in_ptas, axiom, ('isStrictSubClassOf'('FPT', 'W(1)') => 'isStrictSubClassOf'('EPTAS', 'PTAS'))).")
 )

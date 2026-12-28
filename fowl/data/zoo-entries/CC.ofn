@@ -7,13 +7,15 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:NC))
+ClassAssertion(:Class :NC)
 ############################
 #   Named Individuals
 ############################
 # Individual: :CC (:CC)
 Declaration(NamedIndividual(:CC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :CC "CC: Comparator Circuits")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC "A comparator gate consists of two inputs and outputs the minimum of its two inputs on its first output wire and outputs the maximum of its two inputs on its second output wire. One important restriction is that each output of a comparator gate has fanout at most one. The Comparator Circuit Value Problem (CCVP) is defined as following. Given a circuit composed of comparator gates, the inputs to the circuit, and one output of the circuit, calculate the value of this output.\\n\\nCC is defined as the class of problems log-space many-one reducible to CCVP [MS89]. At present it is only known that NL\\subseteqCC\\subseteqP [MS89]. CC is an example of a complexity class neither known to be in NC nor P-complete.\\n\\nNatural complete problems for the CC class include Stable Marriage Problem, Stable Roommate Problem, Lex-first Maximal Matching [Sub94].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC "A comparator gate consists of two inputs and outputs the minimum of its two inputs on its first output wire and outputs the maximum of its two inputs on its second output wire. One important restriction is that each output of a comparator gate has fanout at most one. The Comparator Circuit Value Problem (CCVP) is defined as following. Given a circuit composed of comparator gates, the inputs to the circuit, and one output of the circuit, calculate the value of this output.\\n\\nCC is defined as the class of problems log-space many-one reducible to CCVP [MS89]. At present it is only known that NL⊆CC⊆P [MS89]. CC is an example of a complexity class neither known to be in NC nor P-complete.\\n\\nNatural complete problems for the CC class include Stable Marriage Problem, Stable Roommate Problem, Lex-first Maximal Matching [Sub94].")
 ClassAssertion(:Class :CC)
 AnnotationAssertion(rdfs:comment :CC "The class of problems log-space many-one reducible to the Comparator Circuit Value Problem (CCVP).")
 AnnotationAssertion(rdfs:comment :CC "CC is an example of a complexity class that is not known to be in NC, nor is it known to be P-complete.")
@@ -97,4 +99,18 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1137/s0097539789169483")
     :isMemberOf :StableRoommate :CC
 )
+AnnotationAssertion(Annotation(:reference/zoo "[MS89]") Annotation(:reference/doi "10.1016/0022-0000(92)90024-D") fowl:tptp_annotation :CC "fof(cc_definition, axiom, (![L]: ('isMemberOf'(L, 'CC') <=> 'isReducibleTo_inLogSpace'(L, 'CCVP')))).")
+# Not known to be in NC, nor to be P-complete (as CC is closed under log-space reductions, P-completeness of CC would mean P is contained in CC).
+Declaration(NamedIndividual(:_claim_CC_1))
+ClassAssertion(:Claim :_claim_CC_1)
+AnnotationAssertion(:claimStatus :_claim_CC_1 "open")
+AnnotationAssertion(:claimRelation :_claim_CC_1 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_CC_1 :CC)
+ObjectPropertyAssertion(:claimObject :_claim_CC_1 :NC)
+Declaration(NamedIndividual(:_claim_CC_2))
+ClassAssertion(:Claim :_claim_CC_2)
+AnnotationAssertion(:claimStatus :_claim_CC_2 "open")
+AnnotationAssertion(:claimRelation :_claim_CC_2 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_CC_2 :P)
+ObjectPropertyAssertion(:claimObject :_claim_CC_2 :CC)
 )

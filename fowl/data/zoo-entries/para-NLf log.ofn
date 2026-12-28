@@ -42,4 +42,9 @@ ObjectPropertyAssertion(Annotation(:reference "Elberfeld et al, 2012") :isHardFo
 ObjectPropertyAssertion(Annotation(:reference "Elberfeld et al, 2012") :isMemberOf :ParameterizedPath :para-NL_f_log)
 # para-NL[f log] is contained within XL
 ObjectPropertyAssertion(:isSubClassOf :para-NL_f_log :XL)
+AnnotationAssertion(fowl:tptp_annotation :para-NL_f_log "fof(para_nl_f_log_has_complete_problems, axiom, (?[P]: ('isMemberOf'(P, 'para-NL_f_log') & 'isHardFor'(P, 'para-NL_f_log'))))."
+    )
+# Like para-NL, but with a bounded number of nondeterministic branches
+ObjectPropertyAssertion(:isRestrictedVersionOf :para-NL_f_log :para-NL)
+ObjectPropertyAssertion(:isSubClassOf :para-NL_f_log :para-NL)
 )

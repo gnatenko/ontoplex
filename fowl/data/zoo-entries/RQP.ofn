@@ -8,7 +8,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
 Declaration(NamedIndividual(:RQP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RQP "RQP: One-sided Error Extension of EQP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :RQP "The class of questions that can be answered by a QTM that accepts with probability 0 when the true answer is no, and accepts with probability at least 1/2 when the true answer is yes.  Since one of the probabilities has to vanish, RQP has the same technical caveats as EQP.\\n\\nContains ZQP and RBQP, and is contained in BQP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RQP "The class of questions that can be answered by a QTM that accepts with probability 0 when the true answer is no, and accepts with probability at least 1/2 when the true answer is yes. Since one of the probabilities has to vanish, RQP has the same technical caveats as EQP.\\n\\nContains ZQP and RBQP, and is contained in BQP.")
 Declaration(NamedIndividual(:EQP))
 Declaration(NamedIndividual(:ZQP))
 Declaration(NamedIndividual(:RBQP))

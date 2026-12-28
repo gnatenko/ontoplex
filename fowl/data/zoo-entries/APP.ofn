@@ -4,14 +4,16 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:FewP))
+ClassAssertion(:Class :FewP)
     Declaration(NamedIndividual(:APP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :APP "APP: Amplified PP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :APP "Roughly, the class of decision problems for which the following holds.  For all polynomials p(n), there exist GapP functions f and g such that for all inputs x with n=|x|,\\n\\nIf the answer is \"yes\" then 1 > f(x)/g(1^n) > 1-2^-p(n).\\nIf the answer is \"no\" then 0 < f(x)/g(1^n) < 2^-p(n).\\n\\nDefined in [Li93], where the following was also shown:\\n\\nAPP is contained in PP, and indeed is low for PP.\\nAPP is closed under intersection, union, and complement.\\n\\nAPP contains AWPP [Fen02].\\n\\nThe abbreviation APP is also used for Approximable in Probabilistic Polynomial Time, see AxPP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :APP "Roughly, the class of decision problems for which the following holds. For all polynomials p(n), there exist GapP functions f and g such that for all inputs x with n=|x|,\\n\\n* If the answer is \"yes\" then 1 > f(x)/g(1^n) > 1-2^{-p(n)}.\\n* If the answer is \"no\" then 0 < f(x)/g(1^n) < 2^{-p(n)}.\\n\\nDefined in [Li93], where the following was also shown:\\n\\n* APP is contained in PP, and indeed is low for PP.\\n* APP is closed under intersection, union, and complement.\\n\\nAPP contains AWPP [Fen02].\\n\\nThe abbreviation APP is also used for Approximable in Probabilistic Polynomial Time, see AxPP.\\n\\nContains FewP [Li93] and contains YQP*, YMA*, and YP* [Yir24].")
     Declaration(NamedIndividual(:PP))
     Declaration(NamedIndividual(:AWPP))
-    Declaration(NamedIndividual(<https://ontoplex.org/PP^APP>))
+    Declaration(NamedIndividual(<https://ontoplex.org/PP~APP>))
     Declaration(NamedIndividual(:AxPP))
-    Declaration(NamedIndividual(:app_complete_problem))
+    
     ############################
     #   Class: APP
     ############################
@@ -19,27 +21,24 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :APP "Roughly, the class of 
     AnnotationAssertion(rdfs:label :APP "Amplified PP")
     AnnotationAssertion(rdfs:comment :APP "Roughly, the class of decision problems for which the following holds. For all polynomials p(n), there exist GapP functions f and g such that for all inputs x with n=|x|, If the answer is 'yes' then 1 > f(x)/g(1[power]n) > 1-2[power]-p(n). If the answer is 'no' then 0 < f(x)/g(1[power]n) < 2[power]-p(n).")
     AnnotationAssertion(:reference/zoo :APP "[Li93]")
-    AnnotationAssertion(:reference/doi :APP "10.1305/ndjfl/1093634488")
     AnnotationAssertion(rdfs:comment :APP "The abbreviation APP is also used for Approximable in Probabilistic Polynomial Time, see AxPP.")
     # APP is contained in PP. [Li93]
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") Annotation(:reference/doi "10.1305/ndjfl/1093634488") :isSubClassOf :APP :PP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") :isSubClassOf :APP :PP)
     # APP is low for PP. [Li93]
     # This is formalised as PP[power]APP = PP.
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") Annotation(:reference/doi "10.1305/ndjfl/1093634488") :isEqualTo <https://ontoplex.org/PP^APP> :PP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") :isEqualTo <https://ontoplex.org/PP~APP> :PP)
     # APP is closed under complement. [Li93]
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") Annotation(:reference/doi "10.1305/ndjfl/1093634488") :isClassOfComplementsFor :APP :APP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") :isClassOfComplementsFor :APP :APP)
     # APP is closed under intersection. [Li93]
     Declaration(NamedIndividual(:_fact_app_closed_under_intersection))
     ClassAssertion(:AbstractEntity :_fact_app_closed_under_intersection)
     AnnotationAssertion(rdfs:comment :_fact_app_closed_under_intersection "APP is closed under intersection.")
     AnnotationAssertion(:reference/zoo :_fact_app_closed_under_intersection "[Li93]")
-    AnnotationAssertion(:reference/doi :_fact_app_closed_under_intersection "10.1305/ndjfl/1093634488")
     # APP is closed under union. [Li93]
     Declaration(NamedIndividual(:_fact_app_closed_under_union))
     ClassAssertion(:AbstractEntity :_fact_app_closed_under_union)
     AnnotationAssertion(rdfs:comment :_fact_app_closed_under_union "APP is closed under union.")
     AnnotationAssertion(:reference/zoo :_fact_app_closed_under_union "[Li93]")
-    AnnotationAssertion(:reference/doi :_fact_app_closed_under_union "10.1305/ndjfl/1093634488")
     # APP contains AWPP. [Fen02]
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Fen02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-036/") Annotation(:reference/doi "10.1007/s00224-002-1089-8") :isSubClassOf :AWPP :APP)
     ############################
@@ -48,11 +47,27 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :APP "Roughly, the class of 
     ClassAssertion(:Class :PP)
     ClassAssertion(:Class :AWPP)
     ClassAssertion(:Class :AxPP)
-    # Helper individual for the oracle in PP[power]APP
-    ClassAssertion(:Oracle :app_complete_problem)
-    AnnotationAssertion(rdfs:comment :app_complete_problem "A generic problem that is complete for the class APP, used as an oracle for relativization.")
+    
+    
+    
     # Helper individual for the relativised class PP[power]APP
-    ClassAssertion(:Class.Relative <https://ontoplex.org/PP^APP>)
-    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP^APP> :PP)
-    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^APP> :app_complete_problem)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/PP~APP>)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP~APP> :PP)
+    ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/PP~APP> :APP)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PP~APP> "PP^APP")
+AnnotationAssertion(Annotation(:reference/zoo "[Li93]") fowl:tptp_annotation :APP "fof(app_is_closed_under_intersection, axiom, (![L1, L2]: (('isMemberOf'(L1, 'APP') & 'isMemberOf'(L2, 'APP')) => 'isMemberOf'(intersection(L1, L2), 'APP')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Li93]") fowl:tptp_annotation :APP "fof(app_is_closed_under_union, axiom, (![L1, L2]: (('isMemberOf'(L1, 'APP') & 'isMemberOf'(L2, 'APP')) => 'isMemberOf'(union(L1, L2), 'APP')))).")
+# Definition of APP by GapP functions f and g. [Li93]
+AnnotationAssertion(Annotation(:reference/zoo "[Li93]") fowl:tptp_annotation :APP "fof(app_definition, axiom, (![L]: ('isMemberOf'(L, 'APP') <=> (![P]: (is_polynomial(P) => (?[F, G]: ('isMemberOf'(F, 'GapP') & 'isMemberOf'(G, 'GapP') & (![X]: ($greater(apply(G, unary(length(X))), 0) & (is_yes_instance(L, X) => ($less(apply(F, X), apply(G, unary(length(X)))) & $less($product($difference($power(2, apply(P, length(X))), 1), apply(G, unary(length(X)))), $product($power(2, apply(P, length(X))), apply(F, X))))) & (is_no_instance(L, X) => ($less(0, apply(F, X)) & $less($product($power(2, apply(P, length(X))), apply(F, X)), apply(G, unary(length(X))))))))))))))).")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Li93]") :isSubClassOf :FewP :APP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Yir24]") Annotation(:reference/arxiv "2403.09994") Annotation(:reference/doi "10.4086/toc.2025.v021a007") :isSubClassOf <https://ontoplex.org/YP*> :APP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Yir24]") Annotation(:reference/arxiv "2403.09994") Annotation(:reference/doi "10.4086/toc.2025.v021a007") :isSubClassOf <https://ontoplex.org/YQP*> :APP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Yir24]") Annotation(:reference/arxiv "2403.09994") Annotation(:reference/doi "10.4086/toc.2025.v021a007") :isSubClassOf <https://ontoplex.org/YMA*> :APP)
+Declaration(NamedIndividual(<https://ontoplex.org/YP*>))
+Declaration(NamedIndividual(<https://ontoplex.org/YQP*>))
+Declaration(NamedIndividual(<https://ontoplex.org/YMA*>))
+ClassAssertion(:Class <https://ontoplex.org/YP*>)
+ClassAssertion(:Class <https://ontoplex.org/YQP*>)
+ClassAssertion(:Class <https://ontoplex.org/YMA*>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/YMA*> "Mentioned in the Zoo entry APP. The Zoo has no entry for it and does not define it.")
 )

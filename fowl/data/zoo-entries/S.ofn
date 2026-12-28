@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:S_neq))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :S_neq "S^≠: Exclusive Stochastic Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_neq "The class of languages L for which there is a real number p, and probabilistic finite automaton M, such that:\\n * If x is in L, then M accepts x with some probability not exactly equal to p\\n * If x is not in L, then M accepts x with probability exactly equal to p.\\nDefined in Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081v2, where it was shown that S^≠ = NQL.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_neq "The class of languages L for which there is a real number p, and probabilistic finite automaton M, such that:\\n* If x is in L, then M accepts x with some probability not exactly equal to p\\n* If x is not in L, then M accepts x with probability exactly equal to p.\\nDefined in (Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081v2), where it was shown that S^≠ = NQL.")
 Declaration(NamedIndividual(:NQL))
 ClassAssertion(:Class :S_neq)
 AnnotationAssertion(rdfs:label :S_neq "S^≠")
@@ -15,4 +15,5 @@ ObjectPropertyAssertion(
     Annotation(:reference "Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081v2")
     :isEqualTo :S_neq :NQL
 )
+AnnotationAssertion(Annotation(:comment "The class of languages L for which there is a real number p, and probabilistic finite automaton M, such that: * If x is in L, then M accepts x with some probability not exactly equal to p * If x is not in L, then M accepts x with probability exactly equal to p.") Annotation(:reference "Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081v2") fowl:tptp_annotation :S_neq "fof(s_neq_definition, axiom, (![L]: ('isMemberOf'(L, 'S_neq') <=> (?[P:$real, M]: (is_probabilistic_finite_automaton(M) & (![X]: ((is_in_language(X, L) => (acceptance_probability(M, X) != P)) & (~ is_in_language(X, L) => (acceptance_probability(M, X) = P))))))))).")
 )

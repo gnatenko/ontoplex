@@ -6,26 +6,23 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(zoo:=<https://ontoplex.org/zoo/>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(:HeurNTIME_deltafn))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurNTIME_deltafn "HeurNTIME_\\delta(f(n)): Heuristic {{zcls|n|ntime}}")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurNTIME_deltafn "Defined as Heur_\\deltaDTIME, but for non-deterministic heuristic algorithms.\\n\\nPer07.")
-Declaration(NamedIndividual(:HeurDTIME_deltafn))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurNTIME_deltafn "HeurNTIME_δ(f(n)): Heuristic NTIME")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurNTIME_deltafn "Defined as Heur_δDTIME, but for non-deterministic heuristic algorithms.\\n\\nNP is not contained in HeurNTIME_{1/2+1/{n^a}}(n^c) for any constants a,c [Per07].")
+
 ############################
 #   Classes
 ############################
 ClassAssertion(:Class :HeurNTIME_deltafn)
 AnnotationAssertion(rdfs:comment :HeurNTIME_deltafn "The complexity class HeurNTIME_delta(f(n)), for some function f and parameter delta.")
-ClassAssertion(:Class :HeurDTIME_deltafn)
-AnnotationAssertion(rdfs:comment :HeurDTIME_deltafn "The complexity class HeurDTIME_delta(f(n)), which serves as the base for the definition of HeurNTIME_delta(f(n)).")
+Declaration(NamedIndividual(:HeurDTIME_delta_f))
+ClassAssertion(:Class :HeurDTIME_delta_f)
+AnnotationAssertion(rdfs:comment :HeurDTIME_delta_f "The complexity class HeurDTIME_delta(f(n)), which serves as the base for the definition of HeurNTIME_delta(f(n)).")
 ############################
 #   Object Properties
 ############################
-ObjectPropertyAssertion(
-    Annotation(:reference "Per07")
-    Annotation(rdfs:comment "HeurNTIME_delta(f(n)) is defined as the non-deterministic version of Heur_deltaDTIME(f(n)).")
-    :extendsByNondeterminism
-    :HeurNTIME_deltafn
-    :HeurDTIME_deltafn
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Per07]") Annotation(rdfs:comment "HeurNTIME_delta(f(n)) is defined as the non-deterministic version of Heur_deltaDTIME(f(n)).") :extendsByNondeterminism :HeurNTIME_deltafn :HeurDTIME_delta_f)
+AnnotationAssertion(Annotation(:reference/zoo "[Per07]") Annotation(rdfs:comment "For any constants a and c, NP is not contained in the class of problems solvable by nondeterministic heuristics in time n[power]c that are correct with probability 1/2 + 1/n[power]a. Here the subscript is read as success probability, as in [Per07], while delta in the Zoo definition is a failure probability. heur_ntime_with_success(D, F) is the class with success probability D and time bound F; half_plus_inverse_n_power(A) is the function 1/2 + 1/n[power]A; an inclusion of NP means that every NP problem paired with the uniform distribution is in the class.") fowl:tptp_annotation :HeurNTIME_deltafn "fof(np_not_in_heurntime, axiom, (![A:$int, C:$int]: (($greater(A, 0) & $greater(C, 0)) => ~ 'isSubClassOf'('NP', heur_ntime_with_success(half_plus_inverse_n_power(A), n_power(C)))))).")
 )

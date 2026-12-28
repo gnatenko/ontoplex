@@ -12,7 +12,7 @@ Ontology(
     ClassAssertion(:Class :QP)
     AnnotationAssertion(rdfs:label :QP "Quasipolynomial-Time")
     AnnotationAssertion(<https://ontoplex.org/zoo/head> :QP "QP: Quasipolynomial-Time")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :QP "Equals DTIME(2^polylog(n)).")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :QP "Equals DTIME(2^{polylog(n)}).")
     AnnotationAssertion(rdfs:comment :QP "The class of problems solvable in quasipolynomial time on a deterministic Turing machine.")
 
     # Individual: :QuasiPoly (:QuasiPoly)

@@ -6,16 +6,16 @@ Ontology(
     # Declarations of individuals
     Declaration(NamedIndividual(:QNC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QNC "QNC: Quantum NC")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QNC "The class of decision problems solvable by polylogarithmic-depth quantum circuits with bounded probability of error.  (A uniformity condition may also be imposed.)\\n\\nHas the same relation to NC as BQP does to P.\\n\\n[CW00] showed that factoring is in ZPP with a QNC oracle.\\n\\nIs incomparable with BPP as far as anyone knows.\\n\\nSee also: RNC.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QNC "The class of decision problems solvable by polylogarithmic-depth quantum circuits with bounded probability of error. (A uniformity condition may also be imposed.)\\n\\nHas the same relation to NC as BQP does to P.\\n\\n[CW00] showed that factoring is in ZPP with a QNC oracle.\\n\\nIs incomparable with BPP as far as anyone knows.\\n\\nSee also: RNC.")
     Declaration(NamedIndividual(:NC))
     Declaration(NamedIndividual(:BQP))
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:BPP))
     Declaration(NamedIndividual(:RNC))
     Declaration(NamedIndividual(:ZPP))
-    Declaration(NamedIndividual(:factoring))
-    Declaration(NamedIndividual(<https://ontoplex.org/ZPP^QNC>))
-    Declaration(NamedIndividual(:QNC-complete))
+    Declaration(NamedIndividual(:Factoring))
+    Declaration(NamedIndividual(<https://ontoplex.org/ZPP~QNC>))
+    
     # Type assertions for individuals
     ClassAssertion(:Class :QNC)
     ClassAssertion(:Class :NC)
@@ -24,9 +24,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QNC "The class of decision 
     ClassAssertion(:Class :BPP)
     ClassAssertion(:Class :RNC)
     ClassAssertion(:Class :ZPP)
-    ClassAssertion(:Problem :factoring)
-    ClassAssertion(:Class.Relative <https://ontoplex.org/ZPP^QNC>)
-    ClassAssertion(:Oracle :QNC-complete)
+    ClassAssertion(:Problem :Factoring)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/ZPP~QNC>)
+    
     # Definition and properties of QNC
     AnnotationAssertion(rdfs:comment :QNC "The class of decision problems solvable by polylogarithmic-depth quantum circuits with bounded probability of error. A uniformity condition may also be imposed.")
     
@@ -34,25 +34,32 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QNC "The class of decision 
     AnnotationAssertion(rdfs:seeAlso :QNC :RNC)
     # Formalises: QNC has the same relation to NC as BQP does to P.
     # This implies QNC is a bounded-probability extension of NC.
-    ObjectPropertyAssertion(:extendsByBoundedProbability :QNC :NC)
+    
     ObjectPropertyAssertion(Annotation(rdfs:comment "This formalises the statement that QNC has the same relation to NC as BQP does to P.") :extendsByBoundedProbability :QNC :NC)
     # Formalises: [CW00] showed that factoring is in ZPP with a QNC oracle.
-    # We model this by defining the relativized class ZPP[power]QNC and a QNC-complete oracle problem.
-    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ZPP^QNC> :ZPP)
-    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ZPP^QNC> :QNC-complete)
-    # The oracle for QNC is a QNC-complete problem.
-    ObjectPropertyAssertion(:isHardFor :QNC-complete :QNC)
-    ObjectPropertyAssertion(:isMemberOf :QNC-complete :QNC)
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[CW00]") Annotation(:reference/arxiv "quant-ph/0006004") Annotation(:reference/doi "10.1109/sfcs.2000.892140") :isMemberOf :factoring <https://ontoplex.org/ZPP^QNC>)
+    # We model this by the relativized class ZPP[power]QNC, whose oracle is the class QNC.
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ZPP~QNC> :ZPP)
+    ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/ZPP~QNC> :QNC)
+    
+    
+    
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[CW00]") Annotation(:reference/arxiv "quant-ph/0006004") Annotation(:reference/doi "10.1109/sfcs.2000.892140") :isMemberOf :Factoring <https://ontoplex.org/ZPP~QNC>)
     # Formalises: Is incomparable with BPP as far as anyone knows.
-    ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        Annotation(rdfs:comment "It is not known if QNC is a subclass of BPP.")
-        :isNotSubClassOf :QNC :BPP
-    )
-    ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        Annotation(rdfs:comment "It is not known if BPP is a subclass of QNC.")
-        :isNotSubClassOf :BPP :QNC
-    )
+    Declaration(NamedIndividual(:_claim_QNC_3))
+ClassAssertion(:Claim :_claim_QNC_3)
+AnnotationAssertion(:claimStatus :_claim_QNC_3 "open")
+AnnotationAssertion(:claimRelation :_claim_QNC_3 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_QNC_3 :QNC)
+ObjectPropertyAssertion(:claimObject :_claim_QNC_3 :BPP)
+AnnotationAssertion(:comment :_claim_QNC_3 "It is not known if QNC is a subclass of BPP.")
+
+    Declaration(NamedIndividual(:_claim_QNC_4))
+ClassAssertion(:Claim :_claim_QNC_4)
+AnnotationAssertion(:claimStatus :_claim_QNC_4 "open")
+AnnotationAssertion(:claimRelation :_claim_QNC_4 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_QNC_4 :BPP)
+ObjectPropertyAssertion(:claimObject :_claim_QNC_4 :QNC)
+AnnotationAssertion(:comment :_claim_QNC_4 "It is not known if BPP is a subclass of QNC.")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ZPP~QNC> "ZPP^QNC")
 )

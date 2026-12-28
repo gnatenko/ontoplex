@@ -8,7 +8,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:YP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :YP "YP: Your Polynomial-Time or Yaroslav-Percival")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :YP "The class of decision problems for which there exists a polynomial-time machine M such that:\\n\\nFor all input sizes n, there exists a polynomial-size advice string s_n such that M(x,s_n) outputs the correct answer for all inputs x of size n.\\nFor all inputs x and advice strings s, M(x,s) outputs either the correct answer or \"I don't know.\"\\n\\nDefined in a [http://www.scottaaronson.com/blog/?p=77 recent post] of the blog [http://www.scottaaronson.com/blog/ Shtetl-Optimized].  See there for an explanation of the class's name.\\n\\nContains ZPP by the same argument that places BPP in P/poly.\\n\\nAlso contains P with TALLY ∩ NP ∩ coNP oracle.\\n\\nIs contained in NP ∩ coNP and YPP.\\n\\nIs equal to ONP ∩ coONP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :YP "The class of decision problems for which there exists a polynomial-time machine M such that:\\n\\n* For all input sizes n, there exists a polynomial-size advice string s_n such that M(x,s_n) outputs the correct answer for all inputs x of size n.\\n* For all inputs x and advice strings s, M(x,s) outputs either the correct answer or \"I don't know.\"\\n\\nDefined in a recent post (http://www.scottaaronson.com/blog/?p=77) of the blog Shtetl-Optimized (http://www.scottaaronson.com/blog/). See there for an explanation of the class's name.\\n\\nContains ZPP by the same argument that places BPP in P/poly.\\n\\nAlso contains P with TALLY ∩ NP ∩ coNP oracle.\\n\\nIs contained in NP ∩ coNP and YPP.\\n\\nIs equal to ONP ∩ coONP.")
 Declaration(NamedIndividual(:ZPP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
@@ -19,7 +19,7 @@ Declaration(NamedIndividual(:ONP))
 Declaration(NamedIndividual(:coONP))
 Declaration(NamedIndividual(:TALLY))
 Declaration(NamedIndividual(:P_rel_TALLYintNPintCoNP))
-Declaration(NamedIndividual(:Oracle_TALLY_intersect_NP_intersect_coNP))
+
 ############################
 #   Class Assertions
 ############################
@@ -34,7 +34,8 @@ ClassAssertion(:Class :ONP)
 ClassAssertion(:Class :coONP)
 ClassAssertion(:Class :TALLY)
 ClassAssertion(:Class.Relative :P_rel_TALLYintNPintCoNP)
-ClassAssertion(:Oracle :Oracle_TALLY_intersect_NP_intersect_coNP)
+Declaration(NamedIndividual(:TALLY_intersect_NP_intersect_coNP))
+ClassAssertion(:Class :TALLY_intersect_NP_intersect_coNP)
 ############################
 #   Assertions about YP
 ############################
@@ -86,10 +87,15 @@ ObjectPropertyAssertion(
 # Definition of the relativized class P with TALLY ∩ NP ∩ coNP oracle.
 AnnotationAssertion(rdfs:comment :P_rel_TALLYintNPintCoNP "The class of problems decidable in polynomial time with an oracle for a problem in the class TALLY ∩ NP ∩ coNP.")
 ObjectPropertyAssertion(:hasBase :P_rel_TALLYintNPintCoNP :P)
-ObjectPropertyAssertion(:hasPower :P_rel_TALLYintNPintCoNP :Oracle_TALLY_intersect_NP_intersect_coNP)
-# Definition of the abstract oracle for TALLY ∩ NP ∩ coNP.
-AnnotationAssertion(rdfs:comment :Oracle_TALLY_intersect_NP_intersect_coNP "An abstract oracle representing any problem complete for the class TALLY ∩ NP ∩ coNP.")
+ObjectPropertyAssertion(:hasPowerClass :P_rel_TALLYintNPintCoNP :TALLY_intersect_NP_intersect_coNP)
+# Definition of the oracle class TALLY ∩ NP ∩ coNP.
+AnnotationAssertion(rdfs:comment :TALLY_intersect_NP_intersect_coNP "The class of problems that are in TALLY, in NP and in coNP.")
+AnnotationAssertion(fowl:tptp_annotation :TALLY_intersect_NP_intersect_coNP "fof(tally_intersect_np_intersect_conp_definition, axiom, (![L]: ('isMemberOf'(L, 'TALLY_intersect_NP_intersect_coNP') <=> ('isMemberOf'(L, 'TALLY') & 'isMemberOf'(L, 'NP') & 'isMemberOf'(L, 'coNP'))))).")
 # Complement class relationships implied by naming conventions.
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coONP :ONP)
+AnnotationAssertion(
+    Annotation(rdfs:comment "Formalisation of the fact that YP = ONP ∩ coONP.")
+    fowl:tptp_annotation :YP "fof(yp_is_onp_intersect_coonp, axiom, (![X]: ('isMemberOf'(X, 'YP') <=> ('isMemberOf'(X, 'ONP') & 'isMemberOf'(X, 'coONP')))))."
+)
 )

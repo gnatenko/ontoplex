@@ -9,9 +9,9 @@ Ontology(
     AnnotationAssertion(rdfs:comment :symP "A complexity class, alternate name for S_2P.")
     AnnotationAssertion(<https://ontoplex.org/zoo/head> :symP "symP: Alternate Name for S_2P")
 
-    Declaration(NamedIndividual(:S2P))
-    ClassAssertion(:Class :S2P)
-    AnnotationAssertion(rdfs:comment :S2P "The complexity class S_2P.")
+    Declaration(NamedIndividual(:S_2P))
+    ClassAssertion(:Class :S_2P)
+    AnnotationAssertion(rdfs:comment :S_2P "The complexity class S_2P.")
 
-    ObjectPropertyAssertion(:isEqualTo :symP :S2P)
+    ObjectPropertyAssertion(:isEqualTo :symP :S_2P)
 )

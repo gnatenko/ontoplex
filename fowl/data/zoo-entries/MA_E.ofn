@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:LinExp))
+ClassAssertion(:Bound :LinExp)
 Declaration(NamedIndividual(:MA_E))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MA_E "MA_E: Exponential-Time MA With Linear Exponent")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_E "Same as MA, except now Arthur is E instead of polynomial-time.\\n\\nIf MA_E = NEE then MA = NEXP ∩ coNEXP [IKW01].")
@@ -21,4 +23,7 @@ AnnotationAssertion(rdfs:comment :MA_E "Same as MA, except now Arthur is E inste
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNEXP :NEXP)
 AnnotationAssertion(:reference/zoo :MA_E "[IKW01]")
 AnnotationAssertion(:reference/doi :MA_E "10.1016/S0022-0000(02)00024-7")
+AnnotationAssertion(Annotation(:reference/zoo "[IKW01]") Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7") fowl:tptp_annotation :MA_E "fof(ikw01_ma_e_theorem, axiom, ('isEqualTo'('MA_E', 'NEE') => (![P]: ('isMemberOf'(P, 'MA') <=> ('isMemberOf'(P, 'NEXP') & 'isMemberOf'(P, 'coNEXP')))))).")
+# Arthur runs in time 2^O(n), the time bound of E.
+ObjectPropertyAssertion(:maTime :MA_E :LinExp)
 )

@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:QCPH))
+ClassAssertion(:Class :QCPH)
 ############################
 #   New Object Properties
 ############################
@@ -13,12 +15,12 @@ Ontology(
 # Class: QPH
 Declaration(NamedIndividual(:QPH))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QPH "QPH: Quantum PH")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPH "A bounded-error quantum generalization of PH in which all proofs are mixed quantum states, and the verifier is a quantum circuit. Note the utilization of mixed states is non-trivial, due to the presence of alternating quantifiers.\\n\\nDefined in [GSSSY18].\\n\\nContains QMA(2). \\n\\nIts second and third levels, QΣ_2 and QΣ_3, are contained in EXP and NEXP, respectively [GSSSY18]. \\n\\nIn contrast to  PH, it is open whether QΣ_2=QΠ_2 collapses QPH to its second level.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPH "A bounded-error quantum generalization of PH in which all proofs are un-entangled mixed quantum states, and the verifier is a quantum circuit. Note the utilization of mixed states is non-trivial, due to the presence of alternating quantifiers.\\n\\nDefined in [GSSSY18].\\n\\nContains QMA(2).\\n\\nContains PH and QCPH [GY24].\\n\\nIts second and third levels, QΣ_2 and QΣ_3, are contained in EXP and NEXP, respectively [GSSSY18].\\n\\nIn contrast to PH, it is open whether QΣ_2=QΠ_2 collapses QPH to its second level.")
 ClassAssertion(:Class :QPH)
 AnnotationAssertion(Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") rdfs:comment :QPH "A bounded-error quantum generalization of PH in which all proofs are mixed quantum states, and the verifier is a quantum circuit. Note the utilization of mixed states is non-trivial, due to the presence of alternating quantifiers.")
-ObjectPropertyAssertion(:extendsByQuantumComputation :QPH :PH)
+ObjectPropertyAssertion(:extendsByQuantumness :QPH :PH)
 ObjectPropertyAssertion(:isUnionOf :QPH :_qph)
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QMA[2]> :QPH)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QMA(2)> :QPH)
 # Class: PH
 Declaration(NamedIndividual(:PH))
 ClassAssertion(:Class :PH)
@@ -36,27 +38,30 @@ ObjectPropertyAssertion(:isLevelOf :_qph_level3 :_qph)
 # Level relation
 ObjectPropertyAssertion(:isNextLevel :_qph_level2 :_qph_level3)
 # Class: QMA[2]
-Declaration(NamedIndividual(<https://ontoplex.org/QMA[2]>))
-ClassAssertion(:Class <https://ontoplex.org/QMA[2]>)
+Declaration(NamedIndividual(<https://ontoplex.org/QMA(2)>))
+ClassAssertion(:Class <https://ontoplex.org/QMA(2)>)
 # Class: Q[Sigma]_2
-Declaration(NamedIndividual(<https://ontoplex.org/QΣ_2>))
-ClassAssertion(:Class <https://ontoplex.org/QΣ_2>)
-ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/QΣ_2> :_qph_level2)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") :isSubClassOf <https://ontoplex.org/QΣ_2> :EXP)
+Declaration(NamedIndividual(:QΣ_2))
+ClassAssertion(:Class :QΣ_2)
+ObjectPropertyAssertion(:isOnLevel :QΣ_2 :_qph_level2)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") :isSubClassOf :QΣ_2 :EXP)
 # Class: Q[Pi]_2
-Declaration(NamedIndividual(<https://ontoplex.org/QΠ_2>))
-ClassAssertion(:Class <https://ontoplex.org/QΠ_2>)
-ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/QΠ_2> :_qph_level2)
-ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/QΠ_2> <https://ontoplex.org/QΣ_2>)
+Declaration(NamedIndividual(:QΠ_2))
+ClassAssertion(:Class :QΠ_2)
+ObjectPropertyAssertion(:isOnLevel :QΠ_2 :_qph_level2)
+ObjectPropertyAssertion(:isClassOfComplementsFor :QΠ_2 :QΣ_2)
 # Class: Q[Sigma]_3
-Declaration(NamedIndividual(<https://ontoplex.org/QΣ_3>))
-ClassAssertion(:Class <https://ontoplex.org/QΣ_3>)
-ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/QΣ_3> :_qph_level3)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") :isSubClassOf <https://ontoplex.org/QΣ_3> :NEXP)
+Declaration(NamedIndividual(:QΣ_3))
+ClassAssertion(:Class :QΣ_3)
+ObjectPropertyAssertion(:isOnLevel :QΣ_3 :_qph_level3)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") :isSubClassOf :QΣ_3 :NEXP)
 # Class: EXP
 Declaration(NamedIndividual(:EXP))
 ClassAssertion(:Class :EXP)
 # Class: NEXP
 Declaration(NamedIndividual(:NEXP))
 ClassAssertion(:Class :NEXP)
+AnnotationAssertion(Annotation(:hypothesis "It is open whether Q[Sigma]_2=Q[Pi]_2 collapses QPH to its second level.") Annotation(:reference/zoo "[GSSSY18]") Annotation(:reference/doi "10.1007/s00037-022-00231-8") :openFormula :QPH "fof(qph_collapse_hypothesis, hypothesis, ('isEqualTo'('QΣ_2', 'QΠ_2') => 'isEqualTo'('QPH', 'QΣ_2'))).")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GY24]") Annotation(:reference/arxiv "2401.01453") Annotation(:reference/doi "10.4230/LIPIcs.CCC.2024.6") :isSubClassOf :PH :QPH)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GY24]") Annotation(:reference/arxiv "2401.01453") Annotation(:reference/doi "10.4230/LIPIcs.CCC.2024.6") :isSubClassOf :QCPH :QPH)
 )

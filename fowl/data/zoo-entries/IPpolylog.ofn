@@ -7,12 +7,12 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:IP_polylog))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :IP_polylog "IP[polylog]:")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :IP_polylog "* Alternate name for AM[polylog].")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :IP_polylog "IP[polylog]: IP With Polylog Rounds")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :IP_polylog "Alternate name for AM[polylog].")
     
     
     ClassAssertion(:Class :IP_polylog)
-    Declaration(NamedIndividual(:AM_polylog))
-    ClassAssertion(:Class :AM_polylog)
-    ObjectPropertyAssertion(:isEqualTo :IP_polylog :AM_polylog)
+    Declaration(NamedIndividual(<https://ontoplex.org/AM(polylog)>))
+    ClassAssertion(:Class <https://ontoplex.org/AM(polylog)>)
+    ObjectPropertyAssertion(:isEqualTo :IP_polylog <https://ontoplex.org/AM(polylog)>)
 )

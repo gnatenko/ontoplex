@@ -31,7 +31,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/zoo "[TV02]")
     Annotation(:reference/doi "10.1007/s00037-007-0233-x")
     Annotation(:comment "BPP//log is defined as the class of problems solvable by a BPP machine that is given O(log n) advice bits, which can depend on both the machine's random coin flips and the input length n, but not on the input itself.")
-    :extendsByRandomnessDependentLogarithmicAdvice :BPP_par_log :BPP
+    :extendsByAdvice_randomnessDependentLogarithmic :BPP_par_log :BPP
 )
 # It was shown in [TV02] that if EXP is in BPP//log then EXP = BPP.
 AnnotationAssertion(
@@ -46,5 +46,19 @@ AnnotationAssertion(
     Annotation(:reference/zoo "[TV02]")
     Annotation(:reference/doi "10.1007/s00037-007-0233-x")
     rdfs:comment :BPP_par_log "If PSPACE is in BPP//log then PSPACE = BPP (captured in fowl/axioms.ofn as the TPTP formula pspace_in_bpp_par_log_implies_pspace_eq_bpp)."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
+    fowl:tptp_annotation
+    :BPP_par_log
+    "fof(exp_in_bpp_par_log_implies_exp_eq_bpp, axiom, ('isSubClassOf'('EXP', 'BPP_par_log') => 'isEqualTo'('EXP', 'BPP')))."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[TV02]")
+    Annotation(:reference/doi "10.1007/s00037-007-0233-x")
+    fowl:tptp_annotation
+    :BPP_par_log
+    "fof(pspace_in_bpp_par_log_implies_pspace_eq_bpp, axiom, ('isSubClassOf'('PSPACE', 'BPP_par_log') => 'isEqualTo'('PSPACE', 'BPP')))."
 )
 )

@@ -6,7 +6,7 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
     Declaration(NamedIndividual(<https://ontoplex.org/PP/poly>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/PP/poly> "PP/poly: Nonuniform PP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PP/poly> "Contains BQP/qpoly [Aar04b].\\n\\nIf PP/poly = P/poly then PP is contained in P/poly.  Indeed this is true with any syntactically defined class in place of PP.  An implication is that any unrelativized separation of BQP/qpoly from BQP/mpoly would imply that PP does not have polynomial-size circuits.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PP/poly> "Contains BQP/qpoly [Aar04b].\\n\\nIf PP/poly = P/poly then PP is contained in P/poly. Indeed this is true with any syntactically defined class in place of PP. An implication is that any unrelativized separation of BQP/qpoly from BQP/mpoly would imply that PP does not have polynomial-size circuits.")
     Declaration(NamedIndividual(:PP))
     Declaration(NamedIndividual(<https://ontoplex.org/BQP/qpoly>))
     Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
@@ -33,4 +33,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PP/pol
         Annotation(:comment "Definition of P/poly, which is mentioned in the text, added for completeness.")
         :extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P
     )
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/PP/poly> "fof(if_pp_poly_eq_p_poly_then_pp_in_p_poly, axiom, ('isEqualTo'('PP/poly', 'P/poly') => 'isSubClassOf'('PP', 'P/poly'))).")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/PP/poly> "fof(bqp_qpoly_mpoly_separation_implies_pp_not_in_p_poly, axiom, ('isNotSubClassOf'('BQP/qpoly', 'BQP/mpoly') => 'isNotSubClassOf'('PP', 'P/poly'))).")
 )

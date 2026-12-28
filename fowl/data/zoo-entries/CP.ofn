@@ -11,7 +11,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:CP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :CP "CP: Continuous P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :CP "Same as CLOG, except that the convergence time can be polynomial rather than logarithmic in the input size.\\n\\nDefined in [BSF02] and [SF98].\\n\\nFinding a maximum flow, which is P-complete, can be done in CP [BSF02].  Based on this the authors argue that \"P is contained in CP,\" but this seems hard to formalize, since CP is not a complexity class in the usual sense.  They also conjecture that \"CP is contained in P\" (i.e. the class of ODE's they consider can be integrated efficiently on a standard Turing machine), but this is open.\\n\\nContained in CNP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CP "Same as CLOG, except that the convergence time can be polynomial rather than logarithmic in the input size.\\n\\nDefined in [BSF02] and [SF98].\\n\\nFinding a maximum flow, which is P-complete, can be done in CP [BSF02]. Based on this the authors argue that \"P is contained in CP,\" but this seems hard to formalize, since CP is not a complexity class in the usual sense. They also conjecture that \"CP is contained in P\" (i.e. the class of ODE's they consider can be integrated efficiently on a standard Turing machine), but this is open.\\n\\nContained in CNP.")
 Declaration(NamedIndividual(:CNP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:MaxFlow))
@@ -42,25 +42,27 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[BSF02]") Annotation(:referen
 # "... can be done in CP [BSF02]."
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BSF02]") Annotation(:reference/doi "10.1006/jcom.2001.0581") :isMemberOf :MaxFlow :CP)
 # "Based on this the authors argue that "P is contained in CP," but this seems hard to formalize..."
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[BSF02]")
-    Annotation(:reference/doi "10.1006/jcom.2001.0581")
-    Annotation(:reference/zoo "[SF98]")
-    Annotation(:reference/doi "10.1016/s0167-2789(98)00057-8")
-    Annotation(:comment "The text notes that this relationship is hard to formalize, since CP is not a complexity class in the usual sense of being a set of languages decided by a Turing machine.")
-    :isSubClassOf :P :CP
-)
+Declaration(NamedIndividual(:_claim_CP_4))
+ClassAssertion(:Claim :_claim_CP_4)
+AnnotationAssertion(:claimStatus :_claim_CP_4 "open")
+AnnotationAssertion(:claimRelation :_claim_CP_4 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_CP_4 :P)
+ObjectPropertyAssertion(:claimObject :_claim_CP_4 :CP)
+AnnotationAssertion(:reference/zoo :_claim_CP_4 "[BSF02]")
+AnnotationAssertion(:reference/doi :_claim_CP_4 "10.1006/jcom.2001.0581")
+AnnotationAssertion(:comment :_claim_CP_4 "The authors of [BSF02] argue for this inclusion because maximum flow, a P-complete problem, can be done in CP. The text notes that this seems hard to formalize, since CP is not a complexity class in the usual sense.")
+
 # "They also conjecture that "CP is contained in P" ... but this is open."
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:comment "This is an open conjecture attributed to the authors of [BSF02] and [SF98].")
-    Annotation(:reference/zoo "[BSF02]")
-    Annotation(:reference/doi "10.1006/jcom.2001.0581")
-    Annotation(:reference/zoo "[SF98]")
-    Annotation(:reference/doi "10.1016/s0167-2789(98)00057-8")
-    :isSubClassOf :CP :P
-)
+Declaration(NamedIndividual(:_claim_CP_3))
+ClassAssertion(:Claim :_claim_CP_3)
+AnnotationAssertion(:claimStatus :_claim_CP_3 "conjectured")
+AnnotationAssertion(:claimRelation :_claim_CP_3 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_CP_3 :CP)
+ObjectPropertyAssertion(:claimObject :_claim_CP_3 :P)
+AnnotationAssertion(:reference/zoo :_claim_CP_3 "[BSF02]")
+AnnotationAssertion(:reference/doi :_claim_CP_3 "10.1006/jcom.2001.0581")
+AnnotationAssertion(:comment :_claim_CP_3 "Conjectured by the authors of [BSF02]: the ODEs they consider can be integrated efficiently on a standard Turing machine. This is open.")
+
 # "Contained in CNP."
 ObjectPropertyAssertion(:isSubClassOf :CP :CNP)
 )

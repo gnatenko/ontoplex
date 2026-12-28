@@ -3,11 +3,13 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/mpoly>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BQP/mpoly> "BQP/mpoly: BQP With Polynomial-Size Deterministic Merlin-Like Advice")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BQP/mpoly> "The class of languages recognized by a syntactic BQP machine with deterministic polynomial advice that depends only on the input length, such that the output is correct with probability 2/3 when the advice is good.\\n\\nCan also be defined as the class of problems solvable by a nonuniform family of polynomial-size quantum circuits, just as P/poly is the class solvable by a nonuniform family of polynomial-size classical circuits.\\n\\nReferred to with a variety of other ad hoc names, including BQP/poly on occassion.\\n\\nContains BQP/qlog, and is contained in BQP/qpoly.\\n\\nDoes not contain ESPACE [NY03].")
 Declaration(NamedIndividual(:BQP))
-Declaration(NamedIndividual(<https://ontoplex.org/BQP/poly>))
+
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/qlog>))
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/qpoly>))
 Declaration(NamedIndividual(:ESPACE))
@@ -16,7 +18,7 @@ Declaration(NamedIndividual(:ESPACE))
 ############################
 ClassAssertion(:Class <https://ontoplex.org/BQP/mpoly>)
 ClassAssertion(:Class :BQP)
-ClassAssertion(:Class <https://ontoplex.org/BQP/poly>)
+
 ClassAssertion(:Class <https://ontoplex.org/BQP/qlog>)
 ClassAssertion(:Class <https://ontoplex.org/BQP/qpoly>)
 ClassAssertion(:Class :ESPACE)
@@ -24,11 +26,11 @@ ClassAssertion(:Class :ESPACE)
 #   Object Property Assertions
 ############################
 # BQP/mpoly extends BQP by polynomial advice
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/BQP/mpoly> :BQP)
-# BQP/mpoly is an alternative name for BQP/poly
-# This encodes the Zoo text's loose remark that BQP/mpoly is 'referred to with a variety of other ad hoc names, including BQP/poly on occasion'.
-# Reviewer note: the BQP/poly entry describes BQP/poly as a distinct class; no logical contradiction arises there (it asserts BQP/poly ⊆ BQP/mpoly).
-ObjectPropertyAssertion(Annotation(rdfs:comment "Equality taken from the loose naming remark in the source text; see reviewer note on cross-entry tension with BQP/poly.") :isEqualTo <https://ontoplex.org/BQP/mpoly> <https://ontoplex.org/BQP/poly>)
+ObjectPropertyAssertion(:extendsByAdvice_mpolynomial <https://ontoplex.org/BQP/mpoly> :BQP)
+# The name BQP/poly is occasionally used for BQP/mpoly; this is an ad hoc naming remark, not an equality with the class of the Zoo entry BQP/poly.
+
+# The Zoo entry BQP/poly describes a distinct class (some answer must be given with probability 2/3 even if the advice is bad), which is contained in BQP/mpoly.
+
 # BQP/qlog is a subclass of BQP/mpoly
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/qlog> <https://ontoplex.org/BQP/mpoly>)
 # BQP/mpoly is a subclass of BQP/qpoly
@@ -44,4 +46,6 @@ It can also be defined as the class of problems solvable by a nonuniform family 
 It is referred to with a variety of other ad hoc names, including BQP/poly on occassion.
 Contains BQP/qlog, and is contained in BQP/qpoly.
 Does not contain ESPACE [NY03].")
+# Quantum analogue of P/poly: nonuniform polynomial-size quantum circuits instead of classical ones
+ObjectPropertyAssertion(:isQuantumVersionOf <https://ontoplex.org/BQP/mpoly> <https://ontoplex.org/P/poly>)
 )

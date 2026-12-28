@@ -6,7 +6,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:RG_2))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RG_2 "RG(2): Two-turn (one-round) Refereed Games")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG_2 "Same as RG, except that now the verifier can exchange only two messages with each prover. Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other.  See also RG(k).\\n\\nRG(2) is contained in PSPACE, and they are equal, unrelativized [FK97b].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG_2 "Same as RG, except that now the verifier can exchange only two messages with each prover. Messages are exchanged in parallel, so the verifier cannot process the answer from one prover before preparing the question for the other. See also RG(k).\\n\\nRG(2) is contained in PSPACE, and they are equal, unrelativized [FK97b].")
     Declaration(NamedIndividual(:PSPACE))
     Declaration(NamedIndividual(:RG))
     Declaration(NamedIndividual(:RG_k))
@@ -21,10 +21,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG_2 "Same as RG, except th
     AnnotationAssertion(rdfs:seeAlso :RG_2 :RG_k)
     AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
     ObjectPropertyAssertion(
-        Annotation(<https://ontoplex.org/zoo/body> "RG(2) is contained in PSPACE, and they are equal, unrelativized [FK97b].")
         Annotation(:reference/zoo "[FK97b]")
         Annotation(:reference/doi "10.1145/258533.258644")
         Annotation(rdfs:comment "The equality is asserted for the unrelativized classes. The containment of RG(2) in PSPACE is entailed by this equality, as :isEqualTo is a subproperty of :isSubClassOf.")
         :isEqualTo :RG_2 :PSPACE
     )
+AnnotationAssertion(Annotation(:comment "Open for constant k greater than 2. The case k=2 is known [FK97b].") :openFormula :RG_2 "fof(rg_k_pspace_conjecture, hypothesis, (![K:$int]: ($greater(K, 2) => 'isEqualTo'(rg_k(K), 'PSPACE')))).")
+ObjectPropertyAssertion(:isRestrictedVersionOf :RG_2 :RG)
 )

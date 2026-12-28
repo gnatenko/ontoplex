@@ -12,7 +12,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:RE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RE "RE: Recursively Enumerable Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :RE "The class of decision problems for which a 'yes' answer can be verified by a Turing machine in a finite amount of time.  (If the answer is 'no,' on the other hand, the machine might never halt.)\\n\\nEquivalently, the class of decision problems for which a Turing machine can list all the 'yes' instances, one by one (this is what 'enumerable' means).\\n\\nA problem C is complete for RE if (1) C is in RE and (2) any problem in RE can be reduced to C by a Turing machine.\\n\\nActually there are two types of reduction: M-reductions (for many-one), in which a single instance of the original problem is mapped to an instance of C, and T-reductions (for Turing), in which an algorithm for the original problem can make arbitrarily many calls to an oracle for C.\\n\\nRE-complete sets are also called creative sets for some reason.\\n\\nThe canonical RE-complete problem is the halting problem: i.e., given a Turing machine, does it halt when started on a blank tape?\\n\\nThe famous unsolvability of the halting problem [Tur36] implies that R does not equal RE.\\n\\nAlso, RE does not equal coRE.\\n\\nRE and coRE can be generalized to the arithmetic hierarchy AH.\\n\\nThere are problems in RE that are neither RE-complete under T-reductions, nor in R [Fri57] [Muc56].  This is the resolution of Post's problem [Pos44].\\n\\nIndeed, RE contains infinitely many nonequivalent 'T-degrees.'  (A T-degree is a class of problems, all of which can be T-reduced to one another.)  The structure of the T-degrees has been studied in more detail than you can possibly imagine [Sho99].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RE "The class of decision problems for which a 'yes' answer can be verified by a Turing machine in a finite amount of time. (If the answer is 'no,' on the other hand, the machine might never halt.)\\n\\nEquivalently, the class of decision problems for which a Turing machine can list all the 'yes' instances, one by one (this is what 'enumerable' means).\\n\\nA problem C is complete for RE if (1) C is in RE and (2) any problem in RE can be reduced to C by a Turing machine.\\n\\nActually there are two types of reduction: M-reductions (for many-one), in which a single instance of the original problem is mapped to an instance of C, and T-reductions (for Turing), in which an algorithm for the original problem can make arbitrarily many calls to an oracle for C.\\n\\nRE-complete sets are also called creative sets for some reason.\\n\\nThe canonical RE-complete problem is the halting problem: i.e., given a Turing machine, does it halt when started on a blank tape?\\n\\nThe famous unsolvability of the halting problem [Tur36] implies that R does not equal RE.\\n\\nAlso, RE does not equal coRE.\\n\\nRE and coRE can be generalized to the arithmetic hierarchy AH.\\n\\nThere are problems in RE that are neither RE-complete under T-reductions, nor in R [Fri57] [Muc56]. This is the resolution of Post's problem [Pos44].\\n\\nIndeed, RE contains infinitely many nonequivalent 'T-degrees.' (A T-degree is a class of problems, all of which can be T-reduced to one another.) The structure of the T-degrees has been studied in more detail than you can possibly imagine [Sho99].")
 ClassAssertion(:Class :RE)
 AnnotationAssertion(rdfs:comment :RE "The class of decision problems for which a yes answer can be verified by a Turing machine in a finite amount of time. (If the answer is 'no,' on the other hand, the machine might never halt.)")
 AnnotationAssertion(rdfs:comment :RE "Equivalently, the class of decision problems for which a Turing machine can list all the yes instances, one by one (this is what enumerable means).")
@@ -69,4 +69,16 @@ AnnotationAssertion(:reference/doi :_fact_posts_problem "10.1073/pnas.43.2.236")
 AnnotationAssertion(:reference/zoo :_fact_posts_problem "[Muc56]")
 AnnotationAssertion(:reference/zoo :_fact_posts_problem "[Pos44]")
 AnnotationAssertion(:reference/doi :_fact_posts_problem "10.1090/S0002-9904-1944-08111-1")
+AnnotationAssertion(
+    Annotation(:comment "This is the resolution of Post's problem [Pos44].")
+    Annotation(:reference/zoo "[Fri57]")
+    Annotation(:reference/doi "10.1073/pnas.43.2.236")
+    Annotation(:reference/zoo "[Muc56]")
+    fowl:tptp_annotation :RE "fof(re_intermediate_degrees, axiom, (?[P]: ('isMemberOf'(P, 'RE') & ~ 'isMemberOf'(P, 'R') & ~ 'isHardFor_wrtTuringReductions'(P, 'RE'))))."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Tur36]")
+    Annotation(:reference/doi "10.1112/plms/s2-42.1.230")
+    fowl:tptp_annotation :HaltingProblem "fof(halting_not_in_r, axiom, (~ 'isMemberOf'('HaltingProblem', 'R')))."
+)
 )

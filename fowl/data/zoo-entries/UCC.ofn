@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:UCC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :UCC "UCC: Unique Connected Component")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :UCC "The class of problems reducible in L to the problem of whether an undirected graph has a unique connected component.\\n\\nSee [AG00] for more information.\\n\\nEquals L. [Rei04]\\n\\nThe corresponding class for directed graphs equals NL.  On the other hand, none of that class's corresponding search problems are obviously FNL-hard.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :UCC "The class of problems reducible in L to the problem of whether an undirected graph has a unique connected component.\\n\\nSee [AG00] for more information.\\n\\nEquals L. [Rei04]\\n\\nThe corresponding class for directed graphs equals NL. On the other hand, none of that class's corresponding search problems are obviously FNL-hard.")
 Declaration(NamedIndividual(:UniqueConnectedComponent_Undirected))
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:UCC_Directed))
@@ -33,5 +33,11 @@ ClassAssertion(:Class :FNL)
 ############################
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Rei04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-094/") Annotation(:reference/doi "10.1145/1060590.1060647") :isEqualTo :UCC :L)
 ObjectPropertyAssertion(:isEqualTo :UCC_Directed :NL)
-ObjectPropertyAssertion(Annotation(:comment "The statement that none of UCC_Directed's corresponding search problems are obviously FNL-hard is a statement about the current state of knowledge, formalized as a conjecture.") :isFunctionVersionOf :FUCC_Directed :UCC_Directed)
+ObjectPropertyAssertion(Annotation(:comment "None of the search problems corresponding to UCC_Directed is obviously FNL-hard; this describes the state of knowledge and is stated as an open formula.") :isFunctionVersionOf :FUCC_Directed :UCC_Directed)
+AnnotationAssertion(fowl:tptp_annotation :UCC "fof(ucc_definition, axiom, (![P]: ('isMemberOf'(P, 'UCC') <=> 'isReducibleTo_inLogSpace'(P, 'UniqueConnectedComponent_Undirected')))).")
+AnnotationAssertion(fowl:tptp_annotation :UCC_Directed "fof(ucc_directed_definition, axiom, (![P]: ('isMemberOf'(P, 'UCC_Directed') <=> 'isReducibleTo_inLogSpace'(P, 'UniqueConnectedComponent_Directed')))).")
+# None of the corresponding search problems is obviously FNL-hard: whether one of them is FNL-hard is left open.
+AnnotationAssertion(:openFormula :FUCC_Directed "fof(fucc_directed_has_fnl_hard_problem, hypothesis, (?[P]: ('isMemberOf'(P, 'FUCC_Directed') & 'isHardFor'(P, 'FNL')))).")
+# The corresponding class for directed graphs
+ObjectPropertyAssertion(:isDirectedVersionOf :UCC_Directed :UCC)
 )

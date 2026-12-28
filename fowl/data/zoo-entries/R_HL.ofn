@@ -3,28 +3,30 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:USTCON))
+ClassAssertion(:Problem :USTCON)
 # New property declaration for randomized space, analogous to dSpace and nSpace.
 # This is needed to formalise the definition of R_HL ("Randomized Halting Logarithmic-Space").
 # Declarations of individuals mentioned in the text.
 Declaration(NamedIndividual(:R_HL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :R_HL "R_HL: Randomized Halting Logarithmic-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :R_HL "Has the same relation to L as RP does to P.  The randomized machine must halt for every input and every setting of the random tape.\\n\\nContains undirected reachability (is there a path from vertex u to vertex v in an undirected graph?) [AKL+79].\\n\\nContained in RL.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :R_HL "Has the same relation to L as RP does to P. The randomized machine must halt for every input and every setting of the random tape.\\n\\nContains undirected reachability (is there a path from vertex u to vertex v in an undirected graph?) [AKL+79].\\n\\nContained in RL.")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:RL))
-Declaration(NamedIndividual(:UndirectedReachability))
+
 Declaration(NamedIndividual(:Log))
 # Type assertions for the individuals.
 ClassAssertion(:Class :R_HL)
 ClassAssertion(:Class :L)
 ClassAssertion(:Class :RL)
-ClassAssertion(:Problem :UndirectedReachability)
+
 ClassAssertion(:Bound :Log)
-AnnotationAssertion(:comment :UndirectedReachability "is there a path from vertex u to vertex v in an undirected graph?")
+AnnotationAssertion(:comment :USTCON "is there a path from vertex u to vertex v in an undirected graph?")
 # Store original text using schema annotations
 # Formalization of facts about R_HL.
 # The name "Randomized Halting Logarithmic-Space" implies a definition analogous to RTIME or DSPACE.
 # We introduce :rSpace for this purpose, representing randomized algorithms on a Turing machine using logarithmic space.
-ObjectPropertyAssertion(:rSpace :R_HL :Log)
+
 # "Has the same relation to L as RP does to P."
 # The relation between RP and P is :extendsByRandomness.
 ObjectPropertyAssertion(
@@ -32,11 +34,9 @@ ObjectPropertyAssertion(
     :extendsByRandomness :R_HL :L
 )
 # "Contains undirected reachability (is there a path from vertex u to vertex v in an undirected graph?)"
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[AKL+79]")
-    Annotation(:reference/doi "10.1109/sfcs.1979.34")
-    :isMemberOf :UndirectedReachability :R_HL
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AKL+79]") Annotation(:reference/doi "10.1109/sfcs.1979.34") :isMemberOf :USTCON :R_HL)
 # "Contained in RL."
 ObjectPropertyAssertion(:isSubClassOf :R_HL :RL)
+# The machine must halt for every input and every setting of the random tape (for RL: with probability 1).
+ObjectPropertyAssertion(:isRestrictedVersionOf :R_HL :RL)
 )

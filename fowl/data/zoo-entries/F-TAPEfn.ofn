@@ -3,15 +3,17 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:FTime_f))
+ClassAssertion(:Class :FTime_f)
 # Declarations for individuals used in the formalization.
 # The _f suffix indicates parameterization by a function bound f.
 # The F in F-TAPE and F-TIME refers to a generic formal system, as described in the annotations.
 Declaration(NamedIndividual(:F-TAPE_f))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :F-TAPE_f "F-TAPE(f(n)): Provable DSPACE(f(n)) For Formal System F")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :F-TAPE_f "The class of decision problems that can be proven to be solvable in O(f(n)) space on a deterministic Turing machine, from the axioms of formal system F.\\n\\nDefined in [Har78].\\n\\nSee also F-TIME(f(n)).  The results about F-TAPE mirror those about F-TIME, but in some cases are sharper.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :F-TAPE_f "The class of decision problems that can be proven to be solvable in O(f(n)) space on a deterministic Turing machine, from the axioms of formal system F.\\n\\nDefined in [Har78].\\n\\nSee also F-TIME(f(n)). The results about F-TAPE mirror those about F-TIME, but in some cases are sharper.")
 Declaration(NamedIndividual(:DSPACE_f))
 Declaration(NamedIndividual(:DTIME_f))
-Declaration(NamedIndividual(:F-TIME_f))
+
 Declaration(NamedIndividual(:f))
 ############################
 #   Bound f(n)
@@ -36,10 +38,10 @@ ObjectPropertyAssertion(:dTime :DTIME_f :f)
 #   Class F-TIME(f(n))
 ############################
 # Represents the complexity class F-TIME(f(n)), which is mentioned in the text.
-ClassAssertion(:Class :F-TIME_f)
-AnnotationAssertion(:comment :F-TIME_f "The time-based analogue of F-TAPE(f(n)), mentioned as a related class. See also [Har78].")
+
+AnnotationAssertion(:comment :FTime_f "The time-based analogue of F-TAPE(f(n)), mentioned as a related class. See also [Har78].")
 # Axiom: F-TIME(f(n)) is a subclass of DTIME(f(n)).
-ObjectPropertyAssertion(:isSubClassOf :F-TIME_f :DTIME_f)
+ObjectPropertyAssertion(:isSubClassOf :FTime_f :DTIME_f)
 ############################
 #   Class F-TAPE(f(n))
 ############################
@@ -47,7 +49,7 @@ ObjectPropertyAssertion(:isSubClassOf :F-TIME_f :DTIME_f)
 ClassAssertion(:Class :F-TAPE_f)
 # Annotations capturing the definition and metadata from the text.
 AnnotationAssertion(:reference/zoo :F-TAPE_f "[Har78]")
-AnnotationAssertion(:reference/doi :F-TAPE_f "10.1016/s0378-4754(82)90618-8")
+AnnotationAssertion(:reference/doi :F-TAPE_f "10.1137/1.9781611970395")
 AnnotationAssertion(rdfs:comment :F-TAPE_f "Represents the class F-TAPE(f(n)): the set of decision problems that can be proven to be solvable in O(f(n)) space on a deterministic Turing machine, from the axioms of formal system F.")
 AnnotationAssertion(:comment :F-TAPE_f "See also F-TIME(f(n)). The results about F-TAPE mirror those about F-TIME, but in some cases are sharper.")
 # Axiom: F-TAPE(f(n)) is a subclass of DSPACE(f(n)).

@@ -12,7 +12,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:ALOGTIME))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :ALOGTIME "ALOGTIME: Logarithmic time alternating RAM")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ALOGTIME "ALOGTIME is the class of languages decidable in logarithmic time by a random access alternating Turing machine.\\n\\nKnown to be equal to U_E^*-uniform NC^1.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ALOGTIME "ALOGTIME is the class of languages decidable in logarithmic time by a random access alternating Turing machine.\\n\\nKnown to be equal to U_{E^*}-uniform NC^1.")
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:UEStarUniformNC1))
 ############################

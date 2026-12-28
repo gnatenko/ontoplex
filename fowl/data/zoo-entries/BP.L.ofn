@@ -12,8 +12,8 @@ Ontology(
 Declaration(NamedIndividual(:BP.L))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BP.L "BP•L: Bounded-Error Probabilistic L with Two Way Access to Randomness")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :BP.L "Languages decided with two sided bounded error by a log space machine with a read only tape containing random bits. In contrast with BPL, the random bits can be read multiple times without storing them in working space.\\n\\nFor example, BP•L contains RNC^1 since NC^1 is contained in L. However, this reduction does not hold for BPL.\\n\\nIt is unknown if BP•L is contained in P [Nis93].\\n\\nContained in BPP.\\n\\nContains BPL and ZP•L.")
-Declaration(NamedIndividual(:RNC1))
-Declaration(NamedIndividual(:NC1))
+Declaration(NamedIndividual(<https://ontoplex.org/RNC~1>))
+Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:BPL))
 Declaration(NamedIndividual(:ZP.L))
@@ -23,8 +23,8 @@ Declaration(NamedIndividual(:P))
 #   Class Assertions
 ############################
 ClassAssertion(:Class :BP.L)
-ClassAssertion(:Class :RNC1)
-ClassAssertion(:Class :NC1)
+ClassAssertion(:Class <https://ontoplex.org/RNC~1>)
+ClassAssertion(:Class <https://ontoplex.org/NC~1>)
 ClassAssertion(:Class :L)
 ClassAssertion(:Class :BPL)
 ClassAssertion(:Class :ZP.L)
@@ -42,7 +42,7 @@ AnnotationAssertion(Annotation(:hypothesis "true") Annotation(:reference/zoo "[N
 # BP•L contains RNC^1, since NC^1 is contained in L.
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "BP•L contains RNC^1 since NC^1 is contained in L. However, this reduction does not hold for BPL.")
-    :isSubClassOf :RNC1 :BP.L
+    :isSubClassOf <https://ontoplex.org/RNC~1> :BP.L
 )
 # Contained in BPP.
 ObjectPropertyAssertion(:isSubClassOf :BP.L :BPP)
@@ -50,4 +50,15 @@ ObjectPropertyAssertion(:isSubClassOf :BP.L :BPP)
 ObjectPropertyAssertion(:isSubClassOf :BPL :BP.L)
 # Contains ZP•L.
 ObjectPropertyAssertion(:isSubClassOf :ZP.L :BP.L)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/RNC~1> "RNC^1")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~1> "NC^1")
+Declaration(NamedIndividual(:_claim_BP_L_1))
+ClassAssertion(:Claim :_claim_BP_L_1)
+AnnotationAssertion(:claimStatus :_claim_BP_L_1 "open")
+AnnotationAssertion(:claimRelation :_claim_BP_L_1 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_BP_L_1 :BP.L)
+ObjectPropertyAssertion(:claimObject :_claim_BP_L_1 :P)
+AnnotationAssertion(:reference/zoo :_claim_BP_L_1 "[Nis93]")
+AnnotationAssertion(:reference/doi :_claim_BP_L_1 "10.1016/0304-3975(93)90258-U")
+ObjectPropertyAssertion(:extendsByBoundedProbability :BP.L :L)
 )

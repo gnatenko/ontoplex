@@ -12,16 +12,16 @@ Declaration(NamedIndividual(:PromiseBPP))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:PromiseP))
 Declaration(NamedIndividual(:P))
-Declaration(NamedIndividual(<https://ontoplex.org/BQP_/_mpoly>))
-Declaration(NamedIndividual(<https://ontoplex.org/P_/_poly>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP/mpoly>))
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 ClassAssertion(:Class :PromiseBQP)
 ClassAssertion(:Class :BQP)
 ClassAssertion(:Class :PromiseBPP)
 ClassAssertion(:Class :BPP)
 ClassAssertion(:Class :PromiseP)
 ClassAssertion(:Class :P)
-ClassAssertion(:Class <https://ontoplex.org/BQP_/_mpoly>)
-ClassAssertion(:Class <https://ontoplex.org/P_/_poly>)
+ClassAssertion(:Class <https://ontoplex.org/BQP/mpoly>)
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Formalisation of 'Same as PromiseBPP, but for BQP instead of BPP.'")
     :isPromiseVersionOf :PromiseBQP :BQP
@@ -36,15 +36,20 @@ ObjectPropertyAssertion(
 )
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Definition of the class BQP/mpoly.")
-    :extendsByAdvice_mpolynomial <https://ontoplex.org/BQP_/_mpoly> :BQP
+    :extendsByAdvice_mpolynomial <https://ontoplex.org/BQP/mpoly> :BQP
 )
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "Definition of the class P/poly.")
-    :extendsByAdvice_polynomial <https://ontoplex.org/P_/_poly> :P
+    :extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P
 )
 AnnotationAssertion(
     rdfs:comment
     :PromiseBQP
     "This TPTP annotation formalises the statement: 'If PromiseBQP = PromiseP then BQP/mpoly = P/poly'. The identifiers used in the formula are shorthands for the following individuals: promisebqp for :PromiseBQP, promisep for :PromiseP, bqp_slash_mpoly for :BQP_slash_mpoly, and p_slash_poly for :P_slash_poly. The predicate is_equal_to corresponds to the object property :isEqualTo."
+)
+AnnotationAssertion(
+    fowl:tptp_annotation
+    :PromiseBQP
+    "fof(promisebqp_implication, axiom, ('isEqualTo'('PromiseBQP', 'PromiseP') => 'isEqualTo'('BQP/mpoly', 'P/poly')))."
 )
 )

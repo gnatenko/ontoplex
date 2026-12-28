@@ -3,12 +3,16 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+Declaration(NamedIndividual(<https://ontoplex.org/BQP/mpoly>))
+ClassAssertion(:Class <https://ontoplex.org/BQP/mpoly>)
 ############################
 #   Declarations
 ############################
 Declaration(NamedIndividual(:ESPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :ESPACE "ESPACE: Exponential Space With Linear Exponent")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ESPACE "Equals DSPACE(2^O(n)).\\n\\nIf E = ESPACE then P = BPP [HY84].\\n\\nIndeed if E has nonzero measure in ESPACE then P = BPP [Lut91].\\n\\nESPACE is not contained in P/poly [Kan82].\\n\\nIs not contained in BQP/mpoly [NY03].\\n\\nSee also: EXPSPACE.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ESPACE "Equals DSPACE(2^{O(n)}).\\n\\nIf E = ESPACE then P = BPP [HY84].\\n\\nIndeed if E has nonzero measure in ESPACE then P = BPP [Lut91].\\n\\nESPACE is not contained in P/poly [Kan82].\\n\\nIs not contained in BQP/mpoly [NY03].\\n\\nSee also: EXPSPACE.")
 AnnotationAssertion(rdfs:label :ESPACE "ESPACE")
 AnnotationAssertion(rdfs:comment :ESPACE "The class of problems solvable in exponential space with a linear exponent.")
 Declaration(NamedIndividual(:E))
@@ -18,24 +22,24 @@ Declaration(NamedIndividual(:P))
 AnnotationAssertion(rdfs:label :P "P")
 Declaration(NamedIndividual(:BPP))
 AnnotationAssertion(rdfs:label :BPP "BPP")
-Declaration(NamedIndividual(:P_poly))
-AnnotationAssertion(rdfs:label :P_poly "P/poly")
-AnnotationAssertion(rdfs:comment :P_poly "The class P with polynomial advice.")
-Declaration(NamedIndividual(:BQP_mpoly))
-AnnotationAssertion(rdfs:label :BQP_mpoly "BQP/mpoly")
-AnnotationAssertion(rdfs:comment :BQP_mpoly "The class BQP with multivalued polynomial advice.")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P/poly> "P/poly")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P/poly> "The class P with polynomial advice.")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BQP/mpoly> "BQP/mpoly")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP/mpoly> "The class BQP with deterministic polynomial advice, where the output need only be correct with bounded error when the advice is good.")
 Declaration(NamedIndividual(:EXPSPACE))
 AnnotationAssertion(rdfs:label :EXPSPACE "EXPSPACE")
-Declaration(NamedIndividual(:TwoExpLin))
-AnnotationAssertion(rdfs:label :TwoExpLin "2^O(n)")
-AnnotationAssertion(rdfs:comment :TwoExpLin "The bound 2[power]O(n), representing functions that are exponential with a linear exponent.")
+Declaration(NamedIndividual(:LinExp))
+AnnotationAssertion(rdfs:label :LinExp "2^O(n)")
+AnnotationAssertion(rdfs:comment :LinExp "The bound 2[power]O(n), representing functions that are exponential with a linear exponent.")
 ############################
 #   Axioms
 ############################
 # Definition of ESPACE as DSPACE(2[power]O(n)).
-ObjectPropertyAssertion(:dSpace :ESPACE :TwoExpLin)
+ObjectPropertyAssertion(:dSpace :ESPACE :LinExp)
 # Definition of E as DTIME(2[power]O(n)), used in the conditional statements below.
-ObjectPropertyAssertion(:dTime :E :TwoExpLin)
+ObjectPropertyAssertion(:dTime :E :LinExp)
 # If E = ESPACE then P = BPP [HY84].
 # This is a conditional statement, which cannot be expressed directly in OWL.
 # It is represented using a TPTP annotation on an abstract fact about ESPACE.
@@ -44,22 +48,24 @@ ObjectPropertyAssertion(:dTime :E :TwoExpLin)
 # This is a refinement of the previous statement, based on resource-bounded measure theory.
 # The predicate 'has_nonzero_measure_in' is not part of the base ontology and is introduced for this formula.
 # ESPACE is not contained in P/poly [Kan82].
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Kan82]")
-    Annotation(:reference/doi "10.1016/s0019-9958(82)90382-5")
-    :isNotSubClassOf :ESPACE :P_poly
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kan82]") Annotation(:reference/doi "10.1016/s0019-9958(82)90382-5") :isNotSubClassOf :ESPACE <https://ontoplex.org/P/poly>)
 # Formalising the structure of P/poly as an extension of P.
 # Background scaffolding (not stated in this entry's text): P/poly is P with polynomial advice.
-ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of P/poly as P extended by polynomial advice, added as scaffolding; the text only asserts ESPACE is not contained in P/poly.") :extendsByAdvice_polynomial :P_poly :P)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of P/poly as P extended by polynomial advice, added as scaffolding; the text only asserts ESPACE is not contained in P/poly.") :extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
 # ESPACE is not contained in BQP/mpoly [NY03].
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[NY03]")
-    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/")
-    Annotation(:reference/arxiv "quant-ph/0305100")
-    Annotation(:reference/doi "10.1016/j.ipl.2004.02.005")
-    :isNotSubClassOf :ESPACE :BQP_mpoly
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-059/") Annotation(:reference/arxiv "quant-ph/0305100") Annotation(:reference/doi "10.1016/j.ipl.2004.02.005") :isNotSubClassOf :ESPACE <https://ontoplex.org/BQP/mpoly>)
 # See also: EXPSPACE.
 AnnotationAssertion(rdfs:seeAlso :ESPACE :EXPSPACE)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[HY84]")
+    Annotation(:reference/doi "10.1016/0304-3975(84)90111-7")
+    Annotation(:hypothesis "This statement is conditional on the unproven hypothesis E = ESPACE.")
+    fowl:tptp_annotation :ESPACE "fof(if_E_eq_ESPACE_then_P_eq_BPP, axiom, ('isEqualTo'('E', 'ESPACE') => 'isEqualTo'('P', 'BPP')))."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Lut91]")
+    Annotation(:reference/doi "10.1016/0304-3975(91)90320-2")
+    Annotation(:hypothesis "This statement is conditional on a hypothesis from resource-bounded measure theory.")
+    fowl:tptp_annotation :ESPACE "fof(if_E_has_measure_in_ESPACE_then_P_eq_BPP, axiom, (has_nonzero_measure_in('E', 'ESPACE') => 'isEqualTo'('P', 'BPP')))."
+)
 )

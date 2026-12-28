@@ -3,23 +3,25 @@ Prefix(:= <https://ontoplex.org/>)
 Prefix(fowl:= <https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:= <http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
     ############################
     #   Named Individuals
     ############################
     Declaration(NamedIndividual(:S_2P))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :S_2P "S_2P: Second Level of the Symmetric Hierarchy")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2P "The class of decision problems for which there is a polynomial-time predicate P such that, on input x,\\n\\nIf the answer is 'yes,' then there exists a y such that for all z, P(x,y,z) is true.\\nIf the answer is 'no,' then there exists a z such that for all y, P(x,y,z) is false.\\n\\nNote that this differs from Σ_2P in that the quantifiers in the second condition are reversed.\\n\\nLess formally, S_2P is the class of one-round games in which a prover and a disprover submit simultaneous moves to a deterministic, polynomial-time referee.  In Σ_2P, the prover moves first.\\n\\nDefined in [RS98], where it was also shown that S_2P contains MA and Δ_2P.  Defined independently in [Can96].\\n\\nContained in ZPP^NP [Cai01]. \\n\\nContains (and contrast with) O_2P. If NP is contained in P/poly then PH = S_2P (attributed to Sengupta in [Cai01]), and even is equal to O_2P [CR06].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2P "The class of decision problems for which there is a polynomial-time predicate P such that, on input x,\\n\\n* If the answer is 'yes,' then there exists a y such that for all z, P(x,y,z) is true.\\n* If the answer is 'no,' then there exists a z such that for all y, P(x,y,z) is false.\\n\\nNote that this differs from Σ_2P in that the quantifiers in the second condition are reversed.\\n\\nLess formally, S_2P is the class of one-round games in which a prover and a disprover submit simultaneous moves to a deterministic, polynomial-time referee. In Σ_2P, the prover moves first.\\n\\nDefined in [RS98], where it was also shown that S_2P contains MA and Δ_2P. Defined independently in [Can96].\\n\\nContained in ZPP^NP [Cai01].\\n\\nContains (and contrast with) O_2P. If NP is contained in P/poly then PH = S_2P (attributed to Sengupta in [Cai01]), and even is equal to O_2P [CR06].")
     Declaration(NamedIndividual(:_sh))
     Declaration(NamedIndividual(:_sh_2))
-    Declaration(NamedIndividual(:Sigma_2_p))
+    Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
     Declaration(NamedIndividual(:MA))
-    Declaration(NamedIndividual(:Delta_2_p))
-    Declaration(NamedIndividual(<https://ontoplex.org/ZPP^NP>))
+    Declaration(NamedIndividual(<https://ontoplex.org/Delta_2~p>))
+    Declaration(NamedIndividual(<https://ontoplex.org/ZPP~NP>))
     Declaration(NamedIndividual(:ZPP))
-    Declaration(NamedIndividual(:_NP_complete_oracle))
+    Declaration(NamedIndividual(:NP_complete_problem))
     Declaration(NamedIndividual(:O_2P))
     Declaration(NamedIndividual(:NP))
-    Declaration(NamedIndividual(:P_poly))
+    
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:PH))
     ############################
@@ -28,15 +30,15 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2P "The class of decision
     ClassAssertion(:Class :S_2P)
     ClassAssertion(:Hierarchy :_sh)
     ClassAssertion(:LevelOfHierarchy :_sh_2)
-    ClassAssertion(:Class :Sigma_2_p)
+    ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
     ClassAssertion(:Class :MA)
-    ClassAssertion(:Class :Delta_2_p)
-    ClassAssertion(:Class.Relative <https://ontoplex.org/ZPP^NP>)
+    ClassAssertion(:Class <https://ontoplex.org/Delta_2~p>)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/ZPP~NP>)
     ClassAssertion(:Class :ZPP)
-    ClassAssertion(:Oracle :_NP_complete_oracle)
+    ClassAssertion(:Oracle :NP_complete_problem)
     ClassAssertion(:Class :O_2P)
     ClassAssertion(:Class :NP)
-    ClassAssertion(:Class :P_poly)
+    
     ClassAssertion(:Class :P)
     ClassAssertion(:Class :PH)
     ############################
@@ -50,7 +52,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2P "The class of decision
     AnnotationAssertion(Annotation(:reference/zoo "[RS98]") Annotation(:reference/doi "10.1007/s000370050007") rdfs:comment :S_2P "Defined in [RS98].")
     AnnotationAssertion(Annotation(:reference/zoo "[Can96]") Annotation(:reference/doi "10.1016/0020-0190(96)00016-6") rdfs:comment :S_2P "Defined independently in [Can96].")
     AnnotationAssertion(rdfs:comment :_sh "The Symmetric Hierarchy.")
-    AnnotationAssertion(rdfs:comment :_NP_complete_oracle "An oracle representing any NP-complete problem, used to define oracle classes like ZPP[power]NP.")
+    AnnotationAssertion(rdfs:comment :NP_complete_problem "An oracle representing any NP-complete problem, used to define oracle classes like ZPP[power]NP.")
     ############################
     #   Object Property Assertions
     ############################
@@ -60,18 +62,33 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2P "The class of decision
     # S_2P contains MA [RS98]
     ObjectPropertyAssertion(Annotation(:reference/zoo "[RS98]") Annotation(:reference/doi "10.1007/s000370050007") :isSubClassOf :MA :S_2P)
     # S_2P contains Delta_2_p [RS98]
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[RS98]") Annotation(:reference/doi "10.1007/s000370050007") :isSubClassOf :Delta_2_p :S_2P)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[RS98]") Annotation(:reference/doi "10.1007/s000370050007") :isSubClassOf <https://ontoplex.org/Delta_2~p> :S_2P)
     # Definition of ZPP[power]NP
-    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ZPP^NP> :ZPP)
-    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ZPP^NP> :_NP_complete_oracle)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ZPP~NP> :ZPP)
+    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ZPP~NP> :NP_complete_problem)
     # S_2P is contained in ZPP[power]NP [Cai01]
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Cai01]") :isSubClassOf :S_2P <https://ontoplex.org/ZPP^NP>)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Cai01]") :isSubClassOf :S_2P <https://ontoplex.org/ZPP~NP>)
     # S_2P contains O_2P
     ObjectPropertyAssertion(:isSubClassOf :O_2P :S_2P)
     # Definition of P/poly as an extension of P
-    ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
     # If NP is contained in P/poly then PH = S_2P
 
     # If NP is contained in P/poly then S_2P = O_2P
     
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Delta_2~p> "Delta_2^p")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ZPP~NP> "ZPP^NP")
+AnnotationAssertion(
+        Annotation(:hypothesis "true")
+        Annotation(:reference/zoo "[Cai01]")
+        Annotation(rdfs:comment "If NP is contained in P/poly then PH = S_2P (attributed to Sengupta in [Cai01]).")
+        fowl:tptp_annotation
+        :S_2P
+        "fof(if_np_in_ppoly_then_ph_eq_s2p, axiom, ('isSubClassOf'('NP', 'P/poly') => 'isEqualTo'('PH', 'S_2P')))."
+    )
+AnnotationAssertion( Annotation(:hypothesis "true") Annotation(:reference/zoo "[CR06]") Annotation(rdfs:comment "If NP is contained in P/poly then S_2P is equal to O_2P.") fowl:tptp_annotation :S_2P "fof(if_np_in_ppoly_then_s2p_eq_o2p, axiom, ('isSubClassOf'('NP', 'P/poly') => 'isEqualTo'('S_2P', 'O_2P')))." )
+# The oracle of ZPP^NP is an NP-complete problem
+ObjectPropertyAssertion(:isMemberOf :NP_complete_problem :NP)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :NP_complete_problem :NP)
 )

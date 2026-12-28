@@ -5,8 +5,6 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
-Annotation(<https://ontoplex.org/zoo/head> "===== sharpGA: Graph Automorphism =====")
-Annotation(<https://ontoplex.org/zoo/body> "The class of problems (Karp-)reducible to counting the number of automorphisms of a graph.[bslash]nCounterpart of GA.")
 ############################
 #   New Object Properties
 ############################
@@ -41,4 +39,6 @@ ObjectPropertyAssertion(:isFunctionProblemOf <https://ontoplex.org/#_GraphAutomo
 # The class GA is implicitly defined by its complete problem, GraphAutomorphism.
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :GraphAutomorphismProblem :GA)
 ObjectPropertyAssertion(:isMemberOf :GraphAutomorphismProblem :GA)
+# The reductions in the definition of #GA are Karp (many-one) reductions.
+ObjectPropertyAssertion(:isHardFor_wrtManyOneReductions <https://ontoplex.org/#_GraphAutomorphism> <https://ontoplex.org/#_GA>)
 )

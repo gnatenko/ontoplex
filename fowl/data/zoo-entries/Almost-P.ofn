@@ -27,5 +27,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AlmostP "The class of probl
     ############################
     #   Axioms
     ############################
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[BG81]") Annotation(:reference/doi "10.1109/sct.1994.315807") :isEqualTo :AlmostP :BPP)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[BG81]") Annotation(:reference/doi "10.1137/0210008") :isEqualTo :AlmostP :BPP)
 )

@@ -7,9 +7,11 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology (
+Declaration(NamedIndividual(:AL))
+ClassAssertion(:Class :AL)
 Declaration(NamedIndividual(:mAL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :mAL "mAL: Monotone AL")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :mAL "Defined in [GS90].  Equals mP by definition.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :mAL "Defined in [GS90]. Equals mP by definition.")
 Declaration(NamedIndividual(:mP))
 ClassAssertion(
     Annotation(:reference/zoo "[GS90]")
@@ -27,4 +29,5 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     :isEqualTo :mAL :mP
 )
+ObjectPropertyAssertion(:isMonotoneVersionOf :mAL :AL)
 )

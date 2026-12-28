@@ -4,28 +4,32 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:NP_NE))
+ClassAssertion(:Class.Relative :NP_NE)
     Declaration(NamedIndividual(:SEH))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SEH "SEH: Strong Exponential Hierarchy")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SEH "The union of NE, NP^NE, NP^NP^NE, and so on.\\n\\nIs called \"strong\" to contrast it with the ordinary Exponential Hierarchy EH.\\n\\nNote that we would get the same class if we replaced NE by NEXP.\\n\\nSEH collapses to P^NE [Hem89]\\n\\nThere exists an oracle relative to which SEH is not contained in EH [Hem89].\\nEH and SEH are incomparable for all anyone knows.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SEH "The union of NE, NP^NE, NP^{NP^NE}, and so on.\\n\\nIs called \"strong\" to contrast it with the ordinary Exponential Hierarchy EH.\\n\\nNote that we would get the same class if we replaced NE by NEXP.\\n\\nSEH collapses to P^NE [Hem89]\\n\\nThere exists an oracle relative to which SEH is not contained in EH [Hem89].\\nEH and SEH are incomparable for all anyone knows.")
     Declaration(NamedIndividual(:EH))
     Declaration(NamedIndividual(:NE))
     Declaration(NamedIndividual(:NEXP))
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:P))
-    Declaration(NamedIndividual(:P_p_NE))
-    Declaration(NamedIndividual(:some_NE_complete))
     Declaration(NamedIndividual(:_seh))
     ############################
     #   Class Assertions
     ############################
+    Declaration(NamedIndividual(:P_NE))
+    Declaration(NamedIndividual(:NE-complete_problem))
+    ClassAssertion(:Class.Relative :P_NE)
+    ClassAssertion(:Oracle :NE-complete_problem)
+    ObjectPropertyAssertion(:hasBase :P_NE :P)
+    ObjectPropertyAssertion(:hasPower :P_NE :NE-complete_problem)
     ClassAssertion(:Class :SEH)
     ClassAssertion(:Class :EH)
     ClassAssertion(:Class :NE)
     ClassAssertion(:Class :NEXP)
     ClassAssertion(:Class :NP)
     ClassAssertion(:Class :P)
-    ClassAssertion(:Class.Relative :P_p_NE)
-    ClassAssertion(:Oracle :some_NE_complete)
     ClassAssertion(:Hierarchy :_seh)
     ############################
     #   Annotations
@@ -35,42 +39,74 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SEH "The union of NE, NP^NE
     AnnotationAssertion(rdfs:comment :SEH "The union of NE, NP^NE, NP^NP^NE, and so on.")
     AnnotationAssertion(rdfs:comment :SEH "Is called \"strong\" to contrast it with the ordinary Exponential Hierarchy EH.")
     AnnotationAssertion(rdfs:comment :SEH "Note that we would get the same class if we replaced NE by NEXP.")
-    AnnotationAssertion(rdfs:comment :some_NE_complete "An arbitrary NE-complete problem, used to represent relativization to the class NE.")
     ############################
     #   Object Property Assertions
     ############################
     # SEH is the union of the classes in the strong exponential hierarchy _seh
     ObjectPropertyAssertion(:isUnionOf :SEH :_seh)
     # The oracle problem is hard for NE
-    ObjectPropertyAssertion(:isHardFor :some_NE_complete :NE)
     # Definition of the relativized class P[power]NE
-    ObjectPropertyAssertion(:hasBase :P_p_NE :P)
-    ObjectPropertyAssertion(:hasPower :P_p_NE :some_NE_complete)
     # SEH collapses to P[power]NE [Hem89]
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Hem89]")
         Annotation(:reference/doi "10.1109/psct.1987.10319270")
-        :isEqualTo :SEH :P_p_NE
+        :isEqualTo :SEH :P_NE
     )
     # EH and SEH are incomparable for all anyone knows.
-    # This is represented by two hypothetical statements.
-    ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        Annotation(rdfs:comment "This fact and the one below formalise the conjecture that EH and SEH are incomparable.")
-        :isNotSubClassOf :SEH :EH
-    )
-    ObjectPropertyAssertion(
-        Annotation(:hypothesis "true")
-        :isNotSubClassOf :EH :SEH
-    )
+    # This is represented by two open claims.
+    Declaration(NamedIndividual(:_claim_SEH_3))
+ClassAssertion(:Claim :_claim_SEH_3)
+AnnotationAssertion(:claimStatus :_claim_SEH_3 "open")
+AnnotationAssertion(:claimRelation :_claim_SEH_3 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_SEH_3 :SEH)
+ObjectPropertyAssertion(:claimObject :_claim_SEH_3 :EH)
+
+    Declaration(NamedIndividual(:_claim_SEH_4))
+ClassAssertion(:Claim :_claim_SEH_4)
+AnnotationAssertion(:claimStatus :_claim_SEH_4 "open")
+AnnotationAssertion(:claimRelation :_claim_SEH_4 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_SEH_4 :EH)
+ObjectPropertyAssertion(:claimObject :_claim_SEH_4 :SEH)
+
     
     # There exists an oracle relative to which SEH is not contained in EH [Hem89].
     # This existential statement is not expressible in OWL and is captured with a TPTP annotation.
-    # We attach it to a largely self-evident axiom that SEH and EH are different individuals.
-    DifferentIndividuals(
-        Annotation(:reference/zoo "[Hem89]")
-        Annotation(:reference/doi "10.1109/psct.1987.10319270")
-        :SEH :EH
-    )
     
+    
+    
+AnnotationAssertion(Annotation(:reference/zoo "[Hem89]") Annotation(:reference/doi "10.1109/psct.1987.10319270") fowl:tptp_annotation :SEH "fof(rel_seh_not_in_eh, axiom, (?[A]: ('Oracle'(A) & ~ 'isSubClassOf'(relativize('SEH', A), relativize('EH', A))))).")
+# The same class results if NE is replaced by NEXP: SEH is also the union of NEXP, NP[power]NEXP, and so on.
+Declaration(NamedIndividual(:_seh_NEXP))
+ClassAssertion(:Hierarchy :_seh_NEXP)
+ObjectPropertyAssertion(:isUnionOf :SEH :_seh_NEXP)
+ObjectPropertyAssertion(:isFromHierarchy :NEXP :_seh_NEXP)
+Declaration(NamedIndividual(:NP_p_NEXP))
+ClassAssertion(:Class.Relative :NP_p_NEXP)
+ObjectPropertyAssertion(:hasBase :NP_p_NEXP :NP)
+ObjectPropertyAssertion(:hasPowerClass :NP_p_NEXP :NEXP)
+ObjectPropertyAssertion(:isFromHierarchy :NP_p_NEXP :_seh_NEXP)
+AnnotationAssertion(fowl:tptp_annotation :SEH "fof(seh_nexp_next_class, axiom, (![X, Y]: (('isFromHierarchy'(X, '_seh_NEXP') & 'hasBase'(Y, 'NP') & 'hasPowerClass'(Y, X)) => 'isFromHierarchy'(Y, '_seh_NEXP')))).")
+# Levels of the strong exponential hierarchy: NE, NP[power]NE, NP[power]NP[power]NE, and so on. :NP_NE is NP[power]NE as in the entry NE.
+ObjectPropertyAssertion(:hasBase :NP_NE :NP)
+ObjectPropertyAssertion(:hasPowerClass :NP_NE :NE)
+Declaration(NamedIndividual(<https://ontoplex.org/NP~NP~NE>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/NP~NP~NE>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP~NP~NE> :NP)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/NP~NP~NE> :NP_NE)
+Declaration(NamedIndividual(:_seh_1))
+ClassAssertion(:LevelOfHierarchy :_seh_1)
+ObjectPropertyAssertion(:isLevelOf :_seh_1 :_seh)
+Declaration(NamedIndividual(:_seh_2))
+ClassAssertion(:LevelOfHierarchy :_seh_2)
+ObjectPropertyAssertion(:isLevelOf :_seh_2 :_seh)
+Declaration(NamedIndividual(:_seh_3))
+ClassAssertion(:LevelOfHierarchy :_seh_3)
+ObjectPropertyAssertion(:isLevelOf :_seh_3 :_seh)
+ObjectPropertyAssertion(:isNextLevel :_seh_1 :_seh_2)
+ObjectPropertyAssertion(:isNextLevel :_seh_2 :_seh_3)
+ObjectPropertyAssertion(:isOnLevel :NE :_seh_1)
+ObjectPropertyAssertion(:isOnLevel :NP_NE :_seh_2)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/NP~NP~NE> :_seh_3)
+# And so on: NP with a class of the hierarchy as oracle is again a class of the hierarchy.
+AnnotationAssertion(fowl:tptp_annotation :SEH "fof(seh_next_class, axiom, (![X, Y]: (('isFromHierarchy'(X, '_seh') & 'hasBase'(Y, 'NP') & 'hasPowerClass'(Y, X)) => 'isFromHierarchy'(Y, '_seh')))).")
 )

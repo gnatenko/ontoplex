@@ -8,20 +8,20 @@ Ontology(
 #   Named Individuals
 ############################
 # Declaration of Class Individuals
-Declaration(NamedIndividual(<https://ontoplex.org/P^NPcc>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^NPcc> "P^NPcc: Communication Complexity P^NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^NPcc> "Not contained in PP^cc [BVW07].\\n\\nDoes not contain BPP^cc if partial functions are allowed [PPS14].\\n\\nContained in UPostBPP^cc.")
-Declaration(NamedIndividual(<https://ontoplex.org/PP^cc>))
-Declaration(NamedIndividual(<https://ontoplex.org/BPP^cc>))
-Declaration(NamedIndividual(<https://ontoplex.org/UPostBPP^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NPcc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P~NPcc> "P^NPcc: Communication Complexity P^NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P~NPcc> "Not contained in PP^cc [BVW07].\\n\\nDoes not contain BPP^cc if partial functions are allowed [PPS14].\\n\\nContained in UPostBPP^cc.")
+Declaration(NamedIndividual(<https://ontoplex.org/PP~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/UPostBPP~cc>))
 ############################
 #   Class Assertions
 ############################
-ClassAssertion(:Class <https://ontoplex.org/P^NPcc>)
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/P^NPcc> "The communication complexity version of the class P[power]NP.")
-ClassAssertion(:Class <https://ontoplex.org/PP^cc>)
-ClassAssertion(:Class <https://ontoplex.org/BPP^cc>)
-ClassAssertion(:Class <https://ontoplex.org/UPostBPP^cc>)
+ClassAssertion(:Class <https://ontoplex.org/P~NPcc>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~NPcc> "The communication complexity version of the class P[power]NP.")
+ClassAssertion(:Class <https://ontoplex.org/PP~cc>)
+ClassAssertion(:Class <https://ontoplex.org/BPP~cc>)
+ClassAssertion(:Class <https://ontoplex.org/UPostBPP~cc>)
 ############################
 #   Object Property Assertions
 ############################
@@ -29,18 +29,25 @@ ClassAssertion(:Class <https://ontoplex.org/UPostBPP^cc>)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[BVW07]")
     Annotation(:reference/doi "10.1109/ccc.2007.18")
-    :isNotSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/PP^cc>
+    :isNotSubClassOf <https://ontoplex.org/P~NPcc> <https://ontoplex.org/PP~cc>
 )
 # P[power]NPcc does not contain BPP[power]cc if partial functions are allowed [PPS14].
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[PPS14]")
-    Annotation(:reference/doi "10.1109/CCC.2014.37")
-    Annotation(:comment "This relation holds under the condition that partial functions are allowed.")
-    
-    :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^NPcc>
-)
+Declaration(NamedIndividual(:_claim_PNPcc_1))
+ClassAssertion(:Claim :_claim_PNPcc_1)
+AnnotationAssertion(:claimStatus :_claim_PNPcc_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_PNPcc_1 "The classes are defined in terms of partial functions")
+AnnotationAssertion(:claimRelation :_claim_PNPcc_1 :isSubClassOf)
+AnnotationAssertion(:claimNegated :_claim_PNPcc_1 "true")
+ObjectPropertyAssertion(:claimSubject :_claim_PNPcc_1 <https://ontoplex.org/BPP~cc>)
+ObjectPropertyAssertion(:claimObject :_claim_PNPcc_1 <https://ontoplex.org/P~NPcc>)
+AnnotationAssertion(:reference/zoo :_claim_PNPcc_1 "[PPS14]")
+AnnotationAssertion(:reference/doi :_claim_PNPcc_1 "10.1109/CCC.2014.37")
 # P[power]NPcc is contained in UPostBPP[power]cc.
 ObjectPropertyAssertion(
-    :isSubClassOf <https://ontoplex.org/P^NPcc> <https://ontoplex.org/UPostBPP^cc>
+    :isSubClassOf <https://ontoplex.org/P~NPcc> <https://ontoplex.org/UPostBPP~cc>
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NPcc> "P^NPcc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PP~cc> "PP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP~cc> "BPP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/UPostBPP~cc> "UPostBPP^cc")
 )

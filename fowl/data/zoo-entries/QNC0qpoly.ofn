@@ -11,17 +11,17 @@ Ontology(
     ############################
     #   Named Individuals
     ############################
-    Declaration(NamedIndividual(<https://ontoplex.org/QNC^0/qpoly>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QNC^0/qpoly> "QNC^0/qpoly: Quantum NC^0 With Polynomial-Size Quantum Advice")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC^0/qpoly> "Constant-depth quantum circuits with bounded fan-in, with polynomial size quantum advice. Contains QNC^0 and QNC^0/🐱")
-    Declaration(NamedIndividual(<https://ontoplex.org/QNC^0>))
-    Declaration(NamedIndividual(<https://ontoplex.org/QNC^0/cat>))
+    Declaration(NamedIndividual(<https://ontoplex.org/QNC~0/qpoly>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QNC~0/qpoly> "QNC^0/qpoly: Quantum NC^0 With Polynomial-Size Quantum Advice")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC~0/qpoly> "Constant-depth quantum circuits with bounded fan-in, with polynomial size quantum advice. Contains QNC^0 and QNC^0/🐱")
+    Declaration(NamedIndividual(<https://ontoplex.org/QNC~0>))
+    Declaration(NamedIndividual(<https://ontoplex.org/QNC~0/cat>))
     ############################
     #   Class Assertions
     ############################
-    ClassAssertion(:Class <https://ontoplex.org/QNC^0/qpoly>)
-    ClassAssertion(:Class <https://ontoplex.org/QNC^0>)
-    ClassAssertion(:Class <https://ontoplex.org/QNC^0/cat>)
+    ClassAssertion(:Class <https://ontoplex.org/QNC~0/qpoly>)
+    ClassAssertion(:Class <https://ontoplex.org/QNC~0>)
+    ClassAssertion(:Class <https://ontoplex.org/QNC~0/cat>)
     ############################
     #   Annotations
     ############################
@@ -31,8 +31,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QNC^0/
     #   Object Property Assertions
     ############################
     # Definition of QNC[power]0/qpoly as QNC[power]0 with polynomial quantum advice
-    ObjectPropertyAssertion(:extendsByQuantumAdvice_polynomial <https://ontoplex.org/QNC^0/qpoly> <https://ontoplex.org/QNC^0>)
+    ObjectPropertyAssertion(:extendsByAdvice_quantumPolynomial <https://ontoplex.org/QNC~0/qpoly> <https://ontoplex.org/QNC~0>)
     # Containments
-    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC^0> <https://ontoplex.org/QNC^0/qpoly>)
-    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC^0/cat> <https://ontoplex.org/QNC^0/qpoly>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC~0> <https://ontoplex.org/QNC~0/qpoly>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/QNC~0/cat> <https://ontoplex.org/QNC~0/qpoly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC~0/qpoly> "QNC^0/qpoly")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC~0> "QNC^0")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC~0/cat> "QNC^0/cat")
 )

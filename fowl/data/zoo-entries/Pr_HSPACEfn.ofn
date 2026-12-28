@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:Pr_HSPACE_f))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Pr_HSPACE_f "Pr_HSPACE(f(n)): Unbounded-Error Halting Probabilistic f(n)-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Pr_HSPACE_f "Has the same relation to DSPACE(f(n)) as PP does to P.  The Turing machine has to halt on every input and every setting of the random tape.\\n\\nEquals PrSPACE(f(n)) [Jun85].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Pr_HSPACE_f "Has the same relation to DSPACE(f(n)) as PP does to P. The Turing machine has to halt on every input and every setting of the random tape.\\n\\nEquals PrSPACE(f(n)) [Jun85].")
     
     
     AnnotationAssertion(rdfs:label :Pr_HSPACE_f "PrHSPACE(f)")

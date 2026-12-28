@@ -10,7 +10,7 @@ Ontology(
 # Individual: :QL (:QL)
 Declaration(NamedIndividual(:QL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QL "QL: Quasi-Linear")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QL "The class of problems that can be decided in quasi-linear time by a multitape deterministic Turing machine.  Quasi-linear time here means n(log n)^k + k, for some k.\\n\\nDefined in [Sch78].\\n\\nSee also: Q, NQL.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QL "The class of problems that can be decided in quasi-linear time by a multitape deterministic Turing machine. Quasi-linear time here means n(log n)^k + k, for some k.\\n\\nDefined in [Sch78].\\n\\nSee also: Q, NQL.")
 ClassAssertion(:Class :QL)
 AnnotationAssertion(rdfs:label :QL "QL")
 AnnotationAssertion(rdfs:label :QL "Quasi-Linear")

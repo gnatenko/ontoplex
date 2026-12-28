@@ -37,4 +37,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SLICEWISE_PSPACE "The param
         Annotation(rdfs:comment "This relation is inferred from the text's analogy: 'Same as FPT...'. FPT is the parameterized version of P.")
         :isParameterizedVersionOf :FPT :P
     )
+AnnotationAssertion(fowl:tptp_annotation :SLICEWISE_PSPACE "fof(p_eq_pspace_implies_fpt_eq_slicewisepspace, axiom, ('isEqualTo'('P', 'PSPACE') => 'isEqualTo'('FPT', 'SLICEWISE_PSPACE'))).")
 )

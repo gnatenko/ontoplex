@@ -43,4 +43,12 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/bfb0026095")
     :isSubClassOf :OptP :span-P
 )
+AnnotationAssertion(
+    Annotation(:reference/zoo "[KST+89]")
+    Annotation(:reference/doi "10.1007/bfb0026095")
+    Annotation(rdfs:comment "This axiom formalises the statement that span-P = #P if and only if UP = NP.")
+    fowl:tptp_annotation
+    :span-P
+    "fof(spanP_eq_sharpP_iff_UP_eq_NP, axiom, ('isEqualTo'('span-P', '#P') <=> 'isEqualTo'('UP', 'NP')))."
+)
 )

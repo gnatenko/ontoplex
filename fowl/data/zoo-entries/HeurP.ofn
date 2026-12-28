@@ -4,7 +4,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:HeurP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :HeurP "HeurP: Heuristic P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurP "The class of distributional problems solvable by a P machine. Defined in {{zcite|Imp95}}, though he calls the class HP.\\n\\nAlternately, {{zcite|BT06}} define HeurP as being the set of tuples (L,D), where L is a language and D is a distribution of problem instances, such that there exists an algorithm A satisfying two properties, for every \\delta>0:\\n* For every n\\in\\mathbb{N}, for every x in the support of D, A(x;n,\\delta) runs in time bounded by \\mathrm{poly}(n/\\delta).\\n* A(x;n,\\delta) is a heuristic algorithm for (L,D) whose error probability is bounded by \\delta.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurP "The class of distributional problems solvable by a P machine. Defined in [Imp95], though he calls the class HP.\\n\\nAlternately, [BT06] define HeurP as being the set of tuples (L,D), where L is a language and D is a distribution of problem instances, such that there exists an algorithm A satisfying two properties, for every δ>0:\\n* For every n∈N, for every x in the support of D, A(x;n,δ) runs in time bounded by poly(n/δ).\\n* A(x;n,δ) is a heuristic algorithm for (L,D) whose error probability is bounded by δ.")
     ClassAssertion(:Class :HeurP)
     AnnotationAssertion(rdfs:label :HeurP "Heuristic P")
     Declaration(NamedIndividual(:HP))
@@ -23,7 +23,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :HeurP "The class of distrib
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Imp95]")
         Annotation(:reference/doi "10.1109/SCT.1995.514853")
-        Annotation(:reference "BT06")
+        Annotation(:reference/zoo "[BT06]")
         Annotation(:comment "HeurP is the class of distributional problems solvable by a P machine. Alternately, [BT06] define HeurP as the set of pairs (L,D) (language, distribution) for which an algorithm A exists that for any error rate delta>0, runs in time polynomial in the input size and 1/delta, and correctly decides L with probability at least 1-delta.")
         :isHeuristicVersionOf :HeurP :P
     )

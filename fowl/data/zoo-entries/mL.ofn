@@ -4,10 +4,12 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:L))
+ClassAssertion(:Class :L)
 Declaration(NamedIndividual(:mL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :mL "mL: Monotone L")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :mL "The class of decision problems solvable by a family of monotone log-width polynomial-size leveled circuits.  (A leveled circuit is one where gates on each level can depend only on the level immediately below it.)\\n\\nDefined in [GS90], who raise as an open problem to define a uniform version of mL.\\n\\nStrictly contains mNC^1 [GS91].\\n\\nContained in (nonuniform versions of) mNL and mcoNL.")
-Declaration(NamedIndividual(<https://ontoplex.org/mNC^1>))
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :mL "The class of decision problems solvable by a family of monotone log-width polynomial-size leveled circuits. (A leveled circuit is one where gates on each level can depend only on the level immediately below it.)\\n\\nDefined in [GS90], who raise as an open problem to define a uniform version of mL.\\n\\nStrictly contains mNC^1 [GS91].\\n\\nContained in (nonuniform versions of) mNL and mcoNL.")
+Declaration(NamedIndividual(<https://ontoplex.org/mNC~1>))
 Declaration(NamedIndividual(:mNL))
 Declaration(NamedIndividual(:mcoNL))
 ############################
@@ -28,16 +30,16 @@ AnnotationAssertion(
     rdfs:comment :mL "It is an open problem to define a uniform version of mL."
 )
 # Class: mNC[power]1
-ClassAssertion(:Class <https://ontoplex.org/mNC^1>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/mNC^1> "mNC[power]1")
+ClassAssertion(:Class <https://ontoplex.org/mNC~1>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/mNC~1> "mNC[power]1")
 # Class: mNL
 ClassAssertion(:Class :mNL)
 AnnotationAssertion(rdfs:label :mNL "mNL")
-AnnotationAssertion(rdfs:comment :mNL "A non-uniform version of monotone NL, which contains mL.")
+AnnotationAssertion(rdfs:comment :nonuniform_mNL "A nonuniform version of mNL (monotone NL), which contains mL.")
 # Class: mcoNL
 ClassAssertion(:Class :mcoNL)
 AnnotationAssertion(rdfs:label :mcoNL "mcoNL")
-AnnotationAssertion(rdfs:comment :mcoNL "A non-uniform version of monotone coNL, which contains mL.")
+AnnotationAssertion(rdfs:comment :nonuniform_mcoNL "A nonuniform version of mcoNL (monotone coNL), which contains mL.")
 ############################
 #   Axioms
 ############################
@@ -46,9 +48,16 @@ AnnotationAssertion(rdfs:comment :mcoNL "A non-uniform version of monotone coNL,
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GS91]")
     Annotation(:reference/doi "10.1109/sct.1991.160272")
-    :isStrictSubClassOf <https://ontoplex.org/mNC^1> :mL
+    :isStrictSubClassOf <https://ontoplex.org/mNC~1> :mL
 )
 # Contained in (nonuniform versions of) mNL and mcoNL.
-ObjectPropertyAssertion(:isSubClassOf :mL :mNL)
-ObjectPropertyAssertion(:isSubClassOf :mL :mcoNL)
+Declaration(NamedIndividual(:nonuniform_mNL))
+ClassAssertion(:Class :nonuniform_mNL)
+ObjectPropertyAssertion(:isUniformVersionOf :mNL :nonuniform_mNL)
+ObjectPropertyAssertion(:isSubClassOf :mL :nonuniform_mNL)
+Declaration(NamedIndividual(:nonuniform_mcoNL))
+ClassAssertion(:Class :nonuniform_mcoNL)
+ObjectPropertyAssertion(:isUniformVersionOf :mcoNL :nonuniform_mcoNL)
+ObjectPropertyAssertion(:isSubClassOf :mL :nonuniform_mcoNL)
+ObjectPropertyAssertion(:isMonotoneVersionOf :mL :L)
 )

@@ -12,7 +12,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:CZK))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :CZK "CZK: Computational Zero-Knowledge")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :CZK "Same as SZK, except that now the two distributions are merely required to be computationally indistinguishable by any BPP algorithm; they don't have to be statistically close.  (The \"two distributions\" are (1) the distribution over the verifier's view of their interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help.)\\n\\nUnlike SZK, it is not known if CZK is closed under complement.  CZK is now known to share other properties with SZK: the verifier may as well be honest and may as well show their coins, and CZK is closed under unions [Vad06].  (Previously, these properties were only established in the presence of one-way functions [GMW91].)\\n\\nAssuming the existence of one-way functions, CZK contains NP [GMW91], and actually equals IP=PSPACE [BGG+90].  However, none of these implications of one-way functions relativize (Impagliazzo, unpublished).\\n\\nOn the other hand, if one-way functions do not exist then CZK = AVBPP [OW93].\\n\\nContains PZK and SZK.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CZK "Same as SZK, except that now the two distributions are merely required to be computationally indistinguishable by any BPP algorithm; they don't have to be statistically close. (The \"two distributions\" are (1) the distribution over the verifier's view of their interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help.)\\n\\nUnlike SZK, it is not known if CZK is closed under complement. CZK is now known to share other properties with SZK: the verifier may as well be honest and may as well show their coins, and CZK is closed under unions [Vad06]. (Previously, these properties were only established in the presence of one-way functions [GMW91].)\\n\\nAssuming the existence of one-way functions, CZK contains NP [GMW91], and actually equals IP=PSPACE [BGG+90]. However, none of these implications of one-way functions relativize (Impagliazzo, unpublished).\\n\\nOn the other hand, if one-way functions do not exist then CZK = AVBPP [OW93].\\n\\nContains PZK and SZK.")
 Declaration(NamedIndividual(:SZK))
 Declaration(NamedIndividual(:PZK))
 Declaration(NamedIndividual(:coCZK))
@@ -43,13 +43,16 @@ ObjectPropertyAssertion(:isComputationalVersionOf :CZK :SZK)
 ObjectPropertyAssertion(:isSubClassOf :PZK :CZK)
 ObjectPropertyAssertion(:isSubClassOf :SZK :CZK)
 # "Unlike SZK, it is not known if CZK is closed under complement."
-# This is represented by stating the equality and annotating it as a hypothesis representing an open problem.
+# This is represented by a claim with status open.
 ObjectPropertyAssertion(:isClassOfComplementsFor :coCZK :CZK)
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:comment "It is not known if CZK is closed under complement.")
-    :isEqualTo :CZK :coCZK
-)
+Declaration(NamedIndividual(:_claim_CZK_5))
+ClassAssertion(:Claim :_claim_CZK_5)
+AnnotationAssertion(:claimStatus :_claim_CZK_5 "open")
+AnnotationAssertion(:claimRelation :_claim_CZK_5 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_CZK_5 :CZK)
+ObjectPropertyAssertion(:claimObject :_claim_CZK_5 :coCZK)
+AnnotationAssertion(:comment :_claim_CZK_5 "It is not known if CZK is closed under complement.")
+
 # For comparison, SZK is known to be closed under complement.
 ObjectPropertyAssertion(:isClassOfComplementsFor :coSZK :SZK)
 ObjectPropertyAssertion(:isEqualTo :coSZK :SZK)
@@ -61,29 +64,39 @@ AnnotationAssertion(rdfs:comment :_fact_czk_previous_owf_properties "Previously,
 AnnotationAssertion(:reference/zoo :_fact_czk_previous_owf_properties "[GMW91]")
 AnnotationAssertion(:reference/doi :_fact_czk_previous_owf_properties "10.1145/116825.116852")
 # "Assuming the existence of one-way functions, CZK contains NP [GMW91], and actually equals IP=PSPACE [BGG+90]."
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:comment "Assuming the existence of one-way functions.")
-    Annotation(:reference/zoo "[GMW91]")
-    Annotation(:reference/doi "10.1145/116825.116852")
-    :isSubClassOf :NP :CZK
-)
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:comment "Assuming the existence of one-way functions.")
-    Annotation(:reference/zoo "[BGG+90]")
-    Annotation(:reference/doi "10.1007/0-387-34799-2_4")
-    :isEqualTo :CZK :IP
-)
+Declaration(NamedIndividual(:_claim_CZK_6))
+ClassAssertion(:Claim :_claim_CZK_6)
+AnnotationAssertion(:claimStatus :_claim_CZK_6 "conditional")
+AnnotationAssertion(:claimCondition :_claim_CZK_6 "one-way functions exist")
+AnnotationAssertion(:claimRelation :_claim_CZK_6 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_CZK_6 :NP)
+ObjectPropertyAssertion(:claimObject :_claim_CZK_6 :CZK)
+AnnotationAssertion(:reference/zoo :_claim_CZK_6 "[GMW91]")
+AnnotationAssertion(:reference/doi :_claim_CZK_6 "10.1145/116825.116852")
+
+Declaration(NamedIndividual(:_claim_CZK_7))
+ClassAssertion(:Claim :_claim_CZK_7)
+AnnotationAssertion(:claimStatus :_claim_CZK_7 "conditional")
+AnnotationAssertion(:claimCondition :_claim_CZK_7 "one-way functions exist")
+AnnotationAssertion(:claimRelation :_claim_CZK_7 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_CZK_7 :CZK)
+ObjectPropertyAssertion(:claimObject :_claim_CZK_7 :IP)
+AnnotationAssertion(:reference/zoo :_claim_CZK_7 "[BGG+90]")
+
 # The equality IP = PSPACE is a background fact mentioned in the context of the previous statement.
 ObjectPropertyAssertion(:isEqualTo :IP :PSPACE)
 # "However, none of these implications of one-way functions relativize (Impagliazzo, unpublished)."
 # "On the other hand, if one-way functions do not exist then CZK = AVBPP [OW93]."
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:comment "Assuming one-way functions do not exist.")
-    Annotation(:reference/zoo "[OW93]")
-    Annotation(:reference/doi "10.1109/ISTCS.1993.253489")
-    :isEqualTo :CZK :AVBPP
-)
+Declaration(NamedIndividual(:_claim_CZK_8))
+ClassAssertion(:Claim :_claim_CZK_8)
+AnnotationAssertion(:claimStatus :_claim_CZK_8 "conditional")
+AnnotationAssertion(:claimCondition :_claim_CZK_8 "one-way functions do not exist")
+AnnotationAssertion(:claimRelation :_claim_CZK_8 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_CZK_8 :CZK)
+ObjectPropertyAssertion(:claimObject :_claim_CZK_8 :AVBPP)
+AnnotationAssertion(:reference/zoo :_claim_CZK_8 "[OW93]")
+AnnotationAssertion(:reference/doi :_claim_CZK_8 "10.1109/ISTCS.1993.253489")
+
+AnnotationAssertion(Annotation(:reference/zoo "[Vad06]") Annotation(:reference/eccc "http://eccc.hpi-web.de/eccc-reports/2006/TR06-056/") Annotation(:reference/doi "10.1137/S0097539705447207") Annotation(:comment "The text states that CZK is closed under unions, and that its definition can be simplified (to use an honest, public-coin verifier). It is also noted that this was previously known only under the assumption that one-way functions exist [GMW91].") fowl:tptp_annotation :CZK "fof(czk_properties, axiom, ((![L1, L2]: (('isMemberOf'(L1, 'CZK') & 'isMemberOf'(L2, 'CZK')) => 'isMemberOf'(union(L1, L2), 'CZK'))) & has_public_coin_honest_verifier_version('CZK'))).")
+AnnotationAssertion( Annotation(:reference "Impagliazzo, unpublished") Annotation(:comment "The implications that CZK contains NP and equals IP if one-way functions exist do not hold in all relativized worlds.") fowl:tptp_annotation :CZK "fof(non_relativizing_implications, axiom, ((?[A]: ('Oracle'(A) & (?[F]: is_one_way_function_relative_to(F, A)) & ~ 'isSubClassOf'(relativize('NP', A), relativize('CZK', A)))) & (?[B]: ('Oracle'(B) & (?[G]: is_one_way_function_relative_to(G, B)) & ~ 'isEqualTo'(relativize('CZK', B), relativize('IP', B)))))).")
 )

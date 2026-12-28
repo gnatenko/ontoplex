@@ -3,25 +3,28 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
+ClassAssertion(:Class <https://ontoplex.org/AC~0>)
     ############################
     #   Named Individuals
     ############################
     # Individual: CC[power]0
     Declaration(NamedIndividual(:CC0))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :CC0 "CC^0: Constant-Depth MOD_''m'' Circuits")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC0 "The set of problems solvable by by constant-depth circuits having only MOD_''m'' gates for constant m.\\n\\nIt was shown in [CW22] that any symmetric function can be computed by depth-3 CC^0 circuits with size 2^O(na) for any constant a. Such a circuit uses a modulus m with size at most (1/a)^2/a.\\n\\nThis is in contrast with AC0 which requires size 2^O(n1/(d-1)) for depth d circuits computing arbitrary symmetric functions [Has87]. Even AC0[m] for prime power m requires size 2^O(n1/(2d)) for depth d [Raz87] [Smo87].")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :CC0 "CC^0: Constant-Depth MOD_m Circuits")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC0 "The set of problems solvable by by constant-depth circuits having only MOD_m gates for constant m.\\n\\nIt was shown in [CW22] that any symmetric function can be computed by depth-3 CC^0 circuits with size 2^{O(n^a)} for any constant a. Such a circuit uses a modulus m with size at most (1/a)^2/a.\\n\\nThis is in contrast with AC0 which requires size 2^{O(n^{1/(d-1)})} for depth d circuits computing arbitrary symmetric functions [Has87]. Even AC0[m] for prime power m requires size 2^{O(n^{1/(2d)})} for depth d [Raz87] [Smo87].")
     ClassAssertion(:Class :CC0)
     AnnotationAssertion(rdfs:label :CC0 "CC[power]0")
     AnnotationAssertion(rdfs:comment :CC0 "The set of problems solvable by constant-depth circuits having only MOD_m gates for constant m.")
     # Individual: AC[power]0
-    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
-    AnnotationAssertion(Annotation(:reference/zoo "[Has87]") rdfs:comment <https://ontoplex.org/AC^0> "In contrast to CC[power]0, AC[power]0 requires size 2[power]Omega(n[power](1/(d-1))) for depth-d circuits to compute arbitrary symmetric functions. (The source text writes '2^O(n^(1/(d-1)))'; Omega is used here as the mathematically standard reading of the result.)")
+    
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC[power]0")
+    AnnotationAssertion(Annotation(:reference/zoo "[Has87]") rdfs:comment <https://ontoplex.org/AC~0> "In contrast to CC[power]0, AC[power]0 requires size 2[power]Omega(n[power](1/(d-1))) for depth-d circuits to compute arbitrary symmetric functions. (The source text writes '2^O(n^(1/(d-1)))'; Omega is used here as the mathematically standard reading of the result.)")
     # Individual: AC[power]0[m]
-    Declaration(NamedIndividual(:AC0m))
-    ClassAssertion(:Class :AC0m)
-    AnnotationAssertion(rdfs:label :AC0m "AC[power]0[m]")
-    AnnotationAssertion(Annotation(:reference/zoo "[Raz87]") Annotation(:reference/zoo "[Smo87]") Annotation(:reference/doi "10.1145/28395.28404") rdfs:comment :AC0m "For prime power m, AC[power]0[m] requires size 2[power]Omega(n[power](1/(2d))) for depth d to compute arbitrary symmetric functions. (The source text writes '2^O(n^(1/(2d)))'; Omega is used here as the mathematically standard reading of the result.)")
+    
+    
+    
+    AnnotationAssertion(Annotation(:reference/zoo "[Raz87]") Annotation(:reference/zoo "[Smo87]") rdfs:comment <https://ontoplex.org/AC~0(m)> "For prime power m, AC[power]0[m] requires size 2[power]Omega(n[power](1/(2d))) for depth d to compute arbitrary symmetric functions. (The source text writes '2^O(n^(1/(2d)))'; Omega is used here as the mathematically standard reading of the result.)")
+AnnotationAssertion(Annotation(:reference/zoo "[Raz87]") Annotation(:reference/zoo "[Smo87]") fowl:tptp_annotation <https://ontoplex.org/AC~0(m)> "fof(raz87_smo87_symmetric_lower_bound, axiom, (![P:$int, K:$int]: ((is_prime(P) & $greater(K, 0)) => (?[F]: (is_symmetric_function(F) & (![D:$int, S]: (($greater(D, 0) & is_computed_by_circuits(F, and_or_not_mod_gates(int_power(P, K)), D, S)) => is_at_least(S, two_to_Omega_n_power($quotient(1.0, $to_real($product(2, D)))))))))))).")
     # Individual: SymmetricFunction
     Declaration(NamedIndividual(:SymmetricFunction))
     ClassAssertion(:Problem :SymmetricFunction)
@@ -30,7 +33,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CC0 "The set of problems so
     ############################
     #   Axioms
     ############################
-    # Axiom: Any symmetric function can be computed by depth-3 CC[power]0 circuits.
-    # This is modelled as the problem :SymmetricFunction being a member of the class :CC0, with details in the annotation.
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[CW22]") Annotation(:reference/arxiv "2107.04706") Annotation(rdfs:comment "It was shown that any symmetric function can be computed by depth-3 CC[power]0 circuits with size 2[power]O(n*a) for any constant a. Such a circuit uses a modulus m with size at most (1/a)[power](2/a).") :isMemberOf :SymmetricFunction :CC0)
+    # Any symmetric function can be computed by depth-3 CC[power]0 circuits of size 2[power]O(n[power]a).
+    # Stated as a formula with depth, modulus and size as parameters; membership in polynomial-size CC[power]0 is not known.
+    AnnotationAssertion(Annotation(:reference/zoo "[CW22]") Annotation(:reference/arxiv "2107.04706") rdfs:comment :SymmetricFunction "Any symmetric function can be computed by depth-3 CC[power]0 circuits with size 2[power]O(n[power]a) for any constant a > 0. Such a circuit uses a modulus m with size at most (1/a)[power](2/a).")
+AnnotationAssertion(Annotation(:reference/zoo "[CW22]") Annotation(:reference/arxiv "2107.04706") fowl:tptp_annotation :SymmetricFunction "fof(cw22_symmetric_depth3_cc0, axiom, (?[A0:$real]: ($greater(A0, 0.0) & (![F, A:$real]: ((is_symmetric_function(F) & $greater(A, 0.0)) => (?[M:$int]: ($greater(M, 1) & is_computed_by_circuits(F, mod_gates(M), 3, two_to_O_n_power(A)) & ($less(A, A0) => $lesseq($to_real(M), real_power($quotient(1.0, A), $quotient(2.0, A))))))))))).")
+NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[Has87]") :isMemberOf :SymmetricFunction <https://ontoplex.org/AC~0>)
+AnnotationAssertion(fowl:tptp_annotation :CC0 "fof(cc0_definition, axiom, (![F]: ('isMemberOf'(F, 'CC0') <=> (?[M:$int, D:$int, K:$int]: ($greater(M, 1) & is_computed_by_circuits(F, mod_gates(M), D, n_power(K))))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Has87]") fowl:tptp_annotation <https://ontoplex.org/AC~0> "fof(has87_symmetric_lower_bound, axiom, (?[F]: (is_symmetric_function(F) & (![D:$int, S]: (($greater(D, 1) & is_computed_by_circuits(F, and_or_not_gates, D, S)) => is_at_least(S, two_to_Omega_n_power($quotient(1.0, $to_real($difference(D, 1)))))))))).")
 )

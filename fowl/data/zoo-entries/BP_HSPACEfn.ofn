@@ -12,9 +12,9 @@ Ontology(
 ############################
 Declaration(NamedIndividual(<https://ontoplex.org/BP_HSPACE(f)>))
 Declaration(NamedIndividual(<https://ontoplex.org/R_HSPACE(f)>))
-Declaration(NamedIndividual(<https://ontoplex.org/DSPACE(f^(3/2))>))
-Declaration(NamedIndividual(:_f))
-Declaration(NamedIndividual(<https://ontoplex.org/_f^(3/2)>))
+Declaration(NamedIndividual(<https://ontoplex.org/DSPACE(f~(3/2))>))
+Declaration(NamedIndividual(:f))
+Declaration(NamedIndividual(<https://ontoplex.org/_f~(3/2)>))
 ############################
 #   Class Assertions
 ############################
@@ -22,24 +22,25 @@ ClassAssertion(:Class <https://ontoplex.org/BP_HSPACE(f)>)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BP_HSPACE(f)> "BP_HSPACE(f(n)): Bounded-Error Halting Probabilistic f(n)-Space")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BP_HSPACE(f)> "The class of decision problems solvable in O(f(n))-space with error probability at most 1/3, by a Turing machine that halts on every input and every random tape setting.\\n\\nContains R_HSPACE(f(n)).\\n\\nIs contained in DSPACE(f(n)^3/2) [SZ95].")
 ClassAssertion(:Class <https://ontoplex.org/R_HSPACE(f)>)
-ClassAssertion(:Class <https://ontoplex.org/DSPACE(f^(3/2))>)
-ClassAssertion(:Bound :_f)
-ClassAssertion(:Bound <https://ontoplex.org/_f^(3/2)>)
+ClassAssertion(:Class <https://ontoplex.org/DSPACE(f~(3/2))>)
+ClassAssertion(:Bound :f)
+ClassAssertion(:Bound <https://ontoplex.org/_f~(3/2)>)
 ############################
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/BP_HSPACE(f)> "The class of decision problems solvable in O(f(n))-space with error probability at most 1/3, by a Turing machine that halts on every input and every random tape setting.")
-AnnotationAssertion(rdfs:comment :_f "Represents the function class O(f(n)) for some function f.")
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/_f^(3/2)> "Represents the function class O(f(n)[power]3/2) for some function f.")
+AnnotationAssertion(rdfs:comment :f "Represents the function class O(f(n)) for some function f.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/_f~(3/2)> "Represents the function class O(f(n)[power]3/2) for some function f.")
 ############################
 #   Object Property Assertions
 ############################
-# Definition of BP_HSPACE{f}
-ObjectPropertyAssertion(:bpSpace <https://ontoplex.org/BP_HSPACE(f)> :_f)
 # Definition of DSPACE(f[power]{3/2})
-ObjectPropertyAssertion(:dSpace <https://ontoplex.org/DSPACE(f^(3/2))> <https://ontoplex.org/_f^(3/2)>)
+ObjectPropertyAssertion(:dSpace <https://ontoplex.org/DSPACE(f~(3/2))> <https://ontoplex.org/_f~(3/2)>)
 # R_HSPACE(f(n)) is contained in BP_HSPACE(f(n))
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/R_HSPACE(f)> <https://ontoplex.org/BP_HSPACE(f)>)
 # BP_HSPACE(f(n)) is contained in DSPACE{f{n}[power]3/2} [SZ95]
-ObjectPropertyAssertion(Annotation(:reference/zoo "[SZ95]") Annotation(:reference/doi "10.1109/mcs.2006.1636294") :isSubClassOf <https://ontoplex.org/BP_HSPACE(f)> <https://ontoplex.org/DSPACE(f^(3/2))>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[SZ95]") Annotation(:reference/doi "10.1109/SFCS.1995.492490") :isSubClassOf <https://ontoplex.org/BP_HSPACE(f)> <https://ontoplex.org/DSPACE(f~(3/2))>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/DSPACE(f~(3/2))> "DSPACE(f^(3/2))")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/_f~(3/2)> "_f^(3/2)")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BP_HSPACE(f)> "fof(bp_hspace_f_definition, axiom, (![L]: ('isMemberOf'(L, 'BP_HSPACE(f)') <=> (?[M]: (is_probabilistic_turing_machine(M) & uses_space_big_o(M, 'f') & halts_on_every_input_and_random_tape(M) & decides_with_error_at_most(M, L, '1/3')))))).")
 )

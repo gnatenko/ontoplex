@@ -4,15 +4,21 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/QACC~0>))
+ClassAssertion(:Class <https://ontoplex.org/QACC~0>)
+Declaration(NamedIndividual(<https://ontoplex.org/QAC~0>))
+ClassAssertion(:Class <https://ontoplex.org/QAC~0>)
+Declaration(NamedIndividual(:QAC0m))
+ClassAssertion(:Class :QAC0m)
 ClassAssertion(
     Annotation(:reference/zoo "[Moo99]")
     Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/")
     Annotation(:comment "The class QACC[power]0 (Quantum ACC[power]0) was defined in [Moo99].")
     :Class
-    <https://ontoplex.org/QACC^0>
+    <https://ontoplex.org/QACC~0>
 )
-AnnotationAssertion(rdfs:label <https://ontoplex.org/QACC^0> "QACC^0")
-AnnotationAssertion(:comment <https://ontoplex.org/QACC^0> "Same as QAC[power]0[m], except that Mod-m gates are allowed for any m.")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QACC~0> "QACC^0")
+AnnotationAssertion(:comment <https://ontoplex.org/QACC~0> "Same as QAC[power]0[m], except that Mod-m gates are allowed for any m.")
 Declaration(NamedIndividual(:QAC0_p))
 ClassAssertion(
     :Class
@@ -30,10 +36,15 @@ ObjectPropertyAssertion(
         :comment "The equality QACC[power]0 = QAC[power]0[p] holds for any prime p. This was shown in [GHP00]. The universal quantification 'for any prime p' is captured in the tptp_annotation."
     )
     :isEqualTo
-    <https://ontoplex.org/QACC^0>
+    <https://ontoplex.org/QACC~0>
     :QAC0_p
 )
 
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QACC^0> "QACC^0: Quantum ACC^0")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QACC^0> "Same as QAC^0[m], except that Mod-m gates are allowed for any m.\\n\\nDefined in [Moo99].\\n\\n[GHP00] showed that QACC^0 equals QAC^0[p] for any prime p.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/QACC~0> "QACC^0: Quantum ACC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/QACC~0> "Same as QAC^0[m], except that Mod-m gates are allowed for any m.\\n\\nDefined in [Moo99].\\n\\n[GHP00] showed that QACC^0 equals QAC^0[p] for any prime p.")
+AnnotationAssertion(Annotation( :reference/zoo "[GHP00]" ) Annotation(:reference/arxiv "quant-ph/0106017") Annotation(:reference/doi "10.1109/ccc.2000.856756") fowl:tptp_annotation <https://ontoplex.org/QACC~0> "fof(qacc0_equals_qac0p_for_all_primes, axiom, ((![P:$int]: (prime(P) => 'isEqualTo'('QACC~0', qac0_m(P)))) & 'isEqualTo'(qac0_m(2), 'QAC~0(2)'))).")
+# qac0_m(M) is the class QAC[power]0[m] for the value M. Mod-m gates are allowed for any m.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Moo99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/") :extendsByModGates <https://ontoplex.org/QACC~0> <https://ontoplex.org/QAC~0>)
+ObjectPropertyAssertion(:isSubClassOf :QAC0m <https://ontoplex.org/QACC~0>)
+AnnotationAssertion(Annotation(:reference/zoo "[Moo99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1999/TR99-032/") fowl:tptp_annotation <https://ontoplex.org/QACC~0> "fof(qacc0_def, axiom, (![L]: ('isMemberOf'(L, 'QACC~0') <=> (?[M:$int]: ($greater(M, 1) & 'isMemberOf'(L, qac0_m(M))))))).")
 )

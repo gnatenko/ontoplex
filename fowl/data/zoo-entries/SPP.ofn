@@ -9,10 +9,10 @@ Ontology(
 # Classes
 Declaration(NamedIndividual(:SPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SPP "SPP: Stoic PP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SPP "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is \"no,\" then the number of accepting computation paths exactly equals the number of rejecting paths.\\nIf the answer is \"yes,\" then these numbers differ by 2.\\n\\n(A technicality: If the total number of paths is even then the numbers can't differ by 1.)\\n\\nDefined in [FFK94], where it was also shown that SPP is low for PP, C_=P, Mod_kP, and SPP itself.  (I.e. adding SPP as an oracle does not increase the power of these classes.)\\n\\nIndependently defined in [OH93], who called the class XP.\\n\\nContained in LWPP, C_=P, and WPP among other classes.\\n\\nContains FewP; indeed, FewP is low for SPP, so that SPP^FewP = SPP [FFK94].\\n\\nContains the problem of deciding whether a graph has any nontrivial automorphisms [KST92].\\n\\nIndeed, contains graph isomorphism [AK02].\\n\\nContains a whole gaggle of problems for solvable black-box groups: solvability testing, membership testing, subgroup testing, normality testing, order verification, nilpotetence testing, group isomorphism, and group intersection [Vin04]\\n\\n[AK02] also showed that the Hidden Subgroup Problem for permutation groups, of interest in quantum computing, is in FP^SPP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SPP "The class of decision problems solvable by an NP machine such that\\n\\n* If the answer is \"no,\" then the number of accepting computation paths exactly equals the number of rejecting paths.\\n* If the answer is \"yes,\" then these numbers differ by 1.\\n\\nWe may additionally require that all paths make the same number of binary nondeterministic choices, but then the second condition has to be modified so that if the answer is \"yes\", the number of accepting and rejecting paths differ by 2. (If the total number of paths is even then the numbers can't differ by 1.)\\n\\nDefined in [FFK94], where it was also shown that SPP is low for PP, C_=P, Mod_kP, and SPP itself. (I.e. adding SPP as an oracle does not increase the power of these classes.)\\n\\nIndependently defined in [OH93], who called the class XP.\\n\\nContained in LWPP, C_=P, and WPP among other classes.\\n\\nContains FewP; indeed, FewP is low for SPP, so that SPP^FewP = SPP [FFK94].\\n\\nContains the problem of deciding whether a graph has any nontrivial automorphisms [KST92].\\n\\nIndeed, contains graph isomorphism [AK02].\\n\\nContains a whole gaggle of problems for solvable black-box groups: solvability testing, membership testing, subgroup testing, normality testing, order verification, nilpotetence testing, group isomorphism, and group intersection [Vin04]\\n\\n[AK02] also showed that the Hidden Subgroup Problem for permutation groups, of interest in quantum computing, is in FP^SPP.")
 ClassAssertion(:Class :SPP)
 AnnotationAssertion(rdfs:label :SPP "SPP")
-AnnotationAssertion(rdfs:comment :SPP "The class of decision problems solvable by an NP machine such that If the answer is 'no,' then the number of accepting computation paths exactly equals the number of rejecting paths. If the answer is 'yes,' then these numbers differ by 2. (A technicality: If the total number of paths is even then the numbers can't differ by 1.)")
+AnnotationAssertion(rdfs:comment :SPP "The class of decision problems solvable by an NP machine such that if the answer is 'no,' then the number of accepting computation paths exactly equals the number of rejecting paths, and if the answer is 'yes,' then these numbers differ by 1. If all paths make the same number of binary nondeterministic choices, the difference in the second case is 2, because the total number of paths is then even.")
 AnnotationAssertion(:reference/zoo :SPP "[FFK94]")
 AnnotationAssertion(:reference/doi :SPP "10.1016/S0022-0000(05)80024-8")
 AnnotationAssertion(:reference/zoo :SPP "[OH93]")
@@ -20,9 +20,9 @@ AnnotationAssertion(:reference/doi :SPP "10.1016/0022-0000(93)90006-I")
 Declaration(NamedIndividual(:PP))
 ClassAssertion(:Class :PP)
 AnnotationAssertion(rdfs:label :PP "PP")
-Declaration(NamedIndividual(:C_eq_P))
-ClassAssertion(:Class :C_eq_P)
-AnnotationAssertion(rdfs:label :C_eq_P "C_=P")
+Declaration(NamedIndividual(<https://ontoplex.org/C_=P>))
+ClassAssertion(:Class <https://ontoplex.org/C_=P>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=P> "C_=P")
 Declaration(NamedIndividual(:Mod_kP))
 ClassAssertion(:Class :Mod_kP)
 AnnotationAssertion(rdfs:label :Mod_kP "Mod_kP")
@@ -45,9 +45,9 @@ Declaration(NamedIndividual(:FP))
 ClassAssertion(:Class :FP)
 AnnotationAssertion(rdfs:label :FP "FP")
 # Problems
-Declaration(NamedIndividual(:GraphNontrivialAutomorphism))
-ClassAssertion(:Problem :GraphNontrivialAutomorphism)
-AnnotationAssertion(rdfs:label :GraphNontrivialAutomorphism "Graph Nontrivial Automorphism")
+Declaration(NamedIndividual(:GraphAutomorphismProblem))
+ClassAssertion(:Problem :GraphAutomorphismProblem)
+AnnotationAssertion(rdfs:label :GraphAutomorphismProblem "Graph Nontrivial Automorphism")
 Declaration(NamedIndividual(:GraphIsomorphism))
 ClassAssertion(:Problem :GraphIsomorphism)
 AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism")
@@ -79,12 +79,7 @@ Declaration(NamedIndividual(:HSP_Permutation))
 ClassAssertion(:Problem :HSP_Permutation)
 AnnotationAssertion(rdfs:label :HSP_Permutation "Hidden Subgroup Problem for permutation groups")
 # Oracles
-Declaration(NamedIndividual(:c_SPP))
-ClassAssertion(:Oracle :c_SPP)
-AnnotationAssertion(rdfs:comment :c_SPP "An oracle for the class SPP.")
-Declaration(NamedIndividual(:c_FewP))
-ClassAssertion(:Oracle :c_FewP)
-AnnotationAssertion(rdfs:comment :c_FewP "An oracle for the class FewP.")
+
 # Relativized Classes
 Declaration(NamedIndividual(:PP_rel_SPP))
 ClassAssertion(:Class.Relative :PP_rel_SPP)
@@ -108,36 +103,36 @@ AnnotationAssertion(rdfs:label :FP_rel_SPP "FP[power]SPP")
 #         Axioms
 ############################
 # "Independently defined in [OH93], who called the class XP."
-ObjectPropertyAssertion(Annotation(:reference/zoo "[OH93]") Annotation(:reference/doi "10.1016/0022-0000(93)90006-I") :isEqualTo :SPP :XP)
+
 # "SPP is low for PP, C_=P, Mod_kP, and SPP itself. [FFK94]"
 # PP[power]SPP = PP
 ObjectPropertyAssertion(:hasBase :PP_rel_SPP :PP)
-ObjectPropertyAssertion(:hasPower :PP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(:hasPowerClass :PP_rel_SPP :SPP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isEqualTo :PP_rel_SPP :PP)
 # C_=P[power]SPP = C_=P
-ObjectPropertyAssertion(:hasBase :C_eq_P_rel_SPP :C_eq_P)
-ObjectPropertyAssertion(:hasPower :C_eq_P_rel_SPP :c_SPP)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isEqualTo :C_eq_P_rel_SPP :C_eq_P)
+ObjectPropertyAssertion(:hasBase :C_eq_P_rel_SPP <https://ontoplex.org/C_=P>)
+ObjectPropertyAssertion(:hasPowerClass :C_eq_P_rel_SPP :SPP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isEqualTo :C_eq_P_rel_SPP <https://ontoplex.org/C_=P>)
 # Mod_kP[power]SPP = Mod_kP
 ObjectPropertyAssertion(:hasBase :Mod_kP_rel_SPP :Mod_kP)
-ObjectPropertyAssertion(:hasPower :Mod_kP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(:hasPowerClass :Mod_kP_rel_SPP :SPP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isEqualTo :Mod_kP_rel_SPP :Mod_kP)
 # SPP[power]SPP = SPP
 ObjectPropertyAssertion(:hasBase :SPP_rel_SPP :SPP)
-ObjectPropertyAssertion(:hasPower :SPP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(:hasPowerClass :SPP_rel_SPP :SPP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isEqualTo :SPP_rel_SPP :SPP)
 # "Contained in LWPP, C_=P, and WPP"
 ObjectPropertyAssertion(:isSubClassOf :SPP :LWPP)
-ObjectPropertyAssertion(:isSubClassOf :SPP :C_eq_P)
+ObjectPropertyAssertion(:isSubClassOf :SPP <https://ontoplex.org/C_=P>)
 ObjectPropertyAssertion(:isSubClassOf :SPP :WPP)
 # "Contains FewP"
-ObjectPropertyAssertion(:isSubClassOf :FewP :SPP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isSubClassOf :FewP :SPP)
 # "FewP is low for SPP, so that SPP[power]FewP = SPP [FFK94]"
 ObjectPropertyAssertion(:hasBase :SPP_rel_FewP :SPP)
-ObjectPropertyAssertion(:hasPower :SPP_rel_FewP :c_FewP)
+ObjectPropertyAssertion(:hasPowerClass :SPP_rel_FewP :FewP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isEqualTo :SPP_rel_FewP :SPP)
 # "Contains the problem of deciding whether a graph has any nontrivial automorphisms [KST92]."
-ObjectPropertyAssertion(Annotation(:reference/zoo "[KST92]") Annotation(:reference/doi "10.1007/bf01200427") :isMemberOf :GraphNontrivialAutomorphism :SPP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KST92]") Annotation(:reference/doi "10.1007/bf01200427") :isMemberOf :GraphAutomorphismProblem :SPP)
 # "Indeed, contains graph isomorphism [AK02]."
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AK02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-037/") Annotation(:reference/doi "10.1109/sfcs.2002.1181999") :isMemberOf :GraphIsomorphism :SPP)
 # "Contains a whole gaggle of problems for solvable black-box groups [Vin04]"
@@ -152,6 +147,7 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Vin04]") Annotation(:referen
 # "[AK02] also showed that the Hidden Subgroup Problem for permutation groups ... is in FP[power]SPP."
 ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
 ObjectPropertyAssertion(:hasBase :FP_rel_SPP :FP)
-ObjectPropertyAssertion(:hasPower :FP_rel_SPP :c_SPP)
+ObjectPropertyAssertion(:hasPowerClass :FP_rel_SPP :SPP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AK02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-037/") Annotation(:reference/doi "10.1109/sfcs.2002.1181999") :isMemberOf :HSP_Permutation :FP_rel_SPP)
+AnnotationAssertion(rdfs:comment :SPP "Defined independently in [OH93] under the name XP. This is not the parameterized class XP.")
 )

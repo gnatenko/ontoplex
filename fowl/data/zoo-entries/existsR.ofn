@@ -1,6 +1,7 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:existsR))AnnotationAssertion(:reference/zoo :existsR "[Sha10]")
     AnnotationAssertion(:reference/doi :existsR "10.1007/978-3-642-11805-0_32")AnnotationAssertion(rdfs:label :existsR "[exists]R")AnnotationAssertion(rdfs:comment :existsR "Existential theory of the reals. Problems reducible to the language of multivariate polynomials with integer coefficients that have a real solution. Equivalently, it is the problem of testing whether a given semialgebraic set is non-empty. Many problems in discrete and computational geometry are contained in this class.")
@@ -21,4 +22,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :existsR "Problems reducible
         Annotation(:reference/doi "10.1007/978-3-642-11805-0_32")
         :isSubClassOf :existsR :PSPACE
     )
+# existsR consists of the problems reducible to the language of multivariate integer polynomials that have a real solution; equivalently, testing whether a semialgebraic set is non-empty.
+Declaration(NamedIndividual(:RealSolvabilityOfIntegerPolynomials))
+ClassAssertion(:Problem :RealSolvabilityOfIntegerPolynomials)
+AnnotationAssertion(:comment :RealSolvabilityOfIntegerPolynomials "The language of multivariate polynomials with integer coefficients that have a real solution.")
+Declaration(NamedIndividual(:SemialgebraicSetNonemptiness))
+ClassAssertion(:Problem :SemialgebraicSetNonemptiness)
+AnnotationAssertion(:comment :SemialgebraicSetNonemptiness "The problem of testing whether a given semialgebraic set is non-empty.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sha10]") Annotation(:reference/doi "10.1007/978-3-642-11805-0_32") :isMemberOf :RealSolvabilityOfIntegerPolynomials :existsR)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sha10]") Annotation(:reference/doi "10.1007/978-3-642-11805-0_32") :isHardFor_wrtPolyTimeReductions :RealSolvabilityOfIntegerPolynomials :existsR)
+ObjectPropertyAssertion(:isMemberOf :SemialgebraicSetNonemptiness :existsR)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SemialgebraicSetNonemptiness :existsR)
+AnnotationAssertion(Annotation(:reference/zoo "[Sha10]") Annotation(:reference/doi "10.1007/978-3-642-11805-0_32") fowl:tptp_annotation :existsR "fof(existsR_definition, axiom, (![P]: ('Problem'(P) => ('isMemberOf'(P, 'existsR') <=> 'isReducibleTo_inPolyTime'(P, 'RealSolvabilityOfIntegerPolynomials'))))).")
 )

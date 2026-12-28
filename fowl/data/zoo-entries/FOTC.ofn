@@ -4,9 +4,11 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:FO))
+ClassAssertion(:Class :FO)
     Declaration(NamedIndividual(:FO_TC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FO_TC "FO(TC): First-order with transitive closure")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_TC "FO(TC) is the set of boolean queries definable with first-order formulae with a transitive closure (TC) operator. \\n\\nTC is defined this way: let k be a positive integer and u,v,x,y be vectors of k variables, then TC(\\phi_{u,v})(x,y) is true if there exist n variables (x_i) such that x_1=x, x_n=y and for all i \\phi_{u,v}(x_i,x_{i+1}). Here, \\phi_{u,v} is a formula over u,v written in FO(TC) and \\phi_{u,v}(x,y) means that the variables u and v are replaced by x and y.\\n\\nEvery formula of TC can be written in a normal form FO(\\phi_{u,v})(0,max) where \\phi is a FO formula and we suppose that there is an order on the model where variables are quantified, so we can choose the minimum and maximum element.\\n\\nIt was shown in [Imm98] page 150 that this class is equal to NL.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FO_TC "FO(TC) is the set of boolean queries definable with first-order formulae with a transitive closure (TC) operator.\\n\\nTC is defined this way: let k be a positive integer and u,v,x,y be vectors of k variables, then TC(φ_{u,v})(x,y) is true if there exist n variables (x_i) such that x_1=x, x_n=y and for all i<n φ_{u,v}(x_i,x_{i+1}). Here, φ_{u,v} is a formula over u,v written in FO(TC) and φ_{u,v}(x,y) means that the variables u and v are replaced by x and y.\\n\\nEvery formula of TC can be written in a normal form FO(φ_{u,v})(0,max) where φ is a FO formula and we suppose that there is an order on the model where variables are quantified, so we can choose the minimum and maximum element.\\n\\nIt was shown in [Imm98] page 150 that this class is equal to NL.")
     ClassAssertion(:Class :FO_TC)
     AnnotationAssertion(rdfs:label :FO_TC "First-order with transitive closure")
     AnnotationAssertion(:comment :FO_TC "FO(TC) is the set of boolean queries definable with first-order formulae with a transitive closure (TC) operator.
@@ -22,4 +24,6 @@ Every formula of TC can be written in a normal form FO([bslash][bslash]phi_{u,v}
         :FO_TC
         :NL
     )
+# FO(TC) is first-order logic (FO) extended by a transitive closure operator
+ObjectPropertyAssertion(:extendsByTransitiveClosure :FO_TC :FO)
 )

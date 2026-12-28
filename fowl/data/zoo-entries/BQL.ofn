@@ -1,0 +1,16 @@
+# BQL: Zoo entry added on 28 December 2026
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Ontology(
+AnnotationAssertion(<https://ontoplex.org/zoo/head> :BQL "BQL: Bounded-Error Quantum Logspace")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BQL "The class of decision problems solvable by a quantum Turing machine using O(log n) many qubits and polynomial time, with at most 1/3 probability of error.\\n\\nWhether or not intermediate measurements are allowed does not change the resulting class [FR21].\\n\\nContained in DET [FR21].")
+Declaration(NamedIndividual(:BQL))
+ClassAssertion(:Class :BQL)
+Declaration(NamedIndividual(:DET))
+ClassAssertion(:Class :DET)
+AnnotationAssertion(rdfs:label :BQL "Bounded-Error Quantum Logspace")
+AnnotationAssertion(rdfs:comment :BQL "The class of decision problems solvable by a quantum Turing machine using O(log n) qubits and polynomial time, with at most 1/3 probability of error.")
+AnnotationAssertion(Annotation(:reference/zoo "[FR21]") Annotation(:reference/arxiv "2006.03530") Annotation(:reference/doi "10.1145/3406325.3451051") rdfs:comment :BQL "Whether or not intermediate measurements are allowed does not change the class.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FR21]") Annotation(:reference/arxiv "2006.03530") Annotation(:reference/doi "10.1145/3406325.3451051") :isSubClassOf :BQL :DET)
+)

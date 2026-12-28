@@ -16,7 +16,7 @@ Ontology(
     Declaration(NamedIndividual(:span-L))AnnotationAssertion(:reference/zoo :span-L "[AJ93]")
     AnnotationAssertion(:reference/doi :span-L "10.1016/0304-3975(93)90252-o")
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :span-L "span-L: Span Logarithmic-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :span-L "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NL machine.\\n\\nDefined in [AJ93], where it is also shown that span-L is a hard class in the sense that span-L is contained in FP if and only if P = NP.\\n\\nSpan-L is contained in #P, and if span-L = #P, then NL = NP [AJ93].\\n\\nSpan-L is contained in FPRAS [ACJ+21].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :span-L "The class of functions computable as |S|, where S is the set of output values returned by the accepting paths of an NL machine.\\n\\nDefined in [AJ93], where it is also shown that span-L is a hard class in the sense that span-L is contained in FP if and only if FP = #P.\\n\\nSpan-L is contained in #P, and if span-L = #P, then NL = NP [AJ93].\\n\\nSpan-L is contained in FPRAS [ACJ+21].")
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:FP))
     Declaration(NamedIndividual(:P))
@@ -43,4 +43,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :span-L "The class of functi
     ObjectPropertyAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") :isSubClassOf :span-L <https://ontoplex.org/#P>)
     # "Span-L is contained in FPRAS [ACJ+21]."
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ACJ+21]") Annotation(:reference/doi "10.1145/3477045") :isSubClassOf :span-L :FPRAS)
+AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") fowl:tptp_annotation :span-L "fof(span_l_in_fp_iff_fp_eq_sharpp, axiom, ('isSubClassOf'('span-L', 'FP') <=> 'isEqualTo'('FP', '#P'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") fowl:tptp_annotation :span-L "fof(span_l_eq_sharpp_implies_nl_eq_np, axiom, ('isEqualTo'('span-L', '#P') => 'isEqualTo'('NL', 'NP'))).")
 )

@@ -1,10 +1,11 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(:QRL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QRL "QRL: Quantum Regular Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QRL "The class of problems nondeterministically recognized by ''Moore-Crutchfield Quantum Finite Automata''. These are automata that undergo a unitary transformation for each symbol consumed, and at the end are observed to be in an accepting state or not. The \"nondeterminism\" refers to the fact that the automaton will accept with positive probability if in the language, or with exactly zero probability otherwise.\\n\\nHas the same caveats as NQP and EQP because of the exact acceptance probabilities.\\n\\nInitially studied in Cristopher Moore and James P. Crutchfield. Quantum automata and quantum grammars.Theoretical ComputerScience, 237(1-2):275–306, 2000., although they described QRL as probabilities over words, rather a language in the strict sense. Several important properties established by Alberto Bertoni and Marco Carpentieri. Analogies and differences between quantum and stochastic automata.Theoretical Computer Science, 262(1-2):69–81, 2001, where it was shown that QRL has no finite-size languages, but also contains several non-regular languages.\\n\\nAlso called NMCL, in Abuzer Yakaryilmaz, A. C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081, in order to disambiguate from NQL.\\n\\nContrast with NQL, which is an analogous class for a different model of quantum finite automaton: there the automaton is measured after each step for acceptance or rejection.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QRL "The class of problems nondeterministically recognized by Moore-Crutchfield Quantum Finite Automata. These are automata that undergo a unitary transformation for each symbol consumed, and at the end are observed to be in an accepting state or not. The \"nondeterminism\" refers to the fact that the automaton will accept with positive probability if in the language, or with exactly zero probability otherwise.\\n\\nHas the same caveats as NQP and EQP because of the exact acceptance probabilities.\\n\\nInitially studied in (Cristopher Moore and James P. Crutchfield. Quantum automata and quantum grammars.Theoretical ComputerScience, 237(1-2):275–306, 2000.), although they described QRL as probabilities over words, rather a language in the strict sense. Several important properties established by (Alberto Bertoni and Marco Carpentieri. Analogies and differences between quantum and stochastic automata.Theoretical Computer Science, 262(1-2):69–81, 2001), where it was shown that QRL has no finite-size languages, but also contains several non-regular languages.\\n\\nAlso called NMCL, in (Abuzer Yakaryilmaz, A. C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081), in order to disambiguate from NQL.\\n\\nContrast with NQL, which is an analogous class for a different model of quantum finite automaton: there the automaton is measured after each step for acceptance or rejection.")
 Declaration(NamedIndividual(:NMCL))
 Declaration(NamedIndividual(:NQL))
 Declaration(NamedIndividual(:NQP))
@@ -49,4 +50,11 @@ ObjectPropertyAssertion(
     Annotation(:reference "Alberto Bertoni and Marco Carpentieri. Analogies and differences between quantum and stochastic automata.Theoretical Computer Science, 262(1-2):69–81, 2001")
     :isNotSubClassOf :QRL :REG
 )
+# NQL is an analogous class for a different model of quantum finite automaton (measurement after each step).
+ObjectPropertyAssertion(:isAnalogOf :NQL :QRL)
+# QRL has no finite-size languages (apart from the trivial empty language, which is accepted with probability 0 everywhere).
+Declaration(NamedIndividual(:EmptyLanguage))
+ClassAssertion(:Problem :EmptyLanguage)
+AnnotationAssertion(:comment :EmptyLanguage "The language that contains no word.")
+AnnotationAssertion(Annotation(:reference "Alberto Bertoni and Marco Carpentieri. Analogies and differences between quantum and stochastic automata.Theoretical Computer Science, 262(1-2):69–81, 2001") fowl:tptp_annotation :QRL "fof(qrl_no_nonempty_finite_languages, axiom, (![L]: (('isMemberOf'(L, 'QRL') & 'isMemberOf'(L, 'Finite')) => (L = 'EmptyLanguage')))).")
 )

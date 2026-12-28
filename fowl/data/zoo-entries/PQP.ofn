@@ -30,8 +30,8 @@ ClassAssertion(:Class :BPP)
 Declaration(NamedIndividual(:PostBQP))
 ClassAssertion(:Class :PostBQP)
 # Relativised Class: PP[power]BPP
-Declaration(NamedIndividual(:PP_BPP))
-ClassAssertion(:Class.Relative :PP_BPP)
+Declaration(NamedIndividual(<https://ontoplex.org/PP~BPP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/PP~BPP>)
 # Bound: Poly
 Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
@@ -60,13 +60,18 @@ ObjectPropertyAssertion(
     :isEqualTo :PQP :PostBQP
 )
 # Definition of the relativised class PP[power]BPP
-ObjectPropertyAssertion(:hasBase :PP_BPP :PP)
-ObjectPropertyAssertion(:hasPowerClass :PP_BPP :BPP)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP~BPP> :PP)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/PP~BPP> :BPP)
 # PP = PP[power]BPP [KST+89b].
 # The text says "PQP equals PP and therefore PP[power]BPP [KST+89b]", which implies PP = PP[power]BPP is the fact from [KST+89b].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[KST+89b]")
     Annotation(:reference/doi "10.1016/0022-0000(92)90022-b")
-    :isEqualTo :PP :PP_BPP
+    :isEqualTo :PP <https://ontoplex.org/PP~BPP>
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PP~BPP> "PP^BPP")
+# PQP is defined like BQP, but without bounded error.
+Declaration(NamedIndividual(:BQP))
+ClassAssertion(:Class :BQP)
+ObjectPropertyAssertion(:isUnboundedErrorVersionOf :PQP :BQP)
 )

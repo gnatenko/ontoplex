@@ -5,7 +5,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:VPL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :VPL "VPL: Visibly pushdown languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :VPL "The class of problems that can be decided by a visibly pushdown automaton. In a visibly pushdown automaton, all push and pop transitions have to be triggered by special alphabet symbols, and thus are visible in the input word. Nondeterminism does not add to the expressive power of this automaton model, and the complexity class is closed under all Boolean operations. \\n\\nOriginated in [AM04]. See also [AM09].\\n\\nProperly contains REG. Properly contained in DCFL.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :VPL "The class of problems that can be decided by a visibly pushdown automaton. In a visibly pushdown automaton, all push and pop transitions have to be triggered by special alphabet symbols, and thus are visible in the input word. Nondeterminism does not add to the expressive power of this automaton model, and the complexity class is closed under all Boolean operations.\\n\\nOriginated in [AM04]. See also [AM09].\\n\\nProperly contains REG. Properly contained in DCFL.")
     ClassAssertion(:Class :VPL)
     AnnotationAssertion(rdfs:label :VPL "Visibly pushdown languages")
     
@@ -44,4 +44,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VPL "The class of problems 
         Annotation(:reference/zoo "[AM09]")
         :isStrictSubClassOf :REG :VPL
     )
+# The closure under union and intersection holds for languages over the same visibly pushdown alphabet, that is, the same partition into push, pop and internal symbols; vpl_over(A) is the class of visibly pushdown languages over the alphabet A.
+AnnotationAssertion(Annotation(:reference/zoo "[AM04]") fowl:tptp_annotation :VPL "fof(vpl_closed_under_union_and_intersection, axiom, (![A]: (is_visibly_pushdown_alphabet(A) => ('isSubClassOf'(vpl_over(A), 'VPL') & (![L1, L2]: (('isMemberOf'(L1, vpl_over(A)) & 'isMemberOf'(L2, vpl_over(A))) => ('isMemberOf'(union(L1, L2), vpl_over(A)) & 'isMemberOf'(intersection(L1, L2), vpl_over(A))))))))).")
+Declaration(NamedIndividual(:NVPL))
+ClassAssertion(:Class :NVPL)
+AnnotationAssertion(rdfs:comment :NVPL "The class of problems that can be decided by a nondeterministic visibly pushdown automaton. It equals VPL, the class for deterministic visibly pushdown automata.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AM04]") :extendsByNondeterminism :NVPL :VPL)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AM04]") :isEqualTo :NVPL :VPL)
 )

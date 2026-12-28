@@ -1,6 +1,7 @@
 # Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:= <https://ontoplex.org/>)
 Prefix(rdfs:= <http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     ############################
     #   Annotation Properties
@@ -25,7 +26,7 @@ Ontology(
     ############################
     Declaration(NamedIndividual(<https://ontoplex.org/CSIZE(f(n))>))
     AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/CSIZE(f(n))> "CSIZE(f(n)): Circuit Size f(n)")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CSIZE(f(n))> "The class of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)).\\n\\nSo for example, CSIZE(poly(n)) (the union of CSIZE(n^k) over all k) equals P/poly.\\n\\nDefined in [SM02] among other places.")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/CSIZE(f(n))> "The class of decision problems solvable by a (nonuniform) family of Boolean circuits of size O(f(n)). Often denoted just SIZE(f(n)).\\n\\nSo for example, CSIZE(poly(n)) (the union of CSIZE(n^k) over all k) equals P/poly.\\n\\nDefined in [SM02] among other places.")
     Declaration(NamedIndividual(<https://ontoplex.org/CSIZE(poly)>))
     AnnotationAssertion(rdfs:comment <https://ontoplex.org/CSIZE(poly)> "The union of CSIZE(n^k) over all k.")
     ClassAssertion(:Class <https://ontoplex.org/CSIZE(poly)>)
@@ -52,4 +53,5 @@ Ontology(
         Annotation(:reference/doi "10.1145/602220.602223")
         :isEqualTo <https://ontoplex.org/CSIZE(poly)> <https://ontoplex.org/P/poly>
     )
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/CSIZE(poly)> "fof(csize_poly_union, axiom, (![P]: ('isMemberOf'(P, 'CSIZE(poly)') <=> (?[K:$int, C]: ($greater(K, 0) & 'cSize'(C, n_power(K)) & 'isMemberOf'(P, C)))))).")
 )

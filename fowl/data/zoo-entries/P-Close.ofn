@@ -10,13 +10,13 @@ Ontology(
 Declaration(NamedIndividual(:P-Close))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :P-Close "P-Close: Problems Close to P")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :P-Close "The class of decision problems solvable by a polynomial-time algorithm that outputs the wrong answer on only a sparse (that is, polynomially-bounded) set of instances.\\n\\nDefined in [Yes83].\\n\\nContains Almost-P and is contained in P/poly [Sch86].")
-Declaration(NamedIndividual(:Almost-P))
+Declaration(NamedIndividual(:AlmostP))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :P-Close)
-ClassAssertion(:Class :Almost-P)
+ClassAssertion(:Class :AlmostP)
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 ############################
 #   P-Close
@@ -28,14 +28,22 @@ AnnotationAssertion(:reference/doi :P-Close "10.1137/0212027")
 ############################
 #   Object Property Assertions
 ############################
-# Contains Almost-P [Sch86].
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Sch86]")
-    Annotation(:reference/doi "10.1007/BF01704904")
-    :isSubClassOf :Almost-P :P-Close)
+# The Zoo says that P-Close contains Almost-P [Sch86]. With Almost-P = BPP this is not known: by padding and a majority vote it would give P = BPP. It is therefore recorded only as an open claim.
+Declaration(NamedIndividual(:_claim_P_Close_1))
+ClassAssertion(:Claim :_claim_P_Close_1)
+AnnotationAssertion(:claimStatus :_claim_P_Close_1 "open")
+AnnotationAssertion(:claimRelation :_claim_P_Close_1 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_P_Close_1 :AlmostP)
+ObjectPropertyAssertion(:claimObject :_claim_P_Close_1 :P-Close)
 # is contained in P/poly [Sch86].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Sch86]")
     Annotation(:reference/doi "10.1007/BF01704904")
     :isSubClassOf :P-Close <https://ontoplex.org/P/poly>)
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
+Declaration(NamedIndividual(:SPARSE))
+ClassAssertion(:Class :SPARSE)
+ObjectPropertyAssertion(:extends :P-Close :P)
+AnnotationAssertion(Annotation(:reference/zoo "[Yes83]") fowl:tptp_annotation :P-Close "fof(p_close_definition, axiom, (![L]: ('Problem'(L) => ('isMemberOf'(L, 'P-Close') <=> (?[M, D]: ('isMemberOf'(M, 'P') & 'isMemberOf'(D, 'SPARSE') & D = symmetric_difference(L, M))))))).")
 )

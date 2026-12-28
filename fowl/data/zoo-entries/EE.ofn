@@ -7,28 +7,28 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
 Declaration(NamedIndividual(:EE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :EE "EE: Double-Exponential Time With Linear Exponent")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :EE "Equals DTIME(2^2O(n)) (though some authors alternatively define it as being equal to DTIME(2^O(2n))).\\n\\nEE = BPE if and only if EXP = BPP [IKW01].\\n\\nContained in EEXP and NEE.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EE "Equals DTIME(2^{2^{O(n)}}) (though some authors alternatively define it as being equal to DTIME(2^{O(2^n)})).\\n\\nEE = BPE if and only if EXP = BPP [IKW01].\\n\\nContained in EEXP and NEE.")
 Declaration(NamedIndividual(:BPE))
 Declaration(NamedIndividual(:EXP))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:EEXP))
 Declaration(NamedIndividual(:NEE))
-Declaration(NamedIndividual(:TwoTwoToLin))
+Declaration(NamedIndividual(:DoubleExpLin))
 ClassAssertion(:Class :EE)
 ClassAssertion(:Class :BPE)
 ClassAssertion(:Class :EXP)
 ClassAssertion(:Class :BPP)
 ClassAssertion(:Class :EEXP)
 ClassAssertion(:Class :NEE)
-ClassAssertion(:Bound :TwoTwoToLin)
+ClassAssertion(:Bound :DoubleExpLin)
 AnnotationAssertion(rdfs:label :EE "Double-Exponential Time With Linear Exponent")
 AnnotationAssertion(:reference/zoo :EE "[IKW01]")
 AnnotationAssertion(:reference/doi :EE "10.1016/S0022-0000(02)00024-7")
-AnnotationAssertion(:comment :TwoTwoToLin "The class of functions f(n) in 2[power]{2[power]{O(n)}}")
+AnnotationAssertion(:comment :DoubleExpLin "The class of functions f(n) in 2[power]{2[power]{O(n)}}")
 # Definition: EE equals DTIME(2[power]2O(n))
 ObjectPropertyAssertion(
     Annotation(:comment "The text mentions that some authors alternatively define EE as being equal to DTIME(2[power]O(2n)).")
-    :dTime :EE :TwoTwoToLin
+    :dTime :EE :DoubleExpLin
 )
 # Inclusions: EE is contained in EEXP and NEE
 ObjectPropertyAssertion(:isSubClassOf :EE :EEXP)
@@ -36,4 +36,10 @@ ObjectPropertyAssertion(:isSubClassOf :EE :NEE)
 # Equivalence: EE = BPE if and only if EXP = BPP [IKW01]
 # This conditional equivalence cannot be expressed in OWL directly, so a TPTP annotation is used on the individual :EE.
 # The following AnnotationAssertion axiom is annotated with a reference and a comment.
+AnnotationAssertion(
+    Annotation(:reference/zoo "[IKW01]")
+    Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7")
+    Annotation(:comment "This TPTP formula expresses the statement that EE = BPE if and only if EXP = BPP.")
+    fowl:tptp_annotation :EE "fof(ee_bpe_iff_exp_bpp, axiom, ('isEqualTo'('EE', 'BPE') <=> 'isEqualTo'('EXP', 'BPP')))."
+)
 )

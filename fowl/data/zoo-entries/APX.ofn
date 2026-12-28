@@ -9,7 +9,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:APX))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :APX "APX: Approximable")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :APX "The subclass of NPO problems that admit constant-factor approximation algorithms.  (I.e., there is a polynomial-time algorithm that is guaranteed to find a solution within a constant factor of the optimum cost.)\\n\\nContains PTAS.\\n\\nEquals the closure of MaxSNP and of MaxNP under PTAS reduction [KMS+99], [CT94].\\n\\nDefined in [ACG+99].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :APX "The subclass of NPO problems that admit constant-factor approximation algorithms. (I.e., there is a polynomial-time algorithm that is guaranteed to find a solution within a constant factor of the optimum cost.)\\n\\nContains PTAS.\\n\\nEquals the closure of MaxSNP and of MaxNP under PTAS reduction [KMS+99], [CT94].\\n\\nDefined in [ACG+99].")
 Declaration(NamedIndividual(:NPO))
 Declaration(NamedIndividual(:PTAS))
 Declaration(NamedIndividual(:MaxSNP))
@@ -62,4 +62,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/s002249910001")
     :isEqualTo :APX :MaxNP_PTAS_cl
 )
+# The two closure classes are the closures of MaxSNP and MaxNP under PTAS reductions.
+ObjectPropertyAssertion(:isClosureOf_wrtPTASReductions :MaxSNP_PTAS_cl :MaxSNP)
+ObjectPropertyAssertion(:isClosureOf_wrtPTASReductions :MaxNP_PTAS_cl :MaxNP)
 )

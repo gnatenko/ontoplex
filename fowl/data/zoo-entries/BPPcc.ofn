@@ -6,74 +6,89 @@ Ontology(
 ############################
 #   Named Individuals
 ############################
-Declaration(NamedIndividual(<https://ontoplex.org/BPP^cc>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BPP^cc> "BPP^cc: Communication Complexity BPP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BPP^cc> "The analogue of P^cc for bounded-error probabilistic communication complexity.\\n\\nDoes not equal P^cc, and is not contained in NP^cc, because of the EQUALITY problem.\\n\\nIf the classes are defined in terms of partial functions, then BPP^cc\\n\\nis not contained in P^NPcc [PPS14];\\ndoes not contain NP^cc ∩ coNP^cc [Kla03].")
+Declaration(NamedIndividual(<https://ontoplex.org/BPP~cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BPP~cc> "BPP^cc: Communication Complexity BPP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BPP~cc> "The analogue of P^cc for bounded-error probabilistic communication complexity.\\n\\nDoes not equal P^cc, and is not contained in NP^cc, because of the EQUALITY problem.\\n\\nIf the classes are defined in terms of partial functions, then BPP^cc\\n\\n* is not contained in P^NPcc [PPS14];\\n* does not contain NP^cc ∩ coNP^cc [Kla03].")
 Declaration(NamedIndividual(:EQUALITY))
-Declaration(NamedIndividual(<https://ontoplex.org/NP^cc>))
-Declaration(NamedIndividual(<https://ontoplex.org/NP^cc_int_coNP^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/NP~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/NP~cc_int_coNP~cc>))
 Declaration(NamedIndividual(:NPcc-complete-problem))
-Declaration(NamedIndividual(<https://ontoplex.org/P^NPcc>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^cc>))
-Declaration(NamedIndividual(<https://ontoplex.org/coNP^cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NPcc>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/coNP~cc>))
 ############################
 #   Class Assertions
 ############################
-ClassAssertion(:Class <https://ontoplex.org/BPP^cc>)
+ClassAssertion(:Class <https://ontoplex.org/BPP~cc>)
 ClassAssertion(:Problem :EQUALITY)
-ClassAssertion(:Class <https://ontoplex.org/NP^cc>)
-ClassAssertion(:Class <https://ontoplex.org/NP^cc_int_coNP^cc>)
+ClassAssertion(:Class <https://ontoplex.org/NP~cc>)
+ClassAssertion(:Class <https://ontoplex.org/NP~cc_int_coNP~cc>)
 ClassAssertion(:Oracle :NPcc-complete-problem)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^NPcc>)
-ClassAssertion(:Class <https://ontoplex.org/P^cc>)
-ClassAssertion(:Class <https://ontoplex.org/coNP^cc>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NPcc>)
+ClassAssertion(:Class <https://ontoplex.org/P~cc>)
+ClassAssertion(:Class <https://ontoplex.org/coNP~cc>)
 ############################
 #   Class Definitions
 ############################
 # NP[power]cc intersect coNP[power]cc is the class of problems that are members of both.
 # The full intersection semantics are captured by a TPTP annotation (see axioms.ofn);
 # here we state the inclusion in each of the two intersected classes.
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP^cc_int_coNP^cc> <https://ontoplex.org/NP^cc>)
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP^cc_int_coNP^cc> <https://ontoplex.org/coNP^cc>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP~cc_int_coNP~cc> <https://ontoplex.org/NP~cc>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP~cc_int_coNP~cc> <https://ontoplex.org/coNP~cc>)
 ############################
 #   Object Property Assertions
 ############################
 # BPP[power]cc is the bounded-error probabilistic analogue of P[power]cc.
-ObjectPropertyAssertion(:extendsByBoundedProbability <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^cc>)
+ObjectPropertyAssertion(:extendsByBoundedProbability <https://ontoplex.org/BPP~cc> <https://ontoplex.org/P~cc>)
 # coNP[power]cc is the class of complements of problems in NP[power]cc.
-ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coNP^cc> <https://ontoplex.org/NP^cc>)
+ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coNP~cc> <https://ontoplex.org/NP~cc>)
 # P[power]NPcc is the class P[power]cc with an oracle for NP[power]cc.
 # We introduce a placeholder problem that is hard for NP[power]cc to serve as the oracle.
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NPcc> <https://ontoplex.org/P^cc>)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NPcc> :NPcc-complete-problem)
-ObjectPropertyAssertion(:isHardFor :NPcc-complete-problem <https://ontoplex.org/NP^cc>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NPcc> <https://ontoplex.org/P~cc>)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P~NPcc> :NPcc-complete-problem)
+ObjectPropertyAssertion(:isHardFor :NPcc-complete-problem <https://ontoplex.org/NP~cc>)
 # BPP[power]cc does not equal P[power]cc, because of the EQUALITY problem.
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in P[power]cc (negative membership is expressed in this comment; the schema has no :isNotMemberOf property).")
-    :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^cc>
+    :isNotSubClassOf <https://ontoplex.org/BPP~cc> <https://ontoplex.org/P~cc>
 )
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "The EQUALITY problem is a member of BPP[power]cc.")
-    :isMemberOf :EQUALITY <https://ontoplex.org/BPP^cc>
+    :isMemberOf :EQUALITY <https://ontoplex.org/BPP~cc>
 )
 # BPP[power]cc is not contained in NP[power]cc, because of the EQUALITY problem.
 ObjectPropertyAssertion(
     
     Annotation(rdfs:comment "The separation is witnessed by the EQUALITY problem, which is in BPP[power]cc but not in NP[power]cc (negative membership is expressed in this comment; the schema has no :isNotMemberOf property).")
-    :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/NP^cc>
+    :isNotSubClassOf <https://ontoplex.org/BPP~cc> <https://ontoplex.org/NP~cc>
 )
 # If classes are defined via partial functions, BPP[power]cc is not in P[power]NPcc.
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "The classes are defined in terms of partial functions")
-    Annotation(:reference/zoo "[PPS14]")
-    Annotation(:reference/doi "10.1109/CCC.2014.37")
-    :isNotSubClassOf <https://ontoplex.org/BPP^cc> <https://ontoplex.org/P^NPcc>
-)
+Declaration(NamedIndividual(:_claim_BPPcc_1))
+ClassAssertion(:Claim :_claim_BPPcc_1)
+AnnotationAssertion(:claimStatus :_claim_BPPcc_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_BPPcc_1 "The classes are defined in terms of partial functions")
+AnnotationAssertion(:claimRelation :_claim_BPPcc_1 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_BPPcc_1 <https://ontoplex.org/BPP~cc>)
+ObjectPropertyAssertion(:claimObject :_claim_BPPcc_1 <https://ontoplex.org/P~NPcc>)
+AnnotationAssertion(:reference/zoo :_claim_BPPcc_1 "[PPS14]")
+AnnotationAssertion(:reference/doi :_claim_BPPcc_1 "10.1109/CCC.2014.37")
 # If classes are defined via partial functions, NP[power]cc intersect coNP[power]cc is not in BPP[power]cc.
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "The classes are defined in terms of partial functions")
-    Annotation(:reference/zoo "[Kla03]")
-    Annotation(:reference/doi "10.1109/ccc.2003.1214415")
-    :isNotSubClassOf <https://ontoplex.org/NP^cc_int_coNP^cc> <https://ontoplex.org/BPP^cc>
-)
+Declaration(NamedIndividual(:_claim_BPPcc_2))
+ClassAssertion(:Claim :_claim_BPPcc_2)
+AnnotationAssertion(:claimStatus :_claim_BPPcc_2 "conditional")
+AnnotationAssertion(:claimCondition :_claim_BPPcc_2 "The classes are defined in terms of partial functions")
+AnnotationAssertion(:claimRelation :_claim_BPPcc_2 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_BPPcc_2 <https://ontoplex.org/NP~cc_int_coNP~cc>)
+ObjectPropertyAssertion(:claimObject :_claim_BPPcc_2 <https://ontoplex.org/BPP~cc>)
+AnnotationAssertion(:reference/zoo :_claim_BPPcc_2 "[Kla03]")
+AnnotationAssertion(:reference/doi :_claim_BPPcc_2 "10.1109/ccc.2003.1214415")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP~cc> "BPP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP~cc> "NP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP~cc_int_coNP~cc> "NP^cc_int_coNP^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NPcc> "P^NPcc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~cc> "P^cc")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/coNP~cc> "coNP^cc")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP~cc> "fof(witness_equality_p, axiom, ('isMemberOf'('EQUALITY', 'BPP~cc') & ~ 'isMemberOf'('EQUALITY', 'P~cc'))).")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP~cc> "fof(witness_equality, axiom, ('isMemberOf'('EQUALITY', 'BPP~cc') & ~ 'isMemberOf'('EQUALITY', 'NP~cc'))).")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/NP~cc_int_coNP~cc> "fof(np_cc_int_conp_cc_def, axiom, (![P]: ('isMemberOf'(P, 'NP~cc_int_coNP~cc') <=> ('isMemberOf'(P, 'NP~cc') & 'isMemberOf'(P, 'coNP~cc'))))).")
 )

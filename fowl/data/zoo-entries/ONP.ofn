@@ -4,12 +4,14 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:NP_intersect_coNP))
+ClassAssertion(:Class :NP_intersect_coNP)
 ############################
 #   Declarations
 ############################
 Declaration(NamedIndividual(:ONP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :ONP "ONP: Oblivious NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ONP "The class of functions computable in polynomial time with a shared, untrusted witness for each input size. The input-oblivious version of NP.\\n\\nL is in ONP if there exists a polynomial time verifier V taking an input and a witness, so that:\\n\\nThere is a witness for each n of polynomial size, so that for any input of size n, if the input is in L, then the verifier accepts on that input and the witness.\\nIf the input is not in L, then for any witness, the verifier rejects on that input.\\n\\nDefined in [FSW09], where it was shown NP has size n^k circuits for some constant k if and only if ONP/1 has size n^j circuits for some constant j.\\n\\nONP is contained in P/poly and NP [FSW09].\\n\\nONP = NP iff NP is in P/poly [FSW09].\\n\\nIf NE is not E then ONP is not P [GM15].\\n\\nSee also YP for an input oblivious analogue of NP ∩ coNP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ONP "The class of functions computable in polynomial time with a shared, untrusted witness for each input size. The input-oblivious version of NP.\\n\\nL is in ONP if there exists a polynomial time verifier V taking an input and a witness, so that:\\n\\n* There is a witness for each n of polynomial size, so that for any input of size n, if the input is in L, then the verifier accepts on that input and the witness.\\n* If the input is not in L, then for any witness, the verifier rejects on that input.\\n\\nDefined in [FSW09], where it was shown NP has size n^k circuits for some constant k if and only if ONP/1 has size n^j circuits for some constant j.\\n\\nONP is contained in P/poly and NP [FSW09].\\n\\nONP = NP iff NP is in P/poly [FSW09].\\n\\nIf NE is not E then ONP is not P [GM15].\\n\\nSee also YP for an input oblivious analogue of NP ∩ coNP.")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 Declaration(NamedIndividual(:P))
@@ -47,11 +49,15 @@ AnnotationAssertion(rdfs:comment :YP "An input oblivious analogue of the interse
 ############################
 #   Object Property Assertions
 ############################
-ObjectPropertyAssertion(:isObliviousVersionOf :ONP :NP)
+ObjectPropertyAssertion(:isInputObliviousVersionOf :ONP :NP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") :isSubClassOf :ONP <https://ontoplex.org/P/poly>)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") :isSubClassOf :ONP :NP)
 # ONP/1 = ONP with 1 bit of constant advice, per the Zoo /1 convention (cf. OMA.ofn's :extendsByAdvice_constant encoding).
 ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/ONP/1> :ONP)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
+AnnotationAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") fowl:tptp_annotation :ONP "fof(fsw09_equivalence_2, axiom, ('isEqualTo'('ONP', 'NP') <=> 'isSubClassOf'('NP', 'P/poly'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[FSW09]") Annotation(:reference/doi "10.1109/CCC.2009.21") fowl:tptp_annotation :ONP "fof(fsw09_equivalence_1, axiom, ((?[K:$int, C]: ($greater(K, 0) & 'cSize'(C, n_power(K)) & 'isSubClassOf'('NP', C))) <=> (?[J:$int, D]: ($greater(J, 0) & 'cSize'(D, n_power(J)) & 'isSubClassOf'('ONP/1', D))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[GM15]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2011/023/") Annotation(:reference/doi "10.1145/2799645") fowl:tptp_annotation :ONP "fof(gm15_implication, axiom, ('isNotSubClassOf'('NE', 'E') => ~ 'isEqualTo'('ONP', 'P'))).")
+ObjectPropertyAssertion(:isInputObliviousVersionOf :YP :NP_intersect_coNP)
 )

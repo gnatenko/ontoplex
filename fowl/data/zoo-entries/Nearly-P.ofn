@@ -17,7 +17,7 @@ Ontology(
     
     AnnotationAssertion(rdfs:comment :Nearly-P "The set of languages L such that for every k, there is a language L_k in P that differs from L on at most 2[power]n/n[power]k inputs of length n.")
     AnnotationAssertion(<https://ontoplex.org/zoo/head> :Nearly-P "Nearly-P: Languages Superpolynomially Close to P")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :Nearly-P "The set of languages L such that for every k, there is a language L_k in P that differs from L on at most 2^n/n^k inputs of length n.  Discussed in [NS05] and implicitly defined in [Yam99].")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> :Nearly-P "The set of languages L such that for every k, there is a language L_k in P that differs from L on at most 2^n/n^k inputs of length n. Discussed in [NS05] and implicitly defined in [Yam99].")
 
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
@@ -31,4 +31,5 @@ Ontology(
         Annotation(rdfs:comment "Nearly-P is discussed in [NS05] and implicitly defined in [Yam99].")
         :isSuperpolynomiallyCloseTo :Nearly-P :P
     )
+AnnotationAssertion(Annotation(:reference/zoo "[NS05]") Annotation(:reference/doi "10.1109/CCC.2005.4") Annotation(:reference/zoo "[Yam99]") Annotation(rdfs:comment "count_diffs(L, LK, N) is the number of inputs of length N on which L and LK differ. The bound 2[power]n/n[power]k is multiplied out by n[power]k.") fowl:tptp_annotation :Nearly-P "fof(nearly_p_definition, axiom, (![L]: ('isMemberOf'(L, 'Nearly-P') <=> (![K:$int]: ($greatereq(K, 1) => (?[LK]: ('isMemberOf'(LK, 'P') & (![N:$int]: ($greatereq(N, 1) => $lesseq($product(count_diffs(L, LK, N), int_power(N, K)), int_power(2, N))))))))))).")
 )

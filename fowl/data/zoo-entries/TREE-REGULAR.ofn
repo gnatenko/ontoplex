@@ -4,7 +4,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:TREE-REGULAR))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :TREE-REGULAR "TREE-REGULAR: Regular Tree-Valued Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :TREE-REGULAR "Same as REG, except that now the inputs are trees (say, binary trees) instead of strings.  Each vertex is labeled with a symbol from a fixed alphabet.  Evaluation begins at the leaves and proceeds to the root.  The state of the finite automaton at each vertex v is a function of (1) the states at v's children (if any), and (2) the symbol at v.  The tree is in the language if and only if the automaton is in an 'accept' state at the root.\\n\\nSee [Koz92] for example.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :TREE-REGULAR "Same as REG, except that now the inputs are trees (say, binary trees) instead of strings. Each vertex is labeled with a symbol from a fixed alphabet. Evaluation begins at the leaves and proceeds to the root. The state of the finite automaton at each vertex v is a function of (1) the states at v's children (if any), and (2) the symbol at v. The tree is in the language if and only if the automaton is in an 'accept' state at the root.\\n\\nSee [Koz92] for example.")
 ClassAssertion(:Class :TREE-REGULAR)
 AnnotationAssertion(rdfs:label :TREE-REGULAR "TREE-REGULAR")
 AnnotationAssertion(
@@ -12,7 +12,6 @@ AnnotationAssertion(
     :TREE-REGULAR
     "[Koz92]"
 )
-AnnotationAssertion(:reference/doi :TREE-REGULAR "10.1007/978-3-642-85706-5_17")
 AnnotationAssertion(
     rdfs:comment
     :TREE-REGULAR

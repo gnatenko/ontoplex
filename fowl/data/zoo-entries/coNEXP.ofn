@@ -11,7 +11,7 @@ Declaration(NamedIndividual(:NEXP))
 Declaration(NamedIndividual(<https://ontoplex.org/NEXP/poly>))
 
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNEXP "coNEXP: Complement of NEXP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNEXP "Contained in NEXP/poly (folklore result reported in [[http://oldblog.computationalcomplexity.org/2004/01/little-theorem.html Fortnow's weblog]]).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNEXP "Contained in NEXP/poly (folklore result reported in Fortnow's weblog (http://oldblog.computationalcomplexity.org/2004/01/little-theorem.html)]).")
 AnnotationAssertion(:comment :coNEXP "Complement of NEXP")
 
 ClassAssertion(:Class :coNEXP)

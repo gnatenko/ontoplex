@@ -7,48 +7,49 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 
 Ontology(
 
-Declaration(NamedIndividual(:R_HSPACE_f_n))
-Declaration(NamedIndividual(:BP_HSPACE_f_n))
-Declaration(NamedIndividual(:DSPACE_f_n))
-Declaration(NamedIndividual(:f_n))
+Declaration(NamedIndividual(<https://ontoplex.org/R_HSPACE(f)>))
+Declaration(NamedIndividual(<https://ontoplex.org/BP_HSPACE(f)>))
+Declaration(NamedIndividual(:DSPACE_f))
+Declaration(NamedIndividual(:f))
 
 ############################
 #   Class Assertions
 ############################
 
-ClassAssertion(:Class :R_HSPACE_f_n)
-ClassAssertion(:Class :BP_HSPACE_f_n)
-ClassAssertion(:Class :DSPACE_f_n)
-ClassAssertion(:Bound :f_n)
+ClassAssertion(:Class <https://ontoplex.org/R_HSPACE(f)>)
+ClassAssertion(:Class <https://ontoplex.org/BP_HSPACE(f)>)
+ClassAssertion(:Class :DSPACE_f)
+ClassAssertion(:Bound :f)
 
 ############################
 #   Annotations
 ############################
 
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :R_HSPACE_f_n "R_HSPACE(f(n)): One-Sided Error Halting Probabilistic f(n)-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :R_HSPACE_f_n "Has the same relation to BP_HSPACE(f(n)) as RP does to BPP.")
-AnnotationAssertion(rdfs:comment :DSPACE_f_n "The deterministic halting f(n)-space bounded complexity class, which serves as a base for R_HSPACE(f(n)) and BP_HSPACE(f(n)).")
-AnnotationAssertion(rdfs:comment :f_n "Represents an arbitrary space-constructible function f: N -> N.")
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/R_HSPACE(f)> "R_HSPACE(f(n)): One-Sided Error Halting Probabilistic f(n)-Space")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/R_HSPACE(f)> "Has the same relation to BP_HSPACE(f(n)) as RP does to BPP.")
+AnnotationAssertion(rdfs:comment :DSPACE_f "The deterministic halting f(n)-space bounded complexity class, which serves as a base for R_HSPACE(f(n)) and BP_HSPACE(f(n)).")
+AnnotationAssertion(rdfs:comment :f "Represents an arbitrary space-constructible function f: N -> N.")
 
 ############################
 #   Object Property Assertions
 ############################
 
-ObjectPropertyAssertion(:dSpace :DSPACE_f_n :f_n)
+ObjectPropertyAssertion(:dSpace :DSPACE_f :f)
 
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "R_HSPACE(f(n)) is defined as the one-sided error probabilistic version of the deterministic halting f(n)-space class, in the same way RP is the one-sided error version of P.")
-    :extendsByRandomness :R_HSPACE_f_n :DSPACE_f_n
+    :extendsByRandomness <https://ontoplex.org/R_HSPACE(f)> :DSPACE_f
 )
 
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "BP_HSPACE(f(n)) is defined as the bounded-error probabilistic version of the deterministic halting f(n)-space class, in the same way BPP is the bounded-error version of P.")
-    :extendsByBoundedProbability :BP_HSPACE_f_n :DSPACE_f_n
+    :extendsByBoundedProbability <https://ontoplex.org/BP_HSPACE(f)> :DSPACE_f
 )
 
 ObjectPropertyAssertion(
     Annotation(rdfs:comment "By analogy with RP being a subclass of BPP, R_HSPACE(f(n)) is a subclass of BP_HSPACE(f(n)).")
-    :isSubClassOf :R_HSPACE_f_n :BP_HSPACE_f_n
+    :isSubClassOf <https://ontoplex.org/R_HSPACE(f)> <https://ontoplex.org/BP_HSPACE(f)>
 )
-
+# One-sided error, as for RP against BPP: the halting machine accepts with probability at least 1/2 if the answer is yes and never accepts if it is no.
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/R_HSPACE(f)> "fof(r_hspace_f_definition, axiom, (![L]: ('isMemberOf'(L, 'R_HSPACE(f)') <=> (?[M]: (is_probabilistic_turing_machine(M) & uses_space_big_o(M, 'f') & halts_on_every_input_and_random_tape(M) & (![X]: ((is_in_language(X, L) => $greatereq(acceptance_probability(M, X), 0.5)) & (~ is_in_language(X, L) => (acceptance_probability(M, X) = 0.0))))))))).")
 )

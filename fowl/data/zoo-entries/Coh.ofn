@@ -58,4 +58,6 @@ AnnotationAssertion(Annotation(:hypothesis "true") :comment :_fact_BG94_Coh_noni
 AnnotationAssertion(Annotation(:hypothesis "true") :reference/zoo :_fact_BG94_Coh_noninclusion "[BG94]")
 AnnotationAssertion(:reference/dblp :_fact_BG94_Coh_noninclusion "journals/siamcomp/BellareG94")
 AnnotationAssertion(:reference/doi :_fact_BG94_Coh_noninclusion "10.1137/S0097539792228289")
+AnnotationAssertion(fowl:tptp_annotation :Coh_intersect_NP "fof(coh_intersect_np_def, axiom, (![X]: ('isMemberOf'(X, 'Coh_intersect_NP') <=> ('isMemberOf'(X, 'Coh') & 'isMemberOf'(X, 'NP'))))).")
+AnnotationAssertion(fowl:tptp_annotation :_fact_BG94_Coh_noninclusion "fof(bg94_theorem, axiom, ('isNotSubClassOf'('NEE', 'BPEE') => ('isNotSubClassOf'('Coh_intersect_NP', 'compNP') & 'isNotSubClassOf'('Coh_intersect_NP', 'Check') & 'isNotSubClassOf'('Coh_intersect_NP', 'frIP')))).")
 )

@@ -4,15 +4,17 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/NC~2>))
+ClassAssertion(:Class <https://ontoplex.org/NC~2>)
     Declaration(NamedIndividual(:VNP_k))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :VNP_k "VNP_k: Valiant NP Over Field k")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNP_k "A superclass of VP_k in Valiant's algebraic complexity theory, but not quite the analogue of NP.\\n\\nA problem is in VNP_k if there exists a polynomial p with the following properties:\\n\\np is computable in VP_k; that is, by a polynomial-size straight-line program.\\nThe inputs to p are constants c_1,...,c_m,e_1,...,e_h and indeterminates X_1,...,X_n over the base field k.\\nWhen p is summed over all 2^h possible assignments of {0,1} to each of e_1,...,e_h, the result is some specified polynomial q.\\n\\nOriginated in [Val79b].\\n\\nIf the field k has characteristic greater than 2, then the permanent of an n-by-n matrix of indeterminates is VNP_k-complete under a type of reduction called p-projections ([Val79b]; see also [Bur00]).\\n\\nA central conjecture is that for all k, VP_k is not equal to VNP_k.  Bürgisser [Bur00] shows that if this were false then:\\n\\nIf k is finite, NC^2/poly = P/poly = NP/poly = PH/poly.\\nIf k has characteristic 0, then assuming the Generalized Riemann Hypothesis (GRH), NC^3/poly = P/poly = NP/poly = PH/poly, and #P/poly = FP/poly.\\n\\nIn both cases, PH collapses to Σ_2P.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNP_k "A superclass of VP_k in Valiant's algebraic complexity theory, but not quite the analogue of NP.\\n\\nA problem is in VNP_k if there exists a polynomial p with the following properties:\\n\\n* p is computable in VP_k; that is, by a polynomial-size straight-line program.\\n* The inputs to p are constants c_1,...,c_m,e_1,...,e_h and indeterminates X_1,...,X_n over the base field k.\\n\\n* When p is summed over all 2^h possible assignments of {0,1} to each of e_1,...,e_h, the result is some specified polynomial q.\\n\\nOriginated in [Val79b].\\n\\nIf the field k has characteristic greater than 2, then the permanent of an n-by-n matrix of indeterminates is VNP_k-complete under a type of reduction called p-projections ([Val79b]; see also [Bur00]).\\n\\nA central conjecture is that for all k, VP_k is not equal to VNP_k. Bürgisser [Bur00] shows that if this were false then:\\n\\n* If k is finite, NC^2/poly = P/poly = NP/poly = PH/poly.\\n* If k has characteristic 0, then assuming the Generalized Riemann Hypothesis (GRH), NC^3/poly = P/poly = NP/poly = PH/poly, and #P/poly = FP/poly.\\n\\nIn both cases, PH collapses to Σ_2P.")
     Declaration(NamedIndividual(:VP_k))
-    Declaration(NamedIndividual(:PERMANENT))
+    Declaration(NamedIndividual(:Permanent))
     Declaration(NamedIndividual(:P))
-    Declaration(NamedIndividual(:P_poly))
+    Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
     Declaration(NamedIndividual(:NP))
-    Declaration(NamedIndividual(:NP_poly))
+    Declaration(NamedIndividual(<https://ontoplex.org/NP/poly>))
     Declaration(NamedIndividual(:NC2_poly))
     Declaration(NamedIndividual(:NC3))
     Declaration(NamedIndividual(:NC3_poly))
@@ -22,10 +24,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNP_k "A superclass of VP_k
     Declaration(NamedIndividual(<https://ontoplex.org/#P_poly>))
     Declaration(NamedIndividual(:FP))
     Declaration(NamedIndividual(:FP_poly))
-    Declaration(NamedIndividual(:Sigma_2_p))
+    Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
     Declaration(NamedIndividual(:_ph))
-    
-    
 
     ClassAssertion(:Class :VNP_k)
     AnnotationAssertion(:reference/zoo :VNP_k "[Val79b]")
@@ -33,17 +33,17 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNP_k "A superclass of VP_k
     AnnotationAssertion(rdfs:comment :VNP_k "VNP_k stands for Valiant NP Over a Field k. A superclass of VP_k in Valiant's algebraic complexity theory, but not quite the analogue of NP. A problem is in VNP_k if there exists a polynomial p computable in VP_k (i.e., by a polynomial-size straight-line program) such that the result is obtained by summing p over all 2^h possible boolean assignments to a subset of its variables. The properties of this class may depend on the underlying field k, which is not explicitly modeled.")
     ClassAssertion(:Class :VP_k)
     AnnotationAssertion(rdfs:comment :VP_k "VP_k stands for Valiant P Over a Field k. A class in Valiant's algebraic complexity theory, analogous to P.")
-    ClassAssertion(:Problem :PERMANENT)
-    AnnotationAssertion(rdfs:comment :PERMANENT "The problem of computing the permanent of an n-by-n matrix of indeterminates.")
+    ClassAssertion(:Problem :Permanent)
+    AnnotationAssertion(rdfs:comment :Permanent "The problem of computing the permanent of an n-by-n matrix of indeterminates.")
     ClassAssertion(:Class :P)
-    ClassAssertion(:Class :P_poly)
-    ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_poly :P)
+    ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
     ClassAssertion(:Class :NP)
-    ClassAssertion(:Class :NP_poly)
-    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NP_poly :NP)
-    ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+    ClassAssertion(:Class <https://ontoplex.org/NP/poly>)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP/poly> :NP)
+    
     ClassAssertion(:Class :NC2_poly)
-    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NC2_poly <https://ontoplex.org/NC^2>)
+    ObjectPropertyAssertion(:extendsByAdvice_polynomial :NC2_poly <https://ontoplex.org/NC~2>)
     ClassAssertion(:Class :NC3)
     ClassAssertion(:Class :NC3_poly)
     ObjectPropertyAssertion(:extendsByAdvice_polynomial :NC3_poly :NC3)
@@ -59,25 +59,30 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNP_k "A superclass of VP_k
     ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
     ClassAssertion(:Class :FP_poly)
     ObjectPropertyAssertion(:extendsByAdvice_polynomial :FP_poly :FP)
-    ClassAssertion(:Class :Sigma_2_p)
+    ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
     ClassAssertion(:Hierarchy :_ph)
     ObjectPropertyAssertion(:isUnionOf :PH :_ph)
-    
-    
 
     ObjectPropertyAssertion(:isSubClassOf :VP_k :VNP_k)
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2. The hardness is with respect to p-projections.") :isHardFor :PERMANENT :VNP_k)
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2.") :isMemberOf :PERMANENT :VNP_k)
-    ObjectPropertyAssertion(Annotation(:hypothesis "true") Annotation(rdfs:comment "A central conjecture is that VP_k is not equal to VNP_k.") :isStrictSubClassOf :VP_k :VNP_k)
-    
-    
+    AnnotationAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") Annotation(rdfs:comment "Hardness is with respect to p-projections. The condition is that the characteristic of k is not 2 (greater than 2, or 0).") fowl:tptp_annotation :VNP_k "fof(permanent_vnpk_complete, axiom, (~ characteristic_two(base_field('VNP_k')) => ('isMemberOf'('Permanent', 'VNP_k') & 'isHardFor'('Permanent', 'VNP_k')))).")
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2.") :isMemberOf :Permanent :VNP_k)
+    Declaration(NamedIndividual(:_claim_VNP_k_1))
+ClassAssertion(:Claim :_claim_VNP_k_1)
+AnnotationAssertion(:claimStatus :_claim_VNP_k_1 "conjectured")
+AnnotationAssertion(:claimRelation :_claim_VNP_k_1 :isStrictSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_VNP_k_1 :VP_k)
+ObjectPropertyAssertion(:claimObject :_claim_VNP_k_1 :VNP_k)
+AnnotationAssertion(rdfs:comment :_claim_VNP_k_1 "A central conjecture is that VP_k is not equal to VNP_k.")
+
     
 
     
-    
-    
 
     
-    
-    
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+AnnotationAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") fowl:tptp_annotation :VNP_k "fof(vpk_eq_vnpk_finite_field_collapse, axiom, ((finite_field(base_field('VP_k')) & 'isEqualTo'('VP_k', 'VNP_k')) => ('isEqualTo'('NC2_poly', 'P/poly') & 'isEqualTo'('P/poly', 'NP/poly') & 'isEqualTo'('NP/poly', 'PH_poly')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") fowl:tptp_annotation :VNP_k "fof(vpk_eq_vnpk_char0_grh_collapse, axiom, (((characteristic_zero(base_field('VP_k')) & generalized_riemann_hypothesis) & 'isEqualTo'('VP_k', 'VNP_k')) => ('isEqualTo'('NC3_poly', 'P/poly') & 'isEqualTo'('P/poly', 'NP/poly') & 'isEqualTo'('NP/poly', 'PH_poly') & 'isEqualTo'('#P_poly', 'FP_poly')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") fowl:tptp_annotation :VNP_k "fof(vpk_eq_vnpk_ph_collapse, axiom, (((finite_field(base_field('VP_k')) | (characteristic_zero(base_field('VP_k')) & generalized_riemann_hypothesis)) & 'isEqualTo'('VP_k', 'VNP_k')) => 'isEqualTo'('PH', 'Sigma_2~p'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") fowl:tptp_annotation :VNP_k "fof(vnpk_definition, axiom, (![Q]: ('isMemberOf'(Q, 'VNP_k') <=> (?[P, E]: ('isMemberOf'(P, 'VP_k') & equal(Q, sum_over_boolean_assignments(P, E))))))).")
 )

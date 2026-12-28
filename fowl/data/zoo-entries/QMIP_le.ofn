@@ -20,4 +20,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMIP_le "Same as QMIP, exce
     AnnotationAssertion(:comment :QMIP_le "Same as QMIP, except that now the provers share only a polynomial number of EPR pairs, instead of an unlimited number.")
     ObjectPropertyAssertion(Annotation(:reference/zoo "[KM02]") Annotation(:reference/arxiv "cs.CC/0102013") Annotation(:reference/doi "10.1007/3-540-36136-7_11") :isSubClassOf :QMIP_le :NEXP)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[KM02]") Annotation(:reference/arxiv "cs.CC/0102013") Annotation(:reference/doi "10.1007/3-540-36136-7_11") :isEqualTo :NEXP :QMIP_ne)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[KM02]") Annotation(:reference/arxiv "cs.CC/0102013") Annotation(:reference/doi "10.1007/3-540-36136-7_11") :isRestrictedVersionOf :QMIP_le :QMIP)
 )

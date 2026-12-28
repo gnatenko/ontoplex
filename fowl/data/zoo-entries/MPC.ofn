@@ -6,7 +6,7 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
 Declaration(NamedIndividual(:MPC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MPC "MPC: Monotone Planar Circuits")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MPC "The class of decision problems solvable by a family of monotone stratified planar circuits (a uniformity condition may also be imposed).\\n\\nSuch a circuit can contain only AND and OR gates of bounded fanin.  It must be embeddable in the plane with no wires crossing.  Furthermore, the input bits can only be accessed at the bottom level, where they are listed in order (x_1,...,x_n).\\n\\nDefined in [DC89].\\n\\n[BLM+99] showed that we can assume without loss of generality that the circuit has width n and depth n^3.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MPC "The class of decision problems solvable by a family of monotone stratified planar circuits (a uniformity condition may also be imposed).\\n\\nSuch a circuit can contain only AND and OR gates of bounded fanin. It must be embeddable in the plane with no wires crossing. Furthermore, the input bits can only be accessed at the bottom level, where they are listed in order (x_1,...,x_n).\\n\\nDefined in [DC89].\\n\\n[BLM+99] showed that we can assume without loss of generality that the circuit has width n and depth n^3.")
 ClassAssertion(:Class :MPC)
 AnnotationAssertion(rdfs:label :MPC "Monotone Planar Circuits")
 AnnotationAssertion(

@@ -6,7 +6,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
     Declaration(NamedIndividual(:LogFew))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LogFew "LogFew: Logspace-Bounded Few")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :LogFew "The class of decision problems solvable by an NL machine such that\\n\\nThe number of accepting paths on input x is f(x), and\\nThe answer is 'yes' if and only if R(x,f(x))=1, where R is some predicate computable in L.\\n\\nDefined in [BDH+92], where it was also shown that LogFew is contained in Mod_kL for all k>1.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LogFew "The class of decision problems solvable by an NL machine such that\\n\\n* The number of accepting paths on input x is f(x), and\\n* The answer is 'yes' if and only if R(x,f(x))=1, where R is some predicate computable in L.\\n\\nDefined in [BDH+92], where it was also shown that LogFew is contained in Mod_kL for all k>1.")
     Declaration(NamedIndividual(:Mod_kL))
     Declaration(NamedIndividual(:NL))
     Declaration(NamedIndividual(:L))
@@ -22,8 +22,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LogFew "The class of decisi
     # The definition of LogFew from [BDH+92] is too complex for a single property.
     # It is stated in a comment, and the axiom is annotated with the reference.
     AnnotationAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") rdfs:comment :LogFew "The class of decision problems solvable by an NL machine such that the number of accepting paths on input x is f(x), and the answer is 'yes' if and only if R(x,f(x))=1, where R is some predicate computable in L.")
-    # The definition of LogFew implies that it is a subclass of NL.
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") Annotation(rdfs:comment "This containment is implied by the definition of LogFew ('solvable by an NL machine').") :isSubClassOf :LogFew :NL)
+    # LogFew is contained in NL (additional fact; it uses that the number of accepting paths is polynomially bounded).
+    ObjectPropertyAssertion(Annotation(rdfs:comment "Additional fact, not stated in the Zoo entry. It holds because the number of accepting paths is polynomially bounded and NL is closed under complement.") :isSubClassOf :LogFew :NL)
     # Formalisation of the fact that LogFew is contained in Mod_kL for all k>1.
     # [BDH+92] is the source of this fact.
     ObjectPropertyAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") Annotation(rdfs:comment "This holds for all integers k > 1. The individual :Mod_kL represents the family of classes Mod_k L.") :isSubClassOf :LogFew :Mod_kL)
@@ -33,4 +33,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LogFew "The class of decisi
     ObjectPropertyAssertion(:nSpace :NL :Log)
     # L = DSPACE(log)
     ObjectPropertyAssertion(:dSpace :L :Log)
+AnnotationAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") Annotation(rdfs:comment "This holds for all integers k > 1. The individual :Mod_kL represents the family of classes Mod_k L.") fowl:tptp_annotation :LogFew "fof(logfew_subclassof_modkl, axiom, (![K:$int]: ($greater(K, 1) => 'isSubClassOf'('LogFew', mod_k_l(K))))).")
 )

@@ -13,7 +13,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:VP_k))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :VP_k "VP_k: Valiant P Over Field k")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :VP_k "The class of efficiently-solvable problems in Valiant's algebraic complexity theory.\\n\\nMore formally, the input consists of constants c_1,...,c_m and indeterminates X_1,...,X_n over a base field k (for instance, the complex numbers or Z_2).  The desired output is a collection of polynomials over the X_i's.  The complexity is the minimum number of pairwise additions, subtractions, and multiplications needed by a straight-line program to produce these polynomials.  VP_k is the class of problems whose complexity is polynomial in n.  (Hence, VP_k is a nonuniform class, in contrast to P_C and P_R.)\\n\\nOriginated in [Val79b]; see [Bur00] for more information.\\n\\nContained in VNP_k and VQP_k, and contains VNC_k.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :VP_k "The class of efficiently-solvable problems in Valiant's algebraic complexity theory.\\n\\nMore formally, the input consists of constants c_1,...,c_m and indeterminates X_1,...,X_n over a base field k (for instance, the complex numbers or Z_2). The desired output is a collection of polynomials over the X_i's. The complexity is the minimum number of pairwise additions, subtractions, and multiplications needed by a straight-line program to produce these polynomials. VP_k is the class of problems whose complexity is polynomial in n. (Hence, VP_k is a nonuniform class, in contrast to P_C and P_R.)\\n\\nOriginated in [Val79b]; see [Bur00] for more information.\\n\\nContained in VNP_k and VQP_k, and contains VNC_k.")
 Declaration(NamedIndividual(:VNP_k))
 Declaration(NamedIndividual(:VQP_k))
 Declaration(NamedIndividual(:VNC_k))
@@ -49,4 +49,7 @@ ObjectPropertyAssertion(:isSubClassOf :VP_k :VNP_k)
 ObjectPropertyAssertion(:isSubClassOf :VP_k :VQP_k)
 # ... and contains VNC_k
 ObjectPropertyAssertion(:isSubClassOf :VNC_k :VP_k)
+AnnotationAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") fowl:tptp_annotation :VP_k "fof(vpk_eq_vnpk_implies_collapse_finite, axiom, ((finite_field(base_field('VP_k')) & 'isEqualTo'('VP_k', 'VNP_k')) => ('isEqualTo'('NC2_poly', 'P/poly') & 'isEqualTo'('P/poly', 'NP/poly') & 'isEqualTo'('NP/poly', 'PH_poly')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") fowl:tptp_annotation :VP_k "fof(vpk_eq_vnpk_implies_collapse_char0_grh, axiom, ((characteristic_zero(base_field('VP_k')) & generalized_riemann_hypothesis & 'isEqualTo'('VP_k', 'VNP_k')) => ('isEqualTo'('NC3_poly', 'P/poly') & 'isEqualTo'('P/poly', 'NP/poly') & 'isEqualTo'('NP/poly', 'PH_poly') & 'isEqualTo'('#P_poly', 'FP_poly')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") fowl:tptp_annotation :VP_k "fof(vpk_eq_vnpk_implies_ph_collapse, axiom, (((finite_field(base_field('VP_k')) | (characteristic_zero(base_field('VP_k')) & generalized_riemann_hypothesis)) & 'isEqualTo'('VP_k', 'VNP_k')) => 'isEqualTo'('PH', 'Sigma_2~p'))).")
 )

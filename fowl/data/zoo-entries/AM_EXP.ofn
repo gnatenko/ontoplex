@@ -7,6 +7,18 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:MA_EXP))
+ClassAssertion(:Class :MA_EXP)
+Declaration(NamedIndividual(:AM_EXP))
+ClassAssertion(:Class :AM_EXP)
+Declaration(NamedIndividual(:EH))
+ClassAssertion(:Class :EH)
+Declaration(NamedIndividual(:S_2-EXP.P-pow-NP))
+ClassAssertion(:Class :S_2-EXP.P-pow-NP)
+Declaration(NamedIndividual(<https://ontoplex.org/AM(polylog)>))
+ClassAssertion(:Class <https://ontoplex.org/AM(polylog)>)
+Declaration(NamedIndividual(:AM))
+ClassAssertion(:Class :AM)
 ############################
 #   New Object Properties
 ############################
@@ -18,7 +30,7 @@ Ontology(
 # Class: :AM_EXP
 AnnotationAssertion(rdfs:label :AM_EXP "Exponential-Time AM")
 AnnotationAssertion(rdfs:comment :AM_EXP "Same as AM, except that Arthur is exponential-time and can exchange exponentially long messages with Merlin.")
-ClassAssertion(:Class :AM_EXP)
+
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :AM_EXP "AM_EXP: Exponential-Time AM")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_EXP "Same as AM, except that Arthur is exponential-time and can exchange exponentially long messages with Merlin.\\n\\nContains MA_EXP, and is contained in EH and indeed S_2-EXP•P^NP.\\n\\nIf coNP is contained in AM[polylog] then EH collapses to AM_EXP [PV04].")
 # Class: :AM
@@ -32,12 +44,17 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AM_EXP "Same as AM, except 
 ############################
 # MA_EXP is contained in AM_EXP
 ObjectPropertyAssertion(:isSubClassOf :MA_EXP :AM_EXP)
-# AM_EXP is contained in EH
-ObjectPropertyAssertion(:isSubClassOf :AM_EXP :EH)
+# The text says that AM_EXP is contained in EH. This holds for the exponential hierarchy with polynomial exponents; for EH as defined in the Zoo (linear exponent) it is not known, because it would imply that P is not equal to NP.
+Declaration(NamedIndividual(:_claim_AM_EXP_1))
+ClassAssertion(:Claim :_claim_AM_EXP_1)
+AnnotationAssertion(:claimStatus :_claim_AM_EXP_1 "open")
+AnnotationAssertion(:claimRelation :_claim_AM_EXP_1 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_AM_EXP_1 :AM_EXP)
+ObjectPropertyAssertion(:claimObject :_claim_AM_EXP_1 :EH)
 # AM_EXP is contained in S_2-EXP•P[power]NP
-ObjectPropertyAssertion(:isSubClassOf :AM_EXP <https://ontoplex.org/S_2-EXP•P^NP>)
+ObjectPropertyAssertion(:isSubClassOf :AM_EXP :S_2-EXP.P-pow-NP)
 # Definition of AM[polylog] as an extension of AM
-ObjectPropertyAssertion(:extendsByPolylogRounds <https://ontoplex.org/AM[polylog]> :AM)
+ObjectPropertyAssertion(:extendsByPolylogRounds <https://ontoplex.org/AM(polylog)> :AM)
 ############################
 #   Complex Axioms
 ############################
@@ -47,4 +64,8 @@ ClassAssertion(:AbstractEntity :_fact_am_polylog_conp_eh_collapse)
 AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_fact_am_polylog_conp_eh_collapse "If coNP is contained in AM[polylog] then EH collapses to AM_EXP.")
 AnnotationAssertion(:reference/zoo :_fact_am_polylog_conp_eh_collapse "[PV04]")
 AnnotationAssertion(:reference/eccc :_fact_am_polylog_conp_eh_collapse "https://eccc.weizmann.ac.il/report/2004/053/")
+
+AnnotationAssertion( Annotation(:hypothesis "true") Annotation(:reference/zoo "[PV04]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2004/053/") Annotation(rdfs:comment "If coNP is contained in AM[polylog] then EH collapses to AM_EXP [PV04]. Since EH is the hierarchy with linear exponent, the collapse is stated as the inclusion of EH in AM_EXP.") fowl:tptp_annotation :AM_EXP "fof(if_coNP_in_AMpolylog_then_EH_collapses_to_AM_EXP, axiom, ('isSubClassOf'('coNP', 'AM(polylog)') => 'isSubClassOf'('EH', 'AM_EXP')))." )
+# AM_EXP is the exponential-time version of AM.
+ObjectPropertyAssertion(:isExponentialTimeVersionOf :AM_EXP :AM)
 )

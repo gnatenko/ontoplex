@@ -10,7 +10,7 @@ Ontology(
     
     Declaration(NamedIndividual(:RG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RG "RG: Refereed Games")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG "The class of problems solvable by a probabilistic polynomial-time verifier who can exchange a polynomial number of messages with two competing, computationally-unbounded provers -- one trying to convince the verifier that the answer is \"yes,\" the other that the answer is \"no.\"  Note that the verifier can hide information from the provers.  Public-coin RG amounts to {{zcls|s|saptime}}, which equals PSPACE [Pap83].\\n\\nRG is in EXP relative to any oracle [KM92]; they are equal, unrelativized [FK97b].\\n\\nSee also PCD, GPCD.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG "The class of problems solvable by a probabilistic polynomial-time verifier who can exchange a polynomial number of messages with two competing, computationally-unbounded provers -- one trying to convince the verifier that the answer is \"yes,\" the other that the answer is \"no.\" Note that the verifier can hide information from the provers. Public-coin RG amounts to SAPTIME, which equals PSPACE [Pap83].\\n\\nRG is in EXP relative to any oracle [KM92]; they are equal, unrelativized [FK97b].\\n\\nSee also PCD, GPCD.")
     Declaration(NamedIndividual(:EXP))
     Declaration(NamedIndividual(:PSPACE))
     Declaration(NamedIndividual(:SAPTIME))
@@ -46,4 +46,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG "The class of problems s
         Annotation(:reference/doi "10.1145/258533.258644")
         :isEqualTo :RG :EXP
     )
+AnnotationAssertion(Annotation(:reference/zoo "[KM92]") Annotation(:reference/doi "10.1016/0899-8256(92)90035-q") Annotation(rdfs:comment "This entity represents the fact that for any oracle O, RG[power]O is a subclass of EXP[power]O.") fowl:tptp_annotation :_fact_rg_in_exp_relative "fof(rg_in_exp_relative_to_any_oracle, axiom, (![A]: ('Oracle'(A) => 'isSubClassOf'(relativize('RG', A), relativize('EXP', A))))).")
+ObjectPropertyAssertion(:isRestrictedVersionOf :PublicCoinRG :RG)
 )

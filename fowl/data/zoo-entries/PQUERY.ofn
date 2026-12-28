@@ -20,7 +20,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PQUERY "The class of decisi
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80023-0") :isEqualTo :PQUERY :PSPACE)
     # Since PQUERY = PSPACE, it has the same resource-bounded definition as PSPACE
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80023-0") :dSpace :PQUERY :Poly)
-    ObjectPropertyAssertion(Annotation(rdfs:comment "This follows from PQUERY = PSPACE and the standard definition of PSPACE.") :dSpace :PQUERY :Poly)
+    
     # Formalization of "PQUERY[power]A does not equal PSPACE[power]A for some oracles A"
     # We introduce a witness individual for "some oracle A"
     Declaration(NamedIndividual(:oracle_A_for_PQUERY))
@@ -48,4 +48,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PQUERY "The class of decisi
     # Since OWL cannot directly express negation of equality between individuals,
     # we use a TPTP annotation to formalize PQUERY[power]A != PSPACE[power]A for the witness oracle.
     
+AnnotationAssertion(fowl:tptp_annotation :fact_PQUERY_rel_neq_PSPACE_rel "fof(pquery_rel_inequality, axiom, (~ 'isEqualTo'('PQUERY_rel_A', 'PSPACE_rel_A'))).")
+# Definition: at most a polynomial number of queries to the oracle.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80023-0") :hasQueryBound :PQUERY :Poly)
 )

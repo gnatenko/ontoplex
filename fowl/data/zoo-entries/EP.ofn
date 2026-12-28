@@ -5,9 +5,9 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:EP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :EP "EP: NP with 2^k Accepting Paths")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :EP "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is 'no,' then all computation paths reject.\\nIf the answer is 'yes,' then the number of accepting paths is a power of two.\\n\\nContained in C_=P, and in Mod_kP for any odd k.  Contains UP.\\n\\nDefined in [BHR00].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EP "The class of decision problems solvable by an NP machine such that\\n\\n* If the answer is 'no,' then all computation paths reject.\\n* If the answer is 'yes,' then the number of accepting paths is a power of two.\\n\\nContained in C_=P, and in Mod_kP for any odd k. Contains UP.\\n\\nDefined in [BHR00].")
     Declaration(NamedIndividual(<https://ontoplex.org/C_=P>))
-    Declaration(NamedIndividual(:ModkP))
+    Declaration(NamedIndividual(:Mod_kP))
     Declaration(NamedIndividual(:UP))
     Declaration(NamedIndividual(:NP))
     
@@ -15,10 +15,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :EP "The class of decision p
     ClassAssertion(:Class :EP)
 
     ClassAssertion(:Class <https://ontoplex.org/C_=P>)
-    ClassAssertion(
-        Annotation(rdfs:comment "Represents the family of classes Mod_kP for an integer k >[equals] 1. The TPTP formula uses a function modkP(k) to refer to a specific member of this family.")
-        :Class :ModkP
-    )
+    ClassAssertion( Annotation(rdfs:comment "Represents the family of classes Mod_kP for an integer k > 1. The TPTP formula uses a function mod_k_p(k) to refer to a specific member of this family.") :Class :Mod_kP )
     ClassAssertion(:Class :UP)
     ClassAssertion(:Class :NP)
     ObjectPropertyAssertion(
@@ -37,4 +34,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :EP "The class of decision p
         Annotation(rdfs:comment "This is implied by the definition of EP as being 'solvable by an NP machine'.")
         :isSubClassOf :EP :NP
     )
+AnnotationAssertion( Annotation(:reference/zoo "[BHR00]") Annotation(:reference/doi "10.1112/s146115700000022x") Annotation(rdfs:comment "EP is the class of decision problems solvable by an NP machine such that: - If the answer is 'no,' then all computation paths reject. - If the answer is 'yes,' then the number of accepting paths is a power of two. The fact that EP is contained in Mod_kP for any odd k > 1 is expressed via the TPTP annotation.") fowl:tptp_annotation :EP "fof(ep_subclassof_modkp_for_odd_k, axiom, (![K:$int]: (($greater(K, 1) & ($remainder_e(K, 2) = 1)) => 'isSubClassOf'('EP', mod_k_p(K))))).")
 )

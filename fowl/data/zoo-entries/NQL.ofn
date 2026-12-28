@@ -3,17 +3,19 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:S_neq))
+ClassAssertion(:Class :S_neq)
     Declaration(NamedIndividual(:NQL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NQL "NQL: Nondeterministic Quantum Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NQL "An unfortunate name collision. The class of problems nondeterministically recognized by ''Kondacs-Watrous Quantum Finite Automata''. These are automata that undergo a unitary transformation for each symbol consumed, and are measured after '''each''' step to check for acceptance or rejection. The \"nondeterminism\" refers to the fact that the automaton will accept with positive probability if in the language, or with exactly zero probability otherwise.\\n\\nHas the same caveats as NQP and EQP because of the exact acceptance probabilities.\\n\\nInitially studied in A. Kondacs; J. Watrous. On the power of quantum finite state automata. https://ieeexplore.ieee.org/document/646094, where they show that it contains all regular languages. In Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081v2 it was shown that this inclusion was strict. Also showed that NQL = S^≠\\n\\nContrast with QRL, which is a different model of quantum finite automaton, in which measurement only occurs at the end.\\n\\nUnrelated to the other NQL above.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NQL "An unfortunate name collision. The class of problems nondeterministically recognized by Kondacs-Watrous Quantum Finite Automata. These are automata that undergo a unitary transformation for each symbol consumed, and are measured after each step to check for acceptance or rejection. The \"nondeterminism\" refers to the fact that the automaton will accept with positive probability if in the language, or with exactly zero probability otherwise.\\n\\nHas the same caveats as NQP and EQP because of the exact acceptance probabilities.\\n\\nInitially studied in (A. Kondacs; J. Watrous. On the power of quantum finite state automata. https://ieeexplore.ieee.org/document/646094), where they show that it contains all regular languages. In (Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. https://arxiv.org/abs/0902.2081v2) it was shown that this inclusion was strict. Also showed that NQL = S^≠\\n\\nContrast with QRL, which is a different model of quantum finite automaton, in which measurement only occurs at the end.\\n\\nUnrelated to the other NQL above.")
     Declaration(NamedIndividual(:REG))
-    Declaration(NamedIndividual(:S_ne))
+    
     Declaration(NamedIndividual(:QRL))
     Declaration(NamedIndividual(:NQP))
     Declaration(NamedIndividual(:EQP))
     ClassAssertion(:Class :NQL)
     ClassAssertion(:Class :REG)
-    ClassAssertion(:Class :S_ne)
+    
     ClassAssertion(:Class :QRL)
     ClassAssertion(:Class :NQP)
     ClassAssertion(:Class :EQP)
@@ -24,8 +26,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NQL "An unfortunate name co
     AnnotationAssertion(rdfs:comment :NQL "Nondeterministic Quantum Languages. An unfortunate name collision, as there is another class with the same name. This NQL is the class of problems nondeterministically recognized by Kondacs-Watrous Quantum Finite Automata. These are automata that undergo a unitary transformation for each symbol consumed, and are measured after each step to check for acceptance or rejection. The 'nondeterminism' refers to the fact that the automaton will accept with positive probability if in the language, or with exactly zero probability otherwise. Because of the exact acceptance probabilities, it has similar theoretical caveats to NQP and EQP. It is contrasted with QRL, which is a different model of quantum finite automaton in which measurement only occurs at the end.")
     AnnotationAssertion(rdfs:label :REG "REG")
     AnnotationAssertion(rdfs:comment :REG "The class of regular languages.")
-    AnnotationAssertion(rdfs:label :S_ne "S[power]≠")
-    AnnotationAssertion(rdfs:comment :S_ne "The class of languages recognizable by one-way stochastic finite automata with non-zero isolated cut-point.")
+    
+    
     AnnotationAssertion(rdfs:label :QRL "QRL")
     AnnotationAssertion(rdfs:comment :QRL "A class of languages recognized by a model of quantum finite automaton in which measurement only occurs at the end of the computation.")
     AnnotationAssertion(rdfs:label :NQP "NQP")
@@ -46,9 +48,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NQL "An unfortunate name co
         :isStrictSubClassOf :REG :NQL
     )
     # [YS09] also showed that NQL = S[power]≠.
-    ObjectPropertyAssertion(
-        Annotation(:reference "Yakaryilmaz and Say 2009")
-        Annotation(:comment "Full reference: Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. 2009. URL: https://arxiv.org/abs/0902.2081v2")
-        :isEqualTo :NQL :S_ne
-    )
+    ObjectPropertyAssertion( Annotation(:reference "Yakaryilmaz and Say 2009") Annotation(:comment "Full reference: Abuzer Yakaryılmaz and A.C. Cem Say. Languages recognized by nondeterministic quantum finite automata. 2009. URL: https://arxiv.org/abs/0902.2081v2") :isEqualTo :NQL :S_neq )
 )

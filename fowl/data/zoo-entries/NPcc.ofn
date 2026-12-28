@@ -7,27 +7,27 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
-Declaration(NamedIndividual(:NP_cc))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :NP_cc "NP^cc: Communication Complexity NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NP_cc "The analogue of P^cc for nondeterministic communication complexity.  Both communication bits and nondeterministic guess bits count toward the complexity.\\n\\nDoes not equal P^cc or coNP^cc because of the EQUALITY problem.  Also, does not contain BPP^cc because of that problem.\\n\\nIs not contained in BPP^cc (first shown by [BFS86]).\\n\\nSET-INTERSECTION, in which Alice's and Bob's strings are identified with characteristic vectors of sets and yes-inputs are intersecting while no-inputs are disjoint, is the canonical NP^cc-complete problem. Sometimes SET-DISJOINTNESS also refers to this problem, but sometimes it refers to the complement of this problem.\\n\\nThe complexity measure corresponding to NP^cc is equivalent to the log of the number of rectangles needed to cover exactly the set of 1-entries of the communication matrix.")
-Declaration(NamedIndividual(:P_cc))
-Declaration(NamedIndividual(:coNP_cc))
-Declaration(NamedIndividual(:BPP_cc))
+Declaration(NamedIndividual(<https://ontoplex.org/NP~cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NP~cc> "NP^cc: Communication Complexity NP")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NP~cc> "The analogue of P^cc for nondeterministic communication complexity. Both communication bits and nondeterministic guess bits count toward the complexity.\\n\\nDoes not equal P^cc or coNP^cc because of the EQUALITY problem. Also, does not contain BPP^cc because of that problem.\\n\\nIs not contained in BPP^cc (first shown by [BFS86]).\\n\\nSET-INTERSECTION, in which Alice's and Bob's strings are identified with characteristic vectors of sets and yes-inputs are intersecting while no-inputs are disjoint, is the canonical NP^cc-complete problem. Sometimes SET-DISJOINTNESS also refers to this problem, but sometimes it refers to the complement of this problem.\\n\\nThe complexity measure corresponding to NP^cc is equivalent to the log of the number of rectangles needed to cover exactly the set of 1-entries of the communication matrix.")
+Declaration(NamedIndividual(<https://ontoplex.org/P~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/coNP~cc>))
+Declaration(NamedIndividual(<https://ontoplex.org/BPP~cc>))
 Declaration(NamedIndividual(:EQUALITY))
 Declaration(NamedIndividual(:SET_INTERSECTION))
 Declaration(NamedIndividual(:SET_DISJOINTNESS))
 ############################
 #   Individual Declarations
 ############################
-ClassAssertion(:Class :NP_cc)
-AnnotationAssertion(rdfs:label :NP_cc "NP[power]cc")
-AnnotationAssertion(rdfs:comment :NP_cc "The analogue of P[power]cc for nondeterministic communication complexity. The complexity measure corresponding to NP[power]cc is equivalent to the log of the number of rectangles needed to cover exactly the set of 1-entries of the communication matrix. Both communication bits and nondeterministic guess bits count toward the complexity.")
-ClassAssertion(:Class :P_cc)
-AnnotationAssertion(rdfs:label :P_cc "P[power]cc")
-ClassAssertion(:Class :coNP_cc)
-AnnotationAssertion(rdfs:label :coNP_cc "coNP[power]cc")
-ClassAssertion(:Class :BPP_cc)
-AnnotationAssertion(rdfs:label :BPP_cc "BPP[power]cc")
+ClassAssertion(:Class <https://ontoplex.org/NP~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP~cc> "NP[power]cc")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/NP~cc> "The analogue of P[power]cc for nondeterministic communication complexity. The complexity measure corresponding to NP[power]cc is equivalent to the log of the number of rectangles needed to cover exactly the set of 1-entries of the communication matrix. Both communication bits and nondeterministic guess bits count toward the complexity.")
+ClassAssertion(:Class <https://ontoplex.org/P~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~cc> "P[power]cc")
+ClassAssertion(:Class <https://ontoplex.org/coNP~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/coNP~cc> "coNP[power]cc")
+ClassAssertion(:Class <https://ontoplex.org/BPP~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP~cc> "BPP[power]cc")
 ClassAssertion(:Problem :EQUALITY)
 AnnotationAssertion(rdfs:label :EQUALITY "EQUALITY")
 AnnotationAssertion(rdfs:comment :EQUALITY "The communication problem where two parties must decide if their respective input strings are identical.")
@@ -41,36 +41,40 @@ AnnotationAssertion(rdfs:comment :SET_DISJOINTNESS "This name is sometimes used 
 #   Property Assertions
 ############################
 # NP[power]cc is the nondeterministic version of P[power]cc.
-ObjectPropertyAssertion(:extendsByNondeterminism :NP_cc :P_cc)
+ObjectPropertyAssertion(:extendsByNondeterminism <https://ontoplex.org/NP~cc> <https://ontoplex.org/P~cc>)
 # coNP[power]cc is the class of complements for NP[power]cc.
-ObjectPropertyAssertion(:isClassOfComplementsFor :coNP_cc :NP_cc)
+ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coNP~cc> <https://ontoplex.org/NP~cc>)
 # NP[power]cc does not equal P[power]cc. This is because P[power]cc is a strict subclass of NP[power]cc.
 ObjectPropertyAssertion(
     Annotation(:comment "The inequality is witnessed by problems such as the complement of EQUALITY.")
-    :isStrictSubClassOf :P_cc :NP_cc
+    :isStrictSubClassOf <https://ontoplex.org/P~cc> <https://ontoplex.org/NP~cc>
 )
 # NP[power]cc does not equal coNP[power]cc.
 ObjectPropertyAssertion(
     Annotation(:comment "The inequality is witnessed by the EQUALITY problem and its complement; neither class is believed to be a subset of the other.")
-    :isNotSubClassOf :NP_cc :coNP_cc
+    :isNotSubClassOf <https://ontoplex.org/NP~cc> <https://ontoplex.org/coNP~cc>
 )
 ObjectPropertyAssertion(
     Annotation(:comment "The inequality is witnessed by the EQUALITY problem and its complement; neither class is believed to be a subset of the other.")
-    :isNotSubClassOf :coNP_cc :NP_cc
+    :isNotSubClassOf <https://ontoplex.org/coNP~cc> <https://ontoplex.org/NP~cc>
 )
 # NP[power]cc does not contain BPP[power]cc.
 ObjectPropertyAssertion(
     Annotation(:comment "The non-inclusion is witnessed by the EQUALITY problem.")
-    :isNotSubClassOf :BPP_cc :NP_cc
+    :isNotSubClassOf <https://ontoplex.org/BPP~cc> <https://ontoplex.org/NP~cc>
 )
 # NP[power]cc is not contained in BPP[power]cc.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[BFS86]")
     Annotation(:reference/doi "10.1109/sfcs.1986.15")
     Annotation(:comment "The non-inclusion is witnessed by problems such as SET-INTERSECTION.")
-    :isNotSubClassOf :NP_cc :BPP_cc
+    :isNotSubClassOf <https://ontoplex.org/NP~cc> <https://ontoplex.org/BPP~cc>
 )
 # SET-INTERSECTION is the canonical NP[power]cc-complete problem.
-ObjectPropertyAssertion(:isMemberOf :SET_INTERSECTION :NP_cc)
-ObjectPropertyAssertion(:isHardFor :SET_INTERSECTION :NP_cc)
+ObjectPropertyAssertion(:isMemberOf :SET_INTERSECTION <https://ontoplex.org/NP~cc>)
+ObjectPropertyAssertion(:isHardFor :SET_INTERSECTION <https://ontoplex.org/NP~cc>)
+# EQUALITY is the witness for the separations from P[power]cc, coNP[power]cc and BPP[power]cc: it is in coNP[power]cc and in BPP[power]cc, but not in NP[power]cc.
+NegativeObjectPropertyAssertion(:isMemberOf :EQUALITY <https://ontoplex.org/NP~cc>)
+ObjectPropertyAssertion(:isMemberOf :EQUALITY <https://ontoplex.org/coNP~cc>)
+ObjectPropertyAssertion(:isMemberOf :EQUALITY <https://ontoplex.org/BPP~cc>)
 )

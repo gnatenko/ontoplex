@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:P-Sel))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :P-Sel "P-Sel: P-Selective Sets")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :P-Sel "The class of decision problems for which there's a polynomial-time algorithm with the following property.  Whenever it's given two instances, a \"yes\" and a \"no\" instance, the algorithm can always decide which is the \"yes\" instance.\\n\\nDefined in [Sel79], where it was also shown that if NP is contained in P-Sel then P = NP.\\n\\nThere exist P-selective sets that are not recursive (i.e. not in R).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :P-Sel "The class of decision problems for which there's a polynomial-time algorithm with the following property. Whenever it's given two instances, a \"yes\" and a \"no\" instance, the algorithm can always decide which is the \"yes\" instance.\\n\\nDefined in [Sel79], where it was also shown that if NP is contained in P-Sel then P = NP.\\n\\nThere exist P-selective sets that are not recursive (i.e. not in R).")
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:R))
@@ -30,5 +30,10 @@ ObjectPropertyAssertion(
         :comment "This fact ('There exist P-selective sets that are not recursive') is stated in the source text. The reference [Sel79] is not explicitly attached to it, but it is a known result in computability theory."
     )
     :isNotSubClassOf :P-Sel :R
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Sel79]")
+    Annotation(:reference/doi "10.1007/3-540-09510-1_44")
+    fowl:tptp_annotation :P-Sel "fof(p_sel_np_implies_p_eq_np, axiom, ('isSubClassOf'('NP', 'P-Sel') => 'isEqualTo'('P', 'NP')))."
 )
 )

@@ -11,14 +11,14 @@ Ontology(
 # Individuals: Classes
 Declaration(NamedIndividual(:IP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :IP "IP: Interactive Proof Systems")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :IP "The class of decision problems for which a \"yes\" answer can be verified by an interactive proof.  Here a probabilistic polynomial-time verifier sends messages back and forth with an all-powerful prover.  They can have polynomially many rounds of interaction. Given the verifier's algorithm, at the end:\\n\\nIf the answer is \"yes,\" the prover must be able to behave in such a way that the verifier accepts with probability at least 2/3 (over the choice of the verifier's random bits).\\nIf the answer is \"no,\" then however the prover behaves the verifier must reject with probability at least 2/3.\\n\\nDefined in [GMR89], with the motivation of providing a framework for the introduction of zero-knowledge proofs (see the class ZK). Interestingly, the power of general interactive proof systems is not decreased if the verifier is only allowed random queries (i.e., it merely tosses coins and sends any outcome to the prover). The latter model, known as the Arthur-Merlin (or public-coin) model was introduced independently (but later) in [Bab85], and a strong equivalent (which preserves the number of rounds) is proved in [GS86]. \\nOften, it is required that the prover can convince the verifier to accept correct assertions with probability 1; this is called perfect completeness.\\nHowever, the definitions with one-sided and two-sided error can be shown to be equivalent (see [FGM+89]).\\n\\nFirst demonstration to the power of interactive proofs was given by showing that for graph nonisomorphism (a problem not known in NP) has such proofs [GMW91]. Five years later is was shown that\\nIP contains PH [LFK+90], and indeed (this was discovered only a few weeks later) equals PSPACE [Sha90].  On the other hand, coNP is not contained in IP relative to a random oracle [CCG+94].\\n\\nThe verifier for PSPACE only uses logarithmic space when given two way, read only access to its randomness. On the other hand, given only read once access to its randomness, a log space verifier can only verify languages in P [Sha90]. Further, a log space verifier with read once access to its randomness can verifier any language in P [GKR15]. See BPL vs BP•L for a comparison between read once and read multiple access to randomness.\\n\\nSee also: MIP, QIP, MA, AM.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :IP "The class of decision problems for which a \"yes\" answer can be verified by an interactive proof. Here a probabilistic polynomial-time verifier sends messages back and forth with an all-powerful prover. They can have polynomially many rounds of interaction. Given the verifier's algorithm, at the end:\\n\\n* If the answer is \"yes,\" the prover must be able to behave in such a way that the verifier accepts with probability at least 2/3 (over the choice of the verifier's random bits).\\n* If the answer is \"no,\" then however the prover behaves the verifier must reject with probability at least 2/3.\\n\\nDefined in [GMR89], with the motivation of providing a framework for the introduction of zero-knowledge proofs (see the class ZK). Interestingly, the power of general interactive proof systems is not decreased if the verifier is only allowed random queries (i.e., it merely tosses coins and sends any outcome to the prover). The latter model, known as the Arthur-Merlin (or public-coin) model was introduced independently (but later) in [Bab85], and a strong equivalent (which preserves the number of rounds) is proved in [GS86].\\nOften, it is required that the prover can convince the verifier to accept correct assertions with probability 1; this is called perfect completeness.\\nHowever, the definitions with one-sided and two-sided error can be shown to be equivalent (see [FGM+89]).\\n\\nFirst demonstration to the power of interactive proofs was given by showing that for graph nonisomorphism (a problem not known in NP) has such proofs [GMW91]. Five years later is was shown that\\nIP contains PH [LFK+90], and indeed (this was discovered only a few weeks later) equals PSPACE [Sha90]. On the other hand, coNP is not contained in IP relative to a random oracle [CCG+94].\\n\\nThe verifier for PSPACE only uses logarithmic space when given two way, read only access to its randomness. On the other hand, given only read once access to its randomness, a log space verifier can only verify languages in P [Sha90]. Further, a log space verifier with read once access to its randomness can verifier any language in P [GKR15]. See BPL vs BP•L for a comparison between read once and read multiple access to randomness.\\n\\nSee also: MIP, QIP, MA, AM.")
 Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:PH))
 Declaration(NamedIndividual(:coNP))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:AM))
-Declaration(NamedIndividual(:IP_rel_randomOracle))
+Declaration(NamedIndividual(:IP_rel_RandomOracle))
 Declaration(NamedIndividual(:IP_logspace_readonce))
 Declaration(NamedIndividual(:ZK))
 Declaration(NamedIndividual(:MIP))
@@ -45,7 +45,7 @@ ClassAssertion(:Class :QIP)
 ClassAssertion(:Class :MA)
 ClassAssertion(:Class :BPL)
 ClassAssertion(:Class :BPdotL)
-ClassAssertion(:Class.Relative :IP_rel_randomOracle)
+ClassAssertion(:Class.Relative :IP_rel_RandomOracle)
 ClassAssertion(:Class :IP_logspace_readonce)
 ClassAssertion(:Problem :GraphNonIsomorphism)
 ClassAssertion(:Oracle :RandomOracle)
@@ -70,9 +70,7 @@ AnnotationAssertion(
 AnnotationAssertion(
     :comment :RandomOracle "An oracle chosen uniformly at random."
 )
-AnnotationAssertion(
-    :comment :IP_logspace_readonce "A restricted version of IP where the verifier uses logarithmic space and has only read-once access to its randomness."
-)
+AnnotationAssertion( :comment :IP_logspace_readonce "A restricted version of IP where the verifier uses logarithmic space, has only read-once access to its randomness, and uses public coins (the prover sees the random bits)." )
 AnnotationAssertion(
     :comment :IP_logspace_readonce "The distinction between read-once and read-multiple access to randomness is also studied in the context of log-space classes, e.g., BPL vs BP•L."
 )
@@ -82,7 +80,7 @@ AnnotationAssertion(
 # IP = PSPACE [Sha90]
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Sha90]")
-    Annotation(:reference/doi "10.4324/9780080492421-10")
+    Annotation(:reference/doi "10.1109/FSCS.1990.89519")
     Annotation(:comment "The proof shows that the verifier for PSPACE only needs logarithmic space when given two-way, read-only access to its randomness.")
     :isEqualTo :IP :PSPACE
 )
@@ -99,30 +97,44 @@ ObjectPropertyAssertion(
     Annotation(:comment "First demonstration of the power of interactive proofs. Graph Nonisomorphism is a problem not known to be in NP.")
     :isMemberOf :GraphNonIsomorphism :IP
 )
-# IP is equivalent to the Arthur-Merlin (public-coin) model [GS86], which was introduced in [Bab85]
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[GS86]")
-    Annotation(:reference/doi "10.1145/12130.12137")
-    Annotation(:reference/zoo "[Bab85]")
-    Annotation(:reference/doi "10.1145/22145.22192")
-    Annotation(:comment "IP is equivalent to the Arthur-Merlin (AM) class, defined by a public-coin interactive proof system. The power of general interactive proof systems is not decreased if the verifier is only allowed random queries (i.e., it merely tosses coins and sends any outcome to the prover).")
-    :isEqualTo :IP :AM
-)
+# IP is equivalent to the Arthur-Merlin (public-coin) model with polynomially many rounds [GS86], which was introduced in [Bab85]
+Declaration(NamedIndividual(:IP_publicCoin))
+ClassAssertion(:Class :IP_publicCoin)
+AnnotationAssertion(Annotation(:reference/zoo "[Bab85]") :comment :IP_publicCoin "IP where the verifier is only allowed random queries, i.e., it merely tosses coins and sends any outcome to the prover (Arthur-Merlin or public-coin model), with polynomially many rounds.")
+ObjectPropertyAssertion(:isRestrictedVersionOf :IP_publicCoin :IP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GS86]") :isEqualTo :IP_publicCoin :IP)
+
 # coNP is not contained in IP relative to a random oracle [CCG+94]
-ObjectPropertyAssertion(:hasBase :IP_rel_randomOracle :IP)
-ObjectPropertyAssertion(:hasPower :IP_rel_randomOracle :RandomOracle)
+ObjectPropertyAssertion(:hasBase :IP_rel_RandomOracle :IP)
+ObjectPropertyAssertion(:hasPower :IP_rel_RandomOracle :RandomOracle)
+Declaration(NamedIndividual(:coNP_rel_randomOracle))
+ClassAssertion(:Class.Relative :coNP_rel_randomOracle)
+ObjectPropertyAssertion(:hasBase :coNP_rel_randomOracle :coNP)
+ObjectPropertyAssertion(:hasPower :coNP_rel_randomOracle :RandomOracle)
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CCG+94]")
     Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4")
-    :isNotSubClassOf :coNP :IP_rel_randomOracle
+    :isNotSubClassOf :coNP_rel_randomOracle :IP_rel_RandomOracle
 )
 # A log-space verifier with read-once access to its randomness can verify exactly the languages in P [Sha90, GKR15]
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Sha90]")
-    Annotation(:reference/doi "10.4324/9780080492421-10")
+    Annotation(:reference/doi "10.1109/FSCS.1990.89519")
     Annotation(:reference/zoo "[GKR15]")
     Annotation(:reference/doi "10.1145/2699436")
     Annotation(:comment "The class of languages verifiable by a log-space verifier with read-once access to its randomness is exactly P. Containment in P is from [Sha90], the other direction is from [GKR15].")
     :isEqualTo :IP_logspace_readonce :P
 )
+# A log-space verifier with two-way read-only access to its randomness suffices for PSPACE
+Declaration(NamedIndividual(:IP_logspace_twoway))
+ClassAssertion(:Class :IP_logspace_twoway)
+AnnotationAssertion(:comment :IP_logspace_twoway "A restricted version of IP where the verifier uses logarithmic space and has two-way, read-only access to its randomness.")
+ObjectPropertyAssertion(:isRestrictedVersionOf :IP_logspace_twoway :IP)
+ObjectPropertyAssertion(:isEqualTo :IP_logspace_twoway :PSPACE)
+# IP with perfect completeness equals IP [FGM+89]
+Declaration(NamedIndividual(:IP_perfectCompleteness))
+ClassAssertion(:Class :IP_perfectCompleteness)
+AnnotationAssertion(:comment :IP_perfectCompleteness "IP where the prover can convince the verifier to accept correct assertions with probability 1 (perfect completeness).")
+ObjectPropertyAssertion(:isOneSidedVersionOf :IP_perfectCompleteness :IP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FGM+89]") :isEqualTo :IP_perfectCompleteness :IP)
 )

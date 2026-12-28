@@ -9,7 +9,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:BPL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPL "BPL: Bounded-Error Probabilistic L")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPL "Has the same relation to L as BPP does to P. The Turing machine has to halt for every input and every randomness.\\n\\nThe randomness is read once. That is, each random bit is only given once and to be referenced again it must be stored in the working space. This in contrast to the two way randomness of BP•L.\\n\\nContained in SC [Nis92], PL, BP•L, ZP•L  [Nis93], DET [Coo85], NC^2 and P [BCP83].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPL "Has the same relation to L as BPP does to P. The Turing machine has to halt for every input and every randomness.\\n\\nThe randomness is read once. That is, each random bit is only given once and to be referenced again it must be stored in the working space. This in contrast to the two way randomness of BP•L.\\n\\nContained in SC [Nis92], PL, BP•L, ZP•L [Nis93], DET [Coo85], NC^2 and P [BCP83].")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:P))
@@ -30,7 +30,7 @@ ClassAssertion(:Class :PL)
 ClassAssertion(:Class :BP.L)
 ClassAssertion(:Class :ZP.L)
 ClassAssertion(:Class :DET)
-ClassAssertion(:Class <https://ontoplex.org/NC^2>)
+ClassAssertion(:Class <https://ontoplex.org/NC~2>)
 ############################
 #   Annotations
 ############################
@@ -51,7 +51,7 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis93]") Annotation(:referen
 # Contained in DET [Coo85]
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo85]") Annotation(:reference/doi "10.1016/s0019-9958(85)80041-3") :isSubClassOf :BPL :DET)
 # Contained in NC[power]2 (attribution: the text reads 'NC^2 and P [BCP83]', so [BCP83] is taken to cover both NC^2 and P)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") Annotation(rdfs:comment "NC[power]2 is represented as NC2.") :isSubClassOf :BPL <https://ontoplex.org/NC^2>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") Annotation(rdfs:comment "NC[power]2 is represented as NC2.") :isSubClassOf :BPL <https://ontoplex.org/NC~2>)
 # Contained in P [BCP83]
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :BPL :P)
 )

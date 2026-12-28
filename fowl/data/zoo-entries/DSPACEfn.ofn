@@ -52,7 +52,7 @@ Annotation(:comment "This holds for any space-constructible function f(n) greate
 # For space constructible f(n), DSPACE(f(n)) strictly contains DTIME(f(n)) [HPV77].
 ObjectPropertyAssertion(:dTime :DTIME_f :f)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[HPV77]")
-Annotation(:reference/doi "10.1017/cbo9781107340626.010")
+Annotation(:reference/doi "10.1145/322003.322015")
 Annotation(:comment "This holds for any space-constructible function f(n).")
 :isStrictSubClassOf :DTIME_f :DSPACE_f)
 # DSPACE(n) does not equal NP (though we have no idea if one contains the other)!
@@ -63,4 +63,17 @@ NegativeObjectPropertyAssertion(Annotation(:comment "It is unknown whether DSPAC
 # The cross-reference is modeled by stating the standard inclusion DSPACE(f) ⊆ NSPACE(f).
 # This inclusion is NOT explicitly stated in the text; it is standard background knowledge added by the encoder.
 ObjectPropertyAssertion(Annotation(rdfs:comment "Standard inclusion (DSPACE(f) ⊆ NSPACE(f)), added by the encoder; the text only cross-references NSPACE(f(n)).") :isSubClassOf :DSPACE_f :NSPACE_f)
+# It is unknown whether DSPACE(n) contains NP or NP contains DSPACE(n).
+Declaration(NamedIndividual(:_claim_DSPACEfn_1))
+ClassAssertion(:Claim :_claim_DSPACEfn_1)
+AnnotationAssertion(:claimStatus :_claim_DSPACEfn_1 "open")
+AnnotationAssertion(:claimRelation :_claim_DSPACEfn_1 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_DSPACEfn_1 :DSPACE_n)
+ObjectPropertyAssertion(:claimObject :_claim_DSPACEfn_1 :NP)
+Declaration(NamedIndividual(:_claim_DSPACEfn_2))
+ClassAssertion(:Claim :_claim_DSPACEfn_2)
+AnnotationAssertion(:claimStatus :_claim_DSPACEfn_2 "open")
+AnnotationAssertion(:claimRelation :_claim_DSPACEfn_2 :isSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_DSPACEfn_2 :NP)
+ObjectPropertyAssertion(:claimObject :_claim_DSPACEfn_2 :DSPACE_n)
 )

@@ -41,4 +41,5 @@ ObjectPropertyAssertion(:isSubClassOf :MinPB :MinNP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS+99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1996/TR96-066/") Annotation(:reference/doi "10.1007/bfb0030875")  :isEqualTo :_closure_MaxPB_PTAS :NPOPB)
 # A consequence of the above equality is that MaxPB is a subclass of NPOPB.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS+99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1996/TR96-066/") Annotation(:reference/doi "10.1007/bfb0030875") Annotation(:comment "This follows from the fact that the closure of a class contains the class itself, and that this closure is equal to NPOPB.") :isSubClassOf :MaxPB :NPOPB)
+AnnotationAssertion(fowl:tptp_annotation :_closure_MaxPB_PTAS "fof(def_closure_MaxPB_PTAS, axiom, (![P:$i]: ('isMemberOf'(P, '_closure_MaxPB_PTAS') <=> (?[Q:$i]: ('isMemberOf'(Q, 'MaxPB') & 'isReducibleTo_underPTASReductions'(P, Q)))))).")
 )

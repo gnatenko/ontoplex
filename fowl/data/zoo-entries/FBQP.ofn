@@ -7,7 +7,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:FBQP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FBQP "FBQP: Function BQP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FBQP "Has the same relation to BQP as FNP does to NP.\\n\\nThere exists an oracle relative to which PLS is not contained in FBQP [Aar03].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FBQP "Has the same relation to BQP as FNP does to NP.\\n\\nThere exists an oracle relative to which PLS is not contained in FBQP [Aar03].\\n\\nDraper [Drp21] showed that the problem of deterministically finding a quadratic non-residue modulo p is in FBQP.")
     Declaration(NamedIndividual(:BQP))
     Declaration(NamedIndividual(:PLS))
     ############################
@@ -48,6 +48,21 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FBQP "Has the same relation
     # The assertion that, relative to this oracle, PLS is not a subclass of FBQP.
     # This axiom is annotated with the reference and a TPTP formula capturing the
     # original existential nature of the statement.
-    ObjectPropertyAssertion(:isNotSubClassOf :PLS_relative_to_Aar03_oracle :FBQP_relative_to_Aar03_oracle)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-057/") Annotation(:reference/arxiv "quant-ph/0307149") Annotation(:reference/doi "10.1145/1007352.1007358") :isNotSubClassOf :PLS_relative_to_Aar03_oracle :FBQP_relative_to_Aar03_oracle)
     
+ClassAssertion(:FunctionClass :FBQP)
+AnnotationAssertion(
+        Annotation(:reference/zoo "[Aar03]")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-057/")
+        Annotation(:reference/arxiv "quant-ph/0307149")
+        Annotation(:reference/doi "10.1145/1007352.1007358")
+        Annotation(rdfs:comment "The original statement is existential ('There exists an oracle...'). This is modeled by introducing a witness oracle :_oracle_Aar03. The original first-order statement is provided in the TPTP annotation.")
+        fowl:tptp_annotation
+        :PLS_relative_to_Aar03_oracle
+        "fof(existence_of_oracle_for_PLS_not_in_FBQP, axiom, (?[Oracle, PLS_rel, FBQP_rel]: ('Oracle'(Oracle) & 'Class.Relative'(PLS_rel) & 'hasBase'(PLS_rel, 'PLS') & 'hasPower'(PLS_rel, Oracle) & 'Class.Relative'(FBQP_rel) & 'hasBase'(FBQP_rel, 'FBQP') & 'hasPower'(FBQP_rel, Oracle) & 'isNotSubClassOf'(PLS_rel, FBQP_rel))))."
+    )
+Declaration(NamedIndividual(:QuadraticNonResidue))
+ClassAssertion(:Problem :QuadraticNonResidue)
+AnnotationAssertion(rdfs:comment :QuadraticNonResidue "The problem of deterministically finding a quadratic non-residue modulo p.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Drp21]") Annotation(:reference/arxiv "2106.03991") :isMemberOf :QuadraticNonResidue :FBQP)
 )

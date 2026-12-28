@@ -50,4 +50,5 @@ ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#L> :NL)
 # "If UL = NL, then FNL is contained in #L [AJ93]."
 # This conditional statement is a proven theorem, but its premise is a major open problem (a hypothesis).
 # We represent the implication, which is not directly expressible in OWL, using a TPTP annotation on the ontology itself.
+AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") Annotation(:comment "Represents the proven implication: If UL = NL, then FNL is a subclass of #L.") fowl:tptp_annotation :ontoplex "fof(if_ul_eq_nl_then_fnl_in_sharpl, axiom, ('isEqualTo'('UL', 'NL') => 'isSubClassOf'('FNL', '#L'))).")
 )

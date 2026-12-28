@@ -9,7 +9,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:NONE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NONE "NONE: The Empty Class")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NONE "The class that does not contain any languages.  (It might not surprise you that I put this one in at the suggestion of a mathematician...)\\n\\nIs the opposite of ALL, but does not equal the complement coALL = ALL.\\n\\nIs closed under polynomial-time Turing reductions :-).\\n\\nEquals SPARSE ∩ coSPARSE and TALLY ∩ coTALLY.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NONE "The class that does not contain any languages. (It might not surprise you that I put this one in at the suggestion of a mathematician...)\\n\\nIs the opposite of ALL, but does not equal the complement coALL = ALL.\\n\\nIs closed under polynomial-time Turing reductions :-).\\n\\nEquals SPARSE ∩ coSPARSE and TALLY ∩ coTALLY.")
 Declaration(NamedIndividual(:ALL))
 Declaration(NamedIndividual(:coALL))
 Declaration(NamedIndividual(:SPARSE))
@@ -51,4 +51,12 @@ AnnotationAssertion(rdfs:comment :coALL "Represents the complement of ALL.")
 # Fact: "the complement coALL = ALL"
 ObjectPropertyAssertion(:isClassOfComplementsFor :coALL :ALL)
 ObjectPropertyAssertion(:isEqualTo :coALL :ALL)
+AnnotationAssertion(fowl:tptp_annotation :_fact_none_closed_poly_reduc "fof(none_is_closed_under_poly_time_reductions, axiom, (![L1, L2]: (('isMemberOf'(L1, 'NONE') & 'isReducibleTo_inPolyTime'(L2, L1)) => 'isMemberOf'(L2, 'NONE')))).")
+AnnotationAssertion(fowl:tptp_annotation :_fact_none_eq_sparse_cosparse "fof(none_equals_sparse_intersect_cosparse, axiom, (![L]: ('isMemberOf'(L, 'NONE') <=> ('isMemberOf'(L, 'SPARSE') & 'isMemberOf'(L, 'coSPARSE'))))).")
+AnnotationAssertion(fowl:tptp_annotation :_fact_none_eq_tally_cotally "fof(none_equals_tally_intersect_cotally, axiom, (![L]: ('isMemberOf'(L, 'NONE') <=> ('isMemberOf'(L, 'TALLY') & 'isMemberOf'(L, 'coTALLY'))))).")
+# Fact: NONE contains no languages
+AnnotationAssertion(fowl:tptp_annotation :NONE "fof(none_has_no_members, axiom, (![L]: (~ 'isMemberOf'(L, 'NONE')))).")
+# Fact: NONE does not equal coALL = ALL
+ObjectPropertyAssertion(:isStrictSubClassOf :NONE :ALL)
+NegativeObjectPropertyAssertion(:isEqualTo :NONE :coALL)
 )

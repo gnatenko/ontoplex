@@ -11,35 +11,35 @@ Ontology(
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:PH))
-Declaration(NamedIndividual(<https://ontoplex.org/Delta_3^p>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^NP[1]>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^NP[2]>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^NP[log]>))
-Declaration(NamedIndividual(<https://ontoplex.org/P^NP[k]>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P^NP[k]> "P^NP[k]: P With k NP Queries(for constant k)")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P^NP[k]> "Equals P with 2^k-1 parallel queries to NP (i.e. queries that do not depend on the outcomes of previous queries) ([BH91] and [Hem89] independently).\\n\\nIf P^NP[1] = P^NP[2], then P^NP[1] = P^NP[log] and indeed PH collapses to Δ_3P (attributed in [Har87b] to J. Kadin).")
+Declaration(NamedIndividual(<https://ontoplex.org/Delta_3~p>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP(1)>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP(2)>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP(log)>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP(k)>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P~NP(k)> "P^{NP[k]}: P With k NP Queries(for constant k)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P~NP(k)> "Equals P with 2^k-1 parallel queries to NP (i.e. queries that do not depend on the outcomes of previous queries) ([BH91] and [Hem89] independently).\\n\\nIf P^{NP[1]} = P^{NP[2]}, then P^{NP[1]} = P^{NP[log]} and indeed PH collapses to Δ_3P (attributed in [Har87b] to J. Kadin).")
 # Individuals for problems/oracles
 Declaration(NamedIndividual(:SAT))
 # Individuals for bounds
 Declaration(NamedIndividual(:Poly))
 # Abstract individuals for hierarchies
 Declaration(NamedIndividual(:_ph))
-Declaration(NamedIndividual(:_level_3))
+Declaration(NamedIndividual(:_ph_level_3))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :PH)
-ClassAssertion(:Class <https://ontoplex.org/Delta_3^p>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[1]>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[2]>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[log]>)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^NP[k]>)
+ClassAssertion(:Class <https://ontoplex.org/Delta_3~p>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(1)>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(2)>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(log)>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(k)>)
 ClassAssertion(:Oracle :SAT)
 ClassAssertion(:Bound :Poly)
 ClassAssertion(:Hierarchy :_ph)
-ClassAssertion(:LevelOfHierarchy :_level_3)
+ClassAssertion(:LevelOfHierarchy :_ph_level_3)
 ############################
 #   Object Property Assertions
 ############################
@@ -50,31 +50,53 @@ ObjectPropertyAssertion(:isSubClassOf :P :NP)
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
 # P[power]NP[k] classes are P with access to an NP-oracle (SAT)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[k]> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[k]> :SAT)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[1]> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[1]> :SAT)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[2]> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[2]> :SAT)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^NP[log]> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^NP[log]> :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(k)> :P)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~NP(k)> :NP)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~NP(k)> :Const)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(1)> :P)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~NP(1)> :NP)
+
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~NP(1)> :Const)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(2)> :P)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~NP(2)> :NP)
+
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~NP(2)> :Const)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(log)> :P)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~NP(log)> :NP)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~NP(log)> :Log)
 # Polynomial Hierarchy definitions
 ObjectPropertyAssertion(:isUnionOf :PH :_ph)
-ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Delta_3^p> :_ph)
-ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Delta_3^p> :_level_3)
-ObjectPropertyAssertion(:isLevelOf :_level_3 :_ph)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Delta_3~p> :_ph)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Delta_3~p> :_ph_level_3)
+ObjectPropertyAssertion(:isLevelOf :_ph_level_3 :_ph)
 ############################
 #   Axiom Annotations
 ############################
 # Equals P with 2[power]k-1 parallel queries to NP ([BH91] and [Hem89])
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[BH91]")
-    Annotation(:reference/doi "10.1016/0890-5401(91)90075-d")
-    Annotation(:reference/zoo "[Hem89]")
-    Annotation(:reference/doi "10.1109/psct.1987.10319270")
-    Annotation(rdfs:comment "P[power]NP[k] equals P with 2[power]k-1 parallel queries to NP (i.e. queries that do not depend on the outcomes of previous queries).")
-    :hasBase <https://ontoplex.org/P^NP[k]> :P
-)
+# qh_class(K) is P[power]NP[K] as in the entry QH; p_parallel_np_queries(M) is P with M parallel (nonadaptive) queries to NP; constant_bound(M) is the bound of M queries.
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/P~NP(k)> "fof(p_parallel_np_queries_definition, axiom, ((power_of_two(0) = 1) & (![K:$int]: ($greatereq(K, 0) => (power_of_two($sum(K, 1)) = $product(2, power_of_two(K))))) & 'isEqualTo'(qh_class(1), 'P~NP(1)') & 'isEqualTo'(qh_class(2), 'P~NP(2)') & (![K:$int]: ($greatereq(K, 1) => ('hasBase'(qh_class(K), 'P') & 'hasPowerClass'(qh_class(K), 'NP') & 'hasQueryBound'(qh_class(K), constant_bound(K))))) & (![M:$int]: ($greatereq(M, 1) => ('hasBase'(p_parallel_np_queries(M), 'P') & 'hasPowerClass'(p_parallel_np_queries(M), 'NP') & 'hasQueryBound'(p_parallel_np_queries(M), constant_bound(M)) & 'isSubClassOf'(p_parallel_np_queries(M), 'P~!!NP')))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[BH91]") Annotation(:reference/zoo "[Hem89]") Annotation(:reference/doi "10.1109/psct.1987.10319270") Annotation(rdfs:comment "P[power]NP[k] equals P with 2[power]k-1 parallel queries to NP (i.e. queries that do not depend on the outcomes of previous queries).") fowl:tptp_annotation <https://ontoplex.org/P~NP(k)> "fof(p_np_k_equals_parallel_queries, axiom, (![K:$int]: ($greatereq(K, 1) => 'isEqualTo'(qh_class(K), p_parallel_np_queries($difference(power_of_two(K), 1)))))).")
 # If P[power]NP[1] = P[power]NP[2], then P[power]NP[1] = P[power]NP[log] and PH collapses to [Delta]_3P
 # (attributed in [Har87b] to J. Kadin).
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Delta_3~p> "Delta_3^p")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(1)> "P^NP(1)")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(2)> "P^NP(2)")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(log)> "P^NP(log)")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(k)> "P^NP(k)")
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Har87b]")
+    Annotation(:reference/doi "10.1142/9789812794499_0029")
+    Annotation(rdfs:comment "If P[power]NP[1] = P[power]NP[2], then P[power]NP[1] = P[power]NP[log] and PH collapses to Delta_3[power]p. Attributed to J. Kadin.")
+    fowl:tptp_annotation
+    <https://ontoplex.org/P~NP(1)>
+    "fof(kadin_collapse_theorem, axiom, ('isEqualTo'('P~NP(1)', 'P~NP(2)') => ('isEqualTo'('P~NP(1)', 'P~NP(log)') & 'isEqualTo'('PH', 'Delta_3~p'))))."
+)
 )

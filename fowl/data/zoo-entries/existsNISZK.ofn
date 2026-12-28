@@ -12,14 +12,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :existsNISZK "∃NISZK: NISZ
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :existsNISZK "Contains NP and NISZK, and is contained in the third level of PH.")
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:NISZK))
-    Declaration(NamedIndividual(:Sigma_3_p))
+    Declaration(NamedIndividual(<https://ontoplex.org/Sigma_3~p>))
     ############################
     #   Class Assertions
     ############################
     ClassAssertion(:Class :existsNISZK)
     ClassAssertion(:Class :NP)
     ClassAssertion(:Class :NISZK)
-    ClassAssertion(:Class :Sigma_3_p)
+    ClassAssertion(:Class <https://ontoplex.org/Sigma_3~p>)
     ############################
     #   Annotations
     ############################
@@ -35,5 +35,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :existsNISZK "Contains NP an
     # Contains NISZK
     ObjectPropertyAssertion(:isSubClassOf :NISZK :existsNISZK)
     # Contained in the third level of PH
-    ObjectPropertyAssertion(:isSubClassOf :existsNISZK :Sigma_3_p)
+    ObjectPropertyAssertion(:isSubClassOf :existsNISZK <https://ontoplex.org/Sigma_3~p>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_3~p> "Sigma_3^p")
 )

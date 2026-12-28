@@ -15,7 +15,7 @@ Declaration(NamedIndividual(:SPP))
 Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:GraphIsomorphism))
 Declaration(NamedIndividual(:UAP_oracle_UAP))
-Declaration(NamedIndividual(:UAP-complete))
+
 ############################
 #   New Object Properties
 ############################
@@ -37,9 +37,8 @@ AnnotationAssertion(rdfs:comment :PSPACE "Polynomial Space")
 ClassAssertion(:Problem :GraphIsomorphism)
 AnnotationAssertion(rdfs:comment :GraphIsomorphism "The Graph Isomorphism problem.")
 ClassAssertion(:Class.Relative :UAP_oracle_UAP)
-AnnotationAssertion(rdfs:comment :UAP_oracle_UAP "The complexity class UAP with an oracle for a UAP-complete problem.")
-ClassAssertion(:Oracle :UAP-complete)
-AnnotationAssertion(rdfs:comment :UAP-complete "A canonical problem that is complete for the class UAP, used as an oracle.")
+AnnotationAssertion(rdfs:comment :UAP_oracle_UAP "The complexity class UAP[power]UAP: UAP with an oracle for the class UAP.")
+
 ############################
 #   Property Assertions
 ############################
@@ -56,12 +55,8 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1016/S0304-3975(97)00005-4")
     :isSubClassOf :UP :UAP
 )
-# "...even though AP = PSPACE..." from [NR98]
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[NR98]")
-    Annotation(:reference/doi "10.1016/S0304-3975(97)00005-4")
-    :isEqualTo :AP :PSPACE
-)
+# "...even though AP = PSPACE..."
+ObjectPropertyAssertion(:isEqualTo :AP :PSPACE)
 # "...UAP is contained in SPP." from [NR98]
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[NR98]")
@@ -70,7 +65,7 @@ ObjectPropertyAssertion(
 )
 # Definition of UAP[power]UAP
 ObjectPropertyAssertion(:hasBase :UAP_oracle_UAP :UAP)
-ObjectPropertyAssertion(:hasPower :UAP_oracle_UAP :UAP-complete)
+ObjectPropertyAssertion(:hasPowerClass :UAP_oracle_UAP :UAP)
 # "[CGR+04] have also shown that UAP[power]UAP = UAP"
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CGR+04]")
@@ -83,4 +78,13 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/978-3-540-28629-5_51")
     :isMemberOf :GraphIsomorphism :UAP
 )
+Declaration(NamedIndividual(:_claim_UAP_1))
+ClassAssertion(:Claim :_claim_UAP_1)
+AnnotationAssertion(:claimStatus :_claim_UAP_1 "conjectured")
+AnnotationAssertion(:claimRelation :_claim_UAP_1 :isEqualTo)
+AnnotationAssertion(:claimNegated :_claim_UAP_1 "true")
+ObjectPropertyAssertion(:claimSubject :_claim_UAP_1 :UAP)
+ObjectPropertyAssertion(:claimObject :_claim_UAP_1 :PSPACE)
+AnnotationAssertion(:reference/zoo :_claim_UAP_1 "[NR98]")
+AnnotationAssertion(:reference/doi :_claim_UAP_1 "10.1016/S0304-3975(97)00005-4")
 )

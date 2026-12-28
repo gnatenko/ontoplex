@@ -11,7 +11,7 @@ Ontology(
 # Classes
 Declaration(NamedIndividual(:Ack))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Ack "Ack: Ackermann Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Ack "Defined in [Sch16]. Let F_0(x) = x+1 and F_k(x) = F_{k-1}^x(x) where F_{k-1}^x(x) is F_{k-1}(x) applied to itself x times. For example F_1(x) = 2x + 1, F_2(x) = 2^{x+1}(x + 1) - 1, etc. Then define, F_\\omega(x) = F_x(x), note that this has the same growth rate as A(x,x) where A is the Ackermann function. This class is equal to DTIME(F_ω(p(n))) over all primitive-recursive functions p(n). The class remains unchanged if we replace DTIME with NTIME or DSPACE.\\n\\nStrictly contains ELEMENTARY, Tower, and PR. Is strictly contained in R.\\n\\nThe relationship between this class and PR is analogous to the relationship between Tower and ELEMENTARY. That is, Ack contains problems \"barely\" outside of PR and, unlike PR, has complete problems.\\n\\nThe reachability problems for Petri nets [Ler22] and vector addition systems [CO22] are complete for this class under primitive recursive reductions, as well as the problem of navigating robots through a maze of gadgets with spawner and destroyer nodes [Ani+23].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Ack "Defined in [Sch16]. Let F_0(x) = x+1 and F_k(x) = F_{k-1}^x(x) where F_{k-1}^x(x) is F_{k-1}(x) applied to itself x times. For example F_1(x) = 2x + 1, F_2(x) = 2^{x+1}(x + 1) - 1, etc. Then define, F_ω(x) = F_x(x), note that this has the same growth rate as A(x,x) where A is the Ackermann function. This class is equal to DTIME(F_ω(p(n))) over all primitive-recursive functions p(n). The class remains unchanged if we replace DTIME with NTIME or DSPACE.\\n\\nStrictly contains ELEMENTARY, Tower, and PR. Is strictly contained in R.\\n\\nThe relationship between this class and PR is analogous to the relationship between Tower and ELEMENTARY. That is, Ack contains problems \"barely\" outside of PR and, unlike PR, has complete problems.\\n\\nThe reachability problems for Petri nets [Ler22] and vector addition systems [CO22] are complete for this class under primitive recursive reductions, as well as the problem of navigating robots through a maze of gadgets with spawner and destroyer nodes [Ani+23].")
 Declaration(NamedIndividual(:ELEMENTARY))
 Declaration(NamedIndividual(:Tower))
 Declaration(NamedIndividual(:PR))
@@ -41,7 +41,7 @@ ClassAssertion(:Bound :AckermannTimeFunctions)
 ############################
 #   Annotations
 ############################
-AnnotationAssertion(:reference :Ack "Sch16")
+AnnotationAssertion(:reference/zoo :Ack "[Sch16]")
 AnnotationAssertion(rdfs:comment :Ack "Ackermann Time. The text states that the relationship between this class and PR is analogous to the relationship between Tower and ELEMENTARY. That is, Ack contains problems 'barely' outside of PR and, unlike PR, has complete problems.")
 AnnotationAssertion(rdfs:comment :AckermannTimeFunctions "Represents the set of functions F_ω(p(n)) over all primitive-recursive functions p(n). Let F_0(x) = x+1 and F_k(x) = F_{k-1}^x(x) where F_{k-1}^x(x) is F_{k-1}(x) applied to itself x times. For example F_1(x) = 2x + 1, F_2(x) = 2^{x+1}(x + 1) - 1, etc. Then define, F_ω(x) = F_x(x), note that this has the same growth rate as A(x,x) where A is the Ackermann function.")
 ############################

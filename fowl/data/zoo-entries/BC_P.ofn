@@ -6,26 +6,26 @@ Ontology(
     # Declarations of individuals
     Declaration(NamedIndividual(:BC_eq_P))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BC_eq_P "BC_=P: Bounded-Error C_=P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is 'yes' then exactly 1/2 of the computation paths accept.\\nIf the answer is 'no' then either at most 1/4 or at least 3/4 of the computation paths accept.\\n\\n(Here all computation paths have the same length.)\\n\\nDefined in [Wat15], where it was shown that BC_=P admits efficient amplification and is closed under union, intersection, disjunction, and conjunction, and that coRP ⊆ BC_=P ⊆ BPP.")
-    Declaration(NamedIndividual(:C_eq_P))
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decision problems solvable by an NP machine such that\\n\\n* If the answer is 'yes' then exactly 1/2 of the computation paths accept.\\n* If the answer is 'no' then either at most 1/4 or at least 3/4 of the computation paths accept.\\n\\n(Here all computation paths have the same length.)\\n\\nDefined in [Wat15], where it was shown that BC_=P admits efficient amplification and is closed under union, intersection, disjunction, and conjunction, and that coRP ⊆ BC_=P ⊆ BPP.")
+    Declaration(NamedIndividual(<https://ontoplex.org/C_=P>))
     Declaration(NamedIndividual(:BPP))
     Declaration(NamedIndividual(:coRP))
     # Assertions of class membership
     ClassAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :Class :BC_eq_P)
-    ClassAssertion(:Class :C_eq_P)
+    ClassAssertion(:Class <https://ontoplex.org/C_=P>)
     ClassAssertion(:Class :BPP)
     ClassAssertion(:Class :coRP)
     # Annotations on the individual :BC_eq_P
     
 
     # The relationship to C_=P is implied by the name "Bounded-Error C_=P",
-    # analogous to how BPP is a bounded-error version of P.
+    # BC_=P restricts the 'no' instances of C_=P, so it is contained in C_=P.
     # The class definition is from [Wat15].
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Wat15]")
         Annotation(:reference/doi "10.4086/toc.2015.v011a001")
-        Annotation(rdfs:comment "This formalizes the relationship implied by the name 'Bounded-Error C_=P', which is analogous to the relationship between BPP and P. The class C_=P is for problems solvable by an NP machine where 'yes' instances have exactly half of the paths accepting.")
-        :extendsByBoundedProbability :BC_eq_P :C_eq_P
+        Annotation(rdfs:comment "BC_=P has the same 'yes' condition as C_=P and a stronger 'no' condition, so every BC_=P machine is also a C_=P machine. The class C_=P is for problems solvable by an NP machine where 'yes' instances have exactly half of the paths accepting.")
+        :isSubClassOf :BC_eq_P <https://ontoplex.org/C_=P>
     )
     # Relationships from [Wat15]
     ObjectPropertyAssertion(
@@ -54,4 +54,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decis
         
         :Class :BC_eq_P
     )
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :isAmplifiableVersionOf :BC_eq_P <https://ontoplex.org/C_=P>)
+AnnotationAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") fowl:tptp_annotation :BC_eq_P "fof(bc_eq_p_closed_under_union_and_intersection, axiom, (![L1, L2]: (('isMemberOf'(L1, 'BC_eq_P') & 'isMemberOf'(L2, 'BC_eq_P')) => ('isMemberOf'(union(L1, L2), 'BC_eq_P') & 'isMemberOf'(intersection(L1, L2), 'BC_eq_P'))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") fowl:tptp_annotation :BC_eq_P "fof(bc_eq_p_closed_under_disjunction_and_conjunction, axiom, (is_closed_under_disjunction('BC_eq_P') & is_closed_under_conjunction('BC_eq_P'))).")
 )

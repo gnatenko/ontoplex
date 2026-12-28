@@ -4,6 +4,10 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:RandomOracle))
+ClassAssertion(:Oracle :RandomOracle)
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
 ############################
 #   Declarations
 ############################
@@ -11,11 +15,11 @@ Ontology(
 # Individuals
 Declaration(NamedIndividual(:NC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NC "NC: Nick's Class")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NC "(Named in honor of Nick Pippenger.)\\n\\nNC^i is the class of decision problems solvable by a uniform family of Boolean circuits, with polynomial size, depth O(log^i(n)), and fan-in 2.\\n\\nThen NC is the union of NC^i over all nonnegative i.\\n\\nAlso, NC equals the union of PT/WK(log^kn, n^k)/poly over all constants k.\\n\\nNC^i is contained in AC^i; thus, NC = AC.\\n\\nContains NL, in fact NL is contained in NC^2.\\n\\nGeneralizations include RNC and QNC.\\n\\n[IN96] construct a candidate pseudorandom generator in NC based on the subset sum problem.\\n\\nFor a random oracle A, (NC^i)^A is strictly contained in (NC^i+1)^A, and uniform NC^A is strictly contained in P^A, with probability 1 [Mil92].\\n\\nIn descriptive complexity, NC can be defined by FO[ \\log(n)^{O(1)}]\\n\\nLog space uniform NC is contained in ATIME(poly(log(n))) = polyL [RUZ81].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NC "(Named in honor of Nick Pippenger.)\\n\\nNC^i is the class of decision problems solvable by a uniform family of Boolean circuits, with polynomial size, depth O(log^i(n)), and fan-in 2.\\n\\nThen NC is the union of NC^i over all nonnegative i.\\n\\nAlso, NC equals the union of PT/WK(log^kn, n^k)/poly over all constants k.\\n\\nNC^i is contained in AC^i; thus, NC = AC.\\n\\nContains NL, in fact NL is contained in NC^2.\\n\\nGeneralizations include RNC and QNC.\\n\\n[IN96] construct a candidate pseudorandom generator in NC based on the subset sum problem.\\n\\nFor a random oracle A, (NC^i)^A is strictly contained in (NC^{i+1})^A, and uniform NC^A is strictly contained in P^A, with probability 1 [Mil92].\\n\\nIn descriptive complexity, NC can be defined by FO[log(n)^{O(1)}]\\n\\nLog space uniform NC is contained in ATIME(poly(log(n))) = polyL [RUZ81].")
 Declaration(NamedIndividual(:AC))
 Declaration(NamedIndividual(:NC_i))
 Declaration(NamedIndividual(:AC_i))
-Declaration(NamedIndividual(:NC_2))
+Declaration(NamedIndividual(<https://ontoplex.org/NC~2>))
 Declaration(NamedIndividual(<https://ontoplex.org/NC_i+1>))
 Declaration(NamedIndividual(:NL))
 Declaration(NamedIndividual(:RNC))
@@ -28,10 +32,10 @@ Declaration(NamedIndividual(:polyL))
 Declaration(NamedIndividual(:NC_i_rel_A))
 Declaration(NamedIndividual(<https://ontoplex.org/NC_i+1_rel_A>))
 Declaration(NamedIndividual(:NC_rel_A))
-Declaration(NamedIndividual(:P_rel_A))
+Declaration(NamedIndividual(:P_rel_RandomOracleA))
 # Problems/Oracles
 Declaration(NamedIndividual(:candidate_prg_from_IN96))
-Declaration(NamedIndividual(:RandomOracleA))
+
 # Hierarchy and levels
 Declaration(NamedIndividual(:_nc))
 Declaration(NamedIndividual(:_nc_level_i))
@@ -44,7 +48,7 @@ ClassAssertion(:Class :NC)
 ClassAssertion(:Class :AC)
 ClassAssertion(:Class :NC_i)
 ClassAssertion(:Class :AC_i)
-ClassAssertion(:Class :NC_2)
+ClassAssertion(:Class <https://ontoplex.org/NC~2>)
 ClassAssertion(:Class <https://ontoplex.org/NC_i+1>)
 ClassAssertion(:Class :NL)
 ClassAssertion(:Class :RNC)
@@ -56,9 +60,9 @@ ClassAssertion(:Class :polyL)
 ClassAssertion(:Class.Relative :NC_i_rel_A)
 ClassAssertion(:Class.Relative <https://ontoplex.org/NC_i+1_rel_A>)
 ClassAssertion(:Class.Relative :NC_rel_A)
-ClassAssertion(:Class.Relative :P_rel_A)
+ClassAssertion(:Class.Relative :P_rel_RandomOracleA)
 ClassAssertion(:Problem :candidate_prg_from_IN96)
-ClassAssertion(:Oracle :RandomOracleA)
+
 ClassAssertion(:Hierarchy :_nc)
 ClassAssertion(:LevelOfHierarchy :_nc_level_i)
 ClassAssertion(:LevelOfHierarchy <https://ontoplex.org/_nc_level_i+1>)
@@ -79,7 +83,7 @@ AnnotationAssertion(rdfs:comment :NC "Also, NC equals the union of PT/WK(log[pow
 AnnotationAssertion(rdfs:label :AC "AC")
 AnnotationAssertion(rdfs:label :NC_i "NC[power]i")
 AnnotationAssertion(rdfs:label :AC_i "AC[power]i")
-AnnotationAssertion(rdfs:label :NC_2 "NC[power]2")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~2> "NC[power]2")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NC_i+1> "NC[power](i+1)")
 AnnotationAssertion(rdfs:label :NL "NL")
 AnnotationAssertion(rdfs:label :RNC "RNC")
@@ -91,18 +95,17 @@ AnnotationAssertion(rdfs:label :polyL "polyL")
 AnnotationAssertion(rdfs:label :NC_i_rel_A "(NC[power]i)[power]A")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NC_i+1_rel_A> "(NC[power](i+1))[power]A")
 AnnotationAssertion(rdfs:label :NC_rel_A "NC[power]A")
-AnnotationAssertion(rdfs:label :P_rel_A "P[power]A")
+AnnotationAssertion(rdfs:label :P_rel_RandomOracleA "P[power]A")
 AnnotationAssertion(rdfs:label :candidate_prg_from_IN96 "Candidate pseudorandom generator from [IN96]")
 AnnotationAssertion(rdfs:comment :candidate_prg_from_IN96 "A candidate pseudorandom generator based on the subset sum problem.")
-AnnotationAssertion(rdfs:label :RandomOracleA "A")
-AnnotationAssertion(rdfs:comment :RandomOracleA "A random oracle.")
+
 AnnotationAssertion(rdfs:label :_nc "The NC hierarchy")
 AnnotationAssertion(rdfs:label :_nc_level_i "i-th level of the NC hierarchy")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/_nc_level_i+1> "(i+1)-th level of the NC hierarchy")
 # NC is the union of NC[power]i over all nonnegative i.
 ObjectPropertyAssertion(:isUnionOf :NC :_nc)
 # Cross-entry unification: the NC2/NC1/NC0/TC entries model the NC hierarchy as :_nc (the same IRI, so no linking assertion is needed); NC^2 is <https://ontoplex.org/NC^2>.
-ObjectPropertyAssertion(Annotation(rdfs:comment "Cross-entry naming unification: :NC_2 here is the same class as <https://ontoplex.org/NC^2> in the NC2/AC/AC1/BPL entries.") :isEqualTo :NC_2 <https://ontoplex.org/NC^2>)
+
 ObjectPropertyAssertion(:isFromHierarchy :NC_i :_nc)
 ObjectPropertyAssertion(:isOnLevel :NC_i :_nc_level_i)
 ObjectPropertyAssertion(:isLevelOf :_nc_level_i :_nc)
@@ -116,7 +119,7 @@ AnnotationAssertion(rdfs:comment :NC_i "This represents a generic level i of the
 ObjectPropertyAssertion(:isEqualTo :NC :AC)
 # Contains NL, in fact NL is contained in NC[power]2.
 ObjectPropertyAssertion(:isSubClassOf :NL :NC)
-ObjectPropertyAssertion(:isSubClassOf :NL :NC_2)
+ObjectPropertyAssertion(:isSubClassOf :NL <https://ontoplex.org/NC~2>)
 # Generalizations include RNC and QNC.
 ObjectPropertyAssertion(:extendsByRandomness :RNC :NC)
 ObjectPropertyAssertion(:extendsByQuantumness :QNC :NC)
@@ -130,21 +133,23 @@ ObjectPropertyAssertion(
   :isStrictSubClassOf :NC_i_rel_A <https://ontoplex.org/NC_i+1_rel_A>
 )
 ObjectPropertyAssertion(:hasBase :NC_i_rel_A :NC_i)
-ObjectPropertyAssertion(:hasPower :NC_i_rel_A :RandomOracleA)
+ObjectPropertyAssertion(:hasPower :NC_i_rel_A :RandomOracle)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NC_i+1_rel_A> <https://ontoplex.org/NC_i+1>)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NC_i+1_rel_A> :RandomOracleA)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NC_i+1_rel_A> :RandomOracle)
 # ...and uniform NC[power]A is strictly contained in P[power]A, with probability 1 [Mil92].
 ObjectPropertyAssertion(
   Annotation(:reference/zoo "[Mil92]")
   Annotation(:reference/doi "10.1016/0020-0190(92)90225-K")
   Annotation(rdfs:comment "This holds with probability 1 for a random oracle A.")
-  :isStrictSubClassOf :NC_rel_A :P_rel_A
+  :isStrictSubClassOf :NC_rel_A :P_rel_RandomOracleA
 )
 ObjectPropertyAssertion(:hasBase :NC_rel_A :NC)
-ObjectPropertyAssertion(:hasPower :NC_rel_A :RandomOracleA)
-ObjectPropertyAssertion(:hasBase :P_rel_A :P)
-ObjectPropertyAssertion(:hasPower :P_rel_A :RandomOracleA)
+ObjectPropertyAssertion(:hasPower :NC_rel_A :RandomOracle)
+ObjectPropertyAssertion(:hasBase :P_rel_RandomOracleA :P)
+ObjectPropertyAssertion(:hasPower :P_rel_RandomOracleA :RandomOracle)
 # Log space uniform NC is contained in ATIME(poly(log(n))) = polyL [RUZ81].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[RUZ81]") Annotation(:reference/doi "10.1109/sfcs.1979.31") :isSubClassOf :NC_L :ATIME_polylog)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[RUZ81]") Annotation(:reference/doi "10.1109/sfcs.1979.31") :isEqualTo :ATIME_polylog :polyL)
+ObjectPropertyAssertion(:aTime :ATIME_polylog :PolyLog)
+ObjectPropertyAssertion(:isSubClassOf :NC_L :NC)
 )

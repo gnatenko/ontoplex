@@ -6,7 +6,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 Declaration(NamedIndividual(:Few))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Few "Few: FewP With Flexible Acceptance Mechanism")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Few "The class of decision problems solvable by an NP machine such that\\n\\nThe number of accepting paths a is bounded by a polynomial in the size of the input x.\\nFor some polynomial-time predicate Q, Q(x,a) is true if and only if the answer is 'yes.'\\n\\nAlso called FewPaths.\\n\\nDefined in [CH89].\\n\\nContains FewP, and is contained in P^FewP [Kob89] and in SPP [FFK94].\\n\\nSee also the survey [Tor90].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Few "The class of decision problems solvable by an NP machine such that\\n\\n* The number of accepting paths a is bounded by a polynomial in the size of the input x.\\n* For some polynomial-time predicate Q, Q(x,a) is true if and only if the answer is 'yes.'\\n\\nAlso called FewPaths.\\n\\nDefined in [CH89].\\n\\nContains FewP, and is contained in P^FewP [Kob89] and in SPP [FFK94].\\n\\nSee also the survey [Tor90].")
 ClassAssertion(:Class :Few)
 AnnotationAssertion(rdfs:label :Few "FewPaths")
 AnnotationAssertion(rdfs:label :Few "Few")
@@ -23,16 +23,15 @@ ClassAssertion(:Class :SPP)
 Declaration(NamedIndividual(:P_rel_FewP))
 ClassAssertion(:Class.Relative :P_rel_FewP)
 AnnotationAssertion(rdfs:label :P_rel_FewP "P[power]FewP")
-Declaration(NamedIndividual(:_FewP_oracle))
-ClassAssertion(:Oracle :_FewP_oracle)
-AnnotationAssertion(rdfs:comment :_FewP_oracle "An oracle for a complete problem for the class FewP.")
+
 # P[power]FewP is P with an oracle for FewP
 ObjectPropertyAssertion(:hasBase :P_rel_FewP :P)
-ObjectPropertyAssertion(:hasPower :P_rel_FewP :_FewP_oracle)
+ObjectPropertyAssertion(:hasPowerClass :P_rel_FewP :FewP)
 # Contains FewP
 ObjectPropertyAssertion(:isSubClassOf :FewP :Few)
 # is contained in P[power]FewP
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Kob89]") Annotation(:reference/doi "10.24894/sprengglossarium_k04353") :isSubClassOf :Few :P_rel_FewP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Kob89]") :isSubClassOf :Few :P_rel_FewP)
 # is contained in SPP
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isSubClassOf :Few :SPP)
+AnnotationAssertion(fowl:tptp_annotation :Few "fof(few_definition, axiom, (![L]: ('isMemberOf'(L, 'Few') <=> (?[M, P1, Q]: (is_np_machine(M) & is_polynomial(P1) & is_poly_time_predicate(Q) & (![X]: ($lesseq(number_of_accepting_paths(M, X), apply(P1, length(X))) & (accepts(L, X) <=> evaluates_to_true(Q, X, number_of_accepting_paths(M, X)))))))))).")
 )

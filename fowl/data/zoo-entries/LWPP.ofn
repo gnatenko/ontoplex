@@ -9,21 +9,21 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:LWPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LWPP "LWPP: Length-Dependent Wide PP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision problems solvable by an NP machine such that\\n\\nIf the answer is \"no,\" then the number of accepting computation paths exactly equals the number of rejecting paths.\\nIf the answer is \"yes,\" then the difference of these numbers equals a function f(|x|) computable in polynomial time (i.e. FP).  Here |x| is the length of the input x, and ``polynomial time'' means polynomial in |x|, the length of x, rather than the length of |x|.\\n\\nDefined in [FFK94], where it was also shown that LWPP is low for PP and C_=P.  (I.e. adding LWPP as an oracle does not increase the power of these classes.)\\n\\nContained in WPP and AWPP.\\n\\nContains SPP.\\n\\nAlso, contains the graph isomorphism problem [KST92].\\n\\nContains a whole litter of problems for solvable black-box groups: group intersection, group factorization, coset intersection, and double-coset membership [Vin04].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision problems solvable by an NP machine such that\\n\\n* If the answer is \"no,\" then the number of accepting computation paths exactly equals the number of rejecting paths.\\n* If the answer is \"yes,\" then the difference of these numbers equals a function f(|x|) computable in polynomial time (i.e. FP). Here |x| is the length of the input x, and ``polynomial time means polynomial in |x|, the length of x, rather than the length of |x|.\\n\\nDefined in [FFK94], where it was also shown that LWPP is low for PP and C_=P. (I.e. adding LWPP as an oracle does not increase the power of these classes.)\\n\\nContained in WPP and AWPP.\\n\\nContains SPP.\\n\\nAlso, contains the graph isomorphism problem [KST92].\\n\\nContains a whole litter of problems for solvable black-box groups: group intersection, group factorization, coset intersection, and double-coset membership [Vin04].")
     Declaration(NamedIndividual(:WPP))
     Declaration(NamedIndividual(:AWPP))
     Declaration(NamedIndividual(:SPP))
     Declaration(NamedIndividual(:PP))
-    Declaration(NamedIndividual(:C_EQ_P))
+    Declaration(NamedIndividual(<https://ontoplex.org/C_=P>))
     Declaration(NamedIndividual(:FP))
     Declaration(NamedIndividual(:P))
-    Declaration(NamedIndividual(:GI))
+    Declaration(NamedIndividual(:GraphIsomorphism))
     Declaration(NamedIndividual(:GroupIntersection))
     Declaration(NamedIndividual(:GroupFactorization))
     Declaration(NamedIndividual(:CosetIntersection))
     Declaration(NamedIndividual(:DoubleCosetMembership))
-    Declaration(NamedIndividual(<https://ontoplex.org/PP^LWPP>))
-    Declaration(NamedIndividual(<https://ontoplex.org/C_EQ_P^LWPP>))
+    Declaration(NamedIndividual(<https://ontoplex.org/PP~LWPP>))
+    Declaration(NamedIndividual(<https://ontoplex.org/C_EQ_P~LWPP>))
     ############################
     #   Individual: LWPP
     ############################
@@ -42,12 +42,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision
     ClassAssertion(:Class :AWPP)
     ClassAssertion(:Class :SPP)
     ClassAssertion(:Class :PP)
-    ClassAssertion(:Class :C_EQ_P)
-    AnnotationAssertion(rdfs:label :C_EQ_P "C_=P")
+    ClassAssertion(:Class <https://ontoplex.org/C_=P>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=P> "C_=P")
     ClassAssertion(:Class :FP)
     ClassAssertion(:Class :P)
-    ClassAssertion(:Problem :GI)
-    AnnotationAssertion(rdfs:label :GI "Graph Isomorphism Problem")
+    ClassAssertion(:Problem :GraphIsomorphism)
+    AnnotationAssertion(rdfs:label :GraphIsomorphism "Graph Isomorphism Problem")
     ClassAssertion(:Problem :GroupIntersection)
     AnnotationAssertion(rdfs:label :GroupIntersection "Group Intersection for solvable black-box groups")
     ClassAssertion(:Problem :GroupFactorization)
@@ -56,26 +56,26 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision
     AnnotationAssertion(rdfs:label :CosetIntersection "Coset Intersection for solvable black-box groups")
     ClassAssertion(:Problem :DoubleCosetMembership)
     AnnotationAssertion(rdfs:label :DoubleCosetMembership "Double-Coset Membership for solvable black-box groups")
-    ClassAssertion(:Class.Relative <https://ontoplex.org/PP^LWPP>)
-    ClassAssertion(:Class.Relative <https://ontoplex.org/C_EQ_P^LWPP>)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/PP~LWPP>)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/C_EQ_P~LWPP>)
     ############################
     #   LWPP Properties
     ############################
     # LWPP is low for PP.
-    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP^LWPP> :PP)
-    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/PP^LWPP> :LWPP)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/PP~LWPP> :PP)
+    ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/PP~LWPP> :LWPP)
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[FFK94]")
         Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8")
-        :isEqualTo <https://ontoplex.org/PP^LWPP> :PP
+        :isEqualTo <https://ontoplex.org/PP~LWPP> :PP
     )
     # LWPP is low for C_=P.
-    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_EQ_P^LWPP> :C_EQ_P)
-    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/C_EQ_P^LWPP> :LWPP)
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_EQ_P~LWPP> <https://ontoplex.org/C_=P>)
+    ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/C_EQ_P~LWPP> :LWPP)
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[FFK94]")
         Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8")
-        :isEqualTo <https://ontoplex.org/C_EQ_P^LWPP> :C_EQ_P
+        :isEqualTo <https://ontoplex.org/C_EQ_P~LWPP> <https://ontoplex.org/C_=P>
     )
     # Contained in WPP and AWPP.
     ObjectPropertyAssertion(:isSubClassOf :LWPP :WPP)
@@ -86,7 +86,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[KST92]")
         Annotation(:reference/doi "10.1007/bf01200427")
-        :isMemberOf :GI :LWPP
+        :isMemberOf :GraphIsomorphism :LWPP
     )
     # Contains problems for solvable black-box groups.
     ObjectPropertyAssertion(
@@ -115,4 +115,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LWPP "The class of decision
     ############################
     # FP is the function version of P.
     ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/PP~LWPP> "PP^LWPP")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/C_EQ_P~LWPP> "C_EQ_P^LWPP")
+# Definition of LWPP: the gap (accepting minus rejecting paths) is 0 for 'no' and f(|x|) for 'yes', with f computable in time polynomial in |x| (length given in unary) and nonzero.
+AnnotationAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") fowl:tptp_annotation :LWPP "fof(lwpp_definition, axiom, (![L]: ('isMemberOf'(L, 'LWPP') <=> (?[G, F]: ('isMemberOf'(G, 'GapP') & 'isMemberOf'(F, 'FP') & (![X]: (~ equal(apply(F, unary(length(X))), 0) & (is_no_instance(L, X) => equal(apply(G, X), 0)) & (is_yes_instance(L, X) => equal(apply(G, X), apply(F, unary(length(X)))))))))))).")
 )

@@ -11,7 +11,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:FPRAS))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :FPRAS "FPRAS: Fully Polynomial Randomized Approximation Scheme")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPRAS "The subclass of #P counting problems whose answer, y, is approximable in the following sense.  There exists a randomized algorithm that, with probability at least 1-δ, approximates y to within an ε multiplicative factor in time polynomial in n (the input size), 1/ε, and log(1/δ).\\n\\nThe permanent of a nonnegative matrix is in FPRAS [JSV01].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPRAS "The subclass of #P counting problems whose answer, y, is approximable in the following sense. There exists a randomized algorithm that, with probability at least 1-δ, approximates y to within an ε multiplicative factor in time polynomial in n (the input size), 1/ε, and log(1/δ).\\n\\nThe permanent of a nonnegative matrix is in FPRAS [JSV01].")
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
 Declaration(NamedIndividual(:PermanentOfNonnegativeMatrix))
 ############################

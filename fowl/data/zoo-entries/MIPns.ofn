@@ -49,4 +49,6 @@ ObjectPropertyAssertion(
 ############################
 AnnotationAssertion(rdfs:comment :MIPns_2provers "The class MIP[power]ns where the number of provers is two.")
 AnnotationAssertion(rdfs:comment :MIPns_polylog_provers "The class MIP[power]ns where the number of provers is polylogarithmic.")
+ObjectPropertyAssertion(:isSubClassOf :MIPns_2provers :MIPns)
+ObjectPropertyAssertion(:isSubClassOf :MIPns_polylog_provers :MIPns)
 )

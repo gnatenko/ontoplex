@@ -7,6 +7,8 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Coh_intersect_NP))
+ClassAssertion(:Class :Coh_intersect_NP)
 Declaration(NamedIndividual(:BPEE))
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(:Coh))
@@ -38,18 +40,31 @@ ObjectPropertyAssertion(:isSubClassOf :compIP :IP)
 # IP = PSPACE
 ObjectPropertyAssertion(:isEqualTo :IP :PSPACE)
 # Assuming NEE is not contained in BPEE, NP (and indeed NP ∩ Coh) is not contained in compIP [BG94].
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "This assertion holds under the assumption that NEE is not contained in BPEE.")
-    Annotation(:reference/zoo "[BG94]")
-    Annotation(:reference/dblp "journals/siamcomp/BellareG94")
-    Annotation(:reference/doi "10.1137/S0097539792228289")
-    
-    :isNotSubClassOf :NP :compIP
-)
+Declaration(NamedIndividual(:_claim_compIP_1))
+ClassAssertion(:Claim :_claim_compIP_1)
+AnnotationAssertion(:claimStatus :_claim_compIP_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_compIP_1 "This assertion holds under the assumption that NEE is not contained in BPEE.")
+AnnotationAssertion(:claimRelation :_claim_compIP_1 :isNotSubClassOf)
+ObjectPropertyAssertion(:claimSubject :_claim_compIP_1 :NP)
+ObjectPropertyAssertion(:claimObject :_claim_compIP_1 :compIP)
+AnnotationAssertion(:reference/zoo :_claim_compIP_1 "[BG94]")
+AnnotationAssertion(:reference/dblp :_claim_compIP_1 "journals/siamcomp/BellareG94")
+AnnotationAssertion(:reference/doi :_claim_compIP_1 "10.1137/S0097539792228289")
 ############################
 #   Annotations
 ############################
 AnnotationAssertion(rdfs:label :compIP "Competitive IP Proof System")
 AnnotationAssertion(rdfs:comment :compIP "Same as compNP but for interactive (IP) proofs instead of NP proofs.")
 AnnotationAssertion(rdfs:comment :compIP "More formally, compIP is the class of decision problems L in IP = PSPACE such that, if the answer is 'yes,' then that can be proven by an interactive protocol between a BPP verifier and a prover, a BPP machine with access only to an oracle for L.")
+Declaration(NamedIndividual(:_claim_compIP_2))
+ClassAssertion(:Claim :_claim_compIP_2)
+AnnotationAssertion(:claimStatus :_claim_compIP_2 "conditional")
+AnnotationAssertion(:claimCondition :_claim_compIP_2 "NEE is not contained in BPEE")
+AnnotationAssertion(:claimRelation :_claim_compIP_2 :isSubClassOf)
+AnnotationAssertion(:claimNegated :_claim_compIP_2 "true")
+ObjectPropertyAssertion(:claimSubject :_claim_compIP_2 :Coh_intersect_NP)
+ObjectPropertyAssertion(:claimObject :_claim_compIP_2 :compIP)
+AnnotationAssertion(:reference/zoo :_claim_compIP_2 "[BG94]")
+AnnotationAssertion(:reference/dblp :_claim_compIP_2 "journals/siamcomp/BellareG94")
+AnnotationAssertion(:reference/doi :_claim_compIP_2 "10.1137/S0097539792228289")
 )

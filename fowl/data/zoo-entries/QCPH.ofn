@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:PP))
+ClassAssertion(:Class :PP)
 ############################
 #   Property Declarations
 ############################
@@ -13,9 +15,9 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:QCPH))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QCPH "QCPH: Quantum Classical PH")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCPH "A bounded-error quantum generalization of PH in which all proofs are classical, and the verifier is a quantum circuit.\\n\\nDefined in [GSSSY18].\\n\\nContained in P^PPPP [GSSSY18].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCPH "A bounded-error quantum generalization of PH in which all proofs are classical, and the verifier is a quantum circuit.\\n\\nDefined in [GSSSY18].\\n\\nContained in P^{PP^PP} [GSSSY18].")
 Declaration(NamedIndividual(:PH))
-Declaration(NamedIndividual(<https://ontoplex.org/P^PPPP>))
+Declaration(NamedIndividual(<https://ontoplex.org/P~PPPP>))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:PPPP))
 ############################
@@ -29,25 +31,29 @@ AnnotationAssertion(:reference/doi :QCPH "10.1007/s00037-022-00231-8")
 ClassAssertion(:Class :PH)
 ClassAssertion(:Class :P)
 ClassAssertion(:Class :PPPP)
-ClassAssertion(:Class.Relative <https://ontoplex.org/P^PPPP>)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~PPPP>)
 ############################
 #   Object Property Assertions
 ############################
 # Definition of the relativized class P[power]PPPP
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P^PPPP> :P)
-# The ontology's range for :hasPower is :Problem, but P[power]C notation uses a class C as the oracle power.
-# We represent this by using the class individual directly as the object of the :hasPower property.
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P^PPPP> :PPPP)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~PPPP> :P)
+# The oracle is the class PPPP = PP[power]PP, so :hasPowerClass is used.
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~PPPP> :PPPP)
 # The fact that QCPH is a quantum generalization of PH is stated in [GSSSY18].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GSSSY18]")
     Annotation(:reference/doi "10.1007/s00037-022-00231-8")
-    :extendsByQuantumVerification :QCPH :PH
+    :extendsByQuantumness :QCPH :PH
 )
 # The containment of QCPH in P[power]PPPP is from [GSSSY18].
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GSSSY18]")
     Annotation(:reference/doi "10.1007/s00037-022-00231-8")
-    :isSubClassOf :QCPH <https://ontoplex.org/P^PPPP>
+    :isSubClassOf :QCPH <https://ontoplex.org/P~PPPP>
 )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~PPPP> "P^PPPP")
+ClassAssertion(:Class.Relative :PPPP)
+ObjectPropertyAssertion(:hasBase :PPPP :PP)
+ObjectPropertyAssertion(:hasPowerClass :PPPP :PP)
 )

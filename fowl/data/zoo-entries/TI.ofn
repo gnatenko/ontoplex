@@ -7,22 +7,24 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:GI_class))
+ClassAssertion(:Class :GI_class)
 ############################
 #   Named Individuals
 ############################
 Declaration(NamedIndividual(:TI))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :TI "TI: Tensor Isomorphism")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :TI "The class of problems that are polynomial-time Turing reducible to Tensor Isomorphism. Defined in [GQ19]. Can depend on the field, and the relationship for TI over different fields is an open question, but many reductions hold for TI over any field (over finite fields or the rationals this can be done in the usual model of Turing machines; over arbitrary fields one can use the BSS model to formalize this).\\n\\nOver any field F, contains GI. As with Graph Isomorphism, the Tensor Isomorphism problem itself (say, over finite fields) is contained in NP as well as coAM (and indeed SZK; the same results hold over arbitrary fields in the BSS model).  So in particular, if Tensor Isomorphism is NP-complete, then PH collapses.\\n\\nMany natural problems are TI-complete, such as isomorphism of d-tensors for any fixed d ≥ 3, isomorphism of algebras, conjugacy of spaces of matrices, (pseudo-)isometry of alternating matrix spaces, isomorphism of matrix p-groups of class 2 and exponent p, and equivalence of cubic forms [GQ19].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :TI "The class of problems that are polynomial-time Turing reducible to Tensor Isomorphism. Defined in [GQ19]. Can depend on the field, and the relationship for TI over different fields is an open question, but many reductions hold for TI over any field (over finite fields or the rationals this can be done in the usual model of Turing machines; over arbitrary fields one can use the BSS model to formalize this).\\n\\nOver any field F, contains GI. As with Graph Isomorphism, the Tensor Isomorphism problem itself (say, over finite fields) is contained in NP as well as coAM (and indeed SZK; the same results hold over arbitrary fields in the BSS model). So in particular, if Tensor Isomorphism is NP-complete, then PH collapses.\\n\\nMany natural problems are TI-complete, such as isomorphism of d-tensors for any fixed d ≥ 3, isomorphism of algebras, conjugacy of spaces of matrices, (pseudo-)isometry of alternating matrix spaces, isomorphism of matrix p-groups of class 2 and exponent p, and equivalence of cubic forms [GQ19]. This was extended to include p-groups of class c<p and exponent p [GQ21]. Analogous classes were also defined under other group actions such as unitary, orthogonal, and symplectic groups [CGQ+24].")
 Declaration(NamedIndividual(:TensorIsomorphism))
 Declaration(NamedIndividual(:P))
-Declaration(NamedIndividual(:GI))
+Declaration(NamedIndividual(:GraphIsomorphism))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:coAM))
 Declaration(NamedIndividual(:SZK))
 Declaration(NamedIndividual(:PH))
-Declaration(NamedIndividual(:Sigma-p-2))
+Declaration(NamedIndividual(<https://ontoplex.org/Sigma_2~p>))
 Declaration(NamedIndividual(:_ph))
-Declaration(NamedIndividual(:_2_p))
+Declaration(NamedIndividual(:_ph_level_2))
 Declaration(NamedIndividual(:DTensorIsomorphism))
 Declaration(NamedIndividual(:AlgebraIsomorphism))
 Declaration(NamedIndividual(:MatrixSpaceConjugacy))
@@ -41,12 +43,12 @@ ClassAssertion(:Class :NP)
 ClassAssertion(:Class :coAM)
 ClassAssertion(:Class :SZK)
 ClassAssertion(:Class :PH)
-ClassAssertion(:Class :Sigma-p-2)
+ClassAssertion(:Class <https://ontoplex.org/Sigma_2~p>)
 # The Tensor Isomorphism problem
 ClassAssertion(:Problem :TensorIsomorphism)
 AnnotationAssertion(rdfs:comment :TensorIsomorphism "Tensor Isomorphism problem. The precise definition can depend on the underlying field, but many properties hold for any field. Formalization might require the BSS model for arbitrary fields.")
 # The Graph Isomorphism problem
-ClassAssertion(:Problem :GI)
+ClassAssertion(:Problem :GraphIsomorphism)
 # Problems that are TI-complete
 ClassAssertion(:Problem :DTensorIsomorphism)
 AnnotationAssertion(rdfs:comment :DTensorIsomorphism "Isomorphism of d-tensors for any fixed d >= 3.")
@@ -63,8 +65,8 @@ AnnotationAssertion(rdfs:comment :CubicFormEquivalence "Equivalence of cubic for
 # Hierarchy-related abstract entities
 ClassAssertion(:Hierarchy :_ph)
 AnnotationAssertion(rdfs:comment :_ph "The polynomial hierarchy.")
-ClassAssertion(:LevelOfHierarchy :_2_p)
-AnnotationAssertion(rdfs:comment :_2_p "The second level of a hierarchy (like the polynomial hierarchy).")
+ClassAssertion(:LevelOfHierarchy :_ph_level_2)
+AnnotationAssertion(rdfs:comment :_ph_level_2 "The second level of a hierarchy (like the polynomial hierarchy).")
 ############################
 #   Object Property Assertions
 ############################
@@ -72,19 +74,19 @@ AnnotationAssertion(rdfs:comment :_2_p "The second level of a hierarchy (like th
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :hasBase :TI :P)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :hasPower :TI :TensorIsomorphism)
 # Over any field F, TI contains GI.
-ObjectPropertyAssertion(:isMemberOf :GI :TI)
-ObjectPropertyAssertion(:isMemberOf :GI :NP)
-ObjectPropertyAssertion(:isMemberOf :GI :coAM)
-ObjectPropertyAssertion(:isMemberOf :GI :SZK)
+ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :TI)
+ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :NP)
+ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :coAM)
+ObjectPropertyAssertion(:isMemberOf :GraphIsomorphism :SZK)
 # The Tensor Isomorphism problem itself is contained in NP, coAM, and SZK.
 ObjectPropertyAssertion(:isMemberOf :TensorIsomorphism :NP)
 ObjectPropertyAssertion(:isMemberOf :TensorIsomorphism :coAM)
 ObjectPropertyAssertion(:isMemberOf :TensorIsomorphism :SZK)
 # Definition of the polynomial hierarchy and its second level
 ObjectPropertyAssertion(:isUnionOf :PH :_ph)
-ObjectPropertyAssertion(:isFromHierarchy :Sigma-p-2 :_ph)
-ObjectPropertyAssertion(:isLevelOf :_2_p :_ph)
-ObjectPropertyAssertion(:isOnLevel :Sigma-p-2 :_2_p)
+ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/Sigma_2~p> :_ph)
+ObjectPropertyAssertion(:isLevelOf :_ph_level_2 :_ph)
+ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_2~p> :_ph_level_2)
 # If Tensor Isomorphism is NP-complete, then PH collapses.
 # Since :isMemberOf(:TensorIsomorphism, :NP) is asserted, this simplifies to:
 # if :TensorIsomorphism is NP-hard, then PH collapses to its second level.
@@ -109,4 +111,13 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:referenc
 # Equivalence of cubic forms is TI-complete.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isMemberOf :CubicFormEquivalence :TI)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ19]") Annotation(:reference/arxiv "1907.00309") Annotation(:reference/doi "10.1137/21M1441110") :isHardFor_wrtPolyTimeReductions :CubicFormEquivalence :TI)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2~p> "Sigma_2^p")
+AnnotationAssertion(fowl:tptp_annotation :TensorIsomorphism "fof(ti_np_hard_implies_ph_collapse, axiom, ('isHardFor_wrtPolyTimeReductions'('TensorIsomorphism', 'NP') => 'isEqualTo'('PH', 'Sigma_2~p'))).")
+# The class GI (problems polynomial-time Turing reducible to Graph Isomorphism) is contained in TI, over any field.
+ObjectPropertyAssertion(:isSubClassOf :GI_class :TI)
+Declaration(NamedIndividual(:PGroupIsomorphismSmallClass))
+ClassAssertion(:Problem :PGroupIsomorphismSmallClass)
+AnnotationAssertion(rdfs:comment :PGroupIsomorphismSmallClass "Isomorphism of p-groups of class c < p and exponent p.")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ21]") Annotation(:reference/doi "10.1145/3625308") :isMemberOf :PGroupIsomorphismSmallClass :TI)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GQ21]") Annotation(:reference/doi "10.1145/3625308") :isHardFor_wrtPolyTimeReductions :PGroupIsomorphismSmallClass :TI)
 )

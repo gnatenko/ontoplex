@@ -8,23 +8,23 @@ Ontology(
 Declaration(NamedIndividual(:S_2-EXP.P-pow-NP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :S_2-EXP.P-pow-NP "S_2-EXP•P^NP: Don't Ask")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :S_2-EXP.P-pow-NP "One of the caged classes of the Complexity Zoo.\\n\\nHas been implicated in a collapse scandal involving AM[polylog], coNP, and EH.")
-Declaration(NamedIndividual(<https://ontoplex.org/AM[polylog]>))
+Declaration(NamedIndividual(<https://ontoplex.org/AM(polylog)>))
 Declaration(NamedIndividual(:coNP))
 Declaration(NamedIndividual(:EH))
 Declaration(NamedIndividual(:_eh))
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(<https://ontoplex.org/NP/poly>))
-Declaration(NamedIndividual(:S_2-p))
+Declaration(NamedIndividual(:S_2P))
 Declaration(NamedIndividual(:P))
-Declaration(NamedIndividual(:P-pow-NP))
+Declaration(NamedIndividual(<https://ontoplex.org/P~NP>))
 Declaration(NamedIndividual(:SAT))
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :S_2-EXP.P-pow-NP)
 AnnotationAssertion(rdfs:comment :S_2-EXP.P-pow-NP "One of the caged classes of the Complexity Zoo. The name is S_2-EXP•P[power]NP.")
-ClassAssertion(:Class <https://ontoplex.org/AM[polylog]>)
-AnnotationAssertion(rdfs:comment <https://ontoplex.org/AM[polylog]> "The class AM with a polylogarithmic number of rounds of interaction.")
+ClassAssertion(:Class <https://ontoplex.org/AM(polylog)>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/AM(polylog)> "The class AM with a polylogarithmic number of rounds of interaction.")
 ClassAssertion(:Class :coNP)
 ClassAssertion(:Class :EH)
 AnnotationAssertion(rdfs:comment :EH "The Exponential-Time Hierarchy.")
@@ -32,19 +32,19 @@ ClassAssertion(:Hierarchy :_eh)
 AnnotationAssertion(rdfs:comment :_eh "An abstract object representing the Exponential-Time Hierarchy.")
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class <https://ontoplex.org/NP/poly>)
-ClassAssertion(:Class :S_2-p)
-AnnotationAssertion(rdfs:comment :S_2-p "The second level of the symmetric alternation hierarchy, S_2[power]p.")
+ClassAssertion(:Class :S_2P)
+AnnotationAssertion(rdfs:comment :S_2P "The second level of the symmetric alternation hierarchy, S_2[power]p.")
 ClassAssertion(:Class :P)
-ClassAssertion(:Class.Relative :P-pow-NP)
-AnnotationAssertion(rdfs:comment :P-pow-NP "The class P with oracle access to an NP-complete problem.")
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP>)
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~NP> "The class P with oracle access to an NP-complete problem.")
 ClassAssertion(:Oracle :SAT)
 AnnotationAssertion(rdfs:comment :SAT "The Boolean satisfiability problem, a canonical NP-complete problem often used as an oracle for NP.")
 ############################
 #   Object Property Assertions
 ############################
 # Definition of P[power]NP
-ObjectPropertyAssertion(:hasBase :P-pow-NP :P)
-ObjectPropertyAssertion(:hasPower :P-pow-NP :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P~NP> :SAT)
 # SAT is NP-complete
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :SAT :NP)
 ObjectPropertyAssertion(:isMemberOf :SAT :NP)
@@ -58,7 +58,8 @@ ObjectPropertyAssertion(:isUnionOf :EH :_eh)
 #   The "Collapse Scandal"
 ############################
 # The text "Has been implicated in a collapse scandal involving AM[polylog], coNP, and EH"
-# is formalized as a chain of two hypothetical implications.
-# First part of the implication chain: If S_2-EXP•P[power]NP is in AM[polylog], then coNP is in NP/poly.
-# Second part of the implication chain: If coNP is in NP/poly, then EH "collapses" into S_2-p.
+# is formalized as the implication shown in [SS04].
+# If AM[polylog] contains coNP, then EH collapses to S_2-EXP•P[power]NP.
+
+AnnotationAssertion(Annotation(:reference/zoo "[SS04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-007/") Annotation(:reference/doi "10.1109/ccc.2004.1313805") Annotation(rdfs:comment "If coNP is contained in AM[polylog], then EH collapses to S_2-EXP.P-pow-NP. Since EH is the hierarchy with linear exponent, the collapse is stated as the inclusion of EH in S_2-EXP.P-pow-NP.") fowl:tptp_annotation :S_2-EXP.P-pow-NP "fof(conp_in_am_polylog_implies_eh_collapse, axiom, ('isSubClassOf'('coNP', 'AM(polylog)') => 'isSubClassOf'('EH', 'S_2-EXP.P-pow-NP'))).")
 )

@@ -8,6 +8,8 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(zoo:=<https://ontoplex.org/zoo/>)
 Ontology(
+Declaration(NamedIndividual(:XP))
+ClassAssertion(:Class :XP)
 ############################
 #   Annotation Properties
 ############################
@@ -17,7 +19,7 @@ Ontology(
 # Class: XNL
 Declaration(NamedIndividual(:XNL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :XNL "XNL: Fixed-Parameter Nondeterministic Logspace for Each Parameter")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNL "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)), by a nondeterministic Turing machine, for some function f.  The algorithm used may depend on k.\\n\\nAnalogous to XP, as NL is to P. Nondeterministic version of XL.\\n\\nA natural XNL complete problem is p-MNFA-ACCEPTANCE: Given a finite two-way nondeterministic automation A with k heads, and given a string x, does A accept x?")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :XNL "The class of decision problems of the form (x,k) (k a parameter) that are solvable in space O(f(k) log(n)), by a nondeterministic Turing machine, for some function f. The algorithm used may depend on k.\\n\\nAnalogous to XP, as NL is to P. Nondeterministic version of XL.\\n\\nA natural XNL complete problem is p-MNFA-ACCEPTANCE: Given a finite two-way nondeterministic automation A with k heads, and given a string x, does A accept x?")
 ClassAssertion(:Class :XNL)
 AnnotationAssertion(rdfs:label :XNL "XNL")
 AnnotationAssertion(rdfs:comment :XNL "Analogous to XP, as NL is to P.")
@@ -61,4 +63,7 @@ ObjectPropertyAssertion(
   Annotation(rdfs:comment "A problem that is complete for a class is also a member of that class.")
   :isMemberOf :p-MNFA-ACCEPTANCE :XNL
 )
+ObjectPropertyAssertion(:isAnalogOf :XNL :XP)
+# The algorithm may depend on k: a parameterized problem is in XNL iff each of its slices is in NL
+AnnotationAssertion(fowl:tptp_annotation :XNL "fof(xnl_definition, axiom, (![X]: ('isMemberOf'(X, 'XNL') <=> (is_parameterized_problem(X) & (![K]: 'isMemberOf'(slice(X, K), 'NL')))))).")
 )

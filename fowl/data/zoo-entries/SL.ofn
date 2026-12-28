@@ -5,10 +5,10 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
 Declaration(NamedIndividual(:SL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SL "SL: Symmetric Logarithmic-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SL "The class of problems solvable by a nondeterministic Turing machine in logarithmic space, such that\\n\\nIf the answer is 'yes,' one or more computation paths accept.\\nIf the answer is 'no,' all paths reject.\\nIf the machine can make a nondeterministic transition from configuration A to configuration B, then it can also transition from B to A.  (This is what 'symmetric' means.)\\n\\nDefined in [LP82].\\n\\nThe undirected s-t connectivity problem (USTCON: is there a path from vertex s to vertex t in a given undirected graph?) is complete for SL, under L-reductions.\\n\\nSL contains L, and is contained in NL.\\n\\nIt follows from [AKL+79] that SL is contained in L/poly.\\n\\n[KW93] showed that SL is contained in ⊕L, as well as Mod_kL for every prime k.\\n\\nSL is also contained in DSPACE(log^3/2n) [NSW92], and indeed in DSPACE(log^4/3n) [ATW+00].\\n\\n[NT95] showed that SL equals coSL, and furthermore that SL^SL = SL (that is, the symmetric logspace hierarchy collapses).\\n\\nReingold ultimately showed that SL = L [Rei04], even relative to an oracle. This subsumes many of the earlier results.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SL "The class of problems solvable by a nondeterministic Turing machine in logarithmic space, such that\\n\\n* If the answer is 'yes,' one or more computation paths accept.\\n* If the answer is 'no,' all paths reject.\\n\\n* If the machine can make a nondeterministic transition from configuration A to configuration B, then it can also transition from B to A. (This is what 'symmetric' means.)\\n\\nDefined in [LP82].\\n\\nThe undirected s-t connectivity problem (USTCON: is there a path from vertex s to vertex t in a given undirected graph?) is complete for SL, under L-reductions.\\n\\nSL contains L, and is contained in NL.\\n\\nIt follows from [AKL+79] that SL is contained in L/poly.\\n\\n[KW93] showed that SL is contained in ⊕L, as well as Mod_kL for every prime k.\\n\\nSL is also contained in DSPACE(log^3/2n) [NSW92], and indeed in DSPACE(log^4/3n) [ATW+00].\\n\\n[NT95] showed that SL equals coSL, and furthermore that SL^SL = SL (that is, the symmetric logspace hierarchy collapses).\\n\\nReingold ultimately showed that SL = L [Rei04], even relative to an oracle. This subsumes many of the earlier results.")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:NL))
-Declaration(NamedIndividual(<https://ontoplex.org/L/poly>))
+Declaration(NamedIndividual(:L_poly))
 Declaration(NamedIndividual(:ParityL))
 Declaration(NamedIndividual(:Mod_pL))
 Declaration(NamedIndividual(:DSPACE_log_3_2_n))
@@ -28,7 +28,7 @@ AnnotationAssertion(:reference/doi :SL "10.1016/0304-3975(82)90058-5")
 AnnotationAssertion(rdfs:comment :SL "Symmetric Logarithmic-Space")
 ClassAssertion(:Class :L)
 ClassAssertion(:Class :NL)
-ClassAssertion(:Class <https://ontoplex.org/L/poly>)
+ClassAssertion(:Class :L_poly)
 ClassAssertion(:Class :ParityL)
 AnnotationAssertion(rdfs:comment :ParityL "Represents the class ⊕L (ParityL)")
 ClassAssertion(:Class :Mod_pL)
@@ -39,10 +39,10 @@ ClassAssertion(:Class :DSPACE_log_4_3_n)
 AnnotationAssertion(rdfs:comment :DSPACE_log_4_3_n "Represents DSPACE(log[power]{4/3}n)")
 ClassAssertion(:Class :coSL)
 ClassAssertion(:Class.Relative :SL_rel_SL)
-AnnotationAssertion(rdfs:comment :SL_rel_SL "Represents the class SL with an oracle for a problem in SL, i.e., SL[power]SL")
+AnnotationAssertion(rdfs:comment :SL_rel_SL "Represents the class SL with the class SL as oracle, i.e., SL[power]SL")
 ClassAssertion(:Problem :USTCON)
 AnnotationAssertion(rdfs:comment :USTCON "The undirected s-t connectivity problem")
-AnnotationAssertion(:comment :USTCON "USTCON is used here as a representative oracle for the class SL in the definition of :SL_rel_SL, since it is SL-complete.")
+
 ClassAssertion(:Bound :Log)
 AnnotationAssertion(rdfs:comment :Log "Logarithmic space")
 ClassAssertion(:Bound :Log_3_2)
@@ -53,16 +53,16 @@ AnnotationAssertion(rdfs:comment :Log_4_3 "The function f(n) = log[power]{4/3}n"
 #   Facts about SL
 ############################
 # Definition of SL
-# The ontology lacks a property for symmetric nondeterminism, so we use :nSpace and add a comment.
-ObjectPropertyAssertion(Annotation(rdfs:comment "SL is defined via symmetric nondeterministic Turing machines operating in logarithmic space. The 'symmetric' condition is a crucial part of the definition not captured by the :nSpace property alone.") :nSpace :SL :Log)
+# The ontology lacks a property for symmetric nondeterminism; SL is stated to be a restricted version of NL (symmetric transitions).
+
 # USTCON completeness for SL
 ObjectPropertyAssertion(:isMemberOf :USTCON :SL)
 ObjectPropertyAssertion(:isHardFor_wrtLogSpaceReductions :USTCON :SL)
 # Class Inclusions for SL
 ObjectPropertyAssertion(:isSubClassOf :L :SL)
 ObjectPropertyAssertion(:isSubClassOf :SL :NL)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[AKL+79]") Annotation(:reference/doi "10.1109/sfcs.1979.34") :isSubClassOf :SL <https://ontoplex.org/L/poly>)
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/L/poly> :L)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AKL+79]") Annotation(:reference/doi "10.1109/sfcs.1979.34") :isSubClassOf :SL :L_poly)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :L_poly :L)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KW93]") Annotation(:reference/doi "10.1109/sct.1993.336536") :isSubClassOf :SL :ParityL)
 ObjectPropertyAssertion(:isParityVersionOf :ParityL :L)
 # The statement "SL is contained in Mod_kL for every prime k" is universally quantified.
@@ -73,7 +73,7 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "This statement with the TPTP annotation formalises that SL is a subclass of Mod_kL for any prime k. The individual :Mod_pL is a representative for this family of classes.")
     :isSubClassOf :SL :Mod_pL
 )
-ObjectPropertyAssertion(:isModkVersionOf :Mod_pL :L)
+ObjectPropertyAssertion(:isMod_kVersionOf :Mod_pL :L)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[NSW92]") Annotation(:reference/doi "10.1109/SFCS.1992.267822") :isSubClassOf :SL :DSPACE_log_3_2_n)
 ObjectPropertyAssertion(:dSpace :DSPACE_log_3_2_n :Log_3_2)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[ATW+00]") Annotation(:reference/doi "10.1145/333979.333984") :isSubClassOf :SL :DSPACE_log_4_3_n)
@@ -84,7 +84,7 @@ ObjectPropertyAssertion(:isClassOfComplementsFor :coSL :SL)
 # SL[power]SL = SL (the symmetric logspace hierarchy collapses)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[NT95]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-003/") Annotation(:reference/doi "10.4086/cjtcs.1995.001") :isEqualTo :SL_rel_SL :SL)
 ObjectPropertyAssertion(:hasBase :SL_rel_SL :SL)
-ObjectPropertyAssertion(:hasPower :SL_rel_SL :USTCON)
+ObjectPropertyAssertion(:hasPowerClass :SL_rel_SL :SL)
 # The main result: SL = L
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Rei04]")
@@ -93,4 +93,14 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "This is the main result by Reingold, which subsumes many of the earlier containment results. The equality holds even relative to any oracle, as expressed in the TPTP annotation.")
     :isEqualTo :SL :L
 )
+
+AnnotationAssertion(Annotation(:reference/zoo "[KW93]") Annotation(:reference/doi "10.1109/sct.1993.336536") Annotation(rdfs:comment "This statement with the TPTP annotation formalises that SL is a subclass of Mod_kL for any prime k. The individual :Mod_pL is a representative for this family of classes.") fowl:tptp_annotation :SL "fof(sl_in_mod_k_l, axiom, (![K]: (prime(K) => 'isSubClassOf'('SL', mod_k_l(K))))).")
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Rei04]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-094/")
+    Annotation(:reference/doi "10.1145/1060590.1060647")
+    Annotation(rdfs:comment "This is the main result by Reingold, which subsumes many of the earlier containment results. The equality holds even relative to any oracle, as expressed in the TPTP annotation.")
+    fowl:tptp_annotation :SL "fof(fact, axiom, (![O]: ('Oracle'(O) => 'isEqualTo'(relativize('L', O), relativize('SL', O)))))."
+)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[LP82]") :isRestrictedVersionOf :SL :NL)
 )

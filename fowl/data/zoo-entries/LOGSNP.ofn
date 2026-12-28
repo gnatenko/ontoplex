@@ -6,7 +6,7 @@ Ontology(
 Declaration(NamedIndividual(:LOGNP))
 Declaration(NamedIndividual(:LOGSNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LOGSNP "LOGSNP: Logarithmically-Restricted SNP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGSNP "The class of decision problems expressible in logical form as\\n The set of I for which there exists a subset S={s_1,...,s_log n} of {1,...,n} of size log n, such that for all x there exists j in S such that the predicate φ(I,s_j,x,j) holds.  Here x is a logarithmic-length string, or equivalently a polynomially bounded number, and φ is computable in P. \\nLOGSNP_0 is the subclass in which φ is a first-order predicate without quantifiers and x is a bounded lists of indices of input bits.  LOGSNP is also the closure of LOGSNP_0 under polynomial-time many-one reductions.  See LOGNP and SNP for the motivation.\\n\\nDefined in [PY96].\\n\\nContained in LOGNP, and therefore QPLIN.\\n\\nIf P = LOGSNP, then for every constructible f(n) > n, NTIME(f(n)) is contained in DTIME(g(n)^sqrt(g(n))), where g(n) = O(f(n) logf(n)) [FK97].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :LOGSNP "The class of decision problems expressible in logical form as\\n\\nThe set of I for which there exists a subset S={s_1,...,s_{log n}} of {1,...,n} of size log n, such that for all x there exists j in S such that the predicate φ(I,s_j,x,j) holds. Here x is a logarithmic-length string, or equivalently a polynomially bounded number, and φ is computable in P.\\n\\nLOGSNP_0 is the subclass in which φ is a first-order predicate without quantifiers and x is a bounded lists of indices of input bits. LOGSNP is also the closure of LOGSNP_0 under polynomial-time many-one reductions. See LOGNP and SNP for the motivation.\\n\\nDefined in [PY96].\\n\\nContained in LOGNP, and therefore QPLIN.\\n\\nIf P = LOGSNP, then for every constructible f(n) > n, NTIME(f(n)) is contained in DTIME(g(n)^{sqrt(g(n))}), where g(n) = O(f(n) logf(n)) [FK97].")
 Declaration(NamedIndividual(:LOGSNP_0))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:QPLIN))
@@ -29,7 +29,7 @@ ClassAssertion(:Class :SNP)
 ObjectPropertyAssertion(:isSubClassOf :LOGSNP :LOGNP)
 ObjectPropertyAssertion(:isSubClassOf :LOGSNP :QPLIN)
 ObjectPropertyAssertion(:isSubClassOf :LOGSNP_0 :LOGSNP)
-ObjectPropertyAssertion(:isClosureOf_wrtPolyTimeReductions :LOGSNP :LOGSNP_0)
+ObjectPropertyAssertion(:isClosureOf_wrtPolyTimeManyOneReductions :LOGSNP :LOGSNP_0)
 ############################
 #   Axioms and Annotations
 ############################
@@ -38,4 +38,5 @@ AnnotationAssertion(:reference/doi :LOGSNP "10.1006/jcss.1996.0058")
 AnnotationAssertion(rdfs:comment :LOGSNP "The class of decision problems expressible in logical form as the set of I for which there exists a subset S={s_1,...,s_log n} of {1,...,n} of size log n, such that for all x there exists j in S such that the predicate [phi](I,s_j,x,j) holds. Here x is a logarithmic-length string, or equivalently a polynomially bounded number, and [phi] is computable in P. Motivation for this class can be found by examining LOGNP and SNP.")
 AnnotationAssertion(rdfs:seeAlso :LOGSNP :SNP)
 AnnotationAssertion(rdfs:comment :LOGSNP_0 "The subclass of LOGSNP in which the predicate [phi] from the definition of LOGSNP is a first-order predicate without quantifiers and x is a bounded lists of indices of input bits.")
+AnnotationAssertion(Annotation(:reference/zoo "[FK97]") Annotation(:reference/doi "10.4086/cjtcs.1997.001") fowl:tptp_annotation :LOGSNP "fof(p_eq_logsnp_implies_ntime_in_dtime_fk97, axiom, ('isEqualTo'('P', 'LOGSNP') => (![F]: ((is_time_constructible(F) & greater_than_identity(F)) => (?[G]: (big_o(G, times(F, log(F))) & (![C1, C2]: (('nTime'(C1, F) & 'dTime'(C2, power(G, sqrt(G)))) => 'isSubClassOf'(C1, C2))))))))).")
 )

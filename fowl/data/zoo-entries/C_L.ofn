@@ -17,8 +17,8 @@ Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(<https://ontoplex.org/C_=P>))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(<https://ontoplex.org/_C_=L_complete_problem>))
-Declaration(NamedIndividual(<https://ontoplex.org/C_=L^C_=L>))
-Declaration(NamedIndividual(<https://ontoplex.org/L^C_=L>))
+Declaration(NamedIndividual(<https://ontoplex.org/C_=L~C_=L>))
+Declaration(NamedIndividual(<https://ontoplex.org/L~C_=L>))
 ############################
 #   Class Assertions
 ############################
@@ -33,10 +33,10 @@ ClassAssertion(:Class :P)
 AnnotationAssertion(rdfs:label :P "P")
 ClassAssertion(:Oracle <https://ontoplex.org/_C_=L_complete_problem>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/_C_=L_complete_problem> "An abstract problem that is complete for the class C_[equals]L and is used as an oracle.")
-ClassAssertion(:Class.Relative <https://ontoplex.org/C_=L^C_=L>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=L^C_=L> "C_[equals]L[power]C=L")
-ClassAssertion(:Class.Relative <https://ontoplex.org/L^C_=L>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/L^C_=L> "L[power]C=L")
+ClassAssertion(:Class.Relative <https://ontoplex.org/C_=L~C_=L>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=L~C_=L> "C_[equals]L[power]C=L")
+ClassAssertion(:Class.Relative <https://ontoplex.org/L~C_=L>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/L~C_=L> "L[power]C=L")
 ############################
 #   Object Property Assertions
 ############################
@@ -44,15 +44,18 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/L^C_=L> "L[power]C=L")
 # This is formalised by introducing :isExactCountingVersionOf and asserting it for both pairs.
 ObjectPropertyAssertion(Annotation(rdfs:comment "C_[equals]L has the same relation to L as C_[equals]P does to P.") :isExactCountingVersionOf <https://ontoplex.org/C_=L> :L)
 ObjectPropertyAssertion(:isExactCountingVersionOf <https://ontoplex.org/C_=P> :P)
-# An oracle for a class is one of its complete problems. Hardness is a necessary condition.
+# An oracle for a class is one of its complete problems: it is hard for the class and a member of it.
 # Modeling scaffold (not a text-stated fact): the text uses the class C_[equals]L itself as the oracle in the superscript; here the oracle is represented by the individual :_C_=L_complete_problem standing for a C_[equals]L-complete problem.
 ObjectPropertyAssertion(:isHardFor <https://ontoplex.org/_C_=L_complete_problem> <https://ontoplex.org/C_=L>)
 # C_[equals]L[power]C_[equals]L is the class C_[equals]L with an oracle for a C_[equals]L-complete problem.
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/C_=L>)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/_C_=L_complete_problem>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/C_=L~C_=L> <https://ontoplex.org/C_=L>)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/C_=L~C_=L> <https://ontoplex.org/_C_=L_complete_problem>)
 # L[power]C_[equals]L is the class L with an oracle for a C_[equals]L-complete problem.
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/L^C_=L> :L)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/L^C_=L> <https://ontoplex.org/_C_=L_complete_problem>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/L~C_=L> :L)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/L~C_=L> <https://ontoplex.org/_C_=L_complete_problem>)
 # "C_[equals]L[power]C=L = L[power]C=L [ABO99]."
-ObjectPropertyAssertion(Annotation(:reference/zoo "[ABO99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1996/TR96-024/") Annotation(:reference/doi "10.1007/s000370050023") :isEqualTo <https://ontoplex.org/C_=L^C_=L> <https://ontoplex.org/L^C_=L>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[ABO99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1996/TR96-024/") Annotation(:reference/doi "10.1007/s000370050023") :isEqualTo <https://ontoplex.org/C_=L~C_=L> <https://ontoplex.org/L~C_=L>)
+# The oracle problem is C_[equals]L-complete, so it also belongs to C_[equals]L, and it is hard under log-space reductions.
+ObjectPropertyAssertion(:isMemberOf <https://ontoplex.org/_C_=L_complete_problem> <https://ontoplex.org/C_=L>)
+ObjectPropertyAssertion(:isHardFor_wrtLogSpaceReductions <https://ontoplex.org/_C_=L_complete_problem> <https://ontoplex.org/C_=L>)
 )

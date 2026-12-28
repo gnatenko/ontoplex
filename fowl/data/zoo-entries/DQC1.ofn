@@ -26,13 +26,16 @@ AnnotationAssertion(rdfs:label :ApproximateJonesPolynomialAtFifthRoot "Approxima
 #   Axioms
 ############################
 # if DQC1 = BQP, something other than gate-by-gate simulation will be needed to show this.
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "true")
-    Annotation(:reference/zoo "[ASV00]")
-    Annotation(:reference/arxiv "quant-ph/0003136")
-    Annotation(rdfs:comment "It was shown that if DQC1 = BQP, something other than gate-by-gate simulation will be needed to show this.")
-    :isEqualTo :DQC1 :BQP
-)
+Declaration(NamedIndividual(:_claim_DQC1_2))
+ClassAssertion(:Claim :_claim_DQC1_2)
+AnnotationAssertion(:claimStatus :_claim_DQC1_2 "open")
+AnnotationAssertion(:claimRelation :_claim_DQC1_2 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_DQC1_2 :DQC1)
+ObjectPropertyAssertion(:claimObject :_claim_DQC1_2 :BQP)
+AnnotationAssertion(:reference/zoo :_claim_DQC1_2 "[ASV00]")
+AnnotationAssertion(:reference/arxiv :_claim_DQC1_2 "quant-ph/0003136")
+AnnotationAssertion(:comment :_claim_DQC1_2 "It was shown that if DQC1 = BQP, something other than gate-by-gate simulation will be needed to show this.")
+
 # Approximating the Jones polynomial ... is complete for DQC1.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[SJ08]")
@@ -42,4 +45,5 @@ ObjectPropertyAssertion(
     Annotation(:reference/zoo "[SJ08]")
     :isHardFor :ApproximateJonesPolynomialAtFifthRoot :DQC1
 )
+ObjectPropertyAssertion(:isSubClassOf :DQC1 :BQP)
 )

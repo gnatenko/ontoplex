@@ -5,13 +5,13 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:ParityL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :ParityL "⊕L: Parity L")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityL "Has the same relation to L as ⊕P does to P.\\n\\nContains SL [KW93].\\n\\nSolving a linear system over Z_2 is complete for ⊕L [Dam90].\\n\\nThe problem of simulating stabilizer circuits is complete for ⊕L  [AG04].\\n\\n⊕L^⊕L = ⊕L [BDH+92], [HRV00].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityL "Has the same relation to L as ⊕P does to P.\\n\\nContains SL [KW93].\\n\\nSolving a linear system over Z_2 is complete for ⊕L [Dam90].\\n\\nThe problem of simulating stabilizer circuits is complete for ⊕L [AG04].\\n\\n⊕L^⊕L = ⊕L [BDH+92], [HRV00].")
     Declaration(NamedIndividual(:L))
     Declaration(NamedIndividual(:SL))
     Declaration(NamedIndividual(:SolvingLinearSystemOverZ2))
     Declaration(NamedIndividual(:SimulatingStabilizerCircuits))
-    Declaration(NamedIndividual(:ParityL_oracle))
-    Declaration(NamedIndividual(<https://ontoplex.org/ParityL^ParityL_oracle>))
+    
+    Declaration(NamedIndividual(<https://ontoplex.org/ParityL~ParityL_oracle>))
     ############################
     #   Class Assertions
     ############################
@@ -25,10 +25,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityL "Has the same relat
     AnnotationAssertion(rdfs:comment :SolvingLinearSystemOverZ2 "Solving a linear system over Z_2.")
     ClassAssertion(:Problem :SimulatingStabilizerCircuits)
     AnnotationAssertion(rdfs:comment :SimulatingStabilizerCircuits "The problem of simulating stabilizer circuits.")
-    ClassAssertion(:Oracle :ParityL_oracle)
-    AnnotationAssertion(rdfs:comment :ParityL_oracle "A generic oracle problem for the class ⊕L.")
-    ClassAssertion(:Class.Relative <https://ontoplex.org/ParityL^ParityL_oracle>)
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/ParityL^ParityL_oracle> "The class ⊕L relativized to an oracle for ⊕L, i.e., ⊕L[power]⊕L.")
+    
+    
+    ClassAssertion(:Class.Relative <https://ontoplex.org/ParityL~ParityL_oracle>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/ParityL~ParityL_oracle> "The class ⊕L relativized to an oracle for ⊕L, i.e., ⊕L[power]⊕L.")
     ############################
     #   Property Assertions
     ############################
@@ -70,18 +70,19 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityL "Has the same relat
         :isHardFor_wrtLogSpaceReductions :SimulatingStabilizerCircuits :ParityL
     )
     # "⊕L[power]⊕L = ⊕L [BDH+92], [HRV00]."
-    # First, we define the relativized class ⊕L[power]⊕L by specifying its base and power (oracle).
-    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ParityL^ParityL_oracle> :ParityL)
-    ObjectPropertyAssertion(:hasPower <https://ontoplex.org/ParityL^ParityL_oracle> :ParityL_oracle)
+    # First, we define the relativized class ⊕L[power]⊕L by specifying its base and its oracle class ⊕L.
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/ParityL~ParityL_oracle> :ParityL)
+    ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/ParityL~ParityL_oracle> :ParityL)
     # Then, we assert that this relativized class is equal to ⊕L.
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[BDH+92]")
         Annotation(:reference/doi "10.1007/bf01374526")
-        :isEqualTo <https://ontoplex.org/ParityL^ParityL_oracle> :ParityL
+        :isEqualTo <https://ontoplex.org/ParityL~ParityL_oracle> :ParityL
     )
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[HRV00]")
         Annotation(:reference/doi "10.1016/s0020-0190(00)00091-0")
-        :isEqualTo <https://ontoplex.org/ParityL^ParityL_oracle> :ParityL
+        :isEqualTo <https://ontoplex.org/ParityL~ParityL_oracle> :ParityL
     )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ParityL~ParityL_oracle> "ParityL^ParityL_oracle")
 )

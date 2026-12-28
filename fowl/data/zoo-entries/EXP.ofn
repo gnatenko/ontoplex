@@ -9,7 +9,7 @@ Ontology(
 # Individual: :EXP
 Declaration(NamedIndividual(:EXP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :EXP "EXP: Exponential Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :EXP "Equals the union of DTIME(2^p(n)) over all polynomials p.\\n\\nAlso equals P with E oracle.\\n\\nIf L = P then PSPACE = EXP.\\n\\nIf EXP is in P/poly then EXP = MA [BFL91].\\n\\nProblems complete for EXP under many-one reductions have measure 0 in EXP [May94], [JL95].\\n\\nThere exist oracles relative to which\\n\\nEXP = NP = ZPP [Hel84a], [Hel84b], [Kur85], [Hel86],\\nEXP = NEXP but still P does not equal NP [Dek76],\\nEXP does not equal PSPACE [Dek76].\\n\\n[BT04] show the following rather striking result: let A be many-one complete for EXP, and let S be any set in P of subexponential density.  Then A-S is Turing-complete for EXP.\\n\\np can be simulated in MA_POLYLOG such that no deterministic polynomial-time adversary can generate a list of inputs for a P problem that includes one which fails to be simulated. As a result, EXP ⊆ {{zcls|m|ma}} if EXP has circuits of polynomial size.\\n\\n[SU05] show that EXP \\not\\subseteq NP/poly implies EXP \\not\\subseteq P^||NP/poly.\\n\\nIn descriptive complexity EXPTIME can be defined as SO(2^{n^{O(1)}}) which is also SO(LFP)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :EXP "Equals the union of DTIME(2^{p(n)}) over all polynomials p.\\n\\nAlso equals P with E oracle.\\n\\nIf L = P then PSPACE = EXP.\\n\\nIf EXP is in P/poly then EXP = MA [BFL91].\\n\\nProblems complete for EXP under many-one reductions have measure 0 in EXP [May94], [JL95].\\n\\nThere exist oracles relative to which\\n\\n* EXP = NP = ZPP [Hel84a], [Hel84b], [Hel86],\\n* EXP = NEXP but still P does not equal NP [Dek76],\\n\\n* EXP does not equal PSPACE [Dek76].\\n\\n[BT04] show the following rather striking result: let A be many-one complete for EXP, and let S be any set in P of subexponential density. Then A-S is Turing-complete for EXP.\\n\\n[SM03] show that if EXP has circuits of polynomial size, then P can be simulated in MA_POLYLOG such that no deterministic polynomial-time adversary can generate a list of inputs for a P problem that includes one which fails to be simulated. As a result, EXP ⊆ MA if EXP has circuits of polynomial size.\\n\\n[SU05] show that EXP ⊈ NP/poly implies EXP ⊈ P^||NP/poly.\\n\\nIn descriptive complexity EXPTIME can be defined as SO(2^{n^{O(1)}}) which is also SO(LFP)")
 ClassAssertion(:Class :EXP)
 AnnotationAssertion(rdfs:label :EXP "EXP")
 AnnotationAssertion(rdfs:label :EXP "Exponential Time")
@@ -44,12 +44,12 @@ AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
 Declaration(NamedIndividual(:L))
 ClassAssertion(:Class :L)
 AnnotationAssertion(rdfs:label :L "L")
-# Individual: :P_poly (P/poly)
-Declaration(NamedIndividual(:P_poly))
-ClassAssertion(:Class :P_poly)
-AnnotationAssertion(rdfs:label :P_poly "P/poly")
+# Individual: <https://ontoplex.org/P/poly> (P/poly)
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P/poly> "P/poly")
 # Background scaffolding (not stated in this entry's text): P/poly is P with polynomial advice.
-ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of P/poly as P extended by polynomial advice; the text only uses P/poly in conditional statements.") :extendsByAdvice_polynomial :P_poly :P)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of P/poly as P extended by polynomial advice; the text only uses P/poly in conditional statements.") :extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
 # Individual: :MA
 Declaration(NamedIndividual(:MA))
 ClassAssertion(:Class :MA)
@@ -70,12 +70,12 @@ AnnotationAssertion(rdfs:label :NEXP "NEXP")
 Declaration(NamedIndividual(:MA_POLYLOG))
 ClassAssertion(:Class :MA_POLYLOG)
 AnnotationAssertion(rdfs:label :MA_POLYLOG "MA_POLYLOG")
-# Individual: :NP_poly (NP/poly)
-Declaration(NamedIndividual(:NP_poly))
-ClassAssertion(:Class :NP_poly)
-AnnotationAssertion(rdfs:label :NP_poly "NP/poly")
+# Individual: <https://ontoplex.org/NP/poly> (NP/poly)
+Declaration(NamedIndividual(<https://ontoplex.org/NP/poly>))
+ClassAssertion(:Class <https://ontoplex.org/NP/poly>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/NP/poly> "NP/poly")
 # Background scaffolding (not stated in this entry's text): NP/poly is NP with polynomial advice.
-ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of NP/poly as NP extended by polynomial advice; the text only uses NP/poly in the [SU05] conditional.") :extendsByAdvice_polynomial :NP_poly :NP)
+ObjectPropertyAssertion(Annotation(rdfs:comment "Background definition of NP/poly as NP extended by polynomial advice; the text only uses NP/poly in the [SU05] conditional.") :extendsByAdvice_polynomial <https://ontoplex.org/NP/poly> :NP)
 # Individual: :P_parallel_NP_poly (P^||NP/poly)
 Declaration(NamedIndividual(:P_parallel_NP_poly))
 ClassAssertion(:Class.Relative :P_parallel_NP_poly)
@@ -140,4 +140,35 @@ AnnotationAssertion(
 # [SU05] show that EXP \not\subseteq NP/poly implies EXP \not\subseteq P^||NP/poly.
 # In descriptive complexity EXPTIME can be defined as SO(2^{n^{O(1)}}) which is also SO(LFP)
 AnnotationAssertion(rdfs:comment :EXP "In descriptive complexity EXPTIME can be defined as SO(2^{n^{O(1)}}) which is also SO(LFP).")
+AnnotationAssertion(
+    fowl:tptp_annotation :EXP 
+    "fof(l_eq_p_imp_pspace_eq_exp, axiom, ('isEqualTo'('L', 'P') => 'isEqualTo'('PSPACE', 'EXP')))."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[BFL91]")
+    Annotation(:reference/doi "10.1007/bf01200056")
+    fowl:tptp_annotation :EXP 
+    "fof(exp_in_ppoly_imp_exp_eq_ma, axiom, ('isSubClassOf'('EXP', 'P/poly') => 'isEqualTo'('EXP', 'MA')))."
+)
+AnnotationAssertion(
+    Annotation(:reference/zoo "[SU05]")
+    Annotation(:reference/doi "10.1007/s00037-007-0218-9")
+    fowl:tptp_annotation :EXP 
+    "fof(su05_result, axiom, (~ 'isSubClassOf'('EXP', 'NP/poly') => ~ 'isSubClassOf'('EXP', 'P_parallel_NP_poly')))."
+)
+AnnotationAssertion(fowl:tptp_annotation :_For94_consequence "fof(for94_implication, axiom, ((?[B]: ('Oracle'(B) & 'isEqualTo'(relativize('PCP_log_1', B), relativize('EXP', B)))) => (~ 'isEqualTo'('P', 'NP')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[KL82]") Annotation(rdfs:comment "If EXP is in P/poly then EXP = [Sigma]_2P.") fowl:tptp_annotation :EXP "fof(exp_in_p_poly, axiom, ('isSubClassOf'('EXP', 'P/poly') => 'isEqualTo'('EXP', 'Sigma_2~p'))).")
+ObjectPropertyAssertion(:isMemberOf :OracleForE :E)
+AnnotationAssertion(Annotation(:reference/zoo "[Hel84a]") Annotation(:reference/zoo "[Hel84b]") Annotation(:reference/zoo "[Kur85]") Annotation(:reference/zoo "[Hel86]") fowl:tptp_annotation :EXP "fof(oracle_exp_eq_np_eq_zpp, axiom, (?[A]: ('Oracle'(A) & 'isEqualTo'(relativize('EXP', A), relativize('NP', A)) & 'isEqualTo'(relativize('NP', A), relativize('ZPP', A))))).")
+Declaration(NamedIndividual(<https://ontoplex.org/P~!!NP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~!!NP>)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :P_parallel_NP_poly <https://ontoplex.org/P~!!NP>)
+Declaration(NamedIndividual(:SO_exp_poly))
+ClassAssertion(:Class :SO_exp_poly)
+ObjectPropertyAssertion(:isEqualTo :EXP :SO_exp_poly)
+Declaration(NamedIndividual(<https://ontoplex.org/SO(LFP)>))
+ClassAssertion(:Class <https://ontoplex.org/SO(LFP)>)
+ObjectPropertyAssertion(:isEqualTo :EXP <https://ontoplex.org/SO(LFP)>)
+AnnotationAssertion(Annotation(:reference/zoo "[Dek76]") Annotation(:reference/doi "10.1007/3-540-07854-1_183") fowl:tptp_annotation :EXP "fof(oracle_exp_eq_nexp_p_neq_np, axiom, (?[A]: ('Oracle'(A) & 'isEqualTo'(relativize('EXP', A), relativize('NEXP', A)) & ~ 'isEqualTo'(relativize('P', A), relativize('NP', A))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Dek76]") Annotation(:reference/doi "10.1007/3-540-07854-1_183") fowl:tptp_annotation :EXP "fof(oracle_exp_neq_pspace, axiom, (?[A]: ('Oracle'(A) & ~ 'isEqualTo'(relativize('EXP', A), relativize('PSPACE', A))))).")
 )

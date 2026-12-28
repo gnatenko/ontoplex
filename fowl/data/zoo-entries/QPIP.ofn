@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:QPIP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QPIP "QPIP: Quantum Prover Interactive Proof")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPIP "Like IP, but the prover is a BQP machine, not unbounded. The prover and verifier can only exchange classical information in their interaction. Shown to be equal to BQP in [Mah18].\\n\\nSimilarly, QPIP_k is like QPIP, but the verifier is a BPP machine with access to a k qubit quantum computer, and the verifier and prover can exchange classical and quantum information. \\n\\nDefined in [ABOE08], where they showed that BQP=QPIP_c for some constant c.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPIP "Like IP, but the prover is a BQP machine, not unbounded. The prover and verifier can only exchange classical information in their interaction. Shown to be equal to BQP in [Mah18].\\n\\nSimilarly, QPIP_k is like QPIP, but the verifier is a BPP machine with access to a k qubit quantum computer, and the verifier and prover can exchange classical and quantum information.\\n\\nDefined in [ABOE08], where they showed that BQP=QPIP_c for some constant c.")
     Declaration(NamedIndividual(:IP))
     Declaration(NamedIndividual(:BQP))
     Declaration(NamedIndividual(:BPP))
@@ -33,11 +33,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPIP "Like IP, but the prov
         
         :isSubClassOf :QPIP :IP
     )
-    ObjectPropertyAssertion(
-        Annotation(:reference/zoo "[Mah18]")
-        Annotation(:reference/arxiv "1804.01082")
-        :isEqualTo :QPIP :BQP
-    )
+    ObjectPropertyAssertion( Annotation(rdfs:comment "A BQP machine can simulate the interaction of the BQP prover with the verifier.") :isSubClassOf :QPIP :BQP )
+Declaration(NamedIndividual(:_claim_QPIP_1))
+ClassAssertion(:Claim :_claim_QPIP_1)
+AnnotationAssertion(:claimStatus :_claim_QPIP_1 "conditional")
+AnnotationAssertion(:claimCondition :_claim_QPIP_1 "the Learning With Errors problem is hard for quantum polynomial-time machines (soundness then holds against BQP provers)")
+AnnotationAssertion(:claimRelation :_claim_QPIP_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_QPIP_1 :QPIP)
+ObjectPropertyAssertion(:claimObject :_claim_QPIP_1 :BQP)
+AnnotationAssertion(:reference/zoo :_claim_QPIP_1 "[Mah18]")
+AnnotationAssertion(:reference/arxiv :_claim_QPIP_1 "1804.01082")
     
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[ABOE08]")
@@ -45,4 +50,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QPIP "Like IP, but the prov
         Annotation(rdfs:comment "It was shown in [ABOE08] that BQP is equal to QPIP_c, where QPIP_c is an instance of the QPIP_k family for some constant c.")
         :isEqualTo :BQP :QPIP_c
     )
+ObjectPropertyAssertion(:isRestrictedVersionOf :QPIP :IP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[ABOE08]") Annotation(:reference/arxiv "0810.5375") :extendsByQuantumness :QPIP_k :QPIP)
 )

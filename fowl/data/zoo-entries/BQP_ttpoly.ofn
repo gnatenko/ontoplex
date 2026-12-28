@@ -10,7 +10,7 @@ Ontology(
 Declaration(NamedIndividual(<https://ontoplex.org/BQP_tt_/_poly>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BQP_tt_/_poly> "BQP_tt/poly: BQP/mpoly With Truth-Table Queries")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BQP_tt_/_poly> "Same as BQP/mpoly, except that the machine only gets to make nonadaptive queries to whatever oracle it might have.\\n\\nDefined in [NY03b], where it was also shown that P is not contained in BQP_tt/poly relative to an oracle.")
-Declaration(NamedIndividual(<https://ontoplex.org/BQP_/_mpoly>))
+Declaration(NamedIndividual(<https://ontoplex.org/BQP/mpoly>))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:_oracle_for_P_not_in_BQPttpoly))
 Declaration(NamedIndividual(:P_rel_NY03b))
@@ -22,7 +22,7 @@ Declaration(NamedIndividual(<https://ontoplex.org/BQP_tt_/_poly_rel_NY03b>))
 ClassAssertion(:Class <https://ontoplex.org/BQP_tt_/_poly>)
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP_tt_/_poly> "The class BQP/mpoly with truth-table queries. The machine only gets to make nonadaptive queries to whatever oracle it might have. Defined in [NY03b].")
 # Class: BQP/mpoly
-ClassAssertion(:Class <https://ontoplex.org/BQP_/_mpoly>)
+ClassAssertion(:Class <https://ontoplex.org/BQP/mpoly>)
 # Class: P
 ClassAssertion(:Class :P)
 # Oracle for separating P from BQP_tt/poly
@@ -43,8 +43,9 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP_tt_/_poly_rel_NY03b> 
 ############################
 # BQP_tt/poly is a subclass of BQP/mpoly.
 # Inferred from the definition: the machine in BQP_tt/poly only makes nonadaptive (truth-table) queries, a restriction of the adaptive queries allowed in BQP/mpoly. Not a verbatim text statement.
-ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03b]") Annotation(:reference/arxiv "quant-ph/0312003") Annotation(:reference/doi "10.1007/978-3-540-28629-5_65") Annotation(rdfs:comment "Inferred containment: nonadaptive (truth-table) queries are a restriction of adaptive queries.") :isSubClassOf <https://ontoplex.org/BQP_tt_/_poly> <https://ontoplex.org/BQP_/_mpoly>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03b]") Annotation(:reference/arxiv "quant-ph/0312003") Annotation(:reference/doi "10.1007/978-3-540-28629-5_65") Annotation(rdfs:comment "Inferred containment: nonadaptive (truth-table) queries are a restriction of adaptive queries.") :isSubClassOf <https://ontoplex.org/BQP_tt_/_poly> <https://ontoplex.org/BQP/mpoly>)
 # P is not contained in BQP_tt/poly relative to an oracle.
 # This was shown in [NY03b].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03b]") Annotation(:reference/arxiv "quant-ph/0312003") Annotation(:reference/doi "10.1007/978-3-540-28629-5_65") :isNotSubClassOf :P_rel_NY03b <https://ontoplex.org/BQP_tt_/_poly_rel_NY03b>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[NY03b]") Annotation(:reference/arxiv "quant-ph/0312003") Annotation(:reference/doi "10.1007/978-3-540-28629-5_65") :hasDifferentOracleMechanism <https://ontoplex.org/BQP_tt_/_poly> <https://ontoplex.org/BQP/mpoly>)
 )

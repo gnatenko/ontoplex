@@ -5,7 +5,12 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:NC))
+ClassAssertion(:Class :NC)
+Declaration(NamedIndividual(:P))
+ClassAssertion(:Class :P)
     Declaration(NamedIndividual(:VNC_k))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :VNC_k "VNC_k: Valiant NC Over Field k")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNC_k "Has the same relation to VP_k as NC does to P.\\n\\nMore formally, the class of VP_k problems computable by a straight-line program of depth polylogarithmic in n.\\n\\nSurprisingly, VNC_k = VP_k for any k [VSB+83].")
@@ -28,9 +33,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNC_k "Has the same relatio
         :isSubClassOf :VNC_k :VP_k
     )
     # Surprisingly, VNC_k = VP_k for any k [VSB+83].
-    ObjectPropertyAssertion(
-        Annotation(:reference "VSB+83")
-        Annotation(:comment "This equality holds for any field k.")
-        :isEqualTo :VNC_k :VP_k
-    )
+    ObjectPropertyAssertion( Annotation(:reference/zoo "[VSB+83]") Annotation(:comment "This equality holds for any field k.") :isEqualTo :VNC_k :VP_k )
+ObjectPropertyAssertion(:isAnalogOf :VNC_k :NC)
+ObjectPropertyAssertion(:isAnalogOf :VP_k :P)
+AnnotationAssertion(fowl:tptp_annotation :VNC_k "fof(vnck_definition, axiom, (![F]: ('isMemberOf'(F, 'VNC_k') <=> ('isMemberOf'(F, 'VP_k') & (?[S]: (straight_line_program_family(S) & computes(S, F) & has_depth_bound(S, 'PolyLog'))))))).")
 )

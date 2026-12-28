@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:Check))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Check "Check: Checkable Languages")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :Check "The class of problems such that a polynomial-time program P that allegedly solves them can be checked efficiently.  That is, f is in Check if there exists a BPP algorithm C such that for all programs P and inputs x,\\n\\nIf P(y)=f(y) for all inputs y, then C^P(x) (C with oracle access to P) accepts with probability at least 2/3.\\nIf P(x) is not equal to f(x) then C^P(x) accepts with probability at most 1/3.\\n\\nIntroduced in [BK89], where it was also shown that Check equals frIP ∩ cofrIP.\\n\\nCheck is contained in NEXP ∩ coNEXP [FRS88].\\n\\n[BG94] show that if NEE is not contained in BPEE then NP is not contained in Check.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :Check "The class of problems such that a polynomial-time program P that allegedly solves them can be checked efficiently. That is, f is in Check if there exists a BPP algorithm C such that for all programs P and inputs x,\\n\\n* If P(y)=f(y) for all inputs y, then C^P(x) (C with oracle access to P) accepts with probability at least 2/3.\\n* If P(x) is not equal to f(x) then C^P(x) accepts with probability at most 1/3.\\n\\nIntroduced in [BK89], where it was also shown that Check equals frIP ∩ cofrIP.\\n\\nCheck is contained in NEXP ∩ coNEXP [FRS88].\\n\\n[BG94] show that if NEE is not contained in BPEE then NP is not contained in Check.")
     Declaration(NamedIndividual(:frIP))
     Declaration(NamedIndividual(:cofrIP))
     Declaration(NamedIndividual(:NEXP))
@@ -49,4 +49,16 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :Check "The class of problem
     ############################
     ObjectPropertyAssertion(:isClassOfComplementsFor :cofrIP :frIP)
     ObjectPropertyAssertion(:isClassOfComplementsFor :coNEXP :NEXP)
+AnnotationAssertion(
+        Annotation(:reference/zoo "[BK89]")
+        Annotation(:reference/doi "10.1145/73007.73015")
+        fowl:tptp_annotation :Check "fof(check_eq_frIP_intersect_cofrIP, axiom, (![X]: ('isMemberOf'(X, 'Check') <=> ('isMemberOf'(X, frIP) & 'isMemberOf'(X, cofrIP)))))."
+    )
+AnnotationAssertion(
+        Annotation(:reference/zoo "[BG94]")
+        Annotation(:reference/dblp "journals/siamcomp/BellareG94")
+        Annotation(:reference/doi "10.1137/S0097539792228289")
+        Annotation(:comment "The antecedent 'NEE is not contained in BPEE' is a widely believed hypothesis.")
+        fowl:tptp_annotation :Check "fof(bg94_theorem, axiom, ('isNotSubClassOf'('NEE', 'BPEE') => 'isNotSubClassOf'('NP', 'Check')))."
+    )
 )

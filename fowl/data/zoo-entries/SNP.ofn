@@ -4,11 +4,12 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-Prefix(ontoplex:=<https://ontoplex.org/>)
 Ontology(
+Declaration(NamedIndividual(:SO-E))
+ClassAssertion(:Class :SO-E)
 Declaration(NamedIndividual(:SNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SNP "SNP: Strict NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :SNP "[Fag74] showed that NP is precisely the class of decision problems reducible to a graph-theoretic property expressible in second-order existential logic.\\n\\nThen SNP is the class of decision problems reducible to a graph-theoretic predicate with only universal quantifiers over vertices, no existential quantifiers.  As an example, k-SAT (CNF satisfiability with at most k literals per clause, for k a constant) is in SNP.  But general SAT is not in SNP, basically because we're not allowed to say, \"There exists a literal in this clause that satisfies the clause.\"\\n\\nContains MMSNP.\\n\\nSee also: MaxSNP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :SNP "[Fag74] showed that NP is precisely the class of decision problems reducible to a graph-theoretic property expressible in second-order existential logic.\\n\\nThen SNP is the class of decision problems reducible to a graph-theoretic predicate with only universal quantifiers over vertices, no existential quantifiers. As an example, k-SAT (CNF satisfiability with at most k literals per clause, for k a constant) is in SNP. But general SAT is not in SNP, basically because we're not allowed to say, \"There exists a literal in this clause that satisfies the clause.\"\\n\\nContains MMSNP.\\n\\nSee also: MaxSNP.")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:MMSNP))
 Declaration(NamedIndividual(:MaxSNP))
@@ -17,11 +18,7 @@ Declaration(NamedIndividual(:SAT))
 ############################
 #   Individual: SNP
 ############################
-ClassAssertion(
-    Annotation(rdfs:comment "SNP (Strict NP) is the class of decision problems reducible to a graph-theoretic predicate with only universal quantifiers over vertices, and no existential quantifiers. The definition is by analogy to Fagin's theorem for NP.")
-    Annotation(ontoplex:reference "[Fag74]")
-    :Class :SNP
-)
+ClassAssertion( Annotation(rdfs:comment "SNP (Strict NP) is the class of decision problems reducible to a graph-theoretic predicate with only universal quantifiers over vertices, and no existential quantifiers. The definition is by analogy to Fagin's theorem for NP.") :Class :SNP )
 # "Contains MMSNP."
 ObjectPropertyAssertion(:isSubClassOf :MMSNP :SNP)
 # "See also: MaxSNP."
@@ -31,7 +28,7 @@ AnnotationAssertion(rdfs:seeAlso :SNP :MaxSNP)
 ############################
 ClassAssertion(
     Annotation(rdfs:comment "[Fag74] showed that NP is precisely the class of decision problems reducible to a graph-theoretic property expressible in second-order existential logic.")
-    Annotation(ontoplex:reference "[Fag74]")
+    Annotation(:reference "[Fag74]")
     :Class :NP
 )
 ############################
@@ -60,4 +57,6 @@ NegativeObjectPropertyAssertion(
     Annotation(rdfs:comment "basically because we're not allowed to say, \"There exists a literal in this clause that satisfies the clause.\"")
     :isMemberOf :SAT :SNP
 )
+# NP is exactly the class of problems expressible in second-order existential logic (SO-E) [Fag74].
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Fag74]") :isEqualTo :NP :SO-E)
 )

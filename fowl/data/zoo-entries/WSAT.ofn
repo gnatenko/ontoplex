@@ -14,20 +14,20 @@ Ontology(
     #   Individuals
     ############################
     # Class: W[SAT]
-    Declaration(NamedIndividual(<https://ontoplex.org/W[SAT]>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/W[SAT]> "W[SAT]: Weighted Satisfiability")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W[SAT]> "The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to the following problem, for some constant h:\\n\\n'''Weighted SAT:''' Given a Boolean formula F (with no restriction on depth), does F have a satisfying assignment of Hamming weight k?\\n \\nSee W[1] for the definition of fixed-parameter reducibility.\\n\\nDefined in [DF99].\\n\\nContains W[t] for every t, and is contained in W[P].")
+    Declaration(NamedIndividual(<https://ontoplex.org/W(SAT)>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/W(SAT)> "W[SAT]: Weighted Satisfiability")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W(SAT)> "The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to the following problem, for some constant h:\\n\\nWeighted SAT: Given a Boolean formula F (with no restriction on depth), does F have a satisfying assignment of Hamming weight k?\\n\\nSee W[1] for the definition of fixed-parameter reducibility.\\n\\nDefined in [DF99].\\n\\nContains W[t] for every t, and is contained in W[P].")
     
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/W[SAT]> "The TPTP annotation expresses that W[SAT] contains W[t] for every t. This assumes that a class C is a 'W[t] class' if it is part of the W-hierarchy (_wh) and is on some level L of that hierarchy. Note: This interpretation follows the rdfs:comment for the property :isOnLevel, assuming its domain is :Class and range is :LevelOfHierarchy. This may conflict with the domain/range inherited from its super-property :isLevelOf in the provided schema.")
-    ClassAssertion(:Class <https://ontoplex.org/W[SAT]>)
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/W[SAT]> "The class W[SAT] (Weighted Satisfiability). The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to Weighted SAT, for some constant h. See W[1] for the definition of fixed-parameter reducibility.")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/W(SAT)> "The TPTP annotation expresses that W[SAT] contains W[t] for every t. This assumes that a class C is a 'W[t] class' if it is part of the W-hierarchy (_wh) and is on some level L of that hierarchy. Note: This interpretation follows the rdfs:comment for the property :isOnLevel, assuming its domain is :Class and range is :LevelOfHierarchy. This may conflict with the domain/range inherited from its super-property :isLevelOf in the provided schema.")
+    ClassAssertion(:Class <https://ontoplex.org/W(SAT)>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/W(SAT)> "The class W[SAT] (Weighted Satisfiability). The class of decision problems of the form (x,k) (k a parameter), that are fixed-parameter reducible to Weighted SAT, for some constant h. See W[1] for the definition of fixed-parameter reducibility.")
     # Problem: Weighted SAT
     Declaration(NamedIndividual(:WeightedSAT))
     ClassAssertion(:Problem :WeightedSAT)
     AnnotationAssertion(rdfs:comment :WeightedSAT "The decision problem: Given a Boolean formula F (with no restriction on depth), does F have a satisfying assignment of Hamming weight k?")
     # Class: W[P]
-    Declaration(NamedIndividual(<https://ontoplex.org/W[P]>))
-    ClassAssertion(:Class <https://ontoplex.org/W[P]>)
+    Declaration(NamedIndividual(<https://ontoplex.org/W(P)>))
+    ClassAssertion(:Class <https://ontoplex.org/W(P)>)
     # Hierarchy: W-hierarchy
     Declaration(NamedIndividual(:_wh))
     ClassAssertion(:Hierarchy :_wh)
@@ -36,7 +36,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W[SAT]
     #   Axioms
     ############################
     # W[SAT] is defined by fixed-parameter reducibility to Weighted SAT.
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFPReducibilityTo <https://ontoplex.org/W[SAT]> :WeightedSAT)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFPReducibilityTo <https://ontoplex.org/W(SAT)> :WeightedSAT)
     # W[SAT] is contained in W[P].
-    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/W[SAT]> <https://ontoplex.org/W[P]>)
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/W(SAT)> <https://ontoplex.org/W(P)>)
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/W(SAT)> "fof(wt_subclass_of_wsat, axiom, (![C, L]: (('isFromHierarchy'(C, '_wh') & 'isOnLevel'(C, L) & 'isLevelOf'(L, '_wh')) => 'isSubClassOf'(C, 'W(SAT)')))).")
 )

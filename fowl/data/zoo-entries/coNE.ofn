@@ -4,7 +4,6 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
-Prefix(ontoplex:=<https://ontoplex.org/>)
 Ontology(
     Declaration(NamedIndividual(:coNE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNE "coNE: Complement of NE")
@@ -13,7 +12,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNE "coNE: Complement of N
     Declaration(NamedIndividual(:NE))
     ClassAssertion(:Class :NE)
     ObjectPropertyAssertion(
-        Annotation(<https://ontoplex.org/zoo/head> "coNE: Complement of NE")
         :isClassOfComplementsFor :coNE :NE
     )
 )

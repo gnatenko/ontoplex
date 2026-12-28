@@ -12,7 +12,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:GapP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :GapP "GapP: Gap Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :GapP "The class of functions f(x) such that for some NP machine, f(x) is the number of accepting paths minus the number of rejecting paths.\\n\\nEquivalently, the closure of the #P functions under subtraction.\\n\\nDefined in {{zcite|FFK94}} and independently {{zcite|Gup95}}.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :GapP "The class of functions f(x) such that for some NP machine, f(x) is the number of accepting paths minus the number of rejecting paths.\\n\\nEquivalently, the closure of the #P functions under subtraction.\\n\\nDefined in [FFK94] and independently [Gup95].")
 AnnotationAssertion(rdfs:label :GapP "Gap Polynomial-Time")
 AnnotationAssertion(:reference/zoo :GapP "[FFK94]")
 AnnotationAssertion(:reference/doi :GapP "10.1016/S0022-0000(05)80024-8")

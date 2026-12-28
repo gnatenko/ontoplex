@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
     Declaration(NamedIndividual(:coNPC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :coNPC "coNPC: coNP-Complete")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNPC "The class of decision problems such that (1) they're in coNP and (2) every problem in coNP is reducible to them (under some notion of reduction).  In other words, the hardest problems in coNP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNPC "The class of decision problems such that (1) they're in coNP and (2) every problem in coNP is reducible to them (under some notion of reduction). In other words, the hardest problems in coNP.")
     ClassAssertion(:Class :coNPC)
     
     
@@ -14,4 +14,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNPC "The class of decisio
     ObjectPropertyAssertion(:isSubClassOf :coNPC :coNP)
     Declaration(NamedIndividual(:coNP))
     ClassAssertion(:Class :coNP)
+AnnotationAssertion(Annotation(:comment "A problem is coNP-complete if it is in coNP and is coNP-hard. The standard notion of reduction for this is polynomial-time reduction.") fowl:tptp_annotation :coNPC "fof(conpc_definition, axiom, (![P]: ('isMemberOf'(P, 'coNPC') <=> ('isMemberOf'(P, 'coNP') & 'isHardFor_wrtPolyTimeReductions'(P, 'coNP'))))).")
 )

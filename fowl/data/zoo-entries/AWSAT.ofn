@@ -3,6 +3,12 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:AW_SAT_))
+ClassAssertion(:Class :AW_SAT_)
+Declaration(NamedIndividual(<https://ontoplex.org/W(SAT)>))
+ClassAssertion(:Class <https://ontoplex.org/W(SAT)>)
+Declaration(NamedIndividual(<https://ontoplex.org/AW(P)>))
+ClassAssertion(:Class <https://ontoplex.org/AW(P)>)
 ############################
 #   New Annotation Properties
 ############################
@@ -14,12 +20,12 @@ Ontology(
 ############################
 #   Individuals
 ############################
-Declaration(NamedIndividual(:AW_SAT_))
+
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :AW_SAT_ "AW[SAT]: Alternating W[SAT]")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :AW_SAT_ "Basically has the same relation to W[SAT] as PSPACE does to NP.\\n\\nThe class of decision problems of the form (x,r,k_1,...,k_r) (r,k_1,...,k_r parameters), that are fixed-parameter reducible to the following problem, for some constant h:\\n\\n'''Parameterized QBFSAT:''' Given a Boolean formula F (with no restriction on depth), over disjoint variable sets S_1,...,S_r.  Does there exist an assignment to S_1 of Hamming weight k_1, such that for all assignments to S_2 of Hamming weight k_2, etc. (alternating 'there exists' and 'for all'), F is satisfied?\\n\\nSee W[1] for the definition of fixed-parameter reducibility.\\n\\nDefined in [DF99].\\n\\nContains AW[*], and is contained in AW[P].")
-Declaration(NamedIndividual(:W_SAT_))
-Declaration(NamedIndividual(<https://ontoplex.org/AW_*_>))
-Declaration(NamedIndividual(:AW_P_))
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AW_SAT_ "Basically has the same relation to W[SAT] as PSPACE does to NP.\\n\\nThe class of decision problems of the form (x,r,k_1,...,k_r) (r,k_1,...,k_r parameters), that are fixed-parameter reducible to the following problem, for some constant h:\\n\\nParameterized QBFSAT: Given a Boolean formula F (with no restriction on depth), over disjoint variable sets S_1,...,S_r. Does there exist an assignment to S_1 of Hamming weight k_1, such that for all assignments to S_2 of Hamming weight k_2, etc. (alternating 'there exists' and 'for all'), F is satisfied?\\n\\nSee W[1] for the definition of fixed-parameter reducibility.\\n\\nDefined in [DF99].\\n\\nContains AW[*], and is contained in AW[P].")
+
+Declaration(NamedIndividual(<https://ontoplex.org/AW*>))
+
 Declaration(NamedIndividual(:Parameterized_QBFSAT))
 ############################
 #   Class and Problem Assertions
@@ -29,14 +35,14 @@ ClassAssertion(Annotation(Annotation(:comment "The class AW[SAT] was defined in 
 AnnotationAssertion(rdfs:label :AW_SAT_ "AW[SAT]")
 AnnotationAssertion(rdfs:comment :AW_SAT_ "The class Alternating W[SAT].")
 # W[SAT]
-ClassAssertion(:Class :W_SAT_)
-AnnotationAssertion(rdfs:label :W_SAT_ "W[SAT]")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/W(SAT)> "W[SAT]")
 # AW[*]
-ClassAssertion(:Class <https://ontoplex.org/AW_*_>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/AW_*_> "AW[*]")
+ClassAssertion(:Class <https://ontoplex.org/AW*>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AW*> "AW[*]")
 # AW[P]
-ClassAssertion(:Class :AW_P_)
-AnnotationAssertion(rdfs:label :AW_P_ "AW[P]")
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AW(P)> "AW[P]")
 # Parameterized QBFSAT
 ClassAssertion(:Problem :Parameterized_QBFSAT)
 AnnotationAssertion(rdfs:label :Parameterized_QBFSAT "Parameterized QBFSAT")
@@ -46,12 +52,15 @@ AnnotationAssertion(rdfs:comment :Parameterized_QBFSAT "Given a Boolean formula 
 ############################
 # "Basically has the same relation to W[SAT] as PSPACE does to NP."
 # This is modeled by stating that AW[SAT] is the alternating version of W[SAT].
-ObjectPropertyAssertion(Annotation(Annotation(:comment "The defining paper [DF99] establishes the relationship between AW[SAT] and W[SAT] as being analogous to that between PSPACE and NP.") :reference "[DF99]") :isAlternatingVersionOf :AW_SAT_ :W_SAT_)
+ObjectPropertyAssertion(Annotation(Annotation(:comment "The defining paper [DF99] establishes the relationship between AW[SAT] and W[SAT] as being analogous to that between PSPACE and NP.") :reference "[DF99]") :isAlternatingVersionOf :AW_SAT_ <https://ontoplex.org/W(SAT)>)
 # "The class of decision problems ... that are fixed-parameter reducible to ... Parameterized QBFSAT"
 # This is modeled by stating that Parameterized QBFSAT is complete for AW[SAT] w.r.t. fixed-parameter reducibility.
 ObjectPropertyAssertion(Annotation(Annotation(:comment "Parameterized QBFSAT is the canonical hard problem for AW[SAT] under fixed-parameter reductions, as per its definition in [DF99].") :reference "[DF99]") :isHardFor_wrtFptReductions :Parameterized_QBFSAT :AW_SAT_)
 ObjectPropertyAssertion(Annotation(:comment "As the canonical complete problem, Parameterized QBFSAT is by definition a member of AW[SAT].") Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isMemberOf :Parameterized_QBFSAT :AW_SAT_)
 # "Contains AW[*], and is contained in AW[P]."
-ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[*] in AW[SAT] is stated in [DF99].") :reference "[DF99]") :isSubClassOf <https://ontoplex.org/AW_*_> :AW_SAT_)
-ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[SAT] in AW[P] is stated in [DF99].") :reference "[DF99]") :isSubClassOf :AW_SAT_ :AW_P_)
+ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[*] in AW[SAT] is stated in [DF99].") :reference "[DF99]") :isSubClassOf <https://ontoplex.org/AW*> :AW_SAT_)
+ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[SAT] in AW[P] is stated in [DF99].") :reference "[DF99]") :isSubClassOf :AW_SAT_ <https://ontoplex.org/AW(P)>)
+# The same classes are named AW(SAT), W(SAT) and AW(P) in other entries.
+
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFPReducibilityTo :AW_SAT_ :Parameterized_QBFSAT)
 )

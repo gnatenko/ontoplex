@@ -11,7 +11,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:QCMA))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QCMA "QCMA: Quantum Classical MA")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCMA "The class of decision problems for which a \"yes\" answer can be verified by a quantum computer with access to a classical proof. Also known as the subclass of of QMA with classical witnesses. Defined in [AN02].\\n\\nCalled '''MQA''' by Watrous [Wat09]. \\n\\nContains MA, and is contained in QMA.\\n\\nGiven a black-box group G and a subgroup H, the problem of testing non-membership in H has polynomial QCMA query complexity [AK06].\\n\\nSee [AK06] for a \"quantum oracle separation\" between QCMA and QMA.  No classical oracle separation between QCMA and QMA is currently known.\\n\\nThe problem GROUND STATE CONNECTIVITY, which intuitively asks whether a local Hamiltonian's ground space has an \"energy barrier\", is QCMA-complete [GS15]. Roughly: Given a local Hamiltonian H and ground states v and w, is there a polynomial-length sequence of local unitary operations mapping v to w, such that each intermediate state encountered remains in the ground space of H?")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCMA "The class of decision problems for which a \"yes\" answer can be verified by a quantum computer with access to a classical proof. Also known as the subclass of of QMA with classical witnesses. Defined in [AN02].\\n\\nCalled MQA by Watrous [Wat09].\\n\\nContains MA, and is contained in QMA.\\n\\nGiven a black-box group G and a subgroup H, the problem of testing non-membership in H has polynomial QCMA query complexity [AK06].\\n\\nSee [AK06] for a \"quantum oracle separation\" between QCMA and QMA. No classical oracle separation between QCMA and QMA is currently known.\\n\\nThe problem GROUND STATE CONNECTIVITY, which intuitively asks whether a local Hamiltonian's ground space has an \"energy barrier\", is QCMA-complete [GS15]. Roughly: Given a local Hamiltonian H and ground states v and w, is there a polynomial-length sequence of local unitary operations mapping v to w, such that each intermediate state encountered remains in the ground space of H?")
 Declaration(NamedIndividual(:QMA))
 Declaration(NamedIndividual(:MA))
 Declaration(NamedIndividual(:GROUND_STATE_CONNECTIVITY))
@@ -57,22 +57,20 @@ ObjectPropertyAssertion(
     :isHardFor :GROUND_STATE_CONNECTIVITY :QCMA
 )
 # ...testing non-membership in H has polynomial QCMA query complexity [AK06]
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[AK06]")
-    Annotation(:reference/arxiv "quant-ph/0604056")
-    Annotation(:comment "The text states the problem has 'polynomial QCMA query complexity', which is formalized as membership in the class QCMA.")
-    :isMemberOf :NonMembershipInH :QCMA
-)
+AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") :comment :NonMembershipInH "The problem has polynomial QCMA query complexity in the black-box group model; this is a statement about the number of queries to the group oracle, not membership in the class QCMA.")
 ############################
 #   Other Axioms
 ############################
 #   Oracle separations between QCMA and QMA
 ############################
-# Reified: the quantum-oracle separation [AK06] is a proven fact about relativized classes; whether a
-# classical-oracle (hence absolute) separation exists is open. A bare DifferentIndividuals would have
+# Reified: the quantum-oracle separation [AK06] is a proven fact about relativized classes. It is not a
+# classical-oracle separation and does not give an absolute one. A bare DifferentIndividuals would have
 # over-asserted unconditional inequality, so the fact is carried by this AbstractEntity instead.
 Declaration(NamedIndividual(:_oracle_separation_QCMA_QMA))
 ClassAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") :AbstractEntity :_oracle_separation_QCMA_QMA)
-AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") rdfs:comment :_oracle_separation_QCMA_QMA "[AK06] give a 'quantum oracle separation' between QCMA and QMA: there exists an oracle O relative to which QCMA and QMA are not equal (precise content in the fowl:tptp_annotation quantum_oracle_separation_QCMA_QMA).")
-AnnotationAssertion(Annotation(:hypothesis "true") rdfs:comment :_oracle_separation_QCMA_QMA "No classical oracle separation between QCMA and QMA is currently known; it is open whether they are equal relative to all classical oracles (formalized in the fowl:tptp_annotation conjecture_no_classical_oracle_separation).")
+AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") rdfs:comment :_oracle_separation_QCMA_QMA "[AK06] give a 'quantum oracle separation' between QCMA and QMA: there exists a quantum oracle A relative to which QMA is not contained in QCMA (precise content in the fowl:tptp_annotation qcma_qma_quantum_oracle_separation of QCMA).")
+AnnotationAssertion(:comment :_oracle_separation_QCMA_QMA "The Zoo text says that no classical oracle separation between QCMA and QMA is currently known. This is outdated: Bostanci, Haferkamp, Nirkhe and Zhandry, Separating QMA from QCMA with a classical oracle (arXiv 2511.09551, DOI 10.1145/3798129.3800776), construct one. The result of [AK06] uses a quantum oracle.")
+# QCMA is the subclass of QMA with classical witnesses.
+ObjectPropertyAssertion(:isRestrictedVersionOf :QCMA :QMA)
+AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") fowl:tptp_annotation :QCMA "fof(qcma_qma_quantum_oracle_separation, axiom, (?[A]: (is_quantum_oracle(A) & ~ 'isSubClassOf'(relativize('QMA', A), relativize('QCMA', A))))).")
 )

@@ -10,7 +10,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NP_log "Same as NP/poly, ex
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:EXP))
 Declaration(NamedIndividual(:P))
-Declaration(NamedIndividual(:P_parallel_NP))
+Declaration(NamedIndividual(<https://ontoplex.org/P~!!NP>))
 Declaration(NamedIndividual(:SAT))
 ############################
 #   Individual Annotations
@@ -20,8 +20,8 @@ AnnotationAssertion(rdfs:comment :NP_log "The class NP with logarithmic advice."
 AnnotationAssertion(rdfs:label :NP "NP")
 AnnotationAssertion(rdfs:label :EXP "EXP")
 AnnotationAssertion(rdfs:label :P "P")
-AnnotationAssertion(rdfs:label :P_parallel_NP "P[power]||NP")
-AnnotationAssertion(rdfs:comment :P_parallel_NP "The class of problems decidable in polynomial time with a non-adaptive oracle for an NP-complete problem.")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~!!NP> "P[power]||NP")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~!!NP> "The class of problems decidable in polynomial time with a non-adaptive oracle for an NP-complete problem.")
 AnnotationAssertion(rdfs:label :SAT "SAT")
 AnnotationAssertion(rdfs:comment :SAT "The Boolean satisfiability problem, a canonical NP-complete problem used as an oracle for the class NP.")
 ############################
@@ -31,7 +31,7 @@ ClassAssertion(:Class :NP_log)
 ClassAssertion(:Class :NP)
 ClassAssertion(:Class :EXP)
 ClassAssertion(:Class :P)
-ClassAssertion(:Class.Relative :P_parallel_NP)
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~!!NP>)
 ClassAssertion(:Oracle :SAT)
 ############################
 #   Object Property Assertions
@@ -40,8 +40,9 @@ ClassAssertion(:Oracle :SAT)
 # This implies that NP/log is the class NP extended by logarithmic advice.
 ObjectPropertyAssertion(:extendsByAdvice_logarithmic :NP_log :NP)
 # Definition of the class P[power]||NP
-ObjectPropertyAssertion(:hasBase :P_parallel_NP :P)
-ObjectPropertyAssertion(:hasPower :P_parallel_NP :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~!!NP> :P)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~!!NP> :NP)
 ############################
 #   Complex Axioms
 ############################
@@ -50,4 +51,5 @@ ObjectPropertyAssertion(:hasPower :P_parallel_NP :SAT)
 # It is formalised using a TPTP annotation. The annotation is attached to an
 # AnnotationAssertion axiom, which is a standard way to represent facts that
 # do not fit into the standard OWL axiom patterns.
+AnnotationAssertion(Annotation(:reference/zoo "[FK05]") Annotation(:reference/doi "10.1109/CCC.2005.15") Annotation(rdfs:comment "EXP is a subclass of NP/log if and only if EXP is equal to P[power]||NP.") fowl:tptp_annotation :NP_log "fof(fk05_theorem, axiom, ('isSubClassOf'('EXP', 'NP_log') <=> 'isEqualTo'('EXP', 'P~!!NP'))).")
 )

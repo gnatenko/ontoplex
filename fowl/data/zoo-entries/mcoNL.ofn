@@ -35,9 +35,5 @@ ObjectPropertyAssertion(
 )
 # mcoNL does not equal mNL.
 # Shown in [GS90]
-DifferentIndividuals(
-    Annotation(:reference/zoo "[GS90]")
-    Annotation(:reference/doi "10.1017/cbo9780511526633.006")
-    :mcoNL :mNL
-)
+NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[GS90]") Annotation(:reference/doi "10.1017/cbo9780511526633.006") :isEqualTo :mcoNL :mNL)
 )

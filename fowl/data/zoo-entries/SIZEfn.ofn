@@ -1,0 +1,15 @@
+# SIZEfn: Zoo entry added on 28 December 2026
+Prefix(:=<https://ontoplex.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
+Ontology(
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/SIZE(f(n))> "SIZE(f(n)): Circuit Size f(n)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/SIZE(f(n))> "See CSIZE(f(n)).")
+Declaration(NamedIndividual(<https://ontoplex.org/SIZE(f(n))>))
+ClassAssertion(:Class <https://ontoplex.org/SIZE(f(n))>)
+Declaration(NamedIndividual(<https://ontoplex.org/CSIZE(f(n))>))
+ClassAssertion(:Class <https://ontoplex.org/CSIZE(f(n))>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/SIZE(f(n))> "Circuit Size f(n)")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/SIZE(f(n))> "Another name of CSIZE(f(n)).")
+ObjectPropertyAssertion(:isEqualTo <https://ontoplex.org/SIZE(f(n))> <https://ontoplex.org/CSIZE(f(n))>)
+)

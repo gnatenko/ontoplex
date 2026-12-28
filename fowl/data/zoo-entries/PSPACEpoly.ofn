@@ -6,10 +6,13 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 
 Ontology(
-
 Declaration(NamedIndividual(:PSPACE_poly))
+ClassAssertion(:Class :PSPACE_poly)
+Declaration(NamedIndividual(<https://ontoplex.org/QMA/qpoly>))
+ClassAssertion(:Class <https://ontoplex.org/QMA/qpoly>)
+
 Declaration(NamedIndividual(:PSPACE))
-Declaration(NamedIndividual(:QMA_qpoly))
+
 Declaration(NamedIndividual(:QMA))
 
 ############################
@@ -18,7 +21,6 @@ Declaration(NamedIndividual(:QMA))
 
 # Class: PSPACE/poly
 
-ClassAssertion(:Class :PSPACE_poly)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PSPACE_poly "PSPACE/poly: PSPACE With Polynomial-Size Advice")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSPACE_poly "Contains QMA/qpoly [Aar06b].")
 AnnotationAssertion(rdfs:label :PSPACE_poly "PSPACE/poly")
@@ -34,14 +36,12 @@ AnnotationAssertion(rdfs:label :PSPACE "PSPACE")
 
 # Class: QMA/qpoly
 
-ClassAssertion(:Class :QMA_qpoly)
-AnnotationAssertion(rdfs:label :QMA_qpoly "QMA/qpoly")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/QMA/qpoly> "QMA/qpoly")
 
 # Definition of QMA/qpoly
 # The /qpoly suffix means "with quantum polynomial-size advice".
-# We approximate this with the existing :extendsByAdvice_polynomial relation.
-ObjectPropertyAssertion(Annotation(rdfs:comment "The /qpoly suffix stands for quantum polynomial-size advice. This is represented using the classical :extendsByAdvice_polynomial relation as the ontology does not provide a more specific one.") :extendsByAdvice_polynomial :QMA_qpoly :QMA)
 
+ObjectPropertyAssertion(:extendsByAdvice_quantumPolynomial <https://ontoplex.org/QMA/qpoly> :QMA)
 
 # Class: QMA
 
@@ -53,6 +53,6 @@ AnnotationAssertion(rdfs:label :QMA "QMA")
 ############################
 
 # PSPACE/poly contains QMA/qpoly [Aar06b].
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar06b]") Annotation(:reference/arxiv "quant-ph/0510230") Annotation(:reference/doi "10.1109/ccc.2006.36") :isSubClassOf :QMA_qpoly :PSPACE_poly)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar06b]") Annotation(:reference/arxiv "quant-ph/0510230") Annotation(:reference/doi "10.1109/ccc.2006.36") :isSubClassOf <https://ontoplex.org/QMA/qpoly> :PSPACE_poly)
 
 )

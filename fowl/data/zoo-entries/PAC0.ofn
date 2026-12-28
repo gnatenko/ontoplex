@@ -4,27 +4,27 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
-  Declaration(NamedIndividual(<https://ontoplex.org/C_=AC^0>))
-  Declaration(NamedIndividual(<https://ontoplex.org/DiffAC^0>))
-  Declaration(NamedIndividual(<https://ontoplex.org/PAC^0>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/PAC^0> "PAC^0: Probabilistic AC^0")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PAC^0> "The Political Action Committee for computational complexity research.\\n\\nThe class of problems for which there exists a DiffAC^0 function f such that the answer is \"yes\" on input x if and only if f(x)>0.\\n\\nEquals TC^0 and C_=AC^0 under logspace uniformity [ABL98].")
-  Declaration(NamedIndividual(<https://ontoplex.org/TC^0>))
-  ClassAssertion(:Class <https://ontoplex.org/C_=AC^0>)
-  ClassAssertion(:Class <https://ontoplex.org/DiffAC^0>)
-  ClassAssertion(:Class <https://ontoplex.org/PAC^0>)
-  ClassAssertion(:Class <https://ontoplex.org/TC^0>)
+  Declaration(NamedIndividual(<https://ontoplex.org/C_=AC~0>))
+  Declaration(NamedIndividual(<https://ontoplex.org/DiffAC~0>))
+  Declaration(NamedIndividual(<https://ontoplex.org/PAC~0>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/PAC~0> "PAC^0: Probabilistic AC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PAC~0> "The Political Action Committee for computational complexity research.\\n\\nThe class of problems for which there exists a DiffAC^0 function f such that the answer is \"yes\" on input x if and only if f(x)>0.\\n\\nEquals TC^0 and C_=AC^0 under logspace uniformity [ABL98].")
+  Declaration(NamedIndividual(<https://ontoplex.org/TC~0>))
+  ClassAssertion(:Class <https://ontoplex.org/C_=AC~0>)
+  ClassAssertion(:Class <https://ontoplex.org/DiffAC~0>)
+  ClassAssertion(:Class <https://ontoplex.org/PAC~0>)
+  ClassAssertion(:Class <https://ontoplex.org/TC~0>)
   AnnotationAssertion(
     rdfs:comment
-    <https://ontoplex.org/PAC^0>
+    <https://ontoplex.org/PAC~0>
     "The class of problems for which there exists a DiffAC[power]0 function f such that the answer is yes on input x if and only if f(x)>0."
   )
   AnnotationAssertion(
     rdfs:comment
-    <https://ontoplex.org/PAC^0>
+    <https://ontoplex.org/PAC~0>
     "The Political Action Committee for computational complexity research."
   )
-  AnnotationAssertion(rdfs:label <https://ontoplex.org/PAC^0> "Probabilistic AC[power]0")
+  AnnotationAssertion(rdfs:label <https://ontoplex.org/PAC~0> "Probabilistic AC[power]0")
   
   ObjectPropertyAssertion(
     Annotation(:comment "This equality holds under logspace uniformity")
@@ -32,8 +32,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PAC^0>
     Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-020/")
     Annotation(:reference/doi "10.1007/bfb0055790")
     :isEqualTo
-    <https://ontoplex.org/PAC^0>
-    <https://ontoplex.org/C_=AC^0>
+    <https://ontoplex.org/PAC~0>
+    <https://ontoplex.org/C_=AC~0>
   )
   ObjectPropertyAssertion(
     Annotation(:comment "This equality holds under logspace uniformity")
@@ -41,7 +41,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PAC^0>
     Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1998/TR98-020/")
     Annotation(:reference/doi "10.1007/bfb0055790")
     :isEqualTo
-    <https://ontoplex.org/PAC^0>
-    <https://ontoplex.org/TC^0>
+    <https://ontoplex.org/PAC~0>
+    <https://ontoplex.org/TC~0>
   )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/C_=AC~0> "C_=AC^0")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/DiffAC~0> "DiffAC^0")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/TC~0> "TC^0")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/PAC~0> "fof(pac0_definition, axiom, (![P]: ('isMemberOf'(P, 'PAC~0') <=> (?[F]: ('isMemberOf'(F, 'DiffAC~0') & (![X]: (accepts(P, X) <=> $greater(apply(F, X), 0)))))))).")
 )

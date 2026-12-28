@@ -4,26 +4,31 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
-Declaration(NamedIndividual(:ParityP_cc))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :ParityP_cc "⊕P^cc: Communication Complexity ⊕P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ParityP_cc "Is not contained in UPP^cc [For02].\\n\\nDoes not contain ZPP^cc if partial functions are allowed [GPW16b].\\n\\nThe complexity measure associated with ⊕P^cc is equivalent to the log of the rank of the communication matrix over GF(2).")
-Declaration(NamedIndividual(:UPP_cc))
-Declaration(NamedIndividual(:ZPP_cc))
+Declaration(NamedIndividual(:ZPPcc_partial))
+ClassAssertion(:Class :ZPPcc_partial)
+Declaration(NamedIndividual(<https://ontoplex.org/ParityP~cc>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/ParityP~cc> "⊕P^cc: Communication Complexity ⊕P")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/ParityP~cc> "Is not contained in UPP^cc [For02].\\n\\nDoes not contain ZPP^cc if partial functions are allowed [GPW16b].\\n\\nThe complexity measure associated with ⊕P^cc is equivalent to the log of the rank of the communication matrix over GF(2).")
+Declaration(NamedIndividual(<https://ontoplex.org/UPP~cc>))
+
 ############################
 #   Class Assertions
 ############################
-ClassAssertion(:Class :ParityP_cc)
-ClassAssertion(:Class :UPP_cc)
-ClassAssertion(:Class :ZPP_cc)
+ClassAssertion(:Class <https://ontoplex.org/ParityP~cc>)
+ClassAssertion(:Class <https://ontoplex.org/UPP~cc>)
+
 ############################
 #   Annotations
 ############################
-AnnotationAssertion(rdfs:label :ParityP_cc "⊕P[power]cc")
-AnnotationAssertion(Annotation(:reference/zoo "[For02]") Annotation(:reference/doi "10.1016/S0022-0000(02)00019-3") :hasEquivalentComplexityMeasure :ParityP_cc "the log of the rank of the communication matrix over GF(2)")
-AnnotationAssertion(rdfs:label :UPP_cc "UPP[power]cc")
-AnnotationAssertion(rdfs:comment :UPP_cc "The communication complexity version of UPP.")
-AnnotationAssertion(rdfs:label :ZPP_cc "ZPP[power]cc")
-AnnotationAssertion(rdfs:comment :ZPP_cc "The communication complexity version of ZPP.")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ParityP~cc> "⊕P[power]cc")
+Declaration(NamedIndividual(:log_GF2_rank))
+ClassAssertion(:AbstractEntity :log_GF2_rank)
+AnnotationAssertion(:comment :log_GF2_rank "The log of the rank of the communication matrix over GF(2).")
+ObjectPropertyAssertion(:hasEquivalentMeasure <https://ontoplex.org/ParityP~cc> :log_GF2_rank)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/UPP~cc> "UPP[power]cc")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/UPP~cc> "The communication complexity version of UPP.")
+AnnotationAssertion(rdfs:label :ZPPcc_partial "ZPP^cc (partial)")
+
 ############################
 #   Object Property Assertions
 ############################
@@ -31,14 +36,9 @@ AnnotationAssertion(rdfs:comment :ZPP_cc "The communication complexity version o
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[For02]")
     Annotation(:reference/doi "10.1016/S0022-0000(02)00019-3")
-    :isNotSubClassOf :ParityP_cc :UPP_cc
+    :isNotSubClassOf <https://ontoplex.org/ParityP~cc> <https://ontoplex.org/UPP~cc>
 )
 # Does not contain ZPP[power]cc if partial functions are allowed [GPW16b].
-# This is equivalent to: ZPP[power]cc is not a subclass of ⊕P[power]cc.
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[GPW16b]")
-    Annotation(:reference/doi "10.1007/s00037-018-0166-6")
-    Annotation(:comment "This holds if partial functions are allowed.")
-    :isNotSubClassOf :ZPP_cc :ParityP_cc
-)
+# This is equivalent to: ZPP[power]cc, defined with partial functions, is not a subclass of ⊕P[power]cc.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GPW16b]") Annotation(:reference/doi "10.1007/s00037-018-0166-6") Annotation(:comment "This holds if partial functions are allowed.") :isNotSubClassOf :ZPPcc_partial <https://ontoplex.org/ParityP~cc>)
 )

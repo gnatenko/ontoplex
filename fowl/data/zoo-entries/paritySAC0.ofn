@@ -10,11 +10,9 @@ Ontology(
   Declaration(NamedIndividual(<https://ontoplex.org/⊕SAC0>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/⊕SAC0> "⊕SAC^0: AC^0 With Unbounded Parity Gates")
   ClassAssertion(:Class <https://ontoplex.org/⊕SAC0>)
-  ClassAssertion(:Class <https://ontoplex.org/AC^0>)
+  ClassAssertion(:Class <https://ontoplex.org/AC~0>)
   AnnotationAssertion(rdfs:label <https://ontoplex.org/⊕SAC0> "paritySAC^0")
   ObjectPropertyAssertion(
-    Annotation(<https://ontoplex.org/zoo/head> "⊕SAC<sup>0</sup>")
-    Annotation(<https://ontoplex.org/zoo/body> "AC<sup>0</sup> With Unbounded Parity Gates")
-    :isParityVersionOf <https://ontoplex.org/⊕SAC0> <https://ontoplex.org/AC^0>
+    :isParityVersionOf <https://ontoplex.org/⊕SAC0> <https://ontoplex.org/AC~0>
   )
 )

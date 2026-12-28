@@ -7,9 +7,11 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Mod_kP))
+ClassAssertion(:Class :Mod_kP)
 Declaration(NamedIndividual(:ModP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :ModP "ModP: Mod_kP With Arbitrary k")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModP "The class of decision problems solvable by a Mod_kP machine where k can vary depending on the input.  The only requirement is that 0^k be computable in polynomial time.\\n\\nDefined in [KT96], where it was also shown that ModP is contained in AmpMP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModP "The class of decision problems solvable by a Mod_kP machine where k can vary depending on the input. The only requirement is that 0^k be computable in polynomial time.\\n\\nDefined in [KT96], where it was also shown that ModP is contained in AmpMP.")
 Declaration(NamedIndividual(:AmpMP))
 ############################
 #   Individual Axioms
@@ -33,4 +35,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/s002240000004")
     :isSubClassOf :ModP :AmpMP
 )
+# A fixed k is a special case of a k that varies with the input, so every Mod_kP is contained in ModP.
+ObjectPropertyAssertion(:isSubClassOf :Mod_kP :ModP)
+AnnotationAssertion(fowl:tptp_annotation :ModP "fof(mod_kp_in_modp, axiom, (![K:$int]: ($greater(K, 1) => 'isSubClassOf'(mod_k_p(K), 'ModP')))).")
 )

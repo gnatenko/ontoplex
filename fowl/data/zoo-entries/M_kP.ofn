@@ -21,7 +21,7 @@ Declaration(NamedIndividual(:PSPACE))
 ClassAssertion(:Class :PSPACE)
 Declaration(NamedIndividual(:MkP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MkP "(M_k)P: Acceptance Mechanism by Monoid M_k")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MkP "A monoid is a set with an associative operation and an identity element (so it's like a group, except that it need not have inverses).\\n\\nThen (M_k)P is the class of decision problems solvable by an NP machine with the following acceptance mechanism.  The i^th computation path (under some lexicographic ordering) outputs an element m_i of M_k.  Then the machine accepts if and only if m_1m_2...m_s is the identity (where s is the number of paths).\\n\\nDefined by Hertrampf [Her97], who also showed the following (in the special case M is a group):\\n\\nIf G is any nonsolvable group (for example S_5, the symmetric group on 5 elements), then (G)P = PSPACE.\\n(Z_k)P = coMod_kP, where Z_k is the cyclic group on k elements.\\nIf |G|=k, then (G)P contains coMod_kP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MkP "A monoid is a set with an associative operation and an identity element (so it's like a group, except that it need not have inverses).\\n\\nThen (M_k)P is the class of decision problems solvable by an NP machine with the following acceptance mechanism. The i^th computation path (under some lexicographic ordering) outputs an element m_i of M_k. Then the machine accepts if and only if m_1m_2...m_s is the identity (where s is the number of paths).\\n\\nDefined by Hertrampf [Her97], who also showed the following (in the special case M is a group):\\n\\n* If G is any nonsolvable group (for example S_5, the symmetric group on 5 elements), then (G)P = PSPACE.\\n* (Z_k)P = coMod_kP, where Z_k is the cyclic group on k elements.\\n\\n* If |G|=k, then (G)P contains coMod_kP.")
 ClassAssertion(:Class :MkP)
 AnnotationAssertion(rdfs:comment :MkP "The class (M_k)P, defined by an acceptance mechanism based on a monoid M_k.")
 Declaration(NamedIndividual(:S5P))
@@ -33,12 +33,12 @@ AnnotationAssertion(rdfs:comment :ZkP "The class (Z_k)P, based on the cyclic gro
 Declaration(NamedIndividual(:GkP))
 ClassAssertion(:Class :GkP)
 AnnotationAssertion(rdfs:comment :GkP "The class (G)P, for a generic group G of order k.")
-Declaration(NamedIndividual(:ModkP))
-ClassAssertion(:Class :ModkP)
-AnnotationAssertion(rdfs:comment :ModkP "The class Mod_kP, for a generic integer k > 0.")
-Declaration(NamedIndividual(:coModkP))
-ClassAssertion(:Class :coModkP)
-AnnotationAssertion(rdfs:comment :coModkP "The class coMod_kP, for a generic integer k > 0.")
+Declaration(NamedIndividual(:Mod_kP))
+ClassAssertion(:Class :Mod_kP)
+AnnotationAssertion(rdfs:comment :Mod_kP "The class Mod_kP, for a generic integer k > 0.")
+Declaration(NamedIndividual(:coMod_kP))
+ClassAssertion(:Class :coMod_kP)
+AnnotationAssertion(rdfs:comment :coMod_kP "The class coMod_kP, for a generic integer k > 0.")
 # Abstract Entities for Monoids and Parameters
 Declaration(NamedIndividual(:Mk))
 ClassAssertion(:AbstractEntity :Mk)
@@ -74,10 +74,10 @@ ObjectPropertyAssertion(:extendsByMonoidAcceptance :GkP :P)
 ObjectPropertyAssertion(:hasAcceptanceMonoid :GkP :Gk)
 ObjectPropertyAssertion(:hasOrder :Gk :_k)
 # Definition of coMod_kP
-ObjectPropertyAssertion(:isModkVersionOf :ModkP :P)
-ObjectPropertyAssertion(:hasModulus :ModkP :_k)
-ObjectPropertyAssertion(:isClassOfComplementsFor :coModkP :ModkP)
-ObjectPropertyAssertion(:hasModulus :coModkP :_k) # The modulus is a defining characteristic for the complement class as well.
+ObjectPropertyAssertion(:isMod_kVersionOf :Mod_kP :P)
+ObjectPropertyAssertion(:hasModulus :Mod_kP :_k)
+ObjectPropertyAssertion(:isClassOfComplementsFor :coMod_kP :Mod_kP)
+ObjectPropertyAssertion(:hasModulus :coMod_kP :_k) # The modulus is a defining characteristic for the complement class as well.
 # Fact: If G is any nonsolvable group (e.g., S_5), then (G)P = PSPACE.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Her97]")
@@ -90,13 +90,15 @@ ObjectPropertyAssertion(
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Her97]")
     Annotation(:reference/doi "10.1109/ccc.1997.612317")
-    :isEqualTo :ZkP :coModkP
+    :isEqualTo :ZkP :coMod_kP
 )
 # Fact: If |G|=k, then (G)P contains coMod_kP.
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Her97]")
     Annotation(:reference/doi "10.1109/ccc.1997.612317")
     Annotation(rdfs:comment "This assertion formalizes that for a generic group G of order k, the class (G)P contains coMod_kP. The genericity is established by linking both class definitions to the same abstract parameter _k.")
-    :isSubClassOf :coModkP :GkP
+    :isSubClassOf :coMod_kP :GkP
 )
+AnnotationAssertion(Annotation(:reference/zoo "[Her97]") Annotation(:reference/doi "10.1109/ccc.1997.612317") fowl:tptp_annotation :S5P "fof(nonsolvable_group_p_is_pspace, axiom, (![C, G]: ((is_finite_group(G) & ~ is_solvable_group(G) & 'hasAcceptanceMonoid'(C, G) & 'extendsByMonoidAcceptance'(C, 'P')) => 'isEqualTo'(C, 'PSPACE')))).")
+AnnotationAssertion(fowl:tptp_annotation :S5 "fof(s5_is_nonsolvable_group, axiom, (is_finite_group('S5') & ~ is_solvable_group('S5'))).")
 )

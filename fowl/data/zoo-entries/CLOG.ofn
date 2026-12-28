@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
+ClassAssertion(:Class <https://ontoplex.org/NC~1>)
     ############################
     # Declaration of New Properties
     ############################
@@ -24,7 +26,7 @@ Ontology(
     ############################
     Declaration(NamedIndividual(:CLOG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :CLOG "CLOG: Continuous Logarithmic-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :CLOG "Roughly, the class of continuous problems solvable by an ordinary differential equation (ODE) with convergence time logarithmic in the size of the input.  The vector field of the ODE is specified by an NC^1 formula, with n parameters that represent the input.  The point to which the ODE converges (assuming it does) is the output.\\n\\nDefined in [BSF02], which should be consulted for more details.\\n\\n[BSF02] show that finding the maximum of n integers is in CLOG.  Thus, CLOG is best thought of as the continuous-time analog of NC^1, not of DTIME(log n).\\n\\nContained in CP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :CLOG "Roughly, the class of continuous problems solvable by an ordinary differential equation (ODE) with convergence time logarithmic in the size of the input. The vector field of the ODE is specified by an NC^1 formula, with n parameters that represent the input. The point to which the ODE converges (assuming it does) is the output.\\n\\nDefined in [BSF02], which should be consulted for more details.\\n\\n[BSF02] show that finding the maximum of n integers is in CLOG. Thus, CLOG is best thought of as the continuous-time analog of NC^1, not of DTIME(log n).\\n\\nContained in CP.")
     ClassAssertion(:Class :CLOG)
     AnnotationAssertion(rdfs:label :CLOG "Continuous Logarithmic-Time")
     AnnotationAssertion(:reference/zoo :CLOG "[BSF02]")
@@ -40,8 +42,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CLOG "Roughly, the class of
     Declaration(NamedIndividual(:MAX))
     ClassAssertion(:Problem :MAX)
     AnnotationAssertion(rdfs:label :MAX "Finding the maximum of n integers")
-    ClassAssertion(:Class <https://ontoplex.org/NC^1>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/NC^1> "NC[power]1")
+    
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~1> "NC[power]1")
     Declaration(NamedIndividual(:DTIMELog))
     ClassAssertion(:Class :DTIMELog)
     AnnotationAssertion(rdfs:label :DTIMELog "DTIME(log n)")
@@ -53,7 +55,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :CLOG "Roughly, the class of
     # CLOG is contained in CP.
     ObjectPropertyAssertion(:isSubClassOf :CLOG :CP)
     # CLOG is the continuous-time analog of NC[power]1
-    ObjectPropertyAssertion(:isContinuousAnalogOf :CLOG <https://ontoplex.org/NC^1>)
+    ObjectPropertyAssertion(:isContinuousAnalogOf :CLOG <https://ontoplex.org/NC~1>)
     # Finding the maximum of n integers is in CLOG.
     ObjectPropertyAssertion(Annotation(:reference/zoo "[BSF02]") Annotation(:reference/doi "10.1006/jcom.2001.0581") :isMemberOf :MAX :CLOG)
+AnnotationAssertion(Annotation(rdfs:comment "This formalises the part of the definition stating that CLOG is not the analog of DTIME(log n).") fowl:tptp_annotation :CLOG "fof(clog_not_analog_of_dtimelog, axiom, (~ 'isContinuousAnalogOf'('CLOG', 'DTIMELog'))).")
+# DTIME(log n) is deterministic logarithmic time.
+ObjectPropertyAssertion(:dTime :DTIMELog :Log)
 )

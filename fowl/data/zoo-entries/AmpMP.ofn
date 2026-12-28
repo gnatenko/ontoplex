@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/#P>))
+ClassAssertion(:Class <https://ontoplex.org/#P>)
 ############################
 #   New Object Properties
 ############################
@@ -12,7 +14,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:AmpMP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :AmpMP "AmpMP: Amplifiable MP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :AmpMP "The class of decision problems such that for some #P function f(x,0^m),\\n\\nThe answer on input x is 'yes' if and only if the middle bit of f(x) is 1.\\nThe m bits of f(x) to the left and right of the middle bit are all 0.\\n\\nDefined in [GKR+95].\\n\\nContains PH and ModPH. Contained in MP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :AmpMP "The class of decision problems such that for some #P function f(x,0^m),\\n\\n* The answer on input x is 'yes' if and only if the middle bit of f(x) is 1.\\n* The m bits of f(x) to the left and right of the middle bit are all 0.\\n\\nDefined in [GKR+95].\\n\\nContains PH and ModPH. Contained in MP.")
 Declaration(NamedIndividual(:MP))
 Declaration(NamedIndividual(:ModPH))
 Declaration(NamedIndividual(:PH))
@@ -42,4 +44,5 @@ ObjectPropertyAssertion(:isSubClassOf :PH :AmpMP)
 ObjectPropertyAssertion(:isSubClassOf :ModPH :AmpMP)
 # AmpMP is Contained in MP.
 ObjectPropertyAssertion(:isSubClassOf :AmpMP :MP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[GKR+95]") :isMiddleBitVersionOf :AmpMP <https://ontoplex.org/#P>)
 )

@@ -2,7 +2,6 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-Prefix(ontoplex:=<https://ontoplex.org/>)
 Ontology(
     Declaration(NamedIndividual(:LIN))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :LIN "LIN: Linear Time")

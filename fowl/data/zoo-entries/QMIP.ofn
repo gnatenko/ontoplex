@@ -15,7 +15,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:QMIP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QMIP "QMIP: Quantum Multi-Prover Interactive Proofs")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMIP "The quantum generalization of MIP, and the multi-prover generalization of QIP.\\n\\nA quantum multi-prover interactive proof system is the same as a classical one, except that all messages and verifier computations are quantum.  As in MIP, there is no communication among the provers; however, the provers share unlimited prior entanglement.  The number of provers and number of rounds can both be polynomial in n.\\n\\nDefined in [KM02].\\n\\nShown to be equal to MIP* in [RUV12], and thus RE [JNVWY20].\\n\\nQMIP contains NEXP simply because MIP* contains NEXP [IV12]. Since we know that NEXP = QMIP_ne, this tells us that giving the provers unlimited prior entanglement does not make the class less powerful.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMIP "The quantum generalization of MIP, and the multi-prover generalization of QIP.\\n\\nA quantum multi-prover interactive proof system is the same as a classical one, except that all messages and verifier computations are quantum. As in MIP, there is no communication among the provers; however, the provers share unlimited prior entanglement. The number of provers and number of rounds can both be polynomial in n.\\n\\nDefined in [KM02].\\n\\nShown to be equal to MIP* in [RUV12], and thus RE [JNVWY20].\\n\\nQMIP contains NEXP simply because MIP* contains NEXP [IV12]. Since we know that NEXP = QMIP_ne, this tells us that giving the provers unlimited prior entanglement does not make the class less powerful.")
 Declaration(NamedIndividual(:MIP))
 Declaration(NamedIndividual(:QIP))
 Declaration(NamedIndividual(<https://ontoplex.org/MIP*>))
@@ -49,13 +49,13 @@ AnnotationAssertion(:comment :QMIP_ne "QMIP where the provers do not share prior
 #   Object Property Assertions
 ############################
 # "The quantum generalization of MIP"
-ObjectPropertyAssertion(:extendsByQuantum :QMIP :MIP)
+ObjectPropertyAssertion(:extendsByQuantumness :QMIP :MIP)
 # "and the multi-prover generalization of QIP"
 ObjectPropertyAssertion(:extendsByMultiProver :QMIP :QIP)
 # "Shown to be equal to MIP* in [RUV12]"
 ObjectPropertyAssertion(Annotation(:reference/zoo "[RUV12]") Annotation(:reference/doi "10.1145/2422436.2422473") :isEqualTo :QMIP <https://ontoplex.org/MIP*>)
 # "and thus RE [JNVWY20]"
-ObjectPropertyAssertion(Annotation(:reference/zoo "[JNVWY20]") Annotation(:reference/doi "10.1007/springerreference_5823") :isEqualTo :QMIP :RE)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[JNVWY20]") Annotation(:reference/arxiv "2001.04383") :isEqualTo :QMIP :RE)
 # "QMIP contains NEXP simply because MIP* contains NEXP [IV12]."
 ObjectPropertyAssertion(:isSubClassOf :NEXP :QMIP)
 # The premise for the previous statement:

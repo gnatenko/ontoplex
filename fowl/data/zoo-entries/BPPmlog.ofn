@@ -6,12 +6,11 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
-Prefix(ontoplex:=<https://ontoplex.org/>)
 Ontology(
 Declaration(NamedIndividual(:BPP))
 Declaration(NamedIndividual(<https://ontoplex.org/BPP/mlog>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BPP/mlog> "BPP/mlog: BPP With Logarithmic Deterministic Merlin-Like Advice")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BPP/mlog> "The class of problems solvable by a syntactic BPP machine with O(log n) advice bits that depend only on the input length n.  If the advice is good, the output must be correct with probability at least 2/3.  If it is bad, it need not be.\\n\\nContained in BPP/rlog.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BPP/mlog> "The class of problems solvable by a syntactic BPP machine with O(log n) advice bits that depend only on the input length n. If the advice is good, the output must be correct with probability at least 2/3. If it is bad, it need not be.\\n\\nContained in BPP/rlog.")
 Declaration(NamedIndividual(<https://ontoplex.org/BPP/rlog>))
 ############################
 #   Individual: BPP/mlog
@@ -32,4 +31,6 @@ ObjectPropertyAssertion(
 )
 # BPP/mlog is contained in BPP/rlog
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BPP/mlog> <https://ontoplex.org/BPP/rlog>)
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP/mlog> "fof(bpp_mlog_definition, axiom, (![L]: ('isMemberOf'(L, 'BPP/mlog') <=> (?[M, A]: (is_bpp_machine(M) & is_advice_function(A) & is_logarithmic_size(A) & (![X]: (('isMemberOf'(X, L) => $greatereq(probability(accepts(M, X, apply(A, length(X)))), $quotient(2, 3))) & (~ 'isMemberOf'(X, L) => $lesseq(probability(accepts(M, X, apply(A, length(X)))), $quotient(1, 3)))))))))).")
+AnnotationAssertion(Annotation(rdfs:comment "BPP/mlog and BPP/rlog are not equal relative to any oracle.") fowl:tptp_annotation <https://ontoplex.org/BPP/mlog> "fof(bpp_mlog_neq_bpp_rlog_rel, axiom, (![O]: (~ 'isEqualTo'(relativize('BPP/mlog', O), relativize('BPP/rlog', O))))).")
 )

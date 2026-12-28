@@ -12,7 +12,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:RL))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RL "RL: Randomized Logarithmic-Space")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :RL "Has the same relation to L as RP does to P.  The randomized machine must halt with probability 1 on any input.  It must also run in polynomial time (since otherwise we would just get\\nNL).\\n\\nContains R_HL.\\n\\nContained in SC [Nis92].\\n\\n[RTV05] give strong evidence that RL = L.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :RL "Has the same relation to L as RP does to P. The randomized machine must halt with probability 1 on any input. It must also run in polynomial time (since otherwise we would just get\\nNL).\\n\\nContains R_HL.\\n\\nContained in SC [Nis92].\\n\\n[RTV05] give strong evidence that RL = L.")
 Declaration(NamedIndividual(:L))
 Declaration(NamedIndividual(:RP))
 Declaration(NamedIndividual(:P))
@@ -53,7 +53,7 @@ ClassAssertion(:Bound :Poly)
 # "Randomized Logarithmic-Space"
 ObjectPropertyAssertion(:rSpace :RL :Log)
 # "It must also run in polynomial time"
-ObjectPropertyAssertion(:rTime :RL :Poly)
+# Not stated with :rTime, which would define RL as randomized polynomial time (RP). See the comment on :RL.
 # "Has the same relation to L as RP does to P."
 ObjectPropertyAssertion(:extendsByRandomness :RL :L)
 # "Contains R_HL."
@@ -61,10 +61,17 @@ ObjectPropertyAssertion(:isSubClassOf :R_HL :RL)
 # "Contained in SC [Nis92]."
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") :isSubClassOf :RL :SC)
 # "[RTV05] give strong evidence that RL = L."
-ObjectPropertyAssertion(Annotation(Annotation(:hypothesis "") :reference "[RTV05]") :isEqualTo :RL :L)
+Declaration(NamedIndividual(:_claim_RL_2))
+ClassAssertion(:Claim :_claim_RL_2)
+AnnotationAssertion(:claimStatus :_claim_RL_2 "conjectured")
+AnnotationAssertion(:claimRelation :_claim_RL_2 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_RL_2 :RL)
+ObjectPropertyAssertion(:claimObject :_claim_RL_2 :L)
+AnnotationAssertion(:reference/zoo :_claim_RL_2 "[RTV05]")
+
 # "(since otherwise we would just get NL)."
 # This is formalized by defining the class for randomized log-space without a time bound
 # and stating its equality to NL.
-ObjectPropertyAssertion(:rSpace :RLogSpaceUnbounded :Log)
+
 ObjectPropertyAssertion(:isEqualTo :RLogSpaceUnbounded :NL)
 )

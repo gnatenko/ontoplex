@@ -8,7 +8,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:DisNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :DisNP "DisNP: Disjoint NP Pairs")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :DisNP "The class of pairs (A,B), where A and B are NP problems whose sets of \"yes\" instances are nonempty and disjoint.\\n\\nIf there exists an optimal propositional proof system, then DisNP has a complete pair [Raz94].  On the other hand, there exists an oracle relative to which DisNP does not have a complete pair [GSS+03].\\n\\nIf P does not equal UP, then DisNP contains pairs not separated by any set in P [GS88].  On the other hand, there exists an oracle relative to which P does not equal NP but still DisNP does not contain any P-inseparable pairs [HS92].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :DisNP "The class of pairs (A,B), where A and B are NP problems whose sets of \"yes\" instances are nonempty and disjoint.\\n\\nIf there exists an optimal propositional proof system, then DisNP has a complete pair [Raz94]. On the other hand, there exists an oracle relative to which DisNP does not have a complete pair [GSS+03].\\n\\nIf P does not equal UP, then DisNP contains pairs not separated by any set in P [GS88]. On the other hand, there exists an oracle relative to which P does not equal NP but still DisNP does not contain any P-inseparable pairs [HS92].")
 Declaration(NamedIndividual(:NP))
 Declaration(NamedIndividual(:P))
 Declaration(NamedIndividual(:UP))
@@ -40,8 +40,8 @@ AnnotationAssertion(rdfs:comment :DisNP "The class of pairs (A,B), where A and B
 # Fact: There exists an oracle relative to which DisNP does not have a complete pair [GSS+03].
 # An individual is declared to witness the existence of this oracle.
 AnnotationAssertion(rdfs:comment :_OracleGSS03 "A witness oracle from [GSS+03] relative to which DisNP does not have a complete pair.")
-# The property is asserted using a TPTP annotation on the oracle individual. The predicate 'has_complete_pair_relative_to'
-# expresses the property of DisNP in the relativized world.
+# The property is asserted using a TPTP annotation on the oracle individual. The predicate 'has_complete_pair'
+# is applied to relativize('DisNP', O), the class DisNP relative to the oracle O.
 # Fact: If P does not equal UP, then DisNP contains pairs not separated by any set in P [GS88].
 # This implication, whose antecedent is a major hypothesis, is formalized using TPTP.
 # The predicate 'contains_inseparable_pairs(X, Y)' means that the class of pairs X contains pairs that are inseparable by any set in class Y.
@@ -63,5 +63,27 @@ ObjectPropertyAssertion(
     :isStrictSubClassOf :PRelHS92 :NPRelHS92
 )
 # Second part of the conjunction: DisNP[power]O does not contain any P[power]O-inseparable pairs. This is formalized using TPTP.
-# The predicate 'contains_inseparable_pairs_relative(A, B, O)' means that A[power]O contains pairs inseparable by B[power]O.
+# The predicate 'contains_inseparable_pairs' is applied to the relativized classes DisNP and P.
+AnnotationAssertion(
+    Annotation(:reference/zoo "[Raz94]")
+    Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1994/TR94-006/")
+    Annotation(:reference/doi "10.7146/brics.v1i36.21607")
+    Annotation(rdfs:comment "If there exists an optimal propositional proof system, then DisNP has a complete pair.")
+    fowl:tptp_annotation 
+    :DisNP 
+    "fof(raz94_implication, axiom, (optimal_propositional_proof_system_exists => has_complete_pair('DisNP')))."
+)
+AnnotationAssertion(Annotation(:reference/zoo "[GSS+03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-011/") Annotation(rdfs:comment "Relative to this oracle, DisNP does not have a complete pair.") fowl:tptp_annotation :_OracleGSS03 "fof(gss03_relativization, axiom, (~ has_complete_pair(relativize('DisNP', '_OracleGSS03')))).")
+AnnotationAssertion(
+    Annotation(:reference/zoo "[GS88]")
+    Annotation(:reference/doi "10.1137/0217018")
+    Annotation(rdfs:comment "If P is not equal to UP, then DisNP contains pairs not separated by any set in P (i.e., P-inseparable pairs).")
+    fowl:tptp_annotation 
+    :DisNP 
+    "fof(gs88_implication, axiom, ((~ 'isEqualTo'('P', 'UP')) => contains_inseparable_pairs('DisNP', 'P')))."
+)
+AnnotationAssertion(Annotation(:reference/zoo "[HS92]") Annotation(:reference/doi "10.1016/0022-0000(92)90023-c") Annotation(rdfs:comment "Relative to this oracle, DisNP does not contain any P-inseparable pairs.") fowl:tptp_annotation :_OracleHS92 "fof(hs92_relativization, axiom, (~ contains_inseparable_pairs(relativize('DisNP', '_OracleHS92'), relativize('P', '_OracleHS92')))).")
+# Definition: yes_instance(W, A) means that W is a yes-instance of the problem A; is_pair_in(A, B, X) means that the pair (A,B) belongs to the class of pairs X.
+AnnotationAssertion(Annotation(rdfs:comment "DisNP is the class of pairs of NP problems whose sets of yes-instances are nonempty and disjoint.") fowl:tptp_annotation :DisNP "fof(disnp_definition, axiom, (![A, B]: (is_pair_in(A, B, 'DisNP') <=> ('isMemberOf'(A, 'NP') & 'isMemberOf'(B, 'NP') & (?[V]: yes_instance(V, A)) & (?[W]: yes_instance(W, B)) & (~ (?[U]: (yes_instance(U, A) & yes_instance(U, B)))))))).")
+AnnotationAssertion(Annotation(rdfs:comment "A class of pairs X contains Y-inseparable pairs iff some pair (A,B) in X is not separated by any set S in Y, that is, no S in Y contains A and is disjoint from B.") fowl:tptp_annotation :DisNP "fof(inseparable_pairs_definition, axiom, (![X, Y]: (contains_inseparable_pairs(X, Y) <=> (?[A, B]: (is_pair_in(A, B, X) & (~ (?[S]: ('isMemberOf'(S, Y) & (![W]: (yes_instance(W, A) => yes_instance(W, S))) & (![W]: (yes_instance(W, B) => (~ yes_instance(W, S)))))))))))).")
 )

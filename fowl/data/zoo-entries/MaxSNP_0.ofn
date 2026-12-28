@@ -7,9 +7,11 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:SNP))
+ClassAssertion(:Class :SNP)
 Declaration(NamedIndividual(:MaxSNP_0))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MaxSNP_0 "MaxSNP_0: Generating Class of MaxSNP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP_0 "The class of function problems expressible as \"find a relation such that the set of k-tuples for which a given SNP predicate holds has maximum cardinality.\"\\n\\nFor example (see [Pap94]), the Max-Cut problem can be expressed as follows:\\n Given a graph G, find a subset S of vertices that maximizes the number of pairs (u,v) of vertices such that u is in S, and v is not in S, and G has an edge from u to v. \\nDefined in [PY88].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP_0 "The class of function problems expressible as \"find a relation such that the set of k-tuples for which a given SNP predicate holds has maximum cardinality.\"\\n\\nFor example (see [Pap94]), the Max-Cut problem can be expressed as follows:\\n\\nGiven a graph G, find a subset S of vertices that maximizes the number of pairs (u,v) of vertices such that u is in S, and v is not in S, and G has an edge from u to v.\\n\\nDefined in [PY88].")
 Declaration(NamedIndividual(:MaxSNP))
 Declaration(NamedIndividual(:Max-Cut))
 ############################
@@ -43,7 +45,6 @@ AnnotationAssertion(
 # Max-Cut is a member of MaxSNP_0
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[Pap94]")
-    Annotation(:reference/doi "10.1093/gmo/9781561592630.article.j661000")
     Annotation(rdfs:comment "The example of Max-Cut is from [Pap94].")
     :isMemberOf :Max-Cut :MaxSNP_0
 )
@@ -52,4 +53,5 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "MaxSNP_0 is a generating class for MaxSNP, which implies it is a subclass of MaxSNP, as any problem in MaxSNP_0 is L-reducible to itself.")
     :isSubClassOf :MaxSNP_0 :MaxSNP
 )
+ObjectPropertyAssertion(:isMaximisationVersionOf :MaxSNP_0 :SNP)
 )

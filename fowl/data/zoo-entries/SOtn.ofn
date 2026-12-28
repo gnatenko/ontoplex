@@ -6,39 +6,41 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:SO))
+ClassAssertion(:Class :SO)
 ############################
 #   Named Individuals
 ############################
 # Individuals for classes from the text
 Declaration(NamedIndividual(:EXPTIME))
 Declaration(NamedIndividual(:PSPACE))
-Declaration(NamedIndividual(:SO_LFP))
-Declaration(NamedIndividual(:SO_TC))
+Declaration(NamedIndividual(<https://ontoplex.org/SO(LFP)>))
+Declaration(NamedIndividual(<https://ontoplex.org/SO(TC)>))
 Declaration(NamedIndividual(:SO_exp_poly))
 Declaration(NamedIndividual(:SO_poly))
 # Abstract individual for the concept SO[t(n)]
 Declaration(NamedIndividual(:_so_tn))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :_so_tn "SO[t(n)]: Iterated Second-Order logic")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :_so_tn "SO[t(n)] is to SO as FO[t(n)] is to FO. But we now also have second-order quantifier in the quantifier block.\\n\\nIn Descriptive complexity we can see that :\\n*SO[n^{O(1)}] is  equal to PSPACE it is also another way to write SO(TC)\\n*SO[2^{n^{O(1)}}] is equal to EXPTIME it is also another way to write SO(LFP)")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :_so_tn "SO[t(n)] is to SO as FO[t(n)] is to FO. But we now also have second-order quantifier in the quantifier block.\\n\\nIn Descriptive complexity we can see that :\\n*SO[n^{O(1)}] is equal to PSPACE it is also another way to write SO(TC)\\n*SO[2^{n^{O(1)}}] is equal to EXPTIME it is also another way to write SO(LFP)")
 ############################
 #   Class Assertions
 ############################
 ClassAssertion(:Class :EXPTIME)
 ClassAssertion(:Class :PSPACE)
-ClassAssertion(:Class :SO_LFP)
-ClassAssertion(:Class :SO_TC)
+ClassAssertion(:Class <https://ontoplex.org/SO(LFP)>)
+ClassAssertion(:Class <https://ontoplex.org/SO(TC)>)
 ClassAssertion(:Class :SO_exp_poly)
 ClassAssertion(:Class :SO_poly)
 ClassAssertion(:AbstractEntity :_so_tn)
 ############################
 #   Annotations
 ############################
-AnnotationAssertion(rdfs:label :SO_LFP "SO(LFP)")
-AnnotationAssertion(rdfs:label :SO_TC "SO(TC)")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/SO(LFP)> "SO(LFP)")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/SO(TC)> "SO(TC)")
 AnnotationAssertion(rdfs:label :SO_exp_poly "SO[2[power]{n[power]{O(1)}}]")
 AnnotationAssertion(rdfs:label :SO_poly "SO[n[power]{O(1)}]")
 AnnotationAssertion(rdfs:label :_so_tn "SO[t(n)]")
-AnnotationAssertion(:comment :_so_tn "A family of complexity classes from descriptive complexity, defined as second-order logic where formulas are of size t(n). The text notes that these classes have second-order quantifiers in their quantifier block and presents an analogy: SO[t(n)] is to SO as FO[t(n)] is to FO.")
+AnnotationAssertion(:comment :_so_tn "A family of complexity classes from descriptive complexity: second-order formulae with a quantifier block that is iterated t(n) times. SO[t(n)] is to SO as FO[t(n)] is to FO, but the quantifier block can now also contain second-order quantifiers.")
 ############################
 #   Object Property Assertions
 ############################
@@ -50,7 +52,7 @@ ObjectPropertyAssertion(
 # it is also another way to write SO(TC)
 ObjectPropertyAssertion(
     Annotation(:comment "An alternative notation for SO[n[power]{O(1)}].")
-    :isEqualTo :SO_poly :SO_TC
+    :isEqualTo :SO_poly <https://ontoplex.org/SO(TC)>
 )
 # SO[2[power]{n[power]{O(1)}}] = EXPTIME
 ObjectPropertyAssertion(
@@ -60,6 +62,9 @@ ObjectPropertyAssertion(
 # it is also another way to write SO(LFP)
 ObjectPropertyAssertion(
     Annotation(:comment "An alternative notation for SO[2[power]{n[power]{O(1)}}].")
-    :isEqualTo :SO_exp_poly :SO_LFP
+    :isEqualTo :SO_exp_poly <https://ontoplex.org/SO(LFP)>
 )
+# SO[t(n)] is to SO as FO[t(n)] is to FO: the iterated classes extend SO
+ObjectPropertyAssertion(:extends :SO_poly :SO)
+ObjectPropertyAssertion(:extends :SO_exp_poly :SO)
 )

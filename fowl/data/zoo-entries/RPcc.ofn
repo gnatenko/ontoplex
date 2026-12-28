@@ -8,7 +8,7 @@ Ontology(
 Declaration(NamedIndividual(:RP_cc))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :RP_cc "RP^cc: Communication Complexity RP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :RP_cc "The analogue of P^cc for bounded one-sided error probabilistic communication complexity.\\n\\nContains the complement of the EQUALITY problem.")
-Declaration(NamedIndividual(:P_cc))
+Declaration(NamedIndividual(<https://ontoplex.org/P~cc>))
 Declaration(NamedIndividual(:EQUALITY))
 Declaration(NamedIndividual(:coEQUALITY))
 ############################
@@ -17,9 +17,9 @@ Declaration(NamedIndividual(:coEQUALITY))
 ClassAssertion(:Class :RP_cc)
 AnnotationAssertion(rdfs:label :RP_cc "RP[power]cc")
 AnnotationAssertion(rdfs:comment :RP_cc "Communication Complexity RP.")
-ClassAssertion(:Class :P_cc)
-AnnotationAssertion(rdfs:label :P_cc "P[power]cc")
-AnnotationAssertion(rdfs:comment :P_cc "Communication Complexity P.")
+ClassAssertion(:Class <https://ontoplex.org/P~cc>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~cc> "P[power]cc")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~cc> "Communication Complexity P.")
 ClassAssertion(:Problem :EQUALITY)
 AnnotationAssertion(rdfs:label :EQUALITY "EQUALITY")
 AnnotationAssertion(rdfs:comment :EQUALITY "The EQUALITY communication problem.")
@@ -36,7 +36,7 @@ AnnotationAssertion(rdfs:comment :coEQUALITY "The complement of the EQUALITY com
 ############################
 # "The analogue of P[power]cc for bounded one-sided error probabilistic communication complexity."
 # This is analogous to the relationship between RP and P, which is :extendsByRandomness.
-ObjectPropertyAssertion(:extendsByRandomness :RP_cc :P_cc)
+ObjectPropertyAssertion(:extendsByRandomness :RP_cc <https://ontoplex.org/P~cc>)
 # "Contains the complement of the EQUALITY problem."
 ObjectPropertyAssertion(:isMemberOf :coEQUALITY :RP_cc)
 # Stating the relationship between coEQUALITY and EQUALITY.

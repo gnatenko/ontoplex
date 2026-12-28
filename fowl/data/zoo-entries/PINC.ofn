@@ -9,7 +9,7 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:PINC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PINC "PINC: Polynomial Ignorance of Names of Classes")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :PINC "(Actually, I've since been informed that PINC means \"Incremental Polynomial-Time.\")\\n\\nThe class of function problems, f:{0,1}^n->{0,1}^m, such that the k^th output bit is computable in time polynomial in n and k.\\n\\nDefined in [JY88].\\n\\nContained in PIO.  This containment is strict, since if m=2^n (say), then computing the first bit of f(x) might be EXP-complete.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :PINC "(Actually, I've since been informed that PINC means \"Incremental Polynomial-Time.\")\\n\\nThe class of function problems, f:{0,1}^n->{0,1}^m, such that the k^th output bit is computable in time polynomial in n and k.\\n\\nDefined in [JY88].\\n\\nContained in PIO. This containment is strict, since if m=2^n (say), then computing the first bit of f(x) might be EXP-complete.")
     AnnotationAssertion(rdfs:label :PINC "Polynomial Ignorance of Names of Classes")
     AnnotationAssertion(rdfs:comment :PINC "The name 'PINC' is also said to stand for 'Incremental Polynomial-Time'.")
     AnnotationAssertion(rdfs:comment :PINC "The class of function problems, f:{0,1}[power]n->{0,1}[power]m, such that the k[power]th output bit is computable in time polynomial in n and k.")

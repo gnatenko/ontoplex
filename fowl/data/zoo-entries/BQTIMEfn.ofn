@@ -29,6 +29,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BQTIME_f "Same as BQP, but 
     Declaration(NamedIndividual(:Poly))
     ClassAssertion(:Bound :Poly)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[BV97]") Annotation(:reference/doi "10.1137/s0097539796300921") :bqTime :BQTIME_f :f)
-    ObjectPropertyAssertion(:bqTime :BQP :Poly)
+    
     ObjectPropertyAssertion(Annotation(rdfs:comment "The class BQP is a special case of BQTIME(f(n)) where f(n) is a polynomial, as implied by the definition of BQTIME(f(n)).") :bqTime :BQP :Poly)
 )

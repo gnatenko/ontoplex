@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/SAC~1>))
+ClassAssertion(:Class <https://ontoplex.org/SAC~1>)
     Declaration(NamedIndividual(<https://ontoplex.org/⊕SAC1>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/⊕SAC1> "⊕SAC^1: AC^1 With Unbounded Parity Gates")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/⊕SAC1> "The class of problems solvable by a nonuniform family of polynomial-size, polylog-depth circuits with unbounded-fanin XOR and bounded-fanin AND gates.\\n\\nDefined in [GW96], where it was also shown that ⊕SAC^1 contains SAC^1.")
@@ -13,24 +15,24 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/⊕SAC
     ClassAssertion(:Class <https://ontoplex.org/⊕SAC1>)
     AnnotationAssertion(rdfs:label <https://ontoplex.org/⊕SAC1> "paritySAC^1")
     
-    AnnotationAssertion(:comment <https://ontoplex.org/⊕SAC1> "The class of problems solvable by a nonuniform family of polynomial-size, polylog-depth circuits with unbounded-fanin XOR and bounded-fanin AND gates.")
+    AnnotationAssertion(:comment <https://ontoplex.org/⊕SAC1> "The class of problems solvable by a nonuniform family of polynomial-size, O(log n)-depth circuits with unbounded-fanin XOR and bounded-fanin AND gates. (The Zoo says polylog depth; logarithmic depth is meant, as for SAC[power]1.)")
     AnnotationAssertion(:reference/zoo <https://ontoplex.org/⊕SAC1> "[GW96]")
     AnnotationAssertion(:reference/eccc <https://ontoplex.org/⊕SAC1> "http://eccc.uni-trier.de/eccc-reports/1995/TR95-049/")
     AnnotationAssertion(:reference/doi <https://ontoplex.org/⊕SAC1> "10.1002/(sici)1098-2418(199608/09)9:1/2<99::aid-rsa7>3.3.co;2-o")
     # Declaration of the class SAC[power]1, which is related to ⊕SAC[power]1.
-    ClassAssertion(:Class <https://ontoplex.org/SAC^1>)
+    
     ############################
     #   Property Assertions
     ############################
     # The name ⊕SAC[power]1 and its description suggest it is a parity version of SAC[power]1.
     # The :isParityVersionOf relation is used to model this.
-    ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/⊕SAC1> <https://ontoplex.org/SAC^1>)
+    ObjectPropertyAssertion(:isParityVersionOf <https://ontoplex.org/⊕SAC1> <https://ontoplex.org/SAC~1>)
     # The text states that "⊕SAC[power]1 contains SAC[power]1", which means SAC[power]1 is a subclass of ⊕SAC[power]1.
     # This fact is annotated with its source.
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[GW96]")
         Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-049/")
         Annotation(:reference/doi "10.1002/(sici)1098-2418(199608/09)9:1/2<99::aid-rsa7>3.3.co;2-o")
-        :isSubClassOf <https://ontoplex.org/SAC^1> <https://ontoplex.org/⊕SAC1>
+        :isSubClassOf <https://ontoplex.org/SAC~1> <https://ontoplex.org/⊕SAC1>
     )
 )

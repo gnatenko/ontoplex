@@ -4,11 +4,13 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     Declaration(NamedIndividual(:P))
     Declaration(NamedIndividual(:NP))
     Declaration(NamedIndividual(:SAT))
-    Declaration(NamedIndividual(:P_NP_log))
-    Declaration(NamedIndividual(:P_parallel_NP))
+    Declaration(NamedIndividual(<https://ontoplex.org/P~NP(log)>))
+    Declaration(NamedIndividual(<https://ontoplex.org/P~!!NP>))
 
     ClassAssertion(:Class :P)
     AnnotationAssertion(rdfs:label :P "P")
@@ -19,19 +21,24 @@ Ontology(
     ClassAssertion(:Oracle :SAT)
     AnnotationAssertion(rdfs:comment :SAT "The Boolean satisfiability problem. As a canonical NP-complete problem, it serves as the standard oracle for the class NP.")
 
-    ClassAssertion(:Class.Relative :P_NP_log)
-    AnnotationAssertion(rdfs:label :P_NP_log "P[power]NP[log]")
-    AnnotationAssertion(rdfs:comment :P_NP_log "The class of problems solvable by a deterministic polynomial-time Turing machine with a logarithmic number of adaptive queries to an NP oracle.")
-    ObjectPropertyAssertion(:hasBase :P_NP_log :P)
-    ObjectPropertyAssertion(:hasPower :P_NP_log :SAT)
+    ClassAssertion(:Class.Relative <https://ontoplex.org/P~NP(log)>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/P~NP(log)> "P[power]NP[log]")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~NP(log)> "The class of problems solvable by a deterministic polynomial-time Turing machine with a logarithmic number of adaptive queries to an NP oracle.")
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~NP(log)> :P)
 
-    ClassAssertion(:Class.Relative :P_parallel_NP)
-    AnnotationAssertion(rdfs:label :P_parallel_NP "P[power]||NP")
-    AnnotationAssertion(rdfs:comment :P_parallel_NP "The class of problems solvable by a deterministic polynomial-time Turing machine with a polynomial number of parallel (i.e., non-adaptive) queries to an NP oracle.")
-    AnnotationAssertion(<https://ontoplex.org/zoo/head> :P_parallel_NP "P^||NP: P With Parallel Queries To NP")
-    AnnotationAssertion(<https://ontoplex.org/zoo/body> :P_parallel_NP "Equals P^NP[log] ([BH91] and [Hem89] independently).")
-    ObjectPropertyAssertion(:hasBase :P_parallel_NP :P)
-    ObjectPropertyAssertion(:hasPower :P_parallel_NP :SAT)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~NP(log)> :NP)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~NP(log)> :Log)
+
+    ClassAssertion(:Class.Relative <https://ontoplex.org/P~!!NP>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/P~!!NP> "P[power]||NP")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/P~!!NP> "The class of problems solvable by a deterministic polynomial-time Turing machine with a polynomial number of parallel (i.e., non-adaptive) queries to an NP oracle.")
+    AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/P~!!NP> "P^||NP: P With Parallel Queries To NP")
+    AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/P~!!NP> "Equals P^{NP[log]} ([BH91] and [Hem89] independently).")
+    ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~!!NP> :P)
+
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~!!NP> :NP)
 
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[BH91]")
@@ -39,6 +46,7 @@ Ontology(
         Annotation(:reference/zoo "[Hem89]")
         Annotation(:reference/doi "10.1109/psct.1987.10319270")
         Annotation(rdfs:comment "This equality was established independently in the two referenced papers.")
-        :isEqualTo :P_parallel_NP :P_NP_log
+        :isEqualTo <https://ontoplex.org/P~!!NP> <https://ontoplex.org/P~NP(log)>
     )
+ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~!!NP> :Poly)
 )

@@ -5,17 +5,19 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:BipartitePerfectMatching))
+ClassAssertion(:Problem :BipartitePerfectMatching)
 ############################
 #   Named Individuals
 ############################
 Declaration(NamedIndividual(:mP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :mP "mP: Monotone P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :mP "The definition of this class, due to [GS90], is not obvious.  First, a monotone nondeterministic Turing machine is one such that, whenever it can make a transition with a 0 on its input tape, it can also make that same transition with a 1 on its input tape. (This restriction does not apply to the work tape.)  A monotone alternating Turing machine is subject to the restriction that it can only reference an input bit x by, \"there exists a z at most x,\" or \"for all z at least x.\"\\n\\nThen applying the result of [CKS81] that P = AL, mP is defined to be mAL: the class of decision problems solvable by a monotone alternating log-space Turing machine.\\n\\nActually there's a caveat: A monotone Turing machine or circuit can first negate the entire input, then perform a monotone computation.  That way it becomes meaningful to talk about whether a monotone complexity class is closed under complement.\\n\\nStrictly contained in mNP [Raz85].\\n\\nDeciding whether a bipartite graph has a perfect matching, despite being both a monotone problem and in P, requires monotone circuits of superpolynomial size [Raz85b].  Letting MONO be the class of monotone problems, it follows that mP is strictly contained in MONO &#8745; P.\\n\\nSee also: mNC^1, mL, mNL, mcoNL.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :mP "The definition of this class, due to [GS90], is not obvious. First, a monotone nondeterministic Turing machine is one such that, whenever it can make a transition with a 0 on its input tape, it can also make that same transition with a 1 on its input tape. (This restriction does not apply to the work tape.) A monotone alternating Turing machine is subject to the restriction that it can only reference an input bit x by, \"there exists a z at most x,\" or \"for all z at least x.\"\\n\\nThen applying the result of [CKS81] that P = AL, mP is defined to be mAL: the class of decision problems solvable by a monotone alternating log-space Turing machine.\\n\\nActually there's a caveat: A monotone Turing machine or circuit can first negate the entire input, then perform a monotone computation. That way it becomes meaningful to talk about whether a monotone complexity class is closed under complement.\\n\\nStrictly contained in mNP [Raz85].\\n\\nDeciding whether a bipartite graph has a perfect matching, despite being both a monotone problem and in P, requires monotone circuits of superpolynomial size [Raz85b]. Letting MONO be the class of monotone problems, it follows that mP is strictly contained in MONO ∩ P.\\n\\nSee also: mNC^1, mL, mNL, mcoNL.")
 Declaration(NamedIndividual(:mAL))
 Declaration(NamedIndividual(:mNP))
 Declaration(NamedIndividual(:MONO))
 Declaration(NamedIndividual(:P))
-Declaration(NamedIndividual(:PERFECT_MATCHING))
+
 ############################
 #   Class Assertions
 ############################
@@ -24,7 +26,7 @@ ClassAssertion(:Class :mAL)
 ClassAssertion(:Class :mNP)
 ClassAssertion(:Class :MONO)
 ClassAssertion(:Class :P)
-ClassAssertion(:Problem :PERFECT_MATCHING)
+
 ############################
 #   Annotations
 ############################
@@ -32,8 +34,8 @@ AnnotationAssertion(rdfs:label :mP "mP")
 AnnotationAssertion(:reference/zoo :mP "[GS90]")
 AnnotationAssertion(:reference/doi :mP "10.1017/cbo9780511526633.006")
 AnnotationAssertion(rdfs:comment :mP "Monotone P. A monotone nondeterministic Turing machine is one such that, whenever it can make a transition with a 0 on its input tape, it can also make that same transition with a 1 on its input tape. (This restriction does not apply to the work tape.) A monotone alternating Turing machine is subject to the restriction that it can only reference an input bit x by, 'there exists a z at most x,' or 'for all z at least x.'")
-AnnotationAssertion(rdfs:comment :MONO "The class of monotone problems. A problem is monotone if the answer does not change when input bits are flipped from 0 to 1.")
-AnnotationAssertion(rdfs:comment :PERFECT_MATCHING "The problem of deciding whether a bipartite graph has a perfect matching. It is both a monotone problem and in P, yet requires monotone circuits of superpolynomial size [Raz85b].")
+AnnotationAssertion(rdfs:comment :MONO "The class of monotone problems. A problem is monotone if flipping input bits from 0 to 1 never changes the answer from 'yes' to 'no'.")
+AnnotationAssertion(rdfs:comment :BipartitePerfectMatching "The problem of deciding whether a bipartite graph has a perfect matching. It is both a monotone problem and in P, yet requires monotone circuits of superpolynomial size [Raz85b].")
 ############################
 #   Object Property Assertions
 ############################
@@ -44,7 +46,7 @@ ObjectPropertyAssertion(
     Annotation(:reference/zoo "[GS90]")
     Annotation(:reference/doi "10.1017/cbo9780511526633.006")
     Annotation(:reference/zoo "[CKS81]")
-    Annotation(:reference/doi "10.1093/9780198899594.003.0016")
+    Annotation(:reference/doi "10.1145/322234.322243")
     :isEqualTo :mP :mAL
 )
 # Strictly contained in mNP [Raz85].
@@ -65,6 +67,8 @@ ObjectPropertyAssertion(
 )
 # The perfect matching problem witnesses the strictness: it is both monotone and in P,
 # but requires monotone circuits of superpolynomial size, so it is not in mP.
-ObjectPropertyAssertion(:isMemberOf :PERFECT_MATCHING :MONO)
-ObjectPropertyAssertion(:isMemberOf :PERFECT_MATCHING :P)
+ObjectPropertyAssertion(:isMemberOf :BipartitePerfectMatching :MONO)
+ObjectPropertyAssertion(:isMemberOf :BipartitePerfectMatching :P)
+# Bipartite perfect matching requires monotone circuits of superpolynomial size [Raz85b], so it is not in mP; hence mP is strictly contained in MONO ∩ P.
+NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[Raz85b]") Annotation(:reference/doi "10.1007/BF01157687") :isMemberOf :BipartitePerfectMatching :mP)
 )

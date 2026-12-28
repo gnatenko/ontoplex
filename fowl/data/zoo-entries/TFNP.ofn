@@ -13,7 +13,7 @@ Ontology(
 # Individual: :TFNP (:TFNP)
 Declaration(NamedIndividual(:TFNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :TFNP "TFNP: Total Function NP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :TFNP "The class of function problems of the following form:\\n\\nGiven an input x and a polynomial-time predicate F(x,y), output any y satisfying F(x,y).  (Such a y is promised to exist.)\\n\\nCan be considered as the functional analogue of NP ∩ coNP. Defined in [MP91].\\n\\nContained in FNP.\\n\\nSubclasses include PPA, PPP, and PLS.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :TFNP "The class of function problems of the following form:\\n\\nGiven an input x and a polynomial-time predicate F(x,y), output any y satisfying F(x,y). (Such a y is promised to exist.)\\n\\nCan be considered as the functional analogue of NP ∩ coNP. Defined in [MP91].\\n\\nContained in FNP.\\n\\nSubclasses include PPA, PPP, and PLS.")
 ClassAssertion(:Class :TFNP)
 AnnotationAssertion(rdfs:label :TFNP "Total Function NP")
 AnnotationAssertion(rdfs:comment :TFNP "The class of function problems of the following form: Given an input x and a polynomial-time predicate F(x,y), output any y satisfying F(x,y). (Such a y is promised to exist.)")
@@ -57,4 +57,6 @@ ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :NP)
 ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :coNP)
 # Relation between coNP and NP
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
+# TFNP is the total version of FNP: a solution y is promised to exist.
+ObjectPropertyAssertion(:isTotalVersionOf :TFNP :FNP)
 )

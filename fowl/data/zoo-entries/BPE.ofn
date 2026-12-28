@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:LinExp))
+ClassAssertion(:Bound :LinExp)
     Declaration(NamedIndividual(:BPE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPE "BPE: Bounded-Error Probabilistic E")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPE "Has the same relation to E as BPP does to P.\\n\\nEE = BPE if and only if EXP = BPP [IKW01].")
@@ -26,4 +28,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPE "Has the same relation 
     AnnotationAssertion(:reference/zoo :_fact_bpe_ee_exp_bpp_iff "[IKW01]")
     AnnotationAssertion(:reference/doi :_fact_bpe_ee_exp_bpp_iff "10.1016/S0022-0000(02)00024-7")
     
+AnnotationAssertion(
+        Annotation(:reference/zoo "[IKW01]")
+        Annotation(:reference/doi "10.1016/S0022-0000(02)00024-7")
+        Annotation(rdfs:comment "This TPTP annotation formalises the statement 'EE = BPE if and only if EXP = BPP'. The biconditional relationship between two separate axioms is not expressible in OWL.")
+        fowl:tptp_annotation
+        :BPE
+        "fof(bpe_ee_iff_exp_bpp, axiom, ('isEqualTo'('EE', 'BPE') <=> 'isEqualTo'('EXP', 'BPP')))."
+    )
+# BPE is BPTIME(2[power]O(n)), as E is DTIME(2[power]O(n)).
+ObjectPropertyAssertion(:bpTime :BPE :LinExp)
 )

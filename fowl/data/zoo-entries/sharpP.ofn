@@ -5,6 +5,10 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:E))
+ClassAssertion(:Class :E)
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   New Object Properties
 ############################
@@ -14,7 +18,7 @@ Ontology(
 # Classes
 Declaration(NamedIndividual(<https://ontoplex.org/#P>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/#P> "#P: Sharp-P or Number-P")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/#P> "The class of function problems of the form \"compute f(x),\" where f is the number of accepting paths of an NP machine.\\n\\nThe canonical #P-complete problem is #SAT.\\n\\nDefined in [Val79], where it was also shown that #Perfect Matching (or equivalently, Permanent) is #P-complete. What makes that interesting is that the associated decision problem Perfect Matching is in P.\\n\\nPH is in P^#P [Tod89].\\n\\nAny function in #P can be approximated to within a polynomial factor in BPP with NP oracle [Sto85]. Likewise, any problem in #P can be approximated to within a constant factor \\epsilon by a machine in FP^||NP running in \\mathrm{poly}(n,\\epsilon^{-1}) time [SU05].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/#P> "The class of function problems of the form \"compute f(x),\" where f is the number of accepting paths of an NP machine.\\n\\nThe canonical #P-complete problem is #SAT.\\n\\nDefined in [Val79], where it was also shown that #Perfect Matching (or equivalently, Permanent) is #P-complete. What makes that interesting is that the associated decision problem Perfect Matching is in P.\\n\\nPH is in P^#P [Tod89], a single query suffices.\\n\\nAny function in #P can be approximated to within a polynomial factor in BPP with NP oracle [Sto85]. Also if E^||NP requires exponential-size single-valued nondeterministic circuits, any problem in #P can be approximated to within a constant factor 1-ε by a machine in FP^||NP running in poly(n,ε^{-1}) time [SU05].")
 ClassAssertion(:Class <https://ontoplex.org/#P>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#P> "#P")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/#P> "The class of function problems of the form \"compute f(x),\" where f is the number of accepting paths of an NP machine.")
@@ -34,12 +38,12 @@ Declaration(NamedIndividual(:FP))
 ClassAssertion(:Class :FP)
 AnnotationAssertion(rdfs:label :FP "FP")
 # Relativized Classes
-Declaration(NamedIndividual(<https://ontoplex.org/P_rel_#P>))
-ClassAssertion(:Class.Relative <https://ontoplex.org/P_rel_#P>)
-AnnotationAssertion(rdfs:label <https://ontoplex.org/P_rel_#P> "P[power]#P")
-Declaration(NamedIndividual(:BPP_rel_NP))
-ClassAssertion(:Class.Relative :BPP_rel_NP)
-AnnotationAssertion(rdfs:label :BPP_rel_NP "BPP[power]NP")
+Declaration(NamedIndividual(<https://ontoplex.org/P~#P>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/P~#P>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/P~#P> "P[power]#P")
+Declaration(NamedIndividual(<https://ontoplex.org/BPP~NP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/BPP~NP>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP~NP> "BPP[power]NP")
 Declaration(NamedIndividual(:FP_rel_parNP))
 ClassAssertion(:Class.Relative :FP_rel_parNP)
 AnnotationAssertion(rdfs:label :FP_rel_parNP "FP[power]||NP")
@@ -89,24 +93,36 @@ ObjectPropertyAssertion(:isMemberOf :PerfectMatching :P)
 ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
 # PH is in P[power]#P [Tod89]
 # P[power]#P is represented as a class with base P and oracle #SAT (a #P-complete problem)
-ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P_rel_#P> :P)
-ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P_rel_#P> <https://ontoplex.org/#SAT>)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Tod89]") Annotation(:reference/doi "10.1109/SFCS.1989.63527") :isSubClassOf :PH <https://ontoplex.org/P_rel_#P>)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/P~#P> :P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/P~#P> <https://ontoplex.org/#SAT>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Tod89]") Annotation(:reference/doi "10.1109/SFCS.1989.63527") :isSubClassOf :PH <https://ontoplex.org/P~#P>)
 # Any function in #P can be approximated to within a polynomial factor in BPP with NP oracle [Sto85].
 # BPP[power]NP is represented as a class with base BPP and oracle SAT (an NP-complete problem)
-ObjectPropertyAssertion(:hasBase :BPP_rel_NP :BPP)
-ObjectPropertyAssertion(:hasPower :BPP_rel_NP :SAT)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/BPP~NP> :BPP)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/BPP~NP> :SAT)
 # The approximation claim is too complex for the ontology and is expressed via TPTP.
 AnnotationAssertion(:reference/zoo :fact_Sto85_approx "[Sto85]")
-AnnotationAssertion(:reference/doi :fact_Sto85_approx "10.1007/springerreference_72179")
+AnnotationAssertion(:reference/doi :fact_Sto85_approx "10.1137/0214060")
 AnnotationAssertion(:comment :fact_Sto85_approx "Any function in #P can be approximated to within a polynomial factor by a BPP machine with an NP oracle.")
 # Any problem in #P can be approximated to within a constant factor epsilon
 # by a machine in FP[power]||NP running in poly(n, 1/epsilon) time [SU05].
-# FP[power]||NP is represented with base FP and oracle SAT.
+# FP[power]||NP is represented with base FP, oracle class NP and polynomially many nonadaptive (parallel) queries.
 ObjectPropertyAssertion(:hasBase :FP_rel_parNP :FP)
-ObjectPropertyAssertion(Annotation(:comment "The oracle access for FP[power]||NP is parallel (non-adaptive), which is a detail not captured by the hasPower relation.") :hasPower :FP_rel_parNP :SAT)
-# The claim is an FPRAS, which is captured via TPTP annotation.
+
+ObjectPropertyAssertion(:hasPowerClass :FP_rel_parNP :NP)
+# The claim (deterministic approximation for every epsilon) is captured via TPTP annotation.
 AnnotationAssertion(:reference/zoo :fact_SU05_approx "[SU05]")
 AnnotationAssertion(:reference/doi :fact_SU05_approx "10.1007/s00037-007-0218-9")
-AnnotationAssertion(:comment :fact_SU05_approx "Any problem in #P can be approximated to within a constant factor epsilon by a machine in FP^||NP running in poly(n, 1/epsilon) time.")
+AnnotationAssertion(:comment :fact_SU05_approx "If E[power]||NP requires exponential-size single-valued nondeterministic circuits, then any problem in #P can be approximated to within a constant factor 1 - epsilon by a machine in FP[power]||NP running in poly(n, 1/epsilon) time.")
+AnnotationAssertion(Annotation(:reference/zoo "[Sto85]") fowl:tptp_annotation :fact_Sto85_approx "fof(fact_Sto85_tptp, axiom, (![F]: ('isMemberOf'(F, '#P') => ?[G]: (computable_in(G, 'BPP~NP') & approximates_within_polynomial_factor(G, F))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[SU05]") Annotation(:reference/doi "10.1007/s00037-007-0218-9") fowl:tptp_annotation :fact_SU05_approx "fof(fact_SU05_tptp, axiom, (requires_exponential_size_sv_nondeterministic_circuits('E_rel_parNP') => (![F]: ('isMemberOf'(F, '#P') => has_approximation_scheme_in(F, 'FP_rel_parNP'))))).")
+AnnotationAssertion(:comment :fact_SU05_approx "has_approximation_scheme_in(F, C) says that F can be approximated to within a factor 1 - epsilon, for every epsilon > 0 given as a parameter, by a machine of the kind defining C running in poly(n, 1/epsilon) time.")
+AnnotationAssertion(Annotation(:reference/zoo "[Raz85b]") Annotation(:reference/doi "10.1007/BF01157687") Annotation(rdfs:comment "Deciding whether a bipartite graph has a perfect matching requires monotone circuits of superpolynomial size [Raz85b]. The perfect matching problem is both monotone and in P but is not in mP, so mP is strictly contained in MONO intersect P.") fowl:tptp_annotation :PerfectMatching "fof(raz85b_perfect_matching_not_in_mp, axiom, (~ 'isMemberOf'('PerfectMatching', 'mP'))).")
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Val79]") Annotation(:reference/doi "10.1016/0304-3975(79)90044-6") :isMemberOf :Permanent <https://ontoplex.org/#P>)
+ObjectPropertyAssertion(:hasQueryBound :FP_rel_parNP :Poly)
+Declaration(NamedIndividual(:E_rel_parNP))
+ClassAssertion(:Class.Relative :E_rel_parNP)
+AnnotationAssertion(rdfs:comment :E_rel_parNP "E with nonadaptive (parallel) queries to an NP oracle.")
+ObjectPropertyAssertion(:hasBase :E_rel_parNP :E)
+ObjectPropertyAssertion(:hasPowerClass :E_rel_parNP :NP)
 )

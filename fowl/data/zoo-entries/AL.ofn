@@ -42,7 +42,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AL "Same as AP, but for log
     ObjectPropertyAssertion(:dTime :P :Poly)
     # Main theorem: AL = P
     ObjectPropertyAssertion(Annotation(:reference/zoo "[CKS81]")
-    Annotation(:reference/doi "10.1093/9780198899594.003.0016")
+    Annotation(:reference/doi "10.1145/322234.322243")
         Annotation(:comment "This equality was proven in: Chandra, A. K.; Kozen, D.; Stockmeyer, L. J. (1981). 'Alternation'. Journal of the ACM. 28 (1): 114–133.")
         :isEqualTo :AL :P
     )

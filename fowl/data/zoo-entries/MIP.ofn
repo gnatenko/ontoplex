@@ -4,9 +4,11 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:IP))
+ClassAssertion(:Class :IP)
     Declaration(NamedIndividual(:MIP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :MIP "MIP: Multi-Prover Interactive Proof")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :MIP "Same as IP, except that now the verifier can exchange messages with many provers, not just one.  The provers cannot communicate with each other during the execution of the protocol, so the verifier can \"cross-check\" their assertions (as with suspects in separate interrogation rooms).\\n\\nDefined in [BGK+88].\\n\\nLet MIP[k] be the class of decision problems for which a \"yes\" answer can be verified with k provers.  Then for all k>2, MIP[k] = MIP[2] = MIP [BGK+88].\\n\\nMIP equals NEXP [BFL91]; this is a famous non-relativizing result.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :MIP "Same as IP, except that now the verifier can exchange messages with many provers, not just one. The provers cannot communicate with each other during the execution of the protocol, so the verifier can \"cross-check\" their assertions (as with suspects in separate interrogation rooms).\\n\\nDefined in [BGK+88].\\n\\nLet MIP[k] be the class of decision problems for which a \"yes\" answer can be verified with k provers. Then for all k>2, MIP[k] = MIP[2] = MIP [BGK+88].\\n\\nMIP equals NEXP [BFL91]; this is a famous non-relativizing result. In fact, there is an MIP for NE where the verifier is quasilinear time [CM23].")
     Declaration(NamedIndividual(:NEXP))
     Declaration(NamedIndividual(:_fact_mip_k_collapse))
     ClassAssertion(:Class :MIP)
@@ -21,7 +23,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MIP "Same as IP, except tha
         :isEqualTo :MIP :NEXP
     )
     # "Let MIP[k] be the class of decision problems for which a 'yes' answer can be verified with k provers. Then for all k>2, MIP[k] = MIP[2] = MIP [BGK+88]."
-    # The collapse for all k>2 is captured as a reified fact (the parameterized MIP[k]/MIP[2] classes are not modeled as individuals).
+    # The collapse for all k>2 is stated as a formula; mip_k(K) denotes MIP[K].
     ClassAssertion(:AbstractEntity :_fact_mip_k_collapse)
     AnnotationAssertion(Annotation(:reference/zoo "[BGK+88]") Annotation(:reference/doi "10.1145/62212.62223") rdfs:comment :_fact_mip_k_collapse "For all k>2, MIP[k] = MIP[2] = MIP, where MIP[k] is the class of decision problems for which a 'yes' answer can be verified with k provers.")
+# Same as IP, but with many provers
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BGK+88]") Annotation(:reference/doi "10.1145/62212.62223") :extendsByMultiProver :MIP :IP)
+AnnotationAssertion(Annotation(:reference/zoo "[BGK+88]") Annotation(:reference/doi "10.1145/62212.62223") fowl:tptp_annotation :MIP "fof(mip_k_collapse, axiom, ('isEqualTo'(mip_k(2), 'MIP') & (![K:$int]: ($greater(K, 2) => 'isEqualTo'(mip_k(K), mip_k(2)))))).")
+# The equality MIP = NEXP does not relativize
+AnnotationAssertion(fowl:tptp_annotation :MIP "fof(mip_nexp_nonrelativizing, axiom, (?[A]: ('Oracle'(A) & ~ 'isEqualTo'(relativize('MIP', A), relativize('NEXP', A))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[CM23]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2022/014/") rdfs:comment :MIP "There is an MIP for NE in which the verifier runs in quasilinear time.")
 )

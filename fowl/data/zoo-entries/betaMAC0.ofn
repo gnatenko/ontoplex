@@ -25,8 +25,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaMAC0 "β_kMAC^0 is the 
     ClassAssertion(:Class :beta_1_MAC0)
     ClassAssertion(:Class :beta_k_TC0)
     ClassAssertion(:Class :beta_1_TC0)
-    ClassAssertion(:Class <https://ontoplex.org/TC^0>)
-    ClassAssertion(:Class <https://ontoplex.org/MAC^0>)
+    ClassAssertion(:Class <https://ontoplex.org/TC~0>)
+    ClassAssertion(:Class <https://ontoplex.org/MAC~0>)
     ClassAssertion(:Class :NMAC0_logk_n)
     ClassAssertion(:Hierarchy :_betaMAC0_h)
     ClassAssertion(:LevelOfHierarchy :_level_k_of_betaMAC0_h)
@@ -45,8 +45,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaMAC0 "β_kMAC^0 is the 
     
     AnnotationAssertion(rdfs:label :beta_1_TC0 "[beta]_1TC[power]0")
     
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/TC^0> "TC[power]0")
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/MAC^0> "MAC[power]0")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/TC~0> "TC[power]0")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/MAC~0> "MAC[power]0")
     
     AnnotationAssertion(rdfs:label :NMAC0_logk_n "NMAC[power]0(log[power]k n)")
     AnnotationAssertion(rdfs:label :_betaMAC0_h "The hierarchy of [beta]_kMAC[power]0 classes.")
@@ -67,9 +67,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :betaMAC0 "β_kMAC^0 is the 
     # In particular, [beta]_1MAC[power]0 is contained in [beta]_1TC[power]0.
     ObjectPropertyAssertion(:isSubClassOf :beta_1_MAC0 :beta_1_TC0)
     # and [beta]_1TC[power]0 = TC[power]0.
-    ObjectPropertyAssertion(:isEqualTo :beta_1_TC0 <https://ontoplex.org/TC^0>)
+    ObjectPropertyAssertion(:isEqualTo :beta_1_TC0 <https://ontoplex.org/TC~0>)
     # [beta]_kMAC[power]0 extends MAC[power]0 by nondeterminism.
-    ObjectPropertyAssertion(:extendsByNondeterminism :beta_k_MAC0 <https://ontoplex.org/MAC^0>)
+    ObjectPropertyAssertion(:extendsByNondeterminism :beta_k_MAC0 <https://ontoplex.org/MAC~0>)
     # We note that [beta]_kMAC[power]0 = NMAC[power]0(log[power]k n).
     # The notion of a non-deterministic NC circuit was introduced in [Wol94]; see NNC(f(n)).
     ObjectPropertyAssertion(

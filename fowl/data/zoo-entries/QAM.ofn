@@ -4,14 +4,20 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/QIP(2)>))
+ClassAssertion(:Class <https://ontoplex.org/QIP(2)>)
+Declaration(NamedIndividual(:AM))
+ClassAssertion(:Class :AM)
+Declaration(NamedIndividual(:PP))
+ClassAssertion(:Class :PP)
     ############################
     # Individuals
     ############################
     Declaration(NamedIndividual(:QAM))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QAM "QAM: Quantum AM")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision problems for which a \"yes\" answer can be verified by a public-coin quantum AM protocol, as follows.  Arthur generates a uniformly random (classical) string and sends it to Merlin.  Merlin responds with a polynomial-size quantum certificate, on which Arthur can perform any BQP operation.  The completeness and soundness requirements are the same as for AM.\\n\\nDefined by Marriott and Watrous [MW05].\\n\\nContains QMA and is contained in QIP[2] and BP•PP (and therefore PSPACE).")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision problems for which a \"yes\" answer can be verified by a public-coin quantum AM protocol, as follows. Arthur generates a uniformly random (classical) string and sends it to Merlin. Merlin responds with a polynomial-size quantum certificate, on which Arthur can perform any BQP operation. The completeness and soundness requirements are the same as for AM.\\n\\nDefined by Marriott and Watrous [MW05].\\n\\nContains QMA and is contained in QIP[2] and BP•PP (and therefore PSPACE).")
     Declaration(NamedIndividual(:QMA))
-    Declaration(NamedIndividual(:QIP_2))
+    
     Declaration(NamedIndividual(:BP_PP))
     Declaration(NamedIndividual(:PSPACE))
     ############################
@@ -19,7 +25,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision 
     ############################
     ClassAssertion(:Class :QAM)
     ClassAssertion(:Class :QMA)
-    ClassAssertion(:Class :QIP_2)
+    
     ClassAssertion(:Class :BP_PP)
     ClassAssertion(:Class :PSPACE)
     ############################
@@ -34,8 +40,8 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision 
         Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         rdfs:comment :QAM "Defined by Marriott and Watrous [MW05]."
     )
-    AnnotationAssertion(rdfs:label :QIP_2 "QIP[2]")
-    AnnotationAssertion(rdfs:comment :QIP_2 "The class of problems having a quantum interactive proof system with 2 messages (one from verifier to prover, one from prover to verifier).")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/QIP(2)> "QIP[2]")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/QIP(2)> "The class of problems having a quantum interactive proof system with 2 messages (one from verifier to prover, one from prover to verifier).")
     AnnotationAssertion(rdfs:label :BP_PP "BP.PP")
     AnnotationAssertion(rdfs:comment :BP_PP "The complexity class BP[bullet]PP.")
     ############################
@@ -47,12 +53,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision 
         Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         :isSubClassOf :QMA :QAM
     )
-    ObjectPropertyAssertion(
-        Annotation(:reference/zoo "[MW05]")
-        Annotation(:reference/arxiv "cs/0506068")
-        Annotation(:reference/doi "10.1007/s00037-005-0194-x")
-        :isSubClassOf :QAM :QIP_2
-    )
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[MW05]") Annotation(:reference/arxiv "cs/0506068") Annotation(:reference/doi "10.1007/s00037-005-0194-x") :isSubClassOf :QAM <https://ontoplex.org/QIP(2)>)
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[MW05]")
         Annotation(:reference/arxiv "cs/0506068")
@@ -65,4 +66,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QAM "The class of decision 
         Annotation(:reference/doi "10.1007/s00037-005-0194-x")
         :isSubClassOf :QAM :PSPACE
     )
+ObjectPropertyAssertion(:isQuantumVersionOf :QAM :AM)
+ObjectPropertyAssertion(:extendsByBoundedProbability :BP_PP :PP)
+ObjectPropertyAssertion(:isSubClassOf :BP_PP :PSPACE)
 )

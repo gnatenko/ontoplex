@@ -2,6 +2,7 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
     Declaration(NamedIndividual(:delta-RP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :delta-RP "δ-RP: δ-Semi-Random RP")
@@ -22,10 +23,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :delta-RP "Same as δ-BPP, b
     ############################
     #   Axioms
     ############################
-    ObjectPropertyAssertion(
-        Annotation(:reference/zoo "[VV85]")
-        Annotation(:reference/doi "10.1109/SFCS.1985.45")
-        Annotation(:comment "For any [delta]>0.")
-        :isEqualTo :delta-RP :RP
-    )
+    ObjectPropertyAssertion(Annotation(:comment "Same as RP, except that the random bit source is biased as in [delta]-BPP.") :modifierRelation :delta-RP :RP)
+AnnotationAssertion(Annotation(:reference/zoo "[VV85]") Annotation(:reference/doi "10.1109/SFCS.1985.45") Annotation(:comment "For any [delta]>0, [delta]-RP = RP. The function delta_rp maps the real parameter to the class; [delta] is at most 1/2 by definition.") fowl:tptp_annotation :delta-RP "fof(delta_rp_is_rp_for_positive_delta, axiom, (![Delta:$real]: (($greater(Delta, 0.0) & $lesseq(Delta, 0.5)) => 'isEqualTo'(delta_rp(Delta), 'RP')))).")
 )

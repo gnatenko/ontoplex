@@ -3,12 +3,16 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/AUC-SPACE(log)>))
+ClassAssertion(:Class <https://ontoplex.org/AUC-SPACE(log)>)
+Declaration(NamedIndividual(<https://ontoplex.org/GAN-SPACE(log)>))
+ClassAssertion(:Class <https://ontoplex.org/GAN-SPACE(log)>)
 Declaration(NamedIndividual(:AUC-SPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :AUC-SPACE "AUC-SPACE(f(n)): Randomized Alternating f(n)-Space")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :AUC-SPACE "The class of problems decidable by an O(f(n))-space Turing machine with three kinds of quantifiers: existential, universal, and randomized.\\n\\nContains GAN-SPACE(f(n)).\\n\\nAUC-SPACE(poly(n)) = SAPTIME = PSPACE [Pap83].\\n\\n[Con92] shows that AUC-SPACE(log n) has a natural complete problem, and is contained in NP ∩ coNP.")
-Declaration(NamedIndividual(:AUC-SPACE_log))
+
 Declaration(NamedIndividual(:AUC-SPACE_poly))
-Declaration(NamedIndividual(:GAN-SPACE_log))
+
 Declaration(NamedIndividual(:GAN-SPACE_poly))
 Declaration(NamedIndividual(:Log))
 Declaration(NamedIndividual(:NP))
@@ -27,18 +31,18 @@ Declaration(NamedIndividual(:coNP))
 ClassAssertion(:Class :AUC-SPACE)
 AnnotationAssertion(rdfs:label :AUC-SPACE "AUC-SPACE(f(n))")
 AnnotationAssertion(rdfs:comment :AUC-SPACE "The AUC-SPACE(f(n)) family: problems decidable by an O(f(n))-space Turing machine with existential, universal, and randomized quantifiers. AUC-SPACE(log n) and AUC-SPACE(poly(n)) are its instantiations.")
-# Class: :AUC-SPACE_log
-ClassAssertion(:Class :AUC-SPACE_log)
-AnnotationAssertion(rdfs:label :AUC-SPACE_log "AUC-SPACE(log n)")
-AnnotationAssertion( :reference/zoo :AUC-SPACE_log "[Con92]")
-AnnotationAssertion(:reference/doi :AUC-SPACE_log "10.1016/0890-5401(92)90048-k")
-AnnotationAssertion( :comment :AUC-SPACE_log "This TPTP axiom formalises the statement that AUC-SPACE(log n) has a natural complete problem. Since the problem is not named in the source text, its existence is asserted. The reduction is assumed to be log-space, as is natural in the context of [Con92].")
+# Class: <https://ontoplex.org/AUC-SPACE(log)>
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AUC-SPACE(log)> "AUC-SPACE(log n)")
+AnnotationAssertion( :reference/zoo <https://ontoplex.org/AUC-SPACE(log)> "[Con92]")
+AnnotationAssertion(:reference/doi <https://ontoplex.org/AUC-SPACE(log)> "10.1016/0890-5401(92)90048-k")
+AnnotationAssertion( :comment <https://ontoplex.org/AUC-SPACE(log)> "This TPTP axiom formalises the statement that AUC-SPACE(log n) has a natural complete problem. Since the problem is not named in the source text, its existence is asserted. The reduction is assumed to be log-space, as is natural in the context of [Con92].")
 # Class: :AUC-SPACE_poly
 ClassAssertion(:Class :AUC-SPACE_poly)
 AnnotationAssertion(rdfs:label :AUC-SPACE_poly "AUC-SPACE(poly(n))")
-# Class: :GAN-SPACE_log
-ClassAssertion(:Class :GAN-SPACE_log)
-AnnotationAssertion(rdfs:label :GAN-SPACE_log "GAN-SPACE(log n)")
+# Class: <https://ontoplex.org/GAN-SPACE(log)>
+
+AnnotationAssertion(rdfs:label <https://ontoplex.org/GAN-SPACE(log)> "GAN-SPACE(log n)")
 # Class: :GAN-SPACE_poly
 ClassAssertion(:Class :GAN-SPACE_poly)
 AnnotationAssertion(rdfs:label :GAN-SPACE_poly "GAN-SPACE(poly(n))")
@@ -57,18 +61,27 @@ ClassAssertion(:Bound :Poly)
 ############################
 #   Facts
 ############################
-# Definition: :AUC-SPACE_log is AUC-SPACE(log n)
-ObjectPropertyAssertion(:aucSpace :AUC-SPACE_log :Log)
+# Definition: <https://ontoplex.org/AUC-SPACE(log)> is AUC-SPACE(log n)
+ObjectPropertyAssertion(:aucSpace <https://ontoplex.org/AUC-SPACE(log)> :Log)
 # Definition: :AUC-SPACE_poly is AUC-SPACE(poly(n))
 ObjectPropertyAssertion(:aucSpace :AUC-SPACE_poly :Poly)
 # Fact: GAN-SPACE(f(n)) is contained in AUC-SPACE(f(n)).
 # This is asserted for the two instances of f(n) mentioned in the text.
-ObjectPropertyAssertion(:isSubClassOf :GAN-SPACE_log :AUC-SPACE_log)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/GAN-SPACE(log)> <https://ontoplex.org/AUC-SPACE(log)>)
 ObjectPropertyAssertion(:isSubClassOf :GAN-SPACE_poly :AUC-SPACE_poly)
-# Fact: AUC-SPACE(poly(n)) = SAPTIME = PSPACE [Pap83].
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Pap83]") Annotation(:reference/doi "10.1016/0022-0000(85)90045-5") :isEqualTo :AUC-SPACE_poly :SAPTIME)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Pap83]") Annotation(:reference/doi "10.1016/0022-0000(85)90045-5") :isEqualTo :AUC-SPACE_poly :PSPACE)
+# SAPTIME = PSPACE [Pap83]. The text also equates AUC-SPACE(poly(n)) with them, but without a time bound AUC-SPACE(poly(n)) contains APSPACE = EXP, so that equality would imply EXP = PSPACE; it is recorded as an open claim.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Pap83]") Annotation(:reference/doi "10.1016/0022-0000(85)90045-5") :isEqualTo :SAPTIME :PSPACE)
+Declaration(NamedIndividual(:_claim_AUC_SPACEfn_1))
+ClassAssertion(:Claim :_claim_AUC_SPACEfn_1)
+AnnotationAssertion(:claimStatus :_claim_AUC_SPACEfn_1 "open")
+AnnotationAssertion(:claimRelation :_claim_AUC_SPACEfn_1 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_AUC_SPACEfn_1 :AUC-SPACE_poly)
+ObjectPropertyAssertion(:claimObject :_claim_AUC_SPACEfn_1 :PSPACE)
+ObjectPropertyAssertion(:isSubClassOf :PSPACE :AUC-SPACE_poly)
 # Fact: AUC-SPACE(log n) is contained in NP ∩ coNP [Con92].
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:reference/doi "10.1016/0890-5401(92)90048-k") :isSubClassOf :AUC-SPACE_log :NP)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:reference/doi "10.1016/0890-5401(92)90048-k") :isSubClassOf :AUC-SPACE_log :coNP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:reference/doi "10.1016/0890-5401(92)90048-k") :isSubClassOf <https://ontoplex.org/AUC-SPACE(log)> :NP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:reference/doi "10.1016/0890-5401(92)90048-k") :isSubClassOf <https://ontoplex.org/AUC-SPACE(log)> :coNP)
+AnnotationAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:reference/doi "10.1016/0890-5401(92)90048-k") fowl:tptp_annotation <https://ontoplex.org/AUC-SPACE(log)> "fof(auc_space_log_has_complete_problem, axiom, (?[P]: ('isMemberOf'(P, 'AUC-SPACE(log)') & 'isHardFor_wrtLogSpaceReductions'(P, 'AUC-SPACE(log)')))).")
+# The same classes are named AUC-SPACE(log) and GAN-SPACE(log) in the entry GAN-SPACE(f(n)).
+
 )

@@ -12,7 +12,7 @@ Ontology(
 ############################
 Declaration(NamedIndividual(:NPSPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NPSPACE "NPSPACE: Nondeterministic PSPACE")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSPACE "Equals PSPACE [Sav70].\\n\\nOn the other hand, this result does not relativize if we allow strings of unbounded length to be written to the oracle tape.  In particular, there exists an oracle relative to which NPSPACE is not contained in EXP [GTW+91].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSPACE "Equals PSPACE [Sav70].\\n\\nOn the other hand, this result does not relativize if we allow strings of unbounded length to be written to the oracle tape. In particular, there exists an oracle relative to which NPSPACE is not contained in EXP [GTW+91].")
 AnnotationAssertion(rdfs:label :NPSPACE "Nondeterministic PSPACE")
 Declaration(NamedIndividual(:PSPACE))
 Declaration(NamedIndividual(:EXP))
@@ -49,10 +49,12 @@ ObjectPropertyAssertion(
 )
 # There exists an oracle relative to which NPSPACE is not contained in EXP.
 # We model this by introducing a named individual :_A for this oracle.
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[GTW+91]")
-    Annotation(:reference/doi "10.1007/bfb0029618")
-    Annotation(:comment "This result holds in a model where strings of unbounded length can be written to the oracle tape.")
-    :isNotSubClassOf :NPSPACE_A :EXP
-)
+ObjectPropertyAssertion( Annotation(:reference/zoo "[GTW+91]") Annotation(:reference/doi "10.1007/bfb0029618") Annotation(:comment "This result holds in a model where strings of unbounded length can be written to the oracle tape.") :isNotSubClassOf :NPSPACE_A :EXP_A )
+# NPSPACE = PSPACE does not relativize if strings of unbounded length may be written to the oracle tape.
+AnnotationAssertion(Annotation(:reference/zoo "[GTW+91]") Annotation(:reference/doi "10.1007/bfb0029618") fowl:tptp_annotation :NPSPACE "fof(npspace_eq_pspace_does_not_relativize, axiom, (?[A]: ('Oracle'(A) & ~ 'isEqualTo'(relativize('NPSPACE', A), relativize('PSPACE', A))))).")
+# Definition of the relativised class EXP[power]A
+Declaration(NamedIndividual(:EXP_A))
+ClassAssertion(:Class.Relative :EXP_A)
+ObjectPropertyAssertion(:hasBase :EXP_A :EXP)
+ObjectPropertyAssertion(:hasPower :EXP_A :_A)
 )

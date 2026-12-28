@@ -3,12 +3,12 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
-    Declaration(NamedIndividual(:DP))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> :DP "DP: Difference Polynomial-Time")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :DP "DP = BH_2, the second level of the Boolean hierarchy.\\n\\nDefined in [PY84].")
-    ClassAssertion(:Class :DP)
-    AnnotationAssertion(rdfs:label :DP "DP")
-    AnnotationAssertion(rdfs:comment :DP "Difference Polynomial-Time")
+    Declaration(NamedIndividual(<https://ontoplex.org/D~p>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/D~p> "DP or D^p: Difference Polynomial-Time")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/D~p> "DP = BH_2, the second level of the Boolean hierarchy.\\n\\nThe languages that are the interesction of a language in NP and a language in co-NP.\\n\\nContains NP and co-NP, is contained in Δ_2P.\\n\\nComplete problems: Exact-Clique, SAT-UNSAT, etc.\\n\\nDefined in [PY84], where it is shown that DP = NP ∪ coNP iff NP = coNP.")
+    ClassAssertion(:Class <https://ontoplex.org/D~p>)
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/D~p> "DP")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/D~p> "Difference Polynomial-Time")
     
 
     Declaration(NamedIndividual(:BH_2))
@@ -22,8 +22,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :DP "DP = BH_2, the second l
     AnnotationAssertion(rdfs:comment :_bh_2 "The second level of the Boolean Hierarchy")
     # DP = BH_2
     # Defined in [PY84].
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[PY84]") Annotation(:reference/doi "10.1016/0022-0000(84)90068-0") :isEqualTo :DP :BH_2)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[PY84]") Annotation(:reference/doi "10.1016/0022-0000(84)90068-0") :isEqualTo <https://ontoplex.org/D~p> :BH_2)
     # BH_2 is the second level of the Boolean hierarchy.
     ObjectPropertyAssertion(:isLevelOf :_bh_2 :_bh)
     ObjectPropertyAssertion(:isOnLevel :BH_2 :_bh_2)
+AnnotationAssertion(Annotation(:reference/zoo "[PY84]") Annotation(:reference/doi "10.1016/0022-0000(84)90068-0") Annotation(rdfs:comment "D[power]p = NP union coNP if and only if NP = coNP.") fowl:tptp_annotation <https://ontoplex.org/D~p> "fof(dp_is_union_iff_np_eq_conp, axiom, ((![L]: ('isMemberOf'(L, 'D~p') <=> ('isMemberOf'(L, 'NP') | 'isMemberOf'(L, 'coNP')))) <=> 'isEqualTo'('NP', 'coNP'))).")
 )

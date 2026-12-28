@@ -39,19 +39,19 @@ AnnotationAssertion(rdfs:comment :_oracle_B "An abstract oracle relative to whic
 # (NP ∩ coNP)/poly
 Declaration(NamedIndividual(<https://ontoplex.org/NP_intersect_coNP_/_poly>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NP_intersect_coNP_/_poly> "(NP ∩ coNP)/poly: Nonuniform NP ∩ coNP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NP_intersect_coNP_/_poly> "Together with NP/poly ∩ coNP/poly, has the same relation to NP ∩ coNP as P/poly has to P.  A language in (NP ∩ coNP)/poly is defined by a single language in NP ∩ coNP which is then modified by advice.  A language in NP/poly ∩ coNP/poly comes from two possibly different languages in NP and coNP which become the same with good advice.\\n\\nThere is an oracle relative to which NP/poly ∩ coNP/poly, indeed NP/1 ∩ coNP/1, is not contained in (NP ∩ coNP)/poly [FFK+93].  Recently they improved this to NP/1 ∩ coNP [FF..].\\n\\nIf NP is contained in (NP ∩ coNP)/poly, then PH collapses to S_2P^NP ∩ coNP [CCH+01].")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NP_intersect_coNP_/_poly> "Together with NP/poly ∩ coNP/poly, has the same relation to NP ∩ coNP as P/poly has to P. A language in (NP ∩ coNP)/poly is defined by a single language in NP ∩ coNP which is then modified by advice. A language in NP/poly ∩ coNP/poly comes from two possibly different languages in NP and coNP which become the same with good advice.\\n\\nThere is an oracle relative to which NP/poly ∩ coNP/poly, indeed NP/1 ∩ coNP/1, is not contained in (NP ∩ coNP)/poly [FFK+93]. Recently they improved this to NP/1 ∩ coNP [FF..].\\n\\nIf NP is contained in (NP ∩ coNP)/poly, then PH collapses to S_2P^{NP ∩ coNP} [CCH+01].")
 ClassAssertion(:Class <https://ontoplex.org/NP_intersect_coNP_/_poly>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NP_intersect_coNP_/_poly> "(NP ∩ coNP)/poly")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/NP_intersect_coNP_/_poly> "A language in (NP ∩ coNP)/poly is defined by a single language in NP ∩ coNP which is then modified by advice.")
 # P/poly
-Declaration(NamedIndividual(<https://ontoplex.org/P_/_poly>))
-ClassAssertion(:Class <https://ontoplex.org/P_/_poly>)
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
 # NP/poly
-Declaration(NamedIndividual(<https://ontoplex.org/NP_/_poly>))
-ClassAssertion(:Class <https://ontoplex.org/NP_/_poly>)
+Declaration(NamedIndividual(<https://ontoplex.org/NP/poly>))
+ClassAssertion(:Class <https://ontoplex.org/NP/poly>)
 # coNP/poly
-Declaration(NamedIndividual(<https://ontoplex.org/coNP_/_poly>))
-ClassAssertion(:Class <https://ontoplex.org/coNP_/_poly>)
+Declaration(NamedIndividual(:coNP_poly))
+ClassAssertion(:Class :coNP_poly)
 # NP/poly ∩ coNP/poly
 Declaration(NamedIndividual(<https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly>))
 ClassAssertion(:Class <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly>)
@@ -72,26 +72,23 @@ Declaration(NamedIndividual(<https://ontoplex.org/NP_/_1_intersect_coNP>))
 ClassAssertion(:Class <https://ontoplex.org/NP_/_1_intersect_coNP>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NP_/_1_intersect_coNP> "NP/1 ∩ coNP")
 # S_2P[power]NP
-Declaration(NamedIndividual(:S_2P_pow_NP))
-ClassAssertion(:Class.Relative :S_2P_pow_NP)
-AnnotationAssertion(rdfs:label :S_2P_pow_NP "S_2P[power]NP")
-# S_2P[power]NP ∩ coNP
-Declaration(NamedIndividual(:S_2P_pow_NP_intersect_coNP))
-ClassAssertion(:Class :S_2P_pow_NP_intersect_coNP)
-AnnotationAssertion(rdfs:label :S_2P_pow_NP_intersect_coNP "S_2P[power]NP ∩ coNP")
+Declaration(NamedIndividual(<https://ontoplex.org/S_2P~NP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/S_2P~NP>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/S_2P~NP> "S_2P[power]NP")
+# S_2P relative to NP ∩ coNP
+
 ############################
 #   Assertions
 ############################
 # (NP ∩ coNP)/poly has the same relation to NP ∩ coNP as P/poly has to P.
 ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP_intersect_coNP_/_poly> :NP_intersect_coNP)
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P_/_poly> :P)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
 # Definition of component /poly classes
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP_/_poly> :NP)
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/coNP_/_poly> :coNP)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP/poly> :NP)
+ObjectPropertyAssertion(:extendsByAdvice_polynomial :coNP_poly :coNP)
 # Definition of intersection class NP/poly ∩ coNP/poly
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> <https://ontoplex.org/NP_/_poly>)
-ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> <https://ontoplex.org/coNP_/_poly>)
-ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> :NP_intersect_coNP)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> <https://ontoplex.org/NP/poly>)
+ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/NP_/_poly_intersect_coNP_/_poly> :coNP_poly)
 # Definition of /1 classes: NP/1 and coNP/1 carry ONE bit of (constant) advice (the Zoo /1 convention, cf. OMA.ofn and ONP.ofn).
 ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/NP_/_1> :NP)
 ObjectPropertyAssertion(:extendsByAdvice_constant <https://ontoplex.org/coNP_/_1> :coNP)
@@ -129,20 +126,26 @@ ClassAssertion(:Class.Relative <https://ontoplex.org/NP_intersect_coNP_/_poly_re
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B> <https://ontoplex.org/NP_intersect_coNP_/_poly>)
 ObjectPropertyAssertion(:hasPower <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B> :_oracle_B)
 # The separation assertion
-ObjectPropertyAssertion(Annotation(:reference/zoo "[FF..]") Annotation(:reference/doi "10.24894/sprengglossarium_f01941") :isNotSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_rel_B> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B>)
-# If NP is contained in (NP ∩ coNP)/poly, then PH collapses to S_2P[power]NP ∩ coNP
+ObjectPropertyAssertion(Annotation(:reference/zoo "[FF..]") :isNotSubClassOf <https://ontoplex.org/NP_/_1_intersect_coNP_rel_B> <https://ontoplex.org/NP_intersect_coNP_/_poly_rel_B>)
+# If NP is contained in (NP ∩ coNP)/poly, then PH collapses to S_2P[power](NP ∩ coNP)
 # Definition of S_2P[power]NP
-ObjectPropertyAssertion(:hasBase :S_2P_pow_NP :S_2P)
-ObjectPropertyAssertion(:hasPower :S_2P_pow_NP :SAT)
-# Definition of S_2P[power]NP ∩ coNP
-ObjectPropertyAssertion(:isSubClassOf :S_2P_pow_NP_intersect_coNP :S_2P_pow_NP)
-ObjectPropertyAssertion(:isSubClassOf :S_2P_pow_NP_intersect_coNP :coNP)
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/S_2P~NP> :S_2P)
+ObjectPropertyAssertion(:hasPower <https://ontoplex.org/S_2P~NP> :SAT)
+# Definition of S_2P relative to NP ∩ coNP
+Declaration(NamedIndividual(<https://ontoplex.org/S_2P~NP_intersect_coNP>))
+ClassAssertion(:Class.Relative <https://ontoplex.org/S_2P~NP_intersect_coNP>)
+AnnotationAssertion(rdfs:label <https://ontoplex.org/S_2P~NP_intersect_coNP> "S_2P[power](NP ∩ coNP)")
+ObjectPropertyAssertion(:hasBase <https://ontoplex.org/S_2P~NP_intersect_coNP> :S_2P)
+ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/S_2P~NP_intersect_coNP> :NP_intersect_coNP)
+
 # The collapse assertion, annotated as hypothetical
-ObjectPropertyAssertion(
-    Annotation(:hypothesis "NP is contained in (NP ∩ coNP)/poly")
-    Annotation(rdfs:comment "This equality holds under the hypothesis that NP is a subclass of (NP ∩ coNP)/poly.")
-    Annotation(:reference/zoo "[CCH+01]")
-    
-    :isEqualTo :PH :S_2P_pow_NP_intersect_coNP
-)
+Declaration(NamedIndividual(:_claim_NP__coNPpoly_2))
+ClassAssertion(:Claim :_claim_NP__coNPpoly_2)
+AnnotationAssertion(:claimStatus :_claim_NP__coNPpoly_2 "conditional")
+AnnotationAssertion(:claimCondition :_claim_NP__coNPpoly_2 "NP is contained in (NP ∩ coNP)/poly")
+AnnotationAssertion(:claimRelation :_claim_NP__coNPpoly_2 :isEqualTo)
+ObjectPropertyAssertion(:claimSubject :_claim_NP__coNPpoly_2 :PH)
+ObjectPropertyAssertion(:claimObject :_claim_NP__coNPpoly_2 <https://ontoplex.org/S_2P~NP_intersect_coNP>)
+AnnotationAssertion(:reference/zoo :_claim_NP__coNPpoly_2 "[CCH+01]")
+AnnotationAssertion(Annotation(:reference/zoo "[CCH+01]") fowl:tptp_annotation <https://ontoplex.org/NP_intersect_coNP_/_poly> "fof(np_in_np_cap_conp_poly_collapse, axiom, ('isSubClassOf'('NP', 'NP_intersect_coNP_/_poly') => 'isEqualTo'('PH', 'S_2P~NP_intersect_coNP'))).")
 )

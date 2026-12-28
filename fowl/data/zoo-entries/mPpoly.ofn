@@ -6,10 +6,14 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
-Declaration(NamedIndividual(:mP))
 Declaration(NamedIndividual(:mP_poly))
+ClassAssertion(:Class :mP_poly)
+Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
+ClassAssertion(:Class <https://ontoplex.org/P/poly>)
+Declaration(NamedIndividual(:mP))
+
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :mP_poly "mP/poly: Monotone P/poly")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :mP_poly "The class of decision problems solvable by a nonuniform family of polynomial-size Boolean circuits with only AND and OR gates, no NOT gates.  (Or rather, following the definitions of [GS90], the entire input can be negated as long as there are no other negations.)\\n\\nMore straightforward to define than mP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :mP_poly "The class of decision problems solvable by a nonuniform family of polynomial-size Boolean circuits with only AND and OR gates, no NOT gates. (Or rather, following the definitions of [GS90], the entire input can be negated as long as there are no other negations.)\\n\\nMore straightforward to define than mP.")
 ############################
 #   Individual: mP_poly
 ############################
@@ -30,4 +34,8 @@ ObjectPropertyAssertion(:extendsByAdvice_polynomial :mP_poly :mP)
 ############################
 ClassAssertion(:Class :mP)
 AnnotationAssertion(rdfs:label :mP "mP")
+# mP/poly is defined like P/poly, but with monotone circuits; the individual <mP/poly> used in the entry P/poly is the same class.
+
+ObjectPropertyAssertion(:isMonotoneVersionOf :mP_poly <https://ontoplex.org/P/poly>)
+ObjectPropertyAssertion(:isSubClassOf :mP_poly <https://ontoplex.org/P/poly>)
 )

@@ -6,21 +6,26 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
-    Declaration(NamedIndividual(<https://ontoplex.org/TC^1>))
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/TC^1> "TC^1: Log-depth Threshold Circuits")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/TC^1> "See TC^1 for definition.\\n\\nIn addition to the different gatesets allowed in place of AND, OR, THR, also equivalent to arithmetic/counting analogue of AC^1 modulo p_n (the nth prime) [RT92].")
-    ClassAssertion(:Class <https://ontoplex.org/TC^1>)
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/TC^1> "Log-depth Threshold Circuits")
+    Declaration(NamedIndividual(<https://ontoplex.org/TC~1>))
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/TC~1> "TC^1: Log-depth Threshold Circuits")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/TC~1> "See TC for definition.\\n\\nIn addition to the different gatesets allowed in place of AND, OR, THR, also equivalent to arithmetic/counting analogue of AC^1 modulo p_n (the nth prime) [RT92].")
+    ClassAssertion(:Class <https://ontoplex.org/TC~1>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/TC~1> "Log-depth Threshold Circuits")
     
 
-    Declaration(NamedIndividual(<https://ontoplex.org/AC^1>))
-    ClassAssertion(:Class <https://ontoplex.org/AC^1>)
-    Declaration(NamedIndividual(<https://ontoplex.org/ArithAC^1_mod_pn>))
-    ClassAssertion(:Class <https://ontoplex.org/ArithAC^1_mod_pn>)
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/ArithAC^1_mod_pn> "The arithmetic/counting analogue of AC[power]1 modulo p_n (the nth prime).")
+    Declaration(NamedIndividual(<https://ontoplex.org/AC~1>))
+    ClassAssertion(:Class <https://ontoplex.org/AC~1>)
+    Declaration(NamedIndividual(<https://ontoplex.org/ArithAC~1_mod_pn>))
+    ClassAssertion(:Class <https://ontoplex.org/ArithAC~1_mod_pn>)
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/ArithAC~1_mod_pn> "The arithmetic/counting analogue of AC[power]1 modulo p_n (the nth prime).")
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[RT92]")
         Annotation(:reference/doi "10.1137/0221053")
-        :isEqualTo <https://ontoplex.org/TC^1> <https://ontoplex.org/ArithAC^1_mod_pn>
+        :isEqualTo <https://ontoplex.org/TC~1> <https://ontoplex.org/ArithAC~1_mod_pn>
     )
+AnnotationAssertion(rdfs:label <https://ontoplex.org/TC~1> "TC^1")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~1> "AC^1")
+AnnotationAssertion(rdfs:label <https://ontoplex.org/ArithAC~1_mod_pn> "ArithAC^1_mod_pn")
+# arithmetic/counting analogue of AC^1 modulo p_n
+ObjectPropertyAssertion(Annotation(:reference/zoo "[RT92]") Annotation(:reference/doi "10.1137/0221053") :isAnalogOf <https://ontoplex.org/ArithAC~1_mod_pn> <https://ontoplex.org/AC~1>)
 )

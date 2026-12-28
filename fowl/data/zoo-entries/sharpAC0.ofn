@@ -3,6 +3,12 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/#AC~0>))
+ClassAssertion(:Class <https://ontoplex.org/#AC~0>)
+Declaration(NamedIndividual(<https://ontoplex.org/GapAC~0>))
+ClassAssertion(:Class <https://ontoplex.org/GapAC~0>)
+Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
+ClassAssertion(:Class <https://ontoplex.org/AC~0>)
     
     
     
@@ -10,19 +16,20 @@ Ontology(
     
     
 
-    ClassAssertion(:Class <https://ontoplex.org/#AC^0>)
-AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/#AC^0> "#AC^0: Sharp-AC^0")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/#AC^0> "The class of functions from {0,1}^n to nonnegative integers computed by polynomial-size constant-depth arithmetic circuits, using addition and multiplication gates and the constants 0 and 1.\\n\\nContained in GapAC^0.")
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/#AC^0> "sharpAC[power]0")
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/#AC^0> "Sharp-AC[power]0")
+    
+AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/#AC~0> "#AC^0: Sharp-AC^0")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/#AC~0> "The class of functions from {0,1}^n to nonnegative integers computed by polynomial-size constant-depth arithmetic circuits, using addition and multiplication gates and the constants 0 and 1.\\n\\nContained in GapAC^0.")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/#AC~0> "sharpAC[power]0")
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/#AC~0> "Sharp-AC[power]0")
     
     
-    AnnotationAssertion(rdfs:comment <https://ontoplex.org/#AC^0> "The class of functions from {0,1}^n to nonnegative integers computed by polynomial-size constant-depth arithmetic circuits, using addition and multiplication gates and the constants 0 and 1.")
+    AnnotationAssertion(rdfs:comment <https://ontoplex.org/#AC~0> "The class of functions from {0,1}^n to nonnegative integers computed by polynomial-size constant-depth arithmetic circuits, using addition and multiplication gates and the constants 0 and 1.")
 
-    ClassAssertion(:Class <https://ontoplex.org/AC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC^0> "AC[power]0")
-    ClassAssertion(:Class <https://ontoplex.org/GapAC^0>)
-    AnnotationAssertion(rdfs:label <https://ontoplex.org/GapAC^0> "GapAC[power]0")
-    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/#AC^0> <https://ontoplex.org/GapAC^0>)
-    ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#AC^0> <https://ontoplex.org/AC^0>)
+    
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC[power]0")
+    
+    AnnotationAssertion(rdfs:label <https://ontoplex.org/GapAC~0> "GapAC[power]0")
+    ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/#AC~0> <https://ontoplex.org/GapAC~0>)
+    ObjectPropertyAssertion(:isCountingVersionOf <https://ontoplex.org/#AC~0> <https://ontoplex.org/AC~0>)
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/#AC~0> "fof(sharpAC0_definition, axiom, (![F]: ('isMemberOf'(F, '#AC~0') <=> (?[C]: (arithmetic_circuit_family(C) & computes(C, F) & has_size_bound(C, 'Poly') & has_depth_bound(C, 'Const') & uses_only_addition_and_multiplication_gates(C) & uses_only_constants_0_and_1(C)))))).")
 )

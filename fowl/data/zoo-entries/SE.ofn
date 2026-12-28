@@ -14,11 +14,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SE "The class of FNP search
     ClassAssertion(:Class :FNP)
     AnnotationAssertion(rdfs:comment :FNP "The class of function (or search) problems for which the corresponding decision problem is in NP.")
     ObjectPropertyAssertion(Annotation(:reference/zoo "[IPZ01]") Annotation(:reference/doi "10.1006/jcss.2001.1774") :isSubClassOf :SE :FNP)
-    # Definition of SE by a sub-exponential time bound on a non-deterministic machine.
-    Declaration(NamedIndividual(:SubExp))
-    ClassAssertion(:Bound :SubExp)
-    AnnotationAssertion(rdfs:comment :SubExp "The class of functions f(n) such that f(n) is in O(2[power]([epsilon]n)) for every [epsilon]>0 (sub-exponential time).")
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[IPZ01]") Annotation(:reference/doi "10.1006/jcss.2001.1774") :nTime :SE :SubExp)
+    # Definition of SE: the FNP search problems that, for every [epsilon]>0, a deterministic algorithm solves in time O(2[power]([epsilon]n)).
+    
+    
+    
+    AnnotationAssertion(Annotation(:reference/zoo "[IPZ01]") Annotation(:reference/doi "10.1006/jcss.2001.1774") fowl:tptp_annotation :SE "fof(se_definition, axiom, (![F]: ('isMemberOf'(F, 'SE') <=> ('isMemberOf'(F, 'FNP') & (![Eps:$real]: ($greater(Eps, 0.0) => (?[A]: (is_deterministic_algorithm(A) & computes(A, F) & runs_in_time_big_o(A, two_to_c_times_n(Eps)))))))))).")
     # Declaration of the problems mentioned in the text.
     # Note: These are search problems, but are formalized as :Problem individuals
     # because the ontology's :isMemberOf property has :Problem as its domain.
@@ -36,4 +36,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SE "The class of FNP search
     # is in SE, then all of them are. This conditional fact is not expressible in OWL's
     # direct semantics and is captured using a TPTP annotation.
     
+AnnotationAssertion(
+        Annotation(:reference/zoo "[IPZ01]")
+        Annotation(:reference/doi "10.1006/jcss.2001.1774")
+        Annotation(rdfs:comment "This TPTP axiom states that the set of problems {k-SAT, k-colorability, k-set-cover, clique, vertex-cover} are either all in SE or none of them are.")
+        fowl:tptp_annotation :SE "fof(se_reduction_equivalence, axiom, (('isMemberOf'('k-SAT', 'SE') | 'isMemberOf'('k-colorability', 'SE') | 'isMemberOf'('k-set-cover', 'SE') | 'isMemberOf'('clique', 'SE') | 'isMemberOf'('vertex-cover', 'SE')) => ('isMemberOf'('k-SAT', 'SE') & 'isMemberOf'('k-colorability', 'SE') & 'isMemberOf'('k-set-cover', 'SE') & 'isMemberOf'('clique', 'SE') & 'isMemberOf'('vertex-cover', 'SE'))))."
+    )
 )

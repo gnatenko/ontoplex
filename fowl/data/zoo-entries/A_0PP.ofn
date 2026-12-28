@@ -8,7 +8,7 @@ Ontology(
     ############################
     Declaration(NamedIndividual(:A_0PP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :A_0PP "A_0PP: One-Sided Analog of AWPP")
-AnnotationAssertion(<https://ontoplex.org/zoo/body> :A_0PP "Same as SBP, except that f is a nonnegative-valued GapP function rather than a #P function.\\n\\nDefined in [Vya03], where the following was also shown:\\n\\nA_0PP contains QMA, AWPP, and coC_=P.\\nA_0PP is contained in PP.\\nIf A_0PP = PP then PH is contained in PP.\\n\\nKuperberg ([Kup09]) showed that A_0PP = SBQP.")
+AnnotationAssertion(<https://ontoplex.org/zoo/body> :A_0PP "Same as SBP, except that f is a nonnegative-valued GapP function rather than a #P function.\\n\\nDefined in [Vya03], where the following was also shown:\\n\\n* A_0PP contains QMA, AWPP, and coC_=P.\\n* A_0PP is contained in PP.\\n\\n* If A_0PP = PP then PH is contained in PP.\\n\\nKuperberg ([Kup09]) showed that A_0PP = SBQP.")
     ClassAssertion(:Class :A_0PP)
     
 
@@ -37,35 +37,35 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :A_0PP "Same as SBP, except 
     ############################
     AnnotationAssertion(
         Annotation(:reference/zoo "[Vya03]")
-        Annotation(:reference/doi "10.1137/24m1710243")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/")
         :comment
         :A_0PP
         "A_0PP is defined as a variant of SBP, where the function f is a nonnegative-valued GapP function rather than a sharpP function."
     )
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Vya03]")
-        Annotation(:reference/doi "10.1137/24m1710243")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/")
         :isSubClassOf :QMA :A_0PP
     )
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Vya03]")
-        Annotation(:reference/doi "10.1137/24m1710243")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/")
         :isSubClassOf :AWPP :A_0PP
     )
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Vya03]")
-        Annotation(:reference/doi "10.1137/24m1710243")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/")
         :isSubClassOf <https://ontoplex.org/coC_=P> :A_0PP
     )
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[Vya03]")
-        Annotation(:reference/doi "10.1137/24m1710243")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/")
         :isSubClassOf :A_0PP :PP
     )
     AnnotationAssertion(
         Annotation(:hypothesis "true")
         Annotation(:reference/zoo "[Vya03]")
-        Annotation(:reference/doi "10.1137/24m1710243")
+        Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/")
         
         :comment
         :A_0PP
@@ -80,4 +80,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :A_0PP "Same as SBP, except 
         Annotation(:comment "This relation is inferred from the 'co' prefix in the class name.")
         :isClassOfComplementsFor <https://ontoplex.org/coC_=P> <https://ontoplex.org/C_=P>
     )
+AnnotationAssertion(Annotation(:reference/zoo "[Vya03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/") fowl:tptp_annotation :A_0PP "fof(a0pp_eq_pp_implies_ph_in_pp, axiom, ('isEqualTo'('A_0PP', 'PP') => 'isSubClassOf'('PH', 'PP'))).")
+# Definition of A_0PP: the definition of SBP with a nonnegative-valued GapP function in place of the #P function.
+AnnotationAssertion(Annotation(:reference/zoo "[Vya03]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-021/") fowl:tptp_annotation :A_0PP "fof(a0pp_definition, axiom, (![L]: ('isMemberOf'(L, 'A_0PP') <=> (?[F, G]: (is_function_in_class(F, 'GapP') & is_function_in_class(G, 'FP') & (![X]: ($greatereq(apply(F, X), 0) & (is_yes_instance(X, L) => $greater(apply(F, X), apply(G, X))) & (is_no_instance(X, L) => $less($product(2, apply(F, X)), apply(G, X)))))))))).")
 )
