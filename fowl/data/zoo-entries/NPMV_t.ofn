@@ -24,5 +24,5 @@ AnnotationAssertion(rdfs:comment :NPMV_t "The class of all (possibly multivalued
 Declaration(NamedIndividual(:NPMV))
 ClassAssertion(:Class :NPMV)
 ObjectPropertyAssertion(:isTotalVersionOf :NPMV_t :NPMV)
-
+ClassAssertion(:FunctionClass :NPMV_t)
 )

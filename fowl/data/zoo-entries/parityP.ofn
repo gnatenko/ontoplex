@@ -5,6 +5,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(zoo:=<http://zoology.cs.cas.cz/ontologies/2020/4/ComputationalComplexity.owl#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -51,4 +53,12 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/ParityP~GI> "ParityP^GI")
 AnnotationAssertion( fowl:tptp_annotation :ParityP "fof(parityp_is_mod2mp, axiom, (![M:$int]: ($greater(M, 0) => 'isEqualTo'('ParityP', mod_k_p(int_power(2, M)))))).")
 AnnotationAssertion(
     fowl:tptp_annotation :_oracleSeparation1 "fof(parityp_oracle_separation, axiom, (?[A]: ('Oracle'(A) & ?[PA, ParityPA, NPA, EXPA]: ('Class.Relative'(PA) & 'hasBase'(PA, 'P') & 'hasPower'(PA, A) & 'Class.Relative'(ParityPA) & 'hasBase'(ParityPA, 'ParityP') & 'hasPower'(ParityPA, A) & 'Class.Relative'(NPA) & 'hasBase'(NPA, 'NP') & 'hasPower'(NPA, A) & 'Class.Relative'(EXPA) & 'hasBase'(EXPA, 'EXP') & 'hasPower'(EXPA, A) & 'isEqualTo'(PA, ParityPA) & 'isEqualTo'(NPA, EXPA) & 'isNotSubClassOf'(NPA, PA))))).")
+# Definition of ParityP by a definition node.
+Declaration(NamedIndividual(:def_ParityP))
+ClassAssertion(:PathCountingTuringMachine :def_ParityP)
+ObjectPropertyAssertion(:definedBy :ParityP :def_ParityP)
+ObjectPropertyAssertion(:timeBound :def_ParityP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_ParityP :OddAccepting)
+ClassAssertion(:LanguageClass :ParityP)
+Declaration(NamedIndividual(:OddAccepting))
 )

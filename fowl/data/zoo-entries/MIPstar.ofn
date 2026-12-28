@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -97,5 +99,10 @@ ObjectPropertyAssertion(Annotation(rdfs:comment "Even MIP[2,1] with two provers 
 # Today MIP* is known not to be contained in NEXP, because MIP* = RE [JNVWY20].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[JNVWY20]") Annotation(:reference/arxiv "2001.04383") Annotation(rdfs:comment "Consequence of MIP* = RE, since NEXP is strictly contained in RE.") :isNotSubClassOf <https://ontoplex.org/MIP*> :NEXP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[CHT+04]") Annotation(:reference/arxiv "quant-ph/0404076") Annotation(:reference/doi "10.1109/ccc.2004.1313847") :isVersionWithoutEntanglementOf :MIP <https://ontoplex.org/MIP*>)
-
+# Definition of MIP* by a definition node.
+Declaration(NamedIndividual(:def_MIPstar))
+ClassAssertion(:EntangledMultiProverInteractiveProof :def_MIPstar)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/MIP*> :def_MIPstar)
+ObjectPropertyAssertion(:timeBound :def_MIPstar :Poly)
+ObjectPropertyAssertion(:roundBound :def_MIPstar :Poly)
 )

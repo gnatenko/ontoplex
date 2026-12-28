@@ -16,4 +16,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PLL "The class of TFNP func
     AnnotationAssertion(:reference/doi :PLL "10.1016/S0022-0000(05)80063-7")
     ClassAssertion(:Class :TFNP)
     ObjectPropertyAssertion(:isSubClassOf :PLL :TFNP)
+ClassAssertion(:FunctionClass :PLL)
 )

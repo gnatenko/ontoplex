@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   New Object Properties
 ############################
@@ -51,4 +53,12 @@ ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/_MP~#P_oracle> <htt
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KT96]") Annotation(:reference/doi "10.1007/s002240000004") :isEqualTo <https://ontoplex.org/_MP~ModP_oracle> <https://ontoplex.org/_MP~#P_oracle>)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/_MP~ModP_oracle> "_MP^ModP_oracle")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/_MP~#P_oracle> "_MP^#P_oracle")
+# Definition of MP by a definition node.
+Declaration(NamedIndividual(:def_MP))
+ClassAssertion(:PathCountingTuringMachine :def_MP)
+ObjectPropertyAssertion(:definedBy :MP :def_MP)
+ObjectPropertyAssertion(:timeBound :def_MP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_MP :MiddleBitIsOne)
+ClassAssertion(:LanguageClass :MP)
+Declaration(NamedIndividual(:MiddleBitIsOne))
 )

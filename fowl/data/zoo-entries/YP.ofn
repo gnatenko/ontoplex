@@ -98,4 +98,5 @@ AnnotationAssertion(
     Annotation(rdfs:comment "Formalisation of the fact that YP = ONP ∩ coONP.")
     fowl:tptp_annotation :YP "fof(yp_is_onp_intersect_coonp, axiom, (![X]: ('isMemberOf'(X, 'YP') <=> ('isMemberOf'(X, 'ONP') & 'isMemberOf'(X, 'coONP')))))."
 )
+ClassAssertion(:LanguageClass :YP)
 )

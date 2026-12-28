@@ -46,4 +46,11 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/3-540-46011-X_16")
     :isEqualTo :GCSL :AcyclicCSL
 )
+# Definition of GCSL by a definition node.
+Declaration(NamedIndividual(:def_GCSL))
+ClassAssertion(:ContextSensitiveGrammar :def_GCSL)
+ObjectPropertyAssertion(:definedBy :GCSL :def_GCSL)
+ObjectPropertyAssertion(:hasCondition :def_GCSL :RightSideLonger)
+ClassAssertion(:LanguageClass :GCSL)
+Declaration(NamedIndividual(:RightSideLonger))
 )

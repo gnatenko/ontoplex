@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:PPSPACE))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PPSPACE "PPSPACE: Probabilistic PSPACE")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :PPSPACE "Same as IPP, except that IPP uses private coins while PPSPACE uses public coins.\\n\\nCan also be defined as a probabilistic version of PSPACE.\\n\\nEquals PSPACE.\\n\\nDefined in [Pap83].")
@@ -26,4 +28,12 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1016/0022-0000(85)90045-5")
     :isEqualTo :PPSPACE :PSPACE
 )
+# Definition of PPSPACE by a definition node.
+Declaration(NamedIndividual(:def_PPSPACE))
+ClassAssertion(:UnboundedErrorInteractiveProof :def_PPSPACE)
+ObjectPropertyAssertion(:definedBy :PPSPACE :def_PPSPACE)
+ObjectPropertyAssertion(:timeBound :def_PPSPACE :Poly)
+ObjectPropertyAssertion(:roundBound :def_PPSPACE :Poly)
+ObjectPropertyAssertion(:hasCondition :def_PPSPACE :PublicCoins)
+Declaration(NamedIndividual(:PublicCoins))
 )

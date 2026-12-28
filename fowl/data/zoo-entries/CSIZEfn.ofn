@@ -54,4 +54,5 @@ Ontology(
         :isEqualTo <https://ontoplex.org/CSIZE(poly)> <https://ontoplex.org/P/poly>
     )
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/CSIZE(poly)> "fof(csize_poly_union, axiom, (![P]: ('isMemberOf'(P, 'CSIZE(poly)') <=> (?[K:$int, C]: ($greater(K, 0) & 'cSize'(C, n_power(K)) & 'isMemberOf'(P, C)))))).")
+ClassAssertion(:LanguageClass <https://ontoplex.org/CSIZE(f(n))>)
 )

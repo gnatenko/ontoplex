@@ -5,6 +5,8 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Ontology(
+Declaration(NamedIndividual(:Exp))
+ClassAssertion(:Bound :Exp)
 Declaration(NamedIndividual(:MIP))
 ClassAssertion(:Class :MIP)
 Declaration(NamedIndividual(:MIP_EXP))
@@ -93,4 +95,9 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[BFT98]") Annotation(:referen
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BFT98]") Annotation(:reference/doi "10.1109/ccc.1998.694585") :isSubClassOf :MIP_EXP_rel_BFT98 <https://ontoplex.org/⊕P_rel_BFT98>)
 AnnotationAssertion(Annotation(:reference/zoo "[BFT98]") Annotation(:reference/doi "10.1109/ccc.1998.694585") fowl:tptp_annotation :MIP_EXP_rel_BFT98 "fof(mip_exp_rel_bft98_definition, axiom, (![P]: ('isMemberOf'(P, 'MIP_EXP_rel_BFT98') <=> ('isMemberOf'(P, 'P_poly_rel_BFT98') & 'isMemberOf'(P, 'P~NP_rel_BFT98') & 'isMemberOf'(P, '⊕P_rel_BFT98'))))).")
 ObjectPropertyAssertion(:isExponentialTimeVersionOf :MIP_EXP :MIP)
+# Definition of MIP_EXP by a definition node.
+Declaration(NamedIndividual(:def_MIP_EXP))
+ClassAssertion(:MultiProverInteractiveProof :def_MIP_EXP)
+ObjectPropertyAssertion(:definedBy :MIP_EXP :def_MIP_EXP)
+ObjectPropertyAssertion(:timeBound :def_MIP_EXP :Exp)
 )

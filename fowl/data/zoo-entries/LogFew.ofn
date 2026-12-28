@@ -34,4 +34,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LogFew "The class of decisi
     # L = DSPACE(log)
     ObjectPropertyAssertion(:dSpace :L :Log)
 AnnotationAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") Annotation(rdfs:comment "This holds for all integers k > 1. The individual :Mod_kL represents the family of classes Mod_k L.") fowl:tptp_annotation :LogFew "fof(logfew_subclassof_modkl, axiom, (![K:$int]: ($greater(K, 1) => 'isSubClassOf'('LogFew', mod_k_l(K))))).")
+# Definition of LogFew by a definition node.
+Declaration(NamedIndividual(:def_LogFew))
+ClassAssertion(:PathCountingTuringMachine :def_LogFew)
+ObjectPropertyAssertion(:definedBy :LogFew :def_LogFew)
+ObjectPropertyAssertion(:spaceBound :def_LogFew :Log)
+ObjectPropertyAssertion(:hasCondition :def_LogFew :CountDecidedInL)
+ClassAssertion(:LanguageClass :LogFew)
+Declaration(NamedIndividual(:CountDecidedInL))
 )

@@ -28,4 +28,5 @@ ObjectPropertyAssertion(:isSubClassOf :GLO :NPO)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AP95]") Annotation(:reference/doi "10.1016/0020-0190(95)00006-x") :isStrictSubClassOf :GLO :APX)
 # MaxSNP is not contained in GLO.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KMS+99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-023/") Annotation(:reference/doi "10.1109/sfcs.1994.365712") :isNotSubClassOf :MaxSNP :GLO)
+ClassAssertion(:OptimizationClass :GLO)
 )

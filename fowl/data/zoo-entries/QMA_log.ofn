@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 Declaration(NamedIndividual(:QMA_log))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QMA_log "QMA_log: QMA With Logarithmic-Size Proofs")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :QMA_log "Same as QMA except that the quantum proof has O(log n) qubits instead of a polynomial number.\\n\\nEquals BQP [MW05].")
@@ -27,4 +31,11 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/s00037-005-0194-x")
     :isEqualTo :QMA_log :BQP
 )
+# Definition of QMA_log by a definition node.
+Declaration(NamedIndividual(:def_QMA_log))
+ClassAssertion(:QuantumMerlinArthurProof :def_QMA_log)
+ObjectPropertyAssertion(:definedBy :QMA_log :def_QMA_log)
+ObjectPropertyAssertion(:timeBound :def_QMA_log :Poly)
+ObjectPropertyAssertion(:proofLengthBound :def_QMA_log :Log)
+AnnotationAssertion(:comment :def_QMA_log "The proof has O(log n) qubits.")
 )

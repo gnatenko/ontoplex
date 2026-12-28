@@ -32,4 +32,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :XP "The class of decision p
 AnnotationAssertion(rdfs:comment :XP "The class of decision problems of the form (x,k) (k a parameter) that are solvable in time O(|x|^f(k)) for some function f. The algorithm used may depend on k.")
 # Definition of XP: since the algorithm and the exponent f(k) may depend on k in any way, the condition says that for each fixed k the slice is in P.
 AnnotationAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") fowl:tptp_annotation :XP "fof(xp_definition, axiom, (![L]: ('isMemberOf'(L, 'XP') <=> (is_parameterized_problem(L) & (![K]: 'isMemberOf'(slice(L, K), 'P')))))).")
+ClassAssertion(:ParameterizedClass :XP)
 )

@@ -24,4 +24,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PINC "(Actually, I've since
         Annotation(rdfs:comment "This containment is strict, since if m=2[power]n (say), then computing the first bit of f(x) might be EXP-complete.")
         :isStrictSubClassOf :PINC :PIO
     )
+ClassAssertion(:FunctionClass :PINC)
 )

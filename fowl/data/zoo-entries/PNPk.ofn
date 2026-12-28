@@ -99,4 +99,27 @@ AnnotationAssertion(
     <https://ontoplex.org/P~NP(1)>
     "fof(kadin_collapse_theorem, axiom, ('isEqualTo'('P~NP(1)', 'P~NP(2)') => ('isEqualTo'('P~NP(1)', 'P~NP(log)') & 'isEqualTo'('PH', 'Delta_3~p'))))."
 )
+# Definition of P~NP(1) by a definition node.
+Declaration(NamedIndividual(:def_P_NP_1))
+ClassAssertion(:DeterministicOracleTuringMachine :def_P_NP_1)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/P~NP(1)> :def_P_NP_1)
+ObjectPropertyAssertion(:usesOracle :def_P_NP_1 :NP)
+ObjectPropertyAssertion(:timeBound :def_P_NP_1 :Poly)
+ObjectPropertyAssertion(:queryBound :def_P_NP_1 :One)
+# Definition of P~NP(2) by a definition node.
+Declaration(NamedIndividual(:def_P_NP_2))
+ClassAssertion(:DeterministicOracleTuringMachine :def_P_NP_2)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/P~NP(2)> :def_P_NP_2)
+ObjectPropertyAssertion(:usesOracle :def_P_NP_2 :NP)
+ObjectPropertyAssertion(:timeBound :def_P_NP_2 :Poly)
+ObjectPropertyAssertion(:queryBound :def_P_NP_2 :Two)
+# Definition of P~NP(k) by a definition node.
+Declaration(NamedIndividual(:def_P_NP_k))
+ClassAssertion(:DeterministicOracleTuringMachine :def_P_NP_k)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/P~NP(k)> :def_P_NP_k)
+ObjectPropertyAssertion(:usesOracle :def_P_NP_k :NP)
+ObjectPropertyAssertion(:timeBound :def_P_NP_k :Poly)
+ObjectPropertyAssertion(:queryBound :def_P_NP_k :Const)
+Declaration(NamedIndividual(:One))
+Declaration(NamedIndividual(:Two))
 )

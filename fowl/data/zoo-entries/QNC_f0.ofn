@@ -6,6 +6,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
     ############################
     #   Named Individuals
     ############################
@@ -45,4 +47,9 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC_f~0> "QAC_f^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QACC~0> "QACC^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC_f~0> "QNC_f^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QNC~0> "QNC^0")
+# Definition of QNC_f~0 by a definition node.
+Declaration(NamedIndividual(:def_QNC_f_0))
+ClassAssertion(:QuantumFanoutCircuit :def_QNC_f_0)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/QNC_f~0> :def_QNC_f_0)
+ObjectPropertyAssertion(:depthBound :def_QNC_f_0 :Const)
 )

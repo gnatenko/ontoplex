@@ -68,4 +68,5 @@ AnnotationAssertion(Annotation(:reference/zoo "[GST03]") fowl:tptp_annotation :A
 AnnotationAssertion(fowl:tptp_annotation :AM_intersect_coAM "fof(def_am_intersect_coam, axiom, (![X]: ('isMemberOf'(X, 'AM_intersect_coAM') <=> ('isMemberOf'(X, 'AM') & 'isMemberOf'(X, 'coAM'))))).")
 ObjectPropertyAssertion(:isSubClassOf :AM_intersect_coAM :AM)
 ObjectPropertyAssertion(:isSubClassOf :AM_intersect_coAM :coAM)
+ClassAssertion(:LanguageClass :AM_intersect_coAM)
 )

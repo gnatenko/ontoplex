@@ -2,6 +2,10 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     Declaration(NamedIndividual(:NAuxPDAp))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :NAuxPDAp "NAuxPDA^p: Nondeterministic Auxiliary Pushdown Automata")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :NAuxPDAp "The class of problems solvable by nondeterministic logarithmic-space and polynomial-time Turing machines with auxiliary pushdown.\\n\\nEquals LOGCFL [Sud78].")
@@ -16,4 +20,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NAuxPDAp "The class of prob
         Annotation(:reference/doi "10.1145/322077.322083")
         :isEqualTo :NAuxPDAp :LOGCFL
     )
+# Definition of NAuxPDAp by a definition node.
+Declaration(NamedIndividual(:def_NAuxPDAp))
+ClassAssertion(:AuxiliaryPushdownTuringMachine :def_NAuxPDAp)
+ObjectPropertyAssertion(:definedBy :NAuxPDAp :def_NAuxPDAp)
+ObjectPropertyAssertion(:spaceBound :def_NAuxPDAp :Log)
+ObjectPropertyAssertion(:timeBound :def_NAuxPDAp :Poly)
 )

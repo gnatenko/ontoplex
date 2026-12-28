@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
+ClassAssertion(:Class <https://ontoplex.org/NC~1>)
     Declaration(NamedIndividual(:REG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :REG "REG: Regular Languages")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :REG "The class of decision problems solvable by deterministic finite automata (DFAs).\\n\\nEquals the class solvable by nondeterministic finite automata (NDFAs).\\n\\nEquals DSPACE(O(1)) [She59], which equals DSPACE(o(log log n)) [HLS65].\\n\\nIncludes, i.e., \"Is the parity of the input odd?,\" but not \"Are the majority of bits in the input 1's?\" This is sometimes expressed as \"finite automata can't count.\"\\n\\nContained in NC^1.\\n\\nSee e.g. [Koz97], [Gur89] for basic results on regular languages.")
@@ -36,7 +38,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :REG "The class of decision 
     ClassAssertion(:Problem :Majority)
     AnnotationAssertion(rdfs:label :Majority "MAJORITY")
     AnnotationAssertion(rdfs:comment :Majority "The decision problem: 'Are the majority of bits in the input string 1s?'")
-    ClassAssertion(:Class <https://ontoplex.org/NC~1>)
+    
     AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~1> "NC[power]1")
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[She59]")
@@ -56,4 +58,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :REG "The class of decision 
     ObjectPropertyAssertion(:isMemberOf :Parity :REG)
     NegativeObjectPropertyAssertion(:isMemberOf :Majority :REG)
     ObjectPropertyAssertion(:isSubClassOf :REG <https://ontoplex.org/NC~1>)
+# Definition of REG by a definition node.
+Declaration(NamedIndividual(:def_REG))
+ClassAssertion(:DeterministicFiniteAutomaton :def_REG)
+ObjectPropertyAssertion(:definedBy :REG :def_REG)
+# Definition 2 of REG by a definition node.
+Declaration(NamedIndividual(:def_REG_2))
+ClassAssertion(:NondeterministicFiniteAutomaton :def_REG_2)
+ObjectPropertyAssertion(:definedBy :REG :def_REG_2)
+ClassAssertion(:LanguageClass :REG)
 )

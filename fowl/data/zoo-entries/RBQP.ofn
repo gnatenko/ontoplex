@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -56,4 +58,11 @@ ObjectPropertyAssertion(:isFunctionVersionOf :FBQP :BQP)
 # Example problem memberships
 ObjectPropertyAssertion(:isMemberOf :Factoring :FBQP)
 ObjectPropertyAssertion(Annotation(:comment "The set of square-free numbers is in coRBQP using only the fact that factoring is in FBQP. (Even without a proof that the factors are prime, the factorization proves that there is a square divisor.)") :isMemberOf :SQUARE-FREE-NUMBERS :coRBQP)
+# Definition of RBQP by a definition node.
+Declaration(NamedIndividual(:def_RBQP))
+ClassAssertion(:NondeterministicTuringMachine :def_RBQP)
+ObjectPropertyAssertion(:definedBy :RBQP :def_RBQP)
+ObjectPropertyAssertion(:timeBound :def_RBQP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_RBQP :WitnessesInFBQP)
+Declaration(NamedIndividual(:WitnessesInFBQP))
 )

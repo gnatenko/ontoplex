@@ -23,6 +23,8 @@ AnnotationAssertion(
     Annotation(:reference/doi "10.1016/0022-0000(82)90002-2")
     fowl:tptp_annotation
     :TALLY
-    "fof(tally_intersect_npc_implies_p_eq_np, axiom, ((?[X]: ('isMemberOf'(X, 'TALLY') & 'isMemberOf'(X, 'NPC') & ![Y]: ('isMemberOf'(Y, 'NP') => p_isReducibleTo_inPolyTime_ManyOne(Y, X)))) => 'isEqualTo'('P', 'NP')))."
+    "fof(tally_intersect_npc_implies_p_eq_np, axiom, ((?[X]: ('isMemberOf'(X, 'TALLY') & 'isMemberOf'(X, 'NPC') & 'isHardFor_wrtPolyTimeManyOneReductions'(X, 'NP'))) => 'isEqualTo'('P', 'NP')))."
 )
+ClassAssertion(:LanguageClass :TALLY)
+AnnotationAssertion(Annotation(:comment "A tally language: every yes-instance has the form 0[power]n, written zeros(n).") fowl:tptp_annotation :TALLY "fof(tally_definition, axiom, (![L]: ('isMemberOf'(L, 'TALLY') <=> ('Language'(L) & (![W]: (is_yes_instance(W, L) => (?[N:$int]: (W = zeros(N))))))))).")
 )

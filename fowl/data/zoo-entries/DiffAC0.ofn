@@ -23,4 +23,5 @@ ObjectPropertyAssertion(
 AnnotationAssertion(rdfs:label <https://ontoplex.org/DiffAC~0> "DiffAC^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#AC~0> "#AC^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/GapAC~0> "GapAC^0")
+ClassAssertion(:CountingClass <https://ontoplex.org/DiffAC~0>)
 )

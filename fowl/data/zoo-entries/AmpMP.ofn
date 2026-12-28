@@ -45,4 +45,5 @@ ObjectPropertyAssertion(:isSubClassOf :ModPH :AmpMP)
 # AmpMP is Contained in MP.
 ObjectPropertyAssertion(:isSubClassOf :AmpMP :MP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GKR+95]") :isMiddleBitVersionOf :AmpMP <https://ontoplex.org/#P>)
+ClassAssertion(:LanguageClass :AmpMP)
 )

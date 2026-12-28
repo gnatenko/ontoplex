@@ -53,4 +53,5 @@ AnnotationAssertion(
         :HeurPP 
         "fof(heurpp_is_distributional, axiom, (![X]: ('isMemberOf'(X, 'HeurPP') => distributional_problem(X))))."
     )
+ClassAssertion(:DistributionalClass :HeurPP)
 )

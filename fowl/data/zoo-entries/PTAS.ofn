@@ -47,4 +47,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PTAS "The subclass of NPO p
         Annotation(:reference/doi "10.1007/3-540-63248-4_5")
         :isMemberOf :EuclideanTSP :PTAS
     )
+ClassAssertion(:OptimizationClass :PTAS)
 )

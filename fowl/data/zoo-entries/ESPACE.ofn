@@ -46,7 +46,7 @@ ObjectPropertyAssertion(:dTime :E :LinExp)
 # The statement is hypothetical, as E = ESPACE is a major open question.
 # Indeed if E has nonzero measure in ESPACE then P = BPP [Lut91].
 # This is a refinement of the previous statement, based on resource-bounded measure theory.
-# The predicate 'has_nonzero_measure_in' is not part of the base ontology and is introduced for this formula.
+
 # ESPACE is not contained in P/poly [Kan82].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Kan82]") Annotation(:reference/doi "10.1016/s0019-9958(82)90382-5") :isNotSubClassOf :ESPACE <https://ontoplex.org/P/poly>)
 # Formalising the structure of P/poly as an extension of P.
@@ -62,10 +62,5 @@ AnnotationAssertion(
     Annotation(:hypothesis "This statement is conditional on the unproven hypothesis E = ESPACE.")
     fowl:tptp_annotation :ESPACE "fof(if_E_eq_ESPACE_then_P_eq_BPP, axiom, ('isEqualTo'('E', 'ESPACE') => 'isEqualTo'('P', 'BPP')))."
 )
-AnnotationAssertion(
-    Annotation(:reference/zoo "[Lut91]")
-    Annotation(:reference/doi "10.1016/0304-3975(91)90320-2")
-    Annotation(:hypothesis "This statement is conditional on a hypothesis from resource-bounded measure theory.")
-    fowl:tptp_annotation :ESPACE "fof(if_E_has_measure_in_ESPACE_then_P_eq_BPP, axiom, (has_nonzero_measure_in('E', 'ESPACE') => 'isEqualTo'('P', 'BPP')))."
-)
+AnnotationAssertion(Annotation(:reference/zoo "[Lut91]") Annotation(:reference/doi "10.1016/0304-3975(91)90320-2") fowl:tptp_annotation :ESPACE "fof(if_E_has_measure_in_ESPACE_then_P_eq_BPP, axiom, (~ 'hasMeasureZeroIn'('E', 'ESPACE') => 'isEqualTo'('P', 'BPP'))).")
 )

@@ -74,4 +74,11 @@ AnnotationAssertion(:reference/zoo :_claim_RL_2 "[RTV05]")
 # and stating its equality to NL.
 
 ObjectPropertyAssertion(:isEqualTo :RLogSpaceUnbounded :NL)
+# Definition of RL by a definition node.
+Declaration(NamedIndividual(:def_RL))
+ClassAssertion(:OneSidedErrorTuringMachine :def_RL)
+ObjectPropertyAssertion(:definedBy :RL :def_RL)
+ObjectPropertyAssertion(:spaceBound :def_RL :Log)
+ObjectPropertyAssertion(:hasCondition :def_RL :HaltsWithProbabilityOne)
+Declaration(NamedIndividual(:HaltsWithProbabilityOne))
 )

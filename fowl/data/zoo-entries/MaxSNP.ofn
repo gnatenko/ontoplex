@@ -26,7 +26,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimi
     ObjectPropertyAssertion(
         Annotation(:reference/zoo "[PY88]")
         Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
-        :isClosureOf_wrtLReductions :MaxSNP :MaxSNP_0
+        :isClosureOf_wrtLinearApproximationReductions :MaxSNP :MaxSNP_0
     )
     ObjectPropertyAssertion(
         Annotation(:comment "This statement formalises that any problem in MaxSNP can be approximated to within a fixed ratio.")
@@ -39,12 +39,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimi
         Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
         :isMemberOf :Max3SAT :MaxSNP
     )
-    ObjectPropertyAssertion(
-        Annotation(:comment "This states that Max3SAT is MaxSNP-hard, with respect to L-reductions. Completeness follows from this and Max3SAT being a member of MaxSNP.")
-        Annotation(:reference/zoo "[PY88]")
-        Annotation(:reference/doi "10.1016/0022-0000(91)90023-X")
-        :isHardFor :Max3SAT :MaxSNP
-    )
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[PY88]") Annotation(:reference/doi "10.1016/0022-0000(91)90023-X") Annotation(:comment "Max3SAT is MaxSNP-hard under L-reductions. Completeness follows from this and the membership of Max3SAT in MaxSNP.") :isHardFor_wrtLinearApproximationReductions :Max3SAT :MaxSNP)
     AnnotationAssertion(:comment :_fact_apx_is_ptas_closure_of_maxsnp "Represents the fact that APX is the closure of MaxSNP under PTAS reduction.")
     
     AnnotationAssertion(:reference/zoo :_fact_apx_is_ptas_closure_of_maxsnp "[KMS+99]")
@@ -53,4 +48,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MaxSNP "The class of optimi
     AnnotationAssertion(:reference/zoo :_fact_apx_is_ptas_closure_of_maxsnp "[CT94]")
     AnnotationAssertion(:reference/doi :_fact_apx_is_ptas_closure_of_maxsnp "10.1007/s002249910001")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KMS+99]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-023/") Annotation(:reference/doi "10.1109/sfcs.1994.365712") Annotation(:reference/zoo "[CT94]") :isClosureOf_wrtPTASReductions :APX :MaxSNP)
+ClassAssertion(:OptimizationClass :MaxSNP)
 )

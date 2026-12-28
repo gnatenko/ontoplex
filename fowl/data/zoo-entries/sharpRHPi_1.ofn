@@ -16,4 +16,5 @@ AnnotationAssertion(:reference/doi <https://ontoplex.org/#RHPi_1> "10.1007/s0045
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/#BIS> "The problem of counting independent sets in a bipartite graph.")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DGGJ04]") Annotation(:reference/doi "10.1007/s00453-003-1073-y") :isMemberOf <https://ontoplex.org/#BIS> <https://ontoplex.org/#RHPi_1>)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DGGJ04]") Annotation(:reference/doi "10.1007/s00453-003-1073-y") Annotation(rdfs:comment "Hardness is under approximation-preserving reductions, defined in [DGGJ04].") :isHardFor <https://ontoplex.org/#BIS> <https://ontoplex.org/#RHPi_1>)
+ClassAssertion(:CountingClass <https://ontoplex.org/#RHPi_1>)
 )

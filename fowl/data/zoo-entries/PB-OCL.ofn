@@ -33,4 +33,14 @@ AnnotationAssertion(rdfs:comment :AiBiAjBj "The language {a[power]i b[power]i a[
 ObjectPropertyAssertion(:isMemberOf :AnBn :PB-OCL)
 AnnotationAssertion(Annotation(rdfs:comment "PB-OCL is not closed under concatenation.") fowl:tptp_annotation :PB-OCL "fof(pb_ocl_not_closed_under_concatenation, axiom, ('isMemberOf'('AnBn', 'PB-OCL') & 'AiBiAjBj' = concatenation('AnBn', 'AnBn') & ~ 'isMemberOf'('AiBiAjBj', 'PB-OCL'))).")
 NegativeObjectPropertyAssertion(:isMemberOf :AiBiAjBj :PB-OCL)
+# Definition of PB-OCL by a definition node.
+Declaration(NamedIndividual(:def_PB_OCL))
+ClassAssertion(:OneCounterAutomaton :def_PB_OCL)
+ObjectPropertyAssertion(:definedBy :PB-OCL :def_PB_OCL)
+ObjectPropertyAssertion(:hasCondition :def_PB_OCL :NoZeroTest)
+ClassAssertion(:LanguageClass :PB-OCL)
+# Closure properties of PB-OCL, by the shared relation :isClosedUnder.
+NegativeObjectPropertyAssertion(:isClosedUnder :PB-OCL :Concatenation)
+Declaration(NamedIndividual(:Concatenation))
+Declaration(NamedIndividual(:NoZeroTest))
 )

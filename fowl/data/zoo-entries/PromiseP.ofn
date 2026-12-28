@@ -13,13 +13,6 @@ ClassAssertion(:Class :PromiseP)
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PromiseP "PromiseP: Promise-Problem P")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :PromiseP "The class of promise problems solvable by a P machine.")
 
-
-
-
-
-
-
-
 ObjectPropertyAssertion(:isPromiseVersionOf :PromiseP :P)
-
+ClassAssertion(:PromiseClass :PromiseP)
 )

@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     
     
     
@@ -48,4 +50,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :RG "The class of problems s
     )
 AnnotationAssertion(Annotation(:reference/zoo "[KM92]") Annotation(:reference/doi "10.1016/0899-8256(92)90035-q") Annotation(rdfs:comment "This entity represents the fact that for any oracle O, RG[power]O is a subclass of EXP[power]O.") fowl:tptp_annotation :_fact_rg_in_exp_relative "fof(rg_in_exp_relative_to_any_oracle, axiom, (![A]: ('Oracle'(A) => 'isSubClassOf'(relativize('RG', A), relativize('EXP', A))))).")
 ObjectPropertyAssertion(:isRestrictedVersionOf :PublicCoinRG :RG)
+# Definition of RG by a definition node.
+Declaration(NamedIndividual(:def_RG))
+ClassAssertion(:RefereedGame :def_RG)
+ObjectPropertyAssertion(:definedBy :RG :def_RG)
+ObjectPropertyAssertion(:timeBound :def_RG :Poly)
+ObjectPropertyAssertion(:roundBound :def_RG :Poly)
 )

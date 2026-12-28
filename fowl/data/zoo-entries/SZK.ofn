@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 ############################
 #   Named Individuals
 ############################
@@ -79,4 +83,26 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar02b]") :isSubClassOf :SZK
 AnnotationAssertion(Annotation(:reference/zoo "[Ost91]") Annotation(:reference/doi "10.1109/SCT.1991.160253") Annotation(:comment "If any hard-on-average language is in SZK, then one-way functions exist.") fowl:tptp_annotation :SZK "fof(szk_implies_owf, axiom, ((?[L]: (is_hard_on_average(L) & 'isMemberOf'(L, 'SZK'))) => (?[F]: is_one_way_function(F)))).")
 # SZK is the (statistical) zero-knowledge version of IP.
 ObjectPropertyAssertion(:isZeroKnowledgeVersionOf :SZK :IP)
+# Definition of SZK by a definition node.
+Declaration(NamedIndividual(:def_SZK))
+ClassAssertion(:InteractiveProof :def_SZK)
+ObjectPropertyAssertion(:definedBy :SZK :def_SZK)
+ObjectPropertyAssertion(:timeBound :def_SZK :Poly)
+ObjectPropertyAssertion(:hasCondition :def_SZK :StatisticalZeroKnowledge)
+# Definition 2 of SZK by a definition node.
+Declaration(NamedIndividual(:def_SZK_2))
+ClassAssertion(:InteractiveProof :def_SZK_2)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Oka96]") Annotation(:reference/doi "10.1006/jcss.1999.1664") :definedBy :SZK :def_SZK_2)
+ObjectPropertyAssertion(:timeBound :def_SZK_2 :Poly)
+ObjectPropertyAssertion(:roundBound :def_SZK_2 :Const)
+ObjectPropertyAssertion(:hasCondition :def_SZK_2 :PublicCoins)
+ObjectPropertyAssertion(:hasCondition :def_SZK_2 :HonestVerifierStatisticalZeroKnowledge)
+AnnotationAssertion(Annotation(:reference/zoo "[Oka96]") Annotation(:reference/doi "10.1006/jcss.1999.1664") :comment :def_SZK_2 "Without loss of generality the number of messages is constant, the coins are public and the verifier is honest.")
+ClassAssertion(:LanguageClass :SZK)
+# Closure properties of SZK, by the shared relation :isClosedUnder.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Oka96]") Annotation(:reference/doi "10.1006/jcss.1999.1664") :isClosedUnder :SZK :Complementation)
+Declaration(NamedIndividual(:Complementation))
+Declaration(NamedIndividual(:HonestVerifierStatisticalZeroKnowledge))
+Declaration(NamedIndividual(:PublicCoins))
+Declaration(NamedIndividual(:StatisticalZeroKnowledge))
 )

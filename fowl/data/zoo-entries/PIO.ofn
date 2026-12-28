@@ -18,4 +18,5 @@ ObjectPropertyAssertion(
     :dTimeInOut :PIO :Poly
 )
 ObjectPropertyAssertion(:isStrictSubClassOf :PINC :PIO)
+ClassAssertion(:FunctionClass :PIO)
 )

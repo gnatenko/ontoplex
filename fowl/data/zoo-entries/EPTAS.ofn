@@ -81,4 +81,5 @@ AnnotationAssertion(:reference/doi :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTA
 AnnotationAssertion(Annotation(:reference/zoo "[CT97]") fowl:tptp_annotation :_fact_FPT_eq_XP_uniform_implies_EPTAS_eq_PTAS "fof(fpt_eq_xp_uniform_implies_eptas_eq_ptas, axiom, ('isEqualTo'('FPT', 'XP_uniform') => 'isEqualTo'('EPTAS', 'PTAS'))).")
 AnnotationAssertion(Annotation(:reference/zoo "[CT97]") fowl:tptp_annotation :_fact_EPTAS_eq_PTAS_implies_FPT_eq_WP "fof(eptas_eq_ptas_implies_fpt_eq_wp, axiom, ('isEqualTo'('EPTAS', 'PTAS') => 'isEqualTo'('FPT', 'W(P)'))).")
 AnnotationAssertion(Annotation(:reference/zoo "[CT97]") fowl:tptp_annotation :_fact_FPT_strict_in_W1_implies_PTAS_neq_EPTAS "fof(fpt_strict_in_w1_implies_eptas_strict_in_ptas, axiom, ('isStrictSubClassOf'('FPT', 'W(1)') => 'isStrictSubClassOf'('EPTAS', 'PTAS'))).")
+ClassAssertion(:OptimizationClass :EPTAS)
 )

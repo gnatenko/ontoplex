@@ -5,13 +5,6 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 
 Ontology(
 
-
-
-
-
-
-
-
 Declaration(NamedIndividual(:AvgE))
 Declaration(NamedIndividual(:E))
 Declaration(NamedIndividual(:AvgP))
@@ -30,5 +23,5 @@ ObjectPropertyAssertion(Annotation(rdfs:comment "AvgE has the same relation to E
 
 # This relation is stated for context, as per the definition of AvgE.
 ObjectPropertyAssertion(:isAverageCaseVersionOf :AvgP :P)
-
+ClassAssertion(:DistributionalClass :AvgE)
 )

@@ -32,4 +32,5 @@ Ontology(
 
     ObjectPropertyAssertion(:extendsByAdvice_polynomial <https://ontoplex.org/P/poly> :P)
     
+ClassAssertion(:CountingClass <https://ontoplex.org/#L/poly>)
 )

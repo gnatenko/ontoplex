@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
     
     
     
@@ -35,4 +37,15 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/AM~cc> "AM^cc")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NP~cc> "NP^cc")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/SBP~cc> "SBP^cc")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/PostBPP~cc> "PostBPP^cc")
+# Definition of UAM_cc by a definition node.
+Declaration(NamedIndividual(:def_UAM_cc))
+ClassAssertion(:ArthurMerlinProtocol :def_UAM_cc)
+ObjectPropertyAssertion(:definedBy :UAM_cc :def_UAM_cc)
+ObjectPropertyAssertion(:communicationBound :def_UAM_cc :PolyLog)
+ObjectPropertyAssertion(:playerBound :def_UAM_cc :Two)
+ObjectPropertyAssertion(:hasCondition :def_UAM_cc :CostCountsProof)
+ObjectPropertyAssertion(:hasCondition :def_UAM_cc :UniqueProof)
+Declaration(NamedIndividual(:CostCountsProof))
+Declaration(NamedIndividual(:Two))
+Declaration(NamedIndividual(:UniqueProof))
 )

@@ -69,16 +69,17 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VQP_k "Has the same relatio
     # under a type of reduction called qp-projections (see [Bur00] for example)."
     # Completeness is membership + hardness.
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") :isMemberOf :Det :VQP_k)
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") :isHardFor_wrtQpProjections :Det :VQP_k)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") :isHardFor_wrtQuasiPolynomialProjections :Det :VQP_k)
     # Fact: "It is an open problem whether the determinant is VP_k-complete."
     # Membership of determinant in VP_k is a known result. The hardness part is the open question.
     ObjectPropertyAssertion(:isMemberOf :Det :VP_k)
-    Declaration(NamedIndividual(:_claim_VQP_k_2))
-ClassAssertion(:Claim :_claim_VQP_k_2)
-AnnotationAssertion(:claimStatus :_claim_VQP_k_2 "open")
-AnnotationAssertion(:claimRelation :_claim_VQP_k_2 :isHardFor_wrtPolyTimeReductions)
-ObjectPropertyAssertion(:claimSubject :_claim_VQP_k_2 :Det)
-ObjectPropertyAssertion(:claimObject :_claim_VQP_k_2 :VP_k)
-AnnotationAssertion(:comment :_claim_VQP_k_2 "The open problem is about hardness, since membership of determinant in VP_k is known. The text does not specify the reduction type; polynomially bounded reductions (p-projections) are meant, because hardness under the weaker qp-projections already follows from VQP_k-completeness.")
+    Declaration(NamedIndividual(:_claim_VQP_k_3))
+ClassAssertion(:Claim :_claim_VQP_k_3)
+AnnotationAssertion(:claimStatus :_claim_VQP_k_3 "open")
+AnnotationAssertion(:claimRelation :_claim_VQP_k_3 :isHardFor_wrtPolynomialProjections)
+ObjectPropertyAssertion(:claimSubject :_claim_VQP_k_3 :Det)
+ObjectPropertyAssertion(:claimObject :_claim_VQP_k_3 :VP_k)
+AnnotationAssertion(:comment :_claim_VQP_k_3 "The text does not name the reduction; p-projections are meant, the usual reductions for VP_k. Membership of the determinant in VP_k is known.")
+
 ObjectPropertyAssertion(:hasValiantComplexityBound :VQP_k :QuasiPoly)
 )

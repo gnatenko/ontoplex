@@ -106,4 +106,5 @@ AnnotationAssertion(
 AnnotationAssertion(Annotation(:reference/zoo "[KL82]") Annotation(rdfs:comment "If PSPACE is in P/poly then PSPACE equals [Sigma]_2P ∩ [Pi]_2P.") fowl:tptp_annotation :PSPACE "fof(pspace_in_p_poly, axiom, ('isSubClassOf'('PSPACE', 'P/poly') => 'isEqualTo'('PSPACE', intersection('Sigma_2~p', 'Pi_2~p')))).")
 Declaration(NamedIndividual(<https://ontoplex.org/#SAT>))
 ClassAssertion(:Problem <https://ontoplex.org/#SAT>)
+ClassAssertion(:LanguageClass :PSPACE)
 )

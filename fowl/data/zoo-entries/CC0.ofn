@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
 ClassAssertion(:Class <https://ontoplex.org/AC~0>)
     ############################
@@ -40,4 +44,10 @@ AnnotationAssertion(Annotation(:reference/zoo "[CW22]") Annotation(:reference/ar
 NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[Has87]") :isMemberOf :SymmetricFunction <https://ontoplex.org/AC~0>)
 AnnotationAssertion(fowl:tptp_annotation :CC0 "fof(cc0_definition, axiom, (![F]: ('isMemberOf'(F, 'CC0') <=> (?[M:$int, D:$int, K:$int]: ($greater(M, 1) & is_computed_by_circuits(F, mod_gates(M), D, n_power(K))))))).")
 AnnotationAssertion(Annotation(:reference/zoo "[Has87]") fowl:tptp_annotation <https://ontoplex.org/AC~0> "fof(has87_symmetric_lower_bound, axiom, (?[F]: (is_symmetric_function(F) & (![D:$int, S]: (($greater(D, 1) & is_computed_by_circuits(F, and_or_not_gates, D, S)) => is_at_least(S, two_to_Omega_n_power($quotient(1.0, $to_real($difference(D, 1)))))))))).")
+# Definition of CC0 by a definition node.
+Declaration(NamedIndividual(:def_CC0))
+ClassAssertion(:ModCircuit :def_CC0)
+ObjectPropertyAssertion(:definedBy :CC0 :def_CC0)
+ObjectPropertyAssertion(:sizeBound :def_CC0 :Poly)
+ObjectPropertyAssertion(:depthBound :def_CC0 :Const)
 )

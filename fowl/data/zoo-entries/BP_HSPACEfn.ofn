@@ -43,4 +43,12 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[SZ95]") Annotation(:referenc
 AnnotationAssertion(rdfs:label <https://ontoplex.org/DSPACE(f~(3/2))> "DSPACE(f^(3/2))")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/_f~(3/2)> "_f^(3/2)")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BP_HSPACE(f)> "fof(bp_hspace_f_definition, axiom, (![L]: ('isMemberOf'(L, 'BP_HSPACE(f)') <=> (?[M]: (is_probabilistic_turing_machine(M) & uses_space_big_o(M, 'f') & halts_on_every_input_and_random_tape(M) & decides_with_error_at_most(M, L, '1/3')))))).")
+# Definition of BP_HSPACE(f) by a definition node.
+Declaration(NamedIndividual(:def_BP_HSPACE_f))
+ClassAssertion(:BoundedErrorTuringMachine :def_BP_HSPACE_f)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/BP_HSPACE(f)> :def_BP_HSPACE_f)
+ObjectPropertyAssertion(:spaceBound :def_BP_HSPACE_f :f)
+ObjectPropertyAssertion(:hasCondition :def_BP_HSPACE_f :HaltsOnEveryRandomTape)
+ClassAssertion(:LanguageClass <https://ontoplex.org/BP_HSPACE(f)>)
+Declaration(NamedIndividual(:HaltsOnEveryRandomTape))
 )

@@ -7,6 +7,8 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:Mod_kP))
 ClassAssertion(:Class :Mod_kP)
 Declaration(NamedIndividual(:ModP))
@@ -38,4 +40,12 @@ ObjectPropertyAssertion(
 # A fixed k is a special case of a k that varies with the input, so every Mod_kP is contained in ModP.
 ObjectPropertyAssertion(:isSubClassOf :Mod_kP :ModP)
 AnnotationAssertion(fowl:tptp_annotation :ModP "fof(mod_kp_in_modp, axiom, (![K:$int]: ($greater(K, 1) => 'isSubClassOf'(mod_k_p(K), 'ModP')))).")
+# Definition of ModP by a definition node.
+Declaration(NamedIndividual(:def_ModP))
+ClassAssertion(:PathCountingTuringMachine :def_ModP)
+ObjectPropertyAssertion(:definedBy :ModP :def_ModP)
+ObjectPropertyAssertion(:timeBound :def_ModP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_ModP :NotDivisibleByInputDependentK)
+ClassAssertion(:LanguageClass :ModP)
+Declaration(NamedIndividual(:NotDivisibleByInputDependentK))
 )

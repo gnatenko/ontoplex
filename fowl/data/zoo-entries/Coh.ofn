@@ -6,6 +6,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -60,4 +62,13 @@ AnnotationAssertion(:reference/dblp :_fact_BG94_Coh_noninclusion "journals/siamc
 AnnotationAssertion(:reference/doi :_fact_BG94_Coh_noninclusion "10.1137/S0097539792228289")
 AnnotationAssertion(fowl:tptp_annotation :Coh_intersect_NP "fof(coh_intersect_np_def, axiom, (![X]: ('isMemberOf'(X, 'Coh_intersect_NP') <=> ('isMemberOf'(X, 'Coh') & 'isMemberOf'(X, 'NP'))))).")
 AnnotationAssertion(fowl:tptp_annotation :_fact_BG94_Coh_noninclusion "fof(bg94_theorem, axiom, ('isNotSubClassOf'('NEE', 'BPEE') => ('isNotSubClassOf'('Coh_intersect_NP', 'compNP') & 'isNotSubClassOf'('Coh_intersect_NP', 'Check') & 'isNotSubClassOf'('Coh_intersect_NP', 'frIP')))).")
+# Definition of Coh by a definition node.
+Declaration(NamedIndividual(:def_Coh))
+ClassAssertion(:BoundedErrorOracleTuringMachine :def_Coh)
+ObjectPropertyAssertion(:definedBy :Coh :def_Coh)
+ObjectPropertyAssertion(:timeBound :def_Coh :Poly)
+ObjectPropertyAssertion(:hasCondition :def_Coh :OracleIsTheLanguage)
+ObjectPropertyAssertion(:hasCondition :def_Coh :NeverQueriesTheInput)
+Declaration(NamedIndividual(:NeverQueriesTheInput))
+Declaration(NamedIndividual(:OracleIsTheLanguage))
 )

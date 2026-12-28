@@ -72,4 +72,5 @@ AnnotationAssertion(
     Annotation(rdfs:comment "This implication holds for any nondecreasing, unbounded, recursive function g(n). The individual :DTIME_fg represents DTIME(f(n)g(n)) for such a generic function g.")
     fowl:tptp_annotation :FTime_f "fof(ftime_dtime_equality_implies_hierarchy, axiom, ('isEqualTo'('FTime_f', 'DTIME_f') => 'isStrictSubClassOf'('DTIME_f', 'DTIME_fg')))."
 )
+ClassAssertion(:LanguageClass :FTime_f)
 )

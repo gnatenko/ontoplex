@@ -9,17 +9,26 @@ Prefix(zoo:=<https://ontoplex.org/zoo/>)
 Ontology(
 Annotation(<https://ontoplex.org/zoo/post_text> "Contained in LC[power]0, and therefore strictly contained in AC[power]0.")
 Annotation(<https://ontoplex.org/zoo/pre_text> "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a ''linear'' number of wires, constant depth and unbounded fanin.")
+Declaration(NamedIndividual(<https://ontoplex.org/WLC~0>))
+ClassAssertion(:Class <https://ontoplex.org/WLC~0>)
+Declaration(NamedIndividual(<https://ontoplex.org/LC~0>))
+ClassAssertion(:Class <https://ontoplex.org/LC~0>)
+Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
+ClassAssertion(:Class <https://ontoplex.org/AC~0>)
+Declaration(NamedIndividual(:Lin))
+ClassAssertion(:Bound :Lin)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 ############################
 #   Declarations
 ############################
 ############################
 #   Class Assertions
 ############################
-ClassAssertion(:Class <https://ontoplex.org/WLC~0>)
+
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/WLC~0> "WLC0: Unbounded Fanin Linear Size (wires) Constant-Depth Circuits")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/WLC~0> "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a linear number of wires, constant depth and unbounded fanin. Contained in LC^0, and therefore strictly contained in AC^0.")
-ClassAssertion(:Class <https://ontoplex.org/LC~0>)
-ClassAssertion(:Class <https://ontoplex.org/AC~0>)
+
 ############################
 #   Object Property Assertions
 ############################
@@ -32,4 +41,11 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/WLC~0> "WLC0")
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/WLC~0> "The class of decision problems solvable by a nonuniform family of Boolean circuits, with a ''linear'' number of wires, constant depth and unbounded fanin.")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/LC~0> "LC[power]0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC[power]0")
+# Definition of WLC~0 by a definition node.
+Declaration(NamedIndividual(:def_WLC_0))
+ClassAssertion(:UnboundedFanInCircuit :def_WLC_0)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/WLC~0> :def_WLC_0)
+ObjectPropertyAssertion(:wireBound :def_WLC_0 :Lin)
+ObjectPropertyAssertion(:depthBound :def_WLC_0 :Const)
+ClassAssertion(:LanguageClass <https://ontoplex.org/WLC~0>)
 )

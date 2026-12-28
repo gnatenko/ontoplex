@@ -18,4 +18,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W*> "T
     ClassAssertion(:Hierarchy :_wh)
     AnnotationAssertion(rdfs:comment :_wh "An abstract object representing the W-hierarchy, which consists of the classes W[t] for t >= 1.")
     ObjectPropertyAssertion(:isUnionOf <https://ontoplex.org/W*> :_wh)
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/W*>)
 )

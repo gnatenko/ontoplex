@@ -25,5 +25,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SPARSE "The class of decisi
     # The TPTP formula states that if there exists a problem that is a member of SPARSE, a member of NP,
     # and is NP-hard w.r.t. polynomial-time reductions, then P is equal to NP.
     
-AnnotationAssertion(Annotation(:reference/zoo "[Mah82]") Annotation(:reference/doi "10.1016/0022-0000(82)90002-2") fowl:tptp_annotation :SPARSE "fof(mahaney_theorem, axiom, ((?[Problem]: ('isMemberOf'(Problem, 'SPARSE') & 'isMemberOf'(Problem, 'NP') & ![Y]: ('isMemberOf'(Y, 'NP') => p_isReducibleTo_inPolyTime_ManyOne(Y, Problem)))) => 'isEqualTo'('P', 'NP'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Mah82]") Annotation(:reference/doi "10.1016/0022-0000(82)90002-2") fowl:tptp_annotation :SPARSE "fof(mahaney_theorem, axiom, ((?[Problem]: ('isMemberOf'(Problem, 'SPARSE') & 'isMemberOf'(Problem, 'NP') & 'isHardFor_wrtPolyTimeManyOneReductions'(Problem, 'NP'))) => 'isEqualTo'('P', 'NP'))).")
+ClassAssertion(:LanguageClass :SPARSE)
+AnnotationAssertion(Annotation(:comment "A sparse language: for some constants c and k it has at most c*n[power]k + c yes-instances of each length n.") fowl:tptp_annotation :SPARSE "fof(sparse_definition, axiom, (![L]: ('isMemberOf'(L, 'SPARSE') <=> ('Language'(L) & (?[C:$int, K:$int]: (![N:$int]: ($greatereq(N, 0) => $lesseq(number_of_yes_instances_of_length(L, N), $sum($product(C, int_power(N, K)), C))))))))).")
 )

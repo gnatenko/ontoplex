@@ -5,6 +5,8 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 Declaration(NamedIndividual(:NAuxPDAp))
 ClassAssertion(:Class :NAuxPDAp)
     Declaration(NamedIndividual(:AuxPDA))
@@ -17,4 +19,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AuxPDA "Equivalent to NAuxP
     ClassAssertion(:Class :P)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo71b]") Annotation(:reference/doi "10.1145/321623.321625") :isEqualTo :AuxPDA :P)
 ObjectPropertyAssertion(:isRestrictedVersionOf :NAuxPDAp :AuxPDA)
+# Definition of AuxPDA by a definition node.
+Declaration(NamedIndividual(:def_AuxPDA))
+ClassAssertion(:AuxiliaryPushdownTuringMachine :def_AuxPDA)
+ObjectPropertyAssertion(:definedBy :AuxPDA :def_AuxPDA)
+ObjectPropertyAssertion(:spaceBound :def_AuxPDA :Log)
 )

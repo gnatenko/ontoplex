@@ -89,4 +89,6 @@ NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[KRC00]") Annotation(
 # AxPP is recursively enumerable [Jeř07].
 AnnotationAssertion(Annotation(:reference/zoo "[Jeř07]") Annotation(:reference/doi "10.2178/jsl/1191333850") rdfs:comment :AxPP "The class AxPP is recursively enumerable, i.e. it has an effective enumeration (this is a property of the class, not an inclusion in RE).")
 AnnotationAssertion(fowl:tptp_annotation :_if_AxPP_eq_AxP_then_BPP_eq_P "fof(implication, axiom, ('isEqualTo'('AxPP', 'AxP') => 'isEqualTo'('BPP', 'P'))).")
+ClassAssertion(:FunctionClass :AxPP)
+ClassAssertion(:EnumerableClass :AxPP)
 )

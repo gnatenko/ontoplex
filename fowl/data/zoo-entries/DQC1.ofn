@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -46,4 +48,15 @@ ObjectPropertyAssertion(
     :isHardFor :ApproximateJonesPolynomialAtFifthRoot :DQC1
 )
 ObjectPropertyAssertion(:isSubClassOf :DQC1 :BQP)
+# Definition of DQC1 by a definition node.
+Declaration(NamedIndividual(:def_DQC1))
+ClassAssertion(:QuantumCircuit :def_DQC1)
+ObjectPropertyAssertion(:definedBy :DQC1 :def_DQC1)
+ObjectPropertyAssertion(:sizeBound :def_DQC1 :Poly)
+ObjectPropertyAssertion(:hasCondition :def_DQC1 :UniformCircuits)
+ObjectPropertyAssertion(:hasCondition :def_DQC1 :BoundedError)
+ObjectPropertyAssertion(:hasCondition :def_DQC1 :OnePureQubit)
+Declaration(NamedIndividual(:BoundedError))
+Declaration(NamedIndividual(:OnePureQubit))
+Declaration(NamedIndividual(:UniformCircuits))
 )

@@ -11,19 +11,27 @@ Ontoplex is a Semantic Web style ontology. It represents complexity classes and 
 We used OWL 2 to express the 'main rules' of complexity and first-order logic for more sophisticated things. [FOWL framework](https://doi.org/10.3233/SW-243440) allows to combine the two levels and use off-the-shelf OWL 2 and first-order reasoners for suitable tasks.
 
 
-## Version
+## Version history
 
-**2026-12-draft** (28 December 2026). It covers the Complexity Zoo as of the same day.
+**28 December 2026** (2026-12-draft, current; Complexity Zoo as of the same day): 615 entries, 4,040 relations between classes, problems and other objects, 620 first-order formulas.
 
-* 615 entries, 3,333 relations between classes, problems and other objects, and 572 first-order formulas.
-* New since August 2026: every entry was compared with its Zoo page again by LLM reviewers and corrected, 18 entries were added, the vocabulary was cleaned up, and the DOIs were checked. Open and conditional statements are recorded as claims and are not asserted as facts.
+* All entries were compared with their Zoo pages again by Opus 5.6 and corrected, DOIs were checked, and 18 entries were added.
+* Open and conditional statements are now marked as claims instead of being asserted.
+* The vocabulary was cleaned up, and facts about single classes moved from *axioms.ofn* to their entries.
+* Definitions: 203 classes are defined formally by a kind of machine with its resource bounds and conditions.
+* Reductions: a uniform hierarchy of reduction types, with matching hardness relations.
+* Kinds of classes (language, function, counting, parameterized, ...) and closure properties.
+
+**August 2026**: 597 entries, 2,951 relations, 436 first-order formulas.
+
+* All Zoo entries generated with Gemini 2.5 Pro and iteratively curated, a shared schema and axioms, the translation to TPTP and a reasoning example.
 
 
 ## What's in the Repo
 
 The folder *fowl/* contains the following:
 
-1. *schema.ofn* contains the vocabulary: the types and relations that we use, their descriptions, and their basic OWL 2 properties.
+1. *schema.ofn* contains the vocabulary: the types and relations that we use (including kinds of machines, resource bounds and reductions), their descriptions, and their basic OWL 2 properties.
 
 2. *axioms.ofn* contains the general laws about these relations, both in OWL 2 DL and first-order logic. Facts about single classes are in their entries. Some of the properties, while being expressible in OWL 2 DL on their own, had to go first-order here: expressing all of them in OWL 2 DL at once would violate its global restrictions.
 

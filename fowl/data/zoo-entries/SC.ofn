@@ -52,4 +52,11 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:referen
 AnnotationAssertion(fowl:tptp_annotation :SC "fof(sc_subclass_p_intersect_polyl, axiom, (![X]: ('isMemberOf'(X, 'SC') => ('isMemberOf'(X, 'P') & 'isMemberOf'(X, polyL))))).")
 # SC might be smaller than P ∩ polyL (open)
 AnnotationAssertion(:openFormula :SC "fof(sc_smaller_than_p_intersect_polyl, hypothesis, (?[X]: ('isMemberOf'(X, 'P') & 'isMemberOf'(X, 'polyL') & ~ 'isMemberOf'(X, 'SC')))).")
+# Definition of SC by a definition node.
+Declaration(NamedIndividual(:def_SC))
+ClassAssertion(:DeterministicTuringMachine :def_SC)
+ObjectPropertyAssertion(:definedBy :SC :def_SC)
+ObjectPropertyAssertion(:timeBound :def_SC :Poly)
+ObjectPropertyAssertion(:spaceBound :def_SC :PolyLog)
+ClassAssertion(:LanguageClass :SC)
 )

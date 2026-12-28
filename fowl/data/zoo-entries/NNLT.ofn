@@ -42,4 +42,10 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/3-540-51237-3_10")
     :isEqualTo :NNLT :NQL_nearly_linear
 )
+# Definition of NNLT by a definition node.
+Declaration(NamedIndividual(:def_NNLT))
+ClassAssertion(:NondeterministicRandomAccessMachine :def_NNLT)
+ObjectPropertyAssertion(:definedBy :NNLT :def_NNLT)
+ObjectPropertyAssertion(:timeBound :def_NNLT :NearlyLinear)
+ClassAssertion(:FunctionClass :NNLT)
 )

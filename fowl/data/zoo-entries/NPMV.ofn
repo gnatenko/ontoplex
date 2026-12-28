@@ -38,4 +38,5 @@ ObjectPropertyAssertion(:isSubClassOf :NPMV_t :NPMV)
 # carrying the same characteristics, so NPMV and FNP remain distinct classes.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BLS84]") Annotation(:reference/doi "10.1137/0213030") :isMultivaluedVersionOf :NPMV :NP)
 AnnotationAssertion(Annotation(:reference/zoo "[BLS84]") Annotation(:reference/doi "10.1137/0213030") rdfs:comment :NPMV "The class of all (possibly partial, possibly multivalued) functions computed by an NP machine as follows: ignore the rejecting paths, and consider any output of an accepting path to be 'one of the outputs'. Contrast with FNP.")
+ClassAssertion(:FunctionClass :NPMV)
 )

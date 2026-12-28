@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
     ############################
     #   Object Properties
     ############################
@@ -77,4 +81,12 @@ ObjectPropertyAssertion(:claimObject :_claim_AMpolylog_1 :PH)
 
 AnnotationAssertion(Annotation(:reference/zoo "[SS04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-007/") Annotation(:reference/doi "10.1109/ccc.2004.1313805") fowl:tptp_annotation <https://ontoplex.org/AM(polylog)> "fof(ss04_theorem, axiom, ('isSubClassOf'('coNP', 'AM(polylog)') => 'isSubClassOf'('EH', 'S_2-EXP.P-pow-NP'))).")
 AnnotationAssertion(Annotation(:reference/zoo "[PV04]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2004/053/") fowl:tptp_annotation <https://ontoplex.org/AM(polylog)> "fof(pv04_improvement, axiom, ('isSubClassOf'('coNP', 'AM(polylog)') => 'isSubClassOf'('EH', 'AM_EXP'))).")
+# Definition of AM(polylog) by a definition node.
+Declaration(NamedIndividual(:def_AM_polylog))
+ClassAssertion(:InteractiveProof :def_AM_polylog)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/AM(polylog)> :def_AM_polylog)
+ObjectPropertyAssertion(:timeBound :def_AM_polylog :Poly)
+ObjectPropertyAssertion(:roundBound :def_AM_polylog :PolyLog)
+ObjectPropertyAssertion(:hasCondition :def_AM_polylog :PublicCoins)
+Declaration(NamedIndividual(:PublicCoins))
 )

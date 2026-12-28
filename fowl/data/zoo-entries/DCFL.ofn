@@ -35,4 +35,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :DCFL "The class of language
         Annotation(:reference/doi "10.1016/s0019-9958(66)80019-0")
         :isStrictSubClassOf :REG :DCFL
     )
+# Definition of DCFL by a definition node.
+Declaration(NamedIndividual(:def_DCFL))
+ClassAssertion(:DeterministicPushdownAutomaton :def_DCFL)
+ObjectPropertyAssertion(:definedBy :DCFL :def_DCFL)
+ClassAssertion(:LanguageClass :DCFL)
 )

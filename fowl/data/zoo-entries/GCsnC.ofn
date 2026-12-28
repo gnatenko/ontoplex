@@ -53,4 +53,5 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[CC93]") Annotation(:referenc
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") :isMemberOf :SHORTEST_IMPLICANT_DNF :GC_LogSquared_coNP)
 # Shortest Implicant is hard for GC(log[power]2n, coNP)
 ObjectPropertyAssertion( Annotation(:reference/zoo "[Uma98]") Annotation(:reference/doi "10.1006/jcss.2001.1775") Annotation(rdfs:comment "The text states the problem is 'complete', implying hardness. The reduction type is not specified, so polynomial-time is assumed as is common for this type of result.") :isHardFor_wrtPolyTimeReductions :SHORTEST_IMPLICANT_DNF :GC_LogSquared_coNP )
+ClassAssertion(:LanguageClass :GC_Poly_P)
 )

@@ -6,6 +6,10 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 ############################
 #   Named Individuals
 ############################
@@ -23,4 +27,12 @@ ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BQP/log> <https://on
 # Individual: :BQP/mlog (:BQP/mlog)
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/mlog>))
 ClassAssertion(:Class <https://ontoplex.org/BQP/mlog>)
+# Definition of BQP/log by a definition node.
+Declaration(NamedIndividual(:def_BQP_log))
+ClassAssertion(:QuantumAdviceTuringMachine :def_BQP_log)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/BQP/log> :def_BQP_log)
+ObjectPropertyAssertion(:timeBound :def_BQP_log :Poly)
+ObjectPropertyAssertion(:adviceBound :def_BQP_log :Log)
+ObjectPropertyAssertion(:hasCondition :def_BQP_log :ConfidentUnderBadAdvice)
+Declaration(NamedIndividual(:ConfidentUnderBadAdvice))
 )

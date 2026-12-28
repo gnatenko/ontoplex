@@ -5,6 +5,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:BPP-OBDD))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BPP-OBDD "BPP-OBDD: Polynomial-Size Bounded-Error Ordered Binary Decision Diagram")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :BPP-OBDD "Same as P-OBDD, except that probabilistic transitions are allowed and the OBDD need only accept with probability at least 2/3.\\n\\nDoes not contain the integer multiplication problem [AK96].\\n\\nStrictly contained in BQP-OBDD [NHK00].")
@@ -29,4 +31,13 @@ ObjectPropertyAssertion(:extendsByBoundedProbability :BPP-OBDD :P-OBDD)
 ############################
 # BPP-OBDD does not contain the integer multiplication problem
 NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[AK96]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/1995/TR95-054/") Annotation(:reference/doi "10.1007/3-540-61440-0_141") :isMemberOf :INT-MULT :BPP-OBDD)
+# Definition of BPP-OBDD by a definition node.
+Declaration(NamedIndividual(:def_BPP_OBDD))
+ClassAssertion(:ProbabilisticBranchingProgram :def_BPP_OBDD)
+ObjectPropertyAssertion(:definedBy :BPP-OBDD :def_BPP_OBDD)
+ObjectPropertyAssertion(:sizeBound :def_BPP_OBDD :Poly)
+ObjectPropertyAssertion(:hasCondition :def_BPP_OBDD :OrderedReads)
+ObjectPropertyAssertion(:hasCondition :def_BPP_OBDD :BoundedError)
+Declaration(NamedIndividual(:BoundedError))
+Declaration(NamedIndividual(:OrderedReads))
 )

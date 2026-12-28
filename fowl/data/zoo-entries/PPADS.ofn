@@ -31,4 +31,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PPADS "Defined in [Pap94b];
     ObjectPropertyAssertion(:isSubClassOf :PPADS :PPP)
     # "Contains PPAD."
     ObjectPropertyAssertion(:isSubClassOf :PPAD :PPADS)
+ClassAssertion(:FunctionClass :PPADS)
 )

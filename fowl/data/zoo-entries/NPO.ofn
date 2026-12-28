@@ -27,4 +27,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPO "The class of function 
     )
     ObjectPropertyAssertion(:isSubClassOf :APX :NPO)
     ObjectPropertyAssertion(:isSubClassOf :NPOPB :NPO)
+ClassAssertion(:OptimizationClass :NPO)
 )

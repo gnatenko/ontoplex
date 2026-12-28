@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   New Object Properties
 ############################
@@ -51,4 +53,10 @@ AnnotationAssertion(rdfs:comment :MIPns_2provers "The class MIP[power]ns where t
 AnnotationAssertion(rdfs:comment :MIPns_polylog_provers "The class MIP[power]ns where the number of provers is polylogarithmic.")
 ObjectPropertyAssertion(:isSubClassOf :MIPns_2provers :MIPns)
 ObjectPropertyAssertion(:isSubClassOf :MIPns_polylog_provers :MIPns)
+# Definition of MIPns by a definition node.
+Declaration(NamedIndividual(:def_MIPns))
+ClassAssertion(:NonSignalingMultiProverInteractiveProof :def_MIPns)
+ObjectPropertyAssertion(:definedBy :MIPns :def_MIPns)
+ObjectPropertyAssertion(:timeBound :def_MIPns :Poly)
+ObjectPropertyAssertion(:roundBound :def_MIPns :Poly)
 )

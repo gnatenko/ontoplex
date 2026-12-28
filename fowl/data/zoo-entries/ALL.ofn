@@ -110,4 +110,6 @@ AnnotationAssertion(fowl:tptp_annotation :ALL "fof(rpoly_preserves_inclusion, ax
 ObjectPropertyAssertion(:extendsByAdvice <https://ontoplex.org/MA_EXP/rpoly> :MA_EXP)
 ObjectPropertyAssertion(:isSubClassOf :PSPACE_poly :ALL)
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/EXPSPACE/poly> :ALL)
+ClassAssertion(:LanguageClass :ALL)
+AnnotationAssertion(Annotation(:comment "Every language is a member of ALL.") fowl:tptp_annotation :ALL "fof(all_contains_every_language, axiom, (![L]: ('Language'(L) => 'isMemberOf'(L, 'ALL')))).")
 )

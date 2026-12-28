@@ -20,4 +20,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NMCL "Alternative name for 
         Annotation(:comment "The name NMCL is introduced in this paper by Abuzer Yakaryilmaz and A. C. Cem Say as an alternative name for QRL.")
         :isEqualTo :NMCL :QRL
     )
+ObjectPropertyAssertion(:definedBy :NMCL :def_QRL)
+Declaration(NamedIndividual(:def_QRL))
+ClassAssertion(:MooreCrutchfieldQuantumAutomaton :def_QRL)
 )

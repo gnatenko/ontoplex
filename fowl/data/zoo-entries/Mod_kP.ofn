@@ -7,6 +7,8 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -137,12 +139,27 @@ ObjectPropertyAssertion(
 # Mod_kP is the set of unions of languages in Mod_pP for each prime p that divides k; mod_k_p(K) is the class Mod_kP for the value K.
 AnnotationAssertion( Annotation(:reference/zoo "[Her90]") Annotation(:reference/zoo "[BG92]") fowl:tptp_annotation :Mod_kP "fof(mod_kp_unions_of_mod_pp, axiom, (![K:$int, L]: ($greater(K, 1) => ('isMemberOf'(L, mod_k_p(K)) <=> (?[F]: ((![P:$int]: ((prime(P) & divides(P, K)) => 'isMemberOf'(language_for_prime(F, P), mod_k_p(P)))) & equal(L, union_over_prime_divisors(F, K)))))))).")
 AnnotationAssertion(fowl:tptp_annotation :Mod_2P "fof(mod_2p_is_mod_kp_for_2, axiom, 'isEqualTo'(mod_k_p(2), 'Mod_2P')).")
-AnnotationAssertion( Annotation(rdfs:comment "This property holds for prime p.") fowl:tptp_annotation :Mod_pP "fof(mod_pp_closed_under_union, axiom, (![L1, L2]: (('isMemberOf'(L1, 'Mod_pP') & 'isMemberOf'(L2, 'Mod_pP')) => 'isMemberOf'(union(L1, L2), 'Mod_pP')))).")
-AnnotationAssertion( Annotation(rdfs:comment "This property holds for prime p.") fowl:tptp_annotation :Mod_pP "fof(mod_pp_closed_under_intersection, axiom, (![L1, L2]: (('isMemberOf'(L1, 'Mod_pP') & 'isMemberOf'(L2, 'Mod_pP')) => 'isMemberOf'(intersection(L1, L2), 'Mod_pP')))).")
+
 Declaration(NamedIndividual(<https://ontoplex.org/Mod_pP~Mod_pP>))
 ClassAssertion(:Class.Relative <https://ontoplex.org/Mod_pP~Mod_pP>)
 ObjectPropertyAssertion(:hasBase <https://ontoplex.org/Mod_pP~Mod_pP> :Mod_pP)
 ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/Mod_pP~Mod_pP> :Mod_pP)
 ObjectPropertyAssertion( Annotation(rdfs:comment "This holds for prime p. It expresses that Mod_pP is low for itself.") :isEqualTo <https://ontoplex.org/Mod_pP~Mod_pP> :Mod_pP )
-AnnotationAssertion( Annotation(:reference/zoo "[BBR94]") Annotation(:reference/doi "10.1007/bf01263424") Annotation(rdfs:comment "This holds for k that is not a prime power. A_BBR94 is the witnessing oracle.") fowl:tptp_annotation :Mod_kP_rel_A_BBR94 "fof(mod_kp_rel_not_closed_under_intersection, axiom, (?[L1, L2]: ('isMemberOf'(L1, 'Mod_kP_rel_A_BBR94') & 'isMemberOf'(L2, 'Mod_kP_rel_A_BBR94') & ~ 'isMemberOf'(intersection(L1, L2), 'Mod_kP_rel_A_BBR94')))).")
+# Definition of Mod_kP by a definition node.
+Declaration(NamedIndividual(:def_Mod_kP))
+ClassAssertion(:PathCountingTuringMachine :def_Mod_kP)
+ObjectPropertyAssertion(:definedBy :Mod_kP :def_Mod_kP)
+ObjectPropertyAssertion(:timeBound :def_Mod_kP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_Mod_kP :NotDivisibleByK)
+# Closure properties of Mod_pP, by the shared relation :isClosedUnder.
+ObjectPropertyAssertion(Annotation(:comment "This property holds for prime p.") :isClosedUnder :Mod_pP :Union)
+ObjectPropertyAssertion(Annotation(:comment "This property holds for prime p.") :isClosedUnder :Mod_pP :Intersection)
+ObjectPropertyAssertion(Annotation(:comment "This property holds for prime p.") :isClosedUnder :Mod_pP :Complementation)
+# Closure properties of Mod_kP_rel_A_BBR94, by the shared relation :isClosedUnder.
+NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[BBR94]") Annotation(:reference/doi "10.1007/bf01263424") Annotation(:comment "This holds for k that is not a prime power.") :isClosedUnder :Mod_kP_rel_A_BBR94 :Intersection)
+NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[BBR94]") Annotation(:reference/doi "10.1007/bf01263424") Annotation(:comment "This holds for k that is not a prime power.") :isClosedUnder :Mod_kP_rel_A_BBR94 :Complementation)
+Declaration(NamedIndividual(:Complementation))
+Declaration(NamedIndividual(:Intersection))
+Declaration(NamedIndividual(:NotDivisibleByK))
+Declaration(NamedIndividual(:Union))
 )

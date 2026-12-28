@@ -5,6 +5,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -88,4 +90,11 @@ ClassAssertion(:Class :MA_1)
 AnnotationAssertion(:comment :MA_1 "MA with one-sided error: if the answer is 'yes', there exists a proof such that Arthur accepts with certainty. Not to be confused with MA/1 (one bit of advice).")
 ObjectPropertyAssertion(:isOneSidedVersionOf :MA_1 :MA)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FGM+89]") :isEqualTo :MA_1 :MA)
+# Definition of MA by a definition node.
+Declaration(NamedIndividual(:def_MA))
+ClassAssertion(:MerlinArthurProof :def_MA)
+ObjectPropertyAssertion(:definedBy :MA :def_MA)
+ObjectPropertyAssertion(:timeBound :def_MA :Poly)
+ObjectPropertyAssertion(:proofLengthBound :def_MA :Poly)
+ClassAssertion(:LanguageClass :MA)
 )

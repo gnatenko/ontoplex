@@ -31,4 +31,5 @@ AnnotationAssertion(rdfs:label :PermanentOfNonnegativeMatrix "The permanent of a
 ############################
 ObjectPropertyAssertion(:isSubClassOf :FPRAS <https://ontoplex.org/#P>)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[JSV01]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2000/TR00-079/") Annotation(:reference/doi "10.1145/1008731.1008738") :isMemberOf :PermanentOfNonnegativeMatrix :FPRAS)
+ClassAssertion(:CountingClass :FPRAS)
 )

@@ -35,4 +35,5 @@ If the answer is \"no\" then 0 <= f(x) < (1-[epsilon]) 2[power]p(|x|)-1.")
         :isSubClassOf :WAPP :SBP
     )
 AnnotationAssertion(fowl:tptp_annotation :WAPP "fof(wapp_definition, axiom, (![L]: ('isMemberOf'(L, 'WAPP') <=> (?[F, P, Epsilon]: ('isMemberOf'(F, '#P') & is_polynomial(P) & $greater(Epsilon, 0) & ![X]: ((is_yes_instance(L, X) => ($lesseq(apply(F, X), $power(2, apply(P, length(X)))) & $greater(apply(F, X), $product($sum(1, Epsilon), $power(2, $difference(apply(P, length(X)), 1)))))) & (is_no_instance(L, X) => ($greatereq(apply(F, X), 0) & $less(apply(F, X), $product($difference(1, Epsilon), $power(2, $difference(apply(P, length(X)), 1)))))))))))).")
+ClassAssertion(:LanguageClass :WAPP)
 )

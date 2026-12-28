@@ -4,6 +4,8 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Individuals
 ############################
@@ -75,4 +77,10 @@ ObjectPropertyAssertion(:hasPower :PSPACE_rel_RandomOracle :RandomOracle)
 # "Since IP is strictly contained in PSPACE relative to a random oracle..."
 ObjectPropertyAssertion(:isStrictSubClassOf :IP_rel_RandomOracle :PSPACE_rel_RandomOracle)
 AnnotationAssertion(Annotation(:reference/zoo "[CCG+94]") Annotation(:reference/doi "10.1016/s0022-0000(05)80084-4") fowl:tptp_annotation :IPP "fof(ipp_eq_pspace_relativized, axiom, (![A]: ('Oracle'(A) => 'isEqualTo'(relativize('IPP', A), relativize('PSPACE', A))))).")
+# Definition of IPP by a definition node.
+Declaration(NamedIndividual(:def_IPP))
+ClassAssertion(:UnboundedErrorInteractiveProof :def_IPP)
+ObjectPropertyAssertion(:definedBy :IPP :def_IPP)
+ObjectPropertyAssertion(:timeBound :def_IPP :Poly)
+ObjectPropertyAssertion(:roundBound :def_IPP :Poly)
 )

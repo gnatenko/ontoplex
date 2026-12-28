@@ -51,4 +51,5 @@ AnnotationAssertion(
     :span-P
     "fof(spanP_eq_sharpP_iff_UP_eq_NP, axiom, ('isEqualTo'('span-P', '#P') <=> 'isEqualTo'('UP', 'NP')))."
 )
+ClassAssertion(:CountingClass :span-P)
 )

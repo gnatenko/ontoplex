@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
 ############################
 #   Named Individuals
 ############################
@@ -91,4 +93,11 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/coNP~cc> "coNP^cc")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP~cc> "fof(witness_equality_p, axiom, ('isMemberOf'('EQUALITY', 'BPP~cc') & ~ 'isMemberOf'('EQUALITY', 'P~cc'))).")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/BPP~cc> "fof(witness_equality, axiom, ('isMemberOf'('EQUALITY', 'BPP~cc') & ~ 'isMemberOf'('EQUALITY', 'NP~cc'))).")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/NP~cc_int_coNP~cc> "fof(np_cc_int_conp_cc_def, axiom, (![P]: ('isMemberOf'(P, 'NP~cc_int_coNP~cc') <=> ('isMemberOf'(P, 'NP~cc') & 'isMemberOf'(P, 'coNP~cc'))))).")
+# Definition of BPP~cc by a definition node.
+Declaration(NamedIndividual(:def_BPP_cc))
+ClassAssertion(:BoundedErrorProtocol :def_BPP_cc)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/BPP~cc> :def_BPP_cc)
+ObjectPropertyAssertion(:communicationBound :def_BPP_cc :PolyLog)
+ObjectPropertyAssertion(:playerBound :def_BPP_cc :Two)
+Declaration(NamedIndividual(:Two))
 )

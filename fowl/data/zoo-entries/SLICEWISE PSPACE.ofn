@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:FkPoly))
+ClassAssertion(:Bound :FkPoly)
     Declaration(NamedIndividual(:P))
     ClassAssertion(:Class :P)
     Declaration(NamedIndividual(:PSPACE))
@@ -38,4 +40,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SLICEWISE_PSPACE "The param
         :isParameterizedVersionOf :FPT :P
     )
 AnnotationAssertion(fowl:tptp_annotation :SLICEWISE_PSPACE "fof(p_eq_pspace_implies_fpt_eq_slicewisepspace, axiom, ('isEqualTo'('P', 'PSPACE') => 'isEqualTo'('FPT', 'SLICEWISE_PSPACE'))).")
+# Definition of SLICEWISE_PSPACE by a definition node.
+Declaration(NamedIndividual(:def_SLICEWISE_PSPACE))
+ClassAssertion(:DeterministicTuringMachine :def_SLICEWISE_PSPACE)
+ObjectPropertyAssertion(:definedBy :SLICEWISE_PSPACE :def_SLICEWISE_PSPACE)
+ObjectPropertyAssertion(:spaceBound :def_SLICEWISE_PSPACE :FkPoly)
+ClassAssertion(:ParameterizedClass :SLICEWISE_PSPACE)
 )

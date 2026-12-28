@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     Declaration(NamedIndividual(:WPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :WPP "WPP: Wide PP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :WPP "The class of decision problems solvable by an NP machine such that\\n\\n* If the answer is \"no,\" then the number of accepting computation paths exactly equals the number of rejecting paths.\\n* If the answer is \"yes,\" then their difference exactly equals a function f(x) computable in polynomial time (i.e. FP).\\n\\nDefined in [FFK94].\\n\\nContained in C_=P ∩ coC_=P, as well as AWPP.\\n\\nContains SPP and LWPP.")
@@ -35,4 +37,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :WPP "The class of decision 
     ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isSubClassOf :LWPP :WPP)
 # Definition of WPP: the gap (accepting minus rejecting paths) is a GapP function that is 0 for 'no' and f(x) for 'yes', with f in FP and nonzero.
 AnnotationAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") fowl:tptp_annotation :WPP "fof(wpp_definition, axiom, (![L]: ('isMemberOf'(L, 'WPP') <=> (?[G, F]: ('isMemberOf'(G, 'GapP') & 'isMemberOf'(F, 'FP') & (![X]: (~ equal(apply(F, X), 0) & (is_no_instance(L, X) => equal(apply(G, X), 0)) & (is_yes_instance(L, X) => equal(apply(G, X), apply(F, X)))))))))).")
+# Definition of WPP by a definition node.
+Declaration(NamedIndividual(:def_WPP))
+ClassAssertion(:PathCountingTuringMachine :def_WPP)
+ObjectPropertyAssertion(:definedBy :WPP :def_WPP)
+ObjectPropertyAssertion(:timeBound :def_WPP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_WPP :GapZeroOrFP)
+ClassAssertion(:LanguageClass :WPP)
+Declaration(NamedIndividual(:GapZeroOrFP))
 )

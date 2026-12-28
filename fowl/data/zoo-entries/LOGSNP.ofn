@@ -39,4 +39,5 @@ AnnotationAssertion(rdfs:comment :LOGSNP "The class of decision problems express
 AnnotationAssertion(rdfs:seeAlso :LOGSNP :SNP)
 AnnotationAssertion(rdfs:comment :LOGSNP_0 "The subclass of LOGSNP in which the predicate [phi] from the definition of LOGSNP is a first-order predicate without quantifiers and x is a bounded lists of indices of input bits.")
 AnnotationAssertion(Annotation(:reference/zoo "[FK97]") Annotation(:reference/doi "10.4086/cjtcs.1997.001") fowl:tptp_annotation :LOGSNP "fof(p_eq_logsnp_implies_ntime_in_dtime_fk97, axiom, ('isEqualTo'('P', 'LOGSNP') => (![F]: ((is_time_constructible(F) & greater_than_identity(F)) => (?[G]: (big_o(G, times(F, log(F))) & (![C1, C2]: (('nTime'(C1, F) & 'dTime'(C2, power(G, sqrt(G)))) => 'isSubClassOf'(C1, C2))))))))).")
+ClassAssertion(:LanguageClass :LOGSNP)
 )

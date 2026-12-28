@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:MIP))
 ClassAssertion(:Class :MIP)
 ############################
@@ -57,4 +59,21 @@ AnnotationAssertion(rdfs:comment :_equivalence_FewEXP_solvability "Represents th
 AnnotationAssertion(fowl:tptp_annotation :FewEXP "fof(fewexp_characterisation, axiom, ('isSubClassOf'('SearchFewEXP', 'FEXP') <=> 'isSubClassOf'('FewEXP', 'EXP/poly'))).")
 # The containing class is described as a version of MIP whose provers are limited to NP[power]FewEXP.
 ObjectPropertyAssertion(:isRestrictedVersionOf <https://ontoplex.org/MIP(NP~FewEXP)> :MIP)
+# Definition of FewEXP by a definition node.
+Declaration(NamedIndividual(:def_FewEXP))
+ClassAssertion(:NondeterministicTuringMachine :def_FewEXP)
+ObjectPropertyAssertion(:definedBy :FewEXP :def_FewEXP)
+ObjectPropertyAssertion(:timeBound :def_FewEXP :Exp)
+ObjectPropertyAssertion(:acceptingPathBound :def_FewEXP :Exp)
+Declaration(NamedIndividual(:_MIP_provers_NP_FewEXP))
+ClassAssertion(:Class :_MIP_provers_NP_FewEXP)
+# Definition of _MIP_provers_NP_FewEXP by a definition node.
+Declaration(NamedIndividual(:def_MIP_provers_NP_FewEXP))
+ClassAssertion(:MultiProverInteractiveProof :def_MIP_provers_NP_FewEXP)
+ObjectPropertyAssertion(:definedBy :_MIP_provers_NP_FewEXP :def_MIP_provers_NP_FewEXP)
+ObjectPropertyAssertion(:timeBound :def_MIP_provers_NP_FewEXP :Poly)
+ObjectPropertyAssertion(:roundBound :def_MIP_provers_NP_FewEXP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_MIP_provers_NP_FewEXP :ProversInNPWithFewEXPOracle)
+ClassAssertion(:LanguageClass :FewEXP)
+Declaration(NamedIndividual(:ProversInNPWithFewEXPOracle))
 )

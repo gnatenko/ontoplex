@@ -25,24 +25,10 @@ AnnotationAssertion(rdfs:label :SC "SC")
 AnnotationAssertion(rdfs:comment :SC "SC = DTISP(poly,polylog), an instance of the DTISP(t(n),s(n)) family.")
 AnnotationAssertion(:reference/zoo :SC "[Nis92]")
 AnnotationAssertion(:reference/doi :SC "10.1007/BF01205052")
-Declaration(NamedIndividual(:Poly))
-ClassAssertion(:Bound :Poly)
-AnnotationAssertion(rdfs:label :Poly "poly")
-Declaration(NamedIndividual(:PolyLog))
-ClassAssertion(:Bound :PolyLog)
-AnnotationAssertion(rdfs:label :PolyLog "polylog")
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Nis92]")
-    Annotation(:reference/doi "10.1007/BF01205052")
-    Annotation(rdfs:comment "Defines SC as an instance of the DTISP(t(n),s(n)) family, where t(n) is polynomial. The DTISP family was defined in [Nis92].")
-    :simultaneousTimeBound :SC :Poly
-)
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Nis92]")
-    Annotation(:reference/doi "10.1007/BF01205052")
-    Annotation(rdfs:comment "Defines SC as an instance of the DTISP(t(n),s(n)) family, where s(n) is polylogarithmic. The DTISP family was defined in [Nis92].")
-    :simultaneousSpaceBound :SC :PolyLog
-)
+
 # For all space-constructible s(n) = Omega(log n), BPSPACE(s(n)) is contained in DTISP(2[power]O(s(n)), s[power]2(n)) [Nis92]. exponential(S) is the bound 2[power]O(S).
-AnnotationAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") Annotation(rdfs:comment "For all space-constructible s(n) = Omega(log n), BPSPACE(s(n)) is contained in DTISP(2[power]O(s(n)), s[power]2(n)).") fowl:tptp_annotation <https://ontoplex.org/DTISP(t(n),s(n))> "fof(nis92_bpspace_in_dtisp, axiom, (![S, S2, C, D]: (('Bound'(S) & is_space_constructible(S) & is_omega_log(S) & 'isSquareOf'(S2, S) & 'bpSpace'(C, S) & 'simultaneousTimeBound'(D, exponential(S)) & 'simultaneousSpaceBound'(D, S2)) => 'isSubClassOf'(C, D)))).")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/DTISP(t(n),s(n))> "fof(dtisp_from_definition, axiom, (![C, D, T, S]: (('definedBy'(C, D) & 'DeterministicTuringMachine'(D) & 'timeBound'(D, T) & 'spaceBound'(D, S)) => 'isSubClassOf'(C, dtisp(T, S))))).")
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/DTISP(t(n),s(n))> "fof(sc_is_dtisp_poly_polylog, axiom, 'isEqualTo'('SC', dtisp('Poly', 'PolyLog'))).")
+AnnotationAssertion(Annotation(:reference/zoo "[Nis92]") Annotation(:reference/doi "10.1007/BF01205052") Annotation(rdfs:comment "For all space-constructible s(n) = Omega(log n), BPSPACE(s(n)) is contained in DTISP(2[power]O(s(n)), s[power]2(n)).") fowl:tptp_annotation <https://ontoplex.org/DTISP(t(n),s(n))> "fof(nis92_bpspace_in_dtisp, axiom, (![S, S2, C]: (('Bound'(S) & is_space_constructible(S) & is_omega_log(S) & 'isSquareOf'(S2, S) & 'bpSpace'(C, S)) => 'isSubClassOf'(C, dtisp(exponential(S), S2))))).")
+ClassAssertion(:LanguageClass <https://ontoplex.org/DTISP(t(n),s(n))>)
 )

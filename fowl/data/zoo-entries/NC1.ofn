@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/NC~1> "NC^1: Level 1 of NC")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/NC~1> "See NC for definition.\\n\\n[KV94] give a family of functions that is computable in NC^1, but not efficiently learnable unless there exists an efficient algorithm for factoring Blum integers.\\n\\nWas shown to equal 5-PBP [Bar89]. On the other hand, width 5 is necessary unless NC^1 = ACC^0 [BT88].\\n\\nAs an application of this result, NC^1 can be simulated on a quantum computer with three qubits, one initialized to a pure state and the remaining two in the maximally mixed state [ASV00]. Surprisingly, [AMP02] showed that only a single qubit is needed to simulate NC^1 - i.e. that NC^1 is contained in 2-EQBP. (Complex amplitudes are needed for this result.)\\n\\nIs contained in L [Bor77].\\n\\nContains TC^0.\\n\\nNC^1 contains the integer division problem [BCH86], even if an L-uniformity condition is imposed [CDL01].\\n\\nU_{E^*}-uniform NC^1 is equal to ALOGTIME [RUZ81].")
@@ -99,4 +103,12 @@ AnnotationAssertion(
     Annotation(:reference/arxiv "quant-ph/0003136")
     fowl:tptp_annotation <https://ontoplex.org/NC~1> "fof(asv00_fact, axiom, can_be_simulated_on('NC~1', quantum_computer_with_3_qubits_1_pure_2_mixed))."
 )
+# Definition of NC~1 by a definition node.
+Declaration(NamedIndividual(:def_NC_1))
+ClassAssertion(:BooleanCircuit :def_NC_1)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/NC~1> :def_NC_1)
+ObjectPropertyAssertion(:sizeBound :def_NC_1 :Poly)
+ObjectPropertyAssertion(:depthBound :def_NC_1 :Log)
+ObjectPropertyAssertion(:hasCondition :def_NC_1 :UniformCircuits)
+Declaration(NamedIndividual(:UniformCircuits))
 )

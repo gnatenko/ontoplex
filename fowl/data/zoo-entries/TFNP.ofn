@@ -59,4 +59,5 @@ ObjectPropertyAssertion(:isSubClassOf :NP_intersect_coNP :coNP)
 ObjectPropertyAssertion(:isClassOfComplementsFor :coNP :NP)
 # TFNP is the total version of FNP: a solution y is promised to exist.
 ObjectPropertyAssertion(:isTotalVersionOf :TFNP :FNP)
+ClassAssertion(:FunctionClass :TFNP)
 )

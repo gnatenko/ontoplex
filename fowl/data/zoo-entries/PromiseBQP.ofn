@@ -52,4 +52,5 @@ AnnotationAssertion(
     :PromiseBQP
     "fof(promisebqp_implication, axiom, ('isEqualTo'('PromiseBQP', 'PromiseP') => 'isEqualTo'('BQP/mpoly', 'P/poly')))."
 )
+ClassAssertion(:PromiseClass :PromiseBQP)
 )

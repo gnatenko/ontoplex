@@ -4,6 +4,8 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -93,7 +95,14 @@ ObjectPropertyAssertion(:hasPower :FewP_rel_HJV93 :_oracle_HJV93)
 AnnotationAssertion(rdfs:comment :_fact_HJV93 "Represents the fact from [HJV93] that there exists an oracle (namely, :_oracle_HJV93) relative to which the class FewP does not have a Turing-complete set.")
 AnnotationAssertion(:reference/zoo :_fact_HJV93 "[HJV93]")
 AnnotationAssertion(:reference/doi :_fact_HJV93 "10.1142/s012905419300016x")
-AnnotationAssertion(Annotation(:reference/zoo "[HJV93]") fowl:tptp_annotation :_fact_HJV93 "fof(hjv93_no_complete_set_for_relativized_fewp, axiom, (![L]: ~ ('isMemberOf'(L, 'FewP_rel_HJV93') & 'isHardFor_wrtPolyTimeTuringReductions'(L, 'FewP_rel_HJV93')))).")
+AnnotationAssertion(Annotation(:reference/zoo "[HJV93]") fowl:tptp_annotation :_fact_HJV93 "fof(hjv93_no_complete_set_for_relativized_fewp, axiom, (![L]: ~ ('isMemberOf'(L, 'FewP_rel_HJV93') & 'isHardFor_wrtPolyTimeReductions'(L, 'FewP_rel_HJV93')))).")
 # FewP is NP with the number of accepting paths bounded by a polynomial.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AR88]") :isFewWitnessVersionOf :FewP :NP)
+# Definition of FewP by a definition node.
+Declaration(NamedIndividual(:def_FewP))
+ClassAssertion(:NondeterministicTuringMachine :def_FewP)
+ObjectPropertyAssertion(:definedBy :FewP :def_FewP)
+ObjectPropertyAssertion(:timeBound :def_FewP :Poly)
+ObjectPropertyAssertion(:acceptingPathBound :def_FewP :Poly)
+ClassAssertion(:LanguageClass :FewP)
 )

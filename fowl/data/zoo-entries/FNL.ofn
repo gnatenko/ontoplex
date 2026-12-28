@@ -53,4 +53,5 @@ AnnotationAssertion(
         <https://ontoplex.org/_fnl_contained_in_#l_if_nl_eq_ul>
         "fof(fnl_contained_in_sharpl_if_nl_eq_ul, axiom, ('isEqualTo'('NL', 'UL') => 'isSubClassOf'('FNL', '#L')))."
     )
+ClassAssertion(:FunctionClass :FNL)
 )

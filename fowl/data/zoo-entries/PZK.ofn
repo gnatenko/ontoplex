@@ -7,6 +7,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:PZK))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PZK "PZK: Perfect Zero Knowledge")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :PZK "Same as SZK, but now the two distributions must be identical, not merely statistically close. (The \"two distributions\" are (1) the distribution over the verifier's view of his interaction with the prover, conditioned on the verifier's random coins, and (2) the distribution over views that the verifier can simulate without the prover's help.)\\n\\nContained in SZK and HVPZK.\\nThere are oracles separating PZK from SZK, coPZK, NIPZK, and coSBP. [BCHTV17], [DGPV20].\\n\\nSee also: CZK.")
@@ -77,4 +79,11 @@ AnnotationAssertion(
     :PZK
     "fof(pzk_cosbp_separation, axiom, (?[O]: ('Oracle'(O) & ?[RelPZK, RelCoSBP]: ('Class.Relative'(RelPZK) & 'Class.Relative'(RelCoSBP) & 'hasBase'(RelPZK, 'PZK') & 'hasPower'(RelPZK, O) & 'hasBase'(RelCoSBP, 'coSBP') & 'hasPower'(RelCoSBP, O) & ('isNotSubClassOf'(RelPZK, RelCoSBP) | 'isNotSubClassOf'(RelCoSBP, RelPZK))))))."
 )
+# Definition of PZK by a definition node.
+Declaration(NamedIndividual(:def_PZK))
+ClassAssertion(:InteractiveProof :def_PZK)
+ObjectPropertyAssertion(:definedBy :PZK :def_PZK)
+ObjectPropertyAssertion(:timeBound :def_PZK :Poly)
+ObjectPropertyAssertion(:hasCondition :def_PZK :PerfectZeroKnowledge)
+Declaration(NamedIndividual(:PerfectZeroKnowledge))
 )

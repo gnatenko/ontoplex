@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     Declaration(NamedIndividual(:AWPP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :AWPP "AWPP: Almost WPP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision problems solvable by an NP machine such that for some polynomial-time computable (i.e. FP) function f,\\n\\n* If the answer is \"no,\" then the difference between the number of accepting and rejecting paths is non-negative and at most 2^{-poly(n)}f(x).\\n* If the answer is \"yes,\" then the difference is between (1-2^{-poly(n)})f(x) and f(x).\\n\\nDefined in [FFK94].\\n\\nContains BQP [FR98], WAPP [BGM02], LWPP, and WPP.\\n\\nContained in APP [Fen02].")
@@ -34,4 +36,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AWPP "The class of decision
     ObjectPropertyAssertion(:isSubClassOf :WPP :AWPP)
 # Definition; G is the difference between accepting and rejecting paths of the NP machine, a GapP function; f is positive.
 AnnotationAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") fowl:tptp_annotation :AWPP "fof(awpp_definition, axiom, (![L]: ('isMemberOf'(L, 'AWPP') <=> (![P]: (is_polynomial(P) => (?[G, F]: ('isMemberOf'(G, 'GapP') & 'isMemberOf'(F, 'FP') & (![X]: ($greater(apply(F, X), 0) & (is_no_instance(L, X) => ($lesseq(0, apply(G, X)) & $lesseq($product($power(2, apply(P, length(X))), apply(G, X)), apply(F, X)))) & (is_yes_instance(L, X) => ($lesseq($product($difference($power(2, apply(P, length(X))), 1), apply(F, X)), $product($power(2, apply(P, length(X))), apply(G, X))) & $lesseq(apply(G, X), apply(F, X))))))))))))).")
+# Definition of AWPP by a definition node.
+Declaration(NamedIndividual(:def_AWPP))
+ClassAssertion(:PathCountingTuringMachine :def_AWPP)
+ObjectPropertyAssertion(:definedBy :AWPP :def_AWPP)
+ObjectPropertyAssertion(:timeBound :def_AWPP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_AWPP :GapNearFP)
+ClassAssertion(:LanguageClass :AWPP)
+Declaration(NamedIndividual(:GapNearFP))
 )

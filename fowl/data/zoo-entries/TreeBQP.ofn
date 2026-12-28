@@ -55,4 +55,5 @@ ObjectPropertyAssertion(:claimSubject :_claim_TreeBQP_1 :TreeBQP)
 ObjectPropertyAssertion(:claimObject :_claim_TreeBQP_1 :BQP)
 # BQP machine subject to the constraint that every state is exponentially close to a tree state.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Aar03b]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2003/TR03-079/") Annotation(:reference/arxiv "quant-ph/0311039") Annotation(:reference/doi "10.1145/1007352.1007378") :isRestrictedVersionOf :TreeBQP :BQP)
+ClassAssertion(:LanguageClass :TreeBQP)
 )

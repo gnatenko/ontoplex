@@ -4,6 +4,10 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:LogSquared))
+ClassAssertion(:Bound :LogSquared)
 Declaration(NamedIndividual(<https://ontoplex.org/NC~2>))
 ClassAssertion(:Class <https://ontoplex.org/NC~2>)
 Declaration(NamedIndividual(<https://ontoplex.org/AC~1>))
@@ -52,4 +56,12 @@ ObjectPropertyAssertion(:isSubClassOf :NL :DET)
 # This is an open problem, stated as the hypothesis that every problem in NC[power]2 is in AC[power]1 or in DET.
 # The union is expressed by a disjunction over the members, as an open formula.
 AnnotationAssertion(:openFormula <https://ontoplex.org/NC~2> "fof(nc2_in_ac1_union_det, hypothesis, (![X]: ('isMemberOf'(X, 'NC~2') => ('isMemberOf'(X, 'AC~1') | 'isMemberOf'(X, 'DET'))))).")
+# Definition of NC~2 by a definition node.
+Declaration(NamedIndividual(:def_NC_2))
+ClassAssertion(:BooleanCircuit :def_NC_2)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/NC~2> :def_NC_2)
+ObjectPropertyAssertion(:sizeBound :def_NC_2 :Poly)
+ObjectPropertyAssertion(:depthBound :def_NC_2 :LogSquared)
+ObjectPropertyAssertion(:hasCondition :def_NC_2 :UniformCircuits)
+Declaration(NamedIndividual(:UniformCircuits))
 )

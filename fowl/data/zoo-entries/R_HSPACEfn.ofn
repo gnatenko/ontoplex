@@ -52,4 +52,11 @@ ObjectPropertyAssertion(
 )
 # One-sided error, as for RP against BPP: the halting machine accepts with probability at least 1/2 if the answer is yes and never accepts if it is no.
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/R_HSPACE(f)> "fof(r_hspace_f_definition, axiom, (![L]: ('isMemberOf'(L, 'R_HSPACE(f)') <=> (?[M]: (is_probabilistic_turing_machine(M) & uses_space_big_o(M, 'f') & halts_on_every_input_and_random_tape(M) & (![X]: ((is_in_language(X, L) => $greatereq(acceptance_probability(M, X), 0.5)) & (~ is_in_language(X, L) => (acceptance_probability(M, X) = 0.0))))))))).")
+# Definition of R_HSPACE(f) by a definition node.
+Declaration(NamedIndividual(:def_R_HSPACE_f))
+ClassAssertion(:OneSidedErrorTuringMachine :def_R_HSPACE_f)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/R_HSPACE(f)> :def_R_HSPACE_f)
+ObjectPropertyAssertion(:spaceBound :def_R_HSPACE_f :f)
+ObjectPropertyAssertion(:hasCondition :def_R_HSPACE_f :HaltsOnEveryRandomTape)
+Declaration(NamedIndividual(:HaltsOnEveryRandomTape))
 )

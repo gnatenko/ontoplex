@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:f))
+ClassAssertion(:Bound :f)
     Declaration(NamedIndividual(:Pr_HSPACE_f))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Pr_HSPACE_f "Pr_HSPACE(f(n)): Unbounded-Error Halting Probabilistic f(n)-Space")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :Pr_HSPACE_f "Has the same relation to DSPACE(f(n)) as PP does to P. The Turing machine has to halt on every input and every setting of the random tape.\\n\\nEquals PrSPACE(f(n)) [Jun85].")
@@ -24,4 +26,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :Pr_HSPACE_f "Has the same r
     ObjectPropertyAssertion(Annotation(rdfs:comment "This captures the analogy that PrHSPACE(f(n)) is to DSPACE(f(n)) as PP is to P. The Turing machine has to halt on every input and every setting of the random tape (the 'Halting' requirement).") :extendsByUnboundedProbability :Pr_HSPACE_f :DSPACE_f)
     # Formalization of "Equals PrSPACE(f(n)) [Jun85]."
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Jun85]") Annotation(:reference/doi "10.1007/BFb0015756") :isEqualTo :Pr_HSPACE_f :PrSPACE_f)
+# Definition of Pr_HSPACE_f by a definition node.
+Declaration(NamedIndividual(:def_Pr_HSPACE_f))
+ClassAssertion(:UnboundedErrorTuringMachine :def_Pr_HSPACE_f)
+ObjectPropertyAssertion(:definedBy :Pr_HSPACE_f :def_Pr_HSPACE_f)
+ObjectPropertyAssertion(:spaceBound :def_Pr_HSPACE_f :f)
+ObjectPropertyAssertion(:hasCondition :def_Pr_HSPACE_f :HaltsOnEveryRandomTape)
+Declaration(NamedIndividual(:HaltsOnEveryRandomTape))
 )

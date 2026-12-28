@@ -35,4 +35,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PR "Basically, the class of
         :PR
     )
 AnnotationAssertion(Annotation(:reference "Sch16") fowl:tptp_annotation :PR "fof(no_pr_complete_problems, axiom, (![P]: ~ ('isMemberOf'(P, 'PR') & 'isHardFor_wrtElementaryReductions'(P, 'PR')))).")
+ClassAssertion(:FunctionClass :PR)
 )

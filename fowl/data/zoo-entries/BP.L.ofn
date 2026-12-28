@@ -6,6 +6,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 ############################
 #   Named Individuals
 ############################
@@ -61,4 +63,9 @@ ObjectPropertyAssertion(:claimObject :_claim_BP_L_1 :P)
 AnnotationAssertion(:reference/zoo :_claim_BP_L_1 "[Nis93]")
 AnnotationAssertion(:reference/doi :_claim_BP_L_1 "10.1016/0304-3975(93)90258-U")
 ObjectPropertyAssertion(:extendsByBoundedProbability :BP.L :L)
+# Definition of BP.L by a definition node.
+Declaration(NamedIndividual(:def_BP_L))
+ClassAssertion(:MultipleAccessRandomTuringMachine :def_BP_L)
+ObjectPropertyAssertion(:definedBy :BP.L :def_BP_L)
+ObjectPropertyAssertion(:spaceBound :def_BP_L :Log)
 )

@@ -4,6 +4,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
 ############################
 #   Named Individuals
 ############################
@@ -65,4 +67,13 @@ AnnotationAssertion(:reference/doi :_claim_AMcc_1 "10.1109/ccc.2011.33")
 AnnotationAssertion(
     fowl:tptp_annotation <https://ontoplex.org/AM~cc_cap_coAM~cc> "fof(def_AM_cc_cap_coAM_cc, axiom, (![X]: ('isMemberOf'(X, 'AM~cc_cap_coAM~cc') <=> ('isMemberOf'(X, 'AM~cc') & 'isMemberOf'(X, 'coAM~cc')))))."
 )
+# Definition of AM~cc by a definition node.
+Declaration(NamedIndividual(:def_AM_cc))
+ClassAssertion(:ArthurMerlinProtocol :def_AM_cc)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/AM~cc> :def_AM_cc)
+ObjectPropertyAssertion(:communicationBound :def_AM_cc :PolyLog)
+ObjectPropertyAssertion(:playerBound :def_AM_cc :Two)
+ObjectPropertyAssertion(:hasCondition :def_AM_cc :CostCountsProof)
+Declaration(NamedIndividual(:CostCountsProof))
+Declaration(NamedIndividual(:Two))
 )

@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -76,4 +78,12 @@ AnnotationAssertion(Annotation(:reference/zoo "[CR06]") fowl:tptp_annotation :O_
 # O_2P differs from S_2P only in that the witnesses depend on the input length alone.
 ObjectPropertyAssertion(:isInputObliviousVersionOf :O_2P :S_2P)
 AnnotationAssertion(Annotation(:reference/zoo "[GLV24]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2024/049/") Annotation(rdfs:comment "For each k, O_2P contains a language of circuit complexity at least n[power]k.") fowl:tptp_annotation :O_2P "fof(o2p_no_fixed_poly_size_circuits, axiom, (![K:$int, C]: (($greater(K, 0) & 'cSize'(C, n_power(K))) => ~ 'isSubClassOf'('O_2P', C)))).")
+# Definition of O_2P by a definition node.
+Declaration(NamedIndividual(:def_O_2P))
+ClassAssertion(:SimultaneousGame :def_O_2P)
+ObjectPropertyAssertion(:definedBy :O_2P :def_O_2P)
+ObjectPropertyAssertion(:timeBound :def_O_2P :Poly)
+ObjectPropertyAssertion(:hasCondition :def_O_2P :InputObliviousWitnesses)
+ClassAssertion(:LanguageClass :O_2P)
+Declaration(NamedIndividual(:InputObliviousWitnesses))
 )

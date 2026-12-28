@@ -5,6 +5,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Object Properties
 ############################
@@ -34,4 +36,11 @@ ClassAssertion(:Class :NP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BG82]") Annotation(:reference/doi "10.1016/s0019-9958(82)90439-9") :isUnambiguousVersionOf :US :NP)
 # coNP is a subclass of US
 ObjectPropertyAssertion(:isSubClassOf :coNP :US)
+# Definition of US by a definition node.
+Declaration(NamedIndividual(:def_US))
+ClassAssertion(:PathCountingTuringMachine :def_US)
+ObjectPropertyAssertion(:definedBy :US :def_US)
+ObjectPropertyAssertion(:timeBound :def_US :Poly)
+ObjectPropertyAssertion(:hasCondition :def_US :ExactlyOneAccepts)
+Declaration(NamedIndividual(:ExactlyOneAccepts))
 )

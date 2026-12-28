@@ -80,9 +80,9 @@ AnnotationAssertion(
 )
 AnnotationAssertion(:reference/zoo <https://ontoplex.org/#_WSAT> "[FG02]")
 AnnotationAssertion(:reference/doi <https://ontoplex.org/#_WSAT> "10.1137/S0097539703427203")
-ObjectPropertyAssertion(:isHardFor_wrtFpParsimoniousReductions <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_1>)
+ObjectPropertyAssertion(:isHardFor_wrtFixedParameterParsimoniousReductions <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_1>)
 
-ObjectPropertyAssertion(:isHardFor_wrtFpParsimoniousReductions <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_t>)
+ObjectPropertyAssertion(:isHardFor_wrtFixedParameterParsimoniousReductions <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_t>)
 ObjectPropertyAssertion(:isMemberOf <https://ontoplex.org/#_WSAT> <https://ontoplex.org/#_W_t>)
 # Theorem from [FG02]
 # Complete problems for #W[1] from [CF07]
@@ -90,12 +90,12 @@ ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CF07]")
     :isMemberOf <https://ontoplex.org/#_Path> <https://ontoplex.org/#_W_1>
 )
-ObjectPropertyAssertion( Annotation(:reference/zoo "[CF07]") :isHardFor_wrtFpTuringReductions <https://ontoplex.org/#_Path> <https://ontoplex.org/#_W_1> )
+ObjectPropertyAssertion( Annotation(:reference/zoo "[CF07]") :isHardFor_wrtFixedParameterReductions <https://ontoplex.org/#_Path> <https://ontoplex.org/#_W_1> )
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CF07]")
     :isMemberOf <https://ontoplex.org/#_Cycle> <https://ontoplex.org/#_W_1>
 )
-ObjectPropertyAssertion( Annotation(:reference/zoo "[CF07]") :isHardFor_wrtFpTuringReductions <https://ontoplex.org/#_Cycle> <https://ontoplex.org/#_W_1> )
+ObjectPropertyAssertion( Annotation(:reference/zoo "[CF07]") :isHardFor_wrtFixedParameterReductions <https://ontoplex.org/#_Cycle> <https://ontoplex.org/#_W_1> )
 ObjectPropertyAssertion(
     Annotation(:comment "Complete for #W[1] under both parsimonious and Turing reductions.")
     Annotation(:reference/zoo "[CF07]")
@@ -103,11 +103,11 @@ ObjectPropertyAssertion(
 )
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CF07]")
-    :isHardFor_wrtFpParsimoniousReductions <https://ontoplex.org/#_ChordlessPath> <https://ontoplex.org/#_W_1>
+    :isHardFor_wrtFixedParameterParsimoniousReductions <https://ontoplex.org/#_ChordlessPath> <https://ontoplex.org/#_W_1>
 )
 ObjectPropertyAssertion(
     Annotation(:reference/zoo "[CF07]")
-    :isHardFor_wrtFpTuringReductions <https://ontoplex.org/#_ChordlessPath> <https://ontoplex.org/#_W_1>
+    :isHardFor_wrtFixedParameterReductions <https://ontoplex.org/#_ChordlessPath> <https://ontoplex.org/#_W_1>
 )
 # Complete problems for #W[2] from [CF07]
 ObjectPropertyAssertion(
@@ -123,4 +123,6 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[FG02]") :isParameterizedVers
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FG02]") :isCountingVersionOf <https://ontoplex.org/#_W_t> <https://ontoplex.org/W(t)>)
 # [FG02]: some #W[1]-complete problems have a decision version in FPT.
 AnnotationAssertion(Annotation(:reference/zoo "[FG02]") fowl:tptp_annotation <https://ontoplex.org/#_W_1> "fof(sharpW1_complete_with_fpt_decision, axiom, (?[P, D]: ('isMemberOf'(P, '#_W_1') & 'isHardFor'(P, '#_W_1') & 'isDecisionVersionOf'(D, P) & 'isMemberOf'(D, 'FPT')))).")
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/#_W_t>)
+ClassAssertion(:CountingClass <https://ontoplex.org/#_W_t>)
 )

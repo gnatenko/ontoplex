@@ -41,4 +41,12 @@ ObjectPropertyAssertion(:rSpace :RSPACE_f :f)
 ObjectPropertyAssertion(:isSubClassOf :RSPACE_f :BPSPACE_f)
 # BPSPACE(f(n)) contains BP_HSPACE(f(n)).
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BP_HSPACE(f)> :BPSPACE_f)
+# Definition of BPSPACE_f by a definition node.
+Declaration(NamedIndividual(:def_BPSPACE_f))
+ClassAssertion(:BoundedErrorTuringMachine :def_BPSPACE_f)
+ObjectPropertyAssertion(:definedBy :BPSPACE_f :def_BPSPACE_f)
+ObjectPropertyAssertion(:spaceBound :def_BPSPACE_f :f)
+ObjectPropertyAssertion(:hasCondition :def_BPSPACE_f :HaltsWithProbabilityOne)
+ClassAssertion(:LanguageClass :BPSPACE_f)
+Declaration(NamedIndividual(:HaltsWithProbabilityOne))
 )

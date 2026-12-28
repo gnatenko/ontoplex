@@ -4,7 +4,13 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/QAC~0>))
 ClassAssertion(:Class <https://ontoplex.org/QAC~0>)
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
+
 AnnotationAssertion(rdfs:label <https://ontoplex.org/QAC~0> "QAC[power]0")
 Declaration(NamedIndividual(:QAC0m))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QAC0m "QAC^0[m]: Quantum AC^0[m]")
@@ -21,4 +27,12 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "This inclusion is inferred from the definition 'Same as QAC[power]0, except that now Mod-m gates are also allowed', which implies any QAC[power]0 circuit is trivially a QAC[power]0[m] circuit (with zero Mod-m gates).")
     :isSubClassOf <https://ontoplex.org/QAC~0> :QAC0m
 )
+# Definition of QAC0m by a definition node.
+Declaration(NamedIndividual(:def_QAC0m))
+ClassAssertion(:QuantumModCircuit :def_QAC0m)
+ObjectPropertyAssertion(:definedBy :QAC0m :def_QAC0m)
+ObjectPropertyAssertion(:sizeBound :def_QAC0m :Poly)
+ObjectPropertyAssertion(:depthBound :def_QAC0m :Const)
+ObjectPropertyAssertion(:hasCondition :def_QAC0m :SingleModulus)
+Declaration(NamedIndividual(:SingleModulus))
 )

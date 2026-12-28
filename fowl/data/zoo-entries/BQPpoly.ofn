@@ -4,6 +4,8 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -49,4 +51,12 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/BQP/poly> "BQP/poly: BQP Wi
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP/poly> "The BQP machine is required to give some answer with probability at least 2/3 even if the advice is bad.")
 # "Is to BQP/mpoly as [exists]BPP is to MA."
 AnnotationAssertion(rdfs:comment <https://ontoplex.org/BQP/poly> "An analogy from the source text: BQP/poly is to BQP/mpoly as [exists]BPP is to MA.")
+# Definition of BQP/poly by a definition node.
+Declaration(NamedIndividual(:def_BQP_poly))
+ClassAssertion(:QuantumAdviceTuringMachine :def_BQP_poly)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/BQP/poly> :def_BQP_poly)
+ObjectPropertyAssertion(:timeBound :def_BQP_poly :Poly)
+ObjectPropertyAssertion(:adviceBound :def_BQP_poly :Poly)
+ObjectPropertyAssertion(:hasCondition :def_BQP_poly :ConfidentUnderBadAdvice)
+Declaration(NamedIndividual(:ConfidentUnderBadAdvice))
 )

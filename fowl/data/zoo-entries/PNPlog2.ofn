@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:LogSquared))
 ClassAssertion(:Bound :LogSquared)
 Declaration(NamedIndividual(<https://ontoplex.org/P~NP(log)>))
@@ -75,5 +77,11 @@ AnnotationAssertion(Annotation(:reference/zoo "[CS92]") Annotation(:comment "For
 ObjectPropertyAssertion(:hasBase :P_sup_NP_log2 :P)
 ObjectPropertyAssertion(:hasPowerClass :P_sup_NP_log2 :NP)
 ObjectPropertyAssertion(:hasQueryBound :P_sup_NP_log2 :LogSquared)
-
+# Definition of P_sup_NP_log2 by a definition node.
+Declaration(NamedIndividual(:def_P_sup_NP_log2))
+ClassAssertion(:DeterministicOracleTuringMachine :def_P_sup_NP_log2)
+ObjectPropertyAssertion(:definedBy :P_sup_NP_log2 :def_P_sup_NP_log2)
+ObjectPropertyAssertion(:usesOracle :def_P_sup_NP_log2 :NP)
+ObjectPropertyAssertion(:timeBound :def_P_sup_NP_log2 :Poly)
+ObjectPropertyAssertion(:queryBound :def_P_sup_NP_log2 :LogSquared)
 )

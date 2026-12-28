@@ -51,4 +51,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PQUERY "The class of decisi
 AnnotationAssertion(fowl:tptp_annotation :fact_PQUERY_rel_neq_PSPACE_rel "fof(pquery_rel_inequality, axiom, (~ 'isEqualTo'('PQUERY_rel_A', 'PSPACE_rel_A'))).")
 # Definition: at most a polynomial number of queries to the oracle.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80023-0") :hasQueryBound :PQUERY :Poly)
+ClassAssertion(:LanguageClass :PQUERY)
 )

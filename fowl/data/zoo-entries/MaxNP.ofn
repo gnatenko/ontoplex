@@ -47,4 +47,5 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/s002249910001")
     :isClosureOf_wrtPTASReductions :APX :MaxNP
 )
+ClassAssertion(:OptimizationClass :MaxNP)
 )

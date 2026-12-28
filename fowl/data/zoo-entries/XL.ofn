@@ -49,4 +49,10 @@ ObjectPropertyAssertion(Annotation(rdfs:comment "The text states that p-MDFA-ACC
 
 AnnotationAssertion(fowl:tptp_annotation :XL "fof(xl_definition, axiom, (![X]: ('isMemberOf'(X, 'XL') <=> (is_parameterized_problem(X) & ![K]: 'isMemberOf'(slice(X, K), 'L'))))).")
 ObjectPropertyAssertion(:isAnalogOf :XL :XP)
+# Definition of XL by a definition node.
+Declaration(NamedIndividual(:def_XL))
+ClassAssertion(:SlicewiseDeterministicTuringMachine :def_XL)
+ObjectPropertyAssertion(:definedBy :XL :def_XL)
+ObjectPropertyAssertion(:spaceBound :def_XL :FkLog)
+ClassAssertion(:ParameterizedClass :XL)
 )

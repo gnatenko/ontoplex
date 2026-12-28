@@ -94,5 +94,5 @@ AnnotationAssertion(:openFormula <https://ontoplex.org/P~NP> "fof(p_np_log_impli
 
 AnnotationAssertion(fowl:tptp_annotation :FP "fof(fp_fnp_p_np_equivalence, axiom, ('isEqualTo'('FP', 'FNP') <=> 'isEqualTo'('P', 'NP'))).")
 AnnotationAssertion(Annotation(:reference/zoo "[Kre88]") Annotation(:reference/doi "10.1016/0022-0000(88)90039-6") fowl:tptp_annotation :FP "fof(fp_np_log_implies_p_np, axiom, ('isEqualTo'('FP~NP', 'FP~NP_logqueries') => 'isEqualTo'('P', 'NP'))).")
-
+ClassAssertion(:FunctionClass :FP)
 )

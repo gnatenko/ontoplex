@@ -33,4 +33,5 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
     :extendsByAdvice_polynomial :FPT_nu :FPT
 )
+ClassAssertion(:ParameterizedClass :FPT_nu)
 )

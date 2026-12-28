@@ -37,4 +37,9 @@ ObjectPropertyAssertion(Annotation(
     Annotation(:reference/doi "10.1145/3427796.3433934")
     :isEqualTo :P-LOCAL :P-RLOCAL
 )
+# Definition of P-LOCAL by a definition node.
+Declaration(NamedIndividual(:def_P_LOCAL))
+ClassAssertion(:DeterministicLocalAlgorithm :def_P_LOCAL)
+ObjectPropertyAssertion(:definedBy :P-LOCAL :def_P_LOCAL)
+ObjectPropertyAssertion(:roundBound :def_P_LOCAL :PolyLog)
 )

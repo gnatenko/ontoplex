@@ -50,4 +50,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :MA_POLYLOG "Identical to MA
     # We annotate the class MA_POLYLOG with this fact using a TPTP formula.
     
 AnnotationAssertion(Annotation(:reference/zoo "[SM03]") Annotation(rdfs:comment "If EXP has circuits of polynomial size, then EXP = MA. The class MA_POLYLOG was used in the proof of this result.") fowl:tptp_annotation :MA_POLYLOG "fof(exp_in_ppoly_implies_exp_eq_ma, axiom, ('isSubClassOf'('EXP', 'P/poly') => 'isEqualTo'('EXP', 'MA'))).")
+# Definition of MA_POLYLOG by a definition node.
+Declaration(NamedIndividual(:def_MA_POLYLOG))
+ClassAssertion(:RandomAccessMerlinArthurProof :def_MA_POLYLOG)
+ObjectPropertyAssertion(:definedBy :MA_POLYLOG :def_MA_POLYLOG)
+ObjectPropertyAssertion(:timeBound :def_MA_POLYLOG :PolyLog)
 )

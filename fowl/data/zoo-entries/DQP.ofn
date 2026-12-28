@@ -67,4 +67,5 @@ ObjectPropertyAssertion(
     :isSubClassOf :DQP :EXP
 )
 AnnotationAssertion(Annotation(:reference/zoo "[Aar05]") Annotation(:reference/arxiv "1412.6507") :comment :DQP "The Zoo states, citing [Aar05], that there is an oracle relative to which DQP does not contain NP. This is not asserted: the proof rests on the lower bound for search in [Aar05], which Aaronson, Bouland, Fitzsimons and Lee (arXiv 1412.6507, Appendix A) show to be in error; they list a superpolynomial search lower bound in the DQP model as an open question.")
+ClassAssertion(:LanguageClass :DQP)
 )

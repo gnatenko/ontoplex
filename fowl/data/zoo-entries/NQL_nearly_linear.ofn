@@ -53,10 +53,5 @@ ObjectPropertyAssertion(
     Annotation(rdfs:comment "SAT is NQL-complete under quasi-linear-time reductions (which can be computed in deterministic quasi-linear time).")
     :isMemberOf :SAT :NQL_nearly_linear
 )
-ObjectPropertyAssertion(
-    Annotation(:reference/zoo "[Sch78]")
-    Annotation(:reference/doi "10.1145/322047.322060")
-    Annotation(rdfs:comment "SAT is hard for NQL under quasi-linear-time reductions (which can be computed in deterministic quasi-linear time).")
-    :isHardFor :SAT :NQL_nearly_linear
-)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Sch78]") Annotation(:reference/doi "10.1145/322047.322060") :isHardFor_wrtQuasiLinearTimeReductions :SAT :NQL_nearly_linear)
 )

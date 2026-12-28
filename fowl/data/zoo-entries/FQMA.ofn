@@ -32,4 +32,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FQMA "The class of problems
         Annotation(:reference/arxiv "quant-ph/0303186")
         :isHardFor :state_preparation_for_3_local_Hamiltonians :FQMA
     )
+ClassAssertion(:FunctionClass :FQMA)
 )

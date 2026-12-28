@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     # Declarations of individuals
     Declaration(NamedIndividual(:BC_eq_P))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :BC_eq_P "BC_=P: Bounded-Error C_=P")
@@ -55,6 +57,21 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BC_eq_P "The class of decis
         :Class :BC_eq_P
     )
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :isAmplifiableVersionOf :BC_eq_P <https://ontoplex.org/C_=P>)
-AnnotationAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") fowl:tptp_annotation :BC_eq_P "fof(bc_eq_p_closed_under_union_and_intersection, axiom, (![L1, L2]: (('isMemberOf'(L1, 'BC_eq_P') & 'isMemberOf'(L2, 'BC_eq_P')) => ('isMemberOf'(union(L1, L2), 'BC_eq_P') & 'isMemberOf'(intersection(L1, L2), 'BC_eq_P'))))).")
-AnnotationAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") fowl:tptp_annotation :BC_eq_P "fof(bc_eq_p_closed_under_disjunction_and_conjunction, axiom, (is_closed_under_disjunction('BC_eq_P') & is_closed_under_conjunction('BC_eq_P'))).")
+# Definition of BC_eq_P by a definition node.
+Declaration(NamedIndividual(:def_BC_eq_P))
+ClassAssertion(:PathCountingTuringMachine :def_BC_eq_P)
+ObjectPropertyAssertion(:definedBy :BC_eq_P :def_BC_eq_P)
+ObjectPropertyAssertion(:timeBound :def_BC_eq_P :Poly)
+ObjectPropertyAssertion(:hasCondition :def_BC_eq_P :HalfOrFarFromHalf)
+ClassAssertion(:LanguageClass :BC_eq_P)
+# Closure properties of BC_eq_P, by the shared relation :isClosedUnder.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :isClosedUnder :BC_eq_P :Union)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :isClosedUnder :BC_eq_P :Intersection)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :isClosedUnder :BC_eq_P :PolynomialDisjunction)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[Wat15]") Annotation(:reference/doi "10.4086/toc.2015.v011a001") :isClosedUnder :BC_eq_P :PolynomialConjunction)
+Declaration(NamedIndividual(:HalfOrFarFromHalf))
+Declaration(NamedIndividual(:Intersection))
+Declaration(NamedIndividual(:PolynomialConjunction))
+Declaration(NamedIndividual(:PolynomialDisjunction))
+Declaration(NamedIndividual(:Union))
 )

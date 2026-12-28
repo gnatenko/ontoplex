@@ -69,4 +69,11 @@ ObjectPropertyAssertion(
     :isEqualTo :PrSPACE_f :Pr_HSPACE_f
 )
 ObjectPropertyAssertion(:isSquareOf :f_squared :f)
+# Definition of PrSPACE_f by a definition node.
+Declaration(NamedIndividual(:def_PrSPACE_f))
+ClassAssertion(:UnboundedErrorTuringMachine :def_PrSPACE_f)
+ObjectPropertyAssertion(:definedBy :PrSPACE_f :def_PrSPACE_f)
+ObjectPropertyAssertion(:spaceBound :def_PrSPACE_f :f)
+ObjectPropertyAssertion(:hasCondition :def_PrSPACE_f :HaltsWithProbabilityOne)
+Declaration(NamedIndividual(:HaltsWithProbabilityOne))
 )

@@ -31,4 +31,5 @@ ObjectPropertyAssertion(:isClassOfComplementsFor <https://ontoplex.org/coC_=P> <
 Declaration(NamedIndividual(:Poly))
 ClassAssertion(:Bound :Poly)
 ObjectPropertyAssertion(:nqTime :NQP :Poly)
+ClassAssertion(:LanguageClass :NQP)
 )

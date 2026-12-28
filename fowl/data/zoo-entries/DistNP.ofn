@@ -43,4 +43,5 @@ AnnotationAssertion(
         fowl:tptp_annotation :DistNP "fof(distnp_has_complete_problems, axiom, (?[P]: ('isMemberOf'(P, 'DistNP') & 'isHardFor'(P, 'DistNP'))))."
     )
 AnnotationAssertion(Annotation(:reference/zoo "[IL90]") Annotation(:reference/doi "10.1109/FSCS.1990.89604") fowl:tptp_annotation :DistNP "fof(distnp_complete_implies_npsamplable_complete, axiom, (![P]: (('isMemberOf'(P, 'DistNP') & 'isHardFor'(P, 'DistNP')) => ('isMemberOf'(P, 'NP_P-samplable') & 'isHardFor'(P, 'NP_P-samplable'))))).")
+ClassAssertion(:DistributionalClass :DistNP)
 )

@@ -45,4 +45,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :span-L "The class of functi
     ObjectPropertyAssertion(Annotation(:reference/zoo "[ACJ+21]") Annotation(:reference/doi "10.1145/3477045") :isSubClassOf :span-L :FPRAS)
 AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") fowl:tptp_annotation :span-L "fof(span_l_in_fp_iff_fp_eq_sharpp, axiom, ('isSubClassOf'('span-L', 'FP') <=> 'isEqualTo'('FP', '#P'))).")
 AnnotationAssertion(Annotation(:reference/zoo "[AJ93]") Annotation(:reference/doi "10.1016/0304-3975(93)90252-o") fowl:tptp_annotation :span-L "fof(span_l_eq_sharpp_implies_nl_eq_np, axiom, ('isEqualTo'('span-L', '#P') => 'isEqualTo'('NL', 'NP'))).")
+ClassAssertion(:CountingClass :span-L)
 )

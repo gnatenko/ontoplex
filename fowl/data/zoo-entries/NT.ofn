@@ -67,4 +67,5 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[GHJ+91]") Annotation(:refere
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GHJ+91]") Annotation(:reference/doi "10.1137/0220033") :isStrictSubClassOf <https://ontoplex.org/NT_*_rel_RandomOracle> :ParityP_rel_RandomOracle)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GHJ+91]") Annotation(:reference/doi "10.1137/0220033") :isSubClassOf :P :NT)
 AnnotationAssertion(Annotation(:reference/zoo "[GHJ+91]") Annotation(:reference/doi "10.1137/0220033") fowl:tptp_annotation :NT "fof(nt_all_equal_or_strictly_nested, axiom, (('isEqualTo'('P', 'NT') & 'isEqualTo'('NT', 'NT_*') & 'isEqualTo'('NT_*', 'ParityP')) | ('isStrictSubClassOf'('P', 'NT') & 'isStrictSubClassOf'('NT', 'NT_*') & 'isStrictSubClassOf'('NT_*', 'ParityP')))).")
+ClassAssertion(:LanguageClass :NT)
 )

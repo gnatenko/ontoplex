@@ -60,4 +60,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SAPTIME "The class of probl
         Annotation(:reference/doi "10.1016/0022-0000(85)90045-5")
         :isEqualTo :SAPTIME :PSPACE
     )
+# Definition of SAPTIME by a definition node.
+Declaration(NamedIndividual(:def_SAPTIME))
+ClassAssertion(:AlternatingRandomizedTuringMachine :def_SAPTIME)
+ObjectPropertyAssertion(:definedBy :SAPTIME :def_SAPTIME)
+ObjectPropertyAssertion(:timeBound :def_SAPTIME :Poly)
 )

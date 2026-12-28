@@ -5,6 +5,8 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -137,4 +139,11 @@ ClassAssertion(:Class :IP_perfectCompleteness)
 AnnotationAssertion(:comment :IP_perfectCompleteness "IP where the prover can convince the verifier to accept correct assertions with probability 1 (perfect completeness).")
 ObjectPropertyAssertion(:isOneSidedVersionOf :IP_perfectCompleteness :IP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FGM+89]") :isEqualTo :IP_perfectCompleteness :IP)
+# Definition of IP by a definition node.
+Declaration(NamedIndividual(:def_IP))
+ClassAssertion(:InteractiveProof :def_IP)
+ObjectPropertyAssertion(:definedBy :IP :def_IP)
+ObjectPropertyAssertion(:timeBound :def_IP :Poly)
+ObjectPropertyAssertion(:roundBound :def_IP :Poly)
+ClassAssertion(:LanguageClass :IP)
 )

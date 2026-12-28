@@ -72,7 +72,7 @@ ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/Sigma_k_plus_1~p> :_ph_
 AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_k~p> "Sigma_k^p")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_k_plus_1~p> "Sigma_k_plus_1^p")
 AnnotationAssertion(fowl:tptp_annotation :H_kP "fof(h_kp_definition, axiom, (![A]: ('isMemberOf'(A, 'H_kP') <=> ('isMemberOf'(A, 'NP') & (?[C]: ('Class.Relative'(C) & 'hasBase'(C, 'Sigma_k~p') & 'hasPower'(C, A) & 'isEqualTo'(C, 'Sigma_k_plus_1~p'))))))).")
-AnnotationAssertion(fowl:tptp_annotation :H_0P "fof(npc_cook_definition, axiom, (![P]: ('isMemberOf'(P, 'NPC_Cook') <=> ('isMemberOf'(P, 'NP') & 'isHardFor_wrtPolyTimeTuringReductions'(P, 'NP'))))).")
+AnnotationAssertion(fowl:tptp_annotation :H_0P "fof(npc_cook_definition, axiom, (![P]: ('isMemberOf'(P, 'NPC_Cook') <=> ('isMemberOf'(P, 'NP') & 'isHardFor_wrtPolyTimeReductions'(P, 'NP'))))).")
 AnnotationAssertion(fowl:tptp_annotation :H_1P "fof(npc_strong_nd_turing_definition, axiom, (![P]: ('isMemberOf'(P, 'NPC_strong_ND_Turing') <=> ('isMemberOf'(P, 'NP') & 'isHardFor_wrtStrongNDTuringReductions'(P, 'NP'))))).")
 ObjectPropertyAssertion(:isSubClassOf :H_0P :H_1P)
 )

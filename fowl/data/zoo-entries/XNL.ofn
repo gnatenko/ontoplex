@@ -66,4 +66,10 @@ ObjectPropertyAssertion(
 ObjectPropertyAssertion(:isAnalogOf :XNL :XP)
 # The algorithm may depend on k: a parameterized problem is in XNL iff each of its slices is in NL
 AnnotationAssertion(fowl:tptp_annotation :XNL "fof(xnl_definition, axiom, (![X]: ('isMemberOf'(X, 'XNL') <=> (is_parameterized_problem(X) & (![K]: 'isMemberOf'(slice(X, K), 'NL')))))).")
+# Definition of XNL by a definition node.
+Declaration(NamedIndividual(:def_XNL))
+ClassAssertion(:SlicewiseNondeterministicTuringMachine :def_XNL)
+ObjectPropertyAssertion(:definedBy :XNL :def_XNL)
+ObjectPropertyAssertion(:spaceBound :def_XNL :FkLog)
+ClassAssertion(:ParameterizedClass :XNL)
 )

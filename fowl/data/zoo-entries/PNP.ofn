@@ -49,4 +49,13 @@ ObjectPropertyAssertion(:hasPowerClass <https://ontoplex.org/P~!!NP> :NP)
         :isEqualTo <https://ontoplex.org/P~!!NP> <https://ontoplex.org/P~NP(log)>
     )
 ObjectPropertyAssertion(:hasQueryBound <https://ontoplex.org/P~!!NP> :Poly)
+# Definition of P~!!NP by a definition node.
+Declaration(NamedIndividual(:def_P___NP))
+ClassAssertion(:DeterministicOracleTuringMachine :def_P___NP)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/P~!!NP> :def_P___NP)
+ObjectPropertyAssertion(:usesOracle :def_P___NP :NP)
+ObjectPropertyAssertion(:timeBound :def_P___NP :Poly)
+ObjectPropertyAssertion(:queryBound :def_P___NP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_P___NP :NonadaptiveQueries)
+Declaration(NamedIndividual(:NonadaptiveQueries))
 )

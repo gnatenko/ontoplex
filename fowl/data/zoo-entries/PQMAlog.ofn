@@ -5,6 +5,8 @@ Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   New Object Properties
 ############################
@@ -122,4 +124,12 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.22331/q-2019-09-30-189")
     :isSubClassOf <https://ontoplex.org/P~QMA(log)> :PP
 )
+# Definition of P~QMA(log) by a definition node.
+Declaration(NamedIndividual(:def_P_QMA_log))
+ClassAssertion(:DeterministicOracleTuringMachine :def_P_QMA_log)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/P~QMA(log)> :def_P_QMA_log)
+ObjectPropertyAssertion(:usesOracle :def_P_QMA_log :QMA)
+ObjectPropertyAssertion(:timeBound :def_P_QMA_log :Poly)
+ObjectPropertyAssertion(:queryBound :def_P_QMA_log :Log)
+ClassAssertion(:LanguageClass <https://ontoplex.org/P~QMA(log)>)
 )

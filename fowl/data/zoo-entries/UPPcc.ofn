@@ -62,5 +62,13 @@ ClassAssertion(:AbstractEntity :log_sign_rank)
 AnnotationAssertion(:comment :log_sign_rank "The log of the sign-rank of the communication matrix (with entries 1 and -1).")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[PS86]") Annotation(:reference/doi "10.1016/0022-0000(86)90046-2") :hasEquivalentMeasure <https://ontoplex.org/UPP~cc> :log_sign_rank)
 # The same class is named ParityP~cc in the other entries.
-
+# Definition of UPP~cc by a definition node.
+Declaration(NamedIndividual(:def_UPP_cc))
+ClassAssertion(:UnboundedErrorProtocol :def_UPP_cc)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/UPP~cc> :def_UPP_cc)
+ObjectPropertyAssertion(:communicationBound :def_UPP_cc :PolyLog)
+ObjectPropertyAssertion(:playerBound :def_UPP_cc :Two)
+ObjectPropertyAssertion(:hasCondition :def_UPP_cc :PrivateCoins)
+Declaration(NamedIndividual(:PrivateCoins))
+Declaration(NamedIndividual(:Two))
 )

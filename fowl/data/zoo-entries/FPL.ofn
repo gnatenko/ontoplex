@@ -21,4 +21,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :FPL "The class of decision 
     ObjectPropertyAssertion(Annotation(:comment "FPL is contained in FPT.") :isSubClassOf :FPL :FPT)
 # Definition by a bound: time f(k)*g(n) with g linear.
 ObjectPropertyAssertion(:fptTime :FPL :Lin)
+ClassAssertion(:ParameterizedClass :FPL)
 )

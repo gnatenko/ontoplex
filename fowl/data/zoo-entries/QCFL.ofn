@@ -37,4 +37,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :QCFL "The class of decision
     # "The authors also showed that QCFL does not equal CFL." [MC00]
     
     NegativeObjectPropertyAssertion( Annotation(:reference/zoo "[MC00]") Annotation(:reference/arxiv "quant-ph/9707031") Annotation(:reference/doi "10.1016/S0304-3975(98)00191-1") :isEqualTo :QCFL :CFL )
+ClassAssertion(:LanguageClass :QCFL)
 )

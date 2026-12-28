@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Declarations
 ############################
@@ -95,4 +97,14 @@ ClassAssertion(:Class :S_2-EXP.P-pow-NP)
 AnnotationAssertion(Annotation(:reference/zoo "[SS04]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2004/TR04-007/") Annotation(:reference/doi "10.1109/ccc.2004.1313805") fowl:tptp_annotation :coNP "fof(conp_in_ip_polylog_implies_eh_collapse, axiom, ('isSubClassOf'('coNP', 'IP_polylog') => 'isSubClassOf'('EH', 'S_2-EXP.P-pow-NP'))).")
 ObjectPropertyAssertion(:isMemberOf :UNSAT :coNP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :UNSAT :coNP)
+Declaration(NamedIndividual(:_IP_prover_BPP_sharpP))
+ClassAssertion(:Class :_IP_prover_BPP_sharpP)
+# Definition of _IP_prover_BPP_sharpP by a definition node.
+Declaration(NamedIndividual(:def_IP_prover_BPP_sharpP))
+ClassAssertion(:InteractiveProof :def_IP_prover_BPP_sharpP)
+ObjectPropertyAssertion(:definedBy :_IP_prover_BPP_sharpP :def_IP_prover_BPP_sharpP)
+ObjectPropertyAssertion(:timeBound :def_IP_prover_BPP_sharpP :Poly)
+ObjectPropertyAssertion(:roundBound :def_IP_prover_BPP_sharpP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_IP_prover_BPP_sharpP :ProverInBPPWithCountingOracle)
+Declaration(NamedIndividual(:ProverInBPPWithCountingOracle))
 )

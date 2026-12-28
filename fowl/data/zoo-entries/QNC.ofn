@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
     # Declarations of individuals
     Declaration(NamedIndividual(:QNC))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QNC "QNC: Quantum NC")
@@ -62,4 +64,12 @@ ObjectPropertyAssertion(:claimObject :_claim_QNC_4 :QNC)
 AnnotationAssertion(:comment :_claim_QNC_4 "It is not known if BPP is a subclass of QNC.")
 
 AnnotationAssertion(rdfs:label <https://ontoplex.org/ZPP~QNC> "ZPP^QNC")
+# Definition of QNC by a definition node.
+Declaration(NamedIndividual(:def_QNC))
+ClassAssertion(:QuantumCircuit :def_QNC)
+ObjectPropertyAssertion(:definedBy :QNC :def_QNC)
+ObjectPropertyAssertion(:depthBound :def_QNC :PolyLog)
+ObjectPropertyAssertion(:hasCondition :def_QNC :BoundedError)
+ClassAssertion(:LanguageClass :QNC)
+Declaration(NamedIndividual(:BoundedError))
 )

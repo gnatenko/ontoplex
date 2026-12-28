@@ -73,4 +73,5 @@ ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isEqualTo :
 # Completeness is hardness plus membership. Reductions are log-space.
 ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isHardFor_wrtLogSpaceReductions :Determinant :GapL)
 ObjectPropertyAssertion(Annotation(rdfs:comment "see refs at GapL") :isMemberOf :Determinant :GapL)
+ClassAssertion(:LanguageClass :DET)
 )

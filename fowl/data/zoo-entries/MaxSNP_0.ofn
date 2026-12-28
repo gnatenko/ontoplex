@@ -54,4 +54,5 @@ ObjectPropertyAssertion(
     :isSubClassOf :MaxSNP_0 :MaxSNP
 )
 ObjectPropertyAssertion(:isMaximisationVersionOf :MaxSNP_0 :SNP)
+ClassAssertion(:OptimizationClass :MaxSNP_0)
 )

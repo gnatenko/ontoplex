@@ -36,4 +36,5 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1006/jcss.1999.1672")
     :isEqualTo :RevSPACE_fn :DSPACE_f
 )
+ClassAssertion(:LanguageClass :RevSPACE_fn)
 )

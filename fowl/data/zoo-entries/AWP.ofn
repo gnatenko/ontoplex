@@ -57,4 +57,5 @@ ObjectPropertyAssertion(
 ObjectPropertyAssertion(:isCircuitVersionOf <https://ontoplex.org/W(P)> <https://ontoplex.org/W(SAT)>)
 # Implied background knowledge on AW[SAT].
 ObjectPropertyAssertion(:isAlternatingVersionOf :AW_SAT_ <https://ontoplex.org/W(SAT)>)
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/AW(P)>)
 )

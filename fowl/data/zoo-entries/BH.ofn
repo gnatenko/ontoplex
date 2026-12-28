@@ -91,8 +91,8 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_3~p> "Sigma_3^p")
 AnnotationAssertion(Annotation(:reference/zoo "[Kad88]") fowl:tptp_annotation :BH "fof(bh_collapse_implies_ph_collapse, axiom, ((?[C1, C2, L1, L2]: ('isLevelOf'(L1, '_bh') & 'isLevelOf'(L2, '_bh') & 'isNextLevel'(L1, L2) & 'isOnLevel'(C1, L1) & 'isOnLevel'(C2, L2) & 'isEqualTo'(C1, C2))) => 'isEqualTo'('PH', 'Sigma_3~p'))).")
 # BH is the smallest class that contains NP and is closed under union, intersection and complement.
 ObjectPropertyAssertion(:isClassOfComplementsFor :BH :BH)
-AnnotationAssertion(fowl:tptp_annotation :BH "fof(bh_closed_under_union_and_intersection, axiom, (![L1, L2]: (('isMemberOf'(L1, 'BH') & 'isMemberOf'(L2, 'BH')) => ('isMemberOf'(union(L1, L2), 'BH') & 'isMemberOf'(intersection(L1, L2), 'BH'))))).")
-AnnotationAssertion(fowl:tptp_annotation :BH "fof(bh_is_smallest_boolean_closure_of_np, axiom, (![C]: (('Class'(C) & 'isSubClassOf'('NP', C) & 'isClassOfComplementsFor'(C, C) & (![L1, L2]: (('isMemberOf'(L1, C) & 'isMemberOf'(L2, C)) => ('isMemberOf'(union(L1, L2), C) & 'isMemberOf'(intersection(L1, L2), C))))) => 'isSubClassOf'('BH', C)))).")
+
+AnnotationAssertion(fowl:tptp_annotation :BH "fof(bh_is_smallest_boolean_closure_of_np, axiom, (![C]: (('Class'(C) & 'isSubClassOf'('NP', C) & 'isClosedUnder'(C, 'Union') & 'isClosedUnder'(C, 'Intersection') & 'isClosedUnder'(C, 'Complementation')) => 'isSubClassOf'('BH', C)))).")
 Declaration(NamedIndividual(:_bh_1))
 ClassAssertion(:LevelOfHierarchy :_bh_1)
 # BH_1 and BH_2 are on the first and second level of the Boolean hierarchy.
@@ -104,4 +104,11 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[WW85]") Annotation(:referenc
 # Recursive definition of the levels; bh_class(K) is BH_K and bh_level(K) is its level.
 AnnotationAssertion(Annotation(:reference/zoo "[WW85]") Annotation(:reference/doi "10.1007/BFb0028832") fowl:tptp_annotation :BH "fof(bh_levels_definition, axiom, ((bh_class(1) = 'BH_1') & (bh_class(2) = 'BH_2') & (bh_level(1) = '_bh_1') & (bh_level(2) = '_bh_2') & (![K:$int]: ($greatereq(K, 1) => ('isLevelOf'(bh_level(K), '_bh') & 'isOnLevel'(bh_class(K), bh_level(K)) & 'isNextLevel'(bh_level(K), bh_level($sum(K, 1)))))) & (![I:$int, L]: ($greatereq(I, 1) => ('isMemberOf'(L, bh_class($product(2, I))) <=> (?[A, B]: ('isMemberOf'(A, bh_class($difference($product(2, I), 1))) & 'isMemberOf'(B, 'coNP') & (L = intersection(A, B))))))) & (![I:$int, L]: ($greatereq(I, 1) => ('isMemberOf'(L, bh_class($sum($product(2, I), 1))) <=> (?[A, B]: ('isMemberOf'(A, bh_class($product(2, I))) & 'isMemberOf'(B, 'NP') & (L = union(A, B))))))))).")
 AnnotationAssertion(Annotation(:reference/zoo "[WW85]") Annotation(:reference/doi "10.1007/BFb0028832") fowl:tptp_annotation :BH "fof(bh_is_union_of_levels, axiom, (![L]: ('isMemberOf'(L, 'BH') <=> (?[K:$int]: ($greatereq(K, 1) & 'isMemberOf'(L, bh_class(K))))))).")
+# Closure properties of BH, by the shared relation :isClosedUnder.
+ObjectPropertyAssertion(:isClosedUnder :BH :Union)
+ObjectPropertyAssertion(:isClosedUnder :BH :Intersection)
+ObjectPropertyAssertion(:isClosedUnder :BH :Complementation)
+Declaration(NamedIndividual(:Complementation))
+Declaration(NamedIndividual(:Intersection))
+Declaration(NamedIndividual(:Union))
 )

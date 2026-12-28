@@ -47,4 +47,9 @@ ObjectPropertyAssertion(
 # The general inclusions for a space bound f(n); gan_space(F) stands for GAN-SPACE(f(n)).
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/GAN-SPACE(log)> "fof(gan_space_inclusions, axiom, (![F, C]: (('Bound'(F) & is_space_constructible(F) & is_omega_log(F)) => ((('nSpace'(C, F) | 'bpSpace'(C, F)) => 'isSubClassOf'(C, gan_space(F))) & ('aucSpace'(C, F) => 'isSubClassOf'(gan_space(F), C)))))).")
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/GAN-SPACE(log)> "fof(gan_space_log_instance, axiom, ('isEqualTo'('GAN-SPACE(log)', gan_space('Log')))).")
+# Definition of GAN-SPACE(log) by a definition node.
+Declaration(NamedIndividual(:def_GAN_SPACE_log))
+ClassAssertion(:ExistentialRandomizedTuringMachine :def_GAN_SPACE_log)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/GAN-SPACE(log)> :def_GAN_SPACE_log)
+ObjectPropertyAssertion(:spaceBound :def_GAN_SPACE_log :Log)
 )

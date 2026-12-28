@@ -4,6 +4,7 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
 ############################
 #   New Object Properties
@@ -30,7 +31,7 @@ AnnotationAssertion(rdfs:comment <https://ontoplex.org/#_GraphAutomorphism> "The
 ############################
 # The definition of #GA is the class of problems reducible to #GraphAutomorphism.
 # This is modelled by stating that #GraphAutomorphism is complete for #GA.
-ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions <https://ontoplex.org/#_GraphAutomorphism> <https://ontoplex.org/#_GA>)
+AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/#_GA> "fof(sharp_ga_definition, axiom, (![X]: ('isMemberOf'(X, '#_GA') <=> 'isReducibleTo_inPolyTime_ManyOne'(X, '#_GraphAutomorphism')))).")
 ObjectPropertyAssertion(:isMemberOf <https://ontoplex.org/#_GraphAutomorphism> <https://ontoplex.org/#_GA>)
 # #GA is the "Counterpart of GA", which is interpreted as being its function version.
 ObjectPropertyAssertion(:isFunctionVersionOf <https://ontoplex.org/#_GA> :GA)
@@ -40,5 +41,5 @@ ObjectPropertyAssertion(:isFunctionProblemOf <https://ontoplex.org/#_GraphAutomo
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :GraphAutomorphismProblem :GA)
 ObjectPropertyAssertion(:isMemberOf :GraphAutomorphismProblem :GA)
 # The reductions in the definition of #GA are Karp (many-one) reductions.
-ObjectPropertyAssertion(:isHardFor_wrtManyOneReductions <https://ontoplex.org/#_GraphAutomorphism> <https://ontoplex.org/#_GA>)
+ObjectPropertyAssertion(:isHardFor_wrtPolyTimeManyOneReductions <https://ontoplex.org/#_GraphAutomorphism> <https://ontoplex.org/#_GA>)
 )

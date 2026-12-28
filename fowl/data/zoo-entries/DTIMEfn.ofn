@@ -84,4 +84,5 @@ AnnotationAssertion(fowl:tptp_annotation :DtimeDspaceInclusion "fof(dtime_dspace
 AnnotationAssertion(fowl:tptp_annotation :DtimeOracleNotInPPoly "fof(dtime_oracle_not_in_p_poly, axiom, (![F, X]: (('Bound'(F) & is_time_constructible(F) & is_superpolynomial(F) & 'dTime'(X, F)) => 'isNotSubClassOf'(relativize(X, 'PP_oracle'), 'P/poly')))).")
 ObjectPropertyAssertion(:isMemberOf :PP_oracle :PP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :PP_oracle :PP)
+ClassAssertion(:LanguageClass :DTime_n)
 )

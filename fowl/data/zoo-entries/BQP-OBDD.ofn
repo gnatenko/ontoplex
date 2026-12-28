@@ -7,6 +7,8 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     ############################
     #   New Object Properties
     ############################
@@ -52,4 +54,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :BQP-OBDD "Same as P-OBDD, e
     # "Strictly contains BPP-OBDD [NHK00]."
     # Not asserted: with unitary transitions the inclusion fails, because the disjointness function has linear-size deterministic OBDDs but needs exponential-size quantum OBDDs. [NHK00] proves the separation for bounded-width OBDDs only.
     
+# Definition of BQP-OBDD by a definition node.
+Declaration(NamedIndividual(:def_BQP_OBDD))
+ClassAssertion(:QuantumBranchingProgram :def_BQP_OBDD)
+ObjectPropertyAssertion(:definedBy :BQP-OBDD :def_BQP_OBDD)
+ObjectPropertyAssertion(:sizeBound :def_BQP_OBDD :Poly)
+ObjectPropertyAssertion(:hasCondition :def_BQP_OBDD :OrderedReads)
+ObjectPropertyAssertion(:hasCondition :def_BQP_OBDD :BoundedError)
+Declaration(NamedIndividual(:BoundedError))
+Declaration(NamedIndividual(:OrderedReads))
 )

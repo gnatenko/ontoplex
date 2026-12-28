@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 
     Declaration(NamedIndividual(:E))
     Declaration(NamedIndividual(:P))
@@ -40,4 +42,14 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PermUP "The class of langua
     # See also: SelfNP.
     AnnotationAssertion(:comment :PermUP "See also: SelfNP.")
 AnnotationAssertion(Annotation(:reference/zoo "[HT03]") Annotation(:reference/doi "10.1007/978-0-387-35608-2_21") fowl:tptp_annotation :PermUP "fof(permup_up_implies_e_ue, axiom, ('isEqualTo'('PermUP', 'UP') => 'isEqualTo'('E', 'UE'))).")
+# Definition of PermUP by a definition node.
+Declaration(NamedIndividual(:def_PermUP))
+ClassAssertion(:NondeterministicTuringMachine :def_PermUP)
+ObjectPropertyAssertion(:definedBy :PermUP :def_PermUP)
+ObjectPropertyAssertion(:timeBound :def_PermUP :Poly)
+ObjectPropertyAssertion(:acceptingPathBound :def_PermUP :One)
+ObjectPropertyAssertion(:hasCondition :def_PermUP :WitnessMapIsPermutation)
+ClassAssertion(:LanguageClass :PermUP)
+Declaration(NamedIndividual(:One))
+Declaration(NamedIndividual(:WitnessMapIsPermutation))
 )

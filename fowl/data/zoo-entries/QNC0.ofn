@@ -65,4 +65,9 @@ ObjectPropertyAssertion(
 )
 # "Constant-depth quantum circuits without fanout gates. Defined in [Spa02]."
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Spa02]") Annotation(:reference/arxiv "quant-ph/0208043") :qDepth <https://ontoplex.org/QNC~0> :Const)
+# Definition of QNC~0 by a definition node.
+Declaration(NamedIndividual(:def_QNC_0))
+ClassAssertion(:QuantumCircuit :def_QNC_0)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/QNC~0> :def_QNC_0)
+ObjectPropertyAssertion(:depthBound :def_QNC_0 :Const)
 )

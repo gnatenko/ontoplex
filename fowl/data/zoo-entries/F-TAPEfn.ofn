@@ -56,4 +56,5 @@ AnnotationAssertion(:comment :F-TAPE_f "See also F-TIME(f(n)). The results about
 # This follows from the definition: if a problem is provably in DSPACE(f), it must be in DSPACE(f).
 ObjectPropertyAssertion(:isProvableVersionOf :F-TAPE_f :DSPACE_f)
 ObjectPropertyAssertion(:isSubClassOf :F-TAPE_f :DSPACE_f)
+ClassAssertion(:LanguageClass :F-TAPE_f)
 )

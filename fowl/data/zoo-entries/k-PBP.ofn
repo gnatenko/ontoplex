@@ -4,6 +4,10 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 Declaration(NamedIndividual(<https://ontoplex.org/NC~1>))
 ClassAssertion(:Class <https://ontoplex.org/NC~1>)
 Declaration(NamedIndividual(<https://ontoplex.org/ACC~0>))
@@ -52,4 +56,11 @@ AnnotationAssertion(fowl:tptp_annotation :k-PBP "fof(k_pbp_instances, axiom, ('i
     # "Contained in" is formalized as isSubClassOf.
     ObjectPropertyAssertion(:isSubClassOf :k-PBP :k-EQBP)
     ObjectPropertyAssertion(:isSubClassOf :k-PBP :PBP)
+# Definition of k-PBP by a definition node.
+Declaration(NamedIndividual(:def_k_PBP))
+ClassAssertion(:BranchingProgram :def_k_PBP)
+ObjectPropertyAssertion(:definedBy :k-PBP :def_k_PBP)
+ObjectPropertyAssertion(:sizeBound :def_k_PBP :Poly)
+ObjectPropertyAssertion(:widthBound :def_k_PBP :Const)
+AnnotationAssertion(:comment :def_k_PBP "The width is the constant k.")
 )

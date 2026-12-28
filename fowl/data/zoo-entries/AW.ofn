@@ -16,4 +16,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/AW*> "
     ObjectPropertyAssertion(:isUnionOf <https://ontoplex.org/AW*> :_awh)
 # AW[*] is the union of the classes AW[t] over all t.
 ObjectPropertyAssertion(:isFromHierarchy <https://ontoplex.org/AW(t)> :_awh)
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/AW*>)
 )

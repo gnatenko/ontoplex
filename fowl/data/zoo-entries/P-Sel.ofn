@@ -36,4 +36,5 @@ AnnotationAssertion(
     Annotation(:reference/doi "10.1007/3-540-09510-1_44")
     fowl:tptp_annotation :P-Sel "fof(p_sel_np_implies_p_eq_np, axiom, ('isSubClassOf'('NP', 'P-Sel') => 'isEqualTo'('P', 'NP')))."
 )
+ClassAssertion(:LanguageClass :P-Sel)
 )

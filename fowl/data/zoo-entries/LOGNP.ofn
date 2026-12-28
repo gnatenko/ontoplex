@@ -50,7 +50,7 @@ ObjectPropertyAssertion(:isSubClassOf :LOGNP_0 :LOGNP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Fag74]") Annotation(rdfs:comment "Fagin's theorem: the analogue of LOGNP_0 without the logarithmic bound on |S| is SO-E, which equals NP.") :isEqualTo :SO-E :NP)
 # Vapnik-Chervonenkis (V-C) Dimension is complete for LOGNP under many-one reductions.
 ObjectPropertyAssertion(Annotation(:reference/zoo "[PY96]") Annotation(:reference/doi "10.1006/jcss.1996.0058") :isMemberOf :VC-Dimension :LOGNP)
-ObjectPropertyAssertion(Annotation(:reference/zoo "[PY96]") Annotation(:reference/doi "10.1006/jcss.1996.0058") :isHardFor_wrtManyOneReductions :VC-Dimension :LOGNP)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[PY96]") Annotation(:reference/doi "10.1006/jcss.1996.0058") :isHardFor_wrtPolyTimeManyOneReductions :VC-Dimension :LOGNP)
 # Contains LOGSNP
 ObjectPropertyAssertion(:isSubClassOf :LOGSNP :LOGNP)
 # ...and is contained in [beta]P (indeed [beta]_2P).
@@ -58,4 +58,5 @@ ObjectPropertyAssertion(:isSubClassOf :LOGNP :betaP)
 ObjectPropertyAssertion(:isSubClassOf :LOGNP :beta_2P)
 # The phrasing 'indeed [beta]_2P' implies that [beta]_2P is a subclass of [beta]P.
 ObjectPropertyAssertion(:isSubClassOf :beta_2P :betaP)
+ClassAssertion(:LanguageClass :LOGNP)
 )

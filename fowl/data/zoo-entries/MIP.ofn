@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:IP))
 ClassAssertion(:Class :IP)
     Declaration(NamedIndividual(:MIP))
@@ -32,4 +34,10 @@ AnnotationAssertion(Annotation(:reference/zoo "[BGK+88]") Annotation(:reference/
 # The equality MIP = NEXP does not relativize
 AnnotationAssertion(fowl:tptp_annotation :MIP "fof(mip_nexp_nonrelativizing, axiom, (?[A]: ('Oracle'(A) & ~ 'isEqualTo'(relativize('MIP', A), relativize('NEXP', A))))).")
 AnnotationAssertion(Annotation(:reference/zoo "[CM23]") Annotation(:reference/eccc "https://eccc.weizmann.ac.il/report/2022/014/") rdfs:comment :MIP "There is an MIP for NE in which the verifier runs in quasilinear time.")
+# Definition of MIP by a definition node.
+Declaration(NamedIndividual(:def_MIP))
+ClassAssertion(:MultiProverInteractiveProof :def_MIP)
+ObjectPropertyAssertion(:definedBy :MIP :def_MIP)
+ObjectPropertyAssertion(:timeBound :def_MIP :Poly)
+ObjectPropertyAssertion(:roundBound :def_MIP :Poly)
 )

@@ -44,4 +44,5 @@ AnnotationAssertion(
         fowl:tptp_annotation <https://ontoplex.org/IC(log,poly)> "fof(np_in_ic_log_poly_implies_p_eq_np, axiom, ('isSubClassOf'('NP', 'IC(log,poly)') => 'isEqualTo'('P', 'NP')))."
     )
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/IC(log,poly)> "fof(self_reducible_in_ic_log_poly_is_in_p, axiom, (![X]: (('SelfReducibleProblem'(X) & 'isMemberOf'(X, 'IC(log,poly)')) => 'isMemberOf'(X, 'P')))).")
+ClassAssertion(:LanguageClass <https://ontoplex.org/IC(log,poly)>)
 )

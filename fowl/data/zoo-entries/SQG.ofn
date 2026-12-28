@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:SQG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SQG "SQG: Short Quantum Games")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :SQG "Same as QRG(2), except that now the verifier can process the yes-prover's answer before preparing the no-prover's question.\\n\\nDefined in [GW05], where it was also shown that SQG contains QIP.\\n\\nSQG is contained in EXP [Gut05].\\n\\nSQG is trivially contained in QRG(4) (and hence EXP).\\n\\nSQG trivially contains QRG(2) (and hence PSPACE).\\n\\nSQG is contained in PSPACE [GW10]. Hence SQG = QRG(2) = RG(2) = PSPACE and the addition of quantum information, combined with the ability of the verifier to process the one prover's answer before preparing the other prover's question, has no effect on the complexity of two-turn (one-round) zero-sum games.")
@@ -48,4 +50,12 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1007/s00037-013-0065-9")
     :isEqualTo :SQG :PSPACE
 )
+# Definition of SQG by a definition node.
+Declaration(NamedIndividual(:def_SQG))
+ClassAssertion(:QuantumRefereedGame :def_SQG)
+ObjectPropertyAssertion(:definedBy :SQG :def_SQG)
+ObjectPropertyAssertion(:timeBound :def_SQG :Poly)
+ObjectPropertyAssertion(:roundBound :def_SQG :Two)
+AnnotationAssertion(:comment :def_SQG "The verifier can process the answer of the yes-prover before it asks the no-prover.")
+Declaration(NamedIndividual(:Two))
 )

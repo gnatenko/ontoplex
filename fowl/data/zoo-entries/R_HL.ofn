@@ -39,4 +39,11 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[AKL+79]") Annotation(:refere
 ObjectPropertyAssertion(:isSubClassOf :R_HL :RL)
 # The machine must halt for every input and every setting of the random tape (for RL: with probability 1).
 ObjectPropertyAssertion(:isRestrictedVersionOf :R_HL :RL)
+# Definition of R_HL by a definition node.
+Declaration(NamedIndividual(:def_R_HL))
+ClassAssertion(:OneSidedErrorTuringMachine :def_R_HL)
+ObjectPropertyAssertion(:definedBy :R_HL :def_R_HL)
+ObjectPropertyAssertion(:spaceBound :def_R_HL :Log)
+ObjectPropertyAssertion(:hasCondition :def_R_HL :HaltsOnEveryRandomTape)
+Declaration(NamedIndividual(:HaltsOnEveryRandomTape))
 )

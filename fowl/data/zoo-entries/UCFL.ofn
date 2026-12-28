@@ -22,4 +22,11 @@ ObjectPropertyAssertion(:isStrictSubClassOf :DCFL :UCFL)
 # UCFL is strictly contained in CFL.
 ObjectPropertyAssertion(:isStrictSubClassOf :UCFL :CFL)
 ObjectPropertyAssertion(:isUnambiguousVersionOf :UCFL :CFL)
+# Definition of UCFL by a definition node.
+Declaration(NamedIndividual(:def_UCFL))
+ClassAssertion(:ContextFreeGrammar :def_UCFL)
+ObjectPropertyAssertion(:definedBy :UCFL :def_UCFL)
+ObjectPropertyAssertion(:hasCondition :def_UCFL :UniqueLeftmostDerivation)
+ClassAssertion(:LanguageClass :UCFL)
+Declaration(NamedIndividual(:UniqueLeftmostDerivation))
 )

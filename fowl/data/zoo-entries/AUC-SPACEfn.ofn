@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:f))
+ClassAssertion(:Bound :f)
 Declaration(NamedIndividual(<https://ontoplex.org/AUC-SPACE(log)>))
 ClassAssertion(:Class <https://ontoplex.org/AUC-SPACE(log)>)
 Declaration(NamedIndividual(<https://ontoplex.org/GAN-SPACE(log)>))
@@ -83,5 +85,9 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:referen
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:reference/doi "10.1016/0890-5401(92)90048-k") :isSubClassOf <https://ontoplex.org/AUC-SPACE(log)> :coNP)
 AnnotationAssertion(Annotation(:reference/zoo "[Con92]") Annotation(:reference/doi "10.1016/0890-5401(92)90048-k") fowl:tptp_annotation <https://ontoplex.org/AUC-SPACE(log)> "fof(auc_space_log_has_complete_problem, axiom, (?[P]: ('isMemberOf'(P, 'AUC-SPACE(log)') & 'isHardFor_wrtLogSpaceReductions'(P, 'AUC-SPACE(log)')))).")
 # The same classes are named AUC-SPACE(log) and GAN-SPACE(log) in the entry GAN-SPACE(f(n)).
-
+# Definition of AUC-SPACE by a definition node.
+Declaration(NamedIndividual(:def_AUC_SPACE))
+ClassAssertion(:AlternatingRandomizedTuringMachine :def_AUC_SPACE)
+ObjectPropertyAssertion(:definedBy :AUC-SPACE :def_AUC_SPACE)
+ObjectPropertyAssertion(:spaceBound :def_AUC_SPACE :f)
 )

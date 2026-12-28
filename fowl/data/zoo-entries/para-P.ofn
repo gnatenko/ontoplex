@@ -22,4 +22,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :para-P "para-P is a less co
 
     ObjectPropertyAssertion(:isEqualTo :para-P :FPT)
     ObjectPropertyAssertion(:isSlicewiseCounterpartOf :XP :para-P)
+ClassAssertion(:ParameterizedClass :para-P)
 )

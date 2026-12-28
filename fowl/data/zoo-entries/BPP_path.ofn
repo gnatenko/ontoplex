@@ -90,8 +90,7 @@ ObjectPropertyAssertion(Annotation(rdfs:comment "This inclusion is a nearly triv
 ############################
 ObjectPropertyAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") :isClassOfComplementsFor :coBPP_path :BPP_path)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") :isEqualTo :BPP_path :coBPP_path)
-# BPP_path is closed under intersection and union [HHT97]. This is not directly expressible using the given schema properties;
-# it is captured by the TPTP annotations fof(bpp_path_closed_under_union, ...) and fof(bpp_path_closed_under_intersection, ...) in fowl/axioms.ofn.
+
 ############################
 #   Collapse Consequences [HHT97]
 ############################
@@ -130,9 +129,15 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP~NP> "BPP^NP")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP_path~BPP_path> "BPP_path^BPP_path")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/BPP_path~oracle_BGM02> "BPP_path^oracle_BGM02")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/Sigma_2_p~oracle_BGM02> "Sigma_2_p^oracle_BGM02")
-AnnotationAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") fowl:tptp_annotation :BPP_path "fof(bpp_path_closed_under_union, axiom, is_closed_under_union('BPP_path')).")
-AnnotationAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") fowl:tptp_annotation :BPP_path "fof(bpp_path_closed_under_intersection, axiom, is_closed_under_intersection('BPP_path')).")
+
 AnnotationAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") fowl:tptp_annotation :BPP_path "fof(collapse_if_bpp_path_self_rel, axiom, ('isEqualTo'('BPP_path', 'BPP_path~BPP_path') => 'isEqualTo'('PH', 'BPP_path'))).")
 AnnotationAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") fowl:tptp_annotation :BPP_path "fof(collapse_if_bpp_path_contains_sigma2p, axiom, ('isSubClassOf'('Sigma_2~p', 'BPP_path') => 'isEqualTo'('PH', 'BPP~NP'))).")
 ObjectPropertyAssertion(:extendsByPostselection :BPP_path :BPP)
+# Closure properties of BPP_path, by the shared relation :isClosedUnder.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") :isClosedUnder :BPP_path :Union)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") :isClosedUnder :BPP_path :Intersection)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[HHT97]") Annotation(:reference/doi "10.1137/s0097539792240467") :isClosedUnder :BPP_path :Complementation)
+Declaration(NamedIndividual(:Complementation))
+Declaration(NamedIndividual(:Intersection))
+Declaration(NamedIndividual(:Union))
 )

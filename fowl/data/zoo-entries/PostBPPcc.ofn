@@ -6,6 +6,8 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
 Declaration(NamedIndividual(<https://ontoplex.org/BPP~cc>))
 ClassAssertion(:Class <https://ontoplex.org/BPP~cc>)
     
@@ -32,4 +34,13 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/PostBP
     ObjectPropertyAssertion(Annotation(:reference/zoo "[GL14]") Annotation(:reference/doi "10.1007/978-3-662-43948-7_43") :hasEquivalentMeasure <https://ontoplex.org/PostBPP~cc> :extended_discrepancy_bound)
 # PostBPP[power]cc: bounded-error randomized protocols (BPP[power]cc) that may abort, with correctness conditioned on not aborting (postselection).
 ObjectPropertyAssertion(:extendsByPostselection <https://ontoplex.org/PostBPP~cc> <https://ontoplex.org/BPP~cc>)
+# Definition of PostBPP~cc by a definition node.
+Declaration(NamedIndividual(:def_PostBPP_cc))
+ClassAssertion(:AbortingProtocol :def_PostBPP_cc)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/PostBPP~cc> :def_PostBPP_cc)
+ObjectPropertyAssertion(:communicationBound :def_PostBPP_cc :PolyLog)
+ObjectPropertyAssertion(:playerBound :def_PostBPP_cc :Two)
+ObjectPropertyAssertion(:hasCondition :def_PostBPP_cc :CostCountsLogInverseProbability)
+Declaration(NamedIndividual(:CostCountsLogInverseProbability))
+Declaration(NamedIndividual(:Two))
 )

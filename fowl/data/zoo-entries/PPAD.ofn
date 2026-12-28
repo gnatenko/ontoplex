@@ -119,4 +119,5 @@ ObjectPropertyAssertion(
     :isNotSubClassOf :PPAD_rel_Li11_1 :BQP_rel_Li11_1
 )
 ObjectPropertyAssertion(:isDirectedVersionOf :PPAD :PPA)
+ClassAssertion(:FunctionClass :PPAD)
 )

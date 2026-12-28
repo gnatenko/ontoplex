@@ -71,4 +71,5 @@ AnnotationAssertion(:reference/zoo :_claim_FPT_4 "[Baz95]")
 AnnotationAssertion(Annotation(:reference/zoo "[Baz95]") fowl:tptp_annotation :FPT "fof(eptas_in_fpt_if_fpt_neq_w1, axiom, (~ 'isEqualTo'('FPT', 'W(1)') => 'isSubClassOf'('EPTAS', 'FPT'))).")
 
 AnnotationAssertion(fowl:tptp_annotation :_FG02_Theorem_1 "fof(fg02_theorem, axiom, (?[P]: ('isMemberOf'(P, '#_W_1') & 'isHardFor'(P, '#_W_1') & ?[DP]: ('isDecisionVersionOf'(DP, P) & 'isMemberOf'(DP, 'FPT'))))).")
+ClassAssertion(:ParameterizedClass :FPT)
 )

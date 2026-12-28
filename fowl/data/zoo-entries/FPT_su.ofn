@@ -18,4 +18,5 @@ Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
 Annotation(
     :comment "Defined in [DF99], though they did not use the FPT_su notation."
 ) :isStronglyUniformVersionOf :FPT_su :FPT)
+ClassAssertion(:ParameterizedClass :FPT_su)
 )

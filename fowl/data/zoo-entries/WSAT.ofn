@@ -36,8 +36,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/W(SAT)
     #   Axioms
     ############################
     # W[SAT] is defined by fixed-parameter reducibility to Weighted SAT.
-    ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFPReducibilityTo <https://ontoplex.org/W(SAT)> :WeightedSAT)
+    ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFixedParameterReducibilityTo <https://ontoplex.org/W(SAT)> :WeightedSAT)
     # W[SAT] is contained in W[P].
     ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/W(SAT)> <https://ontoplex.org/W(P)>)
 AnnotationAssertion(fowl:tptp_annotation <https://ontoplex.org/W(SAT)> "fof(wt_subclass_of_wsat, axiom, (![C, L]: (('isFromHierarchy'(C, '_wh') & 'isOnLevel'(C, L) & 'isLevelOf'(L, '_wh')) => 'isSubClassOf'(C, 'W(SAT)')))).")
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/W(SAT)>)
 )

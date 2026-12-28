@@ -25,4 +25,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :XP_uniform "Same as XP exce
                             :isUniformVersionOf :XP_uniform :XP)
     ObjectPropertyAssertion(Annotation(:comment "It follows from the definition that XP_uniform is a subclass of XP.")
                             :isSubClassOf :XP_uniform :XP)
+ClassAssertion(:ParameterizedClass :XP_uniform)
 )

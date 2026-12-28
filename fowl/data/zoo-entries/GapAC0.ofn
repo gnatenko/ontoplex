@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 ############################
 #   New Object Properties
 ############################
@@ -45,4 +49,11 @@ AnnotationAssertion(rdfs:label <https://ontoplex.org/GapAC~0> "GapAC^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/DiffAC~0> "DiffAC^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/#AC~0> "#AC^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC^0")
+# Definition of GapAC~0 by a definition node.
+Declaration(NamedIndividual(:def_GapAC_0))
+ClassAssertion(:ArithmeticCircuit :def_GapAC_0)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/GapAC~0> :def_GapAC_0)
+ObjectPropertyAssertion(:sizeBound :def_GapAC_0 :Poly)
+ObjectPropertyAssertion(:depthBound :def_GapAC_0 :Const)
+ClassAssertion(:CountingClass <https://ontoplex.org/GapAC~0>)
 )

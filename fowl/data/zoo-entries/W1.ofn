@@ -54,7 +54,7 @@ ObjectPropertyAssertion(:isOnLevel <https://ontoplex.org/W(t)> :_w_t)
 # Class and Problem Relations
 # W[1] is the class of problems fixed-parameter reducible to Weighted 3SAT.
 # We state this definition directly, and also that Weighted 3SAT is complete for W[1] under these reductions.
-ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isHardFor_wrtFPReductions :Weighted-3SAT <https://ontoplex.org/W(1)>)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isHardFor_wrtFixedParameterReductions :Weighted-3SAT <https://ontoplex.org/W(1)>)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isMemberOf :Weighted-3SAT <https://ontoplex.org/W(1)>)
 # FPT is contained in W[1].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isSubClassOf :FPT <https://ontoplex.org/W(1)>)
@@ -73,5 +73,6 @@ ObjectPropertyAssertion(:claimSubject :_claim_W1_1 :NP)
 ObjectPropertyAssertion(:claimObject :_claim_W1_1 :DTIME_2_pow_o_n)
 AnnotationAssertion(:reference/zoo :_claim_W1_1 "[DF99]")
 AnnotationAssertion(:reference/doi :_claim_W1_1 "10.1007/978-1-4612-0515-9")
-ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFPReducibilityTo <https://ontoplex.org/W(1)> :Weighted-3SAT)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFixedParameterReducibilityTo <https://ontoplex.org/W(1)> :Weighted-3SAT)
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/W(1)>)
 )

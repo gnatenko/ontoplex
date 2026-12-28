@@ -3,6 +3,12 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 # Declaration of Individuals for Classes
 Declaration(NamedIndividual(:PCP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :PCP "PCP(r(n),q(n)): Probabilistically Checkable Proof")
@@ -87,4 +93,12 @@ AnnotationAssertion(fowl:tptp_annotation :_HCC92_oracle_existence "fof(hcc92_ora
 AnnotationAssertion(Annotation(:reference/zoo "[FGL+91]") fowl:tptp_annotation :PCP "fof(np_in_pcp_olog_implies_p_eq_np, axiom, ('isSubClassOf'('NP', 'PCP_o(log)_o(log)') => 'isEqualTo'('P', 'NP'))).")
 # If there is an oracle relative to which PCP(log n, 1) = EXP, then P is not equal to NP [For94].
 AnnotationAssertion(Annotation(:reference/zoo "[For94]") fowl:tptp_annotation :PCP "fof(pcp_log_1_eq_exp_oracle_implies_p_neq_np, axiom, ((?[A]: ('Oracle'(A) & 'isEqualTo'(relativize('PCP_log_1', A), relativize('EXP', A)))) => ~ 'isEqualTo'('P', 'NP'))).")
+# Definition of PCP_log_1 by a definition node.
+Declaration(NamedIndividual(:def_PCP_log_1))
+ClassAssertion(:ProbabilisticallyCheckableProof :def_PCP_log_1)
+ObjectPropertyAssertion(:definedBy :PCP_log_1 :def_PCP_log_1)
+ObjectPropertyAssertion(:timeBound :def_PCP_log_1 :Poly)
+ObjectPropertyAssertion(:randomnessBound :def_PCP_log_1 :Log)
+ObjectPropertyAssertion(:queryBound :def_PCP_log_1 :Const)
+ClassAssertion(:LanguageClass :PCP)
 )

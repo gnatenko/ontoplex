@@ -38,4 +38,5 @@ ObjectPropertyAssertion(:isFunctionVersionOf :FNP :NP)
 ObjectPropertyAssertion(:isFunctionVersionOf :FP :P)
 # The "randomised analogue" concept is based on the BPP-P relationship.
 ObjectPropertyAssertion(:extendsByBoundedProbability :BPP :P)
+ClassAssertion(:FunctionClass :FBPP)
 )

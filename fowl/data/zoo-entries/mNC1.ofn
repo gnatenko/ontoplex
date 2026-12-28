@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 ############################
 #   New Object Properties
 ############################
@@ -59,4 +63,13 @@ ObjectPropertyAssertion(
 )
 AnnotationAssertion(rdfs:label <https://ontoplex.org/NC~1> "NC^1")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/mTC~0> "mTC^0")
+# Definition of mNC~1 by a definition node.
+Declaration(NamedIndividual(:def_mNC_1))
+ClassAssertion(:BooleanCircuit :def_mNC_1)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/mNC~1> :def_mNC_1)
+ObjectPropertyAssertion(:sizeBound :def_mNC_1 :Poly)
+ObjectPropertyAssertion(:depthBound :def_mNC_1 :Log)
+ObjectPropertyAssertion(:hasCondition :def_mNC_1 :Monotone)
+ClassAssertion(:LanguageClass <https://ontoplex.org/mNC~1>)
+Declaration(NamedIndividual(:Monotone))
 )

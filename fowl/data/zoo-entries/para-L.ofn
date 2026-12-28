@@ -37,6 +37,7 @@ ObjectPropertyAssertion(
     Annotation(:reference "Elberfeld et al, 2012")
     :isMemberOf :ParameterizedVertexCover :para-L
 )
-ObjectPropertyAssertion( Annotation(:reference "Elberfeld et al, 2012") Annotation(:comment "The completeness is with respect to parameterized many-one reductions, not plain log-space reductions.") :isHardFor_wrtFptReductions :ParameterizedVertexCover :para-L )
+ObjectPropertyAssertion( Annotation(:reference "Elberfeld et al, 2012") Annotation(:comment "The completeness is with respect to parameterized many-one reductions, not plain log-space reductions.") :isHardFor_wrtFixedParameterReductions :ParameterizedVertexCover :para-L )
 ObjectPropertyAssertion(:isSlicewiseCounterpartOf :XL :para-L)
+ClassAssertion(:ParameterizedClass :para-L)
 )

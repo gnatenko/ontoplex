@@ -27,4 +27,12 @@ ClassAssertion(
 )
 ClassAssertion(:Class :FPT)
 AnnotationAssertion(fowl:tptp_annotation :RPP "fof(rpp_definition, axiom, (![L]: ('isMemberOf'(L, 'RPP') <=> (is_parameterized_problem(L) & solved_by_nondeterministic_tm_simultaneously(L, 'poly(n+m)', 'O(m+log n)'))))).")
+# Definition of RPP by a definition node.
+Declaration(NamedIndividual(:def_RPP))
+ClassAssertion(:NondeterministicTuringMachine :def_RPP)
+ObjectPropertyAssertion(:definedBy :RPP :def_RPP)
+ObjectPropertyAssertion(:timeBound :def_RPP :PolynomialInLengthAndParameter)
+ObjectPropertyAssertion(:spaceBound :def_RPP :ParameterPlusLogOfLength)
+Declaration(NamedIndividual(:ParameterPlusLogOfLength))
+Declaration(NamedIndividual(:PolynomialInLengthAndParameter))
 )

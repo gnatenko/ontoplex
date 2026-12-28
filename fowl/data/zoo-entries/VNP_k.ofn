@@ -64,7 +64,7 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VNP_k "A superclass of VP_k
     ObjectPropertyAssertion(:isUnionOf :PH :_ph)
 
     ObjectPropertyAssertion(:isSubClassOf :VP_k :VNP_k)
-    AnnotationAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") Annotation(rdfs:comment "Hardness is with respect to p-projections. The condition is that the characteristic of k is not 2 (greater than 2, or 0).") fowl:tptp_annotation :VNP_k "fof(permanent_vnpk_complete, axiom, (~ characteristic_two(base_field('VNP_k')) => ('isMemberOf'('Permanent', 'VNP_k') & 'isHardFor'('Permanent', 'VNP_k')))).")
+    AnnotationAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") Annotation(rdfs:comment "Hardness is with respect to p-projections. The condition is that the characteristic of k is not 2 (greater than 2, or 0).") fowl:tptp_annotation :VNP_k "fof(permanent_vnpk_complete, axiom, (~ characteristic_two(base_field('VNP_k')) => ('isMemberOf'('Permanent', 'VNP_k') & 'isHardFor_wrtPolynomialProjections'('Permanent', 'VNP_k')))).")
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Val79b]") Annotation(:reference/doi "10.1145/800135.804419") Annotation(:reference/zoo "[Bur00]") Annotation(:reference/doi "10.1007/978-3-662-04179-6") Annotation(rdfs:comment "This holds if the underlying field k has characteristic greater than 2.") :isMemberOf :Permanent :VNP_k)
     Declaration(NamedIndividual(:_claim_VNP_k_1))
 ClassAssertion(:Claim :_claim_VNP_k_1)

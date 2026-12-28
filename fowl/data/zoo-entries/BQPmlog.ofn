@@ -6,6 +6,10 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 Declaration(NamedIndividual(<https://ontoplex.org/BQP/mlog>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/BQP/mlog> "BQP/mlog: BQP With Logarithmic-Size Deterministic Merlin-Like Advice")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/BQP/mlog> "Same as BQP/mpoly except that the advice is O(log n) bits instead of a polynomial number.\\n\\nStrictly contained in BQP/qlog [NY03].")
@@ -38,4 +42,10 @@ ObjectPropertyAssertion(
     Annotation(:reference/doi "10.1016/j.ipl.2004.02.005")
     :isStrictSubClassOf <https://ontoplex.org/BQP/mlog> <https://ontoplex.org/BQP/qlog>
 )
+# Definition of BQP/mlog by a definition node.
+Declaration(NamedIndividual(:def_BQP_mlog))
+ClassAssertion(:QuantumAdviceTuringMachine :def_BQP_mlog)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/BQP/mlog> :def_BQP_mlog)
+ObjectPropertyAssertion(:timeBound :def_BQP_mlog :Poly)
+ObjectPropertyAssertion(:adviceBound :def_BQP_mlog :Log)
 )

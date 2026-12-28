@@ -58,4 +58,5 @@ AnnotationAssertion(:claimCondition :_claim_W_star_t_1 "for t greater than 2; fo
 AnnotationAssertion(:claimRelation :_claim_W_star_t_1 :isEqualTo)
 ObjectPropertyAssertion(:claimSubject :_claim_W_star_t_1 <https://ontoplex.org/W*_t>)
 ObjectPropertyAssertion(:claimObject :_claim_W_star_t_1 <https://ontoplex.org/W(t)>)
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/W*_t>)
 )

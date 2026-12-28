@@ -4,18 +4,12 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 Ontology(
+Declaration(NamedIndividual(:LinExp))
+ClassAssertion(:Bound :LinExp)
 
 ############################
 #   Object Properties
 ############################
-
-
-
-
-
-
-
-
 
 ############################
 #   Individuals
@@ -36,7 +30,6 @@ ClassAssertion(:Class :UP)
 Declaration(NamedIndividual(:P))
 ClassAssertion(:Class :P)
 
-
 ############################
 #   Facts
 ############################
@@ -47,5 +40,11 @@ ClassAssertion(:Class :P)
 
 ObjectPropertyAssertion(:extendsByUnambiguousNondeterminism :UP :P)
 ObjectPropertyAssertion(:extendsByUnambiguousNondeterminism :UE :E)
-
+# Definition of UE by a definition node.
+Declaration(NamedIndividual(:def_UE))
+ClassAssertion(:NondeterministicTuringMachine :def_UE)
+ObjectPropertyAssertion(:definedBy :UE :def_UE)
+ObjectPropertyAssertion(:timeBound :def_UE :LinExp)
+ObjectPropertyAssertion(:acceptingPathBound :def_UE :One)
+Declaration(NamedIndividual(:One))
 )

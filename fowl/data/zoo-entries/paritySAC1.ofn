@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 Declaration(NamedIndividual(<https://ontoplex.org/SAC~1>))
 ClassAssertion(:Class <https://ontoplex.org/SAC~1>)
     Declaration(NamedIndividual(<https://ontoplex.org/⊕SAC1>))
@@ -35,4 +39,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/⊕SAC
         Annotation(:reference/doi "10.1002/(sici)1098-2418(199608/09)9:1/2<99::aid-rsa7>3.3.co;2-o")
         :isSubClassOf <https://ontoplex.org/SAC~1> <https://ontoplex.org/⊕SAC1>
     )
+# Definition of ⊕SAC1 by a definition node.
+Declaration(NamedIndividual(:def_paritySAC1))
+ClassAssertion(:XorAndCircuit :def_paritySAC1)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/⊕SAC1> :def_paritySAC1)
+ObjectPropertyAssertion(:sizeBound :def_paritySAC1 :Poly)
+ObjectPropertyAssertion(:depthBound :def_paritySAC1 :Log)
+AnnotationAssertion(:comment :def_paritySAC1 "The Zoo text says polylogarithmic depth; the superscript 1 and the inclusion of SAC^1 stand for depth O(log n).")
 )

@@ -21,4 +21,5 @@ Ontology(
     
     
     ObjectPropertyAssertion(:isMinimizationAnalogueOf :MinPB :MaxPB)
+ClassAssertion(:OptimizationClass :MinPB)
 )

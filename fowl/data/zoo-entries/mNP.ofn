@@ -36,4 +36,5 @@ ObjectPropertyAssertion(
 )
 ObjectPropertyAssertion(:isSubClassOf :_monotone_problems_in_NP :NP)
 AnnotationAssertion(fowl:tptp_annotation :_monotone_problems_in_NP "fof(monotone_problems_in_np_definition, axiom, (![L]: ('isMemberOf'(L, '_monotone_problems_in_NP') <=> ('isMemberOf'(L, 'NP') & is_monotone_problem(L))))).")
+ClassAssertion(:LanguageClass :mNP)
 )

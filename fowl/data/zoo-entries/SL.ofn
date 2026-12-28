@@ -103,4 +103,11 @@ AnnotationAssertion(
     fowl:tptp_annotation :SL "fof(fact, axiom, (![O]: ('Oracle'(O) => 'isEqualTo'(relativize('L', O), relativize('SL', O)))))."
 )
 ObjectPropertyAssertion(Annotation(:reference/zoo "[LP82]") :isRestrictedVersionOf :SL :NL)
+# Definition of SL by a definition node.
+Declaration(NamedIndividual(:def_SL))
+ClassAssertion(:NondeterministicTuringMachine :def_SL)
+ObjectPropertyAssertion(:definedBy :SL :def_SL)
+ObjectPropertyAssertion(:spaceBound :def_SL :Log)
+ObjectPropertyAssertion(:hasCondition :def_SL :SymmetricTransitions)
+Declaration(NamedIndividual(:SymmetricTransitions))
 )

@@ -62,4 +62,5 @@ ObjectPropertyAssertion(
 AnnotationAssertion(fowl:tptp_annotation :GapL "fof(gapl_definition, axiom, (![F]: ('isMemberOf'(F, 'GapL') <=> (?[G, H]: ('isMemberOf'(G, '#L') & 'isMemberOf'(H, '#L') & equal(F, difference(G, H))))))).")
 ObjectPropertyAssertion(:isDifferenceVersionOf :GapL <https://ontoplex.org/#L>)
 ObjectPropertyAssertion(:isDifferenceVersionOf :GapP <https://ontoplex.org/#P>)
+ClassAssertion(:CountingClass :GapL)
 )

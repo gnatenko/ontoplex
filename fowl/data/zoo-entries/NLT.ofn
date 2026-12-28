@@ -19,5 +19,9 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NLT "Class of functions com
     AnnotationAssertion(rdfs:label :NearlyLinear "n(log n)^O(1)")
     ClassAssertion(:Bound :NearlyLinear)
      # The machine model is a deterministic random access machine, so :dTime (Turing machine time) is not used: it would make NLT the same as QL, which is not known.
-ObjectPropertyAssertion(Annotation(:reference/zoo "[GS89]") Annotation(:reference/doi "10.1007/3-540-51237-3_10") :definitionRelation :NLT :NearlyLinear)
+# Definition of NLT by a definition node.
+Declaration(NamedIndividual(:def_NLT))
+ClassAssertion(:DeterministicRandomAccessMachine :def_NLT)
+ObjectPropertyAssertion(:definedBy :NLT :def_NLT)
+ObjectPropertyAssertion(:timeBound :def_NLT :NearlyLinear)
 )

@@ -33,4 +33,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :NPSV "The class of NPMV fun
     
 AnnotationAssertion(fowl:tptp_annotation :NPSV "fof(p_eq_np_iff_fp_eq_npsv, axiom, ('isEqualTo'('P', 'NP') <=> 'isEqualTo'('FP', 'NPSV'))).")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BLS84]") Annotation(:reference/doi "10.1137/0213030") :isRestrictedVersionOf :NPSV :NPMV)
+ClassAssertion(:FunctionClass :NPSV)
 )

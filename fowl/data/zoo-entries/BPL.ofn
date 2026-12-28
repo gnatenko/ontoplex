@@ -4,6 +4,10 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(<https://ontoplex.org/NC~2>))
+ClassAssertion(:Class <https://ontoplex.org/NC~2>)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 ############################
 #   Named Individuals
 ############################
@@ -30,7 +34,7 @@ ClassAssertion(:Class :PL)
 ClassAssertion(:Class :BP.L)
 ClassAssertion(:Class :ZP.L)
 ClassAssertion(:Class :DET)
-ClassAssertion(:Class <https://ontoplex.org/NC~2>)
+
 ############################
 #   Annotations
 ############################
@@ -54,4 +58,11 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Coo85]") Annotation(:referen
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") Annotation(rdfs:comment "NC[power]2 is represented as NC2.") :isSubClassOf :BPL <https://ontoplex.org/NC~2>)
 # Contained in P [BCP83]
 ObjectPropertyAssertion(Annotation(:reference/zoo "[BCP83]") Annotation(:reference/doi "10.1016/s0019-9958(83)80060-6") :isSubClassOf :BPL :P)
+# Definition of BPL by a definition node.
+Declaration(NamedIndividual(:def_BPL))
+ClassAssertion(:BoundedErrorTuringMachine :def_BPL)
+ObjectPropertyAssertion(:definedBy :BPL :def_BPL)
+ObjectPropertyAssertion(:spaceBound :def_BPL :Log)
+ObjectPropertyAssertion(:hasCondition :def_BPL :HaltsOnEveryRandomTape)
+Declaration(NamedIndividual(:HaltsOnEveryRandomTape))
 )

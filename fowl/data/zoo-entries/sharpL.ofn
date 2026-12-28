@@ -87,4 +87,5 @@ ObjectPropertyAssertion(
     :Determinant
     :GapL
 )
+ClassAssertion(:CountingClass <https://ontoplex.org/#L>)
 )

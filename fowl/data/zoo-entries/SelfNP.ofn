@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
     Declaration(NamedIndividual(:SelfNP))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :SelfNP "SelfNP: Self-Witnessing NP")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :SelfNP "The class of languages L in NP such that the union, over all x in L, of the set of valid witnesses for x equals L itself.\\n\\nDefined in [HT03], where it was shown that the closure of SelfNP under polynomial-time many-one reductions is NP.\\n\\nThey also show that if SelfNP = NP, then E = NE; and that SAT is contained in SelfNP.\\n\\nSee also: PermUP.")
@@ -62,4 +64,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :SelfNP "The class of langua
     AnnotationAssertion(:reference/doi :_SelfNP_eq_NP_implies_E_eq_NE "10.1007/978-0-387-35608-2_21")
 
 AnnotationAssertion(fowl:tptp_annotation :_SelfNP_eq_NP_implies_E_eq_NE "fof(conditional, axiom, ('isEqualTo'('SelfNP', 'NP') => 'isEqualTo'('E', 'NE'))).")
+# Definition of SelfNP by a definition node.
+Declaration(NamedIndividual(:def_SelfNP))
+ClassAssertion(:NondeterministicTuringMachine :def_SelfNP)
+ObjectPropertyAssertion(:definedBy :SelfNP :def_SelfNP)
+ObjectPropertyAssertion(:timeBound :def_SelfNP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_SelfNP :WitnessesFormTheLanguage)
+ClassAssertion(:LanguageClass :SelfNP)
+Declaration(NamedIndividual(:WitnessesFormTheLanguage))
 )

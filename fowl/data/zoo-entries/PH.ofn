@@ -7,6 +7,8 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -235,4 +237,11 @@ ObjectPropertyAssertion(:hasBase :PH_rel_RandomOracle :PH)
 ObjectPropertyAssertion(:hasPower :PH_rel_RandomOracle :RandomOracle)
 ObjectPropertyAssertion(:hasBase :PSPACE_rel_RandomOracle :PSPACE)
 ObjectPropertyAssertion(:hasPower :PSPACE_rel_RandomOracle :RandomOracle)
+# Definition of PH by a definition node.
+Declaration(NamedIndividual(:def_PH))
+ClassAssertion(:AlternatingTuringMachine :def_PH)
+ObjectPropertyAssertion(:definedBy :PH :def_PH)
+ObjectPropertyAssertion(:timeBound :def_PH :Poly)
+ObjectPropertyAssertion(:alternationBound :def_PH :Const)
+AnnotationAssertion(:comment :def_PH "Second definition of PH, by a constant number of alternating polynomially bounded quantifiers.")
 )

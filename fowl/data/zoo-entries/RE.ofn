@@ -81,4 +81,6 @@ AnnotationAssertion(
     Annotation(:reference/doi "10.1112/plms/s2-42.1.230")
     fowl:tptp_annotation :HaltingProblem "fof(halting_not_in_r, axiom, (~ 'isMemberOf'('HaltingProblem', 'R')))."
 )
+ClassAssertion(:LanguageClass :RE)
+AnnotationAssertion(Annotation(:comment "RE contains infinitely many nonequivalent T-degrees: re_problem(I) is a family of problems in RE of which no two are Turing-reducible to each other in both directions.") fowl:tptp_annotation :RE "fof(re_infinitely_many_t_degrees, axiom, (![I:$int, J:$int]: ('isMemberOf'(re_problem(I), 'RE') & ((I != J) => ~ ('isReducibleTo_byTuringReduction'(re_problem(I), re_problem(J)) & 'isReducibleTo_byTuringReduction'(re_problem(J), re_problem(I))))))).")
 )

@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 ############################
 #   Named Individuals
 ############################
@@ -56,4 +60,11 @@ ObjectPropertyAssertion(:isNextLevel :_level_d_minus_1 :_level_d)
 ObjectPropertyAssertion(:isOnLevel :BP_d_P :_level_d)
 ObjectPropertyAssertion(:isOnLevel :BP_d_minus_1_P :_level_d_minus_1)
 AnnotationAssertion(Annotation(:reference/zoo "[Tha98]") Annotation(:reference/eccc "http://eccc.hpi-web.de/eccc-reports/1998/TR98-002/") Annotation(:reference/doi "10.1145/276698.276881") fowl:tptp_annotation :BP_d_minus_1_P "fof(bp_d_p_hierarchy_strict_inclusion, axiom, (![L1, L2, C1, C2]: (('isLevelOf'(L1, '_bp_d_p_hierarchy') & 'isLevelOf'(L2, '_bp_d_p_hierarchy') & 'isNextLevel'(L1, L2) & 'isOnLevel'(C1, L1) & 'isOnLevel'(C2, L2)) => 'isStrictSubClassOf'(C1, C2)))).")
+# Definition of BP_d_P by a definition node.
+Declaration(NamedIndividual(:def_BP_d_P))
+ClassAssertion(:BranchingProgram :def_BP_d_P)
+ObjectPropertyAssertion(:definedBy :BP_d_P :def_BP_d_P)
+ObjectPropertyAssertion(:sizeBound :def_BP_d_P :Poly)
+ObjectPropertyAssertion(:readBound :def_BP_d_P :Const)
+AnnotationAssertion(:comment :def_BP_d_P "Each input bit is read at most d times.")
 )

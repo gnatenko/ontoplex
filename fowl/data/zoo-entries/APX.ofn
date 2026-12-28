@@ -65,4 +65,5 @@ ObjectPropertyAssertion(
 # The two closure classes are the closures of MaxSNP and MaxNP under PTAS reductions.
 ObjectPropertyAssertion(:isClosureOf_wrtPTASReductions :MaxSNP_PTAS_cl :MaxSNP)
 ObjectPropertyAssertion(:isClosureOf_wrtPTASReductions :MaxNP_PTAS_cl :MaxNP)
+ClassAssertion(:OptimizationClass :APX)
 )

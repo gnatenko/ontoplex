@@ -40,4 +40,5 @@ ObjectPropertyAssertion(:hasPower <https://ontoplex.org/RP~PromiseUP> :_PromiseU
     )
 # PromiseUP is the promise-problem version of UP.
 ObjectPropertyAssertion(:isPromiseVersionOf :PromiseUP :UP)
+ClassAssertion(:PromiseClass :PromiseUP)
 )

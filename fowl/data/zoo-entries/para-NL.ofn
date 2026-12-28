@@ -39,4 +39,10 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :para-NL "para- version of N
     
 AnnotationAssertion(:comment :para-NL "It seems open whether there are natural complete problems for para-NL.")
 ObjectPropertyAssertion(:isSlicewiseCounterpartOf :XNL :para-NL)
+# Definition of para-NL by a definition node.
+Declaration(NamedIndividual(:def_para_NL))
+ClassAssertion(:NondeterministicTuringMachine :def_para_NL)
+ObjectPropertyAssertion(:definedBy :para-NL :def_para_NL)
+ObjectPropertyAssertion(:spaceBound :def_para_NL :FkPlusLog)
+ClassAssertion(:ParameterizedClass :para-NL)
 )

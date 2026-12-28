@@ -37,4 +37,6 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AxP "Usually called AP in t
     AnnotationAssertion(rdfs:label :RE "RE")
     AnnotationAssertion(:comment :RE "The class of recursively enumerable languages.")
 AnnotationAssertion(Annotation(:reference/zoo "[KRC00]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2000/TR00-034/") fowl:tptp_annotation :AxP "fof(axp_machines_in_re, axiom, 'isMemberOf'(set_of_turing_machines_for('AxP'), 'RE')).")
+ClassAssertion(:FunctionClass :AxP)
+ClassAssertion(:EnumerableClass :AxP)
 )

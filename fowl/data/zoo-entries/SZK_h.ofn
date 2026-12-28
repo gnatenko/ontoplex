@@ -24,4 +24,5 @@ ObjectPropertyAssertion(
     :isEqualTo :SZK_h :SZK
 )
 ObjectPropertyAssertion(:isSubClassOf :NISZK_h :SZK_h)
+ClassAssertion(:LanguageClass :SZK_h)
 )

@@ -4,6 +4,8 @@ Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:Few))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :Few "Few: FewP With Flexible Acceptance Mechanism")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :Few "The class of decision problems solvable by an NP machine such that\\n\\n* The number of accepting paths a is bounded by a polynomial in the size of the input x.\\n* For some polynomial-time predicate Q, Q(x,a) is true if and only if the answer is 'yes.'\\n\\nAlso called FewPaths.\\n\\nDefined in [CH89].\\n\\nContains FewP, and is contained in P^FewP [Kob89] and in SPP [FFK94].\\n\\nSee also the survey [Tor90].")
@@ -34,4 +36,13 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[Kob89]") :isSubClassOf :Few 
 # is contained in SPP
 ObjectPropertyAssertion(Annotation(:reference/zoo "[FFK94]") Annotation(:reference/doi "10.1016/S0022-0000(05)80024-8") :isSubClassOf :Few :SPP)
 AnnotationAssertion(fowl:tptp_annotation :Few "fof(few_definition, axiom, (![L]: ('isMemberOf'(L, 'Few') <=> (?[M, P1, Q]: (is_np_machine(M) & is_polynomial(P1) & is_poly_time_predicate(Q) & (![X]: ($lesseq(number_of_accepting_paths(M, X), apply(P1, length(X))) & (accepts(L, X) <=> evaluates_to_true(Q, X, number_of_accepting_paths(M, X)))))))))).")
+# Definition of Few by a definition node.
+Declaration(NamedIndividual(:def_Few))
+ClassAssertion(:PathCountingTuringMachine :def_Few)
+ObjectPropertyAssertion(:definedBy :Few :def_Few)
+ObjectPropertyAssertion(:timeBound :def_Few :Poly)
+ObjectPropertyAssertion(:acceptingPathBound :def_Few :Poly)
+ObjectPropertyAssertion(:hasCondition :def_Few :CountDecidedInP)
+ClassAssertion(:LanguageClass :Few)
+Declaration(NamedIndividual(:CountDecidedInP))
 )

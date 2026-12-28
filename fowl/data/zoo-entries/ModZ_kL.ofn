@@ -23,4 +23,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :ModZ_kL "The class of decis
     ObjectPropertyAssertion(:isSubClassOf :ModZ_kL :Mod_kL)
     ObjectPropertyAssertion(:isSubClassOf :ModZ_kL :NL)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[BDH+92]") Annotation(:reference/doi "10.1007/bf01374526") Annotation(rdfs:comment "This relation holds for any integer k > 1.") :isSubClassOf :LogFewNL :ModZ_kL)
+ClassAssertion(:LanguageClass :ModZ_kL)
 )

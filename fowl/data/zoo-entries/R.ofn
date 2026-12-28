@@ -35,4 +35,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :R "The class of decision pr
     # R strictly contains PR (i.e. PR is a strict subclass of R)
     ObjectPropertyAssertion(Annotation(:reference/zoo "[Kle71]") :isStrictSubClassOf :PR :R)
 AnnotationAssertion(fowl:tptp_annotation :R "fof(r_equals_re_intersect_core, axiom, (![P]: ('isMemberOf'(P, 'R') <=> ('isMemberOf'(P, 'RE') & 'isMemberOf'(P, 'coRE'))))).")
+ClassAssertion(:LanguageClass :R)
 )

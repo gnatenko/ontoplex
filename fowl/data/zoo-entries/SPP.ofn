@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -150,4 +152,12 @@ ObjectPropertyAssertion(:hasBase :FP_rel_SPP :FP)
 ObjectPropertyAssertion(:hasPowerClass :FP_rel_SPP :SPP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AK02]") Annotation(:reference/eccc "http://eccc.uni-trier.de/eccc-reports/2002/TR02-037/") Annotation(:reference/doi "10.1109/sfcs.2002.1181999") :isMemberOf :HSP_Permutation :FP_rel_SPP)
 AnnotationAssertion(rdfs:comment :SPP "Defined independently in [OH93] under the name XP. This is not the parameterized class XP.")
+# Definition of SPP by a definition node.
+Declaration(NamedIndividual(:def_SPP))
+ClassAssertion(:PathCountingTuringMachine :def_SPP)
+ObjectPropertyAssertion(:definedBy :SPP :def_SPP)
+ObjectPropertyAssertion(:timeBound :def_SPP :Poly)
+ObjectPropertyAssertion(:hasCondition :def_SPP :GapZeroOrOne)
+ClassAssertion(:LanguageClass :SPP)
+Declaration(NamedIndividual(:GapZeroOrOne))
 )

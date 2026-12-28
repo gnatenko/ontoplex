@@ -7,6 +7,10 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:FkPlusLog))
+ClassAssertion(:Bound :FkPlusLog)
+Declaration(NamedIndividual(:FkLog))
+ClassAssertion(:Bound :FkLog)
 ############################
 #   Annotation Properties
 ############################
@@ -47,4 +51,11 @@ AnnotationAssertion(fowl:tptp_annotation :para-NL_f_log "fof(para_nl_f_log_has_c
 # Like para-NL, but with a bounded number of nondeterministic branches
 ObjectPropertyAssertion(:isRestrictedVersionOf :para-NL_f_log :para-NL)
 ObjectPropertyAssertion(:isSubClassOf :para-NL_f_log :para-NL)
+# Definition of para-NL_f_log by a definition node.
+Declaration(NamedIndividual(:def_para_NL_f_log))
+ClassAssertion(:NondeterministicTuringMachine :def_para_NL_f_log)
+ObjectPropertyAssertion(:definedBy :para-NL_f_log :def_para_NL_f_log)
+ObjectPropertyAssertion(:spaceBound :def_para_NL_f_log :FkPlusLog)
+ObjectPropertyAssertion(:nondeterminismBound :def_para_NL_f_log :FkLog)
+ClassAssertion(:ParameterizedClass :para-NL_f_log)
 )

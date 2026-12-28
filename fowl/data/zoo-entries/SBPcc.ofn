@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:PolyLog))
+ClassAssertion(:Bound :PolyLog)
     
 
     Declaration(NamedIndividual(<https://ontoplex.org/SBP~cc>))
@@ -42,5 +44,16 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[GW14]") :hasEquivalentMeasur
     ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/SBP~cc> <https://ontoplex.org/AM~cc>)
     ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/SBP~cc> <https://ontoplex.org/PostBPP~cc>)
 AnnotationAssertion(rdfs:comment :hasEquivalentComplexityMeasure "Relates a class to an equivalent complexity measure or bound from the literature.")
-AnnotationAssertion(Annotation(:reference/zoo "[GLM+15]") Annotation(:reference/doi "10.1145/2746539.2746596") fowl:tptp_annotation <https://ontoplex.org/SBP~cc> "fof(sbpcc_not_closed_under_intersection, axiom, (?[L1, L2]: ('isMemberOf'(L1, 'SBP~cc') & 'isMemberOf'(L2, 'SBP~cc') & ~ 'isMemberOf'(intersection(L1, L2), 'SBP~cc')))).")
+# Definition of SBP~cc by a definition node.
+Declaration(NamedIndividual(:def_SBP_cc))
+ClassAssertion(:SmallProbabilityProtocol :def_SBP_cc)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/SBP~cc> :def_SBP_cc)
+ObjectPropertyAssertion(:communicationBound :def_SBP_cc :PolyLog)
+ObjectPropertyAssertion(:playerBound :def_SBP_cc :Two)
+ObjectPropertyAssertion(:hasCondition :def_SBP_cc :CostCountsLogInverseProbability)
+# Closure properties of SBP~cc, by the shared relation :isClosedUnder.
+NegativeObjectPropertyAssertion(Annotation(:reference/zoo "[GLM+15]") Annotation(:reference/doi "10.1145/2746539.2746596") :isClosedUnder <https://ontoplex.org/SBP~cc> :Intersection)
+Declaration(NamedIndividual(:CostCountsLogInverseProbability))
+Declaration(NamedIndividual(:Intersection))
+Declaration(NamedIndividual(:Two))
 )

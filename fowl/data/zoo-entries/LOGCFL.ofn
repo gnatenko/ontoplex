@@ -71,4 +71,8 @@ Declaration(NamedIndividual(:BoundedTreeWidthRecognition))
 ClassAssertion(:Problem :BoundedTreeWidthRecognition)
 AnnotationAssertion(rdfs:comment :BoundedTreeWidthRecognition "The problem of recognizing graphs of bounded tree-width, i.e. of tree-width at most k for a fixed k.")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Wan94]") Annotation(:reference/doi "10.1006/jagm.1994.1022") :isMemberOf :BoundedTreeWidthRecognition :LOGCFL)
+ClassAssertion(:LanguageClass :LOGCFL)
+# Closure properties of LOGCFL, by the shared relation :isClosedUnder.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[BCD+89]") Annotation(:reference/doi "10.1137/0218038") :isClosedUnder :LOGCFL :Complementation)
+Declaration(NamedIndividual(:Complementation))
 )

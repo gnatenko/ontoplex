@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:Const))
 ClassAssertion(:Bound :Const)
 ############################
@@ -56,4 +58,13 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[BF99]") Annotation(:referenc
 # PromiseRP is contained in PromiseBPP.
 ObjectPropertyAssertion(:isSubClassOf :PromiseRP :PromiseBPP)
 AnnotationAssertion(rdfs:label <https://ontoplex.org/RP~PromiseRP(1)> "RP^PromiseRP[1]")
+# Definition of RP~PromiseRP(1) by a definition node.
+Declaration(NamedIndividual(:def_RP_PromiseRP_1))
+ClassAssertion(:OneSidedOracleTuringMachine :def_RP_PromiseRP_1)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/RP~PromiseRP(1)> :def_RP_PromiseRP_1)
+ObjectPropertyAssertion(:usesOracle :def_RP_PromiseRP_1 :PromiseRP)
+ObjectPropertyAssertion(:timeBound :def_RP_PromiseRP_1 :Poly)
+ObjectPropertyAssertion(:queryBound :def_RP_PromiseRP_1 :One)
+ClassAssertion(:PromiseClass :PromiseRP)
+Declaration(NamedIndividual(:One))
 )

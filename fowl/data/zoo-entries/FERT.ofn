@@ -33,4 +33,12 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:referenc
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :BPP :FERT)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :FERT :para-PP)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[KW15]") Annotation(:reference/doi "10.1613/jair.4794") :isSubClassOf :FERT :FPERT)
+# Definition of FERT by a definition node.
+Declaration(NamedIndividual(:def_FERT))
+ClassAssertion(:UnboundedErrorTuringMachine :def_FERT)
+ObjectPropertyAssertion(:definedBy :FERT :def_FERT)
+ObjectPropertyAssertion(:timeBound :def_FERT :Poly)
+ObjectPropertyAssertion(:hasCondition :def_FERT :ParameterizedGap)
+ClassAssertion(:ParameterizedClass :FERT)
+Declaration(NamedIndividual(:ParameterizedGap))
 )

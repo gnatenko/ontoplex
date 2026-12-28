@@ -101,5 +101,12 @@ AnnotationAssertion(:claimStatus :_claim_P_1 "open")
 AnnotationAssertion(:claimRelation :_claim_P_1 :isEqualTo)
 ObjectPropertyAssertion(:claimSubject :_claim_P_1 :P)
 ObjectPropertyAssertion(:claimObject :_claim_P_1 :NP)
-
+# Definition of P by a definition node.
+Declaration(NamedIndividual(:def_P))
+ClassAssertion(:BooleanCircuit :def_P)
+ObjectPropertyAssertion(:definedBy :P :def_P)
+ObjectPropertyAssertion(:sizeBound :def_P :Poly)
+ObjectPropertyAssertion(:hasCondition :def_P :UniformCircuits)
+AnnotationAssertion(:comment :def_P "Second definition of P, by logspace-uniform circuits.")
+Declaration(NamedIndividual(:UniformCircuits))
 )

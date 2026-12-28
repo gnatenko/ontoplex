@@ -33,4 +33,5 @@ AnnotationAssertion(rdfs:label :Log "Logarithmic function bound")
 ObjectPropertyAssertion(:aTime :ALOGTIME :Log)
 # Known equality: ALOGTIME = U_E[power]*-uniform NC[power]1
 ObjectPropertyAssertion(:isEqualTo :ALOGTIME :UEStarUniformNC1)
+ClassAssertion(:LanguageClass :ALOGTIME)
 )

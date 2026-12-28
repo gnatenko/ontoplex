@@ -42,4 +42,5 @@ AnnotationAssertion(
         Annotation(rdfs:comment "This TPTP axiom states that the set of problems {k-SAT, k-colorability, k-set-cover, clique, vertex-cover} are either all in SE or none of them are.")
         fowl:tptp_annotation :SE "fof(se_reduction_equivalence, axiom, (('isMemberOf'('k-SAT', 'SE') | 'isMemberOf'('k-colorability', 'SE') | 'isMemberOf'('k-set-cover', 'SE') | 'isMemberOf'('clique', 'SE') | 'isMemberOf'('vertex-cover', 'SE')) => ('isMemberOf'('k-SAT', 'SE') & 'isMemberOf'('k-colorability', 'SE') & 'isMemberOf'('k-set-cover', 'SE') & 'isMemberOf'('clique', 'SE') & 'isMemberOf'('vertex-cover', 'SE'))))."
     )
+ClassAssertion(:FunctionClass :SE)
 )

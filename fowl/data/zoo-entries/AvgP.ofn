@@ -47,4 +47,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :AvgP "A distributional prob
     AnnotationAssertion(:reference/zoo :_fact_avgp_distnp_exp_nexp "[BCG+92]")
     AnnotationAssertion(:reference/doi :_fact_avgp_distnp_exp_nexp "10.1016/0022-0000(92)90019-F")
 AnnotationAssertion(Annotation(:reference/zoo "[BCG+92]") fowl:tptp_annotation :AvgP "fof(avgp_eq_distnp_implies_exp_eq_nexp, axiom, ('isEqualTo'('AvgP', 'DistNP') => 'isEqualTo'('EXP', 'NEXP'))).")
+ClassAssertion(:DistributionalClass :AvgP)
 )

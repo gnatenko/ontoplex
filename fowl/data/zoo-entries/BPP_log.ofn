@@ -6,6 +6,10 @@ Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Log))
+ClassAssertion(:Bound :Log)
 ############################
 #   Named Individuals
 ############################
@@ -38,4 +42,12 @@ ObjectPropertyAssertion(
 # BPP/log is contained in BPP/mlog.
 ObjectPropertyAssertion(:isSubClassOf <https://ontoplex.org/BPP/log> <https://ontoplex.org/BPP/mlog>)
 AnnotationAssertion(Annotation(rdfs:comment "There is an oracle relative to which BPP/log does not equal BPP/mlog.") fowl:tptp_annotation <https://ontoplex.org/BPP/log> "fof(bpp_log_neq_bpp_mlog_rel, axiom, (?[O]: ('Oracle'(O) & ~ 'isEqualTo'(relativize('BPP/log', O), relativize('BPP/mlog', O))))).")
+# Definition of BPP/log by a definition node.
+Declaration(NamedIndividual(:def_BPP_log))
+ClassAssertion(:BoundedErrorAdviceTuringMachine :def_BPP_log)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/BPP/log> :def_BPP_log)
+ObjectPropertyAssertion(:timeBound :def_BPP_log :Poly)
+ObjectPropertyAssertion(:adviceBound :def_BPP_log :Log)
+ObjectPropertyAssertion(:hasCondition :def_BPP_log :ConfidentUnderBadAdvice)
+Declaration(NamedIndividual(:ConfidentUnderBadAdvice))
 )

@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:QRG))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> :QRG "QRG: Quantum Refereed Games")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> :QRG "Same as RG, except that now the verifier is a BQP machine, and can exchange polynomially many quantum messages with the competing provers.\\n\\nThe two provers are computationally unbounded, but must obey the laws of quantum mechanics. Also, we can assume without loss of generality that the provers share no entanglement, because adversaries gain no advantage by sharing information.\\n\\nDefined in [Gut05], where it was also shown that QRG is contained in NEXP ∩ coNEXP.\\n\\nQRG trivially contains RG (and hence EXP), as well as SQG.\\n\\nQRG is contained in EXP [GW07]. Hence QRG = RG = EXP and finding optimal strategies for zero-sum quantum games is no harder than finding optimal strategies for zero-sum classical games.")
@@ -36,4 +38,10 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[GW07]") Annotation(:referenc
 ObjectPropertyAssertion(Annotation(rdfs:comment "This equality is treated as known background information in the text.") :isEqualTo :RG :EXP)
 # The text concludes with an interpretation of the QRG = EXP result.
 ObjectPropertyAssertion(Annotation(rdfs:comment "This equality, which follows from the other two, implies that finding optimal strategies for zero-sum quantum games is no harder than finding optimal strategies for zero-sum classical games.") :isEqualTo :QRG :EXP)
+# Definition of QRG by a definition node.
+Declaration(NamedIndividual(:def_QRG))
+ClassAssertion(:QuantumRefereedGame :def_QRG)
+ObjectPropertyAssertion(:definedBy :QRG :def_QRG)
+ObjectPropertyAssertion(:timeBound :def_QRG :Poly)
+ObjectPropertyAssertion(:roundBound :def_QRG :Poly)
 )

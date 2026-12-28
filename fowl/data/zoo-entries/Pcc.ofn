@@ -56,4 +56,11 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[BFS86]") Annotation(:referen
 # EQUALITY is in BPP[power]cc but not in P[power]cc.
 NegativeObjectPropertyAssertion(:isMemberOf :EQUALITY <https://ontoplex.org/P~cc>)
 ObjectPropertyAssertion(:isMemberOf :EQUALITY <https://ontoplex.org/BPP~cc>)
+# Definition of P~cc by a definition node.
+Declaration(NamedIndividual(:def_P_cc))
+ClassAssertion(:DeterministicProtocol :def_P_cc)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/P~cc> :def_P_cc)
+ObjectPropertyAssertion(:communicationBound :def_P_cc :PolyLog)
+ObjectPropertyAssertion(:playerBound :def_P_cc :Two)
+Declaration(NamedIndividual(:Two))
 )

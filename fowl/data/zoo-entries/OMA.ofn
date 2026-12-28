@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   New Object Properties
 ############################
@@ -69,4 +71,12 @@ AnnotationAssertion(
     Annotation(:reference/doi "10.1109/CCC.2009.21")
     fowl:tptp_annotation :OMA "fof(exp_in_p_poly_iff_exp_eq_oma, axiom, ('isSubClassOf'('EXP', 'P/poly') <=> 'isEqualTo'('EXP', 'OMA')))."
 )
+# Definition of OMA by a definition node.
+Declaration(NamedIndividual(:def_OMA))
+ClassAssertion(:MerlinArthurProof :def_OMA)
+ObjectPropertyAssertion(:definedBy :OMA :def_OMA)
+ObjectPropertyAssertion(:timeBound :def_OMA :Poly)
+ObjectPropertyAssertion(:proofLengthBound :def_OMA :Poly)
+ObjectPropertyAssertion(:hasCondition :def_OMA :InputObliviousWitnesses)
+Declaration(NamedIndividual(:InputObliviousWitnesses))
 )

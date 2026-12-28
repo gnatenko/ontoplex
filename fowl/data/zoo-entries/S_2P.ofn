@@ -3,6 +3,8 @@ Prefix(:= <https://ontoplex.org/>)
 Prefix(fowl:= <https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:= <http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(<https://ontoplex.org/P/poly>))
 ClassAssertion(:Class <https://ontoplex.org/P/poly>)
     ############################
@@ -91,4 +93,10 @@ AnnotationAssertion( Annotation(:hypothesis "true") Annotation(:reference/zoo "[
 # The oracle of ZPP^NP is an NP-complete problem
 ObjectPropertyAssertion(:isMemberOf :NP_complete_problem :NP)
 ObjectPropertyAssertion(:isHardFor_wrtPolyTimeReductions :NP_complete_problem :NP)
+# Definition of S_2P by a definition node.
+Declaration(NamedIndividual(:def_S_2P))
+ClassAssertion(:SimultaneousGame :def_S_2P)
+ObjectPropertyAssertion(:definedBy :S_2P :def_S_2P)
+ObjectPropertyAssertion(:timeBound :def_S_2P :Poly)
+ClassAssertion(:LanguageClass :S_2P)
 )

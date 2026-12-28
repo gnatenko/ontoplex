@@ -15,4 +15,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :coNPC "The class of decisio
     Declaration(NamedIndividual(:coNP))
     ClassAssertion(:Class :coNP)
 AnnotationAssertion(Annotation(:comment "A problem is coNP-complete if it is in coNP and is coNP-hard. The standard notion of reduction for this is polynomial-time reduction.") fowl:tptp_annotation :coNPC "fof(conpc_definition, axiom, (![P]: ('isMemberOf'(P, 'coNPC') <=> ('isMemberOf'(P, 'coNP') & 'isHardFor_wrtPolyTimeReductions'(P, 'coNP'))))).")
+ClassAssertion(:LanguageClass :coNPC)
 )

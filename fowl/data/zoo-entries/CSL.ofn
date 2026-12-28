@@ -31,4 +31,9 @@ AnnotationAssertion(rdfs:comment :Lin "The class of functions f such that f(n) i
 ############################
 ObjectPropertyAssertion(:nSpace :NSPACE_n :Lin)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[Kur64]") Annotation(:reference/doi "10.1016/s0019-9958(64)90120-2") :isEqualTo :CSL :NSPACE_n)
+# Definition of CSL by a definition node.
+Declaration(NamedIndividual(:def_CSL))
+ClassAssertion(:ContextSensitiveGrammar :def_CSL)
+ObjectPropertyAssertion(:definedBy :CSL :def_CSL)
+ClassAssertion(:LanguageClass :CSL)
 )

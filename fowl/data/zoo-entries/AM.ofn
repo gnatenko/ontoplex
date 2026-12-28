@@ -3,6 +3,10 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
 Declaration(NamedIndividual(:IP_2_))
 ClassAssertion(:Class :IP_2_)
 ############################
@@ -140,4 +144,13 @@ AnnotationAssertion(fowl:tptp_annotation :_fact_oracle_am_not_in_pp "fof(oracle_
 AnnotationAssertion(fowl:tptp_annotation :_fact_derandomization_am_np "fof(derandomization_am_np, axiom, ((?[L]: ('isMemberOf'(L, 'NE') & 'isMemberOf'(L, 'coNE') & requires_nondeterministic_circuit_size_2_omega_n(L))) => 'isEqualTo'('AM', 'NP'))).")
 # Public coins are as powerful as private coins: the private-coin class IP(2) equals AM [GS86].
 ObjectPropertyAssertion(Annotation(:reference/zoo "[GS86]") :isEqualTo :IP_2_ :AM)
+# Definition of AM by a definition node.
+Declaration(NamedIndividual(:def_AM))
+ClassAssertion(:InteractiveProof :def_AM)
+ObjectPropertyAssertion(:definedBy :AM :def_AM)
+ObjectPropertyAssertion(:timeBound :def_AM :Poly)
+ObjectPropertyAssertion(:roundBound :def_AM :Const)
+ObjectPropertyAssertion(:hasCondition :def_AM :PublicCoins)
+ClassAssertion(:LanguageClass :AM)
+Declaration(NamedIndividual(:PublicCoins))
 )

@@ -55,12 +55,13 @@ AnnotationAssertion(rdfs:comment :Parameterized_QBFSAT "Given a Boolean formula 
 ObjectPropertyAssertion(Annotation(Annotation(:comment "The defining paper [DF99] establishes the relationship between AW[SAT] and W[SAT] as being analogous to that between PSPACE and NP.") :reference "[DF99]") :isAlternatingVersionOf :AW_SAT_ <https://ontoplex.org/W(SAT)>)
 # "The class of decision problems ... that are fixed-parameter reducible to ... Parameterized QBFSAT"
 # This is modeled by stating that Parameterized QBFSAT is complete for AW[SAT] w.r.t. fixed-parameter reducibility.
-ObjectPropertyAssertion(Annotation(Annotation(:comment "Parameterized QBFSAT is the canonical hard problem for AW[SAT] under fixed-parameter reductions, as per its definition in [DF99].") :reference "[DF99]") :isHardFor_wrtFptReductions :Parameterized_QBFSAT :AW_SAT_)
+ObjectPropertyAssertion(Annotation(Annotation(:comment "Parameterized QBFSAT is the canonical hard problem for AW[SAT] under fixed-parameter reductions, as per its definition in [DF99].") :reference "[DF99]") :isHardFor_wrtFixedParameterReductions :Parameterized_QBFSAT :AW_SAT_)
 ObjectPropertyAssertion(Annotation(:comment "As the canonical complete problem, Parameterized QBFSAT is by definition a member of AW[SAT].") Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isMemberOf :Parameterized_QBFSAT :AW_SAT_)
 # "Contains AW[*], and is contained in AW[P]."
 ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[*] in AW[SAT] is stated in [DF99].") :reference "[DF99]") :isSubClassOf <https://ontoplex.org/AW*> :AW_SAT_)
 ObjectPropertyAssertion(Annotation(Annotation(:comment "The inclusion of AW[SAT] in AW[P] is stated in [DF99].") :reference "[DF99]") :isSubClassOf :AW_SAT_ <https://ontoplex.org/AW(P)>)
 # The same classes are named AW(SAT), W(SAT) and AW(P) in other entries.
 
-ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFPReducibilityTo :AW_SAT_ :Parameterized_QBFSAT)
+ObjectPropertyAssertion(Annotation(:reference/zoo "[DF99]") Annotation(:reference/doi "10.1007/978-1-4612-0515-9") :isDefinedByFixedParameterReducibilityTo :AW_SAT_ :Parameterized_QBFSAT)
+ClassAssertion(:ParameterizedClass :AW_SAT_)
 )

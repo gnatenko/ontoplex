@@ -3,6 +3,8 @@ Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
     Declaration(NamedIndividual(<https://ontoplex.org/G(t)>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/G(t)> "G[t]: Stratification of Fixed-Parameter Tractable Problems")
 AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/G(t)> "(Basically) the class of decision problems of the form (x,k) (k a parameter), that are solvable by a parameterized family of circuits with unbounded fanin and depth t. A uniformity condition may also be imposed.\\n\\nDefined in [DF99], which should be consulted for the full definition.\\n\\nUniform G[P] (i.e. with no restriction on depth) is equal to FPT.")
@@ -30,4 +32,11 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/G(t)> 
         Annotation(:reference/doi "10.1007/978-1-4612-0515-9")
         :isEqualTo <https://ontoplex.org/uniformG(P)> :FPT
     )
+# Definition of G(t) by a definition node.
+Declaration(NamedIndividual(:def_G_t))
+ClassAssertion(:ParameterizedCircuitFamily :def_G_t)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/G(t)> :def_G_t)
+ObjectPropertyAssertion(:depthBound :def_G_t :Const)
+AnnotationAssertion(:comment :def_G_t "The depth is the constant t.")
+ClassAssertion(:ParameterizedClass <https://ontoplex.org/G(t)>)
 )

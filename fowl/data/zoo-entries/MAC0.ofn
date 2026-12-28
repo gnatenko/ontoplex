@@ -2,6 +2,10 @@
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
+Declaration(NamedIndividual(:Const))
+ClassAssertion(:Bound :Const)
     Declaration(NamedIndividual(<https://ontoplex.org/AC~0>))
     Declaration(NamedIndividual(<https://ontoplex.org/MAC~0>))
 AnnotationAssertion(<https://ontoplex.org/zoo/head> <https://ontoplex.org/MAC~0> "MAC^0: Majority of AC^0")
@@ -24,4 +28,12 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/MAC~0>
     )
 AnnotationAssertion(rdfs:label <https://ontoplex.org/AC~0> "AC^0")
 AnnotationAssertion(rdfs:label <https://ontoplex.org/TC~0> "TC^0")
+# Definition of MAC~0 by a definition node.
+Declaration(NamedIndividual(:def_MAC_0))
+ClassAssertion(:ThresholdCircuit :def_MAC_0)
+ObjectPropertyAssertion(:definedBy <https://ontoplex.org/MAC~0> :def_MAC_0)
+ObjectPropertyAssertion(:sizeBound :def_MAC_0 :Poly)
+ObjectPropertyAssertion(:depthBound :def_MAC_0 :Const)
+ObjectPropertyAssertion(:hasCondition :def_MAC_0 :OneMajorityGateAtRoot)
+Declaration(NamedIndividual(:OneMajorityGateAtRoot))
 )

@@ -37,4 +37,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> <https://ontoplex.org/EXP/po
     ############################
     ClassAssertion(:Class :EXP)
     AnnotationAssertion(rdfs:label :EXP "EXP")
+ClassAssertion(:LanguageClass <https://ontoplex.org/EXP/poly>)
 )

@@ -6,6 +6,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 ############################
 #   Named Individuals
 ############################
@@ -72,5 +74,14 @@ AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/ar
 AnnotationAssertion(:comment :_oracle_separation_QCMA_QMA "The Zoo text says that no classical oracle separation between QCMA and QMA is currently known. This is outdated: Bostanci, Haferkamp, Nirkhe and Zhandry, Separating QMA from QCMA with a classical oracle (arXiv 2511.09551, DOI 10.1145/3798129.3800776), construct one. The result of [AK06] uses a quantum oracle.")
 # QCMA is the subclass of QMA with classical witnesses.
 ObjectPropertyAssertion(:isRestrictedVersionOf :QCMA :QMA)
-AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") fowl:tptp_annotation :QCMA "fof(qcma_qma_quantum_oracle_separation, axiom, (?[A]: (is_quantum_oracle(A) & ~ 'isSubClassOf'(relativize('QMA', A), relativize('QCMA', A))))).")
+AnnotationAssertion(Annotation(:reference/zoo "[AK06]") Annotation(:reference/arxiv "quant-ph/0604056") fowl:tptp_annotation :QCMA "fof(qcma_qma_quantum_oracle_separation, axiom, (?[A]: ('QuantumOracle'(A) & ~ 'isSubClassOf'(relativize('QMA', A), relativize('QCMA', A))))).")
+# Definition of QCMA by a definition node.
+Declaration(NamedIndividual(:def_QCMA))
+ClassAssertion(:QuantumMerlinArthurProof :def_QCMA)
+ObjectPropertyAssertion(:definedBy :QCMA :def_QCMA)
+ObjectPropertyAssertion(:timeBound :def_QCMA :Poly)
+ObjectPropertyAssertion(:proofLengthBound :def_QCMA :Poly)
+ObjectPropertyAssertion(:hasCondition :def_QCMA :ClassicalProof)
+ClassAssertion(:LanguageClass :QCMA)
+Declaration(NamedIndividual(:ClassicalProof))
 )

@@ -18,4 +18,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PODN "The subclass of TFNP 
         Annotation(:reference/doi "10.1109/FSCS.1990.89602")
         :isEqualTo :PODN :PPA
     )
+ClassAssertion(:FunctionClass :PODN)
 )

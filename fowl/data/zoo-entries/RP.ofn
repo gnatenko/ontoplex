@@ -65,4 +65,5 @@ ObjectPropertyAssertion(Annotation(:reference/zoo "[AH87]") Annotation(:referenc
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AKS02]") Annotation(:reference/doi "10.4007/annals.2004.160.781") :isMemberOf :PRIMES :P)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") Annotation(:comment "RP has the same p-measure as ZPP.") :hasSamePMeasureAs :RP :ZPP)
 AnnotationAssertion(Annotation(:reference/zoo "[IM03]") Annotation(:reference/doi "10.1016/j.ic.2009.02.002") Annotation(rdfs:comment "The p-measure of RP and ZPP is zero or one; if it is not zero, then ZPP = BPP = EXP.") fowl:tptp_annotation :RP "fof(rp_zpp_zero_one_law, axiom, (p_measure_is_zero('RP') | (p_measure_is_one('RP') & 'isEqualTo'('ZPP', 'BPP') & 'isEqualTo'('BPP', 'EXP')))).")
+ClassAssertion(:LanguageClass :RP)
 )

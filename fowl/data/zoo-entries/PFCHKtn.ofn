@@ -41,4 +41,10 @@ ObjectPropertyAssertion(
 # This is a hypothetical statement, qualified by universal quantification over oracles.
 # The universal quantification is not expressible in OWL and is captured in a TPTP annotation.
 AnnotationAssertion(Annotation(:reference/zoo "[For94]") Annotation(rdfs:comment "An interesting question is whether NP = PFCHK(log n) relative to all possible oracles. Fortnow observes that the answer depends on what oracle access mechanism is used.") :openFormula :PFCHK_log "fof(np_equals_pfchk_log_all_oracles, hypothesis, (![A]: ('Oracle'(A) => 'isEqualTo'(relativize('NP', A), relativize('PFCHK_log', A))))).")
+# Definition of PFCHK_log by a definition node.
+Declaration(NamedIndividual(:def_PFCHK_log))
+ClassAssertion(:ProofCheckingNondeterministicTuringMachine :def_PFCHK_log)
+ObjectPropertyAssertion(:definedBy :PFCHK_log :def_PFCHK_log)
+ObjectPropertyAssertion(:timeBound :def_PFCHK_log :Log)
+ClassAssertion(:LanguageClass :PFCHK_log)
 )

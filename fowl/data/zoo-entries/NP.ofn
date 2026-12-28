@@ -303,13 +303,12 @@ AnnotationAssertion(:comment :extendsByAlternation "Expresses the relation that 
 AnnotationAssertion(:comment :extendsByAdvice_randomnessDependentLogarithmic "Expresses that a class is an extension of another by O(log n) advice bits that can depend on the machine's random coin flips and the input length n, but not on the input itself. E.g., for BPP//log.")
 AnnotationAssertion(:comment :hasCatalyticSpaceBound "Represents the catalytic tape space bound for a catalytic computation.")
 AnnotationAssertion(:comment :hasWorkSpaceBound "Represents the primary work tape space bound for a catalytic computation.")
-AnnotationAssertion(:comment :isClosureOf_wrtLReductions "Relates a class C to a class C_0, meaning C is the closure of C_0 under L-reductions (as defined in [PY88]). That is, C consists of problems L-reducible to a problem in C_0. Note from [PY88]: L stands for linear -- this is not the same as a log-space L reduction.")
+AnnotationAssertion(:comment :isClosureOf_wrtLinearApproximationReductions "Relates a class C to a class C_0, meaning C is the closure of C_0 under L-reductions (as defined in [PY88]). That is, C consists of problems L-reducible to a problem in C_0. Note from [PY88]: L stands for linear -- this is not the same as a log-space L reduction.")
 AnnotationAssertion(:comment :isClosureOf_wrtPTimeOneToOneReductions "Expresses that the source class is the closure of the target class under polynomial-time one-to-one reductions.")
 
 AnnotationAssertion(:comment :isDefinedByCatalyticSpace "Links a class to a reified object representing its catalytic resource bounds. Definitional in nature, but not a subproperty of :definitionRelation due to the latter's range restriction to :Bound.")
 AnnotationAssertion(:comment :isFewWitnessVersionOf "Expresses the relation that is e.g. between :FewP and :NP, where the source class is a version of the target class restricted to machines with a 'small' number of accepting paths (witnesses).")
-AnnotationAssertion(:comment :isHardFor_wrtFpParsimoniousReductions "Says that a problem is hard for a class w.r.t. fixed-parameter parsimonious reductions.")
-AnnotationAssertion(:comment :isHardFor_wrtFpTuringReductions "Says that a problem is hard for a class w.r.t. fixed-parameter Turing reductions.")
+AnnotationAssertion(:comment :isHardFor_wrtFixedParameterParsimoniousReductions "Says that a problem is hard for a class w.r.t. fixed-parameter parsimonious reductions.")
 AnnotationAssertion(:comment :isMinimizationAnalogueOf "Expresses that the source class is defined analogously to the target class, but concerns minimization problems whereas the target class concerns maximization problems.")
 AnnotationAssertion(:comment :isNonInteractiveVersionOf "Expresses that the source class is a non-interactive version of the target class (e.g., NISZK is the non-interactive version of SZK).")
 AnnotationAssertion(:comment :isPolyTimeIsomorphicTo "Expresses that there is a polynomial-time computable, one-to-one, and onto reduction (a p-isomorphism) between two problems.")
@@ -331,7 +330,7 @@ AnnotationAssertion(
 AnnotationAssertion(
     fowl:tptp_annotation :NP "fof(p_eq_np_implies_np_eq_conp, axiom, ('isEqualTo'('P', 'NP') => 'isEqualTo'('NP', 'coNP')))."
 )
-AnnotationAssertion(Annotation(:comment "Mahaney's Theorem: If any NP-complete language is sparse, then P = NP.") fowl:tptp_annotation :NP "fof(mahaney_theorem, axiom, ((?[L]: ('isMemberOf'(L, 'NPC') & 'isMemberOf'(L, 'SPARSE') & ![Y]: ('isMemberOf'(Y, 'NP') => p_isReducibleTo_inPolyTime_ManyOne(Y, L)))) => 'isEqualTo'('P', 'NP'))).")
+AnnotationAssertion(Annotation(:comment "Mahaney's Theorem: If any NP-complete language is sparse, then P = NP.") fowl:tptp_annotation :NP "fof(mahaney_theorem, axiom, ((?[L]: ('isMemberOf'(L, 'NPC') & 'isMemberOf'(L, 'SPARSE') & 'isHardFor_wrtPolyTimeManyOneReductions'(L, 'NP'))) => 'isEqualTo'('P', 'NP'))).")
 AnnotationAssertion(fowl:tptp_annotation :_FGL91_theorem "fof(fgl91_theorem, axiom, ('isSubClassOf'('NP', 'PCP_o(log)_o(log)') => 'isEqualTo'('P', 'NP'))).")
 AnnotationAssertion( Annotation(:hypothesis "It is an interesting question whether NP = PFCHK(log n) holds relative to all possible oracles.") Annotation(:reference/zoo "[For94]") Annotation(:comment "Fortnow [For94] observes that the answer depends on what oracle access mechanism is used.") :openFormula :NP "fof(np_eq_pfchk_log_relative, hypothesis, (![A]: ('Oracle'(A) => 'isEqualTo'(relativize('NP', A), relativize('PFCHK_log', A))))).")
 AnnotationAssertion(Annotation(:reference/zoo "[KL82]") Annotation(rdfs:comment "If P/poly contains NP, then PH collapses to the second level, [Sigma]_2P.") fowl:tptp_annotation :NP "fof(p_poly_contains_np_implies_ph_collapse, axiom, ('isSubClassOf'('NP', 'P/poly') => 'isEqualTo'('PH', 'Sigma_2~p'))).")
@@ -353,4 +352,5 @@ AnnotationAssertion(Annotation(:reference/zoo "[Lad75]") Annotation(:reference/d
 AnnotationAssertion(Annotation(:reference/zoo "[BHZ87]") Annotation(:reference/doi "10.1016/0020-0190(87)90232-8") fowl:tptp_annotation :_fact_np_coam_ph_collapse_bhz87 "fof(np_in_coam_or_bpp_implies_ph_collapse, axiom, (('isSubClassOf'('NP', 'coAM') | 'isSubClassOf'('NP', 'BPP')) => 'isEqualTo'('PH', 'Sigma_2~p'))).")
 ObjectPropertyAssertion(:isMonotoneVersionOf :mNP :NP)
 AnnotationAssertion(Annotation(:reference/zoo "[BH08]") Annotation(rdfs:comment "If there is an NP-hard set of subexponential density, then coNP is contained in NP/poly, and PH collapses to the third level by [Yap82].") fowl:tptp_annotation :NP "fof(bh08_subexponentially_dense_hard_set, axiom, ((?[L]: ('isHardFor_wrtPolyTimeReductions'(L, 'NP') & has_subexponential_density(L))) => ('isSubClassOf'('coNP', 'NP/poly') & 'isEqualTo'('PH', 'Sigma_3~p')))).")
+ClassAssertion(:LanguageClass :NP)
 )

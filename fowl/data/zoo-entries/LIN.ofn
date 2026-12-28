@@ -24,4 +24,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :LIN "The class of decision 
     # Individual: :NLIN (:NLIN)
     ClassAssertion(:Class :NLIN)
     AnnotationAssertion(rdfs:comment :NLIN "The class of decision problems solvable by a nondeterministic Turing machine in linear time.")
+ClassAssertion(:LanguageClass :LIN)
 )

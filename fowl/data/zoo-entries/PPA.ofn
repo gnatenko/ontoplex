@@ -109,4 +109,5 @@ AnnotationAssertion(:reference/doi :_relative_statement3 "10.1145/225058.225147"
 AnnotationAssertion(fowl:tptp_annotation :_relative_statement1 "fof(relative_ppa_not_contains_pls, axiom, (?[A]: ('Oracle'(A) & 'isNotSubClassOf'(relativize('PLS', A), relativize('PPA', A))))).")
 AnnotationAssertion(fowl:tptp_annotation :_relative_statement2 "fof(relative_ppa_not_contains_ppp, axiom, (?[A]: ('Oracle'(A) & 'isNotSubClassOf'(relativize('PPP', A), relativize('PPA', A))))).")
 AnnotationAssertion(fowl:tptp_annotation :_relative_statement3 "fof(relative_ppp_not_contains_ppa, axiom, (?[A]: ('Oracle'(A) & 'isNotSubClassOf'(relativize('PPA', A), relativize('PPP', A))))).")
+ClassAssertion(:FunctionClass :PPA)
 )

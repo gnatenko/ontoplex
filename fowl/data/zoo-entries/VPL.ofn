@@ -51,4 +51,13 @@ ClassAssertion(:Class :NVPL)
 AnnotationAssertion(rdfs:comment :NVPL "The class of problems that can be decided by a nondeterministic visibly pushdown automaton. It equals VPL, the class for deterministic visibly pushdown automata.")
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AM04]") :extendsByNondeterminism :NVPL :VPL)
 ObjectPropertyAssertion(Annotation(:reference/zoo "[AM04]") :isEqualTo :NVPL :VPL)
+# Definition of VPL by a definition node.
+Declaration(NamedIndividual(:def_VPL))
+ClassAssertion(:PushdownAutomaton :def_VPL)
+ObjectPropertyAssertion(:definedBy :VPL :def_VPL)
+ObjectPropertyAssertion(:hasCondition :def_VPL :VisiblyPushdown)
+# Closure properties of VPL, by the shared relation :isClosedUnder.
+ObjectPropertyAssertion(Annotation(:reference/zoo "[AM04]") :isClosedUnder :VPL :Complementation)
+Declaration(NamedIndividual(:Complementation))
+Declaration(NamedIndividual(:VisiblyPushdown))
 )

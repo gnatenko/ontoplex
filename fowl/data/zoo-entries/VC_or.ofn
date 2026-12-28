@@ -25,4 +25,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :VC_or "The class of languag
 
     ClassAssertion(:Class :VC_k)
     ClassAssertion(:Problem :SAT)
+ClassAssertion(:LanguageClass :VC_or)
 )

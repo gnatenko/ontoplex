@@ -36,4 +36,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PSK "Yeah, I'm told that's 
         :PSK
     )
     ObjectPropertyAssertion(:isEqualTo :PSK :PPADS)
+ClassAssertion(:FunctionClass :PSK)
 )

@@ -42,4 +42,10 @@ ObjectPropertyAssertion(:isSubClassOf :RSPACE_f :BPSPACE_f)
 # "an RSPACE(f(n)) machine must run in 2[power]O(f(n)) time"
 ObjectPropertyAssertion(Annotation(rdfs:comment "This captures the constraint that an RSPACE(f(n)) machine must halt in 2[power]O(f(n)) time on any computation path.") :isSubClassOf :RSPACE_f :DTIME_Exp_f)
 AnnotationAssertion(fowl:tptp_annotation :f "fof(f_is_constructible, axiom, is_space_constructible('f')).")
+# Definition of RSPACE_f by a definition node.
+Declaration(NamedIndividual(:def_RSPACE_f))
+ClassAssertion(:OneSidedErrorTuringMachine :def_RSPACE_f)
+ObjectPropertyAssertion(:definedBy :RSPACE_f :def_RSPACE_f)
+ObjectPropertyAssertion(:spaceBound :def_RSPACE_f :f)
+ObjectPropertyAssertion(:timeBound :def_RSPACE_f :exp_f_bound)
 )

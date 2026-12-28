@@ -39,4 +39,5 @@ AnnotationAssertion(<https://ontoplex.org/zoo/body> :PromiseBPP "Same as Promise
     # The text defines PromiseBPP by analogy to PromiseRP.
     # We make this explicit by asserting the relationship for PromiseRP as well.
     ObjectPropertyAssertion(:isPromiseVersionOf :PromiseRP :RP)
+ClassAssertion(:PromiseClass :PromiseBPP)
 )

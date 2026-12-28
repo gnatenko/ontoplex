@@ -4,6 +4,8 @@ Prefix(fowl:=<https://github.com/gavel-tool/python-gavel-owl/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 Ontology(
+Declaration(NamedIndividual(:Poly))
+ClassAssertion(:Bound :Poly)
 Declaration(NamedIndividual(:P_rel_RandomOracle))
 ClassAssertion(:Class.Relative :P_rel_RandomOracle)
 Declaration(NamedIndividual(:RandomOracle))
@@ -135,4 +137,12 @@ AnnotationAssertion(Annotation(:reference/zoo "[HT03]") Annotation(:reference/do
 # UP is defined by NP machines with at most one accepting path, so it is contained in NP.
 ObjectPropertyAssertion(:isSubClassOf :UP :NP)
 AnnotationAssertion(fowl:tptp_annotation :UP_intersect_coUP "fof(def_UP_intersect_coUP, axiom, (![X]: ('isMemberOf'(X, 'UP_intersect_coUP') <=> ('isMemberOf'(X, 'UP') & 'isMemberOf'(X, 'coUP'))))).")
+# Definition of UP by a definition node.
+Declaration(NamedIndividual(:def_UP))
+ClassAssertion(:NondeterministicTuringMachine :def_UP)
+ObjectPropertyAssertion(:definedBy :UP :def_UP)
+ObjectPropertyAssertion(:timeBound :def_UP :Poly)
+ObjectPropertyAssertion(:acceptingPathBound :def_UP :One)
+ClassAssertion(:LanguageClass :UP)
+Declaration(NamedIndividual(:One))
 )
