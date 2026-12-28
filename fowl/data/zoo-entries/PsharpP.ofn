@@ -1,4 +1,3 @@
-# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 # This entry intentionally keeps only the P^#P-specific facts; the PP-family facts (PP, P^PP, QMA, BQP, PostBQP, CH, circuit lower bounds) live in PP.ofn.
 Prefix(:=<https://ontoplex.org/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)

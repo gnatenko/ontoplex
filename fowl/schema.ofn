@@ -28,8 +28,11 @@ Declaration(AnnotationProperty(<https://ontoplex.org/zoo/body>))
 Declaration(AnnotationProperty(<https://ontoplex.org/zoo/head>))
 Declaration(AnnotationProperty(fowl:tptp_annotation))
 Declaration(Class(:AbstractEntity))
+AnnotationAssertion(rdfs:comment :AbstractEntity "Everything that is not a class, a problem or a bound: hierarchies and their levels, claims, definitions, and individuals that carry a statement which has no single subject.")
 Declaration(Class(:Bound))
+AnnotationAssertion(rdfs:comment :Bound "A resource bound, that is, a class of functions of the input length such as O(log n) or n^O(1).")
 Declaration(Class(:Class))
+AnnotationAssertion(rdfs:comment :Class "A complexity class. Classes are individuals, not OWL classes, so that relations between them can be stated.")
 Declaration(Class(:Class.Relative))
 Declaration(Class(:FunctionClass))
 Declaration(Class(:Hierarchy))
@@ -37,8 +40,10 @@ Declaration(Class(:LevelOfHierarchy))
 Declaration(Class(:NonuniformClass))
 Declaration(Class(:Oracle))
 Declaration(Class(:Problem))
+AnnotationAssertion(rdfs:comment :Problem "A computational problem: usually a language, but also a function, promise, counting or optimization problem.")
 Declaration(Class(:SelfReducibleProblem))
 Declaration(ObjectProperty(:AbstractRelation))
+AnnotationAssertion(rdfs:comment :AbstractRelation "Groups the auxiliary relations that describe hierarchies and catalytic space.")
 Declaration(ObjectProperty(:SpaceHierarchy))
 Declaration(ObjectProperty(:TimeHierarchy))
 Declaration(ObjectProperty(:aSpace))
@@ -236,28 +241,48 @@ Declaration(ObjectProperty(:sqbpTime))
 Declaration(ObjectProperty(:zTime))
 Declaration(ObjectProperty(:zamComm))
 
+# ==== Annotations ====
+AnnotationAssertion(rdfs:comment :comment "A remark of the authors of the ontology, or the source of a statement in words. The texts of the Zoo are in rdfs:comment and zoo/body.")
+AnnotationAssertion(rdfs:comment :descriptiveDefinition "The logic that captures the class, in the notation of descriptive complexity.")
+AnnotationAssertion(rdfs:comment :hypothesis "The condition of a conditional statement, in words.")
+AnnotationAssertion(rdfs:comment :reference "A reference in free text.")
+AnnotationAssertion(rdfs:comment :reference/arxiv "Identifier of a paper on arXiv.")
+AnnotationAssertion(rdfs:comment :reference/dblp "Key of a paper in DBLP.")
+AnnotationAssertion(rdfs:comment :reference/doi "Digital object identifier of a paper.")
+AnnotationAssertion(rdfs:comment :reference/eccc "Link to a report of the Electronic Colloquium on Computational Complexity.")
+AnnotationAssertion(rdfs:comment :reference/zoo "Citation key of the Complexity Zoo.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/zoo/body> "The text of the entry in the Complexity Zoo.")
+AnnotationAssertion(rdfs:comment <https://ontoplex.org/zoo/head> "The heading of the entry in the Complexity Zoo.")
+AnnotationAssertion(rdfs:comment fowl:tptp_annotation "A first-order formula in TPTP syntax. The translator adds it to the first-order theory.")
+
 # ==== Relations and types, in alphabetical order ====
 DisjointClasses(:AbstractEntity :Bound :Class :Problem)
 
+AnnotationAssertion(rdfs:comment :Class.Relative "A complexity class with an oracle. :hasBase gives the class to which the oracle is added, and :hasPower or :hasPowerClass gives the oracle.")
 SubClassOf(:Class.Relative :Class)
 
 AnnotationAssertion(rdfs:comment :FunctionClass "A class of functions, as opposed to a class of languages/decision problems. E.g. #P or FP.")
 SubClassOf(:FunctionClass :Class)
 
+AnnotationAssertion(rdfs:comment :Hierarchy "A sequence of classes ordered by inclusion, such as the polynomial hierarchy. Its levels are linked by :isNextLevel.")
 SubClassOf(:Hierarchy :AbstractEntity)
 
+AnnotationAssertion(rdfs:comment :LevelOfHierarchy "A level of a hierarchy. Several classes may be on the same level, such as Sigma_2^p and Pi_2^p.")
 SubClassOf(:LevelOfHierarchy :AbstractEntity)
 
 AnnotationAssertion(rdfs:comment :NonuniformClass "A class of problems defined by a nonuniform model of computation, e.g., circuits of a certain size, where a different machine/circuit is allowed for each input length.")
 SubClassOf(:NonuniformClass :Class)
 
+AnnotationAssertion(rdfs:comment :Oracle "A problem that is used as an oracle.")
 SubClassOf(:Oracle :Problem)
 
 AnnotationAssertion(rdfs:comment :SelfReducibleProblem "Represents the class of self-reducible problems. This class is introduced to formalize the statement 'any self-reducible problem in IC[log,poly] is also in P'.")
 SubClassOf(:SelfReducibleProblem :Problem)
 
+AnnotationAssertion(rdfs:comment :SpaceHierarchy "A strict inclusion that follows from the space hierarchy theorem: DSPACE(f) is strictly contained in DSPACE(g) for f << g. Derived, not asserted.")
 SubObjectPropertyOf(:SpaceHierarchy :isStrictSubClassOf)
 
+AnnotationAssertion(rdfs:comment :TimeHierarchy "A strict inclusion that follows from the time hierarchy theorem: DTIME(f) is strictly contained in DTIME(g) for f << g. Derived, not asserted.")
 SubObjectPropertyOf(:TimeHierarchy :isStrictSubClassOf)
 
 AnnotationAssertion(rdfs:comment :aSpace "A defining relation standing for ASPACE. E.g. :APSPACE is defined as :aSpace(:APSPACE, :Poly)")
@@ -266,7 +291,6 @@ SubObjectPropertyOf(:aSpace :definitionRelation)
 ObjectPropertyDomain(:aSpace :Class)
 ObjectPropertyRange(:aSpace :Bound)
 
-AnnotationAssertion(rdfs:comment :aTime "A defining relation standing for ATIME, alternating time. E.g. :ALOGTIME is defined as :aTime(:ALOGTIME, :Log).")
 AnnotationAssertion(rdfs:comment :aTime "A defining relation standing for ATIME. ATIME(f(n)) is the class of problems for which there are alternating Turing machines (see AP) which decide the problem in time bounded by f(n). E.g. :AP is defined as :aTime(:AP, :Poly)")
 AnnotationAssertion(rdfs:seeAlso :aTime :aSpace)
 SubObjectPropertyOf(:aTime :definitionRelation)
@@ -277,19 +301,19 @@ AnnotationAssertion(rdfs:comment :aucSpace "A defining relation for AUC-SPACE cl
 AnnotationAssertion(rdfs:label :aucSpace "AUC-SPACE")
 SubObjectPropertyOf(:aucSpace :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :avgTime "The class is AvgTIME(f): distributional problems solvable by a deterministic Turing machine in time f on average.")
 SubObjectPropertyOf(:avgTime :definitionRelation)
 
-AnnotationAssertion(rdfs:comment :bpSpace "A defining relation standing for BPSPACE. E.g., BPSPACE(f(n)) is defined as :bpSpace(:BPSPACE_f, :f_bound).")
 AnnotationAssertion(rdfs:comment :bpSpace "A defining relation standing for Bounded-error Probabilistic SPACE. E.g. :BPSPACE can be defined as :bpSpace(:BPSPACE, :Poly). The _H in names like BP_HSPACE indicates halting, which is not captured by this relation but by the class name itself.")
 SubObjectPropertyOf(:bpSpace :definitionRelation)
 ObjectPropertyDomain(:bpSpace :Class)
 ObjectPropertyRange(:bpSpace :Bound)
 
+AnnotationAssertion(rdfs:comment :bpTime "The class is BPTIME(f): problems solvable by a randomized Turing machine with bounded error in time O(f).")
 SubObjectPropertyOf(:bpTime :definitionRelation)
 ObjectPropertyDomain(:bpTime :Class)
 
 AnnotationAssertion(rdfs:comment :bqTime "A defining relation standing for BQTIME, i.e., Bounded-error Quantum Time. For example, :BQP is defined as :bqTime(:BQP, :Poly).")
-AnnotationAssertion(rdfs:comment :bqTime "A defining relation standing for Bounded-error Quantum TIME. E.g. :BQP is defined as :bqTime(:BQP, :Poly)")
 SubObjectPropertyOf(:bqTime :definitionRelation)
 ObjectPropertyDomain(:bqTime :Class)
 ObjectPropertyRange(:bqTime :Bound)
@@ -308,6 +332,7 @@ AnnotationAssertion(rdfs:comment :classIsReducibleTo_inRandPolyTime "Represents 
 ObjectPropertyDomain(:classIsReducibleTo_inRandPolyTime :Class)
 ObjectPropertyRange(:classIsReducibleTo_inRandPolyTime :Class)
 
+AnnotationAssertion(rdfs:comment :dComm "The class consists of the communication problems with a deterministic protocol of cost O(f).")
 SubObjectPropertyOf(:dComm :definitionRelation)
 ObjectPropertyDomain(:dComm :Class)
 ObjectPropertyRange(:dComm :Bound)
@@ -315,6 +340,7 @@ ObjectPropertyRange(:dComm :Bound)
 AnnotationAssertion(rdfs:comment :dLocalRounds "A defining relation for classes in the deterministic LOCAL model of distributed computing. The range is a bound on the number of rounds.")
 SubObjectPropertyOf(:dLocalRounds :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :dSpace "The class is DSPACE(f): problems solvable by a deterministic Turing machine in space O(f).")
 SubObjectPropertyOf(:dSpace :definitionRelation)
 
 AnnotationAssertion(rdfs:comment :dTime "DTIME(f(n)) is the class of decision problems solvable by a Turing machine in time O(f(n)). Some authors refer to DTIME as TIME.")
@@ -323,15 +349,19 @@ SubObjectPropertyOf(:dTime :definitionRelation)
 AnnotationAssertion(rdfs:comment :dTimeInOut "A defining relation for classes of function problems where the time complexity is bounded by a function of both input and output size. E.g., :dTimeInOut(:PIO, :Poly) means PIO is the class of function problems computable in time polynomial in the sum of input and output lengths.")
 SubObjectPropertyOf(:dTimeInOut :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :definitionRelation "Groups the short definitions: each sub-relation names a kind of machine and a resource, and links a class to the bound on that resource. The class consists of all problems that such a machine solves within the bound. For definitions with several bounds or conditions use :definedBy.")
 ObjectPropertyDomain(:definitionRelation :Class)
 ObjectPropertyRange(:definitionRelation :Bound)
 
+AnnotationAssertion(rdfs:comment :eqTime "The class is EQTIME(f): problems solvable without error by a quantum Turing machine in time O(f).")
 SubObjectPropertyOf(:eqTime :definitionRelation)
 ObjectPropertyDomain(:eqTime :Class)
 
+AnnotationAssertion(rdfs:comment :extends "Says that the source class is defined like the target class, but with a more powerful model of computation. The target class is therefore contained in the source class.")
 SubObjectPropertyOf(:extends ObjectInverseOf(:isSubClassOf))
 SubObjectPropertyOf(:extends :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :extendsByAdvice "The source class is the target class extended by advice, a string that depends only on the length of the input. The sub-relations name the size and the type of the advice.")
 SubObjectPropertyOf(:extendsByAdvice :extends)
 
 AnnotationAssertion(rdfs:comment :extendsByAdvice_constant "Expresses the relation that is e.g. between a class with constant bits of advice and the base class.")
@@ -340,24 +370,19 @@ SubObjectPropertyOf(:extendsByAdvice_constant :extendsByAdvice)
 AnnotationAssertion(rdfs:comment :extendsByAdvice_mpolynomial "Expresses that the source class is an extension of the target class by advice of size bounded by a function from the mpoly class. Used for BQP/mpoly.")
 SubObjectPropertyOf(:extendsByAdvice_mpolynomial :extendsByAdvice)
 
+AnnotationAssertion(rdfs:comment :extendsByAdvice_polynomial "The source class is the target class extended by advice of polynomial size, as for P/poly and P.")
 SubObjectPropertyOf(:extendsByAdvice_polynomial :extends)
 SubObjectPropertyOf(:extendsByAdvice_polynomial :extendsByAdvice)
-AnnotationAssertion(rdfs:comment :extendsByAdvice_polynomial "The relation between #L/poly and #L is the same as the one between P/poly and P, as stated in the text.")
-AnnotationAssertion(rdfs:comment :extendsByAdvice_polynomial "This is the canonical example for this relation, mentioned in the text as an analogy.")
 
 AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumLogarithmic "Expresses the relation between a class and its version with logarithmic-size quantum advice.")
 SubObjectPropertyOf(:extendsByAdvice_quantumLogarithmic :extendsByAdvice)
 ObjectPropertyDomain(:extendsByAdvice_quantumLogarithmic :Class)
 ObjectPropertyRange(:extendsByAdvice_quantumLogarithmic :Class)
 
-AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumPolynomial "Expresses the relation that the source class is an extension of the target class by polynomial-size quantum advice, e.g., for /qpoly.")
 SubObjectPropertyOf(:extendsByAdvice_quantumPolynomial :extendsByAdvice)
 ObjectPropertyDomain(:extendsByAdvice_quantumPolynomial :Class)
 ObjectPropertyRange(:extendsByAdvice_quantumPolynomial :Class)
-AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumPolynomial "Expresses the relation for classes extended by polynomial-size quantum advice, e.g., between :BQP/qpoly and :BQP.")
-AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumPolynomial "Expresses that the source class is an extension of the target class by polynomial-size quantum advice.")
-AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumPolynomial "Expresses the relation between a class C and its version with polynomial-sized quantum advice, C/qpoly.")
-AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumPolynomial "Expresses the relation that the source class extends the target class by polynomial-size quantum advice, e.g. between :BQP/qpoly and :BQP.")
+AnnotationAssertion(rdfs:comment :extendsByAdvice_quantumPolynomial "Says that the source class is the target class extended by quantum advice of polynomial size, as for BQP/qpoly and BQP.")
 SubObjectPropertyOf(:extendsByAdvice_quantumPolynomial :extends)
 
 AnnotationAssertion(rdfs:comment :extendsByAdvice_randomizedLogarithmic "Expresses the relation between a class and its version extended by logarithmically-sized random advice, e.g., between :BPP/rlog and :BPP.")
@@ -368,17 +393,18 @@ SubObjectPropertyOf(:extendsByAdvice_randomizedPolynomial :extendsByAdvice)
 ObjectPropertyDomain(:extendsByAdvice_randomizedPolynomial :Class)
 ObjectPropertyRange(:extendsByAdvice_randomizedPolynomial :Class)
 
+AnnotationAssertion(rdfs:comment :extendsByAdvice_subexponential "The source class is the target class extended by advice of subexponential size.")
 SubObjectPropertyOf(:extendsByAdvice_subexponential :extendsByAdvice)
 
+AnnotationAssertion(rdfs:comment :extendsByAlternation "The source class is defined like the target class, but with alternating machines, as for AL and L.")
 SubObjectPropertyOf(:extendsByAlternation :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :extendsByBoundedProbability "The source class is defined like the target class, but with randomized machines with bounded two-sided error, as for BPP and P.")
 SubObjectPropertyOf(:extendsByBoundedProbability :extends)
 
-AnnotationAssertion(rdfs:comment :extendsByCTC "Expresses the relation that a class is the same as another but with access to bits along a closed time curve.")
+AnnotationAssertion(rdfs:comment :extendsByCTC "Says that the source class is the target class extended by access to bits along a closed timelike curve, as for BQP_CTC and BQP.")
 SubObjectPropertyOf(:extendsByCTC :extends)
-AnnotationAssertion(rdfs:comment :extendsByCTC "Expresses that a class is extended with Closed Timelike Curves, e.g. the relation between BQP_CTC and BQP.")
 
-AnnotationAssertion(rdfs:comment :extendsByModGates "Expresses the relation that the source class is obtained from the target class by allowing MOD m gates.")
 SubObjectPropertyOf(:extendsByModGates :extends)
 ObjectPropertyDomain(:extendsByModGates :Class)
 ObjectPropertyRange(:extendsByModGates :Class)
@@ -390,6 +416,7 @@ SubObjectPropertyOf(:extendsByMonoidAcceptance :modifierRelation)
 AnnotationAssertion(rdfs:comment :extendsByMultiProver "Expresses that the source class is a multi-prover version of the target class.")
 SubObjectPropertyOf(:extendsByMultiProver :extends)
 
+AnnotationAssertion(rdfs:comment :extendsByNondeterminism "The source class is defined like the target class, but with nondeterministic machines, as for NP and P.")
 SubObjectPropertyOf(:extendsByNondeterminism :extends)
 
 AnnotationAssertion(rdfs:comment :extendsByPolylogRounds "Expresses that the source class is a version of the target class with polylogarithmic rounds of interaction, e.g., the relation between AM[polylog] and AM.")
@@ -400,31 +427,24 @@ ObjectPropertyRange(:extendsByPolylogRounds :Class)
 AnnotationAssertion(rdfs:comment :extendsByPostselection "Expresses that a class is an extension of another by allowing postselection on measurement outcomes.")
 SubObjectPropertyOf(:extendsByPostselection :extends)
 
-AnnotationAssertion(rdfs:comment :extendsByQuantumness "Expresses that the source class is a quantum version of the target class.")
 SubObjectPropertyOf(:extendsByQuantumness :extends)
-AnnotationAssertion(rdfs:comment :extendsByQuantumness "Expresses that the source class is a (typically bounded-error) quantum generalization of the target class.")
-AnnotationAssertion(rdfs:comment :extendsByQuantumness "Expresses the relation that the source class is a quantum version of the target class, for example, by having a quantum verifier instead of a classical one.")
-AnnotationAssertion(rdfs:comment :extendsByQuantumness "A relation used to express that the definition of the source class is obtained by extending the definition of the target class with quantum computation.")
-AnnotationAssertion(rdfs:comment :extendsByQuantumness "Expresses that a class is a quantum computing analogue of another class, e.g. QNC is the quantum analogue of NC.")
+AnnotationAssertion(rdfs:comment :extendsByQuantumness "Says that the source class is obtained from the target class by replacing the classical model of computation by the quantum one, as for QNC and NC. It implies that the target class is contained in the source class; without this inclusion, use :isQuantumVersionOf.")
 
+AnnotationAssertion(rdfs:comment :extendsByRandomness "The source class is defined like the target class, but with randomized machines with one-sided error, as for RP and P.")
 SubObjectPropertyOf(:extendsByRandomness :extends)
 
 AnnotationAssertion(rdfs:comment :extendsByTransitiveClosure "Expresses that a class is an extension of another by a transitive closure operator.")
 SubObjectPropertyOf(:extendsByTransitiveClosure :extends)
 
 AnnotationAssertion(rdfs:comment :extendsByUnambiguousNondeterminism "Expresses the relation between a class C and its unambiguous version UC. The class UC contains problems solvable by an unambiguous nondeterministic machine with the same time/space bounds as C, where for any 'yes' instance, there is exactly one accepting computation path. This is the relation between :UP and :P, or :UE and :E.")
-AnnotationAssertion(rdfs:comment :extendsByUnambiguousNondeterminism "Expresses the relation between a class defined by nondeterministic machines with at most one accepting path (e.g. UP, UL) and its corresponding deterministic base class (e.g. P, L).")
 SubObjectPropertyOf(:extendsByUnambiguousNondeterminism :extends)
 ObjectPropertyDomain(:extendsByUnambiguousNondeterminism :Class)
 ObjectPropertyRange(:extendsByUnambiguousNondeterminism :Class)
 
-AnnotationAssertion(rdfs:comment :extendsByUnboundedProbability "Expresses a relation analogous to the one between PP and P, where the source class is an unbounded-error probabilistic version of the target class (i.e., correct with probability > 1/2). The underlying machine model must halt with probability 1.")
-AnnotationAssertion(rdfs:comment :extendsByUnboundedProbability "Expresses the relation of extending a class by allowing unbounded-error probabilistic computation, e.g. between PP and P.")
-AnnotationAssertion(rdfs:comment :extendsByUnboundedProbability "Expresses the relation of extending a class by allowing unbounded-error probabilistic computation. For example, this relation holds between PP and P.")
-AnnotationAssertion(rdfs:comment :extendsByUnboundedProbability "Expresses the relation that is e.g. between :PP and :P, or :PL and :L, corresponding to unbounded-error probabilistic computation.")
-AnnotationAssertion(rdfs:comment :extendsByUnboundedProbability "Expresses the relation that is e.g. between :PP and :P, where the source class is an unbounded-error probabilistic version of the target class.")
+AnnotationAssertion(rdfs:comment :extendsByUnboundedProbability "Says that the source class is an unbounded-error probabilistic version of the target class (correct with probability greater than 1/2), as for PP and P or PL and L.")
 SubObjectPropertyOf(:extendsByUnboundedProbability :extends)
 
+AnnotationAssertion(rdfs:comment :extendsByUntrustedAdvice "The source class is the target class extended by advice that the machine must not trust, as for YQP and BQP.")
 SubObjectPropertyOf(:extendsByUntrustedAdvice :extends)
 
 AnnotationAssertion(rdfs:comment :extendsByZeroError "Expresses the relation that the source class is a zero-error version of the target class, e.g. between :ZQP and :EQP.")
@@ -440,6 +460,7 @@ AnnotationAssertion(rdfs:comment :hasAcceptanceMonoid "Links a class defined by 
 ObjectPropertyDomain(:hasAcceptanceMonoid :Class)
 ObjectPropertyRange(:hasAcceptanceMonoid :AbstractEntity)
 
+AnnotationAssertion(rdfs:comment :hasBase "Links a relativized class to the class to which the oracle is added: P^NP has the base P. The base is contained in the relativized class. The oracle is given by :hasPower or :hasPowerClass.")
 SubObjectPropertyOf(:hasBase ObjectInverseOf(:isSubClassOf))
 FunctionalObjectProperty(:hasBase)
 AsymmetricObjectProperty(:hasBase)
@@ -448,6 +469,7 @@ ObjectPropertyDomain(:hasBase :Class)
 ObjectPropertyDomain(:hasBase :Class.Relative)
 ObjectPropertyRange(:hasBase :Class)
 
+AnnotationAssertion(rdfs:comment :hasCatalyticSpaceBound "Bounds the catalytic space, the full memory that must be restored at the end. Used on the node that :isDefinedByCatalyticSpace points to.")
 SubObjectPropertyOf(:hasCatalyticSpaceBound :AbstractRelation)
 ObjectPropertyDomain(:hasCatalyticSpaceBound :AbstractEntity)
 ObjectPropertyRange(:hasCatalyticSpaceBound :Bound)
@@ -463,6 +485,7 @@ ObjectPropertyRange(:hasCircuitLowerBound :Bound)
 AnnotationAssertion(rdfs:comment :hasDifferentOracleMechanism "Expresses that the source class is a variant of the target class, differing in the oracle access mechanism.")
 SubObjectPropertyOf(:hasDifferentOracleMechanism :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :hasEquivalentMeasure "Links a class of communication complexity to a combinatorial measure of matrices that characterizes it.")
 ObjectPropertyDomain(:hasEquivalentMeasure :Class)
 ObjectPropertyRange(:hasEquivalentMeasure :AbstractEntity)
 
@@ -485,6 +508,7 @@ AnnotationAssertion(rdfs:comment :hasOutputSizeBound "Relates a function class t
 ObjectPropertyDomain(:hasOutputSizeBound :Class)
 ObjectPropertyRange(:hasOutputSizeBound :Bound)
 
+AnnotationAssertion(rdfs:comment :hasPower "Links a relativized class to its oracle: P^SAT has the power SAT. An oracle is a problem. For a class as oracle use :hasPowerClass, or :hasPower with a complete problem of the class.")
 ObjectPropertyDomain(:hasPower :Class)
 ObjectPropertyDomain(:hasPower :Class.Relative)
 
@@ -497,7 +521,6 @@ ObjectPropertyDomain(:hasPower_logQueries :Class)
 ObjectPropertyRange(:hasPower_logQueries :Problem)
 
 AnnotationAssertion(rdfs:comment :hasQueryBound "Expresses the relation between a relativized class and the complexity bound on the number of oracle queries allowed, e.g. O(log n).")
-AnnotationAssertion(rdfs:comment :hasQueryBound "Relates a relativised class to the bound on the number of oracle queries.")
 SubObjectPropertyOf(:hasQueryBound :definitionRelation)
 ObjectPropertyDomain(:hasQueryBound :Class)
 ObjectPropertyDomain(:hasQueryBound :Class.Relative)
@@ -510,6 +533,7 @@ ObjectPropertyRange(:hasSamePMeasureAs :Class)
 AnnotationAssertion(rdfs:comment :hasValiantComplexityBound "A defining relation for Valiant's algebraic complexity classes. :hasValiantComplexityBound(C, B) means that for the family of polynomials defining class C, the number of arithmetic operations needed to compute them is bounded by a function in B.")
 SubObjectPropertyOf(:hasValiantComplexityBound :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :hasWorkSpaceBound "Bounds the ordinary, clean work space of a machine with catalytic space. Used on the node that :isDefinedByCatalyticSpace points to.")
 SubObjectPropertyOf(:hasWorkSpaceBound :AbstractRelation)
 ObjectPropertyDomain(:hasWorkSpaceBound :AbstractEntity)
 ObjectPropertyRange(:hasWorkSpaceBound :Bound)
@@ -520,9 +544,7 @@ SubObjectPropertyOf(:heurBpTime :definitionRelation)
 ObjectPropertyDomain(:heurBpTime :Class)
 ObjectPropertyRange(:heurBpTime :Bound)
 
-AnnotationAssertion(rdfs:comment :isAlternatingVersionOf "Expresses that the source class is an alternating version of the target class, in the same sense that PSPACE is an alternating version of NP.")
-AnnotationAssertion(rdfs:comment :isAlternatingVersionOf "Expresses that the source class is defined by a machine model with alternation, based on the machine model of the target class. For example, AW[P] is the alternating version of W[P].")
-AnnotationAssertion(rdfs:comment :isAlternatingVersionOf "Expresses the relation that is e.g. between :AW[t] and :W[t]")
+AnnotationAssertion(rdfs:comment :isAlternatingVersionOf "Says that the source class is defined by a machine model with alternation, based on the machine model of the target class. For example, AW[P] is the alternating version of W[P].")
 AnnotationAssertion(rdfs:label :isAlternatingVersionOf "is alternating version of")
 SubObjectPropertyOf(:isAlternatingVersionOf :modifierRelation)
 ObjectPropertyDomain(:isAlternatingVersionOf :Class)
@@ -535,8 +557,7 @@ AnnotationAssertion(rdfs:comment :isAnalogOf "Expresses that a class is an analo
 ObjectPropertyDomain(:isAnalogOf :Class)
 ObjectPropertyRange(:isAnalogOf :Class)
 
-AnnotationAssertion(rdfs:comment :isAverageCaseVersionOf "Expresses that the source class is an average-case version of the target class.")
-AnnotationAssertion(rdfs:comment :isAverageCaseVersionOf "Expresses the relation between an average-case complexity class (like AvgP) and its worst-case counterpart (like P).")
+AnnotationAssertion(rdfs:comment :isAverageCaseVersionOf "Says that the source class is an average-case version of the target class, as for AvgP and P.")
 SubObjectPropertyOf(:isAverageCaseVersionOf :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isBinaryRestrictionOf "A relation expressing that the source class consists of problems from the target class that are restricted to binary inputs (i.e. languages L such that L is a subset of {0,1}*).")
@@ -547,23 +568,25 @@ SubObjectPropertyOf(:isCircuitVersionOf :modifierRelation)
 ObjectPropertyDomain(:isCircuitVersionOf :Class)
 ObjectPropertyRange(:isCircuitVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isClassOfComplementsFor "Says that the source class consists of the complements of the problems in the target class, as for coNP and NP. The relation is symmetric.")
 ObjectPropertyDomain(:isClassOfComplementsFor :Class)
 ObjectPropertyRange(:isClassOfComplementsFor :Class)
 SymmetricObjectProperty(:isClassOfComplementsFor)
 
+AnnotationAssertion(rdfs:comment :isClosureOf_wrtLinearApproximationReductions "Says that the source class consists of all problems that reduce to a problem of the target class by a linear approximation reduction (L-reduction).")
 SubObjectPropertyOf(:isClosureOf_wrtLinearApproximationReductions :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isClosureOf_wrtPTASReductions "Expresses that the subject class is the closure of the object class under PTAS (Polynomial Time Approximation Scheme) reductions.")
 ObjectPropertyDomain(:isClosureOf_wrtPTASReductions :Class)
 ObjectPropertyRange(:isClosureOf_wrtPTASReductions :Class)
 
+AnnotationAssertion(rdfs:comment :isClosureOf_wrtPTimeOneToOneReductions "Says that the source class consists of all problems that reduce to a problem of the target class by a one-to-one polynomial-time reduction.")
 ObjectPropertyDomain(:isClosureOf_wrtPTimeOneToOneReductions :Class)
 ObjectPropertyRange(:isClosureOf_wrtPTimeOneToOneReductions :Class)
 
 AnnotationAssertion(rdfs:comment :isClosureOf_wrtPolyTimeManyOneReductions "Expresses that the source class is the closure of the target class under polynomial-time many-one reductions.")
 ObjectPropertyDomain(:isClosureOf_wrtPolyTimeManyOneReductions :Class)
 ObjectPropertyRange(:isClosureOf_wrtPolyTimeManyOneReductions :Class)
-AnnotationAssertion(rdfs:comment :isClosureOf_wrtPolyTimeManyOneReductions "Expresses that a class is the closure of another class under polynomial-time many-one reductions.")
 SubObjectPropertyOf(:isClosureOf_wrtPolyTimeManyOneReductions :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isComplementOf "Says that the source problem is the complement of the target problem.")
@@ -571,26 +594,23 @@ ObjectPropertyDomain(:isComplementOf :Problem)
 ObjectPropertyRange(:isComplementOf :Problem)
 SymmetricObjectProperty(:isComplementOf)
 
+AnnotationAssertion(rdfs:comment :isComputationalVersionOf "Says that the source class replaces a statistical requirement of the target class by a computational one, as for CZK and SZK.")
 SubObjectPropertyOf(:isComputationalVersionOf :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isContinuousAnalogOf "Expresses that the source class is a continuous-time analog of the target (discrete) class.")
 ObjectPropertyDomain(:isContinuousAnalogOf :Class)
 ObjectPropertyRange(:isContinuousAnalogOf :Class)
 
-AnnotationAssertion(rdfs:comment :isCountingVersionOf "Expresses that a class of function problems is the counting version of a class of decision problems (e.g., #P is the counting version of NP).")
-AnnotationAssertion(rdfs:comment :isCountingVersionOf "Expresses the relation that is e.g. between #P and NP, or #L and NL.")
-AnnotationAssertion(rdfs:comment :isCountingVersionOf "Expresses the relation that is e.g. between #P and NP, where the former counts the number of accepting paths of a machine for the latter.")
-AnnotationAssertion(rdfs:comment :isCountingVersionOf "Expresses the relation that is e.g. between #P and NP, where the former counts the number of accepting paths of a non-deterministic polynomial-time Turing machine.")
-AnnotationAssertion(rdfs:comment :isCountingVersionOf "Expresses the relation that is e.g. between :#P and :NP.")
 SubObjectPropertyOf(:isCountingVersionOf :modifierRelation)
 ObjectPropertyDomain(:isCountingVersionOf :Class)
 ObjectPropertyRange(:isCountingVersionOf :Class)
-AnnotationAssertion(rdfs:comment :isCountingVersionOf "Expresses the relation between a counting complexity class (like #P) and its corresponding decision class (like P). For instance, :isSharpVersionOf(:sharpL, :L). This is based on the '#-version' modifier.")
+AnnotationAssertion(rdfs:comment :isCountingVersionOf "Says that the source class contains the counting problems that correspond to the decision problems of the target class: it counts the accepting paths of the machines, as for #P and NP, or #L and NL.")
 
 AnnotationAssertion(rdfs:comment :isDecisionVersionOf "Relates a decision problem to its function/counting version.")
 ObjectPropertyDomain(:isDecisionVersionOf :Problem)
 ObjectPropertyRange(:isDecisionVersionOf :Problem)
 
+AnnotationAssertion(rdfs:comment :isDefinedByCatalyticSpace "Links a class of catalytic computation to the node that carries its two bounds, :hasWorkSpaceBound and :hasCatalyticSpaceBound.")
 ObjectPropertyDomain(:isDefinedByCatalyticSpace :Class)
 ObjectPropertyRange(:isDefinedByCatalyticSpace :AbstractEntity)
 
@@ -612,8 +632,10 @@ SubObjectPropertyOf(:isDifferenceVersionOf :modifierRelation)
 ObjectPropertyDomain(:isDifferenceVersionOf :FunctionClass)
 ObjectPropertyRange(:isDifferenceVersionOf :FunctionClass)
 
+AnnotationAssertion(rdfs:comment :isDirectedVersionOf "Says that the source class is based on directed graphs where the target class is based on undirected ones, as for PPAD and PPA.")
 SubObjectPropertyOf(:isDirectedVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isEqualTo "Says that two classes contain the same problems. It implies inclusion in both directions, and it follows from inclusion in both directions (by a first-order law). Two different names may stand for equal classes, so this relation is used instead of owl:sameAs.")
 SubObjectPropertyOf(:isEqualTo :isSubClassOf)
 SubObjectPropertyOf(:isEqualTo ObjectInverseOf(:isSubClassOf))
 SymmetricObjectProperty(:isEqualTo)
@@ -631,10 +653,12 @@ SubObjectPropertyOf(:isExactCountingVersionOf :modifierRelation)
 AnnotationAssertion(rdfs:comment :isExponentialTimeVersionOf "Expresses that the source class is an exponential-time version of the target class, which is typically a polynomial-time class. For example, MA_E is the exponential-time version of MA.")
 SubObjectPropertyOf(:isExponentialTimeVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isFewWitnessVersionOf "Says that the source class restricts the target class to machines with few accepting paths, as for FewP and NP.")
 SubObjectPropertyOf(:isFewWitnessVersionOf :modifierRelation)
 ObjectPropertyDomain(:isFewWitnessVersionOf :Class)
 ObjectPropertyRange(:isFewWitnessVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isFromHierarchy "Says that a class belongs to some level of a hierarchy.")
 SubObjectPropertyOf(:isFromHierarchy :AbstractRelation)
 ObjectPropertyDomain(:isFromHierarchy :Class)
 ObjectPropertyRange(:isFromHierarchy :Hierarchy)
@@ -643,8 +667,10 @@ AnnotationAssertion(rdfs:comment :isFunctionProblemOf "Expresses that a function
 ObjectPropertyDomain(:isFunctionProblemOf :Problem)
 ObjectPropertyRange(:isFunctionProblemOf :Problem)
 
+AnnotationAssertion(rdfs:comment :isFunctionVersionOf "Says that the source class is the class of function problems that corresponds to the target class of decision problems, as for FP and P.")
 SubObjectPropertyOf(:isFunctionVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isFunctionVersionProblemOf "Says that the source problem is the function problem that corresponds to the target decision problem.")
 ObjectPropertyDomain(:isFunctionVersionProblemOf :Problem)
 ObjectPropertyRange(:isFunctionVersionProblemOf :Problem)
 
@@ -653,6 +679,7 @@ SubObjectPropertyOf(:isGapVersionOf :modifierRelation)
 ObjectPropertyDomain(:isGapVersionOf :Class)
 ObjectPropertyRange(:isGapVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isHardFor "Says that every problem of the class reduces to the given problem, by some kind of reduction. The sub-relations name the kind of reduction. A complete problem is hard for the class and a member of it.")
 ObjectPropertyDomain(:isHardFor :Problem)
 ObjectPropertyRange(:isHardFor :Class)
 
@@ -669,6 +696,7 @@ SubObjectPropertyOf(:isHardFor_wrtFOReductions :isHardFor)
 
 AnnotationAssertion(rdfs:label :isHardFor_wrtFixedParameterReductions "is hard for w.r.t. fixed-parameter reductions")
 
+AnnotationAssertion(rdfs:comment :isHardFor_wrtLogSpaceReductions "Says that every problem of the class reduces to the given problem by a logspace reduction.")
 SubObjectPropertyOf(:isHardFor_wrtLogSpaceReductions :isHardFor_wrtPolyTimeReductions)
 
 ObjectPropertyDomain(:isHardFor_wrtManyOneReductions :Problem)
@@ -687,7 +715,6 @@ ObjectPropertyDomain(:isHardFor_wrtTuringReductions :Problem)
 ObjectPropertyRange(:isHardFor_wrtTuringReductions :Class)
 
 AnnotationAssertion(rdfs:comment :isHeuristicVersionOf "Expresses that the source class is a heuristic (or average-case) version of the target class, meaning it contains problems where a large fraction of instances are solvable with the resources of the target class.")
-AnnotationAssertion(rdfs:comment :isHeuristicVersionOf "Expresses that the source class is a heuristic version of the target class, where problems are required to be solved correctly only on a certain fraction of inputs (e.g., 1-1/poly(n)).")
 SubObjectPropertyOf(:isHeuristicVersionOf :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isInputObliviousVersionOf "Expresses that the source class is an input-oblivious version of the target class, e.g. :OMA is an input-oblivious version of :MA.")
@@ -699,6 +726,7 @@ SubObjectPropertyOf(:isKPlayerCommunicationVersionOf :modifierRelation)
 AnnotationAssertion(rdfs:comment :isKnowledgeComplexityVariantOf "Expresses that the source class is a 'knowledge complexity' variant of the target 'zero-knowledge' class (e.g. PKC vs PZK).")
 SubObjectPropertyOf(:isKnowledgeComplexityVariantOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isLevelOf "Links a level to its hierarchy.")
 SubObjectPropertyOf(:isLevelOf :AbstractRelation)
 ObjectPropertyDomain(:isLevelOf :LevelOfHierarchy)
 ObjectPropertyRange(:isLevelOf :Hierarchy)
@@ -718,12 +746,14 @@ SubObjectPropertyOf(:isMaximisationVersionOf :modifierRelation)
 ObjectPropertyDomain(:isMaximisationVersionOf :Class)
 ObjectPropertyRange(:isMaximisationVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isMemberOf "Says that a problem belongs to a class. Membership passes on to larger classes.")
 ObjectPropertyDomain(:isMemberOf :Problem)
 ObjectPropertyRange(:isMemberOf :Class)
 
 AnnotationAssertion(rdfs:comment :isMiddleBitVersionOf "Expresses that the source class is defined via the middle bit of a function from the target function class. E.g., :isMiddleBitVersionOf(:MP, :sharpP).")
 SubObjectPropertyOf(:isMiddleBitVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isMinimizationAnalogueOf "Says that the source class contains the minimization problems that correspond to the maximization problems of the target class, as for MinPB and MaxPB.")
 SubObjectPropertyOf(:isMinimizationAnalogueOf :modifierRelation)
 ObjectPropertyDomain(:isMinimizationAnalogueOf :Class)
 ObjectPropertyRange(:isMinimizationAnalogueOf :Class)
@@ -735,7 +765,6 @@ AnnotationAssertion(rdfs:comment :isMod_kVersionOf "Expresses the relation that 
 SubObjectPropertyOf(:isMod_kVersionOf :modifierRelation)
 ObjectPropertyDomain(:isMod_kVersionOf :Class)
 ObjectPropertyRange(:isMod_kVersionOf :Class)
-AnnotationAssertion(rdfs:comment :isMod_kVersionOf "Expresses the relation that is e.g. between Mod_kP and P.")
 
 AnnotationAssertion(rdfs:comment :isMonotoneVersionOf "Expresses that the source class is a monotone version of the target class")
 SubObjectPropertyOf(:isMonotoneVersionOf :modifierRelation)
@@ -748,25 +777,27 @@ SubObjectPropertyOf(:isMultivaluedVersionOf :modifierRelation)
 ObjectPropertyDomain(:isMultivaluedVersionOf :Class)
 ObjectPropertyRange(:isMultivaluedVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isNextLevel "Links a level of a hierarchy to the level directly above it. Every class on the lower level is contained in every class on the upper one.")
 SubObjectPropertyOf(:isNextLevel :AbstractRelation)
 AsymmetricObjectProperty(:isNextLevel)
 IrreflexiveObjectProperty(:isNextLevel)
 ObjectPropertyDomain(:isNextLevel :LevelOfHierarchy)
 ObjectPropertyRange(:isNextLevel :LevelOfHierarchy)
 
+AnnotationAssertion(rdfs:comment :isNonInteractiveVersionOf "Says that the source class restricts the target class to non-interactive proofs, as for NIQPZK and QPZK.")
 SubObjectPropertyOf(:isNonInteractiveVersionOf :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isNonSignalingVersionOf "Expresses that the source class is a variant of the target class where provers are restricted to non-signaling strategies, e.g., the relation between MIP[power]ns and MIP.")
 SubObjectPropertyOf(:isNonSignalingVersionOf :modifierRelation)
 
-AnnotationAssertion(rdfs:comment :isNotSubClassOf "![X, Y]:('isNotSubClassOf'(X, Y) <=> ~ 'isSubClassOf'(X, Y))")
+AnnotationAssertion(rdfs:comment :isNotSubClassOf "Says that some problem of the source class is known not to belong to the target class. It is the negation of :isSubClassOf. If neither relation holds between two classes, the ontology does not know the answer.")
 ObjectPropertyDomain(:isNotSubClassOf :Class)
 ObjectPropertyRange(:isNotSubClassOf :Class)
 
 SubObjectPropertyOf(:isOnLevel :AbstractRelation)
 ObjectPropertyDomain(:isOnLevel :Class)
 ObjectPropertyRange(:isOnLevel :LevelOfHierarchy)
-AnnotationAssertion(rdfs:comment :isOnLevel "Connects a complexity class to its level in a hierarchy. This property was created because the provided schema's :isOnLevel property has inconsistent axioms (its domain is inherited from :isLevelOf as :LevelOfHierarchy, but its usage requires domain :Class).")
+AnnotationAssertion(rdfs:comment :isOnLevel "Links a class to its level in a hierarchy. Several classes may be on one level.")
 
 AnnotationAssertion(rdfs:comment :isOneSidedVersionOf "Expresses the relation between a class and its 'one-sided' version, where 'yes' instances must be accepted with probability 1. E.g., :isOneSidedVersionOf(:QMA_1, :QMA).")
 SubObjectPropertyOf(:isOneSidedVersionOf :modifierRelation)
@@ -780,22 +811,24 @@ AnnotationAssertion(
     Annotation(:reference "J. Flum and M. Grohe. Describing parameterized complexity classes. Information and Computation.")
     rdfs:comment :isParameterizedVersionOf "Expresses that the source class is a parameterized version of the target class. A language L (of pairs (Q,k)) is in the parameterized class para-C if there is a computable function pi such that (Q,k) is in L if and only if (Q,pi(k)) is in a corresponding language in the base class C. Compare with the slicewise complexity classes X-, such as X-."
 )
-AnnotationAssertion(rdfs:comment :isParameterizedVersionOf "Expresses that the source class is a parameterized version of the target class, e.g. as in the relation between para-NL and NL.")
 AnnotationAssertion(rdfs:comment :isParameterizedVersionOf "Expresses that the source class is a parameterized version of the target class. For example, SLICEWISE_PSPACE is the parameterized version of PSPACE, and FPT is the parameterized version of P.")
 SubObjectPropertyOf(:isParameterizedVersionOf :modifierRelation)
 ObjectPropertyDomain(:isParameterizedVersionOf :Class)
 ObjectPropertyRange(:isParameterizedVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isParityVersionOf "Says that the source class is defined by the parity of the number of accepting paths, as for ParityP and P.")
 SubObjectPropertyOf(:isParityVersionOf :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isPerfectVersionOf "Expresses the relation that is e.g. between :PZK and :SZK")
 SubObjectPropertyOf(:isPerfectVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isPolyTimeIsomorphicTo "Says that there is a bijection between the instances of two problems that preserves the answers and is computable and invertible in polynomial time.")
 SubObjectPropertyOf(:isPolyTimeIsomorphicTo :isReducibleTo_inPolyTime)
 ObjectPropertyDomain(:isPolyTimeIsomorphicTo :Problem)
 ObjectPropertyRange(:isPolyTimeIsomorphicTo :Problem)
 SymmetricObjectProperty(:isPolyTimeIsomorphicTo)
 
+AnnotationAssertion(rdfs:comment :isPolynomiallyBoundedVersionOf "Says that the source class restricts the optimization problems of the target class to those whose optimum is polynomially bounded in the size of the input, as for NPOPB and NPO.")
 SubObjectPropertyOf(:isPolynomiallyBoundedVersionOf :modifierRelation)
 ObjectPropertyDomain(:isPolynomiallyBoundedVersionOf :Class)
 ObjectPropertyRange(:isPolynomiallyBoundedVersionOf :Class)
@@ -803,9 +836,7 @@ ObjectPropertyRange(:isPolynomiallyBoundedVersionOf :Class)
 AnnotationAssertion(rdfs:comment :isProb1inRelativizedVersionOf "A relation between a class C1 and a class C2, where C1 is the class of problems that are in C2[power]A with probability 1, for a randomly chosen oracle A.")
 SubObjectPropertyOf(:isProb1inRelativizedVersionOf :modifierRelation)
 
-AnnotationAssertion(rdfs:comment :isPromiseVersionOf "Expresses that a class is a promise-problem version of another class, e.g. between :PromiseBPP and :BPP.")
-AnnotationAssertion(rdfs:comment :isPromiseVersionOf "Expresses that the source class is the promise-problem equivalent of the target class (e.g. between :PromiseP and :P).")
-AnnotationAssertion(rdfs:comment :isPromiseVersionOf "Expresses that the source class is the promise-problem version of the target class, e.g., the relation between PromiseBQP and BQP.")
+AnnotationAssertion(rdfs:comment :isPromiseVersionOf "Says that the source class is the promise-problem version of the target class, as for PromiseBQP and BQP.")
 SubObjectPropertyOf(:isPromiseVersionOf :modifierRelation)
 ObjectPropertyDomain(:isPromiseVersionOf :Class)
 ObjectPropertyRange(:isPromiseVersionOf :Class)
@@ -815,19 +846,17 @@ SubObjectPropertyOf(:isProvableVersionOf :modifierRelation)
 ObjectPropertyDomain(:isProvableVersionOf :Class)
 ObjectPropertyRange(:isProvableVersionOf :Class)
 
-AnnotationAssertion(rdfs:comment :isQuantumVersionOf "Expresses that a class is a quantum computing analogue of a classical complexity class.")
-AnnotationAssertion(rdfs:comment :isQuantumVersionOf "Expresses that the source class is a quantum computing analogue of the target class. E.g., :BQP is the quantum analogue of :BPP.")
+AnnotationAssertion(rdfs:comment :isQuantumVersionOf "Says that the source class is a quantum computing analogue of the target class, as for BQP and BPP or QMA and MA.")
 SubObjectPropertyOf(:isQuantumVersionOf :modifierRelation)
 ObjectPropertyDomain(:isQuantumVersionOf :Class)
 ObjectPropertyRange(:isQuantumVersionOf :Class)
-AnnotationAssertion(rdfs:comment :isQuantumVersionOf "Expresses the relation that is e.g. between :BQP and :BPP, or :QMA and :MA.")
-AnnotationAssertion(rdfs:comment :isQuantumVersionOf "Expresses the relation that is e.g. between :QRG_1 and :RG_1")
 
 AnnotationAssertion(rdfs:comment :isQuasiPolyVersionOf "Expresses that the source class is a quasi-polynomial time version of the target class (which is typically a polynomial-time class).")
 SubObjectPropertyOf(:isQuasiPolyVersionOf :modifierRelation)
 ObjectPropertyDomain(:isQuasiPolyVersionOf :Class)
 ObjectPropertyRange(:isQuasiPolyVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isReducibleTo "Says that the source problem reduces to the target problem, by some kind of reduction. The sub-relations name the kind. The relation says that a reduction exists; the reduction itself has no name.")
 TransitiveObjectProperty(:isReducibleTo)
 ObjectPropertyDomain(:isReducibleTo :Problem)
 ObjectPropertyRange(:isReducibleTo :Problem)
@@ -835,6 +864,7 @@ ObjectPropertyRange(:isReducibleTo :Problem)
 AnnotationAssertion(rdfs:comment :isReducibleTo_inAC0_manyone "Represents many-to-one AC[power]0-computable reductions.")
 SubObjectPropertyOf(:isReducibleTo_inAC0_manyone :isReducibleTo)
 
+AnnotationAssertion(rdfs:comment :isReducibleTo_inLogSpace "Says that the source problem reduces to the target problem by a reduction computable in logarithmic space.")
 SubObjectPropertyOf(:isReducibleTo_inLogSpace :isReducibleTo_inPolyTime)
 TransitiveObjectProperty(:isReducibleTo_inLogSpace)
 
@@ -851,6 +881,7 @@ SubObjectPropertyOf(:isReducibleTo_inRandPolyTime :isReducibleTo)
 AnnotationAssertion(rdfs:comment :isReducibleTo_inSubQuadraticTime "A reduction from a source problem to a target problem that is computable in sub-quadratic time (o(n[power]2)). This type of reduction, on a real RAM model, is used to define the class 3SUM-hard.")
 SubObjectPropertyOf(:isReducibleTo_inSubQuadraticTime :isReducibleTo)
 
+AnnotationAssertion(rdfs:comment :isReducibleTo_underPTASReductions "Says that the source optimization problem reduces to the target one by a reduction that preserves polynomial-time approximation schemes.")
 SubObjectPropertyOf(:isReducibleTo_underPTASReductions :isReducibleTo)
 
 AnnotationAssertion(rdfs:comment :isRestrictedVersionOf "Expresses that the source class is a version of the target class with some additional restriction in its definition. For example, AmpP-BQP is a restricted version of BQP.")
@@ -859,13 +890,11 @@ SubObjectPropertyOf(:isRestrictedVersionOf :modifierRelation)
 AnnotationAssertion(rdfs:comment :isSearchVersionOf "Expresses that a problem is the search (or function) version of a decision problem.")
 
 AnnotationAssertion(rdfs:comment :isSelectiveVersionOf "Expresses that the source class is the selective version of the target class. This is analogous to the relationship between P-Sel and P.")
-AnnotationAssertion(rdfs:comment :isSelectiveVersionOf "Expresses the relation between a class of 'selective' problems and its base class, e.g., between P-Sel and P.")
 SubObjectPropertyOf(:isSelectiveVersionOf :modifierRelation)
 ObjectPropertyDomain(:isSelectiveVersionOf :Class)
 ObjectPropertyRange(:isSelectiveVersionOf :Class)
 
 AnnotationAssertion(rdfs:comment :isSeparableByOracleFrom "Expresses that there exists an oracle O such that the source class C1[power]O is not equal to the target class C2[power]O.")
-AnnotationAssertion(rdfs:comment :isSeparableByOracleFrom "There exist oracles separating any Sigma_i[power]p from Sigma_{i+1}[power]p.")
 ObjectPropertyDomain(:isSeparableByOracleFrom :Class)
 ObjectPropertyRange(:isSeparableByOracleFrom :Class)
 
@@ -873,15 +902,16 @@ AnnotationAssertion(rdfs:comment :isSlicewiseCounterpartOf "Expresses that the s
 SubObjectPropertyOf(:isSlicewiseCounterpartOf :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isSpanVersionOf "Expresses that the source class is the 'span' version of the target class. 'Span' refers to computing the size of the set of distinct outputs of a machine. For example, span-P is the class of functions |f(x,y)| where f is the output of an NP machine.")
-AnnotationAssertion(rdfs:comment :isSpanVersionOf "Expresses the relation between a 'span' function class and its corresponding decision class. A 'span' function computes the number of distinct outputs of a non-deterministic machine.")
 SubObjectPropertyOf(:isSpanVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isSquareOf "Says that the source bound is the square of the target bound. Used for Savitch's theorem.")
 ObjectPropertyDomain(:isSquareOf :Bound)
 ObjectPropertyRange(:isSquareOf :Bound)
 
 AnnotationAssertion(rdfs:comment :isStoicVersionOf "Expresses the relation that is e.g. between :SPP and :PP, or :SPL and :PL.")
 SubObjectPropertyOf(:isStoicVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isStrictSubClassOf "Says that the source class is contained in the target class and that the two are known to be different.")
 SubObjectPropertyOf(:isStrictSubClassOf :isSubClassOf)
 TransitiveObjectProperty(:isStrictSubClassOf)
 
@@ -889,6 +919,7 @@ AnnotationAssertion(rdfs:comment :isStronglyUniformVersionOf "Expresses that the
 SubObjectPropertyOf(:isStronglyUniformVersionOf :isSubClassOf)
 SubObjectPropertyOf(:isStronglyUniformVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isSubClassOf "Says that every problem of the source class belongs to the target class. The inclusion need not be strict.")
 TransitiveObjectProperty(:isSubClassOf)
 ObjectPropertyDomain(:isSubClassOf :Class)
 ObjectPropertyRange(:isSubClassOf :Class)
@@ -902,35 +933,40 @@ SubObjectPropertyOf(:isTotalVersionOf :modifierRelation)
 AnnotationAssertion(rdfs:comment :isTreeAnalogueOf "A relation expressing that the source class is an analogue of the target class where the inputs are trees instead of strings.")
 SubObjectPropertyOf(:isTreeAnalogueOf :modifierRelation)
 
-AnnotationAssertion(rdfs:comment :isUnambiguousVersionOf "Expresses that the source class is an unambiguous version of the target class (e.g., UAP is an unambiguous version of AP).")
 SubObjectPropertyOf(:isUnambiguousVersionOf :modifierRelation)
 AnnotationAssertion(rdfs:comment :isUnambiguousVersionOf "Expresses that the source class is a version of the target class where acceptance is defined by having exactly one accepting path. For example, the relation between US and NP.")
 
+AnnotationAssertion(rdfs:comment :isUnboundedErrorVersionOf "Says that the source class is defined like the target class, but with an error probability that is only less than 1/2, as for PQP and BQP.")
 SubObjectPropertyOf(:isUnboundedErrorVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isUniformVersionOf "Says that the source class restricts the target class to uniform families of circuits.")
 SubObjectPropertyOf(:isUniformVersionOf :modifierRelation)
 ObjectPropertyDomain(:isUniformVersionOf :Class)
 ObjectPropertyRange(:isUniformVersionOf :Class)
 
+AnnotationAssertion(rdfs:comment :isUnionOf "Says that the class is the union of all levels of a hierarchy, as for PH and the polynomial hierarchy.")
 SubObjectPropertyOf(:isUnionOf :AbstractRelation)
 ObjectPropertyDomain(:isUnionOf :Class)
 ObjectPropertyRange(:isUnionOf :Hierarchy)
 
-AnnotationAssertion(rdfs:comment :isUnrestrictedCommunicationVersionOf "A modifier relation indicating that the source class is defined by allowing only private (no public) randomness, and not charging for alpha in the cost of a protocol, based on the definition of the target class.")
 AnnotationAssertion(rdfs:comment :isUnrestrictedCommunicationVersionOf "Expresses that the source class is an 'unrestricted communication' analogue of the target class. This typically means allowing only private (no public) randomness and not charging for a specific parameter (e.g., [alpha]) in the cost of a protocol.")
 SubObjectPropertyOf(:isUnrestrictedCommunicationVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isVersionWithRestrictedProofOf "Says that the source class is defined like the target class, but with a restriction on the proofs.")
 SubObjectPropertyOf(:isVersionWithRestrictedProofOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :isVersionWithoutEntanglementOf "Says that the source class is defined like the target class, but without entanglement, as for MIP and MIP*.")
 SubObjectPropertyOf(:isVersionWithoutEntanglementOf :modifierRelation)
 
 AnnotationAssertion(rdfs:comment :isZeroKnowledgeVersionOf "Expresses that a class is a zero-knowledge version of another, e.g. between :ZAMcc and :AMcc.")
 SubObjectPropertyOf(:isZeroKnowledgeVersionOf :modifierRelation)
 
+AnnotationAssertion(rdfs:comment :is_o_of "Says that the source bound grows more slowly than the target bound in the sense of the little-o notation: f = o(g).")
 ObjectPropertyDomain(:is_o_of :Bound)
 ObjectPropertyRange(:is_o_of :Bound)
 TransitiveObjectProperty(:is_o_of)
 
+AnnotationAssertion(rdfs:comment :lessless "Orders the bounds by growth with a gap that is large enough for the time and space hierarchy theorems: f << g. The order of the bounds is given in axioms.ofn.")
 TransitiveObjectProperty(:lessless)
 ObjectPropertyDomain(:lessless :Bound)
 ObjectPropertyRange(:lessless :Bound)
@@ -938,15 +974,20 @@ ObjectPropertyRange(:lessless :Bound)
 AnnotationAssertion(rdfs:comment :maTime "A defining relation for Merlin-Arthur classes like MA. The bound specifies the running time of Arthur, the verifier.")
 SubObjectPropertyOf(:maTime :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :modifierRelation "Groups the relations between two classes where the definition of one is obtained from the definition of the other by a change of the model of computation or of the requirements. The sub-relations name the change. By itself such a relation implies no inclusion, except below :extends.")
 ObjectPropertyDomain(:modifierRelation :Class)
 ObjectPropertyRange(:modifierRelation :Class)
 
+AnnotationAssertion(rdfs:comment :nSpace "The class is NSPACE(f): problems solvable by a nondeterministic Turing machine in space O(f).")
 SubObjectPropertyOf(:nSpace :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :nTime "The class is NTIME(f): problems solvable by a nondeterministic Turing machine in time O(f).")
 SubObjectPropertyOf(:nTime :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :nqTime "The class is NQTIME(f): problems for which a quantum Turing machine with time O(f) accepts exactly the yes-instances with nonzero probability.")
 SubObjectPropertyOf(:nqTime :definitionRelation)
 
+AnnotationAssertion(rdfs:comment :pfchkTime "The class is PFCHK(f): problems whose proofs can be checked by a nondeterministic Turing machine in time O(f) with oracle access to the proof string.")
 SubObjectPropertyOf(:pfchkTime :definitionRelation)
 ObjectPropertyDomain(:pfchkTime :Class)
 ObjectPropertyRange(:pfchkTime :Bound)
@@ -956,14 +997,15 @@ SubObjectPropertyOf(:pqTime :definitionRelation)
 ObjectPropertyDomain(:pqTime :Class)
 ObjectPropertyRange(:pqTime :Bound)
 
+AnnotationAssertion(rdfs:comment :qDepth "The class consists of the problems solvable by quantum circuits of depth O(f).")
 SubObjectPropertyOf(:qDepth :definitionRelation)
 
-AnnotationAssertion(rdfs:comment :rSpace "A defining relation standing for RSPACE (randomized space).")
 AnnotationAssertion(rdfs:comment :rSpace "A defining relation standing for RSPACE. E.g., RSPACE(f(n)) is defined as :rSpace(:RSPACE_f, :f_bound).")
 SubObjectPropertyOf(:rSpace :definitionRelation)
 ObjectPropertyDomain(:rSpace :Class)
 ObjectPropertyRange(:rSpace :Bound)
 
+AnnotationAssertion(rdfs:comment :rTime "The class is RTIME(f): problems solvable by a randomized Turing machine with one-sided error in time O(f).")
 SubObjectPropertyOf(:rTime :definitionRelation)
 
 AnnotationAssertion(rdfs:comment :revSpace "A defining relation standing for REVSPACE, for problems solvable by a reversible Turing machine using a given space bound.")
@@ -971,6 +1013,7 @@ SubObjectPropertyOf(:revSpace :definitionRelation)
 ObjectPropertyDomain(:revSpace :Class)
 ObjectPropertyRange(:revSpace :Bound)
 
+AnnotationAssertion(rdfs:comment :sapTime "The class consists of the problems solvable by a Turing machine with existential, universal and randomized quantifiers in time O(f), as for SAPTIME.")
 SubObjectPropertyOf(:sapTime :definitionRelation)
 
 AnnotationAssertion(rdfs:comment :sqbpTime "A defining relation for SBQP (Small Bounded-Error Quantum Polynomial-Time). :sqbpTime(C, B) means C is the class of problems decidable by a quantum Turing machine in time bounded by a function in B, with acceptance probability at least 2[power]-p(n) for yes instances and at most 2[power]-p(n)-1 for no instances, for some polynomial p.")
@@ -993,24 +1036,28 @@ Declaration(AnnotationProperty(:claimNegated))
 Declaration(AnnotationProperty(:openFormula))
 Declaration(Class(:Claim))
 SubClassOf(:Claim :AbstractEntity)
-AnnotationAssertion(:comment :Claim "A statement that is open, conjectured or conditional. It is described, not asserted.")
+AnnotationAssertion(rdfs:comment :Claim "A statement that is open, conjectured or conditional. It is described, not asserted.")
 Declaration(ObjectProperty(:claimSubject))
+AnnotationAssertion(rdfs:comment :claimSubject "Links a claim to the class or problem that it is about.")
 ObjectPropertyDomain(:claimSubject :Claim)
 Declaration(ObjectProperty(:claimObject))
+AnnotationAssertion(rdfs:comment :claimObject "Links a claim to the second argument of the relation that it states.")
 ObjectPropertyDomain(:claimObject :Claim)
-AnnotationAssertion(:comment :claimRelation "The relation that the claim states between its subject and its object")
-AnnotationAssertion(:comment :claimStatus "open, conjectured or conditional")
-AnnotationAssertion(:comment :claimCondition "The condition or the reason given by the source")
-AnnotationAssertion(:comment :claimNegated "true if the claim denies the relation")
-AnnotationAssertion(:comment :openFormula "A first-order formula that is open or conjectured. The translator must not assert it.")
+AnnotationAssertion(rdfs:comment :claimRelation "The relation that the claim states between its subject and its object.")
+AnnotationAssertion(rdfs:comment :claimStatus "One of: open, conjectured or conditional.")
+AnnotationAssertion(rdfs:comment :claimCondition "The condition or the reason given by the source.")
+AnnotationAssertion(rdfs:comment :claimNegated "Has the value true if the claim denies the relation.")
+AnnotationAssertion(rdfs:comment :openFormula "A first-order formula that is open or conjectured. The translator must not assert it.")
 Declaration(ObjectProperty(:isClosureOf))
 SubObjectPropertyOf(:isClosureOf :modifierRelation)
-AnnotationAssertion(:comment :isClosureOf "Says that the source class consists of all problems reducible to problems of the target class. The sub-relations name the kind of reduction.")
+AnnotationAssertion(rdfs:comment :isClosureOf "Says that the source class consists of all problems reducible to problems of the target class. The sub-relations name the kind of reduction.")
 SubObjectPropertyOf(:isClosureOf_wrtPolyTimeManyOneReductions :isClosureOf)
 SubObjectPropertyOf(:isClosureOf_wrtLinearApproximationReductions :isClosureOf)
 SubObjectPropertyOf(:isClosureOf_wrtPTASReductions :isClosureOf)
 SubObjectPropertyOf(:isClosureOf_wrtPTimeOneToOneReductions :isClosureOf)
+AnnotationAssertion(rdfs:comment :extendsByAdvice_logarithmic "The source class is the target class extended by advice of logarithmic size, as for P/log and P.")
 SubObjectPropertyOf(:extendsByAdvice_logarithmic :extendsByAdvice)
+AnnotationAssertion(rdfs:comment :extendsByAdvice_randomnessDependentLogarithmic "The source class is the target class extended by advice of logarithmic size that may depend on the random bits of the machine.")
 SubObjectPropertyOf(:extendsByAdvice_randomnessDependentLogarithmic :extendsByAdvice)
 
 # ==== Definitions ====

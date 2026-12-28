@@ -1,7 +1,5 @@
-# Data-only file: axioms/declarations moved out to fowl/axioms-upd.ofn and fowl/schema-upd.ofn (extraction log: log/).
 Prefix(:=<https://ontoplex.org/>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
-Prefix(zoo:=<http://www.complexityzoo.net/Complexipedia#>)
 
 Ontology(
     Declaration(NamedIndividual(:MinPB))

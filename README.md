@@ -21,10 +21,23 @@ We used OWL 2 to express the 'main rules' of complexity and first-order logic fo
 * Definitions: 203 classes are defined formally by a kind of machine with its resource bounds and conditions.
 * Reductions: a uniform hierarchy of reduction types, with matching hardness relations.
 * Kinds of classes (language, function, counting, parameterized, ...) and closure properties.
+* Documentation, a comment for every type and relation, and a script for simple questions.
 
 **August 2026**: 597 entries, 2,951 relations, 436 first-order formulas.
 
 * All Zoo entries generated with Gemini 2.5 Pro and iteratively curated, a shared schema and axioms, the translation to TPTP and a reasoning example.
+
+
+## Documentation
+
+* [Tutorial](docs/tutorial.md): how to ask questions, with examples. A quick start that needs only Python:
+
+  ```
+  python3 tools/ask.py why BPP PP
+  ```
+
+* [Modelling guide](docs/guide.md): how classes, reductions, oracles and open problems are represented.
+* [Vocabulary reference](docs/reference.md): all types and relations.
 
 
 ## What's in the Repo
@@ -52,6 +65,8 @@ The folder *tptp/* contains the following:
 The *.tptp* files can be fed to any first-order reasoner that understands TPTP syntax, e.g. [Vampire](https://vprover.github.io).
 
 The folder *translator/* contains the OFN >> TPTP conversion tool. It was written ad-hoc for this ontology and may not be applicable in general. It will evolve with the repo.  
+
+The folder *tools/* contains *ask.py*, which answers simple questions about the ontology, and *merge.py*, which merges entries into one file for Protégé.
 
 
 ## A reasonable example of reasoning
@@ -86,4 +101,4 @@ meaning that *query.tptp* is a theorem of theory *axioms.tptp*. Learn more about
 
 ## I still don't understand what it's all about
 
-We are working on documentation and a tutorial, which will be available soon.
+Start with the [tutorial](docs/tutorial.md).
